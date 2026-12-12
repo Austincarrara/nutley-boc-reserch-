@@ -21,6 +21,8 @@ the records do not answer a question, the agent says so.
 | Service before 2008 as stated on the record (e.g. "40 years of service") | 2008 reorganization minutes | `member_history` |
 | Files the Township posted more than once (portal + archive, "Adopt" file identical to "Intro") | text comparison | `document_copies` (counted and searched once) |
 | Every bill-list payment: P.O. number, vendor, amount, department split (2016 - today) | the bill list approved at each meeting (`boc_payments.py`) | `payments`, `bill_lists` (with whether the lines add up to the printed total) |
+| Township budgets, annual audits, annual financial and debt statements, Moody's rating reports, affordable-housing trust fund reports, bid tallies (2008 - today) | the Township's [Budget and Financial Documents](https://www.nutleynj.org/budget-and-financial-documents), [Affordable Housing Reports](https://www.nutleynj.org/AffordableHousingReports) and [Bid Notices](https://www.nutleynj.org/bid-notices) pages | `pages`, `chunks` with `document_type = 'financial'` (undated: not tied to a meeting; one chunk per page) |
+| The auditor's recommendations, what became of the prior year's, and the "Officials in Office" schedule (Mayor, each commissioner's department, clerk, CFO, attorney, magistrate) for every audit 2009-2025 | the annual audits (`boc_finance.py`) | `audit_recommendations`, `audit_corrective_action`, `audit_officials` |
 | Campaign-finance summaries per member and election (NJ ELEC totals and filing logs, 1992-2028) | **outside record**: a Word compilation the user supplied; ELEC itself refuses automated access | `campaign_finance`, `campaign_filings` (`document_type = 'outside_record'`; never mixed with Township records) |
 | Itemized campaign contributions to the five current members (giver, employer, date, amount) and givers whose name matches a bill-list payee | **outside record**: ELEC's contribution search, exported to .xlsx by the user | `campaign_contributions` (one spreadsheet row = one citable page), `campaign_vendor_matches` (name matches only) |
 | Meetings (incl. cancelled and special) and video links | portal + archive | `meetings`, `media_links` |
@@ -75,10 +77,11 @@ second vote: an unnumbered motion is matched to the agenda ordinance whose title
 | `boc_agent.py` | Router (`SQL_VOTES` / `RAG_DOCS` / `BOTH`), evidence gathering, answer drafting, deterministic citation verification, self-audit, `agent_lessons.json` |
 | `boc_dedupe.py` | Re-posted copies of one document (by text, not bytes) and reconciliation of their certified votes |
 | `boc_payments.py` | Bill lists -> `payments` (P.O., vendor, amount, department split) and `bill_lists` (does each list add up to its printed total?) |
+| `boc_finance.py` | Annual audits -> the auditor's Summary of Recommendations (`audit_recommendations`), the Corrective Action Plan on the prior year's (`audit_corrective_action`) and the Officials in Office schedule (`audit_officials`), verbatim with file and page |
 | `boc_campaign.py` | Imports outside records the user supplies: a Word compilation of NJ ELEC campaign-finance summaries -> `campaign_finance`, `campaign_filings`; ELEC's itemized contributions export (.xlsx) -> `campaign_contributions`, plus giver/payee name matches -> `campaign_vendor_matches` |
 | `report_boc.py` | Writes `reports/boc_knowledge_report.md` and CSVs (meetings, ordinances, split votes, non-fair-and-open contracts, closed sessions) from the read-only database |
 | `overview_boc.py` | One-page HTML overview (`reports/overview.html`): coverage, findings, members, the eval questions and the modules, all read from the database and the report |
-| `eval_boc.py` | Fifteen ground-truth questions (the spec's ten plus payments, abstentions, campaign finance and contributions); exits non-zero unless all pass |
+| `eval_boc.py` | Seventeen ground-truth questions (the spec's ten plus payments, abstentions, campaign finance, contributions and the annual audits); exits non-zero unless all pass |
 
 All models are Pydantic v2 (`boc_models.py`); settings come from `boc_config.py` (env prefix `BOC_`).
 
@@ -122,6 +125,7 @@ python boc_ingest.py --rederive --chunks   # ... and rebuild the search chunks
 python boc_ingest.py --minutes-grids       # read the certified vote forms filed inside minutes packets
 python boc_agent.py "How did Commissioner Evans vote on Resolution 302-09?"
 python boc_payments.py --rebuild   # re-read every bill list after a parser change
+python boc_finance.py              # re-read the audits' recommendations and officials schedules (--show 2012)
 python boc_campaign.py --import "ELEC summary.docx"   # add a campaign-finance compilation (stored once, by SHA-256)
 python boc_campaign.py --contributions "contributions.xlsx"   # add ELEC's itemized contributions export (once, by SHA-256)
 python boc_campaign.py --rematch   # recompute giver/payee name matches after new bill lists
@@ -205,11 +209,20 @@ certain stays `UNIDENTIFIED`.
   a payee only by *name* (`campaign_vendor_matches`): the same name can be a different firm, an
   employee is not the employer, and the report names organisations only. Nothing in the data says
   whether a law was broken. Officials' financial disclosure statements are not included.
+* Finance records (budgets, audits, statements) are discovered on the Township's finance pages, not the
+  meetings portal, and are stored undated. The audits' "Officials in Office" schedules sometimes list
+  only one of a year's office-holders (2016, 2020, 2024) or date a change to the election rather than the
+  reorganization meeting; report section 8.6 sets them against the Board's own records. Scanned audits
+  keep their OCR errors verbatim ("05/08112" for 05/08/12).
+* Department reports (Public Safety, Code Enforcement, Shade Tree, 2018 - today) are mostly scans; their
+  cover pages OCR poorly, the figures inside read better.
 * An "Adopt" ordinance file is not proof of adoption: 36 of them repeat the introduction file word
   for word. The report counts an ordinance as adopted only on a recorded adoption roll call.
 
-Coverage on 2026-12-12: 2,147 files (2,086 documents once 61 re-posted copies are counted once),
-41,361 document pages, 518 meeting dates (500 held, 443 with minutes online), 9,866 roll calls and
+Coverage on 2026-12-12: 2,653 files (2,590 documents once 63 re-posted copies are counted once),
+51,726 document pages, 518 meeting dates (500 held, 443 with minutes online), 9,866 roll calls and
 47,001 member votes (19,588 from certified forms, 21,634 from transcripts, 5,779 from typed
-minutes), 504 ordinance numbers, 54,006 bill-list payment lines from 254 bill lists, 1,243 itemized
-campaign contributions (outside record) and 55,955 NJ statute sections.
+minutes), 504 ordinance numbers, 54,742 bill-list payment lines from 258 bill lists, 122 Township
+finance records (7,777 pages; 17 annual audits, 2009-2025, with 58 recommendations and 335
+officials-schedule rows), 373 department reports, 1,243 itemized campaign contributions (outside
+record) and 55,955 NJ statute sections.

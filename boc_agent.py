@@ -104,6 +104,11 @@ _MONEY_WORDS = re.compile(r"\b(paid|pay(?:s|ing)?|payments?|bill\s*lists?|bills|
                           r"spend\w*|how\s+much|purchase\s+orders?|p\.?o\.?\s*(?:no\.?|number|#)|payroll)\b", re.I)
 _PO_IN_Q = re.compile(r"\b(\d{2}-\d{5})\b")
 # Campaign finance: answered from an outside record the user supplied (boc_campaign.py), never from Township files.
+_AUDIT_WORDS = re.compile(r"\baudit|\bauditors?\b|recommendations?\b|corrective\s+action|\bfindings?\b", re.I)
+_OFFICIAL_WORDS = re.compile(r"officials?(?:\s+in\s+office)?|\bmayor\b|chief\s+financial\s+officer|\bCFO\b|"
+                             r"township\s+(?:clerk|attorney|administrator)|tax\s+(?:collector|assessor)|magistrate|"
+                             r"municipal\s+judge|\bjudge\b|police\s+chief|fire\s+chief|health\s+officer|"
+                             r"court\s+administrator", re.I)
 _CAMPAIGN_WORDS = re.compile(r"\bcampaign|\bELEC\b|contribut|\bdonors?\b|\bdonations?\b|fund-?rais|\braised?\b|"
                              r"war\s*chest|election\s+(?:spending|expenses|finance)|\bexpenditures?\b", re.I)
 # First words that do not identify a vendor ('TOWNSHIP OF BLOOMFIELD', 'COUNTY OF ESSEX', 'US BANK ...').
@@ -236,7 +241,8 @@ def payment_sql(q: str, years: list[str]) -> list[tuple[str, tuple]]:
 
 def heuristic_route(question: str) -> Route:
     v, d = bool(_VOTE_WORDS.search(question)), bool(_DOC_WORDS.search(question))
-    if _CAMPAIGN_WORDS.search(question) or _MONEY_WORDS.search(question) or _PO_IN_Q.search(question):
+    if (_CAMPAIGN_WORDS.search(question) or _MONEY_WORDS.search(question) or _PO_IN_Q.search(question)
+            or _AUDIT_WORDS.search(question) or _OFFICIAL_WORDS.search(question)):
         return Route.BOTH
     if _MEMBER_WORDS.search(question) or re.search(r"(?i)\b(?:resolution|res\.?|ordinance|ord\.?)\s*(?:no\.?|number|#)?\s*\d", question):
         return Route.BOTH
@@ -409,6 +415,36 @@ def template_sql(question: str) -> list[tuple[str, tuple]]:
                     "ON p.meeting_date = e.meeting_date AND p.po_number IS NOT NULL AND instr(e.raw_text, p.po_number) > 0 "
                     "WHERE e.reason = 'partial_abstention' AND e.commissioner IN (%s) ORDER BY e.meeting_date"
                     % ",".join("?" * len(names)), tuple(n.upper() for n in names)))
+    out += audit_sql(q, names, years)
+    return out
+
+
+def audit_sql(q: str, names: list[str], years: list[str]) -> list[tuple[str, tuple]]:
+    """The Township's annual audits (boc_finance.py): the auditor's recommendations, what became of the prior
+    year's, and the Officials in Office schedule (who was Mayor, which department each commissioner directed,
+    the clerk / CFO / attorney / magistrate), each row with its audit file and page."""
+    out: list[tuple[str, tuple]] = []
+    yrs = tuple(int(y) for y in years)
+    yf = " AND audit_year IN (%s)" % ",".join("?" * len(yrs)) if yrs else ""
+    if _AUDIT_WORDS.search(q):
+        out.append(("SELECT audit_year, item, text, source_file, page_number FROM audit_recommendations "
+                    f"WHERE 1=1{yf} ORDER BY audit_year DESC, CAST(item AS INTEGER)", yrs))
+        out.append(("SELECT audit_year, text, source_file, page_number FROM audit_corrective_action "
+                    f"WHERE 1=1{yf} ORDER BY audit_year DESC", yrs))
+    if names and (_MEMBER_WORDS.search(q) or _OFFICIAL_WORDS.search(q) or _AUDIT_WORDS.search(q)):
+        out.append(("SELECT audit_year, name, title, source_file, page_number FROM audit_officials "
+                    "WHERE member_key IN (%s)%s ORDER BY audit_year, line_no" % (",".join("?" * len(names)), yf),
+                    tuple(n.upper() for n in names) + yrs))
+    elif _OFFICIAL_WORDS.search(q):
+        role = _OFFICIAL_WORDS.search(q).group(0)
+        title_like = {"cfo": "%Chief Financial%", "mayor": "%Mayor%", "judge": "%Magistrate%",
+                      "municipal judge": "%Magistrate%"}.get(role.lower(), f"%{role}%")
+        if re.fullmatch(r"(?i)officials?(?: in office)?|commissioners?", role):
+            out.append(("SELECT audit_year, name, title, source_file, page_number FROM audit_officials "
+                        f"WHERE member_key IS NOT NULL{yf} ORDER BY audit_year, line_no", yrs))
+        else:
+            out.append(("SELECT audit_year, name, title, source_file, page_number FROM audit_officials "
+                        f"WHERE title LIKE ?{yf} ORDER BY audit_year, line_no", (title_like,) + yrs))
     return out
 
 

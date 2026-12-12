@@ -17,6 +17,9 @@ class DocumentType(str, Enum):
     BILL_LIST = "bill_list"
     REPORT = "report"
     ATTACHMENT = "attachment"
+    # Township budget, audit, annual financial/debt statement, credit-rating report, affordable-housing
+    # trust fund report or bid tally from the Township's finance pages (not tied to a meeting; undated).
+    FINANCIAL = "financial"
     LAW = "law"  # official statute section or constitutional paragraph (boc_statutes.py)
     OUTSIDE = "outside_record"  # supplied by the user from outside the Township (boc_campaign.py); not verified
     OTHER = "other"

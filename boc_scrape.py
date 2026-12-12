@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import html
 import json
 import logging
 import re
@@ -161,8 +162,10 @@ def classify(key_or_column: str, title: str) -> DocumentType:
         return DocumentType.REPORT
     if "attachment" in k:
         # Attachments are often ordinances/resolutions posted ad hoc; classify by title.
+        # Early-2021 bill lists and department reports were posted as attachments too.
         for word, dtp in (("ord", DocumentType.ORDINANCE), ("resolution", DocumentType.RESOLUTION),
-                          ("minute", DocumentType.MINUTES), ("agenda", DocumentType.AGENDA)):
+                          ("minute", DocumentType.MINUTES), ("agenda", DocumentType.AGENDA),
+                          (r"bill\s*list", DocumentType.BILL_LIST), ("report", DocumentType.REPORT)):
             if re.search(r"\b" + word, t):
                 return dtp
         return DocumentType.ATTACHMENT
@@ -318,6 +321,59 @@ def record_discovery(conn: sqlite3.Connection, meetings: list[MeetingRef], docs:
     return conn.execute("SELECT COUNT(*) FROM remote_documents").fetchone()[0] - before
 
 
+# ---------------------------------------------------------------------------
+# Township finance pages (2008+): not tied to a meeting
+# ---------------------------------------------------------------------------
+
+FINANCE_PAGES = {
+    "/budget-and-financial-documents": "Budget and Financial Documents",
+    "/2019budget": "2019 Budget",
+    "/AffordableHousingReports": "Affordable Housing Reports",
+    "/bid-notices": "Bid Notices (bid results)",
+}
+_ANCHOR = re.compile(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', re.S)
+_YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
+
+
+def finance_docs_from_html(page_html: str, page_title: str) -> list[DocRef]:
+    """PDF links on a finance page, one per URL. The link text is the title unless it is empty or has lost
+    its year (the page splits some links), in which case the file name is used."""
+    docs: list[DocRef] = []
+    seen: set[str] = set()
+    for href, inner in _ANCHOR.findall(page_html):
+        href = html.unescape(href)
+        if not re.search(r"\.pdf(?:$|[?#])", href, re.I):
+            continue
+        url = _fix_url(href)
+        if url in seen:
+            continue
+        seen.add(url)
+        text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", inner))).strip()
+        fname = re.sub(r"\.pdf$", "", Path(unquote(urlparse(url).path)).name, flags=re.I)
+        if not text or (not _YEAR.search(text) and _YEAR.search(fname)):
+            text = fname
+        if page_title.startswith("Bid") and "bid" not in text.lower():
+            text = f"Bid tally - {text}"
+        docs.append(DocRef(url, "finance", None, None, page_title, DocumentType.FINANCIAL, text))
+    return docs
+
+
+def discover_finance(sess: requests.Session) -> list[DocRef]:
+    docs: list[DocRef] = []
+    seen: set[str] = set()
+    for path, page_title in FINANCE_PAGES.items():
+        try:
+            r = _get(sess, BASE + path)
+        except Exception as e:  # a missing page should not stop the meeting sync
+            log.warning("finance page %s unavailable: %s", path, e)
+            continue
+        for d in finance_docs_from_html(r.text, page_title):
+            if d.url not in seen:
+                seen.add(d.url)
+                docs.append(d)
+    return docs
+
+
 def local_name(meeting_date: str | None, doc_type: str, title: str, url: str) -> str:
     stem = re.sub(r"\.pdf$", "", title or Path(urlparse(url).path).name, flags=re.I)
     stem = re.sub(r"[^A-Za-z0-9.-]+", "_", stem).strip("_")[:80] or "document"
@@ -403,9 +459,10 @@ def discover_all(conn: sqlite3.Connection, sess: requests.Session | None = None)
     sess = sess or _session()
     pm, pd, pmed = discover_portal(sess)
     am, ad, amed = discover_archive(sess)
-    new = record_discovery(conn, pm + am, pd + ad, pmed + amed)
+    fd = discover_finance(sess)
+    new = record_discovery(conn, pm + am, pd + ad + fd, pmed + amed)
     return {"portal_meetings": len(pm), "portal_docs": len(pd), "archive_meetings": len(am),
-            "archive_docs": len(ad), "media": len(pmed) + len(amed), "new_doc_urls": new}
+            "archive_docs": len(ad), "finance_docs": len(fd), "media": len(pmed) + len(amed), "new_doc_urls": new}
 
 
 if __name__ == "__main__":

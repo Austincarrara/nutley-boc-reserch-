@@ -136,6 +136,17 @@ def page(today: str, tests: str, evals: str) -> str:
     after = conn.execute("SELECT COUNT(*) FROM votes WHERE meeting_date >= '2026-11-05'").fetchone()[0]
     gifts = conn.execute("SELECT member_key, COUNT(*), SUM(amount) FROM campaign_contributions GROUP BY 1 "
                          "ORDER BY 3 DESC").fetchall()
+    has_audits = conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'audit_recommendations'").fetchone()
+    audits = conn.execute("SELECT COUNT(DISTINCT audit_year), MIN(audit_year), MAX(audit_year), SUM(item <> '') "
+                          "FROM audit_recommendations").fetchone() if has_audits else None
+    water = conn.execute("SELECT COUNT(DISTINCT audit_year), MIN(audit_year), MAX(audit_year) FROM audit_recommendations "
+                         "WHERE text LIKE 'Water Rents%Utility Collector%'").fetchone() if has_audits else None
+    pcl = conn.execute("SELECT audit_year, page_number, source_file FROM audit_recommendations WHERE text LIKE "
+                       "'%adherence to public contracts law%' ORDER BY audit_year DESC LIMIT 1").fetchone() if has_audits else None
+    pcl_found = conn.execute("SELECT page_number FROM pages WHERE source_file = ? AND text LIKE "
+                             "'%public contracts law was not properly followed%'", (pcl[2],)).fetchone() if pcl else None
+    finance_docs = conn.execute("SELECT COUNT(*), SUM(page_count) FROM processed_files "
+                                "WHERE document_type = 'financial'").fetchone()
     twp = conn.execute("SELECT COUNT(*), SUM(amount) FROM campaign_contributions WHERE employer_key IN "
                        "('NUTLEYTWP', 'NUTLEYTOWNSHIP', 'TOWNSHIPNUTLEY')").fetchone()
 
@@ -146,6 +157,7 @@ def page(today: str, tests: str, evals: str) -> str:
         (ords, "ordinance numbers", "titles, dates, sponsors, votes"),
         (_num(s["payments"]), "bill-list payments", f"{s['bill_lists']} lists, {s['pay_first'][:4]}–{s['pay_last'][:4]}"),
         (_num(s["contributions"]), "campaign contributions", "ELEC export you supplied"),
+        (_num(finance_docs[0]), "budgets, audits, statements", f"{_num(finance_docs[1] or 0)} pages, 2008–2026"),
         (_num(s["statutes"]), "NJ statute sections", "verbatim, with history"),
         (f"{s['unanimous'] / s['roll_calls']:.1%}", "roll calls unanimous", f"{s['nays']} with a NAY · {s['abstains']} with an abstention"),
     ]
@@ -161,6 +173,16 @@ def page(today: str, tests: str, evals: str) -> str:
         f"<b>Since the 2026-11-05 meeting no votes are online</b> ({after} in the ledger): vote forms were posted "
         "blank and no minutes have been posted, so adoptions after that date are not confirmed (section 7).",
         f"<b>{s['no_minutes']} held meetings have no minutes online</b>; section 9 lists them for an OPRA request.",
+        (f"<b>{audits[0]} annual audits ({audits[1]}–{audits[2]}) list {audits[3]} recommendations</b> (section 6.9). "
+         + ((f"A separate Water Utility Collector was recommended in every audit from {water[1]} to {water[2]} "
+             f"({water[0]} audits). " if water[0] == water[2] - water[1] + 1 else
+             f"A separate Water Utility Collector was recommended in {water[0]} audits between {water[1]} and {water[2]}. ")
+            if water and water[0] else "")
+         + (f"The {pcl[0]} audit found \"two instances where public contracts law was not properly followed\" "
+            f"(p.{pcl_found[0]}) and recommends \"adherence to public contracts law\" (p.{pcl[1]}). "
+            if pcl and pcl_found else "")
+         + "The audits' officials schedules also name each commissioner's department every year (section 3.1).")
+        if audits and audits[0] else "",
         "<b>Campaign money (outside record).</b> " + "; ".join(f"{k.title()} ${a:,.2f} ({n} gifts)" for k, n, a in gifts)
         + f". {twp[0]} gifts (${twp[1] or 0:,.2f}) came from people who gave the Township as their employer.",
     ]
@@ -223,7 +245,7 @@ were cancelled. Campaign data ({s['elections']} election summaries and the itemi
 you supplied, kept apart from Township documents.</p>
 
 <h2>What the records show so far</h2>
-<ul class=f>{"".join(f"<li>{f}</li>" for f in findings)}</ul>
+<ul class=f>{"".join(f"<li>{f}</li>" for f in findings if f)}</ul>
 
 <h2>Gifts from a firm close to a contract with that firm</h2>
 <div class=note>A lead to check, not a finding. N.J.S.A. 19:44A-20.5 bars a contract over $17,500 awarded other than

@@ -237,6 +237,11 @@ def members(conn: sqlite3.Connection) -> str:
             for office, s, e, src, page, quote, note in offices:
                 out.append(f"  - **{office}**, {s} to {e or 'present'}: \"{cell(quote, 200)}\" ({cite(src, page)})"
                            + (f". Note: {cell(note)}" if note else ""))
+        roster = audit_roster(conn, key, person)
+        if roster:
+            out.append("- As the Township's annual audits list them (schedule \"Officials in Office and Surety "
+                       "Bonds\", verbatim):")
+            out += [f"  - {y} audit: {cell(t, 160)} ({cite(src, pg)})" for y, t, src, pg in roster]
         where, args = in_window("meeting_date", start, end)
         tot = conn.execute(
             f"SELECT SUM(vote='AYE'), SUM(vote='NAY'), SUM(vote='ABSTAIN'), SUM(vote='ABSENT'), MIN(meeting_date),"
@@ -289,6 +294,103 @@ def abstain_words(conn, key, day, measure, src, page, basis) -> str:
     return ""
 
 
+def _has(conn: sqlite3.Connection, table: str) -> bool:
+    return conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (table,)).fetchone() is not None
+
+
+def audit_roster(conn: sqlite3.Connection, key: str, person: str) -> list[tuple[int, str, str, int]]:
+    """(year, title, file, page) for one commissioner from the audits' Officials in Office schedules. Two people
+    share the key SCARPELLI, so the first name has to appear in the schedule's name as well."""
+    if not _has(conn, "audit_officials"):
+        return []
+    first = person.split()[0].strip(".,").lower()
+    return [(y, t, src, pg) for y, n, t, src, pg in conn.execute(
+        "SELECT audit_year, name, title, source_file, page_number FROM audit_officials WHERE member_key = ? "
+        "ORDER BY audit_year, line_no", (key,)) if first in n.lower()]
+
+
+def audit_offices(conn: sqlite3.Connection) -> str:
+    if not _has(conn, "audit_officials"):
+        return ""
+    rows = conn.execute("SELECT audit_year, name, title, source_file, page_number FROM audit_officials "
+                        "WHERE member_key IS NOT NULL ORDER BY audit_year, line_no").fetchall()
+    if not rows:
+        return ""
+    years = sorted({r[0] for r in rows})
+    out = [f"\n### 3.1 The same offices as the Township's annual audits record them ({years[0]}–{years[-1]})\n",
+           "Each annual audit has a schedule, \"Officials in Office and Surety Bonds\", naming the commissioners "
+           "with their titles and the dates of any change during the year. It is the auditor's record, not the "
+           "Board's, and it covers years whose minutes are not online. Titles are verbatim, so scanned audits "
+           "keep their OCR errors (for example \"05/08112\" for 05/08/12). Where a schedule dates a change it can "
+           "differ from the Board's records above: the 2012 schedule dates the change of Mayor to 05/08/12, the day "
+           "of the election, while the Board reorganized on 2012-05-15; the 2011 schedule ends Mayor Cocchiola's "
+           "term on 12/30/11, the 2012 schedule and the minutes on 01/31/12. Years in which a schedule leaves out an "
+           "office-holder are listed in section 8.6.\n"]
+    out.append(table(["Audit year", "Name", "Title (verbatim)", "Source"],
+                     [(y, n, cell(t, 140), cite(src, pg)) for y, n, t, src, pg in rows]))
+    officers = conn.execute(
+        "SELECT audit_year, name, title, source_file, page_number FROM audit_officials WHERE member_key IS NULL AND "
+        "(title LIKE '%Clerk%' AND title NOT LIKE '%Court%' AND title NOT LIKE '%Health%' AND title NOT LIKE '%Senior%' "
+        "OR title LIKE '%Chief Financial%' OR title LIKE '%Attorney%' OR title LIKE '%Magistrate%' "
+        "OR title LIKE '%Administrator%' AND title NOT LIKE '%Court%') ORDER BY audit_year, line_no").fetchall()
+    if officers:
+        write_csv("audit_officers.csv", ["audit_year", "name", "title", "source_file", "page_number"], officers)
+        out.append("\nThe Township's appointed officers in the same schedules (clerk, chief financial officer, "
+                   "attorney, magistrate, administrator; full list in `audit_officers.csv`):\n")
+        out.append(table(["Audit year", "Name", "Title (verbatim)", "Source"],
+                         [(y, n, cell(t, 120), cite(src, pg)) for y, n, t, src, pg in officers]))
+    return "\n".join(out)
+
+
+def audits_section(conn: sqlite3.Connection) -> str:
+    if not _has(conn, "audit_recommendations"):
+        return ""
+    recs = conn.execute("SELECT audit_year, item, text, source_file, page_number FROM audit_recommendations "
+                        "ORDER BY audit_year, CAST(item AS INTEGER)").fetchall()
+    caps = conn.execute("SELECT audit_year, text, source_file, page_number FROM audit_corrective_action "
+                        "ORDER BY audit_year").fetchall()
+    audited = [r[0] for r in conn.execute(
+        "SELECT CAST(substr(title, 1, 4) AS INTEGER) FROM processed_files WHERE document_type = 'financial' "
+        "AND title GLOB '[12][0-9][0-9][0-9] Audit' ORDER BY 1")]
+    if not audited:
+        return ""
+    found = {r[0] for r in recs}
+    out = ["\n### 6.9 The Township's annual audits: what the auditor recommended\n",
+           f"Audits on the Township's \"Budget and Financial Documents\" page: **{len(audited)}** "
+           f"({audited[0]}–{audited[-1]}). Each ends with a \"Summary of Recommendations\"; below is every item, "
+           "verbatim, with the page. \"NONE\" means the auditor listed no recommendation that year. A "
+           "recommendation is the auditor's finding about the Township's books and procedures, not a finding of "
+           "wrongdoing by any person.\n"]
+    rows = [(y, i or "–", cell(t, 400), cite(src, pg)) for y, i, t, src, pg in recs]
+    missing = [y for y in audited if y not in found]
+    # The auditor heads each item with the area it concerns ("Water Rents:", "Municipal Court:"); the same
+    # heading in several audits is the same weakness reported again.
+    topics: dict[str, list[int]] = {}
+    shown: dict[str, str] = {}
+    for y, i, t, src, pg in recs:
+        m = re.match(r"\s*([A-Z][A-Za-z ,&/'()-]{2,60}?)\s*(?::|(?=\s+a\.\s))", t)
+        if m:
+            heading = re.sub(r"\s+", " ", m.group(1)).strip()
+            shown.setdefault(heading.lower(), heading)
+            topics.setdefault(heading.lower(), []).append(y)
+    repeat = sorted(((shown[k], sorted(set(v))) for k, v in topics.items() if len(set(v)) > 1),
+                    key=lambda kv: (-len(kv[1]), kv[0]))
+    if repeat:
+        out.append("Areas the auditor raised in more than one year (the heading the auditor gave the item):\n")
+        out.append(table(["Area (auditor's heading)", "Audits that list it", "Years"],
+                         [(k, len(v), ", ".join(map(str, v))) for k, v in repeat]) + "\n")
+    out.append(table(["Audit year", "Item", "Recommendation (verbatim)", "Source"], rows))
+    if missing:
+        out.append(f"\nNo Summary of Recommendations could be read from the {', '.join(map(str, missing))} "
+                   "audit(s) (scanned pages or a different layout); the full text is still searchable.")
+    if caps:
+        out.append("\nWhat became of the prior year's recommendations (\"Corrective Action Plan\", verbatim):\n")
+        out.append(table(["Audit year", "Corrective action plan", "Source"],
+                         [(y, cell(t, 420), cite(src, pg)) for y, t, src, pg in caps]))
+    write_csv("audit_recommendations.csv", ["audit_year", "item", "text", "source_file", "page_number"], recs)
+    return "\n".join(out)
+
+
 def offices_timeline(conn: sqlite3.Connection) -> str:
     out = ["## 3. Mayors and department directors\n",
            "Under the commission form (N.J.S.A. 40:72-6, quoted in section 10) the Board chooses its Mayor "
@@ -303,7 +405,7 @@ def offices_timeline(conn: sqlite3.Connection) -> str:
             seen.add(k)
             keep.append((r[0], r[1], r[2], r[3] or "present", f"\"{cell(r[6], 150)}\"", cite(r[4], r[5])))
     out.append(table(["Office", "Person", "From", "To", "Record says", "Source"], keep))
-    return "\n".join(out)
+    return "\n".join(out) + audit_offices(conn)
 
 
 def voting(conn: sqlite3.Connection) -> str:
@@ -585,6 +687,7 @@ def money(conn: sqlite3.Connection) -> str:
     out.append(payments_section(conn))
     out.append(campaign_section(conn))
     out.append(contributions_section(conn))
+    out.append(audits_section(conn))
     return "\n".join(out)
 
 
@@ -955,6 +1058,15 @@ def missing_records(conn: sqlite3.Connection, today: str) -> str:
                "is listed; `votes` counts any votes read from signed vote forms posted with the resolutions.\n")
     out.append(table(["Date", "Meeting", "Online for that date", "Votes from signed forms"],
                      [(m["date"], cell(m["title"], 60), ", ".join(m["docs"]) or "nothing", m["votes"]) for m in nomin]))
+    bl_dates = {r[0] for r in conn.execute("SELECT DISTINCT meeting_date FROM bill_lists")} if _has(conn, "bill_lists") else set()
+    if bl_dates:
+        first_bl = min(bl_dates)
+        nobill = [m["date"] for m in meetings if m["date"] >= first_bl and m["date"] not in bl_dates
+                  and dt.date.fromisoformat(m["date"]).weekday() == 1
+                  and not re.search(r"(?i)special|re-?org|work|budget|emergency", m["title"])]
+        if nobill:
+            out.append(f"\n- Regular (Tuesday) meetings since {first_bl} with **no bill list online: {len(nobill)}** "
+                       f"({', '.join(nobill)}). The Board approves the bills at each regular meeting.")
     blank = conn.execute("SELECT substr(meeting_date, 1, 4), COUNT(*) FROM vote_exceptions WHERE reason IN "
                          "('grid_blank', 'grid_column_blank') GROUP BY 1").fetchall()
     out.append("\n- Signed vote forms posted **blank or partly blank**, by year: "
@@ -1088,7 +1200,56 @@ def discrepancies(conn: sqlite3.Connection) -> str:
         (r[0], r[1], r[2], cell(r[3], 220), cite(r[4], r[5])) for r in conn.execute(
             "SELECT meeting_date, measure_id, commissioner, raw_text, source_file, page_number FROM vote_exceptions "
             "WHERE reason = 'source_conflict' ORDER BY meeting_date")]))
+    out.append(audit_vs_minutes(conn))
     return "\n".join(out)
+
+
+_OFFICE_WORDS = {"Mayor": r"\bMayor\b", "Director of Public Affairs": r"Public\s+Affairs",
+                 "Director of Revenue and Finance": r"Revenue\s+(?:and|&)\s+Finance",
+                 "Director of Public Safety": r"Public\s+Safety", "Director of Public Works": r"Public\s+Works",
+                 "Director of Parks and Public Property": r"Parks\s+(?:and|&)\s+Public\s+Property"}
+
+
+def audit_vs_minutes(conn: sqlite3.Connection) -> str:
+    """Who held each office during each audited year: the Board's own records (member_offices, from the
+    reorganization minutes and resolutions) against the audit's Officials in Office schedule."""
+    if not _has(conn, "audit_officials"):
+        return ""
+    years = [r[0] for r in conn.execute("SELECT DISTINCT audit_year FROM audit_officials ORDER BY 1")]
+    offices = conn.execute("SELECT office, person, start_date, end_date, source_file, page_number FROM member_offices"
+                           ).fetchall()
+    rows = []
+    for y in years:
+        roster = conn.execute("SELECT name, title, source_file, page_number FROM audit_officials WHERE audit_year = ? "
+                              "AND member_key IS NOT NULL ORDER BY line_no", (y,)).fetchall()
+        for office, pat in _OFFICE_WORDS.items():
+            board = {}
+            for o, person, s, e, src, pg in offices:
+                if o == office and s <= f"{y}-12-31" and (e is None or e > f"{y}-01-01"):
+                    board.setdefault(person, (s, e, src, pg))
+            listed = [(n, t, src, pg) for n, t, src, pg in roster if re.search(pat, t, re.I)]
+
+            def same(person: str, name: str) -> bool:
+                p, n = person.lower().replace(",", " ").split(), name.lower().replace(",", " ")
+                return p[0].strip(".") in n and p[-1 if p[-1] not in ("iii", "jr.", "jr") else -2] in n
+
+            missing = [p for p in board if not any(same(p, n) for n, *_ in listed)]
+            extra = [x for x in listed if not any(same(p, x[0]) for p in board)]
+            if not board or not (missing or extra):
+                continue
+            said_board = "; ".join(f"{p} {board[p][0]} to {board[p][1] or 'present'} ({cite(board[p][2], board[p][3])})"
+                                   for p in board)
+            said_audit = "; ".join(f"{n}: \"{cell(t, 90)}\" ({cite(src, pg)})" for n, t, src, pg in listed) or "nobody"
+            rows.append((y, office, said_board, said_audit))
+    if not rows:
+        return ""
+    return "\n".join([
+        "\n### 8.6 The annual audits' officials schedules against the Board's own reorganization records\n",
+        "For each audited year, who held each office according to the Board's minutes and resolutions, and who "
+        "the auditor's \"Officials in Office\" schedule lists. Where they differ the schedule usually names only "
+        "one of the year's office-holders, or dates a change to the election rather than the reorganization "
+        "meeting. Both are quoted; neither is corrected.\n",
+        table(["Year", "Office", "Board's records (from - to)", "Audit schedule says"], rows)])
 
 
 def how_to_ask() -> str:

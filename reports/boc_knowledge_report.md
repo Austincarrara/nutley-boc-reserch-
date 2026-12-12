@@ -1,6 +1,6 @@
 # Nutley Board of Commissioners: knowledge report
 
-Built 2026-12-12T00:01 from `data/boc.sqlite3`. Every figure is a count from the database; every row names its file and page; every quotation is verbatim. Where the record is silent the report says so. Full lists are in the CSV files beside this report.
+Built 2026-12-12T05:12 from `data/boc.sqlite3`. Every figure is a count from the database; every row names its file and page; every quotation is verbatim. Where the record is silent the report says so. Full lists are in the CSV files beside this report.
 
 Contents: 1 What the database holds · 2 The commissioners · 3 Mayors and directors · 4 How the Board votes · 5 Ordinances · 6 Money, contracts and interests · 7 Changes after 2026-11-05 · 8 Inconsistencies in the Township's documents · 9 Records not online (OPRA) · 10 NJ law (verbatim) · 11 Asking the agent
 
@@ -9,11 +9,14 @@ Contents: 1 What the database holds · 2 The commissioners · 3 Mayors and direc
 | Document type | Files | Pages | Pages read by OCR | First | Last | Re-posted copies (counted once) |
 |---|---|---|---|---|---|---|
 | agenda | 499 | 1559 | 14 | 2008-01-02 | 2026-12-01 | 3 |
-| bill_list | 254 | 1953 | 7 | 2016-01-05 | 2026-12-01 | 0 |
+| attachment | 7 | 174 | 15 | 2016-01-22 | 2025-07-01 | 0 |
+| bill_list | 258 | 1976 | 7 | 2016-01-05 | 2026-12-01 | 0 |
+| financial | 122 | 7777 | 362 |  |  | 0 |
 | minutes | 457 | 29314 | 81 | 2008-01-02 | 2026-10-20 | 0 |
 | ordinance | 527 | 1732 | 23 | 2016-01-05 | 2026-12-01 | 43 |
 | outside_record | 2 | 1252 | 0 |  |  | 0 |
 | proclamation | 69 | 100 | 5 | 2016-01-19 | 2026-12-01 | 4 |
+| report | 371 | 2383 | 1284 | 2018-02-06 | 2026-12-01 | 2 |
 | resolution | 278 | 5150 | 2352 | 2016-01-05 | 2026-11-05 | 11 |
 
 
@@ -77,7 +80,7 @@ Recorded votes (one row per member per roll call): **47,001** in **9,866** roll 
 | number_conflict | minutes | 3 |
 
 
-New Jersey statutes stored: **55,955** sections from **80** titles (UPDATED THROUGH P.L.2026, c.90, and J.R.2,UPDATED THROUGH AMENDMENTS ADOPTED IN NOVEMBER, 2021,Legislative Counsel's Table Of Contents UPDATED to P.L.2026, c.112 and JR 2.). Statute citations found in Board documents: **10,447**. Audio/video links: **378** (2014-10-21 to 2026-06-16).
+New Jersey statutes stored: **55,955** sections from **80** titles (UPDATED THROUGH P.L.2026, c.90, and J.R.2,UPDATED THROUGH AMENDMENTS ADOPTED IN NOVEMBER, 2021,Legislative Counsel's Table Of Contents UPDATED to P.L.2026, c.112 and JR 2.). Statute citations found in Board documents: **13,043**. Audio/video links: **378** (2014-10-21 to 2026-06-16).
 
 
 ## 2. The commissioners, one by one
@@ -111,6 +114,11 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - **Director of Public Affairs**, 2008-05-20 to 2012-01-31: "Joanne Cocchiola be appointed as Director of Public Affairs" (`2008-05-20_minutes_Minutes_19e5f3.pdf` p.5)
   - **Mayor**, 2008-05-20 to 2012-01-31: "Joanne Cocchiola be appointed as Mayor of the Township of Nutley" (`2008-05-20_minutes_Minutes_19e5f3.pdf` p.4)
   - **Mayor**, 2008-05-20 to 2012-01-31: "Resigned Effective Noon January 31 2012" (`2012-01-17_minutes_Minutes_5f3800.pdf` p.90)
+- As the Township's annual audits list them (schedule "Officials in Office and Surety Bonds", verbatim):
+  - 2009 audit: Mayor; Director of Public Affairs (`undated_financial_2009_Audit_b42859.pdf` p.72)
+  - 2010 audit: Mayor; Director of Public Affairs (`undated_financial_2010_Audit_6721c1.pdf` p.73)
+  - 2011 audit: Mayor; Director of Public Affairs (to 12/30/11) (`undated_financial_2011_Audit_dae8db.pdf` p.70)
+  - 2012 audit: Mayor and Director of Public Affairs (to 01131112) (`undated_financial_2012_Audit_c5f3f8.pdf` p.69)
 - Recorded votes: AYE **1706**, NAY **0**, ABSTAIN **18**, ABSENT **146** on **111** meeting dates, 2008-01-02 to 2012-01-25.
 - Every ABSTAIN vote (18), with the member's own words where the transcript has them:
   - 2009-06-09 ORD 3104: Ordinance 3104 (adoption) [minutes_summary] (`2009-06-09_minutes_Minutes_ea6dd5.pdf` p.5)
@@ -152,6 +160,24 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - **Director of Parks and Public Property**, 2020-05-19 to 2024-05-21: "Mauro G. Tucci be appointed as Director of Parks and Public Property" (`2020-05-19_resolution_Resolutions_975d1e.pdf` p.6)
   - **Mayor**, 2020-05-19 to 2022-05-17: "Mauro G. Tucci be appointed as Mayor of the Township of Nutley, serving for two (2) years out of the four-(4) year term, from May 19, 2020 through May 17, 2022" (`2020-05-19_resolution_Resolutions_975d1e.pdf` p.1)
   - **Director of Parks and Public Property**, 2024-05-21 to present: "Mauro G. Tucci be appointed as Director of Parks and Public Property" (`2024-05-21_minutes_BOC_Reorg_Resolutions_-_5-21-24_978b4f.pdf` p.3)
+- As the Township's annual audits list them (schedule "Officials in Office and Surety Bonds", verbatim):
+  - 2009 audit: Director of Parks and Public Property (`undated_financial_2009_Audit_b42859.pdf` p.72)
+  - 2010 audit: Director of Parks and Public Property (`undated_financial_2010_Audit_6721c1.pdf` p.73)
+  - 2011 audit: Director of Parks and Public Property (`undated_financial_2011_Audit_dae8db.pdf` p.70)
+  - 2012 audit: Mayor (from 01131112 to 05/08/12), Director of Parks and Public Property (`undated_financial_2012_Audit_c5f3f8.pdf` p.69)
+  - 2013 audit: Director of Parks and Public Property (`undated_financial_2013_Audit_daea24.pdf` p.70)
+  - 2014 audit: Director of Parks and Public Property (`undated_financial_2014_Audit_63f5a5.pdf` p.70)
+  - 2015 audit: Director of Parks and Public Property (`undated_financial_2015_Audit_1d28e2.pdf` p.79)
+  - 2016 audit: Director of Parks and Public Property (`undated_financial_2016_Audit_7c8325.pdf` p.80)
+  - 2017 audit: Director of Parks and Public Property (`undated_financial_2017_Audit_c752aa.pdf` p.81)
+  - 2018 audit: Director of Parks and Public Property (`undated_financial_2018_Audit_529168.pdf` p.85)
+  - 2019 audit: Director of Parks and Public Property (`undated_financial_2019_Audit_3c852e.pdf` p.88)
+  - 2020 audit: Director of Parks and Public Property (`undated_financial_2020_Audit_8f0547.pdf` p.90)
+  - 2021 audit: Mayor, Director of Parks and Public Property (`undated_financial_2021_Audit_5d461b.pdf` p.91)
+  - 2022 audit: Mayor (to 5/16/22), Director of Parks and Public Property (`undated_financial_2022_Audit_71a61f.pdf` p.89)
+  - 2023 audit: Director of Parks and Public Property (`undated_financial_2023_Audit_61eaa6.pdf` p.87)
+  - 2024 audit: Director of Parks and Public Property (`undated_financial_2024_Audit_1ec713.pdf` p.87)
+  - 2025 audit: Director of Parks and Public Property (`undated_financial_2025_Audit_14b4b2.pdf` p.87)
 - Recorded votes: AYE **8187**, NAY **3**, ABSTAIN **56**, ABSENT **1192** on **487** meeting dates, 2008-01-02 to 2026-10-20.
 - Every NAY vote:
   - 2009-01-20 UNIDENTIFIED 2009-01-20#10: a contract for furnishing and delivering one Tactical Truck be and is hereby awarded to Sirchie Acquisition Company LLC d/b/a Sirchie Finge… [transcript] (`2009-01-20_minutes_Minutes_1da5e7.pdf` p.23)
@@ -231,6 +257,24 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - **Director of Revenue and Finance**, 2016-05-17 to 2020-05-19: "Thomas J. Evans be appointed as Director of Revenue and Finance" (`2016-05-17_resolution_BOC_Resolutions_-_5-17-16_Re-Org_a4bf39.pdf` p.4)
   - **Director of Revenue and Finance**, 2020-05-19 to 2024-05-21: "Thomas J. Evans be appointed as Director of Revenue and Finance" (`2020-05-19_resolution_Resolutions_975d1e.pdf` p.3)
   - **Director of Revenue and Finance**, 2024-05-21 to present: "Thomas J. Evans be appointed as Director of Revenue and Finance" (`2024-05-21_minutes_BOC_Reorg_Resolutions_-_5-21-24_978b4f.pdf` p.2)
+- As the Township's annual audits list them (schedule "Officials in Office and Surety Bonds", verbatim):
+  - 2009 audit: Director of Revenue and Finance (`undated_financial_2009_Audit_b42859.pdf` p.72)
+  - 2010 audit: Director of Revenue and Finance (`undated_financial_2010_Audit_6721c1.pdf` p.73)
+  - 2011 audit: Director of Revenue and Finance (`undated_financial_2011_Audit_dae8db.pdf` p.70)
+  - 2012 audit: Director of Revenue and Finance; Acting Director of Public Affairs (from 01131112 to 05/08/12) (`undated_financial_2012_Audit_c5f3f8.pdf` p.69)
+  - 2013 audit: Director of Revenue and Finance (`undated_financial_2013_Audit_daea24.pdf` p.70)
+  - 2014 audit: Director of Revenue and Finance (`undated_financial_2014_Audit_63f5a5.pdf` p.70)
+  - 2015 audit: Director of Revenue and Finance (`undated_financial_2015_Audit_1d28e2.pdf` p.79)
+  - 2016 audit: Director of Revenue and Finance (`undated_financial_2016_Audit_7c8325.pdf` p.80)
+  - 2017 audit: Director of Revenue and Finance (`undated_financial_2017_Audit_c752aa.pdf` p.81)
+  - 2018 audit: Director of Revenue and Finance (`undated_financial_2018_Audit_529168.pdf` p.85)
+  - 2019 audit: Director of Revenue and Finance (`undated_financial_2019_Audit_3c852e.pdf` p.88)
+  - 2020 audit: Director of Revenue and Finance (`undated_financial_2020_Audit_8f0547.pdf` p.90)
+  - 2021 audit: Director of Revenue and Finance (`undated_financial_2021_Audit_5d461b.pdf` p.91)
+  - 2022 audit: Director of Revenue and Finance (`undated_financial_2022_Audit_71a61f.pdf` p.89)
+  - 2023 audit: Director of Revenue and Finance (`undated_financial_2023_Audit_61eaa6.pdf` p.87)
+  - 2024 audit: Director of Revenue and Finance (`undated_financial_2024_Audit_1ec713.pdf` p.87)
+  - 2025 audit: Director of Revenue and Finance (`undated_financial_2025_Audit_14b4b2.pdf` p.87)
 - Recorded votes: AYE **8627**, NAY **4**, ABSTAIN **14**, ABSENT **942** on **492** meeting dates, 2008-01-02 to 2026-10-20.
 - Every NAY vote:
   - 2009-12-01 RES 302-09: Award Contract Non-Fair & Open Contract/Consulting Services/The Rodgers Group, LLC, P.O. Box 831, Island Heights, NJ 08732/Not to Exceed $3… [minutes_summary] (`2009-12-01_minutes_Minutes_d72225.pdf` p.3)
@@ -285,6 +329,24 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - **Director of Public Works**, 2020-05-19 to 2024-05-21: "Joseph P. Scarpelli be appointed as Director of Public Works" (`2020-05-19_resolution_Resolutions_975d1e.pdf` p.5)
   - **Mayor**, 2022-05-17 to 2024-05-21: "Joseph P. Scarpelli be appointed as Mayor of the Township of Nutley, serving for two (2) years out of the four-(4) year term, from May 17, 2022 through May 21, 2024" (`2022-05-17_resolution_BOC_Resolutions_-_5-17-22_a7f342.pdf` p.1)
   - **Director of Public Works**, 2024-05-21 to present: "Joseph P. Scarpelli be appointed as Director of Public Works" (`2024-05-21_minutes_BOC_Reorg_Resolutions_-_5-21-24_978b4f.pdf` p.4)
+- As the Township's annual audits list them (schedule "Officials in Office and Surety Bonds", verbatim):
+  - 2009 audit: Director of Public Works (`undated_financial_2009_Audit_b42859.pdf` p.72)
+  - 2010 audit: Director of Public Works (`undated_financial_2010_Audit_6721c1.pdf` p.73)
+  - 2011 audit: Director of Public Works (`undated_financial_2011_Audit_dae8db.pdf` p.70)
+  - 2012 audit: Director of Public Works (`undated_financial_2012_Audit_c5f3f8.pdf` p.69)
+  - 2013 audit: Director of Public Works (`undated_financial_2013_Audit_daea24.pdf` p.70)
+  - 2014 audit: Director of Public Works (`undated_financial_2014_Audit_63f5a5.pdf` p.70)
+  - 2015 audit: Director of Public Works (`undated_financial_2015_Audit_1d28e2.pdf` p.79)
+  - 2016 audit: Director of Public Works (`undated_financial_2016_Audit_7c8325.pdf` p.80)
+  - 2017 audit: Mayor, Director of Public Works (`undated_financial_2017_Audit_c752aa.pdf` p.81)
+  - 2018 audit: Mayor, Director of Public Works (`undated_financial_2018_Audit_529168.pdf` p.85)
+  - 2019 audit: Mayor, Director of Public Works (`undated_financial_2019_Audit_3c852e.pdf` p.88)
+  - 2020 audit: Mayor, Director of Public Works (`undated_financial_2020_Audit_8f0547.pdf` p.90)
+  - 2021 audit: Director of Public Works (`undated_financial_2021_Audit_5d461b.pdf` p.91)
+  - 2022 audit: Mayor (from 5/17/22), Director of Public Works (`undated_financial_2022_Audit_71a61f.pdf` p.89)
+  - 2023 audit: Mayor, Director of Public Works (`undated_financial_2023_Audit_61eaa6.pdf` p.87)
+  - 2024 audit: Director of Public Works (`undated_financial_2024_Audit_1ec713.pdf` p.87)
+  - 2025 audit: Director of Public Works (`undated_financial_2025_Audit_14b4b2.pdf` p.87)
 - Recorded votes: AYE **9187**, NAY **2**, ABSTAIN **13**, ABSENT **183** on **483** meeting dates, 2008-05-20 to 2026-10-20.
 - Every NAY vote:
   - 2019-02-19 ORD 3411: ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 100 METRO URBAN RENEWAL, LLC AND GRANTING… [transcript] (`2019-02-19_minutes_Minutes_cfc2ee.pdf` p.39)
@@ -318,6 +380,24 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - **Director of Public Safety**, 2016-05-17 to 2020-05-19: "Alphonse Petracco be appointed as Director of Public Safety" (`2016-05-17_resolution_BOC_Resolutions_-_5-17-16_Re-Org_a4bf39.pdf` p.5)
   - **Director of Public Safety**, 2020-05-19 to 2024-05-21: "Alphonse Petracco be appointed as Director of Public Safety" (`2020-05-19_resolution_Resolutions_975d1e.pdf` p.4)
   - **Director of Public Safety**, 2024-05-21 to present: "Alphonse Petracco be appointed as Director of Public Safety" (`2024-05-21_minutes_BOC_Reorg_Resolutions_-_5-21-24_978b4f.pdf` p.5)
+- As the Township's annual audits list them (schedule "Officials in Office and Surety Bonds", verbatim):
+  - 2009 audit: Director of Public Safety (`undated_financial_2009_Audit_b42859.pdf` p.72)
+  - 2010 audit: Director of Public Safety (`undated_financial_2010_Audit_6721c1.pdf` p.73)
+  - 2011 audit: Director of Public Safety (`undated_financial_2011_Audit_dae8db.pdf` p.70)
+  - 2012 audit: Mayor (from 05/08112), Director of Public Safety (`undated_financial_2012_Audit_c5f3f8.pdf` p.69)
+  - 2013 audit: Mayor, Director of Public Safety (`undated_financial_2013_Audit_daea24.pdf` p.70)
+  - 2014 audit: Mayor, Director of Public Safety (`undated_financial_2014_Audit_63f5a5.pdf` p.70)
+  - 2015 audit: Mayor, Director of Public Safety (`undated_financial_2015_Audit_1d28e2.pdf` p.79)
+  - 2016 audit: Mayor, Director of Public Safety (`undated_financial_2016_Audit_7c8325.pdf` p.80)
+  - 2017 audit: Director of Public Safety (`undated_financial_2017_Audit_c752aa.pdf` p.81)
+  - 2018 audit: Director of Public Safety (`undated_financial_2018_Audit_529168.pdf` p.85)
+  - 2019 audit: Director of Public Safety (`undated_financial_2019_Audit_3c852e.pdf` p.88)
+  - 2020 audit: Director of Public Safety (`undated_financial_2020_Audit_8f0547.pdf` p.90)
+  - 2021 audit: Director of Public Safety (`undated_financial_2021_Audit_5d461b.pdf` p.91)
+  - 2022 audit: Director of Public Safety (`undated_financial_2022_Audit_71a61f.pdf` p.89)
+  - 2023 audit: Director of Public Safety (`undated_financial_2023_Audit_61eaa6.pdf` p.87)
+  - 2024 audit: Director of Public Safety (`undated_financial_2024_Audit_1ec713.pdf` p.87)
+  - 2025 audit: Director of Public Safety (`undated_financial_2025_Audit_14b4b2.pdf` p.87)
 - Recorded votes: AYE **8176**, NAY **3**, ABSTAIN **29**, ABSENT **979** on **479** meeting dates, 2008-05-20 to 2026-10-20.
 - Every NAY vote:
   - 2013-03-19 ORD 3229: Ordinance 3229 [transcript] (`2013-03-19_minutes_Minutes_6981a6.pdf` p.69)
@@ -363,6 +443,16 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
 - Offices:
   - **Director of Public Affairs**, 2012-05-15 to 2016-05-17: "Steven Rogers be appointed as Director of Public Affairs" (`2012-05-15_minutes_Minutes_02b658.pdf` p.79)
   - **Director of Public Affairs**, 2016-05-17 to 2020-05-19: "Steven L. Rogers be appointed as Director of Public Affairs" (`2016-05-17_resolution_Resolutions_b9493b.pdf` p.2)
+- As the Township's annual audits list them (schedule "Officials in Office and Surety Bonds", verbatim):
+  - 2012 audit: Director of Public Affairs (from 05/08/12) (`undated_financial_2012_Audit_c5f3f8.pdf` p.69)
+  - 2013 audit: Director of Public Affairs (`undated_financial_2013_Audit_daea24.pdf` p.70)
+  - 2014 audit: Director of Public Affairs (`undated_financial_2014_Audit_63f5a5.pdf` p.70)
+  - 2015 audit: Director of Public Affairs (`undated_financial_2015_Audit_1d28e2.pdf` p.79)
+  - 2016 audit: Director of Public Affairs (`undated_financial_2016_Audit_7c8325.pdf` p.80)
+  - 2017 audit: Director of Public Affairs (`undated_financial_2017_Audit_c752aa.pdf` p.81)
+  - 2018 audit: Director of Public Affairs (`undated_financial_2018_Audit_529168.pdf` p.85)
+  - 2019 audit: Director of Public Affairs (`undated_financial_2019_Audit_3c852e.pdf` p.88)
+  - 2020 audit: Director of Public Affairs (`undated_financial_2020_Audit_8f0547.pdf` p.90)
 - Recorded votes: AYE **3409**, NAY **1**, ABSTAIN **30**, ABSENT **680** on **222** meeting dates, 2012-05-15 to 2020-05-05.
 - Every NAY vote:
   - 2017-06-20 RES 140-17: Renewal of Liquor Licenses / 2017-2018 Licensing Term [transcript] (`2017-06-20_minutes_Minutes_ba32e9.pdf` p.43)
@@ -408,6 +498,12 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - **Director of Public Affairs**, 2020-05-19 to 2024-05-21: "John V. Kelly, III be appointed as Director of Public Affairs" (`2020-05-19_resolution_Resolutions_975d1e.pdf` p.2)
   - **Director of Public Affairs**, 2024-05-21 to present: "John V. Kelly, III be appointed as Director of Public Affairs" (`2024-05-21_minutes_BOC_Reorg_Resolutions_-_5-21-24_978b4f.pdf` p.6)
   - **Mayor**, 2024-05-21 to present: "John V. Kelly, III be appointed as Mayor of the Township of Nutley" (`2024-05-21_minutes_BOC_Reorg_Resolutions_-_5-21-24_978b4f.pdf` p.1)
+- As the Township's annual audits list them (schedule "Officials in Office and Surety Bonds", verbatim):
+  - 2021 audit: Director of Public Affairs (`undated_financial_2021_Audit_5d461b.pdf` p.91)
+  - 2022 audit: Director of Public Affairs (`undated_financial_2022_Audit_71a61f.pdf` p.89)
+  - 2023 audit: Director of Public Affairs (`undated_financial_2023_Audit_61eaa6.pdf` p.87)
+  - 2024 audit: Mayor, Director of Public Affairs (`undated_financial_2024_Audit_1ec713.pdf` p.87)
+  - 2025 audit: Mayor, Director of Public Affairs (`undated_financial_2025_Audit_14b4b2.pdf` p.87)
 - Recorded votes: AYE **2785**, NAY **1**, ABSTAIN **20**, ABSENT **210** on **150** meeting dates, 2020-05-19 to 2026-10-20.
 - Every NAY vote:
   - 2026-09-15 RES 254-26: Municipal and State support for timely regulation of Artificial Intelligence Technology to protect public health, safety, and welfare [certified_grid] (`2026-09-15_resolution_BOC_Resolutions_-_9-15-26_db4d6b.pdf` p.25)
@@ -477,6 +573,188 @@ Under the commission form (N.J.S.A. 40:72-6, quoted in section 10) the Board cho
 | Director of Revenue and Finance | Thomas J. Evans | 2016-05-17 | 2020-05-19 | "Thomas J. Evans be appointed as Director of Revenue and Finance" | `2016-05-17_resolution_BOC_Resolutions_-_5-17-16_Re-Org_a4bf39.pdf` p.4 |
 | Director of Revenue and Finance | Thomas J. Evans | 2020-05-19 | 2024-05-21 | "Thomas J. Evans be appointed as Director of Revenue and Finance" | `2020-05-19_resolution_Resolutions_975d1e.pdf` p.3 |
 | Director of Revenue and Finance | Thomas J. Evans | 2024-05-21 | present | "Thomas J. Evans be appointed as Director of Revenue and Finance" | `2024-05-21_minutes_BOC_Reorg_Resolutions_-_5-21-24_978b4f.pdf` p.2 |
+
+### 3.1 The same offices as the Township's annual audits record them (2009–2025)
+
+Each annual audit has a schedule, "Officials in Office and Surety Bonds", naming the commissioners with their titles and the dates of any change during the year. It is the auditor's record, not the Board's, and it covers years whose minutes are not online. Titles are verbatim, so scanned audits keep their OCR errors (for example "05/08112" for 05/08/12). Where a schedule dates a change it can differ from the Board's records above: the 2012 schedule dates the change of Mayor to 05/08/12, the day of the election, while the Board reorganized on 2012-05-15; the 2011 schedule ends Mayor Cocchiola's term on 12/30/11, the 2012 schedule and the minutes on 01/31/12. Years in which a schedule leaves out an office-holder are listed in section 8.6.
+
+| Audit year | Name | Title (verbatim) | Source |
+|---|---|---|---|
+| 2009 | Joanne Cocchiola | Mayor; Director of Public Affairs | `undated_financial_2009_Audit_b42859.pdf` p.72 |
+| 2009 | Thomas J. Evans | Director of Revenue and Finance | `undated_financial_2009_Audit_b42859.pdf` p.72 |
+| 2009 | Alphonse Petracco | Director of Public Safety | `undated_financial_2009_Audit_b42859.pdf` p.72 |
+| 2009 | Joseph P. Scarpelli | Director of Public Works | `undated_financial_2009_Audit_b42859.pdf` p.72 |
+| 2009 | Mauro G. Tucci | Director of Parks and Public Property | `undated_financial_2009_Audit_b42859.pdf` p.72 |
+| 2010 | Joanne Cocchiola | Mayor; Director of Public Affairs | `undated_financial_2010_Audit_6721c1.pdf` p.73 |
+| 2010 | Thomas J. Evans | Director of Revenue and Finance | `undated_financial_2010_Audit_6721c1.pdf` p.73 |
+| 2010 | Alphonse Petracco | Director of Public Safety | `undated_financial_2010_Audit_6721c1.pdf` p.73 |
+| 2010 | Joseph P. Scarpelli | Director of Public Works | `undated_financial_2010_Audit_6721c1.pdf` p.73 |
+| 2010 | Mauro G. Tucci | Director of Parks and Public Property | `undated_financial_2010_Audit_6721c1.pdf` p.73 |
+| 2011 | Joanne Cocchiola | Mayor; Director of Public Affairs (to 12/30/11) | `undated_financial_2011_Audit_dae8db.pdf` p.70 |
+| 2011 | Thomas J. Evans | Director of Revenue and Finance | `undated_financial_2011_Audit_dae8db.pdf` p.70 |
+| 2011 | Alphonse Petracco | Director of Public Safety | `undated_financial_2011_Audit_dae8db.pdf` p.70 |
+| 2011 | Joseph P. Scarpelli | Director of Public Works | `undated_financial_2011_Audit_dae8db.pdf` p.70 |
+| 2011 | Mauro G. Tucci | Director of Parks and Public Property | `undated_financial_2011_Audit_dae8db.pdf` p.70 |
+| 2012 | Alphonse Petracco | Mayor (from 05/08112), Director of Public Safety | `undated_financial_2012_Audit_c5f3f8.pdf` p.69 |
+| 2012 | Mauro G. Tucci | Mayor (from 01131112 to 05/08/12), Director of Parks and Public Property | `undated_financial_2012_Audit_c5f3f8.pdf` p.69 |
+| 2012 | Joanne Cocchiola | Mayor and Director of Public Affairs (to 01131112) | `undated_financial_2012_Audit_c5f3f8.pdf` p.69 |
+| 2012 | Thomas J. Evans | Director of Revenue and Finance; Acting Director of Public Affairs (from 01131112 to 05/08/12) | `undated_financial_2012_Audit_c5f3f8.pdf` p.69 |
+| 2012 | Steven L. Rogers | Director of Public Affairs (from 05/08/12) | `undated_financial_2012_Audit_c5f3f8.pdf` p.69 |
+| 2012 | Joseph P. Scarpelli | Director of Public Works | `undated_financial_2012_Audit_c5f3f8.pdf` p.69 |
+| 2013 | Alphonse Petracco | Mayor, Director of Public Safety | `undated_financial_2013_Audit_daea24.pdf` p.70 |
+| 2013 | Thomas J. Evans | Director of Revenue and Finance | `undated_financial_2013_Audit_daea24.pdf` p.70 |
+| 2013 | Steven L. Rogers | Director of Public Affairs | `undated_financial_2013_Audit_daea24.pdf` p.70 |
+| 2013 | Joseph P. Scarpelli | Director of Public Works | `undated_financial_2013_Audit_daea24.pdf` p.70 |
+| 2013 | Mauro G. Tucci | Director of Parks and Public Property | `undated_financial_2013_Audit_daea24.pdf` p.70 |
+| 2014 | Alphonse Petracco | Mayor, Director of Public Safety | `undated_financial_2014_Audit_63f5a5.pdf` p.70 |
+| 2014 | Thomas J. Evans | Director of Revenue and Finance | `undated_financial_2014_Audit_63f5a5.pdf` p.70 |
+| 2014 | Steven L. Rogers | Director of Public Affairs | `undated_financial_2014_Audit_63f5a5.pdf` p.70 |
+| 2014 | Joseph P. Scarpelli | Director of Public Works | `undated_financial_2014_Audit_63f5a5.pdf` p.70 |
+| 2014 | Mauro G. Tucci | Director of Parks and Public Property | `undated_financial_2014_Audit_63f5a5.pdf` p.70 |
+| 2015 | Alphonse Petracco | Mayor, Director of Public Safety | `undated_financial_2015_Audit_1d28e2.pdf` p.79 |
+| 2015 | Thomas J. Evans | Director of Revenue and Finance | `undated_financial_2015_Audit_1d28e2.pdf` p.79 |
+| 2015 | Steven L. Rogers | Director of Public Affairs | `undated_financial_2015_Audit_1d28e2.pdf` p.79 |
+| 2015 | Dr. Joseph P. Scarpelli | Director of Public Works | `undated_financial_2015_Audit_1d28e2.pdf` p.79 |
+| 2015 | Mauro G. Tucci | Director of Parks and Public Property | `undated_financial_2015_Audit_1d28e2.pdf` p.79 |
+| 2016 | Alphonse Petracco | Mayor, Director of Public Safety | `undated_financial_2016_Audit_7c8325.pdf` p.80 |
+| 2016 | Thomas J. Evans | Director of Revenue and Finance | `undated_financial_2016_Audit_7c8325.pdf` p.80 |
+| 2016 | Steven L. Rogers | Director of Public Affairs | `undated_financial_2016_Audit_7c8325.pdf` p.80 |
+| 2016 | Dr. Joseph P. Scarpelli | Director of Public Works | `undated_financial_2016_Audit_7c8325.pdf` p.80 |
+| 2016 | Mauro G. Tucci | Director of Parks and Public Property | `undated_financial_2016_Audit_7c8325.pdf` p.80 |
+| 2017 | Dr. Joseph P. Scarpelli | Mayor, Director of Public Works | `undated_financial_2017_Audit_c752aa.pdf` p.81 |
+| 2017 | Thomas J. Evans | Director of Revenue and Finance | `undated_financial_2017_Audit_c752aa.pdf` p.81 |
+| 2017 | Steven L. Rogers | Director of Public Affairs | `undated_financial_2017_Audit_c752aa.pdf` p.81 |
+| 2017 | Alphonse Petracco | Director of Public Safety | `undated_financial_2017_Audit_c752aa.pdf` p.81 |
+| 2017 | Mauro G. Tucci | Director of Parks and Public Property | `undated_financial_2017_Audit_c752aa.pdf` p.81 |
+| 2018 | Dr. Joseph P. Scarpelli | Mayor, Director of Public Works | `undated_financial_2018_Audit_529168.pdf` p.85 |
+| 2018 | Thomas J. Evans | Director of Revenue and Finance | `undated_financial_2018_Audit_529168.pdf` p.85 |
+| 2018 | Steven L. Rogers | Director of Public Affairs | `undated_financial_2018_Audit_529168.pdf` p.85 |
+| 2018 | Alphonse Petracco | Director of Public Safety | `undated_financial_2018_Audit_529168.pdf` p.85 |
+| 2018 | Mauro G. Tucci | Director of Parks and Public Property | `undated_financial_2018_Audit_529168.pdf` p.85 |
+| 2019 | Dr. Joseph P. Scarpelli | Mayor, Director of Public Works | `undated_financial_2019_Audit_3c852e.pdf` p.88 |
+| 2019 | Thomas J. Evans | Director of Revenue and Finance | `undated_financial_2019_Audit_3c852e.pdf` p.88 |
+| 2019 | Steven L. Rogers | Director of Public Affairs | `undated_financial_2019_Audit_3c852e.pdf` p.88 |
+| 2019 | Alphonse Petracco | Director of Public Safety | `undated_financial_2019_Audit_3c852e.pdf` p.88 |
+| 2019 | Mauro G. Tucci | Director of Parks and Public Property | `undated_financial_2019_Audit_3c852e.pdf` p.88 |
+| 2020 | Dr. Joseph P. Scarpelli | Mayor, Director of Public Works | `undated_financial_2020_Audit_8f0547.pdf` p.90 |
+| 2020 | Thomas J. Evans | Director of Revenue and Finance | `undated_financial_2020_Audit_8f0547.pdf` p.90 |
+| 2020 | Steven L. Rogers | Director of Public Affairs | `undated_financial_2020_Audit_8f0547.pdf` p.90 |
+| 2020 | Alphonse Petracco | Director of Public Safety | `undated_financial_2020_Audit_8f0547.pdf` p.90 |
+| 2020 | Mauro G. Tucci | Director of Parks and Public Property | `undated_financial_2020_Audit_8f0547.pdf` p.90 |
+| 2021 | Mauro G. Tucci | Mayor, Director of Parks and Public Property | `undated_financial_2021_Audit_5d461b.pdf` p.91 |
+| 2021 | Thomas J. Evans | Director of Revenue and Finance | `undated_financial_2021_Audit_5d461b.pdf` p.91 |
+| 2021 | John V. Kelly, III | Director of Public Affairs | `undated_financial_2021_Audit_5d461b.pdf` p.91 |
+| 2021 | Alphonse Petracco | Director of Public Safety | `undated_financial_2021_Audit_5d461b.pdf` p.91 |
+| 2021 | Dr. Joseph P. Scarpelli | Director of Public Works | `undated_financial_2021_Audit_5d461b.pdf` p.91 |
+| 2022 | Dr. Joseph P. Scarpelli | Mayor (from 5/17/22), Director of Public Works | `undated_financial_2022_Audit_71a61f.pdf` p.89 |
+| 2022 | Mauro G. Tucci | Mayor (to 5/16/22), Director of Parks and Public Property | `undated_financial_2022_Audit_71a61f.pdf` p.89 |
+| 2022 | Thomas J. Evans | Director of Revenue and Finance | `undated_financial_2022_Audit_71a61f.pdf` p.89 |
+| 2022 | John V. Kelly, III | Director of Public Affairs | `undated_financial_2022_Audit_71a61f.pdf` p.89 |
+| 2022 | Alphonse Petracco | Director of Public Safety | `undated_financial_2022_Audit_71a61f.pdf` p.89 |
+| 2023 | Dr. Joseph P. Scarpelli | Mayor, Director of Public Works | `undated_financial_2023_Audit_61eaa6.pdf` p.87 |
+| 2023 | Thomas J. Evans | Director of Revenue and Finance | `undated_financial_2023_Audit_61eaa6.pdf` p.87 |
+| 2023 | John V. Kelly, III | Director of Public Affairs | `undated_financial_2023_Audit_61eaa6.pdf` p.87 |
+| 2023 | Alphonse Petracco | Director of Public Safety | `undated_financial_2023_Audit_61eaa6.pdf` p.87 |
+| 2023 | Mauro G. Tucci | Director of Parks and Public Property | `undated_financial_2023_Audit_61eaa6.pdf` p.87 |
+| 2024 | John V. Kelly, III | Mayor, Director of Public Affairs | `undated_financial_2024_Audit_1ec713.pdf` p.87 |
+| 2024 | Thomas J. Evans | Director of Revenue and Finance | `undated_financial_2024_Audit_1ec713.pdf` p.87 |
+| 2024 | Alphonse Petracco | Director of Public Safety | `undated_financial_2024_Audit_1ec713.pdf` p.87 |
+| 2024 | Dr. Joseph P. Scarpelli | Director of Public Works | `undated_financial_2024_Audit_1ec713.pdf` p.87 |
+| 2024 | Mauro G. Tucci | Director of Parks and Public Property | `undated_financial_2024_Audit_1ec713.pdf` p.87 |
+| 2025 | John V. Kelly, III | Mayor, Director of Public Affairs | `undated_financial_2025_Audit_14b4b2.pdf` p.87 |
+| 2025 | Thomas J. Evans | Director of Revenue and Finance | `undated_financial_2025_Audit_14b4b2.pdf` p.87 |
+| 2025 | Alphonse Petracco | Director of Public Safety | `undated_financial_2025_Audit_14b4b2.pdf` p.87 |
+| 2025 | Dr. Joseph P. Scarpelli | Director of Public Works | `undated_financial_2025_Audit_14b4b2.pdf` p.87 |
+| 2025 | Mauro G. Tucci | Director of Parks and Public Property | `undated_financial_2025_Audit_14b4b2.pdf` p.87 |
+
+
+The Township's appointed officers in the same schedules (clerk, chief financial officer, attorney, magistrate, administrator; full list in `audit_officers.csv`):
+
+| Audit year | Name | Title (verbatim) | Source |
+|---|---|---|---|
+| 2009 | Evelyn Rosario-Garcia | Township Clerk | `undated_financial_2009_Audit_b42859.pdf` p.72 |
+| 2009 | Rosemary Costa | Chief Financial Officer | `undated_financial_2009_Audit_b42859.pdf` p.72 |
+| 2009 | Michael Viola | Magistrate | `undated_financial_2009_Audit_b42859.pdf` p.72 |
+| 2009 | Kevin Harkins | Township Attorney | `undated_financial_2009_Audit_b42859.pdf` p.72 |
+| 2009 | Alan Genitempo | Assistant Township Attorney There is a Public Employee Dishonesty Bond with the Suburban Essex Municipal Joint Insuranc… | `undated_financial_2009_Audit_b42859.pdf` p.72 |
+| 2010 | Evelyn Rosario | Township Clerk | `undated_financial_2010_Audit_6721c1.pdf` p.73 |
+| 2010 | Rosemary Costa | Chief Financial Officer | `undated_financial_2010_Audit_6721c1.pdf` p.73 |
+| 2010 | Michael Viola | Magistrate | `undated_financial_2010_Audit_6721c1.pdf` p.73 |
+| 2010 | Kevin Harkins | Township Attorney | `undated_financial_2010_Audit_6721c1.pdf` p.73 |
+| 2010 | Alan Genitempo | Assistant Township Attorney | `undated_financial_2010_Audit_6721c1.pdf` p.73 |
+| 2011 | Evelyn Rosario | Township Clerk | `undated_financial_2011_Audit_dae8db.pdf` p.70 |
+| 2011 | Rosemary Costa | Chief Financial Officer | `undated_financial_2011_Audit_dae8db.pdf` p.70 |
+| 2011 | Joanne Cocchiola | Magistrate (from 12/30/11) | `undated_financial_2011_Audit_dae8db.pdf` p.70 |
+| 2011 | Michael Viola | Magistrate (to 11128/11) | `undated_financial_2011_Audit_dae8db.pdf` p.70 |
+| 2011 | Kevin Harkins | Township Attorney | `undated_financial_2011_Audit_dae8db.pdf` p.70 |
+| 2011 | Alan Genitempo | Assistant Township Attorney | `undated_financial_2011_Audit_dae8db.pdf` p.70 |
+| 2012 | Evelyn Rosario | Township Clerk | `undated_financial_2012_Audit_c5f3f8.pdf` p.69 |
+| 2012 | Rosemary Costa | Chief Financial Officer | `undated_financial_2012_Audit_c5f3f8.pdf` p.69 |
+| 2012 | Joanne Cocchiola | Magistrate (from 01131/12) | `undated_financial_2012_Audit_c5f3f8.pdf` p.69 |
+| 2012 | Kevin Harkins | Township Attorney | `undated_financial_2012_Audit_c5f3f8.pdf` p.69 |
+| 2012 | Alan Genitempo | Assistant Township Attorney | `undated_financial_2012_Audit_c5f3f8.pdf` p.69 |
+| 2013 | Evelyn Rosario | Township Clerk | `undated_financial_2013_Audit_daea24.pdf` p.70 |
+| 2013 | Rosemary Costa | Chief Financial Officer; Tax Collector (from 07/01ll3) | `undated_financial_2013_Audit_daea24.pdf` p.70 |
+| 2013 | Joanne Cocchiola | Magistrate | `undated_financial_2013_Audit_daea24.pdf` p.70 |
+| 2013 | Kevin Harkins | Township Attorney | `undated_financial_2013_Audit_daea24.pdf` p.70 |
+| 2013 | Alan Genitempo | Assistant Township Attorney | `undated_financial_2013_Audit_daea24.pdf` p.70 |
+| 2014 | Eleni Pettas | Township Clerk (frorn October 2014) | `undated_financial_2014_Audit_63f5a5.pdf` p.70 |
+| 2014 | Evelyn Rosario | Townslrip Clerk (through September 2014) | `undated_financial_2014_Audit_63f5a5.pdf` p.70 |
+| 2014 | Rosemary Costa | Chief Financial Officer; Tax Collector | `undated_financial_2014_Audit_63f5a5.pdf` p.70 |
+| 2014 | Joanne Cocchiola | Magistrate | `undated_financial_2014_Audit_63f5a5.pdf` p.70 |
+| 2014 | Alan Genitempo | Township Attorney | `undated_financial_2014_Audit_63f5a5.pdf` p.70 |
+| 2015 | EleniPettas | Township Clerk | `undated_financial_2015_Audit_1d28e2.pdf` p.79 |
+| 2015 | Rosemary Costa | Chief Financial Officer; Tax Collector | `undated_financial_2015_Audit_1d28e2.pdf` p.79 |
+| 2015 | Joanne Cocchiola | Magistrate | `undated_financial_2015_Audit_1d28e2.pdf` p.79 |
+| 2015 | Patricia Conroy | M unicipal Couft Administrator | `undated_financial_2015_Audit_1d28e2.pdf` p.79 |
+| 2015 | Alan Genitempo | Township Attorney | `undated_financial_2015_Audit_1d28e2.pdf` p.79 |
+| 2016 | Eleni Pettas | Township Clerk | `undated_financial_2016_Audit_7c8325.pdf` p.80 |
+| 2016 | Rosemary Costa | Chief Financial Officer; Tax Collector | `undated_financial_2016_Audit_7c8325.pdf` p.80 |
+| 2016 | Joanne Cocchiola | Magistrate | `undated_financial_2016_Audit_7c8325.pdf` p.80 |
+| 2016 | Alan Genitempo | Township Attorney | `undated_financial_2016_Audit_7c8325.pdf` p.80 |
+| 2017 | Eleni Pettas | Township Clerk | `undated_financial_2017_Audit_c752aa.pdf` p.81 |
+| 2017 | Rosemary Costa | Chief Financial Officer; Tax Collector | `undated_financial_2017_Audit_c752aa.pdf` p.81 |
+| 2017 | Joanne Cocchiola | Magistrate | `undated_financial_2017_Audit_c752aa.pdf` p.81 |
+| 2017 | Alan Genitempo | Township Attorney | `undated_financial_2017_Audit_c752aa.pdf` p.81 |
+| 2018 | Eleni Pettas | Township Clerk | `undated_financial_2018_Audit_529168.pdf` p.85 |
+| 2018 | Rosemary Costa | Chief Financial Officer; Tax Collector | `undated_financial_2018_Audit_529168.pdf` p.85 |
+| 2018 | Joanne Cocchiola | Magistrate | `undated_financial_2018_Audit_529168.pdf` p.85 |
+| 2018 | Alan Genitempo | Township Attorney | `undated_financial_2018_Audit_529168.pdf` p.85 |
+| 2019 | Eleni Pettas | Township Clerk | `undated_financial_2019_Audit_3c852e.pdf` p.88 |
+| 2019 | Rosemary Costa | Chief Financial Officer; Tax Collector | `undated_financial_2019_Audit_3c852e.pdf` p.88 |
+| 2019 | Joanne Cocchiola | Magistrate | `undated_financial_2019_Audit_3c852e.pdf` p.88 |
+| 2019 | Alan Genitempo | Township Attorney | `undated_financial_2019_Audit_3c852e.pdf` p.88 |
+| 2020 | Eleni Pettas | Township Clerk | `undated_financial_2020_Audit_8f0547.pdf` p.90 |
+| 2020 | Rosemary Costa | Chief Financial Officer; Tax Collector | `undated_financial_2020_Audit_8f0547.pdf` p.90 |
+| 2020 | Joanne Cocchiola | Magistrate | `undated_financial_2020_Audit_8f0547.pdf` p.90 |
+| 2020 | Alan Genitempo | Township Attorney | `undated_financial_2020_Audit_8f0547.pdf` p.90 |
+| 2021 | Eleni Pettas | Township Clerk | `undated_financial_2021_Audit_5d461b.pdf` p.91 |
+| 2021 | Rosemary Costa | Chief Financial Officer; Tax Collector | `undated_financial_2021_Audit_5d461b.pdf` p.91 |
+| 2021 | Joanne Cocchiola | Magistrate | `undated_financial_2021_Audit_5d461b.pdf` p.91 |
+| 2021 | Alan Genitempo | Township Attorney | `undated_financial_2021_Audit_5d461b.pdf` p.91 |
+| 2022 | Eleni Pettas | Township Clerk | `undated_financial_2022_Audit_71a61f.pdf` p.89 |
+| 2022 | John Ditinyak | Chief Financial Officer (from 3/1/22) | `undated_financial_2022_Audit_71a61f.pdf` p.89 |
+| 2022 | Rosemary Costa | Chief Financial Officer; Tax Collector (to 2/28/22) | `undated_financial_2022_Audit_71a61f.pdf` p.89 |
+| 2022 | Alan Genitempo | Magistrate (from 2/15/22) | `undated_financial_2022_Audit_71a61f.pdf` p.89 |
+| 2022 | Joanne Cocchiola | Magistrate (to 1/14/22) | `undated_financial_2022_Audit_71a61f.pdf` p.89 |
+| 2022 | Jonathan Bruno | Township Attorney (from 2/15/22) | `undated_financial_2022_Audit_71a61f.pdf` p.89 |
+| 2022 | Alan Genitempo | Township Attorney (to 2/14/22) | `undated_financial_2022_Audit_71a61f.pdf` p.89 |
+| 2023 | Eleni Pettas | Township Clerk | `undated_financial_2023_Audit_61eaa6.pdf` p.87 |
+| 2023 | Stephanie Santana | Chief Financial Officer (from 4/5/2024) | `undated_financial_2023_Audit_61eaa6.pdf` p.87 |
+| 2023 | Heather McNamara | Chief Financial Officer (from 1/23/24 to 4/5/2024) | `undated_financial_2023_Audit_61eaa6.pdf` p.87 |
+| 2023 | John Ditinyak | Chief Financial Officer (to 1/2/24) | `undated_financial_2023_Audit_61eaa6.pdf` p.87 |
+| 2023 | Alan Genitempo | Magistrate | `undated_financial_2023_Audit_61eaa6.pdf` p.87 |
+| 2023 | Jonathan Bruno | Township Attorney | `undated_financial_2023_Audit_61eaa6.pdf` p.87 |
+| 2024 | Eleni Pettas | Township Clerk | `undated_financial_2024_Audit_1ec713.pdf` p.87 |
+| 2024 | Stephanie Santana | Chief Financial Officer (from 4/5/2024) | `undated_financial_2024_Audit_1ec713.pdf` p.87 |
+| 2024 | Heather McNamara | Chief Financial Officer (from 1/23/24 to 4/5/2024) | `undated_financial_2024_Audit_1ec713.pdf` p.87 |
+| 2024 | John Ditinyak | Chief Financial Officer (to 1/2/24) | `undated_financial_2024_Audit_1ec713.pdf` p.87 |
+| 2024 | Alan Genitempo | Magistrate | `undated_financial_2024_Audit_1ec713.pdf` p.87 |
+| 2024 | Jonathan Bruno | Township Attorney | `undated_financial_2024_Audit_1ec713.pdf` p.87 |
+| 2025 | Eleni Pettas | Township Clerk | `undated_financial_2025_Audit_14b4b2.pdf` p.87 |
+| 2025 | Stephanie Santana | Chief Financial Officer | `undated_financial_2025_Audit_14b4b2.pdf` p.87 |
+| 2025 | Alan Genitempo | Magistrate | `undated_financial_2025_Audit_14b4b2.pdf` p.87 |
+| 2025 | Jonathan Bruno | Township Attorney | `undated_financial_2025_Audit_14b4b2.pdf` p.87 |
 
 
 ## 4. How the Board votes
@@ -699,32 +977,32 @@ Meeting dates with a recorded motion or resolution to go into closed session: **
 
 ### 6.6 Bill-list payments
 
-**254** bill lists (2016-01-05 to 2026-12-01), **54,006** payment lines. 219 lists add up exactly to their printed total; 30 do not (mostly 2016 scans) and 5 print no total, so sums that use them are marked. Every line, with its file and page, is in `reports/payments.csv`.
+**258** bill lists (2016-01-05 to 2026-12-01), **54,742** payment lines. 223 lists add up exactly to their printed total; 30 do not (mostly 2016 scans) and 5 print no total, so sums that use them are marked. Every line, with its file and page, is in `reports/payments.csv`.
 
 Largest payees by total (school and county taxes, health benefits, pensions and bond payments are money the Township passes on, not purchases). One payee printed several ways ('CEDE & CO', 'CEDE & COMPANY') is combined when the names differ only in punctuation and words such as OF, ACCT, CO, INC, NJ:
 
 | Payee (most frequent spelling) | Spellings | Lines | Total ($) | First list | Last list |
 |---|---|---|---|---|---|
-| TREASURER OF SCHOOL MONEY ACCT | 3 | 240 | 628,471,361.00 | 2016-01-05 | 2026-12-01 |
-| COUNTY OF ESSEX, NEW JERSEY | 4 | 71 | 211,160,896.46 | 2016-02-02 | 2026-12-01 |
-| CEDE & COMPANY | 2 | 60 | 59,428,392.70 | 2016-03-01 | 2026-04-07 |
-| NJSH BP-ACTIVE | 1 | 123 | 57,421,831.56 | 2016-01-05 | 2026-12-01 |
+| TREASURER OF SCHOOL MONEY ACCT | 3 | 244 | 639,099,705.00 | 2016-01-05 | 2026-12-01 |
+| COUNTY OF ESSEX, NEW JERSEY | 4 | 73 | 216,071,415.36 | 2016-02-02 | 2026-12-01 |
+| CEDE & COMPANY | 2 | 61 | 59,448,955.20 | 2016-03-01 | 2026-04-07 |
+| NJSH BP-ACTIVE | 1 | 125 | 58,191,663.43 | 2016-01-05 | 2026-12-01 |
 | POLICE & FIRE RETIRE SYSTEM | 1 | 14 | 32,812,886.61 | 2018-06-19 | 2026-04-21 |
-| PASSAIC VALLEY SEWERAGE COMM | 1 | 41 | 31,636,999.26 | 2018-04-17 | 2026-10-20 |
-| NJSHBP - RETIREE | 1 | 119 | 26,055,220.59 | 2016-01-05 | 2026-12-01 |
+| PASSAIC VALLEY SEWERAGE COMM | 1 | 43 | 32,541,844.72 | 2018-04-17 | 2026-10-20 |
+| NJSHBP - RETIREE | 1 | 121 | 26,331,614.21 | 2016-01-05 | 2026-12-01 |
 | TREASURER SCHOOL | 2 | 8 | 18,827,420.00 | 2016-06-21 | 2017-12-05 |
-| NUTLEY FREE PUBLIC LIBRARY | 1 | 38 | 15,567,149.56 | 2016-05-03 | 2026-12-01 |
-| F.BASSO,JR.RUBBISH REMOVAL INC | 2 | 207 | 11,958,021.84 | 2018-03-06 | 2026-12-01 |
+| NUTLEY FREE PUBLIC LIBRARY | 1 | 39 | 15,972,091.31 | 2016-05-03 | 2026-12-01 |
+| F.BASSO,JR.RUBBISH REMOVAL INC | 2 | 211 | 12,148,263.50 | 2018-03-06 | 2026-12-01 |
 | PUBLIC EMPLOYEES RET. SYSTEM | 1 | 17 | 11,575,473.18 | 2018-03-06 | 2026-04-21 |
-| T/N PAYROLL AGENCY ACCOUNT | 7 | 535 | 10,146,387.71 | 2016-01-19 | 2026-12-01 |
+| T/N PAYROLL AGENCY ACCOUNT | 7 | 545 | 10,290,573.42 | 2016-01-19 | 2026-12-01 |
 | NORTH JERSEY DIST. WATER SUPP | 1 | 30 | 9,296,584.50 | 2018-06-19 | 2026-06-16 |
 | 777 NUTLEY, LLC | 1 | 13 | 9,046,750.00 | 2025-01-21 | 2026-12-01 |
 | SUBURBAN METRO JIF | 1 | 19 | 8,974,556.64 | 2021-04-20 | 2026-07-07 |
-| PASSAIC VALLEY WATER COM M | 2 | 235 | 8,467,835.22 | 2016-02-02 | 2026-11-05 |
-| ESSEX CTY. UTIL.AUTH.RESOURCE | 1 | 75 | 6,592,202.60 | 2018-02-20 | 2024-08-20 |
+| PASSAIC VALLEY WATER COM M | 2 | 237 | 8,527,286.84 | 2016-02-02 | 2026-11-05 |
+| ESSEX CTY. UTIL.AUTH.RESOURCE | 1 | 77 | 6,775,021.07 | 2018-02-20 | 2024-08-20 |
 | JPMORGAN CHASE BANK | 1 | 1 | 6,032,839.87 | 2021-04-06 | 2021-04-06 |
 | COUNTY OF ESSEX NJ TREASURY | 1 | 1 | 4,763,257.22 | 2016-08-02 | 2016-08-02 |
-| P.S.E.& G. COMPANY | 1 | 1350 | 3,468,344.09 | 2018-02-06 | 2024-08-06 |
+| P.S.E.& G. COMPANY | 1 | 1380 | 3,538,549.63 | 2018-02-06 | 2024-08-06 |
 
 
 Bill items a member voted on separately ("Aye, with the exception of Item ..."), matched to the bill list by P.O. number: **7**. The minutes give no reason for these abstentions; the table states only who, what and where.
@@ -941,6 +1219,112 @@ What this table cannot show: whether the giver is legally the same business enti
 | 2025-10-02 | 110 days before | the giver | TURN OUT UNIFORMS, INC | 200.00 | PETRACCO | RES 11-26 | 2026-01-20 | Award of a contract extension to Turnout Uniforms / Police, Dispatchers and Crossing Guard Uniforms and Equip… | not stated | state law | 292 |
 
 
+### 6.9 The Township's annual audits: what the auditor recommended
+
+Audits on the Township's "Budget and Financial Documents" page: **17** (2009–2025). Each ends with a "Summary of Recommendations"; below is every item, verbatim, with the page. "NONE" means the auditor listed no recommendation that year. A recommendation is the auditor's finding about the Township's books and procedures, not a finding of wrongdoing by any person.
+
+Areas the auditor raised in more than one year (the heading the auditor gave the item):
+
+| Area (auditor's heading) | Audits that list it | Years |
+|---|---|---|
+| Municipal Court | 12 | 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020 |
+| Water Rents | 9 | 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017 |
+| General and Water Utility Capital Funds | 6 | 2012, 2013, 2014, 2015, 2016, 2017 |
+| Other Trust Funds | 6 | 2009, 2010, 2011, 2012, 2013, 2014 |
+| Segregation of Duties | 6 | 2009, 2010, 2011, 2012, 2013, 2015 |
+| General Capital Fund | 4 | 2009, 2010, 2011, 2017 |
+| Finance Department | 2 | 2009, 2010 |
+| Outside Offices | 2 | 2009, 2010 |
+| Payroll Account | 2 | 2011, 2012 |
+
+
+| Audit year | Item | Recommendation (verbatim) | Source |
+|---|---|---|---|
+| 2009 | 1 | Segregation of Duties: a. Consideration be given to providing for a more adequate segregation of duties with respect to the payroll function. | `undated_financial_2009_Audit_b42859.pdf` p.144 |
+| 2009 | 2 | Municipal Court: a. The process of reviewing all assigned but not issued tickets and special complaints over six months old be continued so that they are collected from the respective officers and voided. | `undated_financial_2009_Audit_b42859.pdf` p.144 |
+| 2009 | 3 | Finance Department: a. All interfund balances be liquidated on a timely basis and that every effort be made to limit interfund activity in the future. | `undated_financial_2009_Audit_b42859.pdf` p.144 |
+| 2009 | 4 | Outside Offices: a. In order to strengthen controls over incoming cash receipts, the Board of Health and Police Departments' receipts should be turned over to the cashier's office for deposit within 48 hours. | `undated_financial_2009_Audit_b42859.pdf` p.144 |
+| 2009 | 5 | General Capital Fund: a. The Township determine whether it is feasible to continue to pursue collection of these grants receivable or whether the receivables should be cancelled. b. All improvement authorizations be reviewed for possible cancellation. | `undated_financial_2009_Audit_b42859.pdf` p.144 |
+| 2009 | 6 | Tax Collector: a. In order to strengthen controls over incoming cash receipts, the Tax Office collections be deposited within 48 hours of receipt. | `undated_financial_2009_Audit_b42859.pdf` p.144 |
+| 2009 | 7 | Water Rents: a. A Water Utility Collector be appointed and all water billing adjustments be approved by an employee or official independent of the water rents billing and adjustment process. | `undated_financial_2009_Audit_b42859.pdf` p.144 |
+| 2009 | 8 | Other Trust Funds: a. The billings and collections activity for police special outside duties be fully implemented in accordance with Local Finance Notice 2000-14 and the Township Ordinance be amended to formalize the requirement in accordance with the Local Finance Notice. | `undated_financial_2009_Audit_b42859.pdf` p.144 |
+| 2010 | 1 | Segregation of Duties: a. Consideration be given to providing for a more adequate segregation of duties with respect to the payroll and general ledger functions. | `undated_financial_2010_Audit_6721c1.pdf` p.148 |
+| 2010 | 2 | Municipal Court: a. The process of reviewing all assigned but not issued tickets and special complaints over six months old be continued so that they are collected from the respective officers and voided. b. The Municipal Court regular and bail account checks outstanding in excess of one year and the Municipal Court regular account bank fees from the current and prior years be reviewed for proper… | `undated_financial_2010_Audit_6721c1.pdf` p.148 |
+| 2010 | 3 | Finance Department: a. All interfund balances be liquidated on a timely basis and that every effort be made to limit interfund activity in the future. | `undated_financial_2010_Audit_6721c1.pdf` p.148 |
+| 2010 | 4 | Payroll Agency Account: a. A detailed analysis of the activity in the payroll agency account be prepared on a monthly basis. | `undated_financial_2010_Audit_6721c1.pdf` p.148 |
+| 2010 | 5 | Outside Offices: a. In order to strengthen controls over incoming cash receipts, the Recreation, Board of Health and Police Departments' receipts should be turned over to the cashier's office for deposit within 48 hours. | `undated_financial_2010_Audit_6721c1.pdf` p.148 |
+| 2010 | 6 | General Capital Fund: a. The Township determine whether it is feasible to continue to pursue collection of these grants receivable or whether the receivables should be cancelled. b. All unexpended improvement authorizations be reviewed for possible cancellation. | `undated_financial_2010_Audit_6721c1.pdf` p.148 |
+| 2010 | 7 | Water Rents: a. A Water Utility Collector be appointed and all water billing adjustments be approved by an employee or official independent of the water rents billing and adjustment process. | `undated_financial_2010_Audit_6721c1.pdf` p.148 |
+| 2010 | 8 | Other Trust Funds: a. The billings and collections activity for police special outside duties be fully implemented in accordance with Local Finance Notice 2000-14 and the Township Ordinance be amended to formalize the requirement in accordance with the Local Finance Notice. b. The collections activity for recreation is allocated to the specific general ledger recreation activity accounts for whic… | `undated_financial_2010_Audit_6721c1.pdf` p.148 |
+| 2011 | 1 | Segregation of Duties: a. Consideration be given to providing for a more adequate segregation of duties with respect to the payroll and general ledger functions. | `undated_financial_2011_Audit_dae8db.pdf` p.144 |
+| 2011 | 2 | Municipal Court: a. The process of reviewing all assigned but not issued tickets and special complaints over six months old be continued so that they are collected from the respective officers and voided. b. The Municipal Court regular and bail account checks outstanding in excess of one year and the Municipal Court regular account bank fees from the current and prior years be reviewed for proper… | `undated_financial_2011_Audit_dae8db.pdf` p.144 |
+| 2011 | 3 | Payroll Account: a. A detailed analysis of the activity in the payroll agency account be prepared on a monthly basis. b. Greater care is exercised in the calculation of future retroactive payroll payouts. | `undated_financial_2011_Audit_dae8db.pdf` p.144 |
+| 2011 | 4 | General Capital Fund: a. All unexpended improvement authorizations be reviewed for possible cancellation. | `undated_financial_2011_Audit_dae8db.pdf` p.144 |
+| 2011 | 5 | Water Rents: a. A Water Utility Collector be appointed and all water billing adjustments be approved by an employee or official independent of the water rents billing and adjustment process. | `undated_financial_2011_Audit_dae8db.pdf` p.144 |
+| 2011 | 6 | Other Trust Funds: a. The billings and collections activity for police special outside duties be fully implemented in accordance with Local Finance Notice 2000-14 and the Township Ordinance be amended to formalize the requirement in accordance with the Local Finance Notice. b. The collections activity for recreation be allocated to the specific general ledger recreation activity accounts for whic… | `undated_financial_2011_Audit_dae8db.pdf` p.144 |
+| 2012 | 1 | Segregation of Duties: a. Consideration be given to providing for a more adequate segregation of duties with respect to the payroll and general ledger functions. | `undated_financial_2012_Audit_c5f3f8.pdf` p.146 |
+| 2012 | 2 | Municipal Court: a. The process of reviewing all assigned but not issued tickets and special complaints over six months old be continued so that they are collected from the respective officers and voided. b. The Municipal Court regular and bail account checks outstanding in excess of one year and the Municipal Court regular account bank fees from the current and prior years be reviewed for proper… | `undated_financial_2012_Audit_c5f3f8.pdf` p.146 |
+| 2012 | 3 | Payroll Account: a. A detailed analysis of the activity in the payroll agency account be prepared on a monthly basis. | `undated_financial_2012_Audit_c5f3f8.pdf` p.146 |
+| 2012 | 4 | General and Water Utility Capital Funds: a. All unexpended improvement authorizations be reviewed for possible cancellation. | `undated_financial_2012_Audit_c5f3f8.pdf` p.146 |
+| 2012 | 5 | Water Rents: a. A Water Utility Collector be appointed and all water billing adjustments be approved by an employee or official independent of the water rents billing and adjustment process. | `undated_financial_2012_Audit_c5f3f8.pdf` p.146 |
+| 2012 | 6 | Other Trust Funds: a. The collections activity for recreation be allocated to the specific general ledger recreation activity accounts for which the collection is related. | `undated_financial_2012_Audit_c5f3f8.pdf` p.146 |
+| 2013 | 1 | Segregation of Duties: a. Consideration be given to providing for a more adequate segregation of duties with respect to the payroll and generalledger functions. | `undated_financial_2013_Audit_daea24.pdf` p.148 |
+| 2013 | 2 | Municipal Court: a. The process of reviewing all assigned but not issued tickets and special complaints over six months old be continued so that they are collected from the respective officers and voided. b. The Municipal Court bail account checks outstanding in excess of one year and the Municipal Court regular account bank fees from the current year be reviewed for proper disposition. | `undated_financial_2013_Audit_daea24.pdf` p.148 |
+| 2013 | 3 | General and Water Utility Capital Funds: a. All unexpended improvement authorizations be reviewed for possible cancellation. | `undated_financial_2013_Audit_daea24.pdf` p.148 |
+| 2013 | 4 | Water Rents: a. A Water Utility Collector be appointed and all water billing adjustments be approved by an employee or official independent of the water rents billing and adjustment process. | `undated_financial_2013_Audit_daea24.pdf` p.148 |
+| 2013 | 5 | Other Trust Funds: a. The collections activity for recreation be allocated to the specific general ledger recreation activity accounts for which the collection is related. | `undated_financial_2013_Audit_daea24.pdf` p.148 |
+| 2014 | 1 | Municipal Court: a. The process of reviewing all assigned but not issued tickets and special complaints over six months old be continued so that they are collected from the respective officers and voided. b. The Municipal Court bail account bank fees from the current and prior years be reviewed for proper disposition. | `undated_financial_2014_Audit_63f5a5.pdf` p.149 |
+| 2014 | 2 | General and Water Utility Capital Funds: a. All unexpended improvement authorizations be reviewed for possible cancellation. | `undated_financial_2014_Audit_63f5a5.pdf` p.149 |
+| 2014 | 3 | Water Rents: a. A Water Utility Collector be appointed and all water billing adjustments be approved by an employee or official independent of the water rents billing and adjustment process. | `undated_financial_2014_Audit_63f5a5.pdf` p.149 |
+| 2014 | 4 | Other Trust Funds: a. The collections activity for recreation be allocated to the specific general ledger recreation activity accounts for which the collection is related. 5 Segregation of Duties: a. Consideration be given to providing for a more adequate segregation of duties with respect to the payroll and general ledger functions. 6 Staffing for Adequate Fire and Emergency Response (SAFER) Gra… | `undated_financial_2014_Audit_63f5a5.pdf` p.149 |
+| 2015 | 1 | Municipal Court: a. The process of reviewing all assigned but not issued tickets and special complaints over six months old be continued so that they are collected from the respective officers and voided. | `undated_financial_2015_Audit_1d28e2.pdf` p.156 |
+| 2015 | 2 | General and Water Utility Capital Funds: a. All unexpended improvement authorizations be reviewed for possible cancellation. | `undated_financial_2015_Audit_1d28e2.pdf` p.156 |
+| 2015 | 3 | Water Rents: a. A V/ater Utility Collector be appointed and all water billing adjustments be approved by an employee or official independent of the water rents billing and adjustment process. | `undated_financial_2015_Audit_1d28e2.pdf` p.156 |
+| 2015 | 4 | Segregation of Duties: a. Consideration be given to providing for a more adequate segregation of duties with respect to the payroll and general ledger functions. | `undated_financial_2015_Audit_1d28e2.pdf` p.156 |
+| 2016 | 1 | Municipal Court: a. The process of reviewing all assigned but not issued tickets and special complaints over six months old be continued so that they are collected from the respective ofFtcers and voided. | `undated_financial_2016_Audit_7c8325.pdf` p.156 |
+| 2016 | 2 | General and Water Utility Capital Funds: a. All older unexpended improvement authorizations continue to be reviewed for possible cancellation. | `undated_financial_2016_Audit_7c8325.pdf` p.156 |
+| 2016 | 3 | Water Rents a. A Water Utility Collector be appointed and all water billing adjustrnents be approvedt by an employee or official independent of the water rents billing and adjustment process. | `undated_financial_2016_Audit_7c8325.pdf` p.156 |
+| 2017 | 1 | Municipal Court: a. The process of reviewing all assigned but not issued tickets and special complaints over six months old be continued so that they are collected from the respective officers and voided. b. The monthly bank reconciliations for the regular and bail accounts be prepared in a timely manner, all reconciling items contained therein be reviewed for proper disposition and the old regul… | `undated_financial_2017_Audit_c752aa.pdf` p.158 |
+| 2017 | 2 | General and Water Utility Capital Funds: a. All older unexpended improvement authorizations continue to be reviewed for possible cancellation. | `undated_financial_2017_Audit_c752aa.pdf` p.158 |
+| 2017 | 3 | General Capital Fund: a. The Township determine whether it is feasible to continue to pursue collection of older General Capital Fund grants receivable or whether they should be canceled. | `undated_financial_2017_Audit_c752aa.pdf` p.158 |
+| 2017 | 4 | Water Rents: a. A Water Utility Collector be appointed and all water billing adjustments be approved by an employee or official independent of the water rents billing and adjustment process. | `undated_financial_2017_Audit_c752aa.pdf` p.158 |
+| 2017 | 5 | Other Trust Funds - Police Outside Duty: a. The billings and collections activity for police salaries for special outside duties be made in accordance with Local Finance Notice 2000-14. | `undated_financial_2017_Audit_c752aa.pdf` p.158 |
+| 2018 | 1 | Municipal Court: a. The process of reviewing all Municipal Court assigned but not issued tickets and special complaints over six months old be continued so that they are collected from the respective officers and voided. b. All reconciling items included on the monthly bank reconciliations for the Municipal Court regular and bail accounts be reviewed for proper disposition and the old regular and… | `undated_financial_2018_Audit_529168.pdf` p.159 |
+| 2019 | 1 | Municipal Court: a. All reconciling items included on the monthly bank reconciliations for the Municipal Court regular and bail accounts be reviewed for proper disposition and the old regular and bail bank accounts be closed. b. The variance between the monthly bail account bank reconciliation and the monthly bail on account report be reviewed for proper disposition. | `undated_financial_2019_Audit_3c852e.pdf` p.160 |
+| 2020 | 1 | Municipal Court: a. All reconciling items included on the monthly bank reconciliation for the Municipal Court regular account be reviewed for proper disposition. | `undated_financial_2020_Audit_8f0547.pdf` p.165 |
+| 2021 | – | NONE | `undated_financial_2021_Audit_5d461b.pdf` p.167 |
+| 2022 | – | NONE | `undated_financial_2022_Audit_71a61f.pdf` p.165 |
+| 2023 | 1 | All employees’ health insurance deductions are withheld on a pre-tax basis going forward, and all new employees of the Township of Nutley have their payroll information reviewed prior to receiving wages. | `undated_financial_2023_Audit_61eaa6.pdf` p.163 |
+| 2023 | 2 | The full capacity of the financial technology system be explored and implemented to ensure records are maintained in an effective manner. | `undated_financial_2023_Audit_61eaa6.pdf` p.163 |
+| 2024 | 1 | The Township continue to implement the full capacity of the financial technology system to identify any additional areas of implementation to ensure records are maintained in the most effective manner as possible. | `undated_financial_2024_Audit_1ec713.pdf` p.166 |
+| 2024 | 2 | The Township prepare a separate billing analysis that is agreed and reconciled to the tax abatement contracts. | `undated_financial_2024_Audit_1ec713.pdf` p.166 |
+| 2025 | 1 | The Township review older appropriated grant reserves for recognition, and pursue the Department of Transportation receivables for collection. The Township should also pursue the Department of Environmental Protection grants and loans for collection and recognition. | `undated_financial_2025_Audit_14b4b2.pdf` p.165 |
+| 2025 | 2 | That management continue to monitor all transactions and ensure proper record retention and adherence to public contracts law. | `undated_financial_2025_Audit_14b4b2.pdf` p.165 |
+
+
+What became of the prior year's recommendations ("Corrective Action Plan", verbatim):
+
+| Audit year | Corrective action plan | Source |
+|---|---|---|
+| 2009 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2009 audit report. Recommendations 1, 2b, 3 and 4 were resolved. Recommendations 2a and 5 are included in the current year recommendations as recommendations 7 and 8 and are in the process of being implemented. | `undated_financial_2009_Audit_b42859.pdf` p.143 |
+| 2010 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2009 audit report. Recommendation 6 was resolved. Recommendations 1, 2, 3, 4, 5a, 5b, 7 and 8 are included in the current year recommendations as recommendations 1, 2a, 3, 5, 6a, 6b, 7 and 8a and are in the process of being implemented. | `undated_financial_2010_Audit_6721c1.pdf` p.147 |
+| 2011 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2010 audit report. Recommendations 3, 5 and 6a were resolved. Recommendations 1, 2, 4a, 6b, 7 and 8 are included in the current year recommendations as recommendations 1,2, 3a, 4a, 5 and 6 and are in the process of being implemented. | `undated_financial_2011_Audit_dae8db.pdf` p.143 |
+| 2012 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2011 audit report. Recommendation 3b and 6a were resolved. Recommendations la, 2a, 2b, 3a, 4a, Sa, and 6b are included in the current year recommendations and are in the process of being implemented. | `undated_financial_2012_Audit_c5f3f8.pdf` p.145 |
+| 2013 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2012 audit report. Recommendation 3a was resolved and recommendation 2b was partially resolved. The unresolved portion of recommendation 2b and recommendations la, 2a, 4a, Sa, and 6a are included in the current year recommendations and are in the process of being implemented. | `undated_financial_2013_Audit_daea24.pdf` p.147 |
+| 2014 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2013 audit report. Recommendation2b was resolved. Recommendations 7a,2a,3a,4a and 5a are included in the currentyear recommendations and are in the process of being implemented. | `undated_financial_2014_Audit_63f5a5.pdf` p.148 |
+| 2015 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2014 audit report. Recommendations lb, 4a and 6a were resolved. Recommendations Ia, 2a, 3a and 5a are included in the current year recommendations and are in the process of being implemented. | `undated_financial_2015_Audit_1d28e2.pdf` p.155 |
+| 2016 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2015 audit report. Recommendations la, 2a and 3a are included in the current year recommendations and are in the process of being implemented. | `undated_financial_2016_Audit_7c8325.pdf` p.155 |
+| 2017 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2016 audit report. Recommendations la, 2a and 3a are included in the current year recommendations la, 2a and 4a and are in the process of being implemented. | `undated_financial_2017_Audit_c752aa.pdf` p.157 |
+| 2018 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2017 audit report. Recommendation 1 was partially resolved and recommendations 2a, 3a, 4a and 5a were resolved in 2018. Recommendations 1 and the unresolved portion of recommendation 1 are included in the current year audit report as recommendations 1 and 1 and are in the process of being implemented. | `undated_financial_2018_Audit_529168.pdf` p.158 |
+| 2019 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2018 audit report. During 2019, recommendations 1a and 1d regarding the municipal court's tickets and special complaints assigned but not issued and turnover of monthly regular account receipts, respectively, were resolved and recommendation 1b was partially resolved as the old municipal court bank accounts were clos… | `undated_financial_2019_Audit_3c852e.pdf` p.159 |
+| 2020 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2019 audit report. During 2020, recommendation 1a was partially resolved as to the reconciling items included on the Municipal Court monthly bank reconciliation for the bail account and recommendation 1b regarding the variance between the Municipal Court bail account bank reconciliation and the bail on account report… | `undated_financial_2020_Audit_8f0547.pdf` p.164 |
+| 2021 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2020 audit report. During 2021, recommendation 1a regarding reconciling items included on the Municipal Court monthly bank reconciliation was resolved. | `undated_financial_2021_Audit_5d461b.pdf` p.166 |
+| 2022 | The Township was not required to initiate a corrective action plan since there were no recommendations in the 2021 audit report. | `undated_financial_2022_Audit_71a61f.pdf` p.164 |
+| 2023 | The Township was not required to initiate a corrective action plan since there were no recommendations in the 2022 audit report. | `undated_financial_2023_Audit_61eaa6.pdf` p.162 |
+| 2024 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2023 audit report. Prior year recommendation 1 regarding employees' health insurance deductions being withheld on a pre-tax basis going forward and all new employees having their payroll information reviewed prior to receiving wages has been resolved. The Township began implementing procedures to ensure that the acco… | `undated_financial_2024_Audit_1ec713.pdf` p.165 |
+| 2025 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2024 audit report. Prior year recommendation 1 regarding the continued implementation of the full capacity of the financial technology system and recommendation 2 regarding a separate billing analysis for tax abatement contracts have been resolved. | `undated_financial_2025_Audit_14b4b2.pdf` p.164 |
+
+
 ## 7. What changed after the 2026-11-05 meeting
 
 | Date | Meeting | Cancelled | Documents online | Votes in the ledger |
@@ -948,7 +1332,7 @@ What this table cannot show: whether the giver is legally the same business enti
 | 2026-11-05 | Board of Commissioners Meeting |  | agenda, bill_list, ordinance, proclamation, resolution | 0 |
 | 2026-11-17 | Board of Commissioners Meeting - Cancelled | yes | none | 0 |
 | 2026-11-23 | Board of Commissioners Special Meeting |  | ordinance | 0 |
-| 2026-12-01 | Board of Commissioners Meeting |  | agenda, bill_list, ordinance, proclamation | 0 |
+| 2026-12-01 | Board of Commissioners Meeting |  | agenda, bill_list, ordinance, proclamation, report | 0 |
 | 2026-12-03 | Board of Commissioners Special Meeting (via Zoom) |  | none | 0 |
 | 2026-12-15 | Board of Commissioners Meeting |  | none | 0 |
 | 2026-12-31 | Board of Commissioners Meeting |  | none | 0 |
@@ -977,6 +1361,8 @@ What this table cannot show: whether the giver is legally the same business enti
 | 2026-12-01 | ordinance | `2026-12-01_ordinance_BOC_Ord_3634_-_Intro_58affd.pdf` | 3 |
 | 2026-12-01 | ordinance | `2026-12-01_ordinance_BOC_Ord_3635_-_Intro_438507.pdf` | 4 |
 | 2026-12-01 | proclamation | `2026-12-01_proclamation_BOC_Proclamation_-_12-1-26_50e52e.pdf` | 1 |
+| 2026-12-01 | report | `2026-12-01_report_Public_Safety_-_October_2026_9edbd1.pdf` | 4 |
+| 2026-12-01 | report | `2026-12-01_report_Shade_Tree_-_October_2026_6ff312.pdf` | 8 |
 | 2026-12-03 | ordinance | `2026-12-03_ordinance_BOC_Ord_3630_-_Adopt_1a6520.pdf` (repeats another file) | 1 |
 | 2026-12-03 | ordinance | `2026-12-03_ordinance_BOC_Ord_3631_-_Adopt_ea3120.pdf` (repeats another file) | 1 |
 
@@ -1087,7 +1473,7 @@ Votes in the ledger dated on or after 2026-11-05: **0**. Vote forms posted with 
 
 ## 8. Inconsistencies found in the Township's own documents
 
-### 8.1 Files posted more than once under different names: 61
+### 8.1 Files posted more than once under different names: 63
 
 Each is counted once (the `document_copies` table). Rules: `identical_text` = the same words; `same_packet_ocr` = the portal and archive scans of one packet.
 
@@ -1139,6 +1525,7 @@ Each is counted once (the `document_copies` table). Rules: `identical_text` = th
 | `2020-11-17_ordinance_Ord_3460_Adopt_ea4761.pdf` | `2020-10-20_ordinance_Ord_3460_Intro_dcf9e5.pdf` | identical_text |
 | `2021-05-04_ordinance_BOC_Ord_3470_Adopt_728dd7.pdf` | `2021-04-06_ordinance_BOC_Ord_3470_Intro_ac6a38.pdf` | identical_text |
 | `2022-01-18_ordinance_BOC_Ord_3484_Adopt_b0e3c6.pdf` | `2021-12-21_ordinance_BOC_Ord_3484_Intro_a20d0d.pdf` | identical_text |
+| `2022-02-15_report_Shade_Tree_-_January_2022_38a683.pdf` | `2022-02-01_report_January_2022_-_Shade_Tree_Report_525396.pdf` | identical_text |
 | `2022-03-01_ordinance_BOC_Ord_3487_Adopt_af7645.pdf` | `2022-02-01_ordinance_BOC_Ord_3487_Intro_59515c.pdf` | identical_text |
 | `2022-08-16_ordinance_BOC_Ord_3497_Adopt_972f78.pdf` | `2022-07-19_ordinance_BOC_Ord_3497_Intro_61eee3.pdf` | identical_text |
 | `2022-08-16_ordinance_BOC_Ord_3498_Adopt_eff310.pdf` | `2022-07-19_ordinance_BOC_Ord_3498_Intro_e3d19a.pdf` | identical_text |
@@ -1152,6 +1539,7 @@ Each is counted once (the `document_copies` table). Rules: `identical_text` = th
 | `2025-05-06_ordinance_BOC_Ord_3582_-_Adopt_98e494.pdf` | `2025-04-01_ordinance_BOC_Ord_3582_-_Intro_347125.pdf` | identical_text |
 | `2025-05-06_ordinance_BOC_Ord_3583_-_Adopt_f3587f.pdf` | `2025-04-01_ordinance_BOC_Ord_3583_-_Intro_47b420.pdf` | identical_text |
 | `2025-05-06_ordinance_BOC_Ord_3584_-_Intro_6427ca.pdf` | `2025-04-15_ordinance_EVANS_ORD_INTRO_3584_REGULATING_LIQUOR_LICENSE_FEES_1700ff.pdf` | identical_text |
+| `2026-03-03_report_Public_Safety_-_October_2025_549a30.pdf` | `2025-12-02_report_Public_Safety_-_October_2025_942ec1.pdf` | identical_text |
 | `2026-12-03_ordinance_BOC_Ord_3630_-_Adopt_1a6520.pdf` | `2026-11-23_ordinance_BOC_Ord_3630_-_Intro_376cb6.pdf` | identical_text |
 | `2026-12-03_ordinance_BOC_Ord_3631_-_Adopt_ea3120.pdf` | `2026-11-23_ordinance_BOC_Ord_3631_-_Intro_ce35be.pdf` | identical_text |
 
@@ -1226,6 +1614,18 @@ Each is counted once (the `document_copies` table). Rules: `identical_text` = th
 | 2025-12-02 | RES 349-25 | TUCCI | transcript=ABSTAIN certified=ABSENT | `2025-12-02_minutes_BOC_Minutes_-_12-2-25_4d9c5b.pdf` p.44 |
 
 
+### 8.6 The annual audits' officials schedules against the Board's own reorganization records
+
+For each audited year, who held each office according to the Board's minutes and resolutions, and who the auditor's "Officials in Office" schedule lists. Where they differ the schedule usually names only one of the year's office-holders, or dates a change to the election rather than the reorganization meeting. Both are quoted; neither is corrected.
+
+| Year | Office | Board's records (from - to) | Audit schedule says |
+|---|---|---|---|
+| 2016 | Mayor | Alphonse Petracco 2012-05-15 to 2016-05-17 (`2012-05-15_minutes_Minutes_02b658.pdf` p.21); Joseph P. Scarpelli 2016-05-17 to 2020-05-19 (`2016-05-17_resolution_BOC_Resolutions_-_5-17-16_Re-Org_a4bf39.pdf` p.1) | Alphonse Petracco: "Mayor, Director of Public Safety" (`undated_financial_2016_Audit_7c8325.pdf` p.80) |
+| 2020 | Mayor | Joseph P. Scarpelli 2016-05-17 to 2020-05-19 (`2016-05-17_resolution_BOC_Resolutions_-_5-17-16_Re-Org_a4bf39.pdf` p.1); Mauro G. Tucci 2020-05-19 to 2022-05-17 (`2020-05-19_resolution_Resolutions_975d1e.pdf` p.1) | Dr. Joseph P. Scarpelli: "Mayor, Director of Public Works" (`undated_financial_2020_Audit_8f0547.pdf` p.90) |
+| 2020 | Director of Public Affairs | Steven L. Rogers 2016-05-17 to 2020-05-19 (`2016-05-17_resolution_Resolutions_b9493b.pdf` p.2); John V. Kelly, III 2020-05-19 to 2024-05-21 (`2020-05-19_resolution_Resolutions_975d1e.pdf` p.2) | Steven L. Rogers: "Director of Public Affairs" (`undated_financial_2020_Audit_8f0547.pdf` p.90) |
+| 2024 | Mayor | Joseph P. Scarpelli 2022-05-17 to 2024-05-21 (`2022-05-17_resolution_BOC_Resolutions_-_5-17-22_a7f342.pdf` p.1); John V. Kelly, III 2024-05-21 to present (`2024-05-21_minutes_BOC_Reorg_Resolutions_-_5-21-24_978b4f.pdf` p.1) | John V. Kelly, III: "Mayor, Director of Public Affairs" (`undated_financial_2024_Audit_1ec713.pdf` p.87) |
+
+
 ## 9. Records not online (what an OPRA request would need to ask for)
 
 - The online record starts **2008-01-02**. Nothing earlier is posted on either Township site.
@@ -1242,55 +1642,57 @@ Each is counted once (the `document_copies` table). Rules: `identical_text` = th
 | 2008-12-31 | Wednesday, December 31 | agenda | 0 |
 | 2009-09-15 | Tuesday, September 15 | agenda | 0 |
 | 2015-03-13 | Friday, March 13 - Budget Workshop | agenda | 0 |
-| 2016-01-22 | Board of Commissioners - Emergency Meeting,Friday, January… | agenda | 0 |
+| 2016-01-22 | Board of Commissioners - Emergency Meeting,Friday, January… | agenda, attachment | 0 |
 | 2016-03-23 | Board of Commissioners Budget Workshop Meeting,Wednesday, M… | agenda | 0 |
 | 2018-12-31 | Monday, December 31 9:00 AM | agenda | 0 |
-| 2020-01-14 | Tuesday, January 14 7:00 PM | agenda, bill_list, resolution | 54 |
+| 2020-01-14 | Tuesday, January 14 7:00 PM | agenda, bill_list, report, resolution | 54 |
 | 2021-03-10 | Board of Commissioners Budget Workshop Meeting | agenda | 0 |
 | 2022-03-23 | Board of Commissioners Budget Workshop Meeting | agenda | 0 |
-| 2022-07-19 | Board of Commissioners Meeting | agenda, bill_list, ordinance, resolution | 39 |
-| 2022-12-06 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, resolution | 145 |
+| 2022-07-19 | Board of Commissioners Meeting | agenda, attachment, bill_list, ordinance, report, resolution | 39 |
+| 2022-12-06 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, report, resolution | 145 |
 | 2023-02-21 | Board of Commissioners Meeting | agenda, ordinance, resolution | 65 |
-| 2024-04-02 | Board of Commissioners Meeting | agenda, bill_list, ordinance, resolution | 50 |
-| 2024-04-16 | Board of Commissioners Meeting | agenda, bill_list, ordinance, resolution | 0 |
-| 2024-05-07 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, resolution | 65 |
-| 2024-06-06 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, resolution | 80 |
-| 2024-06-18 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, resolution | 71 |
-| 2024-07-02 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, resolution | 55 |
-| 2024-07-16 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, resolution | 30 |
-| 2024-08-06 | Board of Commissioners Meeting | agenda, bill_list, ordinance, resolution | 85 |
-| 2024-08-20 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, resolution | 5 |
-| 2024-09-03 | Board of Commissioners Meeting | agenda, bill_list, ordinance, resolution | 5 |
-| 2024-09-17 | Board of Commissioners Meeting | agenda, bill_list, ordinance, resolution | 105 |
+| 2024-04-02 | Board of Commissioners Meeting | agenda, bill_list, ordinance, report, resolution | 50 |
+| 2024-04-16 | Board of Commissioners Meeting | agenda, bill_list, ordinance, report, resolution | 0 |
+| 2024-05-07 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, report, resolution | 65 |
+| 2024-06-06 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, report, resolution | 80 |
+| 2024-06-18 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, report, resolution | 71 |
+| 2024-07-02 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, report, resolution | 55 |
+| 2024-07-16 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, report, resolution | 30 |
+| 2024-08-06 | Board of Commissioners Meeting | agenda, bill_list, ordinance, report, resolution | 85 |
+| 2024-08-20 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, report, resolution | 5 |
+| 2024-09-03 | Board of Commissioners Meeting | agenda, bill_list, ordinance, report, resolution | 5 |
+| 2024-09-17 | Board of Commissioners Meeting | agenda, bill_list, ordinance, report, resolution | 105 |
 | 2024-09-20 | Board of Commissioners Meeting (Continued from 9/17/24) | nothing | 10 |
-| 2024-11-07 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, resolution | 0 |
-| 2024-11-21 | Board of Commissioners Meeting | agenda, bill_list, ordinance, resolution | 110 |
-| 2024-12-03 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, resolution | 80 |
-| 2024-12-17 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, resolution | 115 |
+| 2024-11-07 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, report, resolution | 0 |
+| 2024-11-21 | Board of Commissioners Meeting | agenda, bill_list, ordinance, report, resolution | 110 |
+| 2024-12-03 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, report, resolution | 80 |
+| 2024-12-17 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, report, resolution | 115 |
 | 2025-03-18 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, resolution | 0 |
-| 2025-08-19 | Board of Commissioners Meeting | agenda, bill_list, ordinance, resolution | 0 |
-| 2025-09-02 | Board of Commissioners Meeting | agenda, bill_list, ordinance, resolution | 0 |
+| 2025-08-19 | Board of Commissioners Meeting | agenda, bill_list, ordinance, report, resolution | 0 |
+| 2025-09-02 | Board of Commissioners Meeting | agenda, bill_list, ordinance, report, resolution | 0 |
 | 2025-09-03 | Board of Commissioners Meeting (Continued from 9/2) | nothing | 0 |
 | 2025-12-31 | Board of Commissioners Meeting | agenda, ordinance, resolution | 9 |
-| 2026-03-03 | Board of Commissioners Meeting and Continued Meeting of Mar… | agenda, bill_list, ordinance, resolution | 0 |
+| 2026-03-03 | Board of Commissioners Meeting and Continued Meeting of Mar… | agenda, bill_list, ordinance, report, resolution | 0 |
 | 2026-03-05 | Board of Commissioners Meeting (continued from March 3, 202… | nothing | 0 |
 | 2026-03-10 | Board of Commissioners Budget Workshop Meeting | agenda | 0 |
-| 2026-04-07 | Board of Commissioners Meeting | agenda, bill_list, ordinance, resolution | 80 |
+| 2026-04-07 | Board of Commissioners Meeting | agenda, bill_list, ordinance, report, resolution | 80 |
 | 2026-04-20 | Board of Commissioners Meeting (Continued Meeting of 4/7) | nothing | 0 |
-| 2026-04-21 | Board of Commissioners Meeting | agenda, bill_list, ordinance, resolution | 65 |
+| 2026-04-21 | Board of Commissioners Meeting | agenda, bill_list, ordinance, report, resolution | 65 |
 | 2026-05-05 | Board of Commissioners Meeting | agenda, bill_list, ordinance, resolution | 80 |
-| 2026-05-19 | Board of Commissioners Meeting | agenda, bill_list, ordinance, resolution | 67 |
-| 2026-06-04 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, resolution | 64 |
-| 2026-07-21 | Board of Commissioners Meeting | agenda, bill_list, ordinance, resolution | 35 |
+| 2026-05-19 | Board of Commissioners Meeting | agenda, bill_list, ordinance, report, resolution | 67 |
+| 2026-06-04 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, report, resolution | 64 |
+| 2026-07-21 | Board of Commissioners Meeting | agenda, bill_list, ordinance, report, resolution | 35 |
 | 2026-08-04 | Board of Commissioners Meeting | agenda, bill_list, ordinance, resolution | 5 |
-| 2026-08-18 | Board of Commissioners Meeting | agenda, bill_list, ordinance, resolution | 25 |
+| 2026-08-18 | Board of Commissioners Meeting | agenda, bill_list, ordinance, report, resolution | 25 |
 | 2026-09-01 | Board of Commissioners Meeting | agenda, bill_list, ordinance, resolution | 0 |
 | 2026-09-15 | Board of Commissioners Meeting | agenda, resolution | 125 |
 | 2026-11-05 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, resolution | 0 |
 | 2026-11-23 | Board of Commissioners Special Meeting | ordinance | 0 |
-| 2026-12-01 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation | 0 |
+| 2026-12-01 | Board of Commissioners Meeting | agenda, bill_list, ordinance, proclamation, report | 0 |
 | 2026-12-03 | Board of Commissioners Special Meeting (via Zoom) | nothing | 0 |
 
+
+- Regular (Tuesday) meetings since 2016-01-05 with **no bill list online: 4** (2019-12-31, 2023-02-21, 2025-04-15, 2026-09-15). The Board approves the bills at each regular meeting.
 
 - Signed vote forms posted **blank or partly blank**, by year: 2010: 4, 2011: 17, 2012: 8, 2013: 2, 2014: 2, 2015: 2, 2016: 3, 2017: 13, 2018: 2, 2019: 3, 2020: 75, 2021: 48, 2022: 124, 2023: 96, 2024: 188, 2025: 214, 2026: 133.
 - Roll-call entries that could not be read from the posted copy: **2,211** (listed in the `vote_exceptions` table with file and page).
@@ -1468,35 +1870,35 @@ Text is quoted from the statute corpus stored in the database; each heading give
 | Citation | Times cited | First | Last |
 |---|---|---|---|
 | N.J.S.A. 10:4-6 (Open Public Meetings Act) | 1150 | 2008-01-02 | 2026-12-01 |
-| N.J.S.A. 52:27BB-10 | 1006 | 2012-12-31 | 2026-10-20 |
+| N.J.S.A. 52:27BB-10 | 1011 | 2012-12-31 | 2026-10-20 |
 | N.J.S.A. 10:4-8 | 651 | 2015-02-17 | 2026-12-01 |
 | N.J.S.A. 19:44A-20.5 | 617 | 2008-08-05 | 2026-11-05 |
-| N.J.S.A. 40A:4-57 | 613 | 2012-12-31 | 2026-11-05 |
-| N.J.S.A. 40A:11-1 (Local Public Contracts Law) | 506 | 2008-01-02 | 2026-11-05 |
-| N.J.S.A. 40A:2-1 (Local Bond Law) | 385 | 2009-10-20 | 2026-06-16 |
-| N.J.S.A. 19:44A-20.4 | 300 | 2008-01-15 | 2026-11-05 |
+| N.J.S.A. 40A:4-57 | 616 | 2012-12-31 | 2026-11-05 |
+| N.J.S.A. 40A:11-1 (Local Public Contracts Law) | 507 | 2008-01-02 | 2026-11-05 |
+| N.J.S.A. 40A:2-1 (Local Bond Law) | 417 | 2009-10-20 | 2026-06-16 |
+| N.J.S.A. 40A:4-87 | 337 | 2008-05-06 | 2026-10-06 |
+| N.J.S.A. 19:44A-20.4 | 304 | 2008-01-15 | 2026-11-05 |
 | N.J.S.A. 47:1A-1 (Open Public Records Act) | 270 | 2008-01-15 | 2026-11-05 |
-| N.J.S.A. 40A:4-87 | 197 | 2008-05-06 | 2026-10-06 |
-| N.J.S.A. 40A:11-5 | 165 | 2008-01-02 | 2026-11-05 |
-| N.J.S.A. 40A:4-20 | 138 | 2011-09-06 | 2026-03-17 |
+| N.J.S.A. 40A:4-1 (Local Budget Law) | 178 | 2008-01-02 | 2026-11-05 |
+| N.J.A.C. 5:23-4.17 | 176 | 2011-05-03 | 2020-05-05 |
+| N.J.S.A. 40A:11-5 | 167 | 2008-01-02 | 2026-11-05 |
+| N.J.S.A. 40A:4-20 | 144 | 2011-09-06 | 2026-03-17 |
 | N.J.S.A. 19:44A-20.4 (Pay-to-Play) | 132 | 2008-01-15 | 2026-11-05 |
+| N.J.S.A. 40A:12A-1 | 118 | 2009-05-19 | 2026-08-04 |
 | N.J.S.A. 19:44A-20.7 (Fair and Open Process) | 115 | 2008-03-18 | 2026-11-05 |
+| N.J.S.A. 43:21-3 | 112 | 2011-05-03 | 2020-05-05 |
 | N.J.S.A. 39:4-197.5 | 109 | 2012-03-06 | 2026-12-01 |
-| N.J.S.A. 40A:12A-1 | 109 | 2009-05-19 | 2026-08-04 |
+| N.J.S.A. 40:55D-1 (Municipal Land Use Law) | 101 | 2008-01-02 | 2026-10-20 |
 | N.J.S.A. 40A:11-1 | 100 | 2008-01-02 | 2026-11-05 |
-| N.J.S.A. 40A:4-1 (Local Budget Law) | 99 | 2008-01-02 | 2026-11-05 |
+| N.J.S.A. 40A:12A-1 (Local Redevelopment and Housing Law) | 95 | 2014-03-18 | 2026-07-07 |
 | N.J.A.C. 5:30-6.5 | 94 | 2009-08-18 | 2026-07-07 |
-| N.J.S.A. 40:55D-1 (Municipal Land Use Law) | 89 | 2008-01-02 | 2026-10-20 |
+| N.J.S.A. 40A:2-8 | 89 | 2010-10-05 | 2012-08-07 |
 | N.J.S.A. 40A:11-11 | 85 | 2009-01-20 | 2026-11-05 |
-| N.J.S.A. 40A:12A-1 (Local Redevelopment and Housing Law) | 82 | 2014-03-18 | 2026-07-07 |
 | N.J.S.A. 20A:11-1 | 80 | 2015-04-21 | 2026-11-05 |
 | N.J.S.A. 40A:12A-5 | 78 | 2014-03-18 | 2026-08-04 |
+| N.J.S.A. 40A:4-14 | 76 | 2010-05-18 | 2026-06-04 |
 | N.J.S.A. 40A:4-45.14 | 74 | 2008-03-18 | 2026-05-05 |
-| N.J.A.C. 7:13 | 69 | 2021-03-16 | 2026-10-20 |
-| N.J.S.A. 40A:12A-7 | 55 | 2015-10-16 | 2026-07-07 |
-| N.J.S.A. 52:2788-10 | 52 | 2016-12-20 | 2019-06-18 |
-| N.J.S.A. 19:44A | 49 | 2014-08-05 | 2025-12-16 |
-| N.J.A.C. 5:34-5.2 | 47 | 2015-05-19 | 2026-11-05 |
+| N.J.A.C. 7:13 | 73 | 2021-03-16 | 2026-10-20 |
 
 
 ## 11. Asking the agent

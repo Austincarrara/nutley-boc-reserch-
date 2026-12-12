@@ -103,3 +103,15 @@ def test_misread_po_numbers_and_ruled_lines():
                    ("19-03586", "THE SHADE TREE DEPARTMENT LLC"), (None, "MINITMAN IND"),
                    ("17-00758", "MILLENIM STRATEGIES"), ("17-02253", "LILLIAN ZHANG"), (None, "NUTLEY CAR WASH"),
                    ("17-02151", "MICHAEL PADILLA"), (None, "777 NUTLEY,LLC")]
+
+
+def test_attachment_titles_classify_bill_lists_and_reports() -> None:
+    """Early-2021 bill lists and department reports were posted as 'attachments'; the title decides their type."""
+    from boc_models import DocumentType
+    from boc_scrape import classify
+
+    assert classify("attachment", "BOC Bill List - 1-5-21.pdf") is DocumentType.BILL_LIST
+    assert classify("attachment", "Code Enforcement - 2020 Annual Report.pdf") is DocumentType.REPORT
+    assert classify("attachment", "BOC Ord 3509 Adopt.pdf") is DocumentType.ORDINANCE
+    assert classify("attachment", "Diamond Springs Redevelopment Plan 07.19.22.pdf") is DocumentType.ATTACHMENT
+    assert classify("attachment", "2025 Municipal Budget Presentation.pdf") is DocumentType.ATTACHMENT

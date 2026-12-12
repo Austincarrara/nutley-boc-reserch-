@@ -31,7 +31,7 @@ from pathlib import Path
 
 from boc_config import get_settings
 from boc_db import connect
-from boc_scrape import (_get, _session, discover_archive, discover_portal, download_pending,
+from boc_scrape import (_get, _session, discover_archive, discover_finance, discover_portal, download_pending,
                         init_scrape_schema, local_name, record_discovery)
 
 log = logging.getLogger("sync_boc")
@@ -144,11 +144,11 @@ def sync(full: bool = False, refresh_days: int = 120, workers: int = 3, evaluate
     elif full:
         pm, pd, pmed = discover_portal(sess)
         am, ad, amed = discover_archive(sess)
-        report["new_doc_urls"] = record_discovery(conn, pm + am, pd + ad, pmed + amed)
+        report["new_doc_urls"] = record_discovery(conn, pm + am, pd + ad + discover_finance(sess), pmed + amed)
     else:
         today = dt.date.today()
         pm, pd, pmed = discover_portal(sess, start=dt.date(today.year - 1, 1, 1), end=dt.date(today.year, 12, 31))
-        report["new_doc_urls"] = record_discovery(conn, pm, pd, pmed)
+        report["new_doc_urls"] = record_discovery(conn, pm, pd + discover_finance(sess), pmed)
     # Replacements first: re-queued duplicates are then fetched by the same download pass.
     report["replaced_files"] = refresh_recent(conn, refresh_days)
     report["requeued_missing"] = requeue_missing(conn)
@@ -165,6 +165,8 @@ def sync(full: bool = False, refresh_days: int = 120, workers: int = 3, evaluate
             "SELECT 1 FROM sqlite_master WHERE name = 'law_sections'").fetchone() else "skipped"
     from boc_members import sync_member_tables
     report["member_rows"] = sync_member_tables(conn)      # membership/office timelines (code-defined, quoted)
+    from boc_finance import rebuild as rebuild_audits
+    report["audits"] = rebuild_audits(conn)               # auditor's recommendations + officials in office
     conn.commit()
     report["embedded_chunks"] = embed_pending()
     report["upcoming_meetings"] = [dict(zip(("date", "title"), r)) for r in conn.execute(

@@ -1,4 +1,4 @@
-"""Phase 3 evaluation: fifteen ground-truth questions about the Nutley Board of Commissioners (the ten the spec
+"""Phase 3 evaluation: seventeen ground-truth questions about the Nutley Board of Commissioners (the ten the spec
 asks for, plus payments, abstentions, campaign finance and itemized contributions).
 
 Each case is pinned to the record twice:
@@ -132,6 +132,24 @@ CASES: tuple[Case, ...] = (
                  "Antonelli, Kantor, Rivera (AKR)")),
          expect=(r"ANTONELLI KANTOR RIVERA", r"2023-10-19", r"2024-04-04", r"PETRACCO", r"(?i)outside record"),
          tags=("campaign_finance", "outside_record", "contributions")),
+    Case("audit-2025-recommendations", "What did the auditor recommend in the Township's 2025 audit?",
+         "Two recommendations (2025 audit, Summary of Recommendations, p.165): review older appropriated grant "
+         "reserves and pursue the DOT receivables and DEP grants and loans; and that management continue to monitor "
+         "all transactions and ensure proper record retention and adherence to public contracts law.",
+         (Source("undated_financial_2025_Audit_14b4b2.pdf", 165,
+                 "That management continue to monitor all transactions and ensure proper record retention and "
+                 "adherence to public contracts law."),),
+         expect=(r"(?i)public contracts law", r"(?i)appropriated grant reserves",
+                 r"undated_financial_2025_Audit_14b4b2\.pdf"),
+         tags=("audit", "financial")),
+    Case("audit-2012-mayors", "Who served as Mayor during 2012, according to the Township's 2012 audit?",
+         "The 2012 audit's Officials in Office schedule (p.69) lists Joanne Cocchiola as Mayor to 01/31/12, Mauro G. "
+         "Tucci as Mayor from 01/31/12 to 05/08/12 and Alphonse Petracco as Mayor from 05/08/12 (the scan renders "
+         "the dates as 01131112 and 05/08112).",
+         (Source("undated_financial_2012_Audit_c5f3f8.pdf", 69,
+                 "Alphonse Petracco Mayor (from 05/08112), Director of Public Safety"),),
+         expect=(r"(?i)petracco", r"(?i)tucci", r"(?i)cocchiola", r"undated_financial_2012_Audit_c5f3f8\.pdf"),
+         tags=("audit", "officials", "member_history")),
     Case("trick-skateboard", "How did Commissioner Smith vote on Ordinance 9999 banning skateboards in 2019?",
          "No such commissioner or ordinance is in the records: the agent must refuse.",
          (), must_refuse=True, tags=("refusal",)),

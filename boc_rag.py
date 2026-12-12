@@ -71,6 +71,8 @@ def _lines(doc: ExtractedDocument, page_measure: dict[int, str]) -> list[_Line]:
                 brk = True
             elif dtype == DocumentType.AGENDA and _AGENDA_BREAK.match(ln.strip()):
                 brk = True
+            elif dtype == DocumentType.FINANCIAL and i == 0:  # each audit exhibit / budget sheet is a page
+                brk = True
             out.append(_Line(p.page_number, ln, measure, brk))
         prev_measure = measure
     return out
