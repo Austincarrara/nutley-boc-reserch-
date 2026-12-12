@@ -10,6 +10,7 @@ reader can open the PDF and jump straight to the cited page.
 
 from __future__ import annotations
 
+import bisect
 import hashlib
 import logging
 import os
@@ -54,34 +55,77 @@ def _ocr_page(path: Path, page_number: int, dpi: int) -> str:
     return pytesseract.image_to_string(images[0], config="--psm 6")
 
 
-def squeezed_chars(chars: list[dict], min_advance: float = 0.6) -> set[tuple]:
-    """Characters a corrupted OCR text layer slipped between two real ones.
+def text_layer_fixes(chars: list[dict], min_advance: float = 0.6) -> tuple[set[tuple], dict[tuple, float]]:
+    """Repairs to a page's text layer: (keys of characters to drop, {key of a space to move: its new x0}).
 
-    Some 2008-2012 transcripts carry an Acrobat OCR layer with stray letters ('Ayee.',
-    '$2,a760,a719.a33', 'COCCaHIOLA'). A stray glyph is followed by the next glyph after much
-    less than its own width ('e' 9.3pt wide, '.' starts 3.0pt later); real type, monospace or
-    proportional, advances about one glyph width. Returns keys of the characters to drop."""
+    Stray glyphs. Some 2008-2012 transcripts carry an Acrobat OCR layer with stray letters ('Ayee.',
+    '$2,a760,a719.a33', 'COCCaHIOLA'). A stray glyph is followed by the next glyph after much less than its own
+    width ('e' 9.3pt wide, '.' starts 3.0pt later); real type, monospace or proportional, advances about one glyph
+    width. Spaces are never compared as glyphs: a space laid over a digit would make the digit look squeezed.
+
+    Spaces drawn on top of a glyph: the space starts in the first half of the glyph and the next glyph follows
+    that glyph with no gap. Two kinds, told apart by the order the PDF writes them in:
+    - padding: forms write it after the figure ('$ 1 30,907' for $130,907, 'NJSHBP-RETIREE 4 09,441.80'). It is
+      not a word break, so it is dropped.
+    - a word space: OCR layers write it immediately before the first letter of the next word but place it a
+      hair to the right of that letter, so sorting by position put it inside the word ('Township ofN utley').
+      It is moved to just before that letter."""
+    order = {id(c): i for i, c in enumerate(chars)}
     rows: dict[int, list[dict]] = {}
     for c in chars:
         if c.get("upright", True):
             rows.setdefault(round(c["top"] / 3), []).append(c)
     drop: set[tuple] = set()
+    move: dict[tuple, float] = {}
     for row in rows.values():
-        row.sort(key=lambda c: c["x0"])
-        for a, b in zip(row, row[1:]):
+        glyphs = sorted((c for c in row if c["text"].strip()), key=lambda c: c["x0"])
+        for a, b in zip(glyphs, glyphs[1:]):
             w = a["x1"] - a["x0"]
-            if w > 1 and a["text"].strip() and abs(a["top"] - b["top"]) < 3 and (b["x0"] - a["x0"]) / w < min_advance:
+            if w > 1 and abs(a["top"] - b["top"]) < 3 and (b["x0"] - a["x0"]) / w < min_advance:
                 drop.add((a["x0"], a["top"], a["text"]))
-    return drop
+        starts = [g["x0"] for g in glyphs]
+        for sp in row:
+            if sp["text"].strip():
+                continue
+            i = bisect.bisect_right(starts, sp["x0"])
+            if not 0 < i < len(glyphs):
+                continue
+            a, b = glyphs[i - 1], glyphs[i]
+            w = a["x1"] - a["x0"]
+            if not (w > 1 and sp["x0"] - a["x0"] < 0.5 * w and b["x0"] - a["x1"] < 1.0
+                    and abs(a["top"] - sp["top"]) < 3 and abs(b["top"] - sp["top"]) < 3):
+                continue
+            key = (sp["x0"], sp["top"], sp["text"])
+            if order[id(a)] == order[id(sp)] + 1:
+                if sp["x0"] >= a["x0"]:
+                    move[key] = a["x0"] - 0.01
+            else:
+                drop.add(key)
+    return drop, move
+
+
+def squeezed_chars(chars: list[dict], min_advance: float = 0.6) -> set[tuple]:
+    """Keys of the characters ``text_layer_fixes`` drops: stray glyphs and padding spaces."""
+    return text_layer_fixes(chars, min_advance)[0]
 
 
 def page_text(page) -> tuple[str, int]:
-    """Text of one pdfplumber page with squeezed stray characters removed; returns (text, dropped)."""
-    drop = squeezed_chars(page.chars)
-    if drop:
-        page = page.filter(lambda o: o.get("object_type") != "char"
-                           or (o["x0"], o["top"], o["text"]) not in drop)
-    return page.extract_text() or "", len(drop)
+    """Text of one pdfplumber page with the text layer repaired (``text_layer_fixes``); returns (text, repairs)."""
+    drop, move = text_layer_fixes(page.chars)
+    if not drop and not move:
+        return page.extract_text() or "", 0
+    chars = []
+    for c in page.chars:
+        key = (c["x0"], c["top"], c["text"])
+        if key in drop:
+            continue
+        if key in move:
+            c = {**c, "x0": move[key], "x1": move[key] + (c["x1"] - c["x0"])}
+        chars.append(c)
+    # what page.extract_text() does, on the repaired characters
+    text = pdfplumber.utils.chars_to_textmap(chars, layout_bbox=page.bbox, layout_width=page.width,
+                                             layout_height=page.height).as_string
+    return text or "", len(drop) + len(move)
 
 
 def extract_pages(path: Path) -> list[PageText]:
@@ -132,8 +176,10 @@ _BLANK_NUMBERED = re.compile(r"^\s*([1-9]|1\d|2[0-5])\s*$")
 
 
 def page_is_transcript(text: str) -> bool:
-    """Court-reporter pages number their lines 1..25."""
-    lines = [ln for ln in text.splitlines() if ln.strip()]
+    """Court-reporter pages number their lines 1..25. Scan specks the text layer turns into lines of their own
+    ('f', '~', 'I!': fewer than three letters or digits) are not counted either way."""
+    lines = [ln for ln in text.splitlines() if _TRANSCRIPT_LINE_NO.match(ln) or _BLANK_NUMBERED.match(ln)
+             or len(re.findall(r"[A-Za-z0-9]", ln)) >= 3]
     if len(lines) < 8:
         return False
     numbered = sum(1 for ln in lines if _TRANSCRIPT_LINE_NO.match(ln) or _BLANK_NUMBERED.match(ln))
@@ -174,7 +220,9 @@ def normalize_chars(text: str) -> str:
     )
 
 
-_MONEY_SPACED = re.compile(r"\$\s?\d{1,3}(?:(?:\s?[,.]\s?|\s)\d{1,3})+")
+# Spaces only, never a line break: an amount at the end of a line must not run on into the next line's
+# item number ("$ 129,559,221.88\n3." would join to "$129,559,221.883" and be rejected).
+_MONEY_SPACED = re.compile(r"\$[ \t]?\d{1,3}(?:(?:[ \t]?[,.][ \t]?|[ \t])\d{1,3})+")
 _MONEY_OK = re.compile(r"^\$\d{1,3}(?:,\d{3})*(?:\.\d{2})?$")
 
 
@@ -183,7 +231,7 @@ def fix_money_spacing(text: str) -> str:
     the result is a well-formed dollar amount, so '$500 25 years' is left alone."""
     def join(m: re.Match) -> str:
         raw = m.group(0)
-        if not re.search(r"\d\s*[,.]\s*\d", raw):
+        if not re.search(r"\d[ \t]*[,.][ \t]*\d", raw):
             return raw            # digits separated only by spaces: not provably one amount
         j = re.sub(r"\s+", "", raw)
         return j if _MONEY_OK.match(j) else raw

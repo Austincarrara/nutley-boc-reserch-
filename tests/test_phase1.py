@@ -257,11 +257,120 @@ def test_squeezed_stray_characters_are_removed():
     assert squeezed_chars(clean) == set()
 
 
+def test_digit_followed_by_an_overlapping_space_is_kept():
+    """Annual Financial Statement forms pad figures with space characters that overlap the digits
+    ('$ 1 30,907,768.69'); the digit before such a space is real and must not be dropped."""
+    from boc_pdf import squeezed_chars
+    row = [("1", 461.8, 5.5), (" ", 462.0, 2.7), ("3", 467.2, 5.5), ("0", 472.8, 5.5)]
+    chars = [{"text": t, "x0": x, "x1": x + w, "top": 200.9, "upright": True} for t, x, w in row]
+    # the digit stays; only the space drawn on top of it goes, so the figure reads 130 and not '1 30'
+    assert squeezed_chars(chars) == {(462.0, 200.9, " ")}
+
+
+def test_padding_space_dropped_but_word_spaces_kept():
+    """Bill list 2023-07-18 p.2 draws a space at the same x as the '1' of 1,457.52; a real word space
+    starts near the end of the glyph before it and leaves a gap."""
+    from boc_pdf import squeezed_chars
+    row = [("O", 470.0, 4.9), (" ", 483.46, 1.98), ("1", 485.52, 4.44), (" ", 485.52, 1.98), (",", 489.97, 2.19),
+           ("4", 492.16, 4.44), ("d", 520.0, 4.6), (" ", 524.4, 2.6), ("w", 528.8, 6.0)]
+    chars = [{"text": t, "x0": x, "x1": x + w, "top": 305.1, "upright": True} for t, x, w in row]
+    assert squeezed_chars(chars) == {(485.52, 305.1, " ")}
+
+
+def test_ocr_word_space_moved_before_the_word_it_starts():
+    """Minutes 2011-08-16 p.43: the OCR layer writes 'o','f',' ','N','u' but places the space 0.06pt right of the
+    'N', so sorting by position read 'ofN utley'. The space is moved, not dropped."""
+    from boc_pdf import text_layer_fixes
+    row = [("o", 258.96, 6.25), ("f", 265.35, 5.35), (" ", 270.85, 3.06), ("N", 270.79, 9.20), ("u", 279.88, 6.50)]
+    chars = [{"text": t, "x0": x, "x1": x + w, "top": 40.67, "upright": True} for t, x, w in row]
+    drop, move = text_layer_fixes(chars)
+    assert drop == set()
+    assert list(move) == [(270.85, 40.67, " ")]
+    assert abs(move[(270.85, 40.67, " ")] - 270.78) < 1e-6  # just before the N
+
+
+def test_transcript_page_detection_ignores_scan_specks():
+    """Minutes 2014-05-06 p.80: 24 numbered lines and 24 specks from the scan's margin ('f', '~', 'I!')."""
+    from boc_pdf import page_is_transcript
+    numbered = "\n".join(f"{i} line of testimony number {i}" for i in range(1, 25))
+    specks = "\n".join(["f", "t", "~", '"', "I!", "I", "I!", "I!", "~", "i", "I", "'", "!/", "~: ii", '"', "ii",
+                        "Ii", "I!", "It", "Page 80", "Veritext/NJ Reporting Company", "800-227-8440", "{ 25 voice"])
+    assert page_is_transcript(numbered + "\n" + specks)
+    assert not page_is_transcript("WHEREAS, the Township\n" * 10)
+
+
+def test_roll_call_lines_with_leftover_line_numbers_and_split_names():
+    """Minutes 2011-05-17 p.12: a line number the clean-up left, and a surname the scan split in three."""
+    from boc_models import PageText
+    from boc_votes import normalize_speaker, to_turns
+    text = ("MADAM CLERK: Mayor Cocchiola?\nMAYOR COCCH I OLA: Aye.\nMADAM CLERK: Commissioner Petracco?\n"
+            "6 COMMISSIONER PETRACCO: Aye.\n4 I move the resolution.\n")
+    turns = to_turns([PageText(page_number=12, text=text)])
+    assert [(t.speaker, t.text) for t in turns] == [
+        ("MADAM CLERK", "Mayor Cocchiola?"), ("MAYOR COCCHIOLA", "Aye."),
+        ("MADAM CLERK", "Commissioner Petracco?"), ("COMMISSIONER PETRACCO", "Aye. 4 I move the resolution.")]
+    assert normalize_speaker("MAYOR KELLY III") == "MAYOR KELLY"
+    assert normalize_speaker("COMMISSIONER SCAR PELLI") == "COMMISSIONER SCARPELLI"
+
+
+def test_tabled_resolution_number_names_no_vote():
+    """Minutes 2012-07-03 p.17: 'And, Resolution 176-12 is going to be tabled tonight.' It was never voted on."""
+    from boc_votes import _spoken_resolutions
+    assert _spoken_resolutions("MAYOR PETRACCO: Aye. And, Resolution 176-12 is going to be tabled tonight.", "12") == []
+    assert _spoken_resolutions("I move Resolution 176-12. Second.", "12") == ["RES 176-12"]
+
+
+def test_second_call_of_a_member_who_answered_starts_the_next_roll_call():
+    """Minutes 2011-02-15 pp.18-19: the reading of the next resolution ran into the Mayor's 'Aye', so two roll calls
+    follow each other with no motion turn between them. A call repeated after no answer replaces the first."""
+    from boc_models import PageText
+    from boc_votes import parse_transcript_rollcalls
+    one = ("MADAM CLERK: Commissioner Scarpelli?\nCOMMISSIONER SCARPELLI: Aye .\nMADAM CLERK: Commissioner Tucci?\n"
+           "COMMISSIONER TUCCI: Aye .\nMADAM CLERK: Mayor Cocchiola?\n")
+    text = (one + "MAYOR COCCHIOLA: Aye . MR SCARPELLI Whereas the Township ... I move the resolution .\n"
+            + one + "MAYOR COCCHIOLA: Aye .\n")
+    calls = parse_transcript_rollcalls([PageText(page_number=18, text=text)])
+    assert [[e.name for e in rc.entries] for rc in calls] == [["SCARPELLI", "TUCCI", "COCCHIOLA"]] * 2
+    again = ("MADAM CLERK: Commissioner Evans?\nMADAM CLERK: Commissioner Evans?\nCOMMISSIONER EVANS: Aye.\n"
+             "MADAM CLERK: Commissioner Tucci?\nCOMMISSIONER TUCCI: Aye.\n")
+    calls = parse_transcript_rollcalls([PageText(page_number=3, text=again)])
+    assert [[(e.name, e.raw) for e in rc.entries] for rc in calls] == [[("EVANS", "Aye."), ("TUCCI", "Aye.")]]
+
+
+def test_speaker_labels_the_scan_garbled():
+    """'MR . SCARPELLI:' (a space before the period) and line numbers left before any label."""
+    from boc_models import PageText
+    from boc_votes import to_turns
+    text = "MR . SCARPELLI: Whereas the Township\n6 UNIDENTIFIED COMMISSIONER: Second .\n0 MADAM CLERK: Commissioner Evans?"
+    assert [(t.speaker, t.text) for t in to_turns([PageText(page_number=19, text=text)])] == [
+        ("MR. SCARPELLI", "Whereas the Township"), ("UNIDENTIFIED COMMISSIONER", "Second ."),
+        ("MADAM CLERK", "Commissioner Evans?")]
+
+
+def test_attendance_reply_starting_here_is_present_even_if_absent_follows():
+    """Minutes 2013-11-19 p.2: the clerk's 'All present, Mayor, with the exception of Commissioner Rogers who is absent'
+    ran on into the Mayor's reply 'Here.'; the Mayor was present and voted all evening."""
+    import datetime as dt
+    from boc_models import PageText
+    from boc_votes import build_transcript_votes
+    text = ("MADAM CLERK: Commissioner Tucci?\nCOMMISSIONER TUCCI: Here.\nMADAM CLERK: Commissioner Evans?\n"
+            "COMMISSIONER EVANS: Here.\nMADAM CLERK: Mayor Petracco?\nMAYOR PETRACCO: Here. All present, Mayor, with "
+            "the exception of Commissioner Rogers who is absent, excused this evening.\n"
+            "MAYOR PETRACCO: I move to close the public portion.\nCOMMISSIONER TUCCI: Second.\n"
+            "MADAM CLERK: Commissioner Tucci?\nCOMMISSIONER TUCCI: Aye.\nMADAM CLERK: Commissioner Evans?\n"
+            "COMMISSIONER EVANS: Aye.\nMADAM CLERK: Mayor Petracco?\n(Inaudible)\n")
+    led = build_transcript_votes("t.pdf", [PageText(page_number=2, text=text)], dt.date(2013, 11, 19), [])
+    assert not [v for v in led.votes if v.commissioner == "PETRACCO" and v.vote.value == "ABSENT"]
+
+
 def test_money_amounts_rejoined_only_when_well_formed():
     from boc_pdf import fix_money_spacing
     assert fix_money_spacing("Finance $2, 760, 719. 33,") == "Finance $2,760,719.33,"
     assert fix_money_spacing("Payroll $8 46, 936. 4 0") == "Payroll $846,936.40"
     assert fix_money_spacing("for $500 25 years") == "for $500 25 years"
+    # an amount at the end of a line is rejoined without running on into the next line
+    assert fix_money_spacing("was $ 1 30,907,768.69\n2. Amount") == "was $130,907,768.69\n2. Amount"
+    assert fix_money_spacing("(*) $ 129,559,221.88\n3. Seventy") == "(*) $129,559,221.88\n3. Seventy"
 
 
 def test_running_headers_and_footers_removed_from_minutes():
@@ -373,3 +482,127 @@ def test_bare_motion_after_hearing_close_is_the_ordinance_vote():
     assert set(seqs) == {"HEARING ORD 3575", "ORD 3575", "HEARING ORD 3576", "ORD 3576"}
     assert all(len(s) == 1 for s in seqs.values())
     assert {v.vote for v in led.votes if v.measure_id == "ORD 3575" and v.commissioner == "TUCCI"} == {"ABSTAIN"}
+
+
+def test_licence_and_permit_numbers_are_not_resolution_numbers():
+    from boc_votes import _spoken_resolutions
+    raffle = ("COMMISSIONER SCARPELLI: Whereas, raffle license applications have been received from the following "
+              "organization: Spring Garden School PTO, License Number 01-26, on-premises merchandise raffle")
+    assert _spoken_resolutions(raffle, "26") == []
+    assert _spoken_resolutions("PTO Radcliffe School, License number 06-15 for Tricky Tray; License No. 07-15", "15") == []
+    assert _spoken_resolutions('St. Mary\'s Rosary Society, License No. 11-09, 12-09, March 27, 2009;', "09") == []
+    assert _spoken_resolutions("Nutley Music Booster Association, License 14-12 and 15-12 for on-premise", "12") == []
+    # a typed list: '<title> No. <resolution>/', the title ending in 'Bid'
+    assert _spoken_resolutions('Reject All Bids Received for "Safe Routes to School" Bid No. 297-15/Authorize', "15") \
+        == ["RES 297-15"]
+    # misspoken, but a resolution: Nutley's ordinances have four-digit numbers
+    assert _spoken_resolutions("I have Ordinance Number 208-20. I move as written.", "20") == ["RES 208-20"]
+    assert _spoken_resolutions("Resolution No. 247-18 has been pulled, 248-18. Whereas,", "18") == ["RES 248-18"]
+    assert _spoken_resolutions("I move Resolutions 281 and 282-26.", "26") == ["RES 281-26", "RES 282-26"]
+
+
+def test_resolution_adopted_at_an_earlier_meeting_is_a_reference():
+    """2015-09-15 transcript p.26: the resolution read rescinds Resolution 224-15, which the certified forms show
+    adopted on 2015-08-04. Named in the reading, 224-15 is not the measure voted on."""
+    import datetime as dt
+    from boc_models import PageText
+    from boc_votes import build_transcript_votes
+    roll = ("MADAM CLERK: Commissioner Rogers?\nCOMMISSIONER ROGERS: Aye.\nMADAM CLERK: Commissioner Tucci?\n"
+            "COMMISSIONER TUCCI: Aye.\nMADAM CLERK: Commissioner Evans?\nCOMMISSIONER EVANS: Aye.\n"
+            "MADAM CLERK: Commissioner Scarpelli?\nCOMMISSIONER SCARPELLI: Aye.\nMADAM CLERK: Mayor Petracco?\n"
+            "MAYOR PETRACCO: Aye.\n")
+    text = ("COMMISSIONER EVANS: WHEREAS, Resolution 224-15 was adopted by the Board of Commissioners of the Township "
+            "of Nutley at their meeting held on Tuesday, August 4th; NOW, THEREFORE, BE IT RESOLVED, by the Board of "
+            "Commissioners of the Township of Nutley, that Resolution No. 224-15 be and is hereby rescinded. So move.\n"
+            "COMMISSIONER TUCCI: Second.\n" + roll)
+    pages = [PageText(page_number=26, text=text, ocr=False)]
+    day = dt.date(2015, 9, 15)
+    assert {v.measure_id for v in build_transcript_votes("t.pdf", pages, day, []).votes} == {"RES 224-15"}
+    later = build_transcript_votes("t.pdf", pages, day, [], adopted_before=frozenset({"RES 224-15", "ORD 3300"}))
+    assert {v.measure_id for v in later.votes} == {"UNIDENTIFIED 2015-09-15#1"}
+
+
+def test_agenda_resolution_numbered_in_another_year_is_a_typo():
+    import datetime as dt
+    from boc_votes import AgendaItem, agenda_year_typos
+    items = [AgendaItem("RES 8-24", "resolution", "EVANS", "Award of Professional Services contract", 3),
+             AgendaItem("RES 10-25", "resolution", "EVANS", "Shared services", 3),
+             AgendaItem("ORD 3602", "ordinance_adopt", "KELLY", "Bond ordinance", 4)]
+    assert [a.measure_id for a in agenda_year_typos(items, dt.date(2025, 1, 7))] == ["RES 8-25", "RES 10-25", "ORD 3602"]
+    both = [AgendaItem("RES 257-20", "resolution", "", "a", 1), AgendaItem("RES 257-21", "resolution", "", "b", 1)]
+    assert [a.measure_id for a in agenda_year_typos(both, dt.date(2021, 10, 5))] == ["RES 257-20", "RES 257-21"]
+
+
+def test_certified_resolution_dates_follow_the_forms_own_evidence():
+    import sqlite3
+    from boc_ingest import redate_certified_resolutions
+    c = sqlite3.connect(":memory:")
+    c.executescript("""
+        CREATE TABLE processed_files (source_file TEXT PRIMARY KEY, meeting_date TEXT);
+        CREATE TABLE votes (source_file TEXT, page_number INTEGER, meeting_date TEXT, measure_id TEXT,
+                            commissioner TEXT, vote_basis TEXT);
+        CREATE TABLE pages (source_file TEXT, page_number INTEGER, text TEXT);
+        CREATE TABLE agenda_items (meeting_date TEXT, measure_id TEXT);""")
+    head = "BOARD OF COMMISSIONERS Resolution Introduced by: Mayor John V. Kelly, III Date: {} Seconded by: X No. {}"
+    cases = [  # (file, packet, page, stored, measure, header date or None, agenda dates, expected)
+        ("r2-4-25.pdf", "2025-02-04", 6, "2025-02-04", "RES 7-25", "January 7, 2025", ["2025-01-07"], "2025-01-07"),
+        ("r2-4-25.pdf", "2025-02-04", 1, "2025-02-04", "RES 1-25", "January 7, 2025", [], "2025-02-04"),
+        ("r2-4-25.pdf", "2025-02-04", 7, "2025-01-07", "RES 8-25", "January 7, 2025", ["2025-01-07"], "2025-01-07"),
+        ("r3-17-20.pdf", "2020-03-17", 24, "2020-01-14", "RES 71-20", "March 17, 2020", ["2020-03-17"], "2020-03-17"),
+        ("m3-4-14.pdf", "2014-03-04", 224, "2013-10-01", "RES 49-14", None, [], "2014-03-04"),
+        ("r5-18-21.pdf", "2021-05-18", 6, "2021-05-04", "RES 124-21", None, ["2021-05-18"], "2021-05-18"),
+        ("r4-17-18.pdf", "2018-04-17", 12, "2018-04-03", "RES 109-18", "April 3, 2018", ["2018-04-17"], "2018-04-03"),
+        ("o12-18-18.pdf", "2018-12-18", 3, "2018-12-20", "ORD 3407", None, [], "2018-12-20"),
+    ]
+    for src, packet, page, stored, mid, hdr, agenda, _ in cases:
+        c.execute("INSERT OR IGNORE INTO processed_files VALUES (?, ?)", (src, packet))
+        c.execute("INSERT INTO votes VALUES (?, ?, ?, ?, 'EVANS', 'certified_grid')", (src, page, stored, mid))
+        c.execute("INSERT INTO pages VALUES (?, ?, ?)", (src, page, head.format(hdr, mid) if hdr else "WHEREAS, ..."))
+        c.executemany("INSERT INTO agenda_items VALUES (?, ?)", [(d, mid) for d in agenda])
+    touched = redate_certified_resolutions(c)
+    got = {(src, mid): d for src, mid, d in c.execute("SELECT source_file, measure_id, meeting_date FROM votes")}
+    assert got == {(src, mid): want for src, _, _, _, mid, _, _, want in cases}
+    assert touched == {"2025-02-04", "2025-01-07", "2020-01-14", "2020-03-17", "2013-10-01", "2014-03-04",
+                       "2021-05-04", "2021-05-18"}
+
+
+def test_explicit_procedural_motion_beats_agenda_content():
+    """2024-03-05 pp.23-24: a resident's remarks on cancer screening, the bill list, 'Move the bills.' The roll call
+    is the bills, not 'Recognize March as Multiple Myeloma Awareness Month'."""
+    import datetime as dt
+    from boc_models import PageText
+    from boc_votes import AgendaItem, build_transcript_votes
+    roll = ("MADAM CLERK: Commissioner Kelly?\nCOMMISSIONER KELLY: Aye.\nMADAM CLERK: Commissioner Evans?\n"
+            "COMMISSIONER EVANS: Aye.\nMADAM CLERK: Commissioner Petracco?\nCOMMISSIONER PETRACCO: Aye.\n"
+            "MADAM CLERK: Commissioner Tucci?\nCOMMISSIONER TUCCI: Aye.\nMADAM CLERK: Mayor Scarpelli?\n"
+            "MAYOR SCARPELLI: Aye.\n")
+    text = ("MS. SMITH: March is the month to recognize this cancer; myeloma and colon cancer awareness matter, "
+            "and screening is so important for multiple people in the township.\n"
+            "MADAM CLERK: Thank you, Mayor. Bill list for March 5th, 2024. Public Affairs, $83,548.01.\n"
+            "COMMISSIONER EVANS: Move the bills.\nCOMMISSIONER KELLY: Second.\n" + roll)
+    agenda = [AgendaItem("RES 54-24", "resolution", "SCARPELLI", "Recognize March as Multiple Myeloma Awareness Month", 2)]
+    led = build_transcript_votes("t.pdf", [PageText(page_number=24, text=text, ocr=False)], dt.date(2024, 3, 5), agenda)
+    assert {v.measure_id for v in led.votes} == {"BILLS"}
+
+
+def test_executive_session_motion_is_not_the_item_announced_for_after_it():
+    """2022-04-05 p.20: 'we do require an executive session this evening. Upon return from the executive session we
+    will have our budget introduction ... I'll entertain that motion.' The roll call is the executive session, not
+    Resolution 100-22 (2022 Municipal Budget Introduction); an agenda item for the closed session itself still matches."""
+    import datetime as dt
+    from boc_models import PageText
+    from boc_votes import AgendaItem, build_transcript_votes
+    roll = ("THE CLERK: Commissioner Evans?\nCOMMISSIONER EVANS: Aye.\nTHE CLERK: Commissioner Kelly?\n"
+            "COMMISSIONER KELLY: Aye.\nTHE CLERK: Commissioner Petracco?\nCOMMISSIONER PETRACCO: Aye.\n"
+            "THE CLERK: Commissioner Scarpelli?\nCOMMISSIONER SCARPELLI: Aye.\nTHE CLERK: Mayor Tucci?\n"
+            "MAYOR TUCCI: Aye.\n")
+    text = ("MAYOR TUCCI: Before we get into our agenda, we do require an executive session this evening. Upon return "
+            "from the executive session we will have our 2022 municipal budget introduction, along with entertaining "
+            "both resolutions that are listed here. I'll entertain that motion.\nCOMMISSIONER EVANS: Second.\n" + roll)
+    pages = [PageText(page_number=20, text=text, ocr=False)]
+    budget = AgendaItem("RES 100-22", "resolution", "TUCCI", "2022 MUNICIPAL BUDGET INTRODUCTION", 2)
+    led = build_transcript_votes("t.pdf", pages, dt.date(2022, 4, 5), [budget])
+    assert {v.measure_id for v in led.votes} == {"EXEC SESSION"}
+    closed = AgendaItem("RES 99-22", "resolution", "TUCCI", "Executive Session - Contract Negotiations", 2)
+    led = build_transcript_votes("t.pdf", pages, dt.date(2022, 4, 5), [budget, closed])
+    assert {v.measure_id for v in led.votes} == {"RES 99-22"}

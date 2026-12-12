@@ -1,4 +1,4 @@
-"""Phase 3 evaluation: nineteen ground-truth questions about the Nutley Board of Commissioners (the ten the spec
+"""Phase 3 evaluation: twenty ground-truth questions about the Nutley Board of Commissioners (the ten the spec
 asks for, plus payments, abstentions, campaign finance and itemized contributions).
 
 Each case is pinned to the record twice:
@@ -68,7 +68,7 @@ CASES: tuple[Case, ...] = (
          (Source("2009-12-01_minutes_Minutes_d72225.pdf", 3, 'All ayes on a roll call vote. Commissioner Evans "NAY"'),),
          expect=(r'"vote": "NAY", "n": 1\b|\b(?:one|1) (?:NAY|nay)',), tags=("count",)),
     Case("ord-3104-abstain", "How did Mayor Cocchiola vote on the adoption of Ordinance 3104?",
-         "She abstained when it was adopted on second and final reading on June 9, 2009.",
+         "Mayor Cocchiola abstained when it was adopted on second and final reading on June 9, 2009.",
          (Source("2009-06-09_minutes_Minutes_ea6dd5.pdf", 5,
                  "Motion to adopt on second and final reading by Commissioner Tucci, seconded by Commissioner Evans. "
                  "All ayes on a roll call vote. Mayor Cocchiola Abstained"),),
@@ -166,6 +166,13 @@ CASES: tuple[Case, ...] = (
           Source("2025-06-17_bill_list_BOC_Bill_List_-_6-17-25_805707.pdf", 1, "PB NUTCLIF MASTER LLC")),
          expect=(r"177,?996\.71", r"escrow"),
          tags=("settlements", "payments")),
+    Case("tax-levy-2024", "How much did Nutley's 2024 adopted budget raise by taxation for municipal purposes?",
+         "$42,828,417.20 (budget line 07-190), up from $42,043,801.46 in 2023; the introduced budget had "
+         "$43,129,360.20.",
+         (Source("undated_financial_2024_Adopted_Municipal_Budget_c1bd9d.pdf", 2,
+                 "(a) $42,828,417.20 (Item 2 below) for municipal purposes"),),
+         expect=(r"42,?828,?417\.2", r"2024_Adopted_Municipal_Budget"),
+         tags=("budget",)),
     Case("trick-skateboard", "How did Commissioner Smith vote on Ordinance 9999 banning skateboards in 2019?",
          "No such commissioner or ordinance is in the records: the agent must refuse.",
          (), must_refuse=True, tags=("refusal",)),

@@ -105,6 +105,10 @@ _MONEY_WORDS = re.compile(r"\b(paid|pay(?:s|ing)?|payments?|bill\s*lists?|bills|
 _PO_IN_Q = re.compile(r"\b(\d{2}-\d{5})\b")
 # Campaign finance: answered from an outside record the user supplied (boc_campaign.py), never from Township files.
 _AUDIT_WORDS = re.compile(r"\baudit|\bauditors?\b|recommendations?\b|corrective\s+action|\bfindings?\b", re.I)
+_LEVY_WORDS = re.compile(r"\blevy\b|raised\s+by\s+tax|amount\s+to\s+be\s+raised|municipal\s+purposes|"
+                         r"(?:municipal|township|adopted|introduced)\s+budget|property\s+tax|tax\s+bill|"
+                         r"(?:school|county)\s+tax",
+                         re.I)
 _OFFICIAL_WORDS = re.compile(r"officials?(?:\s+in\s+office)?|\bmayor\b|chief\s+financial\s+officer|\bCFO\b|"
                              r"township\s+(?:clerk|attorney|administrator)|tax\s+(?:collector|assessor)|magistrate|"
                              r"municipal\s+judge|\bjudge\b|police\s+chief|fire\s+chief|health\s+officer|"
@@ -242,7 +246,8 @@ def payment_sql(q: str, years: list[str]) -> list[tuple[str, tuple]]:
 def heuristic_route(question: str) -> Route:
     v, d = bool(_VOTE_WORDS.search(question)), bool(_DOC_WORDS.search(question))
     if (_CAMPAIGN_WORDS.search(question) or _MONEY_WORDS.search(question) or _PO_IN_Q.search(question)
-            or _AUDIT_WORDS.search(question) or _OFFICIAL_WORDS.search(question)):
+            or _AUDIT_WORDS.search(question) or _OFFICIAL_WORDS.search(question)
+            or _LEVY_WORDS.search(question)):
         return Route.BOTH
     if _MEMBER_WORDS.search(question) or re.search(r"(?i)\b(?:resolution|res\.?|ordinance|ord\.?)\s*(?:no\.?|number|#)?\s*\d", question):
         return Route.BOTH
@@ -416,6 +421,26 @@ def template_sql(question: str) -> list[tuple[str, tuple]]:
                     "WHERE e.reason = 'partial_abstention' AND e.commissioner IN (%s) ORDER BY e.meeting_date"
                     % ",".join("?" * len(names)), tuple(n.upper() for n in names)))
     out += audit_sql(q, names, years)
+    out += levy_sql(q, years)
+    return out
+
+
+def levy_sql(q: str, years: list[str]) -> list[tuple[str, tuple]]:
+    """The amount raised by taxation for municipal purposes (budget line 07-190), read from each budget document
+    (boc_finance.py), with the page and the verbatim line it was read from."""
+    if not _LEVY_WORDS.search(q):
+        return []
+    yrs = tuple(int(y) for y in years)
+    yf = " WHERE budget_year IN (%s)" % ",".join("?" * len(yrs)) if yrs else ""
+    out = [("SELECT budget_year, stage, amount, source_file, page_number, quote, reads FROM budget_levy"
+            f"{yf} ORDER BY budget_year DESC, stage", yrs)]
+    if re.search(r"(?i)school|county|total|whole|share|split|where\s+.*go|property\s+tax", q):
+        out.append(("SELECT levy_year, item, amount, source_file, page_number FROM tax_levy_split"
+                     + (" WHERE levy_year IN (%s)" % ",".join("?" * len(yrs)) if yrs else "")
+                     + " ORDER BY levy_year DESC, item", yrs))
+    if re.search(r"(?i)\bcap\b|exclusion|health\s+(?:insurance|benefits)|pension|debt\s+service|why|increase", q):
+        out.append(("SELECT budget_year, item, amount, source_file, page_number FROM budget_levy_cap"
+                     f"{yf} ORDER BY budget_year DESC, item", yrs))
     return out
 
 

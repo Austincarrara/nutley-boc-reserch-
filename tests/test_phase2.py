@@ -6,7 +6,9 @@ A local HTTP server stands in for the township portal. Checked:
 - a second sync with nothing new downloads and ingests nothing and adds no rows;
 - a file replaced at the same URL is detected, the old version's rows are retired, the new
   version is ingested, and the other URL that still serves the old bytes is kept;
-- the schedule runs every Wednesday morning (after Tuesday meetings).
+- the schedule runs every Wednesday morning (after Tuesday meetings), with a second weekly run so the
+  cached knowledge base never goes 7 days unused;
+- a change to the parsing code makes the next sync derive the stored rows again, once.
 """
 
 from __future__ import annotations
@@ -143,9 +145,32 @@ def test_file_replaced_at_same_url_is_reingested_and_old_rows_retired(env):
 
 def test_weekly_schedule_runs_wednesday_morning():
     yml = (ROOT / ".github" / "workflows" / "sync_boc.yml").read_text()
-    m = re.search(r'cron:\s*"(\S+) (\S+) (\S+) (\S+) (\S+)"', yml)
-    assert m, "no cron schedule"
-    minute, hour, dom, month, dow = m.groups()
+    crons = re.findall(r'cron:\s*"(\S+) (\S+) (\S+) (\S+) (\S+)"', yml)
+    assert crons, "no cron schedule"
+    minute, hour, dom, month, dow = crons[0]
     assert (dom, month, dow) == ("*", "*", "3")          # every Wednesday
     assert 9 <= int(hour) <= 15                          # morning in New Jersey (UTC-4/-5)
+    # a second weekly run keeps the cached knowledge base in use: GitHub deletes a cache unused for 7 days
+    days = sorted(int(c[4]) for c in crons)
+    assert len(days) >= 2 and max((b - a) % 7 or 7 for a, b in zip(days, days[1:] + days[:1])) < 7
     assert "python sync_boc.py" in yml and "GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}" in yml
+
+
+def test_sync_derives_again_only_when_the_parsing_code_changes(env, monkeypatch):
+    _, base = env
+    import boc_ingest
+    from boc_db import connect
+    conn = connect()
+    try:   # the first sync found no fingerprint, derived everything again and recorded it
+        assert boc_ingest.stored_fingerprint(conn) == boc_ingest.derive_fingerprint()
+    finally:
+        conn.close()
+    before = _q("SELECT (SELECT COUNT(*) FROM votes), (SELECT COUNT(*) FROM agenda_items), (SELECT COUNT(*) FROM chunks)")
+    assert "rederived" not in _sync(base)                                     # same code: nothing derived again
+    monkeypatch.setattr(boc_ingest, "derive_fingerprint", lambda: "0" * 64)   # as if a parser had changed
+    rep = _sync(base)
+    assert rep["rederived"]["citation_files"] >= 1
+    assert _q("SELECT (SELECT COUNT(*) FROM votes), (SELECT COUNT(*) FROM agenda_items), "
+              "(SELECT COUNT(*) FROM chunks)") == before                       # same text, same rows, no duplicates
+    _no_duplicate_rows()
+    assert "rederived" not in _sync(base)                                     # recorded: not repeated

@@ -23,6 +23,8 @@ the records do not answer a question, the agent says so.
 | Every bill-list payment: P.O. number, vendor, amount, department split (2016 - today) | the bill list approved at each meeting (`boc_payments.py`) | `payments`, `bill_lists` (with whether the lines add up to the printed total) |
 | Township budgets, annual audits, annual financial and debt statements, Moody's rating reports, affordable-housing trust fund reports, bid tallies (2008 - today) | the Township's [Budget and Financial Documents](https://www.nutleynj.org/budget-and-financial-documents), [Affordable Housing Reports](https://www.nutleynj.org/AffordableHousingReports) and [Bid Notices](https://www.nutleynj.org/bid-notices) pages | `pages`, `chunks` with `document_type = 'financial'` (undated: not tied to a meeting; one chunk per page) |
 | The auditor's recommendations, what became of the prior year's, and the "Officials in Office" schedule (Mayor, each commissioner's department, clerk, CFO, attorney, magistrate) for every audit 2009-2025 | the annual audits (`boc_finance.py`) | `audit_recommendations`, `audit_corrective_action`, `audit_officials` |
+| The amount raised by taxation for municipal purposes (budget line 07-190) from every introduced, amended, certified and adopted budget, 2008-2026, with the page, the verbatim line and how many places in the budget agree | the municipal budgets (`boc_finance.py`) | `budget_levy` |
+| Each budget's levy cap sheet (the 2% increase, exclusions for health insurance, pensions, debt service and capital, the cap bank used, the maximum allowed and how far under it the levy came), 2020-2026; and each Annual Financial Statement's split of the whole property tax (total levy, school district tax, county taxes, the Township's own amount) | the budgets and Annual Financial Statements (`boc_finance.py`, read from the PDFs' layout) | `budget_levy_cap`, `tax_levy_split` |
 | Campaign-finance summaries per member and election (NJ ELEC totals and filing logs, 1992-2028) | **outside record**: a Word compilation the user supplied; ELEC itself refuses automated access | `campaign_finance`, `campaign_filings` (`document_type = 'outside_record'`; never mixed with Township records) |
 | Itemized campaign contributions to the five current members (giver, employer, date, amount) and givers whose name matches a bill-list payee | **outside record**: ELEC's contribution search, exported to .xlsx by the user | `campaign_contributions` (one spreadsheet row = one citable page), `campaign_vendor_matches` (name matches only) |
 | Meetings (incl. cancelled and special) and video links | portal + archive | `meetings`, `media_links` |
@@ -47,7 +49,10 @@ Each vote carries the **date it was cast**. Court-reporter files often bundle a 
 continued sittings (e.g. the Dec 18, 2018 file also holds the Dec 20 continued meeting); sittings are
 split by dated page headers, recording notes and the clerk's own statements. A transcript roll call
 is not stored again when a certified grid exists for the same date and measure; a disagreement is
-logged as `source_conflict`.
+logged as `source_conflict`. The motion to go into executive session is itself a numbered resolution:
+the transcript's roll call is matched to the day's certified closed-session resolution, and where the
+Board closed the meeting twice, each roll call (in the order held) to the first resolution whose
+recorded votes agree with it, so a closed session is not counted twice.
 
 **One vote is recorded once.** Beyond SHA-256 (identical bytes), `boc_dedupe.py` finds the same
 document posted under different names: identical text, or the same packet scanned twice (OCR
@@ -77,11 +82,11 @@ second vote: an unnumbered motion is matched to the agenda ordinance whose title
 | `boc_agent.py` | Router (`SQL_VOTES` / `RAG_DOCS` / `BOTH`), evidence gathering, answer drafting, deterministic citation verification, self-audit, `agent_lessons.json` |
 | `boc_dedupe.py` | Re-posted copies of one document (by text, not bytes) and reconciliation of their certified votes |
 | `boc_payments.py` | Bill lists -> `payments` (P.O., vendor, amount, department split) and `bill_lists` (does each list add up to its printed total?) |
-| `boc_finance.py` | Annual audits -> the auditor's Summary of Recommendations (`audit_recommendations`), the Corrective Action Plan on the prior year's (`audit_corrective_action`) and the Officials in Office schedule (`audit_officials`), verbatim with file and page |
+| `boc_finance.py` | Annual audits -> the auditor's Summary of Recommendations (`audit_recommendations`), the Corrective Action Plan on the prior year's (`audit_corrective_action`) and the Officials in Office schedule (`audit_officials`), verbatim with file and page; each municipal budget's tax levy for municipal purposes (`budget_levy`), its levy cap sheet (`budget_levy_cap`) and each Annual Financial Statement's split of the property tax (`tax_levy_split`) |
 | `boc_campaign.py` | Imports outside records the user supplies: a Word compilation of NJ ELEC campaign-finance summaries -> `campaign_finance`, `campaign_filings`; ELEC's itemized contributions export (.xlsx) -> `campaign_contributions`, plus giver/payee name matches -> `campaign_vendor_matches` |
 | `report_boc.py` | Writes `reports/boc_knowledge_report.md` and CSVs (meetings, ordinances, split votes, non-fair-and-open contracts, closed sessions) from the read-only database |
 | `overview_boc.py` | One-page HTML overview (`reports/overview.html`): coverage, findings, members, the eval questions and the modules, all read from the database and the report |
-| `eval_boc.py` | Nineteen ground-truth questions (the spec's ten plus payments, abstentions, campaign finance, contributions, the annual audits, a redevelopment plan and a settlement); exits non-zero unless all pass |
+| `eval_boc.py` | Twenty ground-truth questions (the spec's ten plus payments, abstentions, campaign finance, contributions, the annual audits, a redevelopment plan, a settlement and the tax levy); exits non-zero unless all pass |
 
 All models are Pydantic v2 (`boc_models.py`); settings come from `boc_config.py` (env prefix `BOC_`).
 
@@ -96,7 +101,7 @@ export GOOGLE_API_KEY=...                                   # optional, see belo
 
 **The knowledge base.** A fresh clone has no database: the 3 GB of meeting PDFs and the statute files
 are not in git (they are public, and `python sync_boc.py --full` downloads and reads them again). The
-database built from them ships compressed in `seed/` (three parts, about 133 MB). Restore it with
+database built from them ships compressed in `seed/` (three parts, about 137 MB). Restore it with
 
 ```bash
 mkdir -p data && cat seed/boc.sqlite3.xz.part-* | xz -d > data/boc.sqlite3
@@ -125,7 +130,7 @@ python boc_ingest.py --rederive --chunks   # ... and rebuild the search chunks
 python boc_ingest.py --minutes-grids       # read the certified vote forms filed inside minutes packets
 python boc_agent.py "How did Commissioner Evans vote on Resolution 302-09?"
 python boc_payments.py --rebuild   # re-read every bill list after a parser change
-python boc_finance.py              # re-read the audits' recommendations and officials schedules (--show 2012)
+python boc_finance.py              # re-read the audits' recommendations, officials schedules and budget tax levies (--show 2012)
 python boc_campaign.py --import "ELEC summary.docx"   # add a campaign-finance compilation (stored once, by SHA-256)
 python boc_campaign.py --contributions "contributions.xlsx"   # add ELEC's itemized contributions export (once, by SHA-256)
 python boc_campaign.py --rematch   # recompute giver/payee name matches after new bill lists
@@ -147,16 +152,20 @@ Township vendors?*
 ## Schedule
 
 `.github/workflows/sync_boc.yml` runs `sync_boc.py` **every Wednesday at 11:17 UTC** (6:17 a.m.
-EST / 7:17 a.m. EDT), the morning after the Board's Tuesday meetings, and on demand. The knowledge
-base persists in the Actions cache (the first run unpacks `seed/` instead of starting from nothing);
-the sync report is uploaded as an artifact. Store the key as the
+EST / 7:17 a.m. EDT), the morning after the Board's Tuesday meetings, again **on Saturdays at 15:41
+UTC** (for minutes and vote forms posted later in the week), and on demand. The knowledge base
+persists in the Actions cache (the first run unpacks `seed/` instead of starting from nothing); the
+Saturday run also keeps that cache from expiring, since GitHub deletes a cache unused for 7 days.
+When the parsing code has changed since the stored rows were derived, the sync derives them again
+from the stored page text (a fingerprint of the code is kept in `kb_meta`), so a parser fix applies to
+every meeting, not only new ones. The sync report is uploaded as an artifact. Store the key as the
 repository secret `GOOGLE_API_KEY` (optional). The run **fails** if any eval case fails, so a
 regression is visible and is fixed in code, not silently by CI.
 
 Without GitHub, the equivalent cron line:
 
 ```cron
-17 6 * * 3  cd /path/to/nutley-boc && . .venv/bin/activate && python sync_boc.py >> data/sync.log 2>&1
+17 6 * * 3,6  cd /path/to/nutley-boc && . .venv/bin/activate && python sync_boc.py >> data/sync.log 2>&1
 ```
 
 ## Guardrails
@@ -220,9 +229,9 @@ certain stays `UNIDENTIFIED`.
   for word. The report counts an ordinance as adopted only on a recorded adoption roll call.
 
 Coverage on 2026-12-12: 2,653 files (2,590 documents once 63 re-posted copies are counted once),
-51,726 document pages, 518 meeting dates (500 held, 443 with minutes online), 9,866 roll calls and
-47,001 member votes (19,588 from certified forms, 21,634 from transcripts, 5,779 from typed
-minutes), 504 ordinance numbers, 54,742 bill-list payment lines from 258 bill lists, 122 Township
+51,726 document pages, 518 meeting dates (500 held, 443 with minutes online), 9,854 roll calls and
+47,015 member votes (19,578 from certified forms, 21,633 from transcripts, 5,804 from typed
+minutes), 505 ordinance numbers, 54,742 bill-list payment lines from 258 bill lists, 122 Township
 finance records (7,777 pages; 17 annual audits, 2009-2025, with 58 recommendations and 335
 officials-schedule rows), 373 department reports, 1,243 itemized campaign contributions (outside
 record) and 55,955 NJ statute sections.

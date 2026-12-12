@@ -402,3 +402,36 @@ def test_ordinance_vote_action_follows_the_ordinance_header():
     store_transcript(conn, "m.pdf", D(2018, 12, 4), led)
     got = dict(conn.execute("SELECT meeting_date, action FROM votes").fetchall())
     assert got == {"2018-12-04": "introduction", "2018-12-18": ""}     # hearing night, not final passage
+
+
+def test_two_closed_sessions_pair_with_their_certified_resolutions():
+    """2018-02-06: the clerk certified two closed-session resolutions (47-18, 48-18). The transcript's roll calls on
+    going into executive session are those votes, in order, and are not stored a second time; a roll call whose
+    votes agree with neither resolution is kept."""
+    from boc_db import SCHEMA
+    from boc_models import VoteRecord, VoteValue
+    from boc_ordinances import SCHEMA as ORD_SCHEMA
+    from boc_votes import TranscriptLedger, store_transcript
+    conn = sqlite3.connect(":memory:")
+    conn.executescript(SCHEMA + ORD_SCHEMA)
+    members = ("EVANS", "PETRACCO", "TUCCI")
+    for mid, absent in (("RES 47-18", "TUCCI"), ("RES 48-18", None)):
+        for who in members:
+            conn.execute("INSERT INTO votes (source_file, page_number, meeting_date, measure_id, measure_summary, "
+                         "commissioner, vote, action, roll_call_seq, measure_match, vote_basis) VALUES "
+                         "('r.pdf', 30, '2018-02-06', ?, 'move into closed executive session to discuss', ?, ?, "
+                         "'adoption', 0, 'certified_record', 'certified_grid')",
+                         (mid, who, "ABSENT" if who == absent else "AYE"))
+
+    def call(seq: int, absent: str | None = None, nay: str | None = None) -> list[VoteRecord]:
+        return [VoteRecord(source_file="m.pdf", page_number=seq, meeting_date=D(2018, 2, 6), measure_id="EXEC SESSION",
+                           measure_summary="", commissioner=who,
+                           vote=VoteValue.ABSENT if who == absent else VoteValue.NAY if who == nay else VoteValue.AYE,
+                           action="approval", roll_call_seq=seq, measure_match="procedural") for who in members]
+
+    store_transcript(conn, "m.pdf", D(2018, 2, 6), TranscriptLedger(call(3, absent="TUCCI") + call(23), [], set(members)))
+    assert conn.execute("SELECT COUNT(*) FROM votes WHERE source_file = 'm.pdf'").fetchone()[0] == 0
+    assert conn.execute("SELECT COUNT(*) FROM vote_exceptions").fetchone()[0] == 0
+    # one roll call whose votes agree with neither resolution: kept, not forced onto one
+    store_transcript(conn, "m.pdf", D(2018, 2, 6), TranscriptLedger(call(23, nay="EVANS"), [], set(members)))
+    assert conn.execute("SELECT COUNT(*), MIN(measure_id) FROM votes WHERE source_file = 'm.pdf'").fetchone() == (3, "EXEC SESSION")

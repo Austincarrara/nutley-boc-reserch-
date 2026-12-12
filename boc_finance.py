@@ -64,6 +64,32 @@ CREATE TABLE IF NOT EXISTS audit_officials (
     PRIMARY KEY (source_file, line_no)
 );
 CREATE INDEX IF NOT EXISTS ix_audit_officials_member ON audit_officials(member_key, audit_year);
+CREATE TABLE IF NOT EXISTS budget_levy (
+    budget_year INTEGER NOT NULL,
+    stage TEXT NOT NULL,            -- adopted | introduced | certified | amended (from the document's title)
+    title TEXT NOT NULL,            -- the title on the Township's finance page
+    amount REAL NOT NULL,           -- amount to be raised by taxation for municipal purposes (line 07-190)
+    source_file TEXT PRIMARY KEY,
+    page_number INTEGER NOT NULL,
+    quote TEXT NOT NULL,            -- verbatim (whitespace collapsed) text the amount was read from
+    reads INTEGER NOT NULL          -- places in the document where the same amount was read (1 = check the page)
+);
+CREATE TABLE IF NOT EXISTS tax_levy_split (
+    levy_year INTEGER NOT NULL,
+    source_file TEXT NOT NULL,      -- the Annual Financial Statement
+    page_number INTEGER NOT NULL,
+    item TEXT NOT NULL,             -- total_levy | school_tax | county_tax | municipal_and_library
+    amount REAL NOT NULL,
+    PRIMARY KEY (source_file, item)
+);
+CREATE TABLE IF NOT EXISTS budget_levy_cap (
+    budget_year INTEGER NOT NULL,
+    source_file TEXT NOT NULL,
+    page_number INTEGER NOT NULL,   -- the budget's levy cap calculation sheet
+    item TEXT NOT NULL,             -- two_percent_increase, health_insurance_exclusion, ..., over_under_cap
+    amount REAL NOT NULL,           -- as printed; a figure in parentheses is negative
+    PRIMARY KEY (source_file, item)
+);
 """
 
 _AUDIT_TITLE = re.compile(r"^\s*((?:19|20)\d{2})\s+Audit\s*$", re.I)
@@ -202,6 +228,193 @@ def member_key(name: str, title: str) -> str | None:
     return words[-1].upper().replace("’", "'") if words else None
 
 
+# The municipal tax levy: "Amount to be Raised by Taxation for Municipal Purposes", budget line 07-190 (item 6(a),
+# sheet 11). Two places print it: the budget's adoption resolution ("(a) $X (item 2 below) for municipal
+# purposes") and the sheets themselves. OCR sometimes drops a leading digit, so a figure that is the tail of
+# another figure read from the same budget is discarded.
+_LEVY_NUM = r"([1-9]\d{0,2}(?:,\d{3}){2,}\.\d{2})"
+_LEVY_PATTERNS = (
+    re.compile(r"(?is)\(a\)\s*\$\s*" + _LEVY_NUM + r"\s*\(item\s*2\s*below\)\s*for\s+municipal\s+purposes"),
+    re.compile(r"(?is)(?:RAISED\s+BY\s+TAXATION\s+FOR\s+MUNICIPAL\s+PURPOSE\w*|Local\s+Tax\s+for\s+Munici\w*\s+Pu\w*)"
+               r".{0,60}?07[-\s]?[1l]90\s*\$?\s*" + _LEVY_NUM),
+)
+_BUDGET_TITLE = re.compile(r"^((?:19|20)\d{2})\s+(?:(Adopted|Introduced|Certified)\s+)?Municipal\s+Budget(.*)$", re.I)
+
+
+def budget_docs(conn: sqlite3.Connection) -> list[tuple[int, str, str, str]]:
+    """(year, stage, title, source_file) for each municipal budget document (not presentations or summaries)."""
+    out = []
+    for title, src in conn.execute("SELECT title, source_file FROM processed_files WHERE document_type = 'financial'"):
+        m = _BUDGET_TITLE.match((title or "").strip())
+        if not m or re.search(r"(?i)presentation|user friendly|summary", m.group(3)):
+            continue
+        stage = "amended" if re.search(r"(?i)amend", m.group(3)) else (m.group(2) or "adopted").lower()
+        out.append((int(m.group(1)), stage, title, src))
+    return sorted(out)
+
+
+def levy_from_pages(pages: list[tuple[int, str]]) -> tuple[float, int, str, int] | None:
+    """The budget's tax levy for municipal purposes: (amount, page, verbatim quote, times read), or None."""
+    found: list[tuple[str, int, str]] = []
+    for pn, text in pages:
+        for rx in _LEVY_PATTERNS:
+            found += [(m.group(1), pn, re.sub(r"\s+", " ", m.group(0)).strip()) for m in rx.finditer(text or "")]
+    if not found:
+        return None
+    values = {v for v, _, _ in found}
+    keep = [f for f in found if not any(o != f[0] and o.endswith(f[0]) for o in values)]
+    counts: dict[str, int] = {}
+    for v, _, _ in keep:
+        counts[v] = counts.get(v, 0) + 1
+    best = max(counts, key=lambda v: (counts[v], -min(pn for x, pn, _ in keep if x == v)))
+    pn, quote = min((pn, q) for v, pn, q in keep if v == best)
+    reads = sum(1 for v, _, _ in found if best.endswith(v))  # a truncated reading of the same figure agrees
+    return float(best.replace(",", "")), pn, quote, reads
+
+
+# The levy cap calculation sheet (N.J.S.A. 40A:4-45.45): two columns side by side, so it is read from the
+# layout text, label and figure on the same line.
+LEVY_CAP_ITEMS = {
+    "two_percent_increase": r"Plus\s+2\s?%\s+CAP\s+Increase",
+    "health_insurance_exclusion": r"Allowable\s+Health\s+Insurance\s+Costs?\s+Increase",
+    "pension_exclusion": r"Allowable\s+Pension\s+Obligations?\s+Increases?",
+    "debt_service_exclusion": r"Allowable\s+Debt\s+Service\s+and\s+Capital\s+Leases\s+Inc\.?",
+    "capital_improvements_exclusion": r"Allowable\s+Capital\s+Improvements\s+Increase",
+    "total_exclusions": r"Add\s+Total\s+Exclusions",
+    "cap_bank_applied": r"Levy\s+CAP\s+Bank\s+Applied",
+    "maximum_allowable": r"MAXIMUM\s+ALLOWABLE\s+AMOUNT\s+TO\s+BE\s+RAISED\s+BY\s+TAXATION",
+    "over_under_cap": r"OVER\s+OR\s+\(UNDER\)\s+2\s?%\s+LEVY\s+CAP",
+}
+_CAP_SHEET = re.compile(r"(?i)LEVY\s+CAP\s+CALCULATION|2\s?%\s+LEVY\s+CAP")
+
+
+def _amount(raw: str) -> float:
+    v = float(re.sub(r"[^\d.]", "", raw))
+    return -v if raw.strip().startswith("(") else v
+
+
+def levy_cap_from_layout(pdf: Path) -> tuple[int, dict[str, float]] | None:
+    """(page, {item: amount}) from a budget's levy cap calculation sheet, or None."""
+    try:
+        text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True,
+                              timeout=180).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return levy_cap_from_pages(text.split("\f"))
+
+
+def levy_cap_from_pages(pages: list[str]) -> tuple[int, dict[str, float]] | None:
+    """The fullest levy cap sheet among layout-text pages (1-based page number), or None."""
+    best: tuple[int, dict[str, float]] | None = None
+    for pn, page in enumerate(pages, 1):
+        if not _CAP_SHEET.search(page):
+            continue
+        got = {}
+        for item, label in LEVY_CAP_ITEMS.items():
+            m = re.search(label + r"[ \t]+(\(?\$?[ \t]?\d{1,3}(?:,\d{3})*\.\d{2}\)?)", page)
+            if m:
+                got[item] = _amount(m.group(1))
+        if "maximum_allowable" in got and (best is None or len(got) > len(best[1])):
+            best = (pn, got)
+    return best
+
+
+def rebuild_levy_cap(conn: sqlite3.Connection) -> int:
+    """Read each year's levy cap sheet from the final budget (adopted, else certified, else amended). Needs the
+    PDF; where it is absent (the weekly GitHub run) the rows already read are kept."""
+    pdf_dir = Path(get_settings().pdf_dir)
+    rank = {"adopted": 0, "certified": 1, "amended": 2}
+    by_year: dict[int, list[tuple[int, str]]] = {}
+    for year, stage, _, src in budget_docs(conn):
+        if stage in rank:
+            by_year.setdefault(year, []).append((rank[stage], src))
+    conn.execute("DELETE FROM budget_levy_cap WHERE source_file NOT IN (SELECT source_file FROM processed_files)")
+    n = 0
+    for year, docs in sorted(by_year.items()):
+        for _, src in sorted(docs):
+            pdf = pdf_dir / src
+            if not pdf.exists():
+                continue
+            got = levy_cap_from_layout(pdf)
+            if got:
+                conn.execute("DELETE FROM budget_levy_cap WHERE budget_year = ?", (year,))
+                conn.executemany("INSERT INTO budget_levy_cap VALUES (?,?,?,?,?)",
+                                 [(year, src, got[0], k, v) for k, v in got[1].items()])
+                n += 1
+                break
+    return n
+
+
+# The Annual Financial Statement splits the whole property tax the Township bills: the local school district
+# tax, the county taxes and the Township's own amount (municipal purposes plus the minimum library tax). Older
+# statements put a form code ("80109-00") between the label and the figure.
+_SPLIT_NUM = r"(?:\d{5}-(?:\d{2})?[ \t]+)?\$?[ \t]*(\d{1,3}(?:,\d{3})+\.\d{2})"
+TAX_SPLIT_ITEMS = {
+    "total_levy": re.compile(r"(?m)[5S]c\.\s+Total\s+((?:19|20)\d{2})\s+Tax\s+Levy[ \t.]+" + _SPLIT_NUM),
+    "school_tax": re.compile(r"(?m)^[ \t]*Local\s+District\s+School\s+Tax[ \t]+" + _SPLIT_NUM),
+    "county_tax": re.compile(r"(?m)^[ \t]*County\s+Taxes[ \t]+" + _SPLIT_NUM),
+    "municipal_and_library": re.compile(r"(?m)Total\s+Amount\s+to\s+be\s+Raised\s+by\s+Taxation[ \t]+" + _SPLIT_NUM),
+}
+_AFS_TITLE = re.compile(r"^((?:19|20)\d{2})\s+Annual\s+Financial\s+Statement\s*$", re.I)
+
+
+def tax_split_from_pages(pages: list[str]) -> dict[str, tuple[float, int]]:
+    """{item: (amount, page)} from an Annual Financial Statement's layout-text pages."""
+    got: dict[str, tuple[float, int]] = {}
+    for pn, page in enumerate(pages, 1):
+        for item, rx in TAX_SPLIT_ITEMS.items():
+            if item in got:
+                continue
+            m = rx.search(page)
+            if m:
+                got[item] = (float(m.groups()[-1].replace(",", "")), pn)
+    return got
+
+
+def rebuild_tax_split(conn: sqlite3.Connection) -> int:
+    """Read the levy split from each Annual Financial Statement's layout text. Needs the PDF; where it is absent
+    the rows already read are kept."""
+    pdf_dir = Path(get_settings().pdf_dir)
+    conn.execute("DELETE FROM tax_levy_split WHERE source_file NOT IN (SELECT source_file FROM processed_files)")
+    n = 0
+    for title, src in conn.execute("SELECT title, source_file FROM processed_files WHERE document_type = 'financial'"
+                                   ).fetchall():
+        m = _AFS_TITLE.match((title or "").strip())
+        pdf = pdf_dir / src
+        if not m or not pdf.exists():
+            continue
+        try:
+            text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True,
+                                  timeout=180).stdout
+        except (OSError, subprocess.SubprocessError):
+            continue
+        got = tax_split_from_pages(text.split("\f"))
+        conn.execute("DELETE FROM tax_levy_split WHERE source_file = ?", (src,))
+        if len(got) >= 2:  # a scanned statement yields nothing; a partly readable one keeps what was read
+            conn.executemany("INSERT INTO tax_levy_split VALUES (?,?,?,?,?)",
+                             [(int(m.group(1)), src, pg, k, v) for k, (v, pg) in got.items()])
+            n += 1
+    return n
+
+
+def rebuild_levy(conn: sqlite3.Connection) -> int:
+    """Read the tax levy from every municipal budget's stored text (no PDF needed)."""
+    n = 0
+    conn.execute("DELETE FROM budget_levy WHERE source_file NOT IN (SELECT source_file FROM processed_files)")
+    for year, stage, title, src in budget_docs(conn):
+        pages = [(int(p), t or "") for p, t in conn.execute(
+            "SELECT page_number, text FROM pages WHERE source_file = ? ORDER BY page_number", (src,))]
+        got = levy_from_pages(pages)
+        conn.execute("DELETE FROM budget_levy WHERE source_file = ?", (src,))
+        if got:
+            conn.execute("INSERT INTO budget_levy VALUES (?,?,?,?,?,?,?,?)",
+                         (year, stage, title, got[0], src, got[1], got[2], got[3]))
+            n += 1
+        else:
+            log.warning("no tax levy line read from %s", src)
+    return n
+
+
 def rebuild(conn: sqlite3.Connection, force: bool = False) -> dict[str, int]:
     """Read every ingested audit into the three tables. An audit already read is re-read only when its PDF is
     on disk (its layout is needed to keep the officials' columns apart) or with ``force``; this keeps the
@@ -248,6 +461,9 @@ def rebuild(conn: sqlite3.Connection, force: bool = False) -> dict[str, int]:
             else:
                 stats["audits_without_officials"] += 1
                 log.warning("no Officials in Office schedule found in %s", src)
+        stats["budget_levies"] = rebuild_levy(conn)
+        stats["levy_cap_sheets"] = rebuild_levy_cap(conn)
+        stats["tax_split_statements"] = rebuild_tax_split(conn)
     return stats
 
 

@@ -4,6 +4,9 @@ on:
   schedule:
     # Wednesdays 11:17 UTC (6:17 a.m. EST / 7:17 a.m. EDT), the morning after Tuesday meetings.
     - cron: "17 11 * * 3"
+    # Saturdays 15:41 UTC: picks up minutes and vote forms posted later in the week, and keeps the cached
+    # knowledge base in use (GitHub deletes a cache unused for 7 days; Wednesday runs alone are 7 days apart).
+    - cron: "41 15 * * 6"
   workflow_dispatch:
     inputs:
       full:

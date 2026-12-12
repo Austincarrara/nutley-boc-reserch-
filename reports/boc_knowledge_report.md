@@ -1,6 +1,6 @@
 # Nutley Board of Commissioners: knowledge report
 
-Built 2026-12-12T06:08 from `data/boc.sqlite3`. Every figure is a count from the database; every row names its file and page; every quotation is verbatim. Where the record is silent the report says so. Full lists are in the CSV files beside this report.
+Built 2026-12-12T14:21 from `data/boc.sqlite3`. Every figure is a count from the database; every row names its file and page; every quotation is verbatim. Where the record is silent the report says so. Full lists are in the CSV files beside this report.
 
 Contents: 1 What the database holds · 2 The commissioners · 3 Mayors and directors · 4 How the Board votes · 5 Ordinances · 6 Money, contracts and interests · 7 Changes after 2026-11-05 · 8 Inconsistencies in the Township's documents · 9 Records not online (OPRA) · 10 NJ law (verbatim) · 11 Asking the agent
 
@@ -45,32 +45,32 @@ Meeting dates listed by the Township (portal and archive): **518**; cancelled: *
 | 2026 | 31 | 2 | 27 | 9 | 23 | 17 | 5 | 2 |
 
 
-Recorded votes (one row per member per roll call): **47,001** in **9,866** roll calls.
+Recorded votes (one row per member per roll call): **47,015** in **9,854** roll calls.
 
 | How the vote was read | Rows | First | Last |
 |---|---|---|---|
-| transcript | 21634 | 2008-06-17 | 2026-10-20 |
-| certified_grid | 19588 | 2010-01-26 | 2026-10-20 |
-| minutes_summary | 5779 | 2008-01-02 | 2018-08-20 |
+| transcript | 21633 | 2008-06-17 | 2026-10-20 |
+| certified_grid | 19578 | 2010-01-26 | 2026-10-20 |
+| minutes_summary | 5804 | 2008-01-02 | 2018-08-20 |
 
 
 `certified_grid` = the clerk's signed Record of Vote form; `transcript` = the court reporter's verbatim roll call; `minutes_summary` = the clerk's typed minutes. When sources disagree, the vote is not entered; it is listed as an exception.
 
 | Unresolved item (not entered as a vote) | Source | Count |
 |---|---|---|
-| not_recorded | minutes | 1094 |
+| not_recorded | minutes | 1004 |
 | grid_blank | certified_grid | 871 |
-| unrecognized_response | minutes | 466 |
+| unrecognized_response | minutes | 487 |
 | grid_unreadable | certified_grid | 347 |
 | grid_unassigned | certified_grid | 181 |
-| no_response | minutes | 123 |
-| speaker_mismatch | minutes | 112 |
+| no_response | minutes | 118 |
+| speaker_mismatch | minutes | 106 |
 | grid_column_blank | certified_grid | 63 |
 | duplicate_measure_number | certified_grid | 43 |
 | grid_number_unconfirmed | certified_grid | 34 |
 | partial_abstention | minutes | 28 |
 | certification_date_conflict | certified_grid | 13 |
-| source_conflict | minutes | 13 |
+| source_conflict | minutes | 12 |
 | attendance_uncertain | minutes | 10 |
 | grid_column_ambiguous | certified_grid | 10 |
 | grid_column_unidentified | certified_grid | 9 |
@@ -80,7 +80,7 @@ Recorded votes (one row per member per roll call): **47,001** in **9,866** roll 
 | number_conflict | minutes | 3 |
 
 
-New Jersey statutes stored: **55,955** sections from **80** titles (UPDATED THROUGH P.L.2026, c.90, and J.R.2,UPDATED THROUGH AMENDMENTS ADOPTED IN NOVEMBER, 2021,Legislative Counsel's Table Of Contents UPDATED to P.L.2026, c.112 and JR 2.). Statute citations found in Board documents: **13,043**. Audio/video links: **378** (2014-10-21 to 2026-06-16).
+New Jersey statutes stored: **55,955** sections from **80** titles (UPDATED THROUGH P.L.2026, c.90, and J.R.2,UPDATED THROUGH AMENDMENTS ADOPTED IN NOVEMBER, 2021,Legislative Counsel's Table Of Contents UPDATED to P.L.2026, c.112 and JR 2.). Statute citations found in Board documents: **13,064**. Audio/video links: **378** (2014-10-21 to 2026-06-16).
 
 
 ## 2. The commissioners, one by one
@@ -119,7 +119,7 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2010 audit: Mayor; Director of Public Affairs (`undated_financial_2010_Audit_6721c1.pdf` p.73)
   - 2011 audit: Mayor; Director of Public Affairs (to 12/30/11) (`undated_financial_2011_Audit_dae8db.pdf` p.70)
   - 2012 audit: Mayor and Director of Public Affairs (to 01131112) (`undated_financial_2012_Audit_c5f3f8.pdf` p.69)
-- Recorded votes: AYE **1706**, NAY **0**, ABSTAIN **18**, ABSENT **146** on **111** meeting dates, 2008-01-02 to 2012-01-25.
+- Recorded votes: AYE **1743**, NAY **0**, ABSTAIN **18**, ABSENT **145** on **111** meeting dates, 2008-01-02 to 2012-01-25.
 - Every ABSTAIN vote (18), with the member's own words where the transcript has them:
   - 2009-06-09 ORD 3104: Ordinance 3104 (adoption) [minutes_summary] (`2009-06-09_minutes_Minutes_ea6dd5.pdf` p.5)
   - 2009-06-09 RES 161-09: WHEREAS, Bids for Construction of Bloomfield Avenue Section 4 for paving of street and sidewalk and curb repl… [minutes_summary] (`2009-06-09_minutes_Minutes_ea6dd5.pdf` p.6)
@@ -132,9 +132,9 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2010-12-21 RES 285-10: Award Contract/ Non-Fair & Open/Support & Maintenance Township Website/C3 Holdings, LLC/155 Franklin Avenue,… [certified_grid] (`2010-12-21_minutes_Minutes_1bcca5.pdf` p.101)
   - 2011-02-15 RES 38-11: Renewal Liquor License No. 0716-33-017-007/Terrazza Restaurant/2010-2011 [certified_grid] (`2011-02-15_minutes_Minutes_d0704a.pdf` p.53)
   - 2011-02-15 MINUTES: minutes, Mayor . Ve1itext/NJ Reporting Company MAYOR COCCHIOLA: Move on to correspondence . MADAM CLERK: We a… [transcript] (`2011-02-15_minutes_Minutes_d0704a.pdf` p.13) — "Abstain for conflict." (`2011-02-15_minutes_Minutes_d0704a.pdf` p.13)
-  - 2011-02-15 UNIDENTIFIED 2011-02-15#13: municipal clerk be herein authorized directly authorized to issue the license for July 1st, 2010 through June… [transcript] (`2011-02-15_minutes_Minutes_d0704a.pdf` p.23) — "Abstain." (`2011-02-15_minutes_Minutes_d0704a.pdf` p.23)
+  - 2011-02-15 UNIDENTIFIED 2011-02-15#14: municipal clerk be herein authorized directly authorized to issue the license for July 1st, 2010 through June… [transcript] (`2011-02-15_minutes_Minutes_d0704a.pdf` p.23) — "Abstain." (`2011-02-15_minutes_Minutes_d0704a.pdf` p.23)
   - 2011-12-06 RES 267-11: BOARD OF COMMISSIONERS TOWNSHIP OF NUTLEY, NEW JERSEY Resolution (Continued Meeting of December 6, 2011) Intr… [certified_grid] (`2011-12-06_minutes_Minutes_13200c.pdf` p.125)
-  - 2011-12-09 UNIDENTIFIED 2011-12-09#5: Joanne Cocchiola be and is hereby appointed as 6 municipal court judge for the unexpired term effective Decem… [transcript] (`2011-12-06_minutes_Minutes_13200c.pdf` p.79)
+  - 2011-12-09 UNIDENTIFIED 2011-12-09#7: Joanne Cocchiola be and is hereby appointed as 6 municipal court judge for the unexpired term effective Decem… [transcript] (`2011-12-06_minutes_Minutes_13200c.pdf` p.79)
   - 2012-01-06 RES 2-12: Award Non-Fair & Open Contract/Municipal Tax Counsel/Tax Appeals/Law Firm of Piro, Zinna, Cifelli, Paris & Ge… [minutes_summary] (`2012-01-03_minutes_Minutes_e80569.pdf` p.3)
   - 2012-01-17 RES 21-12: Fill Vacancy Office of the Mayor/Effective January 31, 2012 [certified_grid] (`2012-01-17_minutes_Minutes_5f3800.pdf` p.114)
   - 2012-01-17 COMMUNICATIONS: communications or -- I'm sorry -­ correspondence that needs to be approved, correct? MADAM CLERK: Yes Mayor.… [transcript] (`2012-01-17_minutes_Minutes_5f3800.pdf` p.5) — "Abstain." (`2012-01-17_minutes_Minutes_5f3800.pdf` p.5)
@@ -178,12 +178,12 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2023 audit: Director of Parks and Public Property (`undated_financial_2023_Audit_61eaa6.pdf` p.87)
   - 2024 audit: Director of Parks and Public Property (`undated_financial_2024_Audit_1ec713.pdf` p.87)
   - 2025 audit: Director of Parks and Public Property (`undated_financial_2025_Audit_14b4b2.pdf` p.87)
-- Recorded votes: AYE **8187**, NAY **3**, ABSTAIN **56**, ABSENT **1192** on **487** meeting dates, 2008-01-02 to 2026-10-20.
+- Recorded votes: AYE **8191**, NAY **3**, ABSTAIN **55**, ABSENT **1189** on **487** meeting dates, 2008-01-02 to 2026-10-20.
 - Every NAY vote:
   - 2009-01-20 UNIDENTIFIED 2009-01-20#10: a contract for furnishing and delivering one Tactical Truck be and is hereby awarded to Sirchie Acquisition Company LLC d/b/a Sirchie Finge… [transcript] (`2009-01-20_minutes_Minutes_1da5e7.pdf` p.23)
   - 2017-09-19 RES 209-17: Approve Change Order / Cleary, Giacobbe, Alfieri, Jacobs, LLC / Amount of $2,044.00 [certified_grid] (`2017-09-19_resolution_Resolutions_f27a33.pdf` p.13)
   - 2019-02-19 ORD 3412: ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 200 METRO URBAN RENEWAL, LLC AND GRANTING… [transcript] (`2019-02-19_minutes_Minutes_cfc2ee.pdf` p.41)
-- Every ABSTAIN vote (56), with the member's own words where the transcript has them:
+- Every ABSTAIN vote (55), with the member's own words where the transcript has them:
   - 2008-05-06 MINUTES: On a motion by Commissioner Scarpelli and seconded by Commissioner Orechio the Board of Commissioners Decembe… [minutes_summary] (`2008-05-06_minutes_Minutes_8e30fb.pdf` p.4)
   - 2008-05-06 MINUTES: On a motion by Commissioner Scarpelli and seconded by Commissioner Orechio the Board of Commissioners Februar… [minutes_summary] (`2008-05-06_minutes_Minutes_8e30fb.pdf` p.4)
   - 2009-06-09 RES 163-09: WHEREAS, sealed bids for furnishing and delivering POLICE UNIFORMS AND EQUIPMENT, were publicly opened and re… [minutes_summary] (`2009-06-09_minutes_Minutes_ea6dd5.pdf` p.7)
@@ -191,13 +191,14 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2010-04-06 RES 100-10: Authorize Service Agreement/AXA Equitable, 500 Plaza Drive, Secaucus, NJ 07094/Deferred Compensation Plan [transcript] (`2010-04-06_minutes_Minutes_8d93c5.pdf` p.24) — "Abstain." (`2010-04-06_minutes_Minutes_8d93c5.pdf` p.24)
   - 2012-01-06 RES 2-12: Award Non-Fair & Open Contract/Municipal Tax Counsel/Tax Appeals/Law Firm of Piro, Zinna, Cifelli, Paris & Ge… [minutes_summary] (`2012-01-03_minutes_Minutes_e80569.pdf` p.3)
   - 2012-02-21 RES 57-12: Agreement/Northwest Essex Community Healthcare Network, Inc./$10,000.00 No. 58/12/Authorize Award of Contract… [certified_grid] (`2012-02-21_minutes_Minutes_a0efdd.pdf` p.39)
+  - 2012-02-21 UNIDENTIFIED 2012-02-21#4: the Director of Public Affairs and the Township Clerk are hereby authorized to execute an agreement with Nort… [transcript] (`2012-02-21_minutes_Minutes_a0efdd.pdf` p.7) — "I abstain." (`2012-02-21_minutes_Minutes_a0efdd.pdf` p.7)
   - 2012-12-18 RES 329-12: Agreement/Northwest Essex Community Healthcare Network, Inc., 570 Belleville Avenue, Belleville, NJ/"Mental H… [certified_grid] (`2012-12-18_minutes_Minutes_8fccfb.pdf` p.91)
   - 2013-09-03 RES 215-13: Award Contract/Brush, Grass & Weed Removal/Brancato Landscaping Contractor, LLC, 105 Ohlson Avenue, Nutley, N… [certified_grid] (`2013-09-03_minutes_Minutes_61fbb8.pdf` p.69)
   - 2013-12-17 RES 301-13: Authorize Agreement/Community Mental Health Services/Year 2014 [certified_grid] (`2013-12-17_minutes_Minutes_b60062.pdf` p.115)
   - 2014-07-01 UNIDENTIFIED 2014-07-01#9: ing, particularly Article V, general regulations and article vii, use regulations." I move that this ordinanc… [transcript] (`2014-07-01_minutes_Minutes_fe221f.pdf` p.95) — "I abstain." (`2014-07-01_minutes_Minutes_fe221f.pdf` p.95)
   - 2014-07-15 RES 172-14: BE IT RESOLVED, by the Board of Comn1issioners, Township ofNutley that PashmanStein, 21 Main Street, Suite 10… [certified_grid] (`2014-07-15_minutes_Minutes_5278f4.pdf` p.165)
   - 2014-08-05 UNIDENTIFIED 2014-08-05#15: ERK: Commissioner Tucci? 1 ! I COMMISSIONER TUCCI: Aye. MADAM CLERK: Commissioner Evans? r ~ COMMISSIONER EVA… [transcript] (`2014-08-05_minutes_Minutes_dc8469.pdf` p.93) — "I abstain." (`2014-08-05_minutes_Minutes_dc8469.pdf` p.93)
-  - 2014-10-07 UNIDENTIFIED 2014-10-07#16: MADAM CLERK: And now, we move into board of commissioners meeting for August 19th, 2014 . UNIDENTIFIED SPEAKE… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.48) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.48)
+  - 2014-10-07 UNIDENTIFIED 2014-10-07#17: MADAM CLERK: And now, we move into board of commissioners meeting for August 19th, 2014 . UNIDENTIFIED SPEAKE… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.48) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.48)
   - 2014-12-02 RES 302-14: NOW, THEREFORE, BE IT RESOLVED by the Board of Commissioners of the Township of Nutley, County ofEssex, New J… [certified_grid] (`2014-12-02_minutes_Minutes_7f27d9.pdf` p.48)
   - 2015-09-15 MINUTES: minutes for August 18, 2015. I need a motion. COMMISSIONER SCARPELLI: Move. COMMISSIONER ROGERS: Second. [transcript] (`2015-09-15_minutes_Minutes_f09438.pdf` p.3) — "I abstain." (`2015-09-15_minutes_Minutes_f09438.pdf` p.3)
   - 2015-12-15 RES 370-15: BOARD OF COMMISSIONERS TOWNSHIP OF NUTLEY, NEW JERSEY Resolution Introduced by: Commissioner Steven L. Rogers… [certified_grid] (`2015-12-15_minutes_Minutes_394e43.pdf` p.145)
@@ -216,7 +217,6 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2018-12-04 RES 289-18: Authorize execution of contract with Northwest Essex Community Healthcare Network, 570 Belleville Avenue, Bel… [certified_grid] (`2018-12-04_resolution_Resolutions_9a7611.pdf` p.23)
   - 2019-09-17 MINUTES: minutes. COMMISSIONER TUCCI: Second. [transcript] (`2019-09-17_minutes_Minutes_8ccbe7.pdf` p.14) — "Abstain." (`2019-09-17_minutes_Minutes_8ccbe7.pdf` p.14)
   - 2019-11-07 RES 257-19: RESOLUTION FOR AN AGREEMENT MADE BETWEEN NORTHWEST ESSEX COMMUNITY HEALTHCARE NETWORK, A NON-PROFIT CORPORATI… [certified_grid] (`2019-11-07_resolution_Resolutions_535108.pdf` p.1)
-  - 2019-11-07 RES 257-18: Authorize execution of contract with Northwest Essex Community Healthcare Network, 570 Belleville Avenue, Bel… [transcript] (`2019-11-07_minutes_Minutes_2c8e38.pdf` p.37) — "Abstain." (`2019-11-07_minutes_Minutes_2c8e38.pdf` p.37)
   - 2020-08-18 EXEC SESSION: executive sessions, one on July 21st, 2020 and August 11, 2020. COMMISSIONER EVANS: Move it. COMMISSIONER PET… [transcript] (`2020-08-18_minutes_Minutes_a2e698.pdf` p.5) — "I will abstain on the July 21st set of minutes, and I vote aye for the August 11th." (`2020-08-18_minutes_Minutes_a2e698.pdf` p.5)
   - 2020-12-01 RES 290-20: Authorize execution of contract with Northwest Essex Community Healthcare Network, 570 Belleville Avenue, Bel… [certified_grid] (`2020-12-01_resolution_Resolutions_7bc362.pdf` p.16)
   - 2021-10-05 RES 265-21: RESOLUTION OF THE TOWNSHIP COMMISSIONERS OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF SETTLEMENT AG… [certified_grid] (`2021-10-05_resolution_BOC_Resolutions_-_10-5-21_6217f6.pdf` p.11)
@@ -230,13 +230,12 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2024-06-06 RES 144-24: Person-to-Person Transfer of Liquor License #0716-33-015-003 from Diamond Spring Café, LLC., to JAYIZZY 1081,… [certified_grid] (`2024-06-06_resolution_06.06.24_RESOLUTIONS_cae380.pdf` p.1)
   - 2024-09-03 ORD 3562: ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH DIAMOND SPRING RE… [certified_grid] (`2024-09-03_ordinance_BOC_Ord_3562_Adopt_e2c59e.pdf` p.4)
   - 2024-11-21 RES 336-24: Authorize an agreement with Northwest Essex Community Healthcare Network / Provision of behavioral healthcare… [certified_grid] (`2024-11-21_resolution_BOC_Resolutions_-_11-21-24_5e7d21.pdf` p.16)
+  - 2025-01-07 RES 1-25: WHEREAS, the Board of Commissioners (the "Board") of the Township of Nutley (the "Township") has identified a… [certified_grid] (`2025-02-04_resolution_BOC_Resolutions_-_2-4-25_aca804.pdf` p.1)
   - 2025-01-07 HEARING ORD 3574: Hearing on: BOND ORDINANCE PROVIDING FOR THE ACQUISITION OF LANDS AND THE BUILDINGS AND STRUCTURES THEREON IN… [transcript] (`2025-01-07_minutes_BOC_Meeting_Minutes_-_1-7-25_414b6d.pdf` p.22) — "Abstain." (`2025-01-07_minutes_BOC_Meeting_Minutes_-_1-7-25_414b6d.pdf` p.22)
   - 2025-01-07 ORD 3574: BOND ORDINANCE PROVIDING FOR THE ACQUISITION OF LANDS AND THE BUILDINGS AND STRUCTURES THEREON IN AND BY THE… [transcript] (`2025-01-07_minutes_BOC_Meeting_Minutes_-_1-7-25_414b6d.pdf` p.23) — "Abstain." (`2025-01-07_minutes_BOC_Meeting_Minutes_-_1-7-25_414b6d.pdf` p.23)
   - 2025-01-07 HEARING ORD 3575: Hearing on: AN ORDINANCE OF THE BOARD OF COMMISSIONERS OF THE TOWNSHIP OF NUTLEY IN THE COUNTY OF ESSEX AUTHO… [transcript] (`2025-01-07_minutes_BOC_Meeting_Minutes_-_1-7-25_414b6d.pdf` p.24) — "Abstain." (`2025-01-07_minutes_BOC_Meeting_Minutes_-_1-7-25_414b6d.pdf` p.24)
   - 2025-01-07 ORD 3575: AN ORDINANCE OF THE BOARD OF COMMISSIONERS OF THE TOWNSHIP OF NUTLEY IN THE COUNTY OF ESSEX AUTHORIZING THE A… [transcript] (`2025-01-07_minutes_BOC_Meeting_Minutes_-_1-7-25_414b6d.pdf` p.24) — "Abstain." (`2025-01-07_minutes_BOC_Meeting_Minutes_-_1-7-25_414b6d.pdf` p.24)
-  - 2025-01-07 RES 1-25: Authorized to execute an Installment Purchase Agreement with 777 Nutley, LLC and 413 Nutley, LLC, by way of O… [transcript] (`2025-01-07_minutes_BOC_Meeting_Minutes_-_1-7-25_414b6d.pdf` p.36) — "Abstain." (`2025-01-07_minutes_BOC_Meeting_Minutes_-_1-7-25_414b6d.pdf` p.36)
   - 2025-01-21 RES 13-25: Resolution authorizing the issuance of not exceeding $8,000,000 Bond Anticipation Notes of the Township of Nu… [transcript] (`2025-01-21_minutes_BOC_Meeting_Minutes_-_1-21-25_9219d1.pdf` p.12) — "Abstained." (`2025-01-21_minutes_BOC_Meeting_Minutes_-_1-21-25_9219d1.pdf` p.12)
-  - 2025-02-04 RES 1-25: WHEREAS, the Board of Commissioners (the "Board") of the Township of Nutley (the "Township") has identified a… [certified_grid] (`2025-02-04_resolution_BOC_Resolutions_-_2-4-25_aca804.pdf` p.1)
   - 2025-04-15 ORD 3580: ORDINANCE PROVIDING FOR INFORMATION TECHOLOGY COMPUTER EQUIPMENT, NETWORK AND FIBER LINE IMPROVEMENTS, IN AND… [transcript] (`2025-04-15_minutes_BOC_Minutes_-_4-15-25_0f0fae.pdf` p.13) — "Abstain." (`2025-04-15_minutes_BOC_Minutes_-_4-15-25_0f0fae.pdf` p.13)
   - 2025-12-16 RES 378-25: Changer Order No. 2 / Inglesino Taylor, LLC / OPRA-OPMA matters, compliance, procedural and general legal iss… [certified_grid] (`2025-12-16_resolution_BOC_Resolutions_-_12-16-25_81f7ef.pdf` p.50)
   - 2025-12-16 RES 379-25: Authorize the refund of land use application fees to 777 Nutley, LLC and 789 Bloomfield C95, LLC in the amoun… [certified_grid] (`2025-12-16_resolution_BOC_Resolutions_-_12-16-25_81f7ef.pdf` p.52)
@@ -275,7 +274,7 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2023 audit: Director of Revenue and Finance (`undated_financial_2023_Audit_61eaa6.pdf` p.87)
   - 2024 audit: Director of Revenue and Finance (`undated_financial_2024_Audit_1ec713.pdf` p.87)
   - 2025 audit: Director of Revenue and Finance (`undated_financial_2025_Audit_14b4b2.pdf` p.87)
-- Recorded votes: AYE **8627**, NAY **4**, ABSTAIN **14**, ABSENT **942** on **492** meeting dates, 2008-01-02 to 2026-10-20.
+- Recorded votes: AYE **8640**, NAY **4**, ABSTAIN **14**, ABSENT **939** on **492** meeting dates, 2008-01-02 to 2026-10-20.
 - Every NAY vote:
   - 2009-12-01 RES 302-09: Award Contract Non-Fair & Open Contract/Consulting Services/The Rodgers Group, LLC, P.O. Box 831, Island Heights, NJ 08732/Not to Exceed $3… [minutes_summary] (`2009-12-01_minutes_Minutes_d72225.pdf` p.3)
   - 2012-01-17 RES 21-12: Fill Vacancy Office of the Mayor/Effective January 31, 2012 [certified_grid] (`2012-01-17_minutes_Minutes_5f3800.pdf` p.114)
@@ -347,7 +346,7 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2023 audit: Mayor, Director of Public Works (`undated_financial_2023_Audit_61eaa6.pdf` p.87)
   - 2024 audit: Director of Public Works (`undated_financial_2024_Audit_1ec713.pdf` p.87)
   - 2025 audit: Director of Public Works (`undated_financial_2025_Audit_14b4b2.pdf` p.87)
-- Recorded votes: AYE **9187**, NAY **2**, ABSTAIN **13**, ABSENT **183** on **483** meeting dates, 2008-05-20 to 2026-10-20.
+- Recorded votes: AYE **9185**, NAY **2**, ABSTAIN **13**, ABSENT **187** on **483** meeting dates, 2008-05-20 to 2026-10-20.
 - Every NAY vote:
   - 2019-02-19 ORD 3411: ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 100 METRO URBAN RENEWAL, LLC AND GRANTING… [transcript] (`2019-02-19_minutes_Minutes_cfc2ee.pdf` p.39)
   - 2019-02-19 ORD 3412: ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 200 METRO URBAN RENEWAL, LLC AND GRANTING… [transcript] (`2019-02-19_minutes_Minutes_cfc2ee.pdf` p.41)
@@ -356,9 +355,9 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2013-07-16 MINUTES: minutes this evening. They're all for the year 2013; January 4th, January 15th, February 5th, February 19th,… [transcript] (`2013-07-16_minutes_Minutes_ce3d6d.pdf` p.3) — "I abstain on January 3rd." (`2013-07-16_minutes_Minutes_ce3d6d.pdf` p.3)
   - 2014-10-07 MINUTES: minutes for 2005. I need a motion. UNIDENTIFIED SPEAKER: Move it. UNIDENTIFIED SPEAKER: Second. [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.41) — "I abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.41)
   - 2014-10-07 MINUTES: minutes for 20 07. \._ I need a motion. UNIDENTIFIED SPEAKER: Move it. UNIDENTIFIED SPEAKER: Second. [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.43) — "I abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.43)
-  - 2014-10-07 UNIDENTIFIED 2014-10-07#11: except for January 26th, August 17th, and November 9th. MADAM CLERK: We're going to move to budget workshop f… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.45) — "I abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.45)
-  - 2014-10-07 UNIDENTIFIED 2014-10-07#14: MADAM CLERK: Special board of education and board of commissioners defeated budget for May 5th, 2008? UNIDENT… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.47) — "I abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.47)
-  - 2014-10-07 UNIDENTIFIED 2014-10-07#15: MADAM CLERK: Special board of ed. and board of commissioners defeated budget for May 16th, 2008? UNIDENTIFIED… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.48) — "I abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.48)
+  - 2014-10-07 UNIDENTIFIED 2014-10-07#12: except for January 26th, August 17th, and November 9th. MADAM CLERK: We're going to move to budget workshop f… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.45) — "I abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.45)
+  - 2014-10-07 UNIDENTIFIED 2014-10-07#15: MADAM CLERK: Special board of education and board of commissioners defeated budget for May 5th, 2008? UNIDENT… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.47) — "I abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.47)
+  - 2014-10-07 UNIDENTIFIED 2014-10-07#16: MADAM CLERK: Special board of ed. and board of commissioners defeated budget for May 16th, 2008? UNIDENTIFIED… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.48) — "I abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.48)
   - 2016-05-17 RES 124-16: BE IT RESOLVED, by the Board ofCommissioners ofthe Township ofNutley, County ofEssex, State ofNew Jersey that… [certified_grid] (`2016-05-17_resolution_BOC_Resolutions_-_5-17-16_Re-Org_a4bf39.pdf` p.1)
   - 2016-05-17 RES 129-16: BE IT RESOLVED, by the Board of Commissioners of the Township of Nutley, County of Essex, State of New Jersey… [certified_grid] (`2016-05-17_resolution_BOC_Resolutions_-_5-17-16_Re-Org_a4bf39.pdf` p.6)
   - 2016-05-17 UNIDENTIFIED 2016-05-17#2: Joseph P. Scarpelli be appointed as mayor of the township of Nutley (resolution) [transcript] (`2016-05-17_minutes_Minutes_22cd74.pdf` p.22) — "Abstain." (`2016-05-17_minutes_Minutes_22cd74.pdf` p.22)
@@ -398,10 +397,10 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2023 audit: Director of Public Safety (`undated_financial_2023_Audit_61eaa6.pdf` p.87)
   - 2024 audit: Director of Public Safety (`undated_financial_2024_Audit_1ec713.pdf` p.87)
   - 2025 audit: Director of Public Safety (`undated_financial_2025_Audit_14b4b2.pdf` p.87)
-- Recorded votes: AYE **8176**, NAY **3**, ABSTAIN **29**, ABSENT **979** on **479** meeting dates, 2008-05-20 to 2026-10-20.
+- Recorded votes: AYE **8188**, NAY **3**, ABSTAIN **29**, ABSENT **978** on **481** meeting dates, 2008-05-20 to 2026-10-20.
 - Every NAY vote:
   - 2013-03-19 ORD 3229: Ordinance 3229 [transcript] (`2013-03-19_minutes_Minutes_6981a6.pdf` p.69)
-  - 2017-06-20 UNIDENTIFIED 2017-06-20#15: t does not pass. COMMISSIONER PETRACCO: If that's the rule, can we revote then? MR. GENITEMPO: If you'd like to rescind your vote and the c… [transcript] (`2017-06-20_minutes_Minutes_ba32e9.pdf` p.46)
+  - 2017-06-20 UNIDENTIFIED 2017-06-20#16: t does not pass. COMMISSIONER PETRACCO: If that's the rule, can we revote then? MR. GENITEMPO: If you'd like to rescind your vote and the c… [transcript] (`2017-06-20_minutes_Minutes_ba32e9.pdf` p.46)
   - 2019-02-19 ORD 3412: ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 200 METRO URBAN RENEWAL, LLC AND GRANTING… [transcript] (`2019-02-19_minutes_Minutes_cfc2ee.pdf` p.41)
 - Every ABSTAIN vote (29), with the member's own words where the transcript has them:
   - 2010-05-18 RES 127-10: Amendment to Resolution No. 94-10/C. Walter Searle Insurance/Correct Contract Amount $32,152.28 [minutes_summary] (`2010-05-18_minutes_Minutes_7fa7da.pdf` p.7)
@@ -422,9 +421,9 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2014-07-15 RES 164-14: Authorize Renewal of 2 Liquor Licenses/2014-2015 Licensing Period/"Nutley Pub Associates, LLC & "Carrino Dima… [certified_grid] (`2014-07-15_minutes_Minutes_5278f4.pdf` p.169)
   - 2014-10-07 MINUTES: minutes for 20 07. \._ I need a motion. UNIDENTIFIED SPEAKER: Move it. UNIDENTIFIED SPEAKER: Second. [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.43) — "I abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.43)
   - 2014-10-07 MINUTES: minutes for 2008? I need a motion. UNIDENTIFIED SPEAKER: Motion. UNIDENTIFIED SPEAKER: Second. [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.44) — "I abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.44)
-  - 2014-10-07 UNIDENTIFIED 2014-10-07#13: MADAM CLERK: Special board of ed. and board of commissioners defeated (sic) budget for April 22nd, 2008? UNID… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.47) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.47)
-  - 2014-10-07 UNIDENTIFIED 2014-10-07#14: MADAM CLERK: Special board of education and board of commissioners defeated budget for May 5th, 2008? UNIDENT… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.47) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.47)
-  - 2014-10-07 UNIDENTIFIED 2014-10-07#15: MADAM CLERK: Special board of ed. and board of commissioners defeated budget for May 16th, 2008? UNIDENTIFIED… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.48) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.48)
+  - 2014-10-07 UNIDENTIFIED 2014-10-07#14: MADAM CLERK: Special board of ed. and board of commissioners defeated (sic) budget for April 22nd, 2008? UNID… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.47) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.47)
+  - 2014-10-07 UNIDENTIFIED 2014-10-07#15: MADAM CLERK: Special board of education and board of commissioners defeated budget for May 5th, 2008? UNIDENT… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.47) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.47)
+  - 2014-10-07 UNIDENTIFIED 2014-10-07#16: MADAM CLERK: Special board of ed. and board of commissioners defeated budget for May 16th, 2008? UNIDENTIFIED… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.48) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.48)
   - 2015-03-03 RES 66-15: Award Contract for Insurance Accident and Safety Review/C. Walter Searle Insurance Agency LLC, 410 Franklin A… [certified_grid] (`2015-03-03_minutes_Minutes_678cc1.pdf` p.36)
   - 2015-03-03 RES 67-15: Award Contract for Consultant and Risk Manager/ C. Walter Searle Insurance Agency LLC, 410 Franklin Avenue, N… [certified_grid] (`2015-03-03_minutes_Minutes_678cc1.pdf` p.37)
   - 2015-09-15 MINUTES: minutes for August 18, 2015. I need a motion. COMMISSIONER SCARPELLI: Move. COMMISSIONER ROGERS: Second. [transcript] (`2015-09-15_minutes_Minutes_f09438.pdf` p.3) — "I was absent so I'll abstain also." (`2015-09-15_minutes_Minutes_f09438.pdf` p.3)
@@ -453,7 +452,7 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2018 audit: Director of Public Affairs (`undated_financial_2018_Audit_529168.pdf` p.85)
   - 2019 audit: Director of Public Affairs (`undated_financial_2019_Audit_3c852e.pdf` p.88)
   - 2020 audit: Director of Public Affairs (`undated_financial_2020_Audit_8f0547.pdf` p.90)
-- Recorded votes: AYE **3409**, NAY **1**, ABSTAIN **30**, ABSENT **680** on **222** meeting dates, 2012-05-15 to 2020-05-05.
+- Recorded votes: AYE **3392**, NAY **1**, ABSTAIN **30**, ABSENT **678** on **222** meeting dates, 2012-05-15 to 2020-05-05.
 - Every NAY vote:
   - 2017-06-20 RES 140-17: Renewal of Liquor Licenses / 2017-2018 Licensing Term [transcript] (`2017-06-20_minutes_Minutes_ba32e9.pdf` p.43)
 - Every ABSTAIN vote (30), with the member's own words where the transcript has them:
@@ -465,11 +464,11 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2014-10-07 MINUTES: minutes for 2008? I need a motion. UNIDENTIFIED SPEAKER: Motion. UNIDENTIFIED SPEAKER: Second. [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.43) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.43)
   - 2014-10-07 MINUTES: minutes for 2009? I need a motion. UNIDENTIFIED SPEAKER: Move it. UNIDENTIFIED SPEAKER: Second. [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.44) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.44)
   - 2014-10-07 MINUTES: minutes for 2010? UNIDENTIFIED SPEAKER: Move it. UNIDENTIFIED SPEAKER: Second. [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.45) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.45)
-  - 2014-10-07 UNIDENTIFIED 2014-10-07#11: except for January 26th, August 17th, and November 9th. MADAM CLERK: We're going to move to budget workshop f… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.45) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.45)
-  - 2014-10-07 UNIDENTIFIED 2014-10-07#12: MADAM CLERK: Mayor Petracco? '- --------------·--, ---·--------------- MAYOR PETRACCO: I abstain. MADAM CLERK… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.46) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.46)
-  - 2014-10-07 UNIDENTIFIED 2014-10-07#13: MADAM CLERK: Special board of ed. and board of commissioners defeated (sic) budget for April 22nd, 2008? UNID… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.46) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.46)
-  - 2014-10-07 UNIDENTIFIED 2014-10-07#14: MADAM CLERK: Special board of education and board of commissioners defeated budget for May 5th, 2008? UNIDENT… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.47) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.47)
-  - 2014-10-07 UNIDENTIFIED 2014-10-07#15: MADAM CLERK: Special board of ed. and board of commissioners defeated budget for May 16th, 2008? UNIDENTIFIED… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.47) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.47)
+  - 2014-10-07 UNIDENTIFIED 2014-10-07#12: except for January 26th, August 17th, and November 9th. MADAM CLERK: We're going to move to budget workshop f… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.45) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.45)
+  - 2014-10-07 UNIDENTIFIED 2014-10-07#13: MADAM CLERK: Mayor Petracco? '- --------------·--, ---·--------------- MAYOR PETRACCO: I abstain. MADAM CLERK… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.46) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.46)
+  - 2014-10-07 UNIDENTIFIED 2014-10-07#14: MADAM CLERK: Special board of ed. and board of commissioners defeated (sic) budget for April 22nd, 2008? UNID… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.46) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.46)
+  - 2014-10-07 UNIDENTIFIED 2014-10-07#15: MADAM CLERK: Special board of education and board of commissioners defeated budget for May 5th, 2008? UNIDENT… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.47) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.47)
+  - 2014-10-07 UNIDENTIFIED 2014-10-07#16: MADAM CLERK: Special board of ed. and board of commissioners defeated budget for May 16th, 2008? UNIDENTIFIED… [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.47) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.47)
   - 2014-10-07 HEARING ORD 3298: Motion to close the public hearing on Ordinance 3298 [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.69) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.69)
   - 2015-02-17 MINUTES: minutes for January 20th, 2015. I need a motion. COMMISSIONER TUCCI: Move it. COMMISSIONER EVANS: Second. [transcript] (`2015-02-17_minutes_Minutes_dbae0c.pdf` p.17) — "Abstain." (`2015-02-17_minutes_Minutes_dbae0c.pdf` p.17)
   - 2016-05-17 RES 125-16: BE IT RESOLVED, by the Board of Commissioners of the Township ofNutley, County ofEssex, State ofNew Jersey th… [certified_grid] (`2016-05-17_resolution_BOC_Resolutions_-_5-17-16_Re-Org_a4bf39.pdf` p.2)
@@ -504,8 +503,9 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2023 audit: Director of Public Affairs (`undated_financial_2023_Audit_61eaa6.pdf` p.87)
   - 2024 audit: Mayor, Director of Public Affairs (`undated_financial_2024_Audit_1ec713.pdf` p.87)
   - 2025 audit: Mayor, Director of Public Affairs (`undated_financial_2025_Audit_14b4b2.pdf` p.87)
-- Recorded votes: AYE **2785**, NAY **1**, ABSTAIN **20**, ABSENT **210** on **150** meeting dates, 2020-05-19 to 2026-10-20.
+- Recorded votes: AYE **2757**, NAY **2**, ABSTAIN **20**, ABSENT **210** on **150** meeting dates, 2020-05-19 to 2026-10-20.
 - Every NAY vote:
+  - 2025-10-21 RES 282-25: Award of non-fair and open contract to Thomas Greco Publishing, Inc./ Local Public Relations and Proactive Media Support / Term: November 1… [transcript] (`2025-10-21_minutes_BOC_Minutes_-_10-21-25_da84a1.pdf` p.36)
   - 2026-09-15 RES 254-26: Municipal and State support for timely regulation of Artificial Intelligence Technology to protect public health, safety, and welfare [certified_grid] (`2026-09-15_resolution_BOC_Resolutions_-_9-15-26_db4d6b.pdf` p.25)
 - Every ABSTAIN vote (20), with the member's own words where the transcript has them:
   - 2020-05-19 RES 115-20: Memorialize the approval for Cablevision of Oakland, 40 Potash Road, Oakland, New Jersey to install a ROLT an… [certified_grid] (`2020-05-19_resolution_Resolutions_232234.pdf` p.9)
@@ -759,30 +759,30 @@ The Township's appointed officers in the same schedules (clerk, chief financial 
 
 ## 4. How the Board votes
 
-- Roll calls in the ledger: **9,866**. Every member present voted AYE in **9,692** (**98.2%**).
-- Roll calls with at least one NAY: **11**. Roll calls with at least one ABSTAIN: **165**.
+- Roll calls in the ledger: **9,854**. Every member present voted AYE in **9,680** (**98.2%**).
+- Roll calls with at least one NAY: **12**. Roll calls with at least one ABSTAIN: **164**.
 
 | Year | Roll calls | with a NAY | with an ABSTAIN |
 |---|---|---|---|
-| 2008 | 388 | 0 | 5 |
-| 2009 | 549 | 2 | 5 |
-| 2010 | 464 | 0 | 10 |
-| 2011 | 474 | 0 | 6 |
-| 2012 | 551 | 1 | 11 |
-| 2013 | 466 | 1 | 10 |
-| 2014 | 567 | 0 | 23 |
+| 2008 | 392 | 0 | 5 |
+| 2009 | 553 | 2 | 5 |
+| 2010 | 467 | 0 | 10 |
+| 2011 | 487 | 0 | 6 |
+| 2012 | 557 | 1 | 12 |
+| 2013 | 471 | 1 | 10 |
+| 2014 | 571 | 0 | 23 |
 | 2015 | 816 | 0 | 8 |
-| 2016 | 575 | 0 | 15 |
-| 2017 | 571 | 3 | 14 |
-| 2018 | 592 | 1 | 3 |
-| 2019 | 559 | 2 | 5 |
-| 2020 | 516 | 0 | 12 |
-| 2021 | 545 | 0 | 3 |
-| 2022 | 530 | 0 | 5 |
-| 2023 | 559 | 0 | 2 |
-| 2024 | 350 | 0 | 12 |
-| 2025 | 525 | 0 | 12 |
-| 2026 | 269 | 1 | 4 |
+| 2016 | 567 | 0 | 15 |
+| 2017 | 568 | 3 | 14 |
+| 2018 | 583 | 1 | 3 |
+| 2019 | 559 | 2 | 4 |
+| 2020 | 509 | 0 | 12 |
+| 2021 | 542 | 0 | 3 |
+| 2022 | 525 | 0 | 5 |
+| 2023 | 553 | 0 | 2 |
+| 2024 | 351 | 0 | 12 |
+| 2025 | 515 | 1 | 11 |
+| 2026 | 268 | 1 | 4 |
 
 
 ### Every roll call with a NAY vote
@@ -796,23 +796,24 @@ A name under *Not read* means that member's response on this roll call was not c
 | 2012-01-17 | RES 21-12 | Fill Vacancy Office of the Mayor/Effective January 31, 2012 | PETRACCO, SCARPELLI, TUCCI | EVANS | COCCHIOLA |  |  | certified_grid | `2012-01-17_minutes_Minutes_5f3800.pdf` p.114 |
 | 2013-03-19 | ORD 3229 | Ordinance 3229 | EVANS, ROGERS, SCARPELLI, TUCCI | PETRACCO |  |  |  | transcript | `2013-03-19_minutes_Minutes_6981a6.pdf` p.69 |
 | 2017-06-20 | RES 140-17 | Renewal of Liquor Licenses / 2017-2018 Licensing Term |  | ROGERS | TUCCI |  | EVANS, PETRACCO, SCARPELLI | transcript | `2017-06-20_minutes_Minutes_ba32e9.pdf` p.43 |
-| 2017-06-20 | UNIDENTIFIED 2017-06-20#15 | t does not pass. COMMISSIONER PETRACCO: If that's the rule, can we revote then? MR. GENITEMPO: If you'd like to rescind your vote and the clerk was w… | EVANS, TUCCI | PETRACCO |  |  | ROGERS, SCARPELLI | transcript | `2017-06-20_minutes_Minutes_ba32e9.pdf` p.45 |
+| 2017-06-20 | UNIDENTIFIED 2017-06-20#16 | t does not pass. COMMISSIONER PETRACCO: If that's the rule, can we revote then? MR. GENITEMPO: If you'd like to rescind your vote and the clerk was w… | EVANS, TUCCI | PETRACCO |  |  | ROGERS, SCARPELLI | transcript | `2017-06-20_minutes_Minutes_ba32e9.pdf` p.45 |
 | 2017-09-19 | RES 209-17 | Approve Change Order / Cleary, Giacobbe, Alfieri, Jacobs, LLC / Amount of $2,044.00 | EVANS, PETRACCO, ROGERS, SCARPELLI | TUCCI |  |  |  | certified_grid | `2017-09-19_resolution_Resolutions_f27a33.pdf` p.13 |
 | 2018-09-18 | ORD 3398 | ORDINANCE TO AMEND AN ORDINANCE CODIFIED IN THE CODE OF THE TOWNSHIP OF NUTLEY, CHAPTER 96, ENTITLED "LENGTH OF SERVICE AWARDS PROGRAM" | PETRACCO, ROGERS, SCARPELLI, TUCCI | EVANS |  |  |  | certified_grid | `2018-09-18_ordinance_Ord_3398_Intro_db749c.pdf` p.6 |
 | 2019-02-19 | ORD 3411 | ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 100 METRO URBAN RENEWAL, LLC AND GRANTING A TAX EXEM… |  | EVANS, SCARPELLI |  |  | PETRACCO, ROGERS, TUCCI | transcript | `2019-02-19_minutes_Minutes_cfc2ee.pdf` p.39 |
 | 2019-02-19 | ORD 3412 | ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 200 METRO URBAN RENEWAL, LLC AND GRANTING A TAX EXEM… | ROGERS | PETRACCO, SCARPELLI, TUCCI |  |  | EVANS | transcript | `2019-02-19_minutes_Minutes_cfc2ee.pdf` p.40 |
+| 2025-10-21 | RES 282-25 | Award of non-fair and open contract to Thomas Greco Publishing, Inc./ Local Public Relations and Proactive Media Support / Term: November 1, 2025 thr… | EVANS, PETRACCO, SCARPELLI, TUCCI | KELLY |  |  |  | transcript | `2025-10-21_minutes_BOC_Minutes_-_10-21-25_da84a1.pdf` p.36 |
 | 2026-09-15 | RES 254-26 | Municipal and State support for timely regulation of Artificial Intelligence Technology to protect public health, safety, and welfare | EVANS, PETRACCO, SCARPELLI, TUCCI | KELLY |  |  |  | certified_grid | `2026-09-15_resolution_BOC_Resolutions_-_9-15-26_db4d6b.pdf` p.25 |
 
 
 ## 5. Ordinances
 
-Ordinance numbers in the record: **504** (all of them, with titles, dates, sponsors, roll calls and files, are in `reports/ordinances.csv`). Bond ordinances: **32**.
+Ordinance numbers in the record: **505** (all of them, with titles, dates, sponsors, roll calls and files, are in `reports/ordinances.csv`). Bond ordinances: **32**.
 
 | Status in the online record | Ordinances |
 |---|---|
-| adopted: roll call recorded | 331 |
+| adopted: roll call recorded | 333 |
 | introduction only in the online record | 96 |
-| posted as an adoption copy; no roll call online | 63 |
+| posted as an adoption copy; no roll call online | 62 |
 | adoption roll call only partly captured; the outcome is not stated in the ledger | 8 |
 | posted as an adoption copy that repeats the introduction file; no roll call online | 6 |
 
@@ -900,7 +901,7 @@ Amounts are the figures printed in agenda descriptions (usually "not to exceed" 
 | No. | Title | Introduced | Status | Adoption evidence |
 |---|---|---|---|---|
 | 3341 | AN ORDINANCE OF THE BOARD OF COMMISSIONERS OF THE TOWNSHIP OF NUTLEY IN THE COUNTY OF ESSEX ADOPTING THE HOFFMANN-LAROCHE REDEVELOPMENT PLAN FOR PHAS… | 2016-06-21 | adopted: roll call recorded | 2016-07-19 AYE 4 NAY 0 ABST 0 ABS 1 [certified_grid] 2016-07-19_ordinance_BOC_O… |
-| 3346 | ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH KINGSLAND STREET URBAN RENEW L, LLC AND GRANTING ATA X EX… | 2016-08-02 | adopted: roll call recorded | 2016-08-16 AYE 3 NAY 0 ABST 0 ABS 2 [certified_grid] 2016-08-16_ordinance_Ord_3… |
+| 3346 | ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH KINGSLAND STREET URBAN RENEW AL, LLC AND GRANTING ATA X E… | 2016-08-02 | adopted: roll call recorded | 2016-08-16 AYE 3 NAY 0 ABST 0 ABS 2 [certified_grid] 2016-08-16_ordinance_Ord_3… |
 | 3347 | AN ORDINANCE OF THE TOWNSHIP OF NUTLEY, IN THE COUNTY OF ESSEX, STATE OF NEW JERSEY, PROVIDING FOR THE SPECIAL ASSESSMENT OF THE COST OF CERTAIN IMPR… | 2016-08-02 | adopted: roll call recorded | 2016-08-16 AYE 3 NAY 0 ABST 0 ABS 2 [certified_grid] 2016-08-16_ordinance_Ord_3… |
 | 3392 | AN ORDINANCE OF THE BOARD OF COMMISSIONERS OF THE TOWNSHIP OF NUTLEY IN THE COUNTY OF ESSEX ADOPTING THE NUTLEY PHASE IIA REDEVELOPMENT PLAN | 2018-07-17 | adopted: roll call recorded | 2018-08-07 AYE 5 NAY 0 ABST 0 ABS 0 [certified_grid] 2018-08-07_ordinance_Ord_3… |
 | 3411 | ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 100 METRO URBAN RENEWAL, LLC AND GRANTING A TAX EXEM… | 2018-12-04 | introduction only in the online record |  |
@@ -1214,8 +1215,8 @@ What this table cannot show: whether the giver is legally the same business enti
 | 2024-04-04 | 194 days before | the giver | ANTONELLI KANTOR RIVERA | 1,000.00 | PETRACCO | RES 294-24 | 2024-10-15 | Award of non-fair and open contract for labor counsel / Antonelli, Kantor and Rivera / Term: January 1, 2025… | non-fair and open | state law | 316 |
 | 2024-06-04 | 182 days before | an employee of | OTOOLE SCRIVO LLC,O'TOOLE SCRIVO | 1,000.00 | TUCCI | RES 361-24 | 2024-12-03 | Award of Professional Services Contract / Law Firm of O'Toole Scrivo / Outside Counsel to provide consultatio… | not stated | state law | 971 |
 | 2024-06-04 | 182 days before | an employee of | OTOOLE SCRIVO LLC,O'TOOLE SCRIVO | 1,000.00 | TUCCI | RES 361-24 | 2024-12-03 | Award of Professional Services Contract / Law Firm of O'Toole Scrivo / Outside Counsel to provide consultatio… | not stated | state law | 972 |
-| 2024-06-04 | 217 days before | an employee of | OTOOLE SCRIVO LLC,O'TOOLE SCRIVO | 1,000.00 | TUCCI | RES 8-24 | 2025-01-07 | Award of Professional Services contract to Joseph McGlone, Esq., of the Law Firm of O'Toole Scrivo, LLC / Mun… | not stated | state law | 971 |
-| 2024-06-04 | 217 days before | an employee of | OTOOLE SCRIVO LLC,O'TOOLE SCRIVO | 1,000.00 | TUCCI | RES 8-24 | 2025-01-07 | Award of Professional Services contract to Joseph McGlone, Esq., of the Law Firm of O'Toole Scrivo, LLC / Mun… | not stated | state law | 972 |
+| 2024-06-04 | 217 days before | an employee of | OTOOLE SCRIVO LLC,O'TOOLE SCRIVO | 1,000.00 | TUCCI | RES 8-24 | 2025-01-07 |  | not stated | state law | 971 |
+| 2024-06-04 | 217 days before | an employee of | OTOOLE SCRIVO LLC,O'TOOLE SCRIVO | 1,000.00 | TUCCI | RES 8-24 | 2025-01-07 |  | not stated | state law | 972 |
 | 2025-10-02 | 110 days before | the giver | TURN OUT UNIFORMS, INC | 200.00 | PETRACCO | RES 11-26 | 2026-01-20 | Award of a contract extension to Turnout Uniforms / Police, Dispatchers and Crossing Guard Uniforms and Equip… | not stated | state law | 292 |
 
 
@@ -1315,7 +1316,7 @@ What became of the prior year's recommendations ("Corrective Action Plan", verba
 | 2015 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2014 audit report. Recommendations lb, 4a and 6a were resolved. Recommendations Ia, 2a, 3a and 5a are included in the current year recommendations and are in the process of being implemented. | `undated_financial_2015_Audit_1d28e2.pdf` p.155 |
 | 2016 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2015 audit report. Recommendations la, 2a and 3a are included in the current year recommendations and are in the process of being implemented. | `undated_financial_2016_Audit_7c8325.pdf` p.155 |
 | 2017 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2016 audit report. Recommendations la, 2a and 3a are included in the current year recommendations la, 2a and 4a and are in the process of being implemented. | `undated_financial_2017_Audit_c752aa.pdf` p.157 |
-| 2018 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2017 audit report. Recommendation 1 was partially resolved and recommendations 2a, 3a, 4a and 5a were resolved in 2018. Recommendations 1 and the unresolved portion of recommendation 1 are included in the current year audit report as recommendations 1 and 1 and are in the process of being implemented. | `undated_financial_2018_Audit_529168.pdf` p.158 |
+| 2018 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2017 audit report. Recommendation 1b was partially resolved and recommendations 2a, 3a, 4a and 5a were resolved in 2018. Recommendations 1a and the unresolved portion of recommendation 1b are included in the current year audit report as recommendations 1a and 1b and are in the process of being implemented. | `undated_financial_2018_Audit_529168.pdf` p.158 |
 | 2019 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2018 audit report. During 2019, recommendations 1a and 1d regarding the municipal court's tickets and special complaints assigned but not issued and turnover of monthly regular account receipts, respectively, were resolved and recommendation 1b was partially resolved as the old municipal court bank accounts were clos… | `undated_financial_2019_Audit_3c852e.pdf` p.159 |
 | 2020 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2019 audit report. During 2020, recommendation 1a was partially resolved as to the reconciling items included on the Municipal Court monthly bank reconciliation for the bail account and recommendation 1b regarding the variance between the Municipal Court bail account bank reconciliation and the bail on account report… | `undated_financial_2020_Audit_8f0547.pdf` p.164 |
 | 2021 | The Township has initiated a corrective action plan to resolve comments and recommendations from the 2020 audit report. During 2021, recommendation 1a regarding reconciling items included on the Municipal Court monthly bank reconciliation was resolved. | `undated_financial_2021_Audit_5d461b.pdf` p.166 |
@@ -1454,6 +1455,73 @@ What the 2025 settlement resolved, in the resolution's words: PB Nutclif appeale
 
 **National opioid settlement money.** 5 resolutions (2022–2026) insert opioid-settlement grant revenue into the budget; amounts printed: $118,497.76 in all (RES 226-24 prints no amount). This is money paid to the Township, not a settlement it made.
 
+
+### 6.11 The municipal tax levy, year by year
+
+The "amount to be raised by taxation for municipal purposes" (budget line 07-190) is the part of Nutley's property tax that the Board sets in its budget. It does not include the minimum library tax (line 07-192), which the budget lists separately, or the school and county taxes, which are not part of the municipal budget. N.J.S.A. 40A:4-45.45(a)(1): "In the preparation of its budget the amount to be raised by taxation by a local unit shall not exceed ... the sum of new ratables, the adjusted tax levy, and the total of waivers approved"; each budget's levy cap sheet shows that calculation, and the same section lists the exclusions.
+
+| Year | Adopted levy (07-190) | At introduction | Changed at adoption | Change from previous year | Source and quote | Times read | Next year's budget prints for this year |
+|---|---|---|---|---|---|---|---|
+| 2008 | $33,216,200.81 |  |  |  | `undated_financial_2008_Adopted_Municipal_Budget_371d38.pdf` p.1: "RAISED BY TAXATION FOR MUNICIPAL PURPOSES (Item 6{a), Sheet 11} 07-190 $33,216,200.81" | 2 | agrees ($33,216,200.81, 2009 budget p.21) |
+| 2009 | $34,347,174.61 |  |  | +3.4% | `undated_financial_2009_Adopted_Municipal_Budget_7f0a15.pdf` p.21: "Local Tax for Municipal Purposes 07-190 34,347,174.61" | 2 | agrees ($34,347,174.61, 2010 budget p.20) |
+| 2010 | $36,868,382.79 |  |  | +7.3% | `undated_financial_2010_Adopted_Municipal_Budget_186d0b.pdf` p.20: "Local Tax for Municipal Purposes 07-190 36,868,382.79" | 2 | agrees ($36,868,382.79, 2011 budget p.20) |
+| 2011 | not online | $36,698,347.74 |  |  | `undated_financial_2011_Introduced_Municipal_Budget_dbd386.pdf` p.20 |  |  |
+| 2012 | $36,682,199.00 | $36,682,199.00 | no change |  | `undated_financial_2012_Adopted_Municipal_Budget_e96bf7.pdf` p.23: "Local Tax for Municipal Purposes 07-190 36,682,199.00" | 2 | agrees ($36,682,199.00, 2013 budget p.22) |
+| 2013 | $37,356,357.00 | $37,358,357.00 | -2,000.00 (introduced figure read once) | +1.8% | `undated_financial_2013_Adopted_Municipal_Budget_f0ac57.pdf` p.22: "Local Tax for Municipal Purposes 07-190 37,356,357.00" | 2 | agrees ($37,356,357.00, 2014 budget p.21) |
+| 2014 | $37,139,530.59 |  |  | -0.6% | `undated_financial_2014_Adopted_Municipal_Budget_36dd0a.pdf` p.21: "Local Tax for Municipal Purposes 07-190 37,139,530.59" | 3 | agrees ($37,139,530, 2015 budget p.20) |
+| 2015 | $36,909,843.44 | $37,001,510.44 | -91,667.00 | -0.6% | `undated_financial_2015_Adopted_Municipal_Budget_7cea48.pdf` p.20: "Local Tax for Munici Pu 07-190 36,909,843.44" | 2 | agrees ($36,909,843.44, 2016 budget p.19) |
+| 2016 | $37,687,738.87 | $37,687,738.87 | no change | +2.1% | `undated_financial_2016_Adopted_Municipal_Budget_b5229d.pdf` p.19: "Local Tax for Municipal Purposes 07-190 37,687,738.87" | 3 | agrees ($37,687,738.87, 2017 budget p.19) |
+| 2017 | $38,708,374.69 | $39,184,374.69 | -476,000.00 | +2.7% | `undated_financial_2017_Adopted_Municipal_Budget_90aa5f.pdf` p.19: "Local Tax for Municipal Purposes 07-190 38,708,374.69" | 2 |  |
+| 2018 | not online |  |  |  |  |  |  |
+| 2019 | $40,597,138.75 |  |  |  | `undated_financial_2019_Adopted_Municipal_Budget_9dffd7.pdf` p.66: "(a) $40,597,138.75 (item 2 below) for municipal purposes" | 1 | agrees ($40,597,138.75, 2020 budget p.45) |
+| 2020 | $40,538,387.74 |  |  | -0.1% | `undated_financial_2020_Adopted_Municipal_Budget_128666.pdf` p.45: "Local Tax for Municipal Purposes Including Reserve for Uncollected Taxes 07-190 40,538,387.74" | 3 | agrees ($40,538,387.74, 2021 budget p.60) |
+| 2021 | $40,344,648.08 | $42,575,827.08 | -2,231,179.00 | -0.5% | `undated_financial_2021_Adopted_Municipal_Budget_ae07bc.pdf` p.60: "Local Tax for Municipal Purposes Including Reserve for Uncollected Taxes 07-190 40,344,648.08" | 3 | agrees ($40,344,648.08, 2022 budget p.53) |
+| 2022 | $41,174,190.78 | $41,791,190.78 | -617,000.00 | +2.1% | `undated_financial_2022_Adopted_Municipal_Budget_4fc457.pdf` p.99: "(a) $41,174,190.78 (Item 2 below) for municipal purposes" | 1 | agrees ($41,174,190.78, 2023 budget p.51) |
+| 2023 | $42,043,801.46 | $43,377,892.46 | -1,334,091.00 | +2.1% | `undated_financial_2023_Adopted_Municipal_Budget_663c7f.pdf` p.2: "(a) $42,043,801.46 (Item 2 below) for municipal purposes" | 5 | agrees ($42,043,801.46, 2024 budget p.42) |
+| 2024 | $42,828,417.20 | $43,129,360.20 | -300,943.00 | +1.9% | `undated_financial_2024_Adopted_Municipal_Budget_c1bd9d.pdf` p.2: "(a) $42,828,417.20 (Item 2 below) for municipal purposes" | 5 | agrees ($42,828,417.20, 2025 budget p.34) |
+| 2025 | $43,876,408.12 | $44,176,408.12 | -300,000.00 | +2.4% | `undated_financial_2025_Adopted_Municipal_Budget_b4cf49.pdf` p.34: "Local Tax for Municipal Purposes Including Reserve for Uncollected Taxes 07-190 43,876,408.12" | 3 | agrees ($43,876,408.12, 2026 budget p.28) |
+| 2026 | $47,024,396.68 | $47,024,396.68 | no change | +7.2% | `undated_financial_2026_Adopted_Municipal_Budget_7efcce.pdf` p.2: "(a) $47,024,396.68 (Item 2 below) for municipal purposes" | 5 |  |
+
+
+From 2008 to 2026 the adopted levy went from $33,216,200.81 to $47,024,396.68 (+41.6%).
+
+- 2011: no adopted budget is online; the 2012 budget prints 2011's amount as $36,698,347.74 beside line 07-190 (`undated_financial_2012_Adopted_Municipal_Budget_e96bf7.pdf` p.23).
+- 2018: no adopted budget is online; the 2019 budget prints 2018's amount as $39,813,388 beside line 07-190 (`undated_financial_2019_Adopted_Municipal_Budget_9dffd7.pdf` p.19).
+
+**The levy and the state levy cap.** From each budget's levy cap sheet: the 2% increase the cap allows, the increases the law lets a town add above it ("exclusions"), unused room carried from earlier years (the "cap bank"), and how far the adopted levy came in under the maximum. N.J.S.A. 40A:4-45.45(a)(2): a local unit that has not been granted a waiver under N.J.S.A. 40A:4-45.46 "may add to its adjusted tax levy in any one of the next three succeeding years, the amount of the difference between the maximum allowable amount to be raised by taxation ... and the actual amount to be raised by taxation". A blank cell: not printed on that year's sheet. Sheets before 2020 use another layout or are scans and were not read.
+
+| Year | 2% increase | Health insurance | Pensions | Debt service | Capital improvements | Total exclusions | Cap bank used | Maximum allowed | Levy adopted | Over (under) the cap | Source |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2020 | $811,942.78 |  | $100,805.00 |  | $209,000.00 | $309,805.00 |  | $41,843,071.56 | $40,538,387.74 | ($1,304,683.82) | `undated_financial_2020_Adopted_Municipal_Budget_128666.pdf` p.8 |
+| 2021 | $810,767.75 |  | $355,175.00 |  |  | $355,175.00 | $906,302.22 | $42,774,791.08 | $40,344,648.08 | ($2,430,143.00) | `undated_financial_2021_Adopted_Municipal_Budget_ae07bc.pdf` p.23 |
+| 2022 | $806,892.96 | $182,265.00 | $194,961.00 |  |  | $377,226.00 | $384,356.00 | $41,948,852.64 | $41,174,190.78 | ($774,661.86) | `undated_financial_2022_Certified_Municipal_Budget_0bb84b.pdf` p.23 |
+| 2023 | $821,283.82 | $1,247,833.00 | $305,805.00 |  |  | $1,663,638.00 |  | $43,678,239.21 | $42,043,801.46 | ($1,634,437.75) | `undated_financial_2023_Adopted_Municipal_Budget_663c7f.pdf` p.21 |
+| 2024 | $838,676.03 | $432,967.00 | $161,307.00 | $171,384.00 |  | $875,658.00 | $1,779,356.64 | $42,828,417.20 | $42,828,417.20 | $0.00 | `undated_financial_2024_Adopted_Municipal_Budget_c1bd9d.pdf` p.25 |
+| 2025 | $796,911.66 | $1,209,191.00 |  | $17,178.00 | $1,862,161.00 | $3,088,530.00 | $31,978.81 | $43,876,408.12 | $43,876,408.12 |  | `undated_financial_2025_Adopted_Municipal_Budget_b4cf49.pdf` p.18 |
+| 2026 | $877,528.16 | $3,224,489.00 | $293,536.00 | $475,641.00 |  | $3,993,666.00 |  | $48,847,852.93 | $47,024,396.68 | ($1,823,456.25) | `undated_financial_2026_Adopted_Municipal_Budget_7efcce.pdf` p.12 |
+
+
+**The whole property tax the Township bills, and the Township's part of it.** From each Annual Financial Statement: the total tax levy, the local school district tax, the county taxes, and the Township's own amount (municipal purposes plus the minimum library tax). The school and county amounts are set by those bodies, not by the Board of Commissioners. The parts do not add exactly to the total, which also carries added and omitted taxes. Statements that are scans, or whose lines could not be read, are left out.
+
+| Year | Total tax levy | School district tax | County taxes | Township (municipal + library) | Township share | Source |
+|---|---|---|---|---|---|---|
+| 2009 | $98,917,056.38 | $47,290,245.50 | $16,990,770.86 | $34,347,174.61 | 34.7% | `undated_financial_2009_Annual_Financial_Statement_ece368.pdf` school tax p.28, county tax p.28, municipal and library p.28, total levy p.34 |
+| 2010 | $104,053,409.46 | $49,130,849.50 | $17,788,642.13 | $36,868,382.79 | 35.4% | `undated_financial_2010_Annual_Financial_Statement_8f8e6a.pdf` school tax p.27, county tax p.27, municipal and library p.27, total levy p.33 |
+| 2011 | $106,928,357.85 | $50,584,373.50 |  | $38,070,506.74 | 35.6% | `undated_financial_2011_Annual_Financial_Statement_c984a4.pdf` school tax p.28, municipal and library p.28, total levy p.33 |
+| 2012 |  | $51,536,264.50 | $17,859,348.99 | $38,004,455.00 |  | `undated_financial_2012_Annual_Financial_Statement_9a6f79.pdf` school tax p.28, county tax p.28, municipal and library p.28 |
+| 2013 | $110,219,573.17 |  | $18,420,540.58 |  |  | `undated_financial_2013_Annual_Financial_Statement_9607e4.pdf` county tax p.28, total levy p.35 |
+| 2014 | $109,313,765.36 | $52,081,835.00 | $18,541,216.09 | $38,379,597.11 | 35.1% | `undated_financial_2014_Annual_Financial_Statement_7986ae.pdf` school tax p.28, county tax p.28, municipal and library p.28, total levy p.34 |
+| 2015 | $107,713,131.97 | $51,689,491.00 | $17,612,513.14 | $38,121,037.00 | 35.4% | `undated_financial_2015_Annual_Financial_Statement_ee6a29.pdf` school tax p.28, county tax p.28, municipal and library p.28, total levy p.34 |
+| 2016 | $109,812,924.43 | $52,686,922.00 | $17,896,525.02 | $38,879,350.00 | 35.4% | `undated_financial_2016_Annual_Financial_Statement_3c97f3.pdf` school tax p.27, county tax p.27, municipal and library p.27, total levy p.33 |
+| 2018 | $114,992,667.00 | $55,462,637.91 | $18,246,722.68 | $41,052,330.05 | 35.7% | `undated_financial_2018_Annual_Financial_Statement_d4215c.pdf` school tax p.23, county tax p.23, municipal and library p.23, total levy p.29 |
+| 2021 | $125,287,395.39 | $62,967,077.00 | $20,333,395.15 | $41,744,711.00 | 33.3% | `undated_financial_2021_Annual_Financial_Statement_e8895d.pdf` school tax p.34, county tax p.34, municipal and library p.34, total levy p.41 |
+| 2022 | $126,168,727.57 | $63,098,916.00 | $20,206,096.47 | $42,627,975.16 | 33.8% | `undated_financial_2022_Annual_Financial_Statement_f7bd52.pdf` school tax p.34, county tax p.34, municipal and library p.34, total levy p.41 |
+| 2023 | $128,372,094.18 | $64,222,239.00 | $20,146,959.74 | $43,607,062.00 | 34.0% | `undated_financial_2023_Annual_Financial_Statement_37749a.pdf` school tax p.34, county tax p.34, municipal and library p.34, total levy p.41 |
+| 2024 | $130,907,768.69 | $66,349,584.00 | $19,717,694.96 | $44,538,284.70 | 34.0% | `undated_financial_2024_Annual_Financial_Statement_704e0a.pdf` school tax p.34, county tax p.34, municipal and library p.34, total levy p.41 |
+| 2025 | $134,482,284.28 | $68,754,968.00 | $19,746,545.99 | $45,728,221.22 | 34.0% | `undated_financial_2025_Annual_Financial_Statement_4d6b0f.pdf` school tax p.35, county tax p.35, municipal and library p.35, total levy p.42 |
+
+
+Read only once in its document (the scanned text is poor; check the cited page): 2011 introduced, 2012 introduced, 2013 introduced, 2019 adopted, 2022 adopted.
 
 ## 7. What changed after the 2026-11-05 meeting
 
@@ -1610,13 +1678,13 @@ Each is counted once (the `document_copies` table). Rules: `identical_text` = th
 | Posted file | Repeats | Rule |
 |---|---|---|
 | `2016-01-19_agenda_BOC_Agenda_-_1-19-16_74f1e9.pdf` | `2016-01-19_agenda_Agenda_ebdf59.pdf` | same_packet_ocr |
-| `2016-01-19_proclamation_BOC_Proclamations_-_1-19-16_3113e1.pdf` | `2016-01-19_proclamation_Proclamations_fc55a8.pdf` | same_packet_ocr |
+| `2016-01-19_proclamation_Proclamations_fc55a8.pdf` | `2016-01-19_proclamation_BOC_Proclamations_-_1-19-16_3113e1.pdf` | identical_text |
 | `2016-01-19_resolution_BOC_Resolutions_-_1-19-16_01988e.pdf` | `2016-01-19_resolution_Resolutions_0f7d87.pdf` | same_packet_ocr |
 | `2016-02-02_agenda_Agenda_e7c85d.pdf` | `2016-02-02_agenda_BOC_Agenda_-_2-2-16_1ab6e0.pdf` | same_packet_ocr |
 | `2016-02-02_resolution_BOC_Resolutions_-_2-2-16_b20781.pdf` | `2016-02-02_resolution_Resolutions_d4e3d2.pdf` | same_packet_ocr |
 | `2016-02-16_resolution_Resolutions_6f4ffa.pdf` | `2016-02-16_resolution_BOC_Resolutions_-_2-16-16_0a9718.pdf` | same_packet_ocr |
 | `2016-03-01_resolution_BOC_Resolutions_-_3-1-16_d0a9eb.pdf` | `2016-03-01_resolution_Resolutions_3764db.pdf` | same_packet_ocr |
-| `2016-03-15_resolution_Resolutions_20aae6.pdf` | `2016-03-15_resolution_BOC_Resolutions_-_3-15-16_dd37e3.pdf` | same_packet_ocr |
+| `2016-03-15_resolution_BOC_Resolutions_-_3-15-16_dd37e3.pdf` | `2016-03-15_resolution_Resolutions_20aae6.pdf` | same_packet_ocr |
 | `2016-04-05_resolution_BOC_Resolutions_-_4-5-16_d8a985.pdf` | `2016-04-05_resolution_Resolutions_0dd315.pdf` | same_packet_ocr |
 | `2016-04-19_proclamation_Proclamations_b677dd.pdf` | `2016-04-19_proclamation_BOC_Proclamation_-_4-19-16_02a9b0.pdf` | identical_text |
 | `2016-04-19_resolution_Resolutions_de9821.pdf` | `2016-04-19_resolution_BOC_Resolutions_-_4-19-16_163ca7.pdf` | same_packet_ocr |
@@ -1695,7 +1763,7 @@ Each is counted once (the `document_copies` table). Rules: `identical_text` = th
 |---|---|---|---|
 | 3343 | BOND ORDINANCE PROVIDING FOR THE IMPROVEMENT ,OF THE WATER SUPPLY AND DISTRIBUTION SYSTEM… | 2016-08-16 | 2016-09-06 |
 | 3344 | BOND ORDINANCE APPROPRIATING $982,500, AND AUTHORIZING THE ISSUANCE OF $933,375 BONDS OR… | 2016-08-16 | 2016-09-06 |
-| 3345 | BOND ORDINANCE PROVIDING FOR THE RECONSTRUCTION OF VARIO S ROADWAYS AND SIDEWALKS IN THE… | 2016-08-16 | 2016-09-06 |
+| 3345 | BOND ORDINANCE PROVIDING FOR THE RECONSTRUCTION OF VARIO US ROADWAYS AND SIDEWALKS IN THE… | 2016-08-16 | 2016-09-06 |
 | 3361 | AN ORDINANCE TO AMEND AN ORDINANCE CODIFIED IN THE CODE OF THE TOWNSHIP OF NUTLEY, CHAPTE… | 2017-08-01 | 2017-08-15 |
 | 3363 | AN ORDINANCE TO AMEND AN ORDINANCE CODIFIED IN THE CODE OF THE TOWNSHIP OF NUTLEY, CHAPTE… | 2017-08-01 | 2017-08-15 |
 | 3364 | AN ORDINANCE TO FIX THE SALARIES OF CERTAIN OFFICERS AND EMPLOYEES OF THE TOWNSHIP OF NUT… | 2017-08-01 | 2017-10-03 |
@@ -1732,9 +1800,8 @@ Each is counted once (the `document_copies` table). Rules: `identical_text` = th
 | 2010-12-30 | RES 308-10 | COCCHIOLA | transcript=ABSTAIN certified=ABSENT | `2010-12-30_minutes_Minutes_208d52.pdf` p.17 |
 | 2011-10-18 | RES 218-11 | COCCHIOLA | minutes_summary=AYE certified=ABSENT | `2011-10-18_minutes_Minutes_0397e9.pdf` p.7 |
 | 2012-02-21 | RES 57-12 | TUCCI | transcript=AYE certified=ABSTAIN | `2012-02-21_minutes_Minutes_a0efdd.pdf` p.9 |
-| 2013-02-19 | RES 54-13 | PETRACCO | transcript=ABSENT certified=AYE | `2013-02-19_minutes_Minutes_08495d.pdf` p.17 |
 | 2013-07-02 | RES 170-13 | PETRACCO | transcript=ABSTAIN certified=AYE | `2013-07-02_minutes_Minutes_118e3b.pdf` p.21 |
-| 2013-11-07 | RES 259-13 | PETRACCO | transcript=ABSENT certified=AYE | `2013-11-07_minutes_Minutes_421ac4.pdf` p.41 |
+| 2014-02-04 | RES 36-14 | SCARPELLI | transcript=ABSENT certified=AYE | `2014-02-04_minutes_Minutes_a0a319.pdf` p.21 |
 | 2014-03-04 | RES 57-14 | PETRACCO | transcript=ABSTAIN certified=AYE | `2014-03-04_minutes_Minutes_9d4061.pdf` p.20 |
 | 2015-12-15 | RES 366-15 | TUCCI | transcript=ABSTAIN certified=AYE | `2015-12-15_minutes_Minutes_394e43.pdf` p.45 |
 | 2016-07-19 | RES 190-16 | PETRACCO | transcript=AYE certified=ABSENT | `2016-07-19_minutes_Minutes_0314ff.pdf` p.42 |
@@ -1775,7 +1842,7 @@ For each audited year, who held each office according to the Board's minutes and
 | 2016-01-22 | Board of Commissioners - Emergency Meeting,Friday, January… | agenda, attachment | 0 |
 | 2016-03-23 | Board of Commissioners Budget Workshop Meeting,Wednesday, M… | agenda | 0 |
 | 2018-12-31 | Monday, December 31 9:00 AM | agenda | 0 |
-| 2020-01-14 | Tuesday, January 14 7:00 PM | agenda, bill_list, report, resolution | 54 |
+| 2020-01-14 | Tuesday, January 14 7:00 PM | agenda, bill_list, report, resolution | 60 |
 | 2021-03-10 | Board of Commissioners Budget Workshop Meeting | agenda | 0 |
 | 2022-03-23 | Board of Commissioners Budget Workshop Meeting | agenda | 0 |
 | 2022-07-19 | Board of Commissioners Meeting | agenda, attachment, bill_list, ordinance, report, resolution | 39 |
@@ -1825,7 +1892,7 @@ For each audited year, who held each office according to the Board's minutes and
 - Regular (Tuesday) meetings since 2016-01-05 with **no bill list online: 4** (2019-12-31, 2023-02-21, 2025-04-15, 2026-09-15). The Board approves the bills at each regular meeting.
 
 - Signed vote forms posted **blank or partly blank**, by year: 2010: 4, 2011: 17, 2012: 8, 2013: 2, 2014: 2, 2015: 2, 2016: 3, 2017: 13, 2018: 2, 2019: 3, 2020: 75, 2021: 48, 2022: 124, 2023: 96, 2024: 188, 2025: 214, 2026: 133.
-- Roll-call entries that could not be read from the posted copy: **2,211** (listed in the `vote_exceptions` table with file and page).
+- Roll-call entries that could not be read from the posted copy: **2,137** (listed in the `vote_exceptions` table with file and page).
 - Executive (closed) session minutes are not posted; the Board approves them separately (for example 2026-02-03 minutes p.4).
 
 Under N.J.S.A. 47:1A-1.1 the custodian of a municipality's records is the municipal clerk; under 47:1A-5 the custodian must answer "as soon as possible, but not later than seven business days after receiving the request"; under 10:4-14 minutes must be "promptly available to the public" (full text in section 10).
@@ -1999,31 +2066,31 @@ Text is quoted from the statute corpus stored in the database; each heading give
 
 | Citation | Times cited | First | Last |
 |---|---|---|---|
-| N.J.S.A. 10:4-6 (Open Public Meetings Act) | 1150 | 2008-01-02 | 2026-12-01 |
-| N.J.S.A. 52:27BB-10 | 1011 | 2012-12-31 | 2026-10-20 |
-| N.J.S.A. 10:4-8 | 651 | 2015-02-17 | 2026-12-01 |
-| N.J.S.A. 19:44A-20.5 | 617 | 2008-08-05 | 2026-11-05 |
+| N.J.S.A. 10:4-6 (Open Public Meetings Act) | 1152 | 2008-01-02 | 2026-12-01 |
+| N.J.S.A. 52:27BB-10 | 1009 | 2012-12-31 | 2026-10-20 |
+| N.J.S.A. 10:4-8 | 664 | 2015-02-17 | 2026-12-01 |
+| N.J.S.A. 19:44A-20.5 | 618 | 2008-08-05 | 2026-11-05 |
 | N.J.S.A. 40A:4-57 | 616 | 2012-12-31 | 2026-11-05 |
 | N.J.S.A. 40A:11-1 (Local Public Contracts Law) | 507 | 2008-01-02 | 2026-11-05 |
 | N.J.S.A. 40A:2-1 (Local Bond Law) | 417 | 2009-10-20 | 2026-06-16 |
 | N.J.S.A. 40A:4-87 | 337 | 2008-05-06 | 2026-10-06 |
 | N.J.S.A. 19:44A-20.4 | 304 | 2008-01-15 | 2026-11-05 |
-| N.J.S.A. 47:1A-1 (Open Public Records Act) | 270 | 2008-01-15 | 2026-11-05 |
+| N.J.S.A. 47:1A-1 (Open Public Records Act) | 271 | 2008-01-15 | 2026-11-05 |
 | N.J.S.A. 40A:4-1 (Local Budget Law) | 178 | 2008-01-02 | 2026-11-05 |
 | N.J.A.C. 5:23-4.17 | 176 | 2011-05-03 | 2020-05-05 |
-| N.J.S.A. 40A:11-5 | 167 | 2008-01-02 | 2026-11-05 |
+| N.J.S.A. 40A:11-5 | 168 | 2008-01-02 | 2026-11-05 |
 | N.J.S.A. 40A:4-20 | 144 | 2011-09-06 | 2026-03-17 |
-| N.J.S.A. 19:44A-20.4 (Pay-to-Play) | 132 | 2008-01-15 | 2026-11-05 |
+| N.J.S.A. 19:44A-20.4 (Pay-to-Play) | 133 | 2008-01-15 | 2026-11-05 |
 | N.J.S.A. 40A:12A-1 | 118 | 2009-05-19 | 2026-08-04 |
 | N.J.S.A. 19:44A-20.7 (Fair and Open Process) | 115 | 2008-03-18 | 2026-11-05 |
-| N.J.S.A. 43:21-3 | 112 | 2011-05-03 | 2020-05-05 |
+| N.J.S.A. 43:21-3 | 113 | 2011-05-03 | 2020-05-05 |
 | N.J.S.A. 39:4-197.5 | 109 | 2012-03-06 | 2026-12-01 |
 | N.J.S.A. 40:55D-1 (Municipal Land Use Law) | 101 | 2008-01-02 | 2026-10-20 |
 | N.J.S.A. 40A:11-1 | 100 | 2008-01-02 | 2026-11-05 |
 | N.J.S.A. 40A:12A-1 (Local Redevelopment and Housing Law) | 95 | 2014-03-18 | 2026-07-07 |
 | N.J.A.C. 5:30-6.5 | 94 | 2009-08-18 | 2026-07-07 |
 | N.J.S.A. 40A:2-8 | 89 | 2010-10-05 | 2012-08-07 |
-| N.J.S.A. 40A:11-11 | 85 | 2009-01-20 | 2026-11-05 |
+| N.J.S.A. 40A:11-11 | 86 | 2009-01-20 | 2026-11-05 |
 | N.J.S.A. 20A:11-1 | 80 | 2015-04-21 | 2026-11-05 |
 | N.J.S.A. 40A:12A-5 | 78 | 2014-03-18 | 2026-08-04 |
 | N.J.S.A. 40A:4-14 | 76 | 2010-05-18 | 2026-06-04 |

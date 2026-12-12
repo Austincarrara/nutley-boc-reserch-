@@ -543,6 +543,155 @@ def legal_section(conn: sqlite3.Connection) -> str:
     return "\n".join(out)
 
 
+_PRIOR_COLUMN = re.compile(r"07[-\s]?[1l]90\s+[\d,.]+\s+\$?\s*([1-9]\d{0,2}(?:,\d{3}){2,}(?:\.\d{2})?)")
+
+
+def _prior_column(conn: sqlite3.Connection, src: str) -> tuple[str, int] | None:
+    """The previous year's amount printed beside line 07-190 in a budget's revenue sheet (sheet 11)."""
+    for pg, text in conn.execute("SELECT page_number, text FROM pages WHERE source_file = ? ORDER BY page_number",
+                                 (src,)):
+        m = _PRIOR_COLUMN.search(re.sub(r"\s+", " ", text or ""))
+        if m:
+            return m.group(1), pg
+    return None
+
+
+def levy_section(conn: sqlite3.Connection) -> str:
+    """6.11: the amount raised by taxation for municipal purposes, from each year's budget documents."""
+    if not _has(conn, "budget_levy"):
+        return ""
+    rows = conn.execute("SELECT budget_year, stage, amount, source_file, page_number, quote, reads FROM budget_levy "
+                        "ORDER BY budget_year").fetchall()
+    if not rows:
+        return ""
+    rank = {"adopted": 0, "certified": 1, "amended": 2}
+    final: dict[int, tuple] = {}
+    intro: dict[int, tuple] = {}
+    for r in rows:
+        if r[1] == "introduced":
+            intro[r[0]] = r
+        elif r[1] in rank and (r[0] not in final or rank[r[1]] < rank[final[r[0]][1]]):
+            final[r[0]] = r
+    years = range(min(r[0] for r in rows), max(r[0] for r in rows) + 1)
+    out = ["\n### 6.11 The municipal tax levy, year by year\n",
+           "The \"amount to be raised by taxation for municipal purposes\" (budget line 07-190) is the part of "
+           "Nutley's property tax that the Board sets in its budget. It does not include the minimum library tax "
+           "(line 07-192), which the budget lists separately, or the school and county taxes, which are not part of "
+           "the municipal budget. N.J.S.A. 40A:4-45.45(a)(1): \"In the preparation of its budget the amount to be "
+           "raised by taxation by a local unit shall not exceed ... the sum of new ratables, the adjusted tax levy, "
+           "and the total of waivers approved\"; each budget's levy cap sheet shows that calculation, and the same "
+           "section lists the exclusions.\n"]
+    table_rows, prev = [], None
+    notes = []
+    for y in years:
+        f, i = final.get(y), intro.get(y)
+        if not f:
+            nxt = final.get(y + 1)
+            pc = _prior_column(conn, nxt[3]) if nxt else None
+            if pc:
+                notes.append(f"{y}: no adopted budget is online; the {y + 1} budget prints {y}'s amount as "
+                             f"${pc[0]} beside line 07-190 ({cite(nxt[3], pc[1])}).")
+            elif i:
+                notes.append(f"{y}: no adopted budget is online; only the introduced budget.")
+            else:
+                notes.append(f"{y}: no budget for this year is online.")
+            table_rows.append((y, "not online", f"${i[2]:,.2f}" if i else "", "", "", cite(i[3], i[4]) if i else "", "", ""))
+            prev = None
+            continue
+        at_adoption = (f"{f[2] - i[2]:+,.2f}" if i and abs(f[2] - i[2]) >= 0.005 else ("no change" if i else ""))
+        if at_adoption and i and i[6] == 1 and at_adoption != "no change":
+            at_adoption += " (introduced figure read once)"
+        yoy = f"{(f[2] / prev - 1):+.1%}" if prev else ""
+        pc, nxt = None, None
+        for cand in sorted((r for r in rows if r[0] == y + 1), key=lambda r: {**rank, "introduced": 3}.get(r[1], 4)):
+            pc = _prior_column(conn, cand[3])
+            if pc:
+                nxt = cand
+                break
+        if pc:
+            agrees = abs(float(pc[0].replace(",", "")) - f[2]) < 1.0
+            check = (f"agrees (${pc[0]}, {y + 1} budget p.{pc[1]})" if agrees
+                     else f"differs: ${pc[0]} ({cite(nxt[3], pc[1])})")
+        else:
+            check = ""
+        table_rows.append((y, f"${f[2]:,.2f}", f"${i[2]:,.2f}" if i else "", at_adoption, yoy,
+                           f"{cite(f[3], f[4])}: \"{cell(f[5], 120)}\"", f[6], check))
+        prev = f[2]
+    out.append(table(["Year", "Adopted levy (07-190)", "At introduction", "Changed at adoption",
+                      "Change from previous year", "Source and quote", "Times read",
+                      "Next year's budget prints for this year"], table_rows))
+    known = [final[y] for y in years if y in final]
+    if len(known) > 1:
+        a, b = known[0], known[-1]
+        out.append(f"\nFrom {a[0]} to {b[0]} the adopted levy went from ${a[2]:,.2f} to ${b[2]:,.2f} "
+                   f"({b[2] / a[2] - 1:+.1%}).")
+    if notes:
+        out.append("\n" + "\n".join(f"- {n}" for n in notes))
+    if _has(conn, "budget_levy_cap"):
+        cap: dict[int, dict[str, float]] = defaultdict(dict)
+        capsrc: dict[int, tuple[str, int]] = {}
+        for y, src, pg, item, amt in conn.execute("SELECT budget_year, source_file, page_number, item, amount "
+                                                  "FROM budget_levy_cap ORDER BY budget_year"):
+            cap[y][item] = amt
+            capsrc[y] = (src, pg)
+        if cap:
+            def money(v: float | None) -> str:
+                return "" if v is None else (f"(${-v:,.2f})" if v < 0 else f"${v:,.2f}")
+            out.append("\n**The levy and the state levy cap.** From each budget's levy cap sheet: the 2% increase the "
+                       "cap allows, the increases the law lets a town add above it (\"exclusions\"), unused room "
+                       "carried from earlier years (the \"cap bank\"), and how far the adopted levy came in under the "
+                       "maximum. N.J.S.A. 40A:4-45.45(a)(2): a local unit that has not been granted a waiver under "
+                       "N.J.S.A. 40A:4-45.46 \"may add to its adjusted tax levy in any one "
+                       "of the next three succeeding years, the amount of the difference between the maximum allowable "
+                       "amount to be raised by taxation ... and the actual amount to be raised by taxation\". A blank "
+                       "cell: not printed on that year's sheet. Sheets before "
+                       f"{min(cap)} use another layout or are scans and were not read.\n")
+            out.append(table(["Year", "2% increase", "Health insurance", "Pensions", "Debt service",
+                              "Capital improvements", "Total exclusions", "Cap bank used", "Maximum allowed",
+                              "Levy adopted", "Over (under) the cap", "Source"],
+                             [(y, money(d.get("two_percent_increase")), money(d.get("health_insurance_exclusion")),
+                               money(d.get("pension_exclusion")), money(d.get("debt_service_exclusion")),
+                               money(d.get("capital_improvements_exclusion")), money(d.get("total_exclusions")),
+                               money(d.get("cap_bank_applied")), money(d.get("maximum_allowable")),
+                               money(final[y][2]) if y in final else "", money(d.get("over_under_cap")),
+                               cite(*capsrc[y])) for y, d in sorted(cap.items())]))
+            write_csv("levy_cap.csv", ["budget_year", "item", "amount", "source_file", "page_number"],
+                      [(y, k, v, capsrc[y][0], capsrc[y][1]) for y, d in sorted(cap.items()) for k, v in d.items()])
+    if _has(conn, "tax_levy_split"):
+        split: dict[int, dict[str, tuple[float, str, int]]] = defaultdict(dict)
+        for y, src, pg, item, amt in conn.execute("SELECT levy_year, source_file, page_number, item, amount "
+                                                  "FROM tax_levy_split ORDER BY levy_year"):
+            split[y][item] = (amt, src, pg)
+        if split:
+            def part(d: dict, k: str) -> str:
+                return f"${d[k][0]:,.2f}" if k in d else ""
+            def share(d: dict) -> str:
+                if "total_levy" in d and "municipal_and_library" in d and d["total_levy"][0]:
+                    return f"{d['municipal_and_library'][0] / d['total_levy'][0]:.1%}"
+                return ""
+            out.append("\n**The whole property tax the Township bills, and the Township's part of it.** From each "
+                       "Annual Financial Statement: the total tax levy, the local school district tax, the county "
+                       "taxes, and the Township's own amount (municipal purposes plus the minimum library tax). The "
+                       "school and county amounts are set by those bodies, not by the Board of Commissioners. The "
+                       "parts do not add exactly to the total, which also carries added and omitted taxes. "
+                       "Statements that are scans, or whose lines could not be read, are left out.\n")
+            out.append(table(["Year", "Total tax levy", "School district tax", "County taxes",
+                              "Township (municipal + library)", "Township share", "Source"],
+                             [(y, part(d, "total_levy"), part(d, "school_tax"), part(d, "county_tax"),
+                               part(d, "municipal_and_library"), share(d),
+                               f"`{next(iter(d.values()))[1]}` " + ", ".join(
+                                   f"{k.replace('_', ' ')} p.{v[2]}" for k, v in d.items()))
+                              for y, d in sorted(split.items())]))
+            write_csv("tax_levy_split.csv", ["levy_year", "item", "amount", "source_file", "page_number"],
+                      [(y, k, v[0], v[1], v[2]) for y, d in sorted(split.items()) for k, v in d.items()])
+    once = [f"{r[0]} {r[1]}" for r in rows if r[6] == 1]
+    if once:
+        out.append(f"\nRead only once in its document (the scanned text is poor; check the cited page): "
+                   f"{', '.join(once)}.")
+    write_csv("tax_levy.csv", ["budget_year", "stage", "amount", "source_file", "page_number", "quote", "reads"], rows)
+    return "\n".join(out)
+
+
 def offices_timeline(conn: sqlite3.Connection) -> str:
     out = ["## 3. Mayors and department directors\n",
            "Under the commission form (N.J.S.A. 40:72-6, quoted in section 10) the Board chooses its Mayor "
@@ -841,6 +990,7 @@ def money(conn: sqlite3.Connection) -> str:
     out.append(contributions_section(conn))
     out.append(audits_section(conn))
     out.append(legal_section(conn))
+    out.append(levy_section(conn))
     return "\n".join(out)
 
 

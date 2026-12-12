@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import logging
 import os
 import re
@@ -192,6 +193,12 @@ def rebuild_minutes_votes(conn: sqlite3.Connection, meeting_date: dt.date) -> in
     court-reporter transcripts (spoken responses) and typed minutes (the clerk's summaries)."""
     agenda = load_agenda(conn, meeting_date)
     texts = measure_texts(conn, meeting_date, agenda)
+    # resolutions a certified form or the typed minutes record as adopted at an earlier meeting: a later reading
+    # that names one is referring to it
+    adopted_before = frozenset(r[0] for r in conn.execute(
+        "SELECT DISTINCT measure_id FROM votes WHERE measure_id LIKE 'RES %' AND vote_basis IN "
+        "('certified_grid', 'minutes_summary') AND meeting_date < ? AND meeting_date >= ?",
+        (meeting_date.isoformat(), f"{meeting_date.year - 1}-01-01")))
     n = 0
     for src, fmt, title in conn.execute(
             "SELECT source_file, doc_format, COALESCE(title, '') FROM processed_files WHERE meeting_date = ? "
@@ -207,7 +214,7 @@ def rebuild_minutes_votes(conn: sqlite3.Connection, meeting_date: dt.date) -> in
                 "source_file <> ? AND source_file NOT IN (SELECT source_file FROM document_copies)",
                 (meeting_date.isoformat(), src)).fetchone()[0] > 0
             ledger = build_transcript_votes(src, pages, meeting_date, [] if reorg else agenda, title,
-                                            None if reorg else texts)
+                                            None if reorg else texts, adopted_before)
             # the clerk's typed minutes bound into the same file (workshop session, continued meeting)
             for k, sec in enumerate(typed_sections(pages), start=1):
                 typed = build_typed_minutes_votes(src, sec, title_session_date(title, meeting_date), agenda)
@@ -416,6 +423,84 @@ def redate_certified_ordinances(conn: sqlite3.Connection) -> int:
     return moved
 
 
+_FORM_HEADER_DATE = re.compile(r"(?is)Introduced\s+by.{0,120}?Date\s*[:;]?\s*(January|February|March|April|May|June|"
+                               r"July|August|September|October|November|December)\s+(\d{1,2})\s*,?\s*(\d{4})")
+
+
+def redate_certified_resolutions(conn: sqlite3.Connection) -> set[str]:
+    """Correct the meeting date of a certified resolution where the form's other evidence outweighs the date used.
+
+    A form is dated by its certification line ('... adopted by the Board of Commissioners at a regular meeting
+    held <date>'), else by its packet. Three cases are corrected, resolutions only (an ordinance's header gives its
+    introduction):
+    - dated by its packet, but the form's own header ('Introduced by: ... Date: January 7, 2025') names another
+      meeting whose agenda lists it: the '2-4-25' resolutions file holds the January 7, 2025 forms;
+    - the certification line names an earlier meeting while the header and the packet agree on the packet's
+      meeting: a certification left from an old form (No. 71-20, 'Date: March 17, 2020', in the March 17 packet
+      and on its agenda, certifies adoption 'at a regular meeting held January 14, 2020');
+    - dated in another year than its number ('No. 49-14' certified 'October 1, 2013'), the packet being in the
+      number's year;
+    - no header date, but the packet's meeting has it on its agenda and the meeting it was dated to does not
+      (RES 124-21, in the May 18, 2021 packet whose page certifies 'the 18th day of May, 2021', was dated May 4).
+    Returns the dates touched."""
+    touched: set[str] = set()
+    rows = conn.execute(
+        "SELECT DISTINCT v.source_file, v.page_number, v.meeting_date, v.measure_id, f.meeting_date FROM votes v "
+        "JOIN processed_files f USING (source_file) WHERE v.vote_basis = 'certified_grid' "
+        "AND v.measure_id LIKE 'RES %-%' AND f.meeting_date IS NOT NULL AND v.meeting_date IS NOT NULL").fetchall()
+    for src, page, stored, mid, packet in rows:
+        text = conn.execute("SELECT text FROM pages WHERE source_file = ? AND page_number = ?", (src, page)).fetchone()
+        m = _FORM_HEADER_DATE.search(text[0][:600]) if text else None
+        header = None
+        if m:
+            try:
+                header = dt.datetime.strptime(" ".join(m.groups()), "%B %d %Y").date().isoformat()
+            except ValueError:
+                header = None
+        yy = mid.rsplit("-", 1)[1]
+        target = None
+        if stored == packet:
+            if header and header != packet and conn.execute(
+                    "SELECT 1 FROM agenda_items WHERE meeting_date = ? AND measure_id = ?", (header, mid)).fetchone():
+                target = header
+        elif header == packet or (stored[2:4] != yy and packet[2:4] == yy and header in (None, packet)):
+            target = packet
+        elif header is None and conn.execute(
+                "SELECT 1 FROM agenda_items WHERE meeting_date = ? AND measure_id = ?", (packet, mid)).fetchone() \
+                and not conn.execute("SELECT 1 FROM agenda_items WHERE meeting_date = ? AND measure_id = ?",
+                                     (stored, mid)).fetchone():
+            target = packet
+        if target and target != stored and conn.execute(
+                "UPDATE votes SET meeting_date = ? WHERE source_file = ? AND measure_id = ? "
+                "AND vote_basis = 'certified_grid' AND meeting_date = ?", (target, src, mid, stored)).rowcount:
+            touched |= {stored, target}
+    return touched
+
+
+# The code that turns stored page text into derived rows (agenda items, citations, ordinance headers, votes,
+# chunks). rederive(chunks=True) records its fingerprint; the weekly sync re-derives when the fingerprint differs,
+# so a parser fix also reaches the cached database. Text extraction itself (boc_pdf.py) needs the PDFs, which the
+# sync does not keep: re-reading them is a local --refresh-text run.
+DERIVE_SOURCES = ("boc_dedupe.py", "boc_ingest.py", "boc_law.py", "boc_members.py", "boc_models.py",
+                  "boc_ordinances.py", "boc_rag.py", "boc_votes.py")
+
+
+def derive_fingerprint() -> str:
+    """SHA-256 over the derivation code, file by file."""
+    here = Path(__file__).resolve().parent
+    h = hashlib.sha256()
+    for name in DERIVE_SOURCES:
+        h.update(name.encode() + b"\0" + (here / name).read_bytes() + b"\0")
+    return h.hexdigest()
+
+
+def stored_fingerprint(conn: sqlite3.Connection) -> str | None:
+    """The fingerprint recorded by the last full rederive, or None if there was none."""
+    conn.execute("CREATE TABLE IF NOT EXISTS kb_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+    row = conn.execute("SELECT value FROM kb_meta WHERE key = 'derive_fingerprint'").fetchone()
+    return row[0] if row else None
+
+
 def rederive(conn: sqlite3.Connection | None = None, chunks: bool = False) -> dict[str, int]:
     """Recompute everything that is derived from stored page text, without OCR or grid reading:
     agenda items, law citations, transcript votes (and, with ``chunks``, the search chunks).
@@ -457,10 +542,17 @@ def rederive(conn: sqlite3.Connection | None = None, chunks: bool = False) -> di
             index_chunks(conn, src, build_chunks(doc, page_measure))
             stats["chunk_files"] += 1
         conn.commit()
+    stats["resolution_dates_redated"] = len(redate_certified_resolutions(conn))   # after the agendas, before the
+    conn.commit()                                                                  # minutes votes that defer to them
     for (md,) in conn.execute("SELECT DISTINCT meeting_date FROM processed_files WHERE document_type = 'minutes' "
                               "AND meeting_date IS NOT NULL").fetchall():
         stats["transcript_votes"] += rebuild_minutes_votes(conn, dt.date.fromisoformat(md))
         stats["minutes_dates"] += 1
+        conn.commit()
+    if chunks:   # everything derivable from page text is now current with the code
+        stored_fingerprint(conn)
+        conn.execute("INSERT OR REPLACE INTO kb_meta (key, value) VALUES ('derive_fingerprint', ?)",
+                     (derive_fingerprint(),))
         conn.commit()
     return stats
 

@@ -92,3 +92,52 @@ def test_rebuild_keeps_rows_when_the_pdf_is_absent(tmp_path, monkeypatch) -> Non
     assert conn.execute("SELECT title FROM audit_officials WHERE line_no = 1").fetchone()[0] == "kept as read"
     assert boc_finance.rebuild(conn, force=True)["officials"] == 4
     assert conn.execute("SELECT title FROM audit_officials WHERE line_no = 1").fetchone()[0].startswith("Mayor")
+
+
+def test_levy_prefers_the_full_figure_over_a_truncated_reading():
+    """OCR drops a leading digit ('3,377,892.46' for '43,377,892.46'); the truncated reading agrees with the
+    full one and must not win by being repeated."""
+    from boc_finance import levy_from_pages
+    pages = [(37, "Local Tax for Municipal Purposes 07-190 3,377,892.46 42,043,801.46"),
+             (99, "(a) $3,377,892.46 (item 2 below) for municipal purposes"),
+             (100, "RAISED BY TAXATION FOR MUNICIPAL PURPOSED (Item 6(a), Sheet 11) 07-190 $ 43,377,892.46")]
+    amount, page, quote, reads = levy_from_pages(pages)
+    assert amount == 43377892.46 and page == 100 and reads == 3
+    assert quote.endswith("07-190 $ 43,377,892.46")
+
+
+def test_levy_read_from_the_adoption_resolution():
+    from boc_finance import levy_from_pages
+    got = levy_from_pages([(66, "authorization of the amount of: (a) $40,597,138.75 (item 2 below) for "
+                                "municipal purposes and (b) $ (item 3 below) for school purposes")])
+    assert got == (40597138.75, 66, "(a) $40,597,138.75 (item 2 below) for municipal purposes", 1)
+    assert levy_from_pages([(1, "Minimum Library Tax 07-192 1,709,867.50")]) is None
+
+
+def test_levy_cap_sheet_read_from_two_column_layout():
+    from boc_finance import levy_cap_from_pages
+    sheet = ("2024 LEVY CAP CALCULATION\n"
+             "      Allowable Health Insurance Costs Increase         432,967.00\n"
+             "  Prior Year Amount to be Raised by Taxation    42,043,801.46     Levy CAP Bank Applied     1,779,356.64\n"
+             "  Less:            MAXIMUM ALLOWABLE AMOUNT TO BE RAISED BY TAXATION                42,828,417.20\n"
+             "      Plus 2% CAP Increase      838,676.03\n"
+             "  ADJUSTED TAX LEVY    42,772,477.49      OVER OR (UNDER) 2% LEVY CAP       (0.00)\n")
+    page, got = levy_cap_from_pages(["cover page", sheet])
+    assert page == 2
+    assert got == {"two_percent_increase": 838676.03, "health_insurance_exclusion": 432967.0,
+                   "cap_bank_applied": 1779356.64, "maximum_allowable": 42828417.2, "over_under_cap": -0.0}
+    assert levy_cap_from_pages(["no cap sheet here"]) is None
+
+
+def test_tax_split_read_from_old_and_new_statement_layouts():
+    from boc_finance import tax_split_from_pages
+    old = ("   Total Amount to be Raised by Taxation            80107-          38,121,037.00     40,440,314.43\n"
+           "          Local District School Tax                                 80109-00     51,689,491.00   xxxxxxx\n"
+           "       County Taxes                                                80003-01       xxxxxxx\n"
+           "          County Taxes                                              80111-00     17,612,513.14   xxxxxxx\n")
+    sheet22 = "Sc.        Total 2015 Tax Levy                       82106-00    $        107,713,131.97\n"
+    got = tax_split_from_pages(["cover", old, sheet22])
+    assert got == {"municipal_and_library": (38121037.0, 2), "school_tax": (51689491.0, 2),
+                   "county_tax": (17612513.14, 2), "total_levy": (107713131.97, 3)}
+    new = "   5c. Total 2024 Tax Levy                                       $     130,907,768.69\n"
+    assert tax_split_from_pages([new])["total_levy"] == (130907768.69, 1)

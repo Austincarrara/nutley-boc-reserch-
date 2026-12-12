@@ -1,6 +1,6 @@
 """Weekly auto-sync: discover -> download -> ingest -> embed -> evaluate.
 
-Designed to run every Wednesday morning, after the Board's Tuesday meetings
+Designed to run every Wednesday morning, after the Board's Tuesday meetings, and again on Saturday
 (see .github/workflows/sync_boc.yml or the cron line in README.md).
 
 Steps
@@ -11,10 +11,12 @@ Steps
    same URL (e.g. an uncertified "Adopt" PDF later re-posted with the signed vote grid).
    A changed file is re-ingested and the old version's derived rows are retired.
 4. Ingest everything not yet in ``processed_files``.
-5. Refresh New Jersey law from the Legislature's bulk files (skipped when unchanged; changed
+5. If the parsing code changed since the stored rows were derived (its fingerprint is kept in
+   ``kb_meta``), derive votes, agenda items, citations and chunks again from the stored page text.
+6. Refresh New Jersey law from the Legislature's bulk files (skipped when unchanged; changed
    sections are logged in ``law_changes``) and re-tier statutes the Board's documents cite.
-6. Embed new chunks into Chroma (only when GOOGLE_API_KEY is set).
-7. Run the evaluation suite and write a JSON report to data/sync_reports/.
+7. Embed new chunks into Chroma (only when GOOGLE_API_KEY is set).
+8. Run the evaluation suite and write a JSON report to data/sync_reports/.
 """
 
 from __future__ import annotations
@@ -154,6 +156,19 @@ def sync(full: bool = False, refresh_days: int = 120, workers: int = 3, evaluate
     report["requeued_missing"] = requeue_missing(conn)
     report["download"] = download_pending(conn)
     report["ingest"] = ingest_all(workers=workers)
+    from boc_ingest import (derive_fingerprint, rebuild_minutes_votes, redate_certified_resolutions, rederive,
+                            stored_fingerprint)
+    if stored_fingerprint(conn) != derive_fingerprint():
+        # The parsers changed since the stored rows were derived (or this database predates the fingerprint):
+        # derive them again from the stored page text, so old and new meetings are read by the same code.
+        report["rederived"] = rederive(conn, chunks=True)
+    else:
+        # a new packet may carry an earlier meeting's forms: date them, then re-read both meetings' minutes votes
+        touched = sorted(redate_certified_resolutions(conn))
+        for day in touched:
+            rebuild_minutes_votes(conn, dt.date.fromisoformat(day))
+        conn.commit()
+        report["resolution_dates_redated"] = touched
     if law:
         try:
             report["law"] = ingest_law(conn, download=True)
@@ -168,6 +183,11 @@ def sync(full: bool = False, refresh_days: int = 120, workers: int = 3, evaluate
     from boc_finance import rebuild as rebuild_audits
     report["audits"] = rebuild_audits(conn)               # auditor's recommendations + officials in office
     conn.commit()
+    # Re-chunking a file deletes and re-inserts its keyword-index rows; merging the index's segments keeps it
+    # (and the cached database) from growing with every run: one full re-derive tripled it, 60 MB -> 190 MB.
+    if conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'chunks_fts'").fetchone():
+        conn.execute("INSERT INTO chunks_fts (chunks_fts) VALUES ('optimize')")
+        conn.commit()
     report["embedded_chunks"] = embed_pending()
     report["upcoming_meetings"] = [dict(zip(("date", "title"), r)) for r in conn.execute(
         "SELECT meeting_date, title FROM meetings WHERE meeting_date >= date('now') ORDER BY meeting_date LIMIT 4")]
@@ -190,7 +210,8 @@ if __name__ == "__main__":
     ap.add_argument("--no-law", action="store_true", help="skip the weekly statute refresh")
     a = ap.parse_args()
     rep = sync(a.full, a.refresh_days, a.workers, not a.no_eval, law=not a.no_law)
-    print(json.dumps({k: rep[k] for k in ("new_doc_urls", "download", "replaced_files", "ingest", "law", "eval")
+    print(json.dumps({k: rep[k] for k in ("new_doc_urls", "download", "replaced_files", "ingest", "rederived", "law",
+                                          "eval")
                       if k in rep}, default=str))
     ev = rep.get("eval") or {}
     sys.exit(1 if ev.get("failed") else 0)

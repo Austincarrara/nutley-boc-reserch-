@@ -154,6 +154,28 @@ def page(today: str, tests: str, evals: str) -> str:
                        "WHERE vendor LIKE '%NUTCLIF%'").fetchone()
     nut_po = dict(conn.execute("SELECT po_number, amount FROM payments WHERE vendor LIKE '%NUTCLIF%' "
                                "AND po_number IN ('20-01690', '25-01885')").fetchall())
+    levy = conn.execute(
+        "SELECT budget_year, amount FROM budget_levy WHERE stage = 'adopted' ORDER BY budget_year").fetchall() \
+        if conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'budget_levy'").fetchone() else []
+    levy_line = ""
+    if len(levy) >= 2:
+        (y0, a0), (y1, a1) = levy[0], levy[-1]
+        prev = dict(levy).get(y1 - 1)
+        levy_line = (f"<b>The municipal tax levy went from ${a0:,.2f} ({y0}) to ${a1:,.2f} ({y1}), "
+                     f"{a1 / a0 - 1:+.1%}</b>, as printed in the adopted budgets"
+                     + (f"; {y1}'s levy is {a1 / prev - 1:+.1%} on {y1 - 1}'s" if prev else "")
+                     + ". Section 6.11 checks each year's figure against the amount the next year's budget prints for it.")
+    split = {}
+    if conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'tax_levy_split'").fetchone():
+        last = conn.execute("SELECT MAX(levy_year) FROM tax_levy_split WHERE item = 'total_levy'").fetchone()[0]
+        if last:
+            split = dict(conn.execute("SELECT item, amount FROM tax_levy_split WHERE levy_year = ?", (last,)).fetchall())
+            split["year"] = last
+    if levy_line and {"total_levy", "school_tax", "county_tax", "municipal_and_library"} <= set(split):
+        levy_line += (f" Of the ${split['total_levy']:,.2f} property tax billed in {split['year']}, the school district's "
+                      f"tax was ${split['school_tax']:,.2f}, the county's ${split['county_tax']:,.2f}, and the Township's "
+                      f"own amount (with the library tax) ${split['municipal_and_library']:,.2f} "
+                      f"({split['municipal_and_library'] / split['total_levy']:.1%}).")
     tiles = [
         (_num(s["meetings"]), "meeting dates listed", f"{_num(s['held'])} held · {_num(s['with_minutes'])} with minutes"),
         (_num(s["docs"]), "documents", f"{_num(s['pages'])} pages · {_num(s['files'] - s['docs'])} re-posted copies"),
@@ -181,6 +203,7 @@ def page(today: str, tests: str, evals: str) -> str:
          "accounts. On 2025-07-15 the Board re-authorized a \"Global Settlement Agreement\" with it at the same "
          "meeting that named it redeveloper (section 6.10).")
         if nut and nut[0] and len(nut_po) == 2 else "",
+        levy_line,
         f"<b>Since the 2026-11-05 meeting no votes are online</b> ({after} in the ledger): vote forms were posted "
         "blank and no minutes have been posted, so adoptions after that date are not confirmed (section 7).",
         f"<b>{s['no_minutes']} held meetings have no minutes online</b>; section 9 lists them for an OPRA request.",
@@ -246,7 +269,7 @@ the knowledge report when the page is built; the report (<code>reports/boc_knowl
 page and verbatim quote behind each one.</div>
 <div class=chips><span class="chip ok">Tests: {E(tests)}</span><span class="chip ok">Eval: {E(evals)} questions pass</span>
 <span class="chip warn">Evidence mode (no Gemini key)</span><span class=chip>Online record: {E(s['first'])} to today</span>
-<span class=chip>Weekly sync: Wednesdays after Tuesday meetings</span></div>
+<span class=chip>Sync: Wednesdays after Tuesday meetings, and Saturdays</span></div>
 
 <h2>What is in the knowledge base</h2>
 <div class=tiles>{"".join(f'<div class=tile><div class=v>{E(v)}</div><div class=l>{E(l)}</div><div class=s>{E(x)}</div></div>' for v, l, x in tiles)}</div>
