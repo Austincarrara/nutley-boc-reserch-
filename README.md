@@ -1,1 +1,215 @@
-# nutley-boc-reserch-
+# Nutley Board of Commissioners research agent
+
+A knowledge base and question-answering agent for the **Township of Nutley, NJ Board of
+Commissioners** (BoC): agendas, ordinances, resolutions, minutes, meeting videos, every roll-call
+vote, who held which office, and the New Jersey law the Board works under.
+
+Every answer is grounded: each claim carries a `source_file`, `page_number` and a verbatim quote
+that is checked against the stored page text, or the read-only SQL query that produced it. When
+the records do not answer a question, the agent says so.
+
+## What is in it
+
+| Data | Source | Where |
+|---|---|---|
+| Agendas, minutes, resolutions, ordinances, proclamations (2008 - today) | [nutleynj.org meetings portal](https://www.nutleynj.org/meetings/691/) and the [archive page](https://www.nutleynj.org/meeting-agendas-and-minutes) | `pages` (text of every page), `processed_files` |
+| Every roll-call vote, normalized to `AYE` / `NAY` / `ABSTAIN` / `ABSENT` | certified Record-of-Vote grids (OCR), court-reporter transcripts, typed minutes (2008-2012) | `votes` |
+| Votes that could not be read with certainty, and disagreements between sources | same | `vote_exceptions` (never guessed into `votes`) |
+| Agenda items (what was scheduled) | agendas | `agenda_items` |
+| Ordinance histories: introduced by/on, publication, hearing, adoption | each ordinance PDF's header (2016+) | `ordinance_headers` |
+| Board membership, Mayors, department Directors, with the appointing quote | the records themselves | `member_terms`, `member_offices` (from `boc_members.py`) |
+| Service before 2008 as stated on the record (e.g. "40 years of service") | 2008 reorganization minutes | `member_history` |
+| Files the Township posted more than once (portal + archive, "Adopt" file identical to "Intro") | text comparison | `document_copies` (counted and searched once) |
+| Every bill-list payment: P.O. number, vendor, amount, department split (2016 - today) | the bill list approved at each meeting (`boc_payments.py`) | `payments`, `bill_lists` (with whether the lines add up to the printed total) |
+| Campaign-finance summaries per member and election (NJ ELEC totals and filing logs, 1992-2028) | **outside record**: a Word compilation the user supplied; ELEC itself refuses automated access | `campaign_finance`, `campaign_filings` (`document_type = 'outside_record'`; never mixed with Township records) |
+| Itemized campaign contributions to the five current members (giver, employer, date, amount) and givers whose name matches a bill-list payee | **outside record**: ELEC's contribution search, exported to .xlsx by the user | `campaign_contributions` (one spreadsheet row = one citable page), `campaign_vendor_matches` (name matches only) |
+| Meetings (incl. cancelled and special) and video links | portal + archive | `meetings`, `media_links` |
+| New Jersey statutes and constitution, with legislative history | NJ Legislature bulk files | `law_sections`, `law_history`, `law_changes` |
+| Every statute a Board document cites | Board documents | `law_citations` |
+| Search chunks (one per resolution / ordinance / agenda item / speaker turn) | all of the above | `chunks` + FTS5, ChromaDB vectors when a key is set |
+
+### How each vote is read (strongest evidence first)
+
+1. **`certified_grid`** - the X marks on the clerk-certified *Record of Vote* table printed on each
+   resolution/ordinance (2010+; read with line detection + Tesseract). Columns are matched to the
+   members who sat that day (`boc_members.py`), so an OCR'd header such as `HIT` (for "Kelly, III")
+   is still attributed correctly; anything unresolvable goes to `vote_exceptions`.
+2. **`transcript`** - the member's own spoken answer to the clerk's roll call in the court-reporter
+   transcript. The parser handles reporter typos (`COMMISIONER TUCCI`), spellings (`RODGERS`),
+   replies with no transcribed call, remarks in the middle of a roll call ("Could you read that
+   again, Mayor?" "No." is not a vote), page headers and the reporter's footer.
+3. **`minutes_summary`** - typed minutes (2008-2012): *"All ayes on a roll call vote. Commissioner
+   Evans "NAY""*, applied to the members the attendance roll call lists as present.
+
+Each vote carries the **date it was cast**. Court-reporter files often bundle a meeting with its
+continued sittings (e.g. the Dec 18, 2018 file also holds the Dec 20 continued meeting); sittings are
+split by dated page headers, recording notes and the clerk's own statements. A transcript roll call
+is not stored again when a certified grid exists for the same date and measure; a disagreement is
+logged as `source_conflict`.
+
+**One vote is recorded once.** Beyond SHA-256 (identical bytes), `boc_dedupe.py` finds the same
+document posted under different names: identical text, or the same packet scanned twice (OCR
+shingle similarity, or the same set of resolution numbers). Copies keep their pages but add no votes,
+agenda items or search chunks, and two readings of one certified form are reconciled into one
+(a disagreement becomes a `source_conflict`). In transcripts, the motion to open or close an
+ordinance's public hearing ("Anybody like to be heard on Ordinance 3519? ... Move to close.") is
+recorded as `HEARING ORD 3519`, a motion to amend as `AMEND ORD 3414`, and only "Move the ordinance"
+is the vote on the ordinance. An ordinance already voted on at a sitting is not credited with a
+second vote: an unnumbered motion is matched to the agenda ordinance whose title was read, or left
+`UNIDENTIFIED` (its summary keeps what was read). A bare "I'll move it." right after a hearing is closed is the vote on that ordinance. When a member votes Aye on a list but abstains on one item ("Aye, with the exception of Item Number 25-00890, which I abstain on."), the AYE stays in `votes` and the member's words go to `vote_exceptions` as `partial_abstention`.
+
+## Architecture
+
+| Module | Role |
+|---|---|
+| `sync_boc.py` | Weekly sync: discover new documents, download (SHA-256 dedup), re-check recently replaced files, ingest, refresh NJ law, embed, run the eval |
+| `boc_scrape.py` | Portal and archive discovery, polite downloading, `remote_documents` / `meetings` / `media_links` |
+| `boc_pdf.py` | Text extraction (pdfplumber) with OCR fallback (Tesseract) for scanned pages |
+| `boc_ingest.py` | Orchestrates one document: classify, extract, chunk, read votes, store; `--rederive` recomputes everything derived from stored text |
+| `boc_rag.py` | Structure-aware chunking, FTS5 keyword search, ChromaDB + Gemini embeddings, hybrid (RRF) retrieval |
+| `boc_votes.py` | Vote ledger: certified grids, transcript roll calls, typed minutes, sittings, measure identification |
+| `boc_members.py` | Who sat on the Board, Mayors and department Directors, each period backed by a verbatim quote |
+| `boc_ordinances.py` | Ordinance header parsing (introduced / hearing / adopted dates) |
+| `boc_statutes.py`, `boc_law.py` | NJ statutes/constitution ingestion and citation extraction |
+| `boc_db.py` | Schema, migrations, and the read-only query path (see Guardrails) |
+| `boc_agent.py` | Router (`SQL_VOTES` / `RAG_DOCS` / `BOTH`), evidence gathering, answer drafting, deterministic citation verification, self-audit, `agent_lessons.json` |
+| `boc_dedupe.py` | Re-posted copies of one document (by text, not bytes) and reconciliation of their certified votes |
+| `boc_payments.py` | Bill lists -> `payments` (P.O., vendor, amount, department split) and `bill_lists` (does each list add up to its printed total?) |
+| `boc_campaign.py` | Imports outside records the user supplies: a Word compilation of NJ ELEC campaign-finance summaries -> `campaign_finance`, `campaign_filings`; ELEC's itemized contributions export (.xlsx) -> `campaign_contributions`, plus giver/payee name matches -> `campaign_vendor_matches` |
+| `report_boc.py` | Writes `reports/boc_knowledge_report.md` and CSVs (meetings, ordinances, split votes, non-fair-and-open contracts, closed sessions) from the read-only database |
+| `overview_boc.py` | One-page HTML overview (`reports/overview.html`): coverage, findings, members, the eval questions and the modules, all read from the database and the report |
+| `eval_boc.py` | Fifteen ground-truth questions (the spec's ten plus payments, abstentions, campaign finance and contributions); exits non-zero unless all pass |
+
+All models are Pydantic v2 (`boc_models.py`); settings come from `boc_config.py` (env prefix `BOC_`).
+
+## Setup
+
+```bash
+python3.13 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+sudo apt-get install -y tesseract-ocr poppler-utils      # OCR + PDF rendering
+export GOOGLE_API_KEY=...                                   # optional, see below
+```
+
+**The knowledge base.** A fresh clone has no database: the 3 GB of meeting PDFs and the statute files
+are not in git (they are public, and `python sync_boc.py --full` downloads and reads them again). The
+database built from them ships compressed in `seed/` (three parts, about 133 MB). Restore it with
+
+```bash
+mkdir -p data && cat seed/boc.sqlite3.xz.part-* | xz -d > data/boc.sqlite3
+(cd seed && sha256sum -c --ignore-missing SHA256SUMS) && sha256sum data/boc.sqlite3   # compare with the last line of SHA256SUMS
+```
+
+The ELEC files the user supplied are kept in `data/outside/` so the campaign tables can be rebuilt.
+
+**Gemini key.** Get a free key at <https://aistudio.google.com/apikey>. The code reads it only from
+the `GOOGLE_API_KEY` environment variable and never writes it anywhere. Models are configurable:
+`BOC_CHAT_MODEL` (default `gemini-3.5-flash-lite`; Google retired `gemini-2.5-flash` and routes it
+there) and `BOC_EMBEDDING_MODEL` (default `gemini-embedding-2`). Calls are throttled to the free
+tier (`BOC_GEMINI_RPM`, default 10/min).
+
+**Without a key** everything except embeddings and LLM drafting works: search uses FTS5, and the
+agent runs in *evidence mode*, returning the verbatim records and SQL rows that answer the question
+instead of a written summary. Citations are verified the same way.
+
+## Usage
+
+```bash
+python sync_boc.py                 # weekly sync (current + previous year); --full rescans everything
+python boc_ingest.py --all         # ingest every downloaded PDF not yet processed
+python boc_ingest.py --rederive    # recompute votes, agenda items, citations, ordinance headers, offices
+python boc_ingest.py --rederive --chunks   # ... and rebuild the search chunks
+python boc_ingest.py --minutes-grids       # read the certified vote forms filed inside minutes packets
+python boc_agent.py "How did Commissioner Evans vote on Resolution 302-09?"
+python boc_payments.py --rebuild   # re-read every bill list after a parser change
+python boc_campaign.py --import "ELEC summary.docx"   # add a campaign-finance compilation (stored once, by SHA-256)
+python boc_campaign.py --contributions "contributions.xlsx"   # add ELEC's itemized contributions export (once, by SHA-256)
+python boc_campaign.py --rematch   # recompute giver/payee name matches after new bill lists
+python eval_boc.py                 # 15 ground-truth questions; --json for a machine-readable report
+python report_boc.py               # knowledge report + CSVs in reports/ (--after 2026-11-05 for "what changed since")
+python overview_boc.py             # reports/overview.html, a one-page summary of the above
+python boc_dedupe.py               # mark re-posted copies and reconcile their votes (also run by --rederive)
+pytest -q                          # unit and integration tests
+```
+
+Example questions: *Who was mayor in 2014? · When was Ordinance 3407 adopted? · How many NAY votes
+were cast on Resolution 302-09? · Which company did Resolution 284-26 award a contract to? · Tell
+me the history of Commissioner Kelly · What does N.J.S.A. 40A:2-17 require for a bond ordinance? ·
+How much did the Township pay 777 Nutley, LLC in 2025? · Which bill items did Commissioner Tucci
+abstain on? · What campaign contributions did Commissioner Petracco report for 2024? · Did Thomas
+Greco Publishing contribute to any commissioner's campaign? · Which campaign contributors are also
+Township vendors?*
+
+## Schedule
+
+`.github/workflows/sync_boc.yml` runs `sync_boc.py` **every Wednesday at 11:17 UTC** (6:17 a.m.
+EST / 7:17 a.m. EDT), the morning after the Board's Tuesday meetings, and on demand. The knowledge
+base persists in the Actions cache (the first run unpacks `seed/` instead of starting from nothing);
+the sync report is uploaded as an artifact. Store the key as the
+repository secret `GOOGLE_API_KEY` (optional). The run **fails** if any eval case fails, so a
+regression is visible and is fixed in code, not silently by CI.
+
+Without GitHub, the equivalent cron line:
+
+```cron
+17 6 * * 3  cd /path/to/nutley-boc && . .venv/bin/activate && python sync_boc.py >> data/sync.log 2>&1
+```
+
+## Guardrails
+
+* **Read-only SQL, three layers**: `validate_select` accepts one `SELECT`/`WITH` statement only; the
+  connection is opened `mode=ro` with `PRAGMA query_only`; an SQLite authorizer denies every action
+  except reads. LLM-written SQL that fails any layer is reported, never executed.
+* **Zero-hallucination grounding**: every claim needs a verified quote (whitespace-normalised, exact
+  otherwise; a quote found on a neighbouring page is re-cited to that page) or the SQL that produced
+  it. Unverified claims are removed and the failure is logged.
+* **Self-audit**: after drafting, the answer is graded against the evidence. A failure writes one
+  concise, reusable rule to `agent_lessons.json` (near-duplicates only bump a counter) and the
+  question is retried with `BOTH` tools. Lessons are fed into later prompts.
+* **No speculation**: the agent reports what the records show - votes, sponsors, contracts, amounts,
+  recusals, statements on the record (attributed to the speaker) - and never asserts motives or
+  that anyone broke the law.
+* **No secrets in code**: the key is read from the environment at call time only.
+
+### Which measure a transcript roll call is on
+
+The clerk rarely says the number before calling the roll, so each roll call is tied to its measure
+by the strongest of: the number spoken in the motion; an ordinance just read or whose hearing was
+just closed ("I'll move it."); the agenda item the motion's words match; or the resolution's own
+filed text read aloud (`text_match`). For the last, each resolution is cut out of its packet at its
+own form lines, wording that three or more resolutions of the same year share (contract
+boilerplate) is ignored, and the match must be at least three times stronger than any other
+resolution of that meeting and not one whose number is spoken at another roll call. Anything less
+certain stays `UNIDENTIFIED`.
+
+## Data coverage and known gaps
+
+* The portal holds agendas and minutes from 2008, resolutions/ordinances/proclamations from 2016,
+  reports from 2018, and meeting videos from Oct 2014. Nothing before 2008 is online.
+* Some held meetings have no minutes online (the `meetings` table lists every meeting; compare with
+  `processed_files`). Recent minutes are usually posted weeks after the meeting.
+* Resolution and ordinance PDFs are often posted **before certification** (blank vote grid,
+  `grid_blank`); the weekly sync re-checks recent files and re-ingests a replaced file.
+* Votes are recorded only from what the documents show. `vote_exceptions` lists every response that
+  was unreadable, every member present but not captured, and every source conflict.
+* A transcript roll call whose measure cannot be identified is stored as `UNIDENTIFIED <date>#<n>`.
+  Where a certified form also exists for that vote, the two may describe the same roll call.
+* Bill lists: each list's lines are checked against its printed total. Lists that do not add up
+  (mostly 2016 scans) are marked `unreconciled` and the agent says so when it uses them. Vendors are
+  matched on their name as printed, so one payee printed two ways (`COUNTY OF ESSEX, NEW JERSEY`,
+  `COUNTY OF ESSEX NJ`) is two rows unless the question names the common words.
+* Outside records: NJ ELEC and the DCA financial-disclosure search are public but refuse automated
+  access. Campaign-finance *summaries* enter only through a document the user supplies
+  (`boc_campaign.py`); they are labelled as an outside record, and the agent says so when it uses them.
+  Itemized contributions enter the same way (an ELEC export the user supplies). A giver is linked to
+  a payee only by *name* (`campaign_vendor_matches`): the same name can be a different firm, an
+  employee is not the employer, and the report names organisations only. Nothing in the data says
+  whether a law was broken. Officials' financial disclosure statements are not included.
+* An "Adopt" ordinance file is not proof of adoption: 36 of them repeat the introduction file word
+  for word. The report counts an ordinance as adopted only on a recorded adoption roll call.
+
+Coverage on 2026-12-12: 2,147 files (2,086 documents once 61 re-posted copies are counted once),
+41,361 document pages, 518 meeting dates (500 held, 443 with minutes online), 9,866 roll calls and
+47,001 member votes (19,588 from certified forms, 21,634 from transcripts, 5,779 from typed
+minutes), 504 ordinance numbers, 54,006 bill-list payment lines from 254 bill lists, 1,243 itemized
+campaign contributions (outside record) and 55,955 NJ statute sections.

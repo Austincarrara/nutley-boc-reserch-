@@ -1,0 +1,1135 @@
+"""Write the Nutley Board of Commissioners knowledge report, built only from the database.
+
+Every line of the report is one of: a count from SQLite, a row with the file and page it came from,
+or a verbatim quote from a stored page or statute. Headings and short labels are the only words the
+generator adds, so the report cannot say more than the record does. Where the record is silent (a
+meeting with no minutes online, a vote grid posted blank), the report says so instead of filling it in.
+
+    python report_boc.py                      # reports/boc_knowledge_report.md + reports/*.csv
+    python report_boc.py --after 2026-11-05   # the "changes since" section starts after this date
+
+The CSV files hold the full lists (every meeting, ordinance, contract, closed session, split vote);
+the Markdown report shows the totals and the most useful rows of each.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as dt
+import re
+import sqlite3
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import Iterable, Sequence
+
+from boc_db import readonly_conn
+from boc_members import TERMS, roster_on
+from boc_votes import ordinance_adopted_date
+
+OUT_DIR = Path(__file__).with_name("reports")
+MEMBER_ORDER = ("ORECHIO", "COCCHIOLA", "TUCCI", "EVANS", "SCARPELLI", "PETRACCO", "ROGERS", "KELLY")
+
+
+# ---------------------------------------------------------------------------
+# small helpers
+# ---------------------------------------------------------------------------
+
+def cell(v: object, limit: int = 0) -> str:
+    s = "" if v is None else re.sub(r"\s+", " ", str(v)).strip()
+    if limit and len(s) > limit:
+        s = s[: limit - 1].rstrip() + "…"
+    return s.replace("|", "\\|")
+
+
+def cite(src: str | None, page: int | None) -> str:
+    return f"`{src}` p.{page}" if src else ""
+
+
+def table(headers: Sequence[str], rows: Iterable[Sequence[object]]) -> str:
+    rows = list(rows)
+    if not rows:
+        return "_none in the record_\n"
+    out = ["| " + " | ".join(headers) + " |", "|" + "---|" * len(headers)]
+    out += ["| " + " | ".join(cell(c) for c in r) + " |" for r in rows]
+    return "\n".join(out) + "\n"
+
+
+def write_csv(name: str, headers: Sequence[str], rows: Iterable[Sequence[object]]) -> Path:
+    path = OUT_DIR / name
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(headers)
+        w.writerows(rows)
+    return path
+
+
+def flat(text: str) -> str:
+    return re.sub(r"\s+", " ", text or "").strip()
+
+
+def copies(conn: sqlite3.Connection) -> set[str]:
+    try:
+        return {r[0] for r in conn.execute("SELECT source_file FROM document_copies")}
+    except sqlite3.OperationalError:
+        return set()
+
+
+_ORD_ID = re.compile(r"^(?:(HEARING|AMEND|READING) )?ORD (\d{3,5})$")
+_TITLES: dict[str, str] = {}
+
+
+def ord_titles(conn: sqlite3.Connection) -> dict[str, str]:
+    if not _TITLES:
+        for no, title in conn.execute("SELECT ord_no, title FROM ordinance_headers WHERE title != '' "
+                                      "ORDER BY file_kind = 'adopt' DESC"):
+            _TITLES.setdefault(no, flat(title))
+    return _TITLES
+
+
+def label(conn: sqlite3.Connection, measure: str, summary: str) -> str:
+    """What a roll call was on: an ordinance's printed title where the record has it, else the ledger summary."""
+    m = _ORD_ID.match(measure or "")
+    title = ord_titles(conn).get(m.group(2), "") if m else ""
+    if not title:
+        return summary
+    step = {"HEARING": "Hearing on: ", "AMEND": "Amendment to: ", "READING": "Reading of: "}.get(m.group(1) or "", "")
+    return step + title
+
+
+def term_window(key: str, person: str) -> tuple[str | None, str | None]:
+    for t in TERMS:
+        if t.key == key and t.person == person:
+            return (t.start.isoformat() if t.start else None, t.end.isoformat() if t.end else None)
+    return None, None
+
+
+def in_window(col: str, start: str | None, end: str | None) -> tuple[str, list[str]]:
+    sql, args = [], []
+    if start:
+        sql.append(f"{col} >= ?")
+        args.append(start)
+    if end:
+        sql.append(f"{col} < ?")
+        args.append(end)
+    return (" AND ".join(sql) or "1"), args
+
+
+# ---------------------------------------------------------------------------
+# sections
+# ---------------------------------------------------------------------------
+
+def coverage(conn: sqlite3.Connection, today: str) -> str:
+    cp = copies(conn)
+    out = ["## 1. What the database holds\n"]
+    rows = conn.execute(
+        "SELECT document_type, source_file, page_count, ocr_pages, meeting_date FROM processed_files "
+        "WHERE document_type != 'law'").fetchall()
+    agg: dict[str, list] = defaultdict(lambda: [0, 0, 0, "9999", "0000", 0])
+    for dtype, src, pages, ocr, md in rows:
+        a = agg[dtype]
+        if src in cp:
+            a[5] += 1
+            continue
+        a[0] += 1
+        a[1] += pages or 0
+        a[2] += ocr or 0
+        if md:
+            a[3], a[4] = min(a[3], md), max(a[4], md)
+    out.append(table(["Document type", "Files", "Pages", "Pages read by OCR", "First", "Last",
+                      "Re-posted copies (counted once)"],
+                     [(k, *v[:3], *(("", "") if v[3] == "9999" else v[3:5]), v[5]) for k, v in sorted(agg.items())]))
+    meetings = meeting_rows(conn, today)
+    held = [m for m in meetings if not m["cancelled"] and m["date"] <= today]
+    out.append(f"\nMeeting dates listed by the Township (portal and archive): **{len(meetings)}**; "
+               f"cancelled: **{sum(m['cancelled'] for m in meetings)}**; held up to {today}: **{len(held)}**; "
+               f"held with minutes online: **{sum(bool(m['minutes']) for m in held)}**; "
+               f"held with no minutes online: **{sum(not m['minutes'] for m in held)}** (section 9).\n")
+    by_year: dict[str, Counter] = defaultdict(Counter)
+    for m in meetings:
+        y = by_year[m["date"][:4]]
+        y["listed"] += 1
+        if m["cancelled"]:
+            y["cancelled"] += 1
+            continue
+        if m["date"] > today:
+            y["upcoming"] += 1
+            continue
+        y["held"] += 1
+        y["minutes"] += bool(m["minutes"])
+        y["agenda"] += bool(m["agenda"])
+        y["votes"] += m["votes"] > 0
+        y["media"] += bool(m["media"])
+    out.append(table(["Year", "Listed", "Cancelled", "Held", "Minutes online", "Agenda online",
+                      "Votes recorded", "Audio/video link", "Upcoming"],
+                     [(y, c["listed"], c["cancelled"], c["held"], c["minutes"], c["agenda"], c["votes"],
+                       c["media"], c["upcoming"]) for y, c in sorted(by_year.items())]))
+    total = conn.execute("SELECT COUNT(*) FROM votes").fetchone()[0]
+    rc = conn.execute("SELECT COUNT(*) FROM (SELECT 1 FROM votes GROUP BY source_file, meeting_date, measure_id,"
+                      " roll_call_seq)").fetchone()[0]
+    out.append(f"\nRecorded votes (one row per member per roll call): **{total:,}** in **{rc:,}** roll calls.\n")
+    out.append(table(["How the vote was read", "Rows", "First", "Last"], conn.execute(
+        "SELECT vote_basis, COUNT(*), MIN(meeting_date), MAX(meeting_date) FROM votes GROUP BY 1 ORDER BY 2 DESC")))
+    out.append("\n`certified_grid` = the clerk's signed Record of Vote form; `transcript` = the court reporter's "
+               "verbatim roll call; `minutes_summary` = the clerk's typed minutes. When sources disagree, the "
+               "vote is not entered; it is listed as an exception.\n")
+    out.append(table(["Unresolved item (not entered as a vote)", "Source", "Count"], conn.execute(
+        "SELECT reason, basis, COUNT(*) FROM vote_exceptions GROUP BY 1, 2 ORDER BY 3 DESC")))
+    law = conn.execute("SELECT COUNT(*), COUNT(DISTINCT title_no) FROM law_sections").fetchone()
+    ver = conn.execute("SELECT group_concat(DISTINCT version) FROM law_sources").fetchone()[0]
+    cites = conn.execute("SELECT COUNT(*) FROM law_citations").fetchone()[0]
+    media = conn.execute("SELECT COUNT(*), MIN(meeting_date), MAX(meeting_date) FROM media_links").fetchone()
+    out.append(f"\nNew Jersey statutes stored: **{law[0]:,}** sections from **{law[1]}** titles ({cell(ver)}). "
+               f"Statute citations found in Board documents: **{cites:,}**. Audio/video links: **{media[0]}** "
+               f"({media[1]} to {media[2]}).\n")
+    return "\n".join(out)
+
+
+def meeting_rows(conn: sqlite3.Connection, today: str) -> list[dict]:
+    cp = copies(conn)
+    docs: dict[str, set[str]] = defaultdict(set)
+    for src, md, dtype in conn.execute("SELECT source_file, meeting_date, document_type FROM processed_files "
+                                       "WHERE meeting_date IS NOT NULL"):
+        if src not in cp:
+            docs[md].add(dtype)
+    votes = dict(conn.execute("SELECT meeting_date, COUNT(*) FROM votes GROUP BY 1"))
+    media = {r[0] for r in conn.execute("SELECT DISTINCT meeting_date FROM media_links")}
+    out = []
+    for md, titles, cancelled in conn.execute(
+            "SELECT meeting_date, group_concat(DISTINCT title), MIN(cancelled) FROM meetings "
+            "GROUP BY meeting_date ORDER BY meeting_date"):
+        d = docs.get(md, set())
+        out.append({"date": md, "title": titles or "", "cancelled": bool(cancelled), "minutes": "minutes" in d,
+                    "agenda": "agenda" in d, "resolution": "resolution" in d, "ordinance": "ordinance" in d,
+                    "votes": votes.get(md, 0), "media": md in media, "docs": sorted(d)})
+    return out
+
+
+def members(conn: sqlite3.Connection) -> str:
+    out = ["## 2. The commissioners, one by one\n",
+           "Terms and offices come from the quoted pages. Vote counts are rows in the ledger inside the "
+           "member's term; `ABSENT` means recorded absent for that roll call. A member's first and last vote "
+           "are the first and last roll calls in the online record, not necessarily the first and last of "
+           "their service (records online start in 2008).\n"]
+    persons = sorted({(t.key, t.person) for t in TERMS}, key=lambda kp: (
+        MEMBER_ORDER.index(kp[0]) if kp[0] in MEMBER_ORDER else 99,
+        term_window(*kp)[0] or "0000"))
+    for key, person in persons:
+        start, end = term_window(key, person)
+        out.append(f"### {person} (`{key}`)\n")
+        out.append(f"- On the Board: {'before the online records (2008)' if not start else start} to "
+                   f"{'present (latest record)' if not end else end}")
+        for src, page, quote in conn.execute(
+                "SELECT DISTINCT source_file, page_number, quote FROM member_terms WHERE member_key = ? AND person = ?",
+                (key, person)):
+            out.append(f"  - \"{cell(quote, 220)}\" ({cite(src, page)})")
+        said = conn.execute("SELECT said_on, speaker, quote, source_file, page_number FROM member_history "
+                            "WHERE member_key = ? AND person = ? ORDER BY said_on", (key, person)).fetchall()
+        if said:
+            out.append("- Service before the online records begin, as said on the record (the earlier records "
+                       "themselves are not online):")
+            out += [f"  - {d}, {sp}: \"{cell(q, 220)}\" ({cite(src, pg)})" for d, sp, q, src, pg in said]
+        offices = conn.execute(
+            "SELECT office, start_date, end_date, source_file, page_number, quote, note FROM member_offices "
+            "WHERE member_key = ? AND person = ? ORDER BY start_date, office", (key, person)).fetchall()
+        if offices:
+            out.append("- Offices:")
+            for office, s, e, src, page, quote, note in offices:
+                out.append(f"  - **{office}**, {s} to {e or 'present'}: \"{cell(quote, 200)}\" ({cite(src, page)})"
+                           + (f". Note: {cell(note)}" if note else ""))
+        where, args = in_window("meeting_date", start, end)
+        tot = conn.execute(
+            f"SELECT SUM(vote='AYE'), SUM(vote='NAY'), SUM(vote='ABSTAIN'), SUM(vote='ABSENT'), MIN(meeting_date),"
+            f" MAX(meeting_date), COUNT(DISTINCT meeting_date) FROM votes WHERE commissioner = ? AND {where}",
+            [key, *args]).fetchone()
+        if tot and tot[4]:
+            out.append(f"- Recorded votes: AYE **{tot[0]}**, NAY **{tot[1]}**, ABSTAIN **{tot[2]}**, ABSENT "
+                       f"**{tot[3]}** on **{tot[6]}** meeting dates, {tot[4]} to {tot[5]}.")
+        else:
+            out.append("- Recorded votes: none in the online record.")
+        nays = conn.execute(
+            f"SELECT meeting_date, measure_id, measure_summary, vote_basis, source_file, page_number FROM votes "
+            f"WHERE commissioner = ? AND vote = 'NAY' AND {where} ORDER BY meeting_date", [key, *args]).fetchall()
+        if nays:
+            out.append("- Every NAY vote:")
+            out += [f"  - {d} {m}: {cell(label(conn, m, s), 140)} [{b}] ({cite(src, p)})" for d, m, s, b, src, p in nays]
+        abst = conn.execute(
+            f"SELECT meeting_date, measure_id, measure_summary, vote_basis, source_file, page_number FROM votes "
+            f"WHERE commissioner = ? AND vote = 'ABSTAIN' AND {where} ORDER BY meeting_date", [key, *args]).fetchall()
+        if abst:
+            out.append(f"- Every ABSTAIN vote ({len(abst)}), with the member's own words where the transcript has them:")
+            for d, m, s, b, src, p in abst:
+                words = abstain_words(conn, key, d, m, src, p, b)
+                out.append(f"  - {d} {m}: {cell(label(conn, m, s), 110)} [{b}] ({cite(src, p)})"
+                           + (f" — {words}" if words else ""))
+        out.append("")
+    return "\n".join(out)
+
+
+def abstain_words(conn, key, day, measure, src, page, basis) -> str:
+    """The member's spoken abstention. For a transcript vote: from the page of that vote's response, or the
+    next page. For a grid vote: from that day's minutes, only where the quoted words name the measure's number
+    (two abstentions on one day must not borrow each other's reasons)."""
+    label_rx = re.compile(rf"(?:COMMISSIONER|MAYOR|MR\.|MRS\.|MS\.)\s+{re.escape(key)}\s*:\s*"
+                          rf"([^:]{{0,160}}?abstain[^:]{{0,120}})", re.I)
+    if basis == "transcript":
+        pages = conn.execute("SELECT source_file, page_number, text FROM pages WHERE source_file = ? AND "
+                             "page_number IN (?, ?) ORDER BY page_number", (src, page, page + 1)).fetchall()
+    else:
+        pages = conn.execute(
+            "SELECT p.source_file, p.page_number, p.text FROM pages p JOIN processed_files f USING (source_file) "
+            "WHERE f.meeting_date = ? AND f.document_type = 'minutes' AND p.text LIKE '%abstain%'", (day,)).fetchall()
+    num = re.search(r"(\d+[A-Z]?)-\d{2}$|ORD (\d{3,5})$", measure or "")
+    for s, p, text in pages:
+        for m in label_rx.finditer(flat(text)):
+            words = re.split(r"\s(?:MADAM CLERK|THE CLERK|UNIDENTIFIED|COMMISSIONER|MAYOR|MR\.|MRS\.|MS\.)\b",
+                             m.group(1))[0].strip()
+            if basis == "transcript" or (num and re.search(rf"\b{num.group(1) or num.group(2)}\b", words)):
+                return f"\"{cell(words, 200)}\" ({cite(s, p)})"
+    return ""
+
+
+def offices_timeline(conn: sqlite3.Connection) -> str:
+    out = ["## 3. Mayors and department directors\n",
+           "Under the commission form (N.J.S.A. 40:72-6, quoted in section 10) the Board chooses its Mayor "
+           "and assigns each member a department at its first meeting after the May election.\n"]
+    rows = conn.execute("SELECT office, person, start_date, end_date, source_file, page_number, quote FROM "
+                        "member_offices ORDER BY office != 'Mayor', office, start_date").fetchall()
+    seen: set = set()
+    keep = []
+    for r in rows:
+        k = (r[0], r[1], r[2])
+        if k not in seen:
+            seen.add(k)
+            keep.append((r[0], r[1], r[2], r[3] or "present", f"\"{cell(r[6], 150)}\"", cite(r[4], r[5])))
+    out.append(table(["Office", "Person", "From", "To", "Record says", "Source"], keep))
+    return "\n".join(out)
+
+
+def voting(conn: sqlite3.Connection) -> str:
+    out = ["## 4. How the Board votes\n"]
+    rc = conn.execute(
+        "SELECT source_file, meeting_date, measure_id, roll_call_seq, MIN(measure_summary), vote_basis, "
+        "MIN(page_number), SUM(vote='AYE'), SUM(vote='NAY'), SUM(vote='ABSTAIN'), SUM(vote='ABSENT'), "
+        "group_concat(commissioner || '=' || vote) FROM votes GROUP BY source_file, meeting_date, measure_id, "
+        "roll_call_seq").fetchall()
+    total = len(rc)
+    with_nay = [r for r in rc if r[8]]
+    with_abs = [r for r in rc if r[9]]
+    unanimous = sum(1 for r in rc if not r[8] and not r[9])
+    out.append(f"- Roll calls in the ledger: **{total:,}**. Every member present voted AYE in **{unanimous:,}** "
+               f"(**{100 * unanimous / max(1, total):.1f}%**).\n- Roll calls with at least one NAY: "
+               f"**{len(with_nay)}**. Roll calls with at least one ABSTAIN: **{len(with_abs)}**.\n")
+    yr: dict[str, Counter] = defaultdict(Counter)
+    for r in rc:
+        y = yr[(r[1] or "?")[:4]]
+        y["roll calls"] += 1
+        y["NAY"] += bool(r[8])
+        y["ABSTAIN"] += bool(r[9])
+    out.append(table(["Year", "Roll calls", "with a NAY", "with an ABSTAIN"],
+                     [(y, c["roll calls"], c["NAY"], c["ABSTAIN"]) for y, c in sorted(yr.items())]))
+    out.append("\n### Every roll call with a NAY vote\n")
+    split_rows = []
+    for src, md, mid, seq, summ, basis, page, a, n, ab, absn, who in sorted(with_nay, key=lambda r: r[1] or ""):
+        by: dict[str, list[str]] = defaultdict(list)
+        for pair in who.split(","):
+            name, vote = pair.split("=")
+            by[vote].append(name)
+        seated = roster_on(dt.date.fromisoformat(md)) if md else set()
+        missing = sorted(seated - {n for names in by.values() for n in names})
+        split_rows.append((md, mid, cell(label(conn, mid, summ), 150), ", ".join(sorted(by["AYE"])),
+                           ", ".join(sorted(by["NAY"])), ", ".join(sorted(by["ABSTAIN"])), ", ".join(sorted(by["ABSENT"])),
+                           ", ".join(missing), basis, cite(src, page)))
+    out.append("A name under *Not read* means that member's response on this roll call was not captured, so the "
+               "roll call is incomplete: the full tally cannot be stated from the ledger (see `vote_exceptions`).\n")
+    out.append(table(["Date", "Measure", "Summary", "AYE", "NAY", "ABSTAIN", "ABSENT", "Not read", "Read from",
+                      "Source"], split_rows))
+    write_csv("split_votes.csv", ["date", "measure", "summary", "aye", "nay", "abstain", "absent", "not_read", "basis",
+                                  "source"], split_rows)
+    return "\n".join(out)
+
+
+_BOND = re.compile(r"\bBOND\s+ORDINANCE\b|AUTHORIZ\w*\s+(?:THE\s+)?ISSUANCE\s+OF\s+(?:\$\s?[\d,.]+\s+)?"
+                   r"(?:(?:GENERAL\s+IMPROVEMENT|WATER|SEWER|UTILITY|SCHOOL|REFUNDING)\s+)?(?:BONDS|NOTES)\b", re.I)
+
+
+def ordinance_rows(conn: sqlite3.Connection) -> list[dict]:
+    cp = dict(conn.execute("SELECT source_file, same_as FROM document_copies")) if copies(conn) else {}
+    heads: dict[str, list] = defaultdict(list)
+    for r in conn.execute("SELECT ord_no, source_file, page_number, file_kind, introduced_by, introduced_on, "
+                          "public_hearing, adopted_on, title, header_text FROM ordinance_headers"):
+        heads[r[0]].append(r)
+    votes: dict[str, list] = defaultdict(list)
+    for r in conn.execute("SELECT measure_id, meeting_date, action, vote_basis, source_file, MIN(page_number), "
+                          "SUM(vote='AYE'), SUM(vote='NAY'), SUM(vote='ABSTAIN'), SUM(vote='ABSENT') FROM votes "
+                          "WHERE measure_id LIKE 'ORD %' GROUP BY measure_id, meeting_date, action, source_file, "
+                          "roll_call_seq"):
+        votes[r[0][4:]].append(r)
+    out = []
+    for no in sorted(set(heads) | set(votes), key=lambda x: int(re.sub(r"\D", "", x) or 0)):
+        hs = sorted(heads.get(no, []), key=lambda h: (h[5] or "", h[1]))
+        title = next((h[8] for h in hs if h[8]), "")
+        intro = sorted({h[5] for h in hs if h[5]})
+        by = next((h[4] for h in hs if h[4]), "")
+        adopt_heads = [h for h in hs if h[3] == "adopt"]
+        explicit = sorted({d.isoformat() for h in adopt_heads if (d := ordinance_adopted_date(h[9] or ""))})
+        posted = sorted({h[7] for h in adopt_heads if h[7]})
+        adopt_votes = [v for v in votes.get(no, []) if v[2] == "adoption"]
+        intro_votes = [v for v in votes.get(no, []) if v[2] == "introduction"]
+        bond = bool(_BOND.search(title or ""))
+        need = 4 if bond else 3
+        passed = [v for v in adopt_votes if v[6] >= need]
+        # a roll call is complete when every member seated that day has a recorded response
+        complete = [v for v in adopt_votes if v[1] and sum(v[6:10]) >= len(roster_on(dt.date.fromisoformat(v[1])))]
+        if passed:
+            status = "adopted: roll call recorded"
+        elif complete:
+            status = "adoption roll call recorded with fewer than the required AYE votes (see tally)"
+        elif adopt_votes:
+            status = "adoption roll call only partly captured; the outcome is not stated in the ledger"
+        elif explicit:
+            status = "adopt copy states the adoption date; no roll call online"
+        elif posted:
+            status = "posted as an adoption copy; no roll call online"
+        else:
+            status = "introduction only in the online record"
+        same = [f"{h[1]} repeats {cp[h[1]]}" for h in adopt_heads if h[1] in cp]
+        if same and status.startswith("posted as an adoption copy") and len(same) == len(adopt_heads):
+            status = "posted as an adoption copy that repeats the introduction file; no roll call online"
+        out.append({
+            "ord_no": no, "title": flat(title), "bond": bond, "introduced_by": flat(by), "introduced_on": "; ".join(intro),
+            "intro_vote": "; ".join(f"{v[1]} AYE {v[6]} NAY {v[7]} ABST {v[8]} ABS {v[9]} [{v[3]}] {v[4]} p.{v[5]}"
+                                    for v in intro_votes),
+            "hearing_scheduled": "; ".join(sorted({h[6] for h in hs if h[6] and h[3] == 'intro'})),
+            "adopted_explicit": "; ".join(explicit), "adopt_copy_date": "; ".join(posted),
+            "adoption_vote": "; ".join(f"{v[1]} AYE {v[6]} NAY {v[7]} ABST {v[8]} ABS {v[9]} [{v[3]}] {v[4]} p.{v[5]}"
+                                       for v in adopt_votes),
+            "status": status, "adopt_copy_repeats_intro": "; ".join(same),
+            "files": "; ".join(f"{h[1]} p.{h[2]}" for h in hs)})
+    return out
+
+
+def ordinances(conn: sqlite3.Connection, since: str) -> str:
+    rows = ordinance_rows(conn)
+    cols = list(rows[0].keys()) if rows else []
+    write_csv("ordinances.csv", cols, [[r[c] for c in cols] for r in rows])
+    st = Counter(r["status"] for r in rows)
+    out = ["## 5. Ordinances\n",
+           f"Ordinance numbers in the record: **{len(rows)}** (all of them, with titles, dates, sponsors, roll calls "
+           f"and files, are in `reports/ordinances.csv`). Bond ordinances: **{sum(r['bond'] for r in rows)}**.\n",
+           table(["Status in the online record", "Ordinances"], st.most_common()),
+           "\nAn *adoption copy* is the file the Township posts under the adoption meeting. "
+           f"**{sum(1 for r in rows if r['adopt_copy_repeats_intro'])}** adoption copies repeat the introduction "
+           "copy word for word, so the copy alone does not show that the ordinance passed; a roll call does. "
+           "Bond ordinances need 4 of 5 votes (N.J.S.A. 40A:2-17(b), section 10); others need a majority.\n",
+           f"\n### Ordinances introduced or scheduled on or after {since}\n"]
+    recent = [r for r in rows if max(r["introduced_on"].split("; ") + [r["adopt_copy_date"] or ""]) >= since]
+    out.append(table(["No.", "Title", "Introduced", "By", "Hearing (intro copy)", "Adoption evidence", "Status"],
+                     [(r["ord_no"], cell(r["title"], 110), r["introduced_on"], cell(r["introduced_by"], 40),
+                       r["hearing_scheduled"], cell(r["adoption_vote"] or r["adopted_explicit"] or r["adopt_copy_date"], 90),
+                       r["status"]) for r in recent]))
+    return "\n".join(out)
+
+
+_PAY = re.compile(r"^(Mayor(?: and Director of [A-Za-z ]+)?|Director of (?:Public Affairs|Revenue (?:and|&) Finance|"
+                  r"Public Safety|Public Works|Parks (?:and|&) Public Property))\s+(\$[\d,]+\.\d\d)\s+(\$[\d,]+\.\d\d)")
+_NONFAIR = re.compile(r"non[- ]?fair", re.I)
+_VENDOR = re.compile(r"(?i)contract\s+(?:to|with)\s+(?:the\s+)?(?:law\s+firm\s+of\s+)?(.+?)(?:\s*/|\s+for\s|\s*,\s*(?:for|to)\b|\s*\(|$)")
+_AMOUNT = re.compile(r"\$\s?([\d,]+(?:\.\d{2})?)")
+_TOPICS = (("Contract negotiations", r"contract|negotiat|collective|bargain|union|PBA|FMBA"),
+           ("Litigation", r"litigation|lawsuit|v\.|vs\.|court|claim"),
+           ("Personnel", r"personnel|employee|employment|appointment|disciplin"),
+           ("Attorney-client privilege", r"attorney|client|privilege|legal advice"),
+           ("Real property", r"real property|real estate|acquisition|lease|purchase of property|land"),
+           ("Public safety", r"public safety|safety and property|security"),
+           ("Tax matters", r"tax appeal|tax"))
+_CLOSED = re.compile(r"(?i)(?:move|go|proceed|adjourn)\s+into\s+(?:a\s+)?(?:closed\s+)?(?:executive\s+)?(?:closed\s+)?"
+                     r"session\s+(?:in\s+order\s+)?(?:to\s+discuss|for\s+the\s+purpose\s+of\s+discussing|regarding|"
+                     r"concerning)\s*:?\s*(.{5,400}?)(?:BE\s+IT\s+FURTHER\s+RESOLVED|FURTHER\s+RESOLVED|$)")
+
+
+def _vendor(desc: str) -> str:
+    m = _VENDOR.search(desc)
+    v = m.group(1) if m else ""
+    v = re.split(r"(?i),|/|\d|\s+located\b|\s+with\s+offices\b|\s+of\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?,?\s+(?:NJ|N\.J\.|New\s+Jersey)\b",
+                 v)[0]
+    v = re.sub(r"(?i)^(?:the\s+)?(?:law\s+)?firm\s+of\s+", "", v.strip())
+    v = re.sub(r"(?i)\b(?:inc|llc|l\.l\.c|p\.c|pc|llp|pa|p\.a|co|corp|company|esq)\b\.?", "", v)
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9& ]", "", v.lower())).strip(" &")[:60]
+
+
+def money(conn: sqlite3.Connection) -> str:
+    out = ["## 6. Money, contracts and interests: what the record shows\n",
+           "This section lists documented facts that bear on incentives: the members' own pay, contracts "
+           "awarded without public bidding, tax agreements with developers, and what the Board discusses in "
+           "closed session. The documents do not state motives, and none of these items is, by itself, "
+           "evidence of wrongdoing. Campaign contributions are filed with NJ ELEC and are not in this database.\n",
+           "### 6.1 The commissioners' own pay (salary ordinances)\n",
+           "N.J.S.A. 40:73-6: \"The salary or compensation of all officers and employees of the municipality shall "
+           "be fixed by the board of commissioners\". The salary ordinances list the members' own posts:\n"]
+    rows = []
+    for no, src, adopted in conn.execute(
+            "SELECT ord_no, source_file, adopted_on FROM ordinance_headers WHERE title LIKE '%salar%' AND "
+            "file_kind = 'adopt' ORDER BY adopted_on"):
+        lines = []
+        for pg, text in conn.execute("SELECT page_number, text FROM pages WHERE source_file = ? ORDER BY page_number",
+                                     (src,)):
+            for ln in text.splitlines():
+                m = _PAY.match(ln.strip())
+                if m:
+                    lines.append(f"{m.group(1)} {m.group(2)} (p.{pg})")
+        if lines:
+            rows.append((f"ORD {no}", adopted, "; ".join(lines), f"`{src}`"))
+    out.append(table(["Ordinance", "Adoption copy date", "Lines for the members' own posts (min = max)", "File"], rows))
+    out.append("\nThe column headings in these ordinances are \"BASE SALARY MINIMUM\" and \"BASE SALARY MAXIMUM\"; "
+               "the ordinances quoted do not state a pay period for these lines.\n")
+
+    cp = copies(conn)
+    items = [r for r in conn.execute(
+        "SELECT meeting_date, measure_id, description, source_file, page_number FROM agenda_items "
+        "WHERE description LIKE '%fair and%' OR description LIKE '%non fair%' OR description LIKE '%non-fair%' "
+        "ORDER BY meeting_date") if _NONFAIR.search(r[2]) and r[3] not in cp]
+    tallies = {(r[0], r[1]): r[2:] for r in conn.execute(
+        "SELECT meeting_date, measure_id, SUM(vote='AYE'), SUM(vote='NAY'), SUM(vote='ABSTAIN'), SUM(vote='ABSENT')"
+        " FROM votes GROUP BY 1, 2")}
+    seen: set = set()
+    full = []
+    for md, mid, desc, src, page in items:
+        if (md, mid) in seen:
+            continue
+        seen.add((md, mid))
+        amt = _AMOUNT.search(desc)
+        t = tallies.get((md, mid))
+        full.append((md, mid, _vendor(desc), amt.group(1) if amt else "", flat(desc),
+                     f"AYE {t[0]} NAY {t[1]} ABST {t[2]} ABS {t[3]}" if t else "no roll call online",
+                     f"{src} p.{page}"))
+    write_csv("non_fair_and_open_contracts.csv",
+              ["date", "measure", "vendor", "stated_amount", "agenda_text", "vote", "source"], full)
+    by_v: dict[str, list] = defaultdict(list)
+    for r in full:
+        if r[2]:
+            by_v[r[2]].append(r)
+    out.append(f"\n### 6.2 Contracts awarded without public bidding (\"non-fair and open\")\n\n"
+               f"Agenda items describing a non-fair-and-open award: **{len(full)}** "
+               f"({full[0][0] if full else ''} to {full[-1][0] if full else ''}); all are in "
+               "`reports/non_fair_and_open_contracts.csv` with the vote on each. N.J.S.A. 19:44A-20.5 (section 10) "
+               "bars such a contract above $17,500 with a business that made a reportable contribution to a "
+               "sitting member's candidate committee in the preceding year. Vendors named most often:\n")
+    def total(rs: list) -> str:
+        s = 0.0
+        for r in rs:
+            try:
+                s += float(r[3].replace(",", "")) if r[3] else 0
+            except ValueError:
+                pass
+        return f"${s:,.0f}"
+    top = sorted(by_v.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:25]
+    out.append(table(["Vendor (as written on the agenda)", "Awards", "Years", "Sum of amounts stated on the agenda",
+                      "Latest item"],
+                     [(v, len(rs), f"{rs[0][0][:4]}–{rs[-1][0][:4]}", total(rs), f"{rs[-1][0]} {rs[-1][1]}: "
+                       f"{cell(rs[-1][4], 90)}") for v, rs in top]))
+    out.append("\nAmounts are the figures printed in agenda descriptions (usually \"not to exceed\" caps), not "
+               "payments.\n")
+
+    out.append("### 6.3 Tax agreements and redevelopment plans (ordinances)\n")
+    rows = [r for r in ordinance_rows(conn) if re.search(
+        r"(?i)financial agreement|payment in lieu|PILOT|urban renewal|tax exemption|redevelopment plan|"
+        r"redevelopment area|special assessment", r["title"])]
+    out.append(table(["No.", "Title", "Introduced", "Status", "Adoption evidence"],
+                     [(r["ord_no"], cell(r["title"], 150), r["introduced_on"], r["status"],
+                       cell(r["adoption_vote"] or r["adopted_explicit"] or r["adopt_copy_date"], 80)) for r in rows]))
+
+    out.append("\n### 6.4 State financial oversight: Transitional Aid agreements\n")
+    out.append(table(["Date", "Measure", "Agenda text", "Source"], [
+        (r[0], r[1], cell(r[2], 200), cite(r[3], r[4])) for r in conn.execute(
+            "SELECT meeting_date, measure_id, description, source_file, page_number FROM agenda_items "
+            "WHERE description LIKE '%transitional aid%' ORDER BY meeting_date") if r[3] not in cp]))
+    q = conn.execute("SELECT source_file, page_number, text FROM pages WHERE source_file LIKE '2014-05-20_minutes%' "
+                     "AND text LIKE '%transitional aid%'").fetchone()
+    if q:
+        m = re.search(r"[^.]{0,120}transitional aid[^.]{0,160}\.", flat(q[2]), re.I)
+        if m:
+            out.append(f"\nWhy, in the Board's words (2014): \"{cell(m.group(0), 300)}\" ({cite(q[0], q[1])})\n")
+
+    out.append("\n### 6.5 Closed (executive) sessions and the topics the Board gave for them\n")
+    found: list[tuple] = []
+    seen_s: set = set()
+    for src, pg, md, text in conn.execute(
+            "SELECT p.source_file, p.page_number, f.meeting_date, p.text FROM pages p JOIN processed_files f "
+            "USING (source_file) WHERE p.text LIKE '%session%' AND (p.text LIKE '%closed%' OR p.text LIKE '%executive%')"):
+        if src in cp:
+            continue
+        for m in _CLOSED.finditer(flat(text)):
+            topic = m.group(1).strip(" ;,.")
+            key = (md, topic[:60].lower())
+            if key in seen_s:
+                continue
+            seen_s.add(key)
+            cats = [name for name, pat in _TOPICS if re.search(pat, topic, re.I)] or ["Other"]
+            found.append((md, "; ".join(cats), cell(topic, 220), f"{src} p.{pg}"))
+    found.sort()
+    write_csv("closed_sessions.csv", ["date", "topic_category", "stated_topic", "source"], found)
+    dates_by_year: dict[str, set] = defaultdict(set)
+    cat_dates: dict[str, set] = defaultdict(set)
+    for md, cats, _, _ in found:
+        dates_by_year[(md or "?")[:4]].add(md)
+        for c in cats.split("; "):
+            cat_dates[c].add(md)
+    out.append(f"Meeting dates with a recorded motion or resolution to go into closed session: "
+               f"**{len({f[0] for f in found})}**. Each stated topic, with its page, is in `reports/closed_sessions.csv`. "
+               "N.J.S.A. 10:4-12(b) lists the only topics that may be discussed in private; 10:4-13 requires the "
+               "resolution to say when the discussion can be made public.\n")
+    out.append(table(["Year", "Dates with a closed session"], [(y, len(d)) for y, d in sorted(dates_by_year.items())]))
+    out.append("\n" + table(["Topic given", "Meeting dates"], sorted(((c, len(d)) for c, d in cat_dates.items()),
+                                                                       key=lambda x: -x[1])))
+    out.append(payments_section(conn))
+    out.append(campaign_section(conn))
+    out.append(contributions_section(conn))
+    return "\n".join(out)
+
+
+def _seated(conn: sqlite3.Connection) -> dict[str, tuple[str | None, str | None]]:
+    """First and last day on the Board per member, as the Township's records show (None: before 2008 / serving)."""
+    out: dict[str, tuple[str | None, str | None]] = {}
+    for key, starts, ends, open_start, open_end in conn.execute(
+            "SELECT member_key, MIN(start_date), MAX(end_date), SUM(start_date IS NULL), SUM(end_date IS NULL) "
+            "FROM member_terms GROUP BY member_key, person"):
+        out[f"{key}"] = (None if open_start else starts, None if open_end else ends)
+    return out
+
+
+def _seated_by_person(conn: sqlite3.Connection) -> dict[str, tuple[str | None, str | None]]:
+    """As _seated, by full name: two members share the key SCARPELLI (Peter C. before 2008, Joseph P. after)."""
+    return {person: (None if open_start else starts, None if open_end else ends)
+            for person, starts, ends, open_start, open_end in conn.execute(
+                "SELECT person, MIN(start_date), MAX(end_date), SUM(start_date IS NULL), SUM(end_date IS NULL) "
+                "FROM member_terms GROUP BY person")}
+
+
+def campaign_section(conn: sqlite3.Connection) -> str:
+    """6.7: the ELEC summaries from the user's document, checked against who sat on the Board."""
+    out = ["\n### 6.7 Campaign finance (outside record supplied by the user)\n"]
+    if not conn.execute("SELECT name FROM sqlite_master WHERE name = 'campaign_finance'").fetchone() or \
+            not conn.execute("SELECT 1 FROM campaign_finance LIMIT 1").fetchone():
+        return "\n".join(out + ["No campaign-finance document has been imported (`python boc_campaign.py --import`).\n"])
+    src = conn.execute("SELECT DISTINCT source_file FROM campaign_finance").fetchall()
+    out.append("These figures come from a Word document the user supplied (" + ", ".join(f"`{s}`" for (s,) in src) +
+               "), a compilation of NJ ELEC's online summary tables. It is **not a Township record** and has not "
+               "been checked against ELEC, whose website refuses automated access. ELEC's summary shows $0.00 for "
+               "many older or paper filings, so a zero is not proof that no money was raised. The document lists "
+               "no individual donors; the itemized contributions in 6.8 do.\n")
+    rows = conn.execute(
+        "SELECT member_key, person, election_year, election, jurisdiction, office, party, elec_eid, total_contributions, "
+        "total_expenses, filings, first_filing, last_filing, source_file, page_number, quote FROM campaign_finance "
+        "ORDER BY member_key, election_year DESC, election").fetchall()
+    write_csv("campaign_finance.csv", ["member_key", "person", "election_year", "election", "jurisdiction", "office",
+                                       "party", "elec_eid", "total_contributions", "total_expenses", "filings",
+                                       "first_filing", "last_filing", "source_file", "section", "quote"], rows)
+    seated, by_person = _seated(conn), _seated_by_person(conn)
+    table_rows = []
+    for (key, person, year, election, jur, office, party, eid, c, e, n, first, last, sf, pg, _q) in rows:
+        if jur == "Nutley Town" and "May" in election:
+            start, end = by_person.get(person) or seated.get(key, ("?", "?"))
+            if year < 2008:
+                board = "before the online record (2008)"
+            elif year > dt.date.today().year:
+                board = "election not yet held"
+            elif (start is None or start <= f"{year}-05-31") and (end is None or end > f"{year}-05-31"):
+                board = "on the Board after this election"
+            else:
+                board = "not on the Board after this election"
+        else:
+            board = f"{jur} race"
+        table_rows.append((person, election, f"{jur}, {office}, {party}", eid, f"{c:,.2f}" if c is not None else "",
+                           f"{e:,.2f}" if e is not None else "", n, f"{first or ''} to {last or ''}", board,
+                           f"{sf} sect. {pg}"))
+    out.append(table(["Member", "Election", "Race", "ELEC id", "Contributions ($)", "Expenses ($)", "Reports",
+                      "Reports received", "Township records", "Source"], table_rows))
+    tot = conn.execute("SELECT person, SUM(total_contributions), SUM(total_expenses), COUNT(*) FROM campaign_finance "
+                       "GROUP BY member_key ORDER BY SUM(total_contributions) DESC").fetchall()
+    out.append("\nTotals per member (the document's own summary table gives the same sums):\n")
+    out.append(table(["Member", "Elections", "Contributions ($)", "Expenses ($)"],
+                     [(p, n, f"{c:,.2f}", f"{e:,.2f}") for p, c, e, n in tot]))
+    gaps = [(p, el, f"{c:,.2f}", f"{e:,.2f}") for (_, p, _, el, _, _, _, _, c, e, *_r) in rows
+            if c is not None and e is not None and e > c]
+    out.append(f"\nIn **{len(gaps)}** of {len(rows)} elections the reported expenses exceed the reported "
+               "contributions. The summary tables do not show starting or ending cash balances, so this document "
+               "cannot say where the difference came from (money carried over from an earlier campaign would "
+               "explain it, but that is not shown here).\n")
+    out.append(table(["Member", "Election", "Contributions ($)", "Expenses ($)"], gaps))
+    bedc = conn.execute("SELECT COUNT(DISTINCT source_file || measure_id), MIN(meeting_date), MAX(meeting_date) FROM chunks "
+                        "WHERE document_type = 'resolution' AND text LIKE '%Disclosure of Campaign Contributions%'").fetchone()
+    out.append(f"\nIn the Township's own records, **{bedc[0]}** resolutions ({bedc[1]} to {bedc[2]}) state that "
+               "the contractor filed a *Business Entity Disclosure of Campaign Contributions* with the Clerk "
+               "(N.J.S.A. 19:44A-20.26). Those disclosure forms are kept by the Clerk and are not posted online "
+               "(an OPRA request to the Clerk would get them); 6.8 compares ELEC's itemized contributions, which the "
+               "user exported, with the payments in 6.6.\n")
+    return "\n".join(out)
+
+
+_ORD_3403 = ("2018-12-04_ordinance_Ord_3403_Adopt_becc10.pdf", 4,
+             "The monetary thresholds of this Ordinance are: (i) a maximum of $300 per calendar year each for any "
+             "purpose to any candidate or candidate committee for mayor or governing body")
+_ORD_3539 = ("2023-12-19_ordinance_BOC_Ord_3539_Intro_5d81f3.pdf", 1,
+             "the Act repeals local authority to impose more restrictive pay-to-play provisions than those in State "
+             "Law, retroactive to January 1, 2023; and WHEREAS, the Act supersedes the Townships Ordinance No. 3403")
+# Ordinance 3403 took effect 20 days after its adoption on 2018-12-04 (its Section 12); the Elections Transparency
+# Act superseded it from 2023-01-01 (Ordinance 3539's recital).
+_ORD_3403_IN_FORCE = ("2018-12-24", "2022-12-31")
+
+
+_MONTHS = ("january february march april may june july august september october november december").split()
+_TERM = re.compile(r"(" + "|".join(_MONTHS) + r")\s+(\d{1,2}),?\s+(\d{4})\s*(?:through|to|-)\s*(" + "|".join(_MONTHS)
+                   + r")\s+(\d{1,2}),?\s+(\d{4})", re.I)
+
+
+def _stated_term(desc: str) -> tuple[str, str] | None:
+    """'Effective December 1, 2023 through December 31, 2024' -> ('2023-12-01', '2024-12-31')."""
+    mm = _TERM.search(desc or "")
+    if not mm:
+        return None
+    try:
+        a = dt.date(int(mm.group(3)), _MONTHS.index(mm.group(1).lower()) + 1, int(mm.group(2)))
+        b = dt.date(int(mm.group(6)), _MONTHS.index(mm.group(4).lower()) + 1, int(mm.group(5)))
+    except ValueError:
+        return None
+    return (a.isoformat(), b.isoformat()) if a <= b else None
+
+
+def _resolution_terms(desc: str) -> str:
+    d = (desc or "").upper()
+    if re.search(r"NON[- ]?FAIR\s+AND\s+OPEN", d):
+        return "non-fair and open"
+    if "FAIR AND OPEN" in d:
+        return "fair and open"
+    if re.search(r"\bBID\b|\bBIDS\b|BIDDER", d):
+        return "bid"
+    return "not stated"
+
+
+def contributions_section(conn: sqlite3.Connection) -> str:
+    """6.8: ELEC's itemized contributions (user-supplied) set beside the bill-list payments, organisations only."""
+    out = ["\n### 6.8 Campaign contributions and Township payees (outside record supplied by the user)\n"]
+    if not conn.execute("SELECT name FROM sqlite_master WHERE name = 'campaign_contributions'").fetchone() or \
+            not conn.execute("SELECT 1 FROM campaign_contributions LIMIT 1").fetchone():
+        return "\n".join(out + ["No itemized contributions have been imported (`python boc_campaign.py --contributions`).\n"])
+    (src, n, first, last, total), = conn.execute(
+        "SELECT source_file, COUNT(*), MIN(contribution_date), MAX(contribution_date), SUM(amount) "
+        "FROM campaign_contributions GROUP BY source_file ORDER BY COUNT(*) DESC LIMIT 1").fetchall()
+    chk = conn.execute(
+        "SELECT COUNT(*), SUM(ABS(c.total - f.total_contributions) < 0.005) FROM (SELECT elec_eid, SUM(amount) AS total "
+        "FROM campaign_contributions GROUP BY elec_eid) c JOIN campaign_finance f ON f.elec_eid = c.elec_eid").fetchone()
+    out.append(f"`{src}` is ELEC's itemized contribution list for the five current commissioners, exported by the "
+               f"user: **{n:,}** contributions, {first} to {last}, ${total:,.2f} in all. It is **not a Township "
+               "record** and could not be checked against ELEC's website, which refuses automated access. As a "
+               f"consistency check, the itemized amounts add up exactly to the summary totals in 6.7 for "
+               f"**{chk[1]} of {chk[0]}** elections that appear in both. Cite a contribution by its spreadsheet row "
+               "(each row is stored as one page of the file).\n")
+    by_type = conn.execute(
+        "SELECT member_key, SUM(amount), SUM(CASE WHEN is_individual = 1 THEN amount END), "
+        "SUM(CASE WHEN contributor_type LIKE 'BUSINESS%' OR contributor_type LIKE 'CORP%' THEN amount END), "
+        "SUM(CASE WHEN contributor_type LIKE '%PAC%' OR contributor_type LIKE '%UNION%' THEN amount END), "
+        "SUM(CASE WHEN contributor_type LIKE 'MISC%' THEN amount END), COUNT(*) "
+        "FROM campaign_contributions GROUP BY member_key ORDER BY SUM(amount) DESC").fetchall()
+    m = lambda v: f"{v:,.2f}" if v else "0.00"
+    out.append(table(["Recipient", "Contributions", "Total ($)", "From individuals ($)", "From businesses ($)",
+                      "From PACs and unions ($)", "Unitemized small gifts ($)", "Other ($)"],
+                     [(k, c, m(t), m(i), m(b), m(pac), m(misc), m(t - sum(x or 0 for x in (i, b, pac, misc))))
+                      for k, t, i, b, pac, misc, c in by_type]))
+    orgs = conn.execute(
+        "SELECT contributor, contributor_type, COUNT(*), SUM(amount), GROUP_CONCAT(DISTINCT member_key), "
+        "MIN(contribution_date), MAX(contribution_date), GROUP_CONCAT(row_number) FROM campaign_contributions "
+        "WHERE is_individual = 0 AND contributor_type NOT LIKE 'MISC%' AND contributor_key NOT IN ('VARIOUS', '') "
+        "GROUP BY contributor_key "
+        "ORDER BY SUM(amount) DESC LIMIT 20").fetchall()
+    out.append("\nThe 20 largest givers that are organisations (unions, PACs, party and candidate committees, "
+               "businesses). Givers who are private individuals are not listed by name in this report.\n")
+    out.append(table(["Giver", "ELEC type", "Gifts", "Total ($)", "To", "First", "Last", "Sheet rows"],
+                     [(g, t, c, m(a), r, f, l, cell(rows, 60)) for g, t, c, a, r, f, l, rows in orgs]))
+    twp = conn.execute(
+        "SELECT member_key, COUNT(*), SUM(amount) FROM campaign_contributions WHERE employer_key IN "
+        "('NUTLEYTWP', 'NUTLEYTOWNSHIP', 'TOWNSHIPNUTLEY') GROUP BY member_key ORDER BY COUNT(*) DESC").fetchall()
+    if twp:
+        out.append(f"\n**{sum(c for _, c, _ in twp)}** contributions (${sum(a for *_, a in twp):,.2f}) came from people "
+                   "who gave the Township of Nutley as their employer: " +
+                   ", ".join(f"{k} {c} (${a:,.2f})" for k, c, a in twp) + ". Township employees may lawfully give "
+                   "to campaigns; this is listed because the commissioners direct the departments they work in.\n")
+
+    if not conn.execute("SELECT 1 FROM campaign_vendor_matches LIMIT 1").fetchone():
+        return "\n".join(out)
+    out.append("\n**Givers whose name matches a payee on the Township's bill lists.** This is a match of *names*: "
+               "the same name can belong to a different firm, and an employee who lists a firm as employer is not "
+               "the firm. A match is a lead to check, not a finding. Organisations only; matches on a private "
+               "individual's own name are only counted.\n")
+    rows = conn.execute(
+        "SELECT match_basis, contributor_names, member_key, contributions, contributed, first_contribution, "
+        "last_contribution, payee_names, payments, paid, first_payment, last_payment, resolutions, contribution_rows "
+        "FROM campaign_vendor_matches WHERE individual = 0 ORDER BY paid DESC, member_key").fetchall()
+    people = conn.execute("SELECT COUNT(DISTINCT name_key) FROM campaign_vendor_matches WHERE individual = 1").fetchone()[0]
+    show = [(("the giver" if b == "contributor" else "giver's employer"), cell(nm, 50), k, c, m(a),
+             f"{f} to {l}", cell(p, 50), pn, m(pd), f"{pf} to {pl}", cell(r or "", 90))
+            for b, nm, k, c, a, f, l, p, pn, pd, pf, pl, r, _ in rows]
+    out.append(table(["Payee is", "Name in ELEC", "To", "Gifts", "Given ($)", "Given", "Bill-list payee",
+                      "Payments", "Paid ($)", "Paid", "Resolutions naming the payee"], show))
+    out.append(f"\n({len(rows)} organisation matches; {people} more names match only a private individual's name and "
+               "are not listed.) The full table is in `reports/campaign_vendor_matches.csv`.\n")
+    write_csv("campaign_vendor_matches.csv",
+              ["match_basis", "name_in_elec", "recipient", "contributions", "contributed", "first_contribution",
+               "last_contribution", "payee_names", "payments", "paid", "first_payment", "last_payment",
+               "resolutions_naming_payee", "contribution_sheet_rows"],
+              [(b, nm, k, c, a, f, l, p, pn, pd, pf, pl, r, cr) for b, nm, k, c, a, f, l, p, pn, pd, pf, pl, r, cr in rows])
+
+    # Timing: a gift in the year before a resolution that names the same payee.
+    by_person = _seated_by_person(conn)
+    persons = defaultdict(list)
+    for key, person in conn.execute("SELECT DISTINCT member_key, person FROM member_terms"):
+        persons[key].append(person)
+
+    def seat(key: str, recipient: str) -> tuple[str | None, str | None]:
+        """The member's time on the Board; with two members of one surname, the one whose first name ELEC shows."""
+        names = persons.get(key, [])
+        pick = [p for p in names if p.split()[0].upper() in (recipient or "").upper()] if len(names) > 1 else names
+        return by_person.get(pick[0], (None, None)) if len(pick) == 1 else (None, None)
+
+    timing = []
+    for b, nm, k, _, _, _, _, payee, *_x, res, crow in rows:
+        awards = [(mm.group(1), mm.group(2)) for mm in re.finditer(r"(RES \d+-\d+) \((\d{4}-\d{2}-\d{2})\)", res or "")]
+        if not awards:
+            continue
+        gifts = conn.execute(
+            f"SELECT row_number, contribution_date, amount, recipient FROM campaign_contributions "
+            f"WHERE row_number IN ({','.join('?' * len(crow.split(',')))}) AND member_key = ?",
+            (*[int(x) for x in crow.split(",")], k)).fetchall()
+        for mid, rdate in awards:
+            desc = (conn.execute("SELECT description FROM agenda_items WHERE measure_id = ? AND meeting_date = ? LIMIT 1",
+                                 (mid, rdate)).fetchone() or ("",))[0]
+            says = _resolution_terms(desc)
+            term = _stated_term(desc)
+            for rn, gdate, amt, recipient in gifts:
+                start, end = seat(k, recipient)
+                if not gdate or (start and rdate < start) or (end and rdate > end):
+                    continue  # undated, or the recipient was not on the Board when the resolution passed
+                period = ("Ord. 3403 and state law" if _ORD_3403_IN_FORCE[0] <= rdate <= _ORD_3403_IN_FORCE[1]
+                          else "state law")
+                if gdate <= rdate and (dt.date.fromisoformat(rdate) - dt.date.fromisoformat(gdate)).days <= 365:
+                    when = f"{(dt.date.fromisoformat(rdate) - dt.date.fromisoformat(gdate)).days} days before"
+                elif says == "non-fair and open" and term and max(rdate, term[0]) <= gdate <= term[1]:
+                    when = f"during the stated term ({term[0]} to {term[1]})"
+                else:
+                    continue
+                timing.append((gdate, when, "the giver" if b == "contributor" else "an employee of", cell(nm, 40),
+                               m(amt), k, mid, rdate, cell(desc, 110), says, period, rn))
+    timing.sort(key=lambda r: (r[7], r[0]))
+    out.append(f"\n**Timing to check: {len(timing)} gifts made within 365 days before a resolution naming the same "
+               "payee, or during the term a non-fair-and-open award states**, while the recipient sat on the Board. "
+               "N.J.S.A. 19:44A-20.5 (current text, as amended by "
+               "P.L.2023, c.30) says a municipality \"shall not enter into a contract having an anticipated value in "
+               "excess of $17,500 ... with a business entity, except a contract that is awarded pursuant to a fair "
+               "and open process, if, during the preceding one-year period, that business entity has made a "
+               "contribution that is reportable by the recipient ... to any candidate committee of any person "
+               "serving in an elective public office of that municipality when the contract is awarded\"; and such a "
+               "business entity \"shall not make such a contribution ... during the term of that contract\". "
+               "N.J.S.A. 19:44A-20.6 counts a gift by \"any person or other business entity having an interest "
+               "therein\" as the firm's own (20.7: an interest is more than 10%), and 19:44A-20.8 requires the "
+               "Township, before a non-fair-and-open award, to obtain \"a written certification that it has not made a "
+               "contribution that would bar the award\" (that certification is in the Clerk's files, not online). "
+               f"From late 2018 through 2022 the Township's own Ordinance 3403 also applied: \"{_ORD_3403[2]}\" "
+               f"({cite(_ORD_3403[0], _ORD_3403[1])}); Ordinance 3539 records that state law superseded it: "
+               f"\"{_ORD_3539[2]}\" ({cite(_ORD_3539[0], _ORD_3539[1])}).\n")
+    refunds = conn.execute("SELECT COUNT(*) FROM campaign_contributions WHERE amount < 0").fetchone()[0]
+    out.append("What this table cannot show: whether the giver is legally the same business entity as the payee; "
+               "for employees, whether they held an interest of more than 10% (only then does 19:44A-20.6 count the "
+               "gift as the firm's; Ordinance 3403 also counted partners and officers, "
+               "2018-12-04_ordinance_Ord_3403_Adopt_becc10.pdf p.2); the contract's certified value; whether a gift "
+               "ELEC lists was \"reportable\" in the statute's sense; and whether a contract not described as "
+               f"\"non-fair and open\" was publicly bid. Returned gifts appear in ELEC's data as negative amounts; the "
+               f"export has {refunds}. Contracts before 2023 fall under the earlier text of the statute, which is not "
+               "stored here. Only ELEC can decide a violation (N.J.S.A. 19:44A-20.10 and 20.11 set the penalties). "
+               "**None of this is a finding that a law was broken.**\n")
+    out.append(table(["Gift date", "When", "Giver is", "Name in ELEC", "Amount ($)", "To", "Resolution", "Adopted",
+                      "Resolution (agenda description)", "Agenda says", "Rules in force", "Sheet row"], timing))
+    write_csv("campaign_timing.csv",
+              ["gift_date", "when", "giver_is", "name_in_elec", "amount", "recipient", "resolution", "resolution_date",
+               "agenda_description", "agenda_says", "rules_in_force", "sheet_row"], timing)
+    return "\n".join(out)
+
+
+_PO = re.compile(r"\b\d{2}-\d{5}\b")
+_PAYEE_FILLER = {"OF", "THE", "AND", "ACCT", "ACCOUNT", "CO", "COMPANY", "INC", "LLC", "CORP", "CORPORATION", "NJ",
+                 "NEW", "JERSEY", "LTD", "LP", "PC", "PA"}
+
+
+def payee_family(vendor: str) -> str:
+    """'COUNTY OF ESSEX, NEW JERSEY', 'COUNTY OF ESSEX N.J' and 'COUNTY ESSEX NJ' -> 'COUNTYESSEX'."""
+    plain = re.sub(r"['\u2019`]", "", vendor.upper())  # O'TOOLE and OTOOLE are one name
+    toks = [t for t in re.findall(r"[A-Z0-9]+", plain) if len(t) > 1 and t not in _PAYEE_FILLER]
+    return "".join(toks) or re.sub(r"[^A-Z0-9]", "", vendor.upper())
+
+
+def payments_section(conn: sqlite3.Connection) -> str:
+    """6.6: the bill lists, the largest payees, and the payments a member abstained on (joined by P.O. number)."""
+    out = ["\n### 6.6 Bill-list payments\n"]
+    if not conn.execute("SELECT name FROM sqlite_master WHERE name = 'bill_lists'").fetchone():
+        return "\n".join(out + ["No bill lists have been ingested yet.\n"])
+    n, first, last, lines = conn.execute(
+        "SELECT COUNT(*), MIN(meeting_date), MAX(meeting_date), (SELECT COUNT(*) FROM payments) FROM bill_lists").fetchone()
+    status = dict(conn.execute("SELECT status, COUNT(*) FROM bill_lists GROUP BY status").fetchall())
+    out.append(f"**{n}** bill lists ({first} to {last}), **{lines:,}** payment lines. "
+               f"{status.get('reconciled', 0)} lists add up exactly to their printed total; "
+               f"{status.get('unreconciled', 0)} do not (mostly 2016 scans) and {status.get('no_stated_total', 0)} "
+               "print no total, so sums that use them are marked. Every line, with its file and page, is in "
+               "`reports/payments.csv`.\n")
+    rows = conn.execute(
+        "SELECT p.meeting_date, p.po_number, p.vendor, p.amount, b.status, p.source_file, p.page_number "
+        "FROM payments p JOIN bill_lists b USING (source_file) ORDER BY p.meeting_date, p.page_number, p.line_no").fetchall()
+    write_csv("payments.csv", ["meeting_date", "po_number", "vendor", "amount", "list_status", "source_file", "page"], rows)
+    fam: dict[str, list] = {}
+    for v, k, t, a, z in conn.execute("SELECT MIN(vendor), COUNT(*), SUM(amount), MIN(meeting_date), "
+                                      "MAX(meeting_date) FROM payments GROUP BY vendor_key"):
+        f = payee_family(v)
+        g = fam.setdefault(f, [v, 0, 0.0, a, z, 0])
+        if k > g[5]:
+            g[0], g[5] = v, k                        # shown under its most frequent spelling
+        g[1] += k; g[2] += t; g[3] = min(g[3], a); g[4] = max(g[4], z)
+        g.append(v)
+    top = sorted(fam.values(), key=lambda g: -g[2])[:20]
+    out.append("Largest payees by total (school and county taxes, health benefits, pensions and bond payments are "
+               "money the Township passes on, not purchases). One payee printed several ways ('CEDE & CO', "
+               "'CEDE & COMPANY') is combined when the names differ only in punctuation and words such as OF, "
+               "ACCT, CO, INC, NJ:\n")
+    out.append(table(["Payee (most frequent spelling)", "Spellings", "Lines", "Total ($)", "First list", "Last list"],
+                     [(g[0], len(g) - 6, g[1], f"{g[2]:,.2f}", g[3], g[4]) for g in top]))
+    found = []
+    for md, mid, who, raw, src, pg in conn.execute(
+            "SELECT meeting_date, measure_id, commissioner, raw_text, source_file, page_number FROM vote_exceptions "
+            "WHERE reason = 'partial_abstention' ORDER BY meeting_date"):
+        for po in sorted(set(_PO.findall(raw or ""))):
+            hits = conn.execute("SELECT vendor, amount, source_file, page_number FROM payments WHERE meeting_date = ? "
+                                "AND po_number = ?", (md, po)).fetchall()
+            for vendor, amount, bsrc, bpg in hits or [(None, None, None, None)]:
+                found.append((md, who, po, vendor or "(bill list not online)", "" if amount is None else f"{amount:,.2f}",
+                              cell(raw, 160), f"{src} p.{pg}", f"{bsrc} p.{bpg}" if bsrc else ""))
+    write_csv("payment_abstentions.csv", ["meeting_date", "commissioner", "po_number", "vendor", "amount",
+                                          "member_said", "minutes", "bill_list"], found)
+    out.append(f"\nBill items a member voted on separately (\"Aye, with the exception of Item ...\"), matched to "
+               f"the bill list by P.O. number: **{len(found)}**. The minutes give no reason for these abstentions; "
+               "the table states only who, what and where.\n")
+    out.append(table(["Date", "Member", "P.O.", "Payee", "Amount ($)", "What the member said", "Minutes", "Bill list"],
+                     found))
+    return "\n".join(out)
+
+
+def since_section(conn: sqlite3.Connection, since: str, today: str) -> str:
+    cp = copies(conn)
+    out = [f"## 7. What changed after the {since} meeting\n"]
+    out.append(table(["Date", "Meeting", "Cancelled", "Documents online", "Votes in the ledger"], [
+        (m["date"], cell(m["title"], 70), "yes" if m["cancelled"] else "", ", ".join(m["docs"]) or "none",
+         m["votes"]) for m in meeting_rows(conn, today) if m["date"] >= since]))
+    out.append("\n### Documents posted for those meetings\n")
+    out.append(table(["Meeting date", "Type", "File", "Pages"], [
+        (r[0], r[1], f"`{r[2]}`" + (" (repeats another file)" if r[2] in cp else ""), r[3]) for r in conn.execute(
+            "SELECT meeting_date, document_type, source_file, page_count FROM processed_files WHERE meeting_date >= ? "
+            "ORDER BY meeting_date, document_type, source_file", (since,))]))
+    out.append("\n### Agenda items listed for those meetings\n")
+    out.append(table(["Meeting date", "Item", "Type", "Agenda text", "Source"], [
+        (r[0], r[1], r[2], cell(r[3], 170), cite(r[4], r[5])) for r in conn.execute(
+            "SELECT meeting_date, measure_id, item_type, description, source_file, page_number FROM agenda_items "
+            "WHERE meeting_date >= ? ORDER BY meeting_date, CAST(substr(measure_id, 5) AS INTEGER)", (since,))]))
+    blank = conn.execute("SELECT meeting_date, source_file, COUNT(*) FROM vote_exceptions WHERE reason = 'grid_blank' "
+                         "AND meeting_date >= ? GROUP BY 1, 2", (since,)).fetchall()
+    out.append("\n### Vote records\n")
+    n = conn.execute("SELECT COUNT(*) FROM votes WHERE meeting_date >= ?", (since,)).fetchone()[0]
+    out.append(f"Votes in the ledger dated on or after {since}: **{n}**. Vote forms posted with no marks: "
+               + ("; ".join(f"{d}: {c} forms in `{s}`" for d, s, c in blank) or "none") + ". Until minutes or marked "
+               "forms are posted, no member's vote on these items can be stated.\n")
+    return "\n".join(out)
+
+
+def missing_records(conn: sqlite3.Connection, today: str) -> str:
+    out = ["## 9. Records not online (what an OPRA request would need to ask for)\n"]
+    meetings = [m for m in meeting_rows(conn, today) if not m["cancelled"] and m["date"] <= today]
+    first = conn.execute("SELECT MIN(meeting_date) FROM processed_files WHERE document_type != 'law'").fetchone()[0]
+    nomin = [m for m in meetings if not m["minutes"]]
+    out.append(f"- The online record starts **{first}**. Nothing earlier is posted on either Township site.\n"
+               f"- Held meetings with **no minutes online: {len(nomin)}**. For those dates, whatever else is online "
+               "is listed; `votes` counts any votes read from signed vote forms posted with the resolutions.\n")
+    out.append(table(["Date", "Meeting", "Online for that date", "Votes from signed forms"],
+                     [(m["date"], cell(m["title"], 60), ", ".join(m["docs"]) or "nothing", m["votes"]) for m in nomin]))
+    blank = conn.execute("SELECT substr(meeting_date, 1, 4), COUNT(*) FROM vote_exceptions WHERE reason IN "
+                         "('grid_blank', 'grid_column_blank') GROUP BY 1").fetchall()
+    out.append("\n- Signed vote forms posted **blank or partly blank**, by year: "
+               + ", ".join(f"{y}: {n}" for y, n in blank) + ".")
+    unread = conn.execute("SELECT COUNT(*) FROM vote_exceptions WHERE reason IN ('grid_unreadable', "
+                          "'grid_unassigned', 'not_recorded', 'unrecognized_response', 'no_response')").fetchone()[0]
+    out.append(f"- Roll-call entries that could not be read from the posted copy: **{unread:,}** "
+               "(listed in the `vote_exceptions` table with file and page).")
+    out.append("- Executive (closed) session minutes are not posted; the Board approves them separately "
+               "(for example 2026-02-03 minutes p.4).\n")
+    out.append("Under N.J.S.A. 47:1A-1.1 the custodian of a municipality's records is the municipal clerk; "
+               "under 47:1A-5 the custodian must answer \"as soon as possible, but not later than seven business days "
+               "after receiving the request\"; under 10:4-14 minutes must be \"promptly available to the public\" "
+               "(full text in section 10).\n")
+    write_csv("meetings.csv", ["date", "title", "cancelled", "minutes", "agenda", "resolution", "ordinance",
+                               "votes", "media", "documents"],
+              [(m["date"], m["title"], m["cancelled"], m["minutes"], m["agenda"], m["resolution"], m["ordinance"],
+                m["votes"], m["media"], "; ".join(m["docs"])) for m in meeting_rows(conn, today)])
+    return "\n".join(out)
+
+
+LAW: tuple[tuple[str, tuple[tuple[str, object], ...]], ...] = (
+    ("Form of government: the Walsh Act (commission form)", (
+        ("40:70-1", None), ("40:72-1", None), ("40:72-2", None), ("40:72-4", None), ("40:72-5", None),
+        ("40:72-6", None), ("40:72-7", None), ("40:72-10", None), ("40:72-11", None), ("40:72-12", None),
+        ("40:73-1", None), ("40:73-6", None), ("40:74-1", None), ("40:75-2", 700))),
+    ("Ordinances, bonds and referendum", (
+        ("40:49-2", 1500), ("40A:2-17", r"[^.]*2/3 of the full membership[^.]*\."), ("40A:2-18", None),
+        ("40:74-5", 1200))),
+    ("Open Public Meetings Act", (
+        ("10:4-6", None), ("10:4-9", 900), ("10:4-12", 2600), ("10:4-13", None), ("10:4-14", None), ("10:4-15", 900))),
+    ("Open Public Records Act", (
+        ("47:1A-1", 900), ("47:1A-1.1", r"\"Custodian of a government record\".*?designated by formal action of "
+                                         r"that agency's director or governing body, as the case may be\."),
+        ("47:1A-5", r"\(1\) Unless a shorter time period.{0,700}?receiving the request[^.]*\."))),
+    ("Contracts, pay-to-play and ethics", (
+        ("40A:11-4", 900), ("40A:11-5", 1100), ("19:44A-20.5", 1300),
+        ("19:44A-20.7", r"\"fair and open process\" means.*?publicly opened and announced when awarded\."),
+        ("40A:9-22.5", 2300), ("40A:9-22.6", 900))),
+    ("Salaries, budget caps, redevelopment and tax exemptions", (
+        ("40A:9-165", 1000), ("40A:4-45.14", 700), ("40A:12A-6", 700), ("40A:20-12", 700))),
+)
+
+
+def _excerpt(text: str, spec: object) -> str:
+    body = text.split("\n", 1)[1] if "\n" in text else text
+    body = flat(body)
+    if spec is None:
+        return body
+    if isinstance(spec, int):
+        if len(body) <= spec:
+            return body
+        cut = body[:spec]
+        return cut[: cut.rfind(". ") + 1 or spec] + " …"
+    m = re.search(str(spec), body, re.S)
+    return ("… " + flat(m.group(0)) + " …") if m else body[:600] + " …"
+
+
+def law(conn: sqlite3.Connection) -> str:
+    out = ["## 10. New Jersey law that governs the Board (verbatim)\n",
+           "Text is quoted from the statute corpus stored in the database; each heading gives the section and the "
+           "corpus version. A quote marked … is an excerpt.\n"]
+    for heading, sections in LAW:
+        out.append(f"### {heading}\n")
+        for sec, spec in sections:
+            r = conn.execute("SELECT heading, text, version FROM law_sections WHERE section = ? LIMIT 1", (sec,)).fetchone()
+            if not r:
+                out.append(f"- N.J.S.A. {sec}: not in the stored corpus.\n")
+                continue
+            out.append(f"**N.J.S.A. {sec}. {cell(r[0])}** ({cell(r[2])})\n\n> {_excerpt(r[1], spec)}\n")
+    out.append("### Statutes the Board's own documents cite most\n")
+    out.append(table(["Citation", "Times cited", "First", "Last"], conn.execute(
+        "SELECT normalized, COUNT(*), MIN(meeting_date), MAX(meeting_date) FROM law_citations GROUP BY 1 "
+        "ORDER BY 2 DESC LIMIT 30")))
+    return "\n".join(out)
+
+
+_XREF = re.compile(r"(?i)ORDINANCE\s+(?:NO\.?|#|NUMBER)\s*(\d{4}),?\s+(?:WHICH\s+WAS\s+)?(?:FINALLY\s+)?(?:PASSED|ADOPTED)"
+                   r"\s+(?:ON\s+)?(?:SECOND\s+READING\s+ON\s+)?((?:JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|"
+                   r"SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)\s+\d{1,2},?\s+\d{4})")
+
+
+def discrepancies(conn: sqlite3.Connection) -> str:
+    out = ["## 8. Inconsistencies found in the Township's own documents\n"]
+    cp = conn.execute("SELECT source_file, same_as, rule FROM document_copies ORDER BY source_file").fetchall() \
+        if copies(conn) else []
+    out.append(f"### 8.1 Files posted more than once under different names: {len(cp)}\n")
+    out.append("Each is counted once (the `document_copies` table). Rules: `identical_text` = the same words; "
+               "`same_packet_ocr` = the portal and archive scans of one packet.\n")
+    out.append(table(["Posted file", "Repeats", "Rule"], [(f"`{a}`", f"`{b}`", r) for a, b, r in cp]))
+    out.append("\n### 8.2 File name and document disagree on the ordinance number\n")
+    rows = []
+    for no, src, page in conn.execute("SELECT ord_no, source_file, page_number FROM ordinance_headers"):
+        m = re.search(r"(?i)ord(?:inance)?[_ -]*(?:intro[_ -]*)?(\d{4})", src.split("_", 2)[-1])
+        if m and m.group(1) != no and not conn.execute(
+                "SELECT 1 FROM ordinance_headers WHERE source_file = ? AND ord_no = ?", (src, m.group(1))).fetchone():
+            rows.append((f"`{src}`", m.group(1), no, f"p.{page}"))
+    out.append(table(["File", "Number in file name", "Number printed in the document", "Page"], rows))
+    out.append("\n### 8.3 A later document gives a different adoption date than the ordinance's own copy\n")
+    own = {r["ord_no"]: r for r in ordinance_rows(conn)}
+    rows = []
+    seen: set = set()
+    for src, page, text in conn.execute("SELECT source_file, page_number, text FROM pages WHERE text LIKE '%rdinance%' "
+                                        "AND (text LIKE '%dopted%' OR text LIKE '%ADOPTED%' OR text LIKE '%assed%')"):
+        for m in _XREF.finditer(flat(text)):
+            no = m.group(1)
+            try:
+                said = dt.datetime.strptime(re.sub(r",", "", m.group(2)).title(), "%B %d %Y").date().isoformat()
+            except ValueError:
+                continue
+            r = own.get(no)
+            if not r:
+                continue
+            known = set(filter(None, (r["adopted_explicit"] + "; " + r["adopt_copy_date"]).split("; ")))
+            known |= {v.split(" ")[0] for v in r["adoption_vote"].split("; ") if v}
+            if known and said not in known and (no, said) not in seen:
+                seen.add((no, said))
+                rows.append((no, said, ", ".join(sorted(known)), f"\"{cell(m.group(0), 120)}\"", cite(src, page)))
+    out.append(table(["Ord.", "Date stated", "Date(s) in the ordinance's own record", "Words", "Source"], rows))
+    out.append("\n### 8.4 Hearing held on a different date than the introduction copy scheduled\n")
+    rows = []
+    for r in own.values():
+        sched = set(filter(None, r["hearing_scheduled"].split("; ")))
+        done = set(filter(None, (r["adopted_explicit"] + "; " + r["adopt_copy_date"]).split("; ")))
+        done |= {v.split(" ")[0] for v in r["adoption_vote"].split("; ") if v}
+        if sched and done and not (sched & done):
+            rows.append((r["ord_no"], cell(r["title"], 90), ", ".join(sorted(sched)), ", ".join(sorted(done))))
+    out.append(table(["Ord.", "Title", "Hearing scheduled at introduction", "Adoption date in the record"], rows))
+    out.append("\n### 8.5 Two sources disagree on a member's vote (not entered in the ledger)\n")
+    out.append(table(["Date", "Measure", "Member", "What each source shows", "Source"], [
+        (r[0], r[1], r[2], cell(r[3], 220), cite(r[4], r[5])) for r in conn.execute(
+            "SELECT meeting_date, measure_id, commissioner, raw_text, source_file, page_number FROM vote_exceptions "
+            "WHERE reason = 'source_conflict' ORDER BY meeting_date")]))
+    return "\n".join(out)
+
+
+def how_to_ask() -> str:
+    return "\n".join([
+        "## 11. Asking the agent\n",
+        "```bash",
+        "python boc_agent.py \"How did Commissioner Tucci vote on the Sirchie truck contract?\"",
+        "python boc_agent.py \"When was Ordinance 3407 adopted, and by what vote?\"",
+        "python boc_agent.py \"Who was Mayor on 2014-06-01?\"",
+        "python boc_agent.py \"List every NAY vote by Commissioner Evans\"",
+        "python eval_boc.py            # the 10 ground-truth checks",
+        "python report_boc.py          # rebuild this report",
+        "```",
+        "Every answer cites file and page with a verbatim quote, or shows the read-only SQL and its rows. "
+        "Without a GOOGLE_API_KEY the agent runs in evidence mode: it returns the matching rows and quotes "
+        "without a written summary.\n"])
+
+
+def build(since: str, today: str) -> Path:
+    OUT_DIR.mkdir(exist_ok=True)
+    conn = readonly_conn()
+    head = [f"# Nutley Board of Commissioners: knowledge report\n",
+            f"Built {dt.datetime.now().isoformat(timespec='minutes')} from `data/boc.sqlite3`. Every figure is a "
+            "count from the database; every row names its file and page; every quotation is verbatim. Where "
+            "the record is silent the report says so. Full lists are in the CSV files beside this report.\n",
+            "Contents: 1 What the database holds · 2 The commissioners · 3 Mayors and directors · 4 How the Board "
+            f"votes · 5 Ordinances · 6 Money, contracts and interests · 7 Changes after {since} · 8 Inconsistencies "
+            "in the Township's documents · 9 Records not online (OPRA) · 10 NJ law (verbatim) · 11 Asking the agent\n"]
+    parts = [coverage(conn, today), members(conn), offices_timeline(conn), voting(conn), ordinances(conn, since),
+             money(conn), since_section(conn, since, today), discrepancies(conn), missing_records(conn, today),
+             law(conn), how_to_ask()]
+    path = OUT_DIR / "boc_knowledge_report.md"
+    path.write_text("\n".join(head) + "\n" + "\n\n".join(parts) + "\n", encoding="utf-8")
+    conn.close()
+    return path
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--after", default="2026-11-05", help="start date for the 'what changed' section")
+    ap.add_argument("--today", default=dt.date.today().isoformat())
+    a = ap.parse_args()
+    p = build(a.after, a.today)
+    print(p, p.stat().st_size, "bytes")

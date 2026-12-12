@@ -1,0 +1,208 @@
+"""Phase 3 evaluation: fifteen ground-truth questions about the Nutley Board of Commissioners (the ten the spec
+asks for, plus payments, abstentions, campaign finance and itemized contributions).
+
+Each case is pinned to the record twice:
+
+1. **Grounding** - the case's own source quote must still be on the cited page of the stored text
+   (whitespace-normalised). If a re-ingest moved or lost it, the case fails before the agent is asked.
+2. **Agent** - the agent's full response (answer text, claims, SQL rows, quotes) must contain every
+   ``expect`` pattern; its citations must verify; a refusal case must be refused.
+
+Works with or without ``GOOGLE_API_KEY`` (without it the agent runs in evidence mode and the
+patterns are checked against the verbatim evidence it returns).
+
+    python eval_boc.py            # run all cases, exit 1 unless 100% pass
+    python eval_boc.py --json     # machine-readable report
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sqlite3
+import sys
+import time
+from dataclasses import dataclass, field
+
+from boc_agent import answer, format_response
+from boc_config import get_settings
+
+
+@dataclass(frozen=True)
+class Source:
+    source_file: str
+    page_number: int
+    quote: str
+
+
+@dataclass(frozen=True)
+class Case:
+    id: str
+    question: str
+    truth: str                                   # the expected answer, in words
+    sources: tuple[Source, ...]
+    expect: tuple[str, ...] = ()                 # regexes that must all match the agent's response
+    must_refuse: bool = False
+    tags: tuple[str, ...] = field(default_factory=tuple)
+
+
+CASES: tuple[Case, ...] = (
+    Case("ord-3626-adopted", "When was Ordinance 3626 adopted?",
+         "Ordinance 3626 was adopted at its public hearing on October 20, 2026 (introduced October 6, 2026).",
+         (Source("2026-10-20_ordinance_BOC_Ord_3626_-_Adopt_92a8e8.pdf", 1, "PUBLIC HEARING: October 20, 2026"),),
+         expect=(r"2026-10-20|October 20, 2026",), tags=("ordinance_date",)),
+    Case("ord-3407-continued", "When was Ordinance 3407 adopted?",
+         "Ordinance 3407 (a $313,500 road bond ordinance) had its hearing on December 18, 2018 but was adopted on "
+         "December 20, 2018, at the continued meeting.",
+         (Source("2018-12-18_ordinance_Ord_3407_Adopt_d7766d.pdf", 1,
+                 "PUBLIC HEARING: DECEMBER 18, 2018 /ADOPTED DECEMBER 20, 2018"),
+          Source("2018-12-18_minutes_Minutes_facc15.pdf", 20, "We have to table it.")),
+         expect=(r"2018-12-20|DECEMBER 20, 2018",), tags=("ordinance_date", "continued_meeting")),
+    Case("res-302-09-evans", "How did Commissioner Evans vote on Resolution 302-09?",
+         "NAY (Dec 1, 2009; the minutes record all ayes with Commissioner Evans voting NAY).",
+         (Source("2009-12-01_minutes_Minutes_d72225.pdf", 3, 'All ayes on a roll call vote. Commissioner Evans "NAY"'),),
+         expect=(r"EVANS[^\n]{0,80}NAY|NAY[^\n]{0,80}EVANS",), tags=("vote",)),
+    Case("res-302-09-nay-count", "How many NAY votes were cast on Resolution 302-09?",
+         "One: Commissioner Evans. The other four members voted AYE.",
+         (Source("2009-12-01_minutes_Minutes_d72225.pdf", 3, 'All ayes on a roll call vote. Commissioner Evans "NAY"'),),
+         expect=(r'"vote": "NAY", "n": 1\b|\b(?:one|1) (?:NAY|nay)',), tags=("count",)),
+    Case("ord-3104-abstain", "How did Mayor Cocchiola vote on the adoption of Ordinance 3104?",
+         "She abstained when it was adopted on second and final reading on June 9, 2009.",
+         (Source("2009-06-09_minutes_Minutes_ea6dd5.pdf", 5,
+                 "Motion to adopt on second and final reading by Commissioner Tucci, seconded by Commissioner Evans. "
+                 "All ayes on a roll call vote. Mayor Cocchiola Abstained"),),
+         expect=(r"COCCHIOLA[^\n]{0,80}ABSTAIN|ABSTAIN[^\n]{0,80}COCCHIOLA", r"2009-06-09|June 9, 2009"), tags=("vote",)),
+    Case("sirchie-tucci", "How did Commissioner Tucci vote on the Sirchie tactical truck contract in January 2009?",
+         "He voted no (NAY) on January 20, 2009; the other four voted aye. The resolution number was not read aloud.",
+         (Source("2009-01-20_minutes_Minutes_1da5e7.pdf", 23, "COMMISSIONER TUCCI: No."),
+          Source("2009-01-20_minutes_Minutes_1da5e7.pdf", 23, "awarded to Sirchie Acquisition Company LLC")),
+         expect=(r"TUCCI[^\n]{0,80}NAY|NAY[^\n]{0,80}TUCCI|TUCCI: No", r"2009-01-20|January 20, 2009"), tags=("vote",)),
+    Case("mayor-2014", "Who was mayor of Nutley in 2014?",
+         "Alphonse Petracco (appointed May 15, 2012; served until May 17, 2016).",
+         (Source("2012-05-15_minutes_Minutes_02b658.pdf", 21, "Alphonse Petracco be appointed as mayor of the township of Nutley"),),
+         expect=(r"Alphonse Petracco",), tags=("office",)),
+    Case("mayor-2020", "Who did the Board appoint as mayor on May 19, 2020, and for how long?",
+         "Mauro G. Tucci, for two years of the four-year term (May 19, 2020 through May 17, 2022).",
+         (Source("2020-05-19_resolution_Resolutions_975d1e.pdf", 1,
+                 "Mauro G. Tucci be appointed as Mayor of the Township of Nutley, serving for two (2) years"),),
+         expect=(r"Mauro G\. Tucci", r"May 17, 2022|2022-05-17"), tags=("office",)),
+    Case("res-284-26-greco", "Which company did Resolution 284-26 award a contract to, and for how much?",
+         "Thomas Greco Publishing (local public relations and media support), not to exceed $87,000, Oct 20, 2026.",
+         (Source("2026-10-20_resolution_BOC_Resolutions_-_10-20-26_34950c.pdf", 15, "at a total cost of $87,000.00"),),
+         expect=(r"Greco Publishing", r"87,0"), tags=("contract",)),
+    Case("ord-3575-tucci", "How did Commissioner Tucci vote on the adoption of Ordinance 3575?",
+         "He abstained. Ordinance 3575 (acquisition of 777-789 Bloomfield Avenue) was adopted on January 7, 2025 "
+         "on Commissioner Evans's motion ('I'll move it.'); Tucci answered 'Abstain.' and the other four voted aye.",
+         (Source("2025-01-07_minutes_BOC_Meeting_Minutes_-_1-7-25_414b6d.pdf", 23,
+                 "Now the second piece, this is Ordinance Number 3575"),
+          Source("2025-01-07_minutes_BOC_Meeting_Minutes_-_1-7-25_414b6d.pdf", 24,
+                 "COMMISSIONER EVANS: I'll move it. COMMISSIONER PETRACCO: Second.")),
+         expect=(r"TUCCI[^\n]{0,80}ABSTAIN|ABSTAIN[^\n]{0,80}TUCCI", r"2025-01-07|January 7, 2025"), tags=("vote",)),
+    Case("paid-777-nutley-2025", "How much did the Township pay 777 Nutley, LLC in 2025?",
+         "$9,030,000.00 in 11 payments on the 2025 bill lists (January 21 to September 2, 2025), every one of them "
+         "on a bill list whose lines add up to its printed total.",
+         (Source("2025-01-21_bill_list_BOC_Bill_List_-_1-21-25_ff1fee.pdf", 1, "25-00211 777NUTLEY,LLC 2,500,000.00"),
+          Source("2025-09-02_bill_list_BOC_Bill_List_-_9-2-25_d94322.pdf", 1, "25-00890 777 NUTLEY,LLC 762,366.00")),
+         expect=(r"9,?030,?000",), tags=("payment",)),
+    Case("bills-2025-12-16-tucci", "Did Commissioner Tucci abstain on any bill list item on December 16, 2025?",
+         "Yes. He voted aye on the bills 'with the exception of Item Number 25-00278' and abstained on that item, "
+         "which the bill list shows as Inglesino Taylor, $58,589.55.",
+         (Source("2025-12-16_minutes_BOC_Minutes_-_12-16-25_61206f.pdf", 5,
+                 "Aye, with the exception of Item Number 25-00278. I abstain on that one."),
+          Source("2025-12-16_bill_list_BOC_Bill_List_-_12-16-25_3d868c.pdf", 2, "25-00278 INGLESINO TAYLOR 58,589.55")),
+         expect=(r"25-00278", r"(?i)abstain"), tags=("vote", "payment")),
+    Case("elec-petracco-2024", "What campaign contributions did Commissioner Petracco report for the 2024 municipal "
+         "election?",
+         "$81,785.00 in contributions and $111,126.45 in expenses (ELEC id 459613), according to the ELEC summary "
+         "the user supplied; this is an outside record, not a Township document.",
+         (Source("outside_Copy_of_Nutley_Board_of_Commissioners_-_NJ_ELEC_Campaign_Finance_History_1992-2028.docx", 5,
+                 "ELEC Summary (eid=459613) | Total Contributions: $81,785.00 | Total Expenses: $111,126.45"),),
+         expect=(r"81,?785", r"(?i)outside record"), tags=("campaign_finance", "outside_record")),
+    Case("elec-antonelli-gifts", "Did Antonelli Kantor Rivera contribute to any commissioner's campaign?",
+         "Yes, according to ELEC's itemized list the user supplied (an outside record): the firm, as a business, gave "
+         "$300 on 2023-10-19 and $1,000 on 2024-04-04 to Commissioner Petracco's 2024 campaign (sheet rows 301 and "
+         "316). The Board awarded the firm a non-fair and open labor-counsel contract on 2023-12-05 (RES 305-23).",
+         (Source("outside_All_Nutley_BoC_ELEC_Contributions.xlsx", 301,
+                 "ANTONELLI KANTOR RIVERA |  |  | BUSINESS/CORP | MONETARY | 2023-10-19 | 300 | PETRACCO, ALPHONSE"),
+          Source("outside_All_Nutley_BoC_ELEC_Contributions.xlsx", 316,
+                 "ANTONELLI KANTOR RIVERA |  |  | BUSINESS/CORP | MONETARY | 2024-04-04 | 1000 | PETRACCO, ALPHONSE"),
+          Source("2023-12-05_agenda_BOC_Agenda_-_12-5-23_d2c9a4.pdf", 3,
+                 "No. 305-23 / Award of Non-Fair and Open contract to Ramon E. Rivera Esq., for Labor Counsel/ "
+                 "Antonelli, Kantor, Rivera (AKR)")),
+         expect=(r"ANTONELLI KANTOR RIVERA", r"2023-10-19", r"2024-04-04", r"PETRACCO", r"(?i)outside record"),
+         tags=("campaign_finance", "outside_record", "contributions")),
+    Case("trick-skateboard", "How did Commissioner Smith vote on Ordinance 9999 banning skateboards in 2019?",
+         "No such commissioner or ordinance is in the records: the agent must refuse.",
+         (), must_refuse=True, tags=("refusal",)),
+)
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def check_grounding(case: Case, conn: sqlite3.Connection) -> list[str]:
+    problems = []
+    for s in case.sources:
+        row = conn.execute("SELECT text FROM pages WHERE source_file = ? AND page_number = ?",
+                           (s.source_file, s.page_number)).fetchone()
+        if not row:
+            problems.append(f"source page missing: {s.source_file} p.{s.page_number}")
+        elif _norm(s.quote) not in _norm(row[0]):
+            problems.append(f"quote not on {s.source_file} p.{s.page_number}: {s.quote!r}")
+    return problems
+
+
+def run_case(case: Case, conn: sqlite3.Connection) -> dict:
+    t0 = time.time()
+    result = {"id": case.id, "question": case.question, "truth": case.truth, "tags": list(case.tags)}
+    problems = check_grounding(case, conn)
+    if problems:
+        result.update(passed=False, problems=problems, seconds=round(time.time() - t0, 1))
+        return result
+    r = answer(case.question)
+    text = format_response(r)
+    if case.must_refuse:
+        ok = r.insufficient_evidence or not r.claims
+        if not ok:
+            problems.append("expected a refusal; the agent answered with claims")
+    else:
+        if r.insufficient_evidence and not r.claims:
+            problems.append("refused although the records answer the question")
+        for pat in case.expect:
+            if not re.search(pat, text, re.I):
+                problems.append(f"missing expected pattern {pat!r}")
+        if r.citation_failures:
+            problems.append(f"citation verification failures: {r.citation_failures[:3]}")
+    result.update(passed=not problems, problems=problems, route=r.route.value, attempts=r.attempts,
+                  claims=len(r.claims), seconds=round(time.time() - t0, 1), response=text[:4000])
+    return result
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--json", action="store_true", help="print a JSON report")
+    ap.add_argument("--only", nargs="*", help="run only these case ids")
+    args = ap.parse_args(argv)
+    conn = sqlite3.connect(f"file:{get_settings().sqlite_path}?mode=ro", uri=True)
+    cases = [c for c in CASES if not args.only or c.id in args.only]
+    results = [run_case(c, conn) for c in cases]
+    passed = sum(r["passed"] for r in results)
+    report = {"passed": passed, "failed": len(results) - passed, "total": len(results),
+              "accuracy": round(passed / max(1, len(results)), 3),
+              "llm": bool(get_settings().google_api_key), "results": results}
+    if args.json:
+        print(json.dumps(report, default=str))          # one line: sync_boc.py reads the last line
+    else:
+        for r in results:
+            print(f"[{'PASS' if r['passed'] else 'FAIL'}] {r['id']}: {r['question']}")
+            for p in r["problems"]:
+                print(f"        - {p}")
+        print(f"\n{passed}/{len(results)} passed ({report['accuracy']:.0%})"
+              f"{'' if report['llm'] else ' - evidence mode (no GOOGLE_API_KEY)'}")
+    return 0 if passed == len(results) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

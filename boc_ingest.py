@@ -1,0 +1,618 @@
+"""Ingestion pipeline: PDF -> pages, agenda items, certified votes, transcript votes,
+statute citations, and search chunks. Every file is ingested once (SHA-256 in
+``processed_files``); re-running is safe and skips what is already done.
+
+Usage::
+
+    python boc_ingest.py --all [--workers 3]          # everything downloaded by boc_scrape / sync_boc
+    python boc_ingest.py FILE.pdf --date 2026-10-20 --type minutes
+    python boc_ingest.py --refresh-text               # re-read text layers (and transcript detection)
+    python boc_ingest.py --rederive [--chunks]        # recompute votes/citations/chunks from stored text
+    python boc_ingest.py --minutes-grids              # read certified grids filed with the minutes
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import logging
+import os
+import re
+import sqlite3
+import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import boc_dedupe
+from boc_config import get_settings
+from boc_db import connect
+from boc_law import LawCitation, extract_citations, store_citations
+from boc_members import ALL_KEYS, grid_roster, sync_member_tables
+from boc_models import Chunk, DocumentMeta, DocumentType, ExtractedDocument, PageText
+from boc_pdf import clean_page_text, extract_pages, is_transcript, sha256_file, strip_running_lines
+from boc_rag import build_chunks, index_chunks
+from boc_ordinances import parse_ordinance_headers, store_ordinance_headers
+from boc_payments import BillList, parse_bill_list, store_bill_list
+from boc_votes import (AgendaItem, CertifiedResult, MeasureTexts, shingle_hashes, build_transcript_votes, build_typed_minutes_votes,
+                       certified_attachment_start, known_measure_ids, merge_typed_sections,
+                       resolve_grid_columns, title_session_date, typed_sections,
+                       load_agenda, ordinance_adopted_date, page_measures,
+                       parse_agenda, parse_certified_document, parse_minutes_attachments, store_agenda,
+                       store_certified, store_transcript)
+
+log = logging.getLogger(__name__)
+
+TYPE_PRIORITY = {"agenda": 0, "resolution": 1, "ordinance": 1, "minutes": 2}
+
+
+@dataclass
+class Analysis:
+    """Everything computed from one PDF without touching the database (picklable)."""
+    doc: ExtractedDocument
+    transcript: bool
+    page_measure: dict[int, str] = field(default_factory=dict)
+    agenda: list[AgendaItem] = field(default_factory=list)
+    certified: CertifiedResult | None = None
+    citations: list[LawCitation] = field(default_factory=list)
+    chunks: list[Chunk] = field(default_factory=list)
+    bill_list: BillList | None = None
+    seconds: float = 0.0
+
+
+def _known_near(day: dt.date) -> dict[dt.date, set[str]] | None:
+    """Measures the meetings around ``day`` are known to have taken up (read-only; None without a database)."""
+    db = Path(get_settings().sqlite_path)
+    if not db.exists():
+        return None
+    ro = sqlite3.connect(f"file:{db}?mode=ro", uri=True, timeout=60)
+    try:
+        return {k: v for k, v in known_measure_ids(ro, day.year).items() if abs((k - day).days) <= 70}
+    finally:
+        ro.close()
+
+
+def analyze(path: Path, meta: DocumentMeta) -> Analysis:
+    """CPU-heavy part: text extraction with OCR fallback, grid reading, chunking."""
+    t0 = time.time()
+    raw = extract_pages(path)
+    transcript = is_transcript(raw)
+    texts = [clean_page_text(p.text, transcript) for p in raw]
+    if meta.document_type == DocumentType.MINUTES:
+        texts = strip_running_lines(texts)  # court-reporter running headers/footers
+    pages = [PageText(page_number=p.page_number, text=t, ocr=p.ocr) for p, t in zip(raw, texts)]
+    doc = ExtractedDocument(meta=meta, sha256=sha256_file(path), pages=pages)
+    year = meta.meeting_date.year if meta.meeting_date else None
+    a = Analysis(doc=doc, transcript=transcript)
+    if meta.document_type in (DocumentType.RESOLUTION, DocumentType.ORDINANCE):
+        a.page_measure, _ = page_measures(pages, meta.document_type, year)
+        a.certified = parse_certified_document(path, pages, meta.document_type, roster=None,
+                                               dpi=get_settings().grid_dpi, year=year,
+                                               meeting_date=meta.meeting_date)
+    elif meta.document_type == DocumentType.AGENDA:
+        a.agenda = parse_agenda(pages)
+    elif meta.document_type == DocumentType.BILL_LIST:
+        a.bill_list = parse_bill_list(path, meta.source_file)
+    elif meta.document_type == DocumentType.MINUTES:
+        known = None
+        if meta.meeting_date and certified_attachment_start(pages) is not None:
+            known = _known_near(meta.meeting_date)
+        a.certified = parse_minutes_attachments(path, pages, year, dpi=get_settings().grid_dpi,
+                                                packet_date=meta.meeting_date, known=known)
+    a.citations = extract_citations(pages)
+    a.chunks = build_chunks(doc, a.page_measure)
+    a.seconds = time.time() - t0
+    return a
+
+
+def _date(s: str | None) -> dt.date | None:
+    return dt.date.fromisoformat(s) if s else None
+
+
+def _pages_from_db(conn: sqlite3.Connection, source_file: str) -> list[PageText]:
+    return [PageText(page_number=r[0], text=r[1], ocr=bool(r[2])) for r in conn.execute(
+        "SELECT page_number, text, ocr FROM pages WHERE source_file = ? ORDER BY page_number", (source_file,))]
+
+
+_RES_HEAD = re.compile(r"BOARD\s+OF\s+COMMISSIONERS\s+TOWNSHIP\s+OF\s+NUTLEY", re.I)
+_RES_NO = re.compile(r"\bNo\.?\s*(\d{1,3})\s*-\s*(\d{2})\b")
+
+
+_SECONDED_NO = re.compile(r"Second\w*\b[^\n]{0,160}?\bNo\.?\s*(\d{1,3})\s*-\s*(\d{2})\b", re.I)
+_INTRODUCED = re.compile(r"Introduc\w*", re.I)
+
+
+def split_resolution_packet(text: str) -> dict[str, str]:
+    """A packet's text cut into resolutions, each with its own words and not its neighbours'. A resolution starts at
+    its form's heading ('BOARD OF COMMISSIONERS TOWNSHIP OF NUTLEY ... Resolution') or, where the scan garbled that
+    heading ('BOann or CoIIMISSIoNERS') or a continuation page repeats only the form's lines, at its
+    'Introduced by ... Seconded by ... No. 94-19' lines. Unnumbered pieces are dropped."""
+    starts = {m.start() for m in _RES_HEAD.finditer(text)}
+    for m in _SECONDED_NO.finditer(text):
+        intro = [i.start() for i in _INTRODUCED.finditer(text, max(0, m.start() - 400), m.start())]
+        starts.add(intro[-1] if intro else text.rfind("\n", 0, m.start()) + 1)
+    cuts = sorted(starts)
+    out: dict[str, str] = {}
+    for a, b in zip(cuts, cuts[1:] + [len(text)]):
+        seg = text[a:b]
+        m = _SECONDED_NO.search(seg[:900]) or _RES_NO.search(seg[:900])
+        if m:
+            mid = f"RES {int(m.group(1))}-{m.group(2)}"
+            out[mid] = out.get(mid, "") + "\n" + seg
+    return out
+
+
+def _file_text(conn: sqlite3.Connection, src: str) -> str:
+    return "\n".join(t for (t,) in conn.execute("SELECT text FROM pages WHERE source_file = ? ORDER BY page_number",
+                                               (src,)))
+
+
+_COMMON: dict[str, frozenset[int]] = {}
+
+
+def common_resolution_wording(conn: sqlite3.Connection) -> frozenset[int]:
+    """5-grams found in three or more different resolutions of the same year (each resolution counted once, however
+    many copies of it were posted). Computed once per process."""
+    if "all" not in _COMMON:
+        per_measure: dict[str, set[int]] = {}
+        for (src,) in conn.execute("SELECT source_file FROM processed_files WHERE document_type = 'resolution'"):
+            for mid, t in split_resolution_packet(_file_text(conn, src)).items():
+                per_measure.setdefault(mid, set()).update(shingle_hashes(t))
+        # Counted within each year: a proclamation re-adopted every year (Organ Donor Month, Bike to Work Day) keeps
+        # its own wording, while contract boilerplate that three resolutions of one year share is dropped.
+        by_year: dict[str, dict[int, int]] = {}
+        for mid, v in per_measure.items():
+            df = by_year.setdefault(mid.rsplit("-", 1)[-1], {})
+            for g in v:
+                df[g] = df.get(g, 0) + 1
+        _COMMON["all"] = frozenset(g for df in by_year.values() for g, n in df.items() if n >= 3)
+    return _COMMON["all"]
+
+
+def measure_texts(conn: sqlite3.Connection, meeting_date: dt.date, agenda: list[AgendaItem]) -> MeasureTexts:
+    """Each resolution's own text: the meeting's resolution packets, plus any agenda resolution filed elsewhere."""
+    texts: dict[str, str] = {}
+    for (src,) in conn.execute("SELECT source_file FROM processed_files WHERE document_type = 'resolution' AND "
+                               "meeting_date = ?", (meeting_date.isoformat(),)):
+        for mid, t in split_resolution_packet(_file_text(conn, src)).items():
+            texts[mid] = texts.get(mid, "") + t
+    for a in agenda:
+        if a.item_type == "resolution" and a.measure_id not in texts:
+            for (src,) in conn.execute("SELECT DISTINCT source_file FROM chunks WHERE document_type = 'resolution' "
+                                       "AND measure_id = ? LIMIT 2", (a.measure_id,)):
+                t = split_resolution_packet(_file_text(conn, src)).get(a.measure_id)
+                if t:
+                    texts[a.measure_id] = t
+                    break
+    return MeasureTexts(texts, common_resolution_wording(conn))
+
+
+def rebuild_minutes_votes(conn: sqlite3.Connection, meeting_date: dt.date) -> int:
+    """Recompute minutes-derived votes for a date (after its agenda or certified records arrive):
+    court-reporter transcripts (spoken responses) and typed minutes (the clerk's summaries)."""
+    agenda = load_agenda(conn, meeting_date)
+    texts = measure_texts(conn, meeting_date, agenda)
+    n = 0
+    for src, fmt, title in conn.execute(
+            "SELECT source_file, doc_format, COALESCE(title, '') FROM processed_files WHERE meeting_date = ? "
+            "AND document_type = 'minutes' AND source_file NOT IN (SELECT source_file FROM document_copies) "
+            "ORDER BY doc_format = 'text'", (meeting_date.isoformat(),)).fetchall():
+        pages = _pages_from_db(conn, src)
+        if fmt == "transcript":
+            # A noon reorganization meeting held on the same day as a regular session (2016-05-17) has no
+            # agenda of its own online; the day's agenda belongs to the regular session, so only numbers
+            # read aloud identify its measures.
+            reorg = bool(pages) and "REORGANIZATION MEETING" in pages[0].text.upper() and conn.execute(
+                "SELECT COUNT(*) FROM processed_files WHERE meeting_date = ? AND document_type = 'minutes' AND "
+                "source_file <> ? AND source_file NOT IN (SELECT source_file FROM document_copies)",
+                (meeting_date.isoformat(), src)).fetchone()[0] > 0
+            ledger = build_transcript_votes(src, pages, meeting_date, [] if reorg else agenda, title,
+                                            None if reorg else texts)
+            # the clerk's typed minutes bound into the same file (workshop session, continued meeting)
+            for k, sec in enumerate(typed_sections(pages), start=1):
+                typed = build_typed_minutes_votes(src, sec, title_session_date(title, meeting_date), agenda)
+                ledger = merge_typed_sections(ledger, typed, meeting_date, seq_offset=1000 * k)
+            n += store_transcript(conn, src, meeting_date, ledger)
+        else:
+            day = title_session_date(title, meeting_date)      # 'Minutes - 9/20' filed under 9/18
+            ledger = build_typed_minutes_votes(src, pages, day, agenda)
+            n += store_transcript(conn, src, day, ledger)
+    return n
+
+
+def _refresh_one(path: str, source_file: str, transcript: bool, minutes: bool,
+                 stored: dict[int, tuple[str, bool]]) -> tuple[str, dict[int, str], int, bool]:
+    """Worker: re-read the text layer of one PDF with the current extraction and cleaning, and decide
+    again whether it is a court-reporter transcript. OCR'd pages are kept (re-cleaned only); returns the
+    pages whose text changed and the transcript flag."""
+    import pdfplumber
+    from boc_pdf import page_text
+    raw: dict[int, tuple[str, bool]] = {}
+    dropped = 0
+    with pdfplumber.open(path) as pdf:
+        for i, page in enumerate(pdf.pages, start=1):
+            old, ocr = stored.get(i, ("", False))
+            if ocr:
+                raw[i] = (old, True)
+            else:
+                t, n = page_text(page)
+                dropped += n
+                raw[i] = (t, False)
+    nums = sorted(raw)
+    transcript = transcript or is_transcript([PageText(page_number=n, text=raw[n][0], ocr=raw[n][1]) for n in nums])
+    texts = [clean_page_text(raw[n][0], transcript) for n in nums]
+    if minutes:
+        texts = strip_running_lines(texts)
+    changed = {n: t for n, t in zip(nums, texts) if t != stored.get(n, ("", False))[0]}
+    return source_file, changed, dropped, transcript
+
+
+def refresh_text(conn: sqlite3.Connection | None = None, workers: int = 3,
+                 typed_minutes_only: bool = False) -> dict[str, int]:
+    """Re-extract stored text-layer pages with the current extractor (stray-character filter,
+    money-amount joining, running-header removal) without OCR. Follow with ``rederive``.
+    ``typed_minutes_only``: just the minutes still stored as typed text (to re-check transcript detection)."""
+    conn = conn or connect()
+    pdf_dir = Path(get_settings().pdf_dir)
+    rows = conn.execute("SELECT source_file, document_type, doc_format FROM processed_files "
+                        "WHERE document_type != 'law'" +
+                        (" AND document_type = 'minutes' AND doc_format = 'text'" if typed_minutes_only else "")
+                        ).fetchall()
+    stats = {"files": 0, "files_changed": 0, "pages_changed": 0, "stray_chars_removed": 0, "missing_pdf": 0}
+    jobs = []
+    for src, dtype, fmt in rows:
+        path = pdf_dir / src
+        if not path.exists():
+            stats["missing_pdf"] += 1
+            continue
+        stored = {r[0]: (r[1], bool(r[2])) for r in conn.execute(
+            "SELECT page_number, text, ocr FROM pages WHERE source_file = ?", (src,))}
+        jobs.append((str(path), src, fmt == "transcript", dtype == "minutes", stored))
+    with ProcessPoolExecutor(max_workers=workers, initializer=_worker_init, max_tasks_per_child=50) as pool:
+        futs = [pool.submit(_refresh_one, *j) for j in jobs]
+        fmt_of = {j[1]: ("transcript" if j[2] else "text") for j in jobs}
+        stats["now_transcript"] = 0
+        for fut in as_completed(futs):
+            src, changed, dropped, transcript = fut.result()
+            stats["files"] += 1
+            stats["stray_chars_removed"] += dropped
+            if transcript and fmt_of[src] != "transcript":
+                stats["now_transcript"] += 1
+                conn.execute("UPDATE processed_files SET doc_format = 'transcript' WHERE source_file = ?", (src,))
+                conn.commit()
+            if changed:
+                stats["files_changed"] += 1
+                stats["pages_changed"] += len(changed)
+                conn.executemany("UPDATE pages SET text = ? WHERE source_file = ? AND page_number = ?",
+                                 [(t, src, n) for n, t in changed.items()])
+                conn.commit()
+            if stats["files"] % 200 == 0:
+                log.warning("refresh-text progress %d/%d %s", stats["files"], len(jobs), stats)
+    return stats
+
+
+def _minutes_grids_one(path: str, source_file: str, meeting_date: str | None, pages: list[PageText],
+                       known: dict[dt.date, set[str]] | None) -> tuple[str, CertifiedResult]:
+    d = _date(meeting_date)
+    return source_file, parse_minutes_attachments(Path(path), pages, d.year if d else None,
+                                                  dpi=get_settings().grid_dpi, packet_date=d, known=known)
+
+
+def minutes_grids(conn: sqlite3.Connection | None = None, workers: int = 3) -> dict[str, int]:
+    """Read the certified Record-of-Vote grids filed with already-ingested minutes (2010-2016 packets),
+    store them, and recompute the minutes-derived votes of those dates (a measure with a certified vote
+    is then taken from the grid, and a disagreeing transcript reading is reported)."""
+    conn = conn or connect()
+    pdf_dir = Path(get_settings().pdf_dir)
+    rows = conn.execute("SELECT source_file, meeting_date FROM processed_files WHERE document_type = 'minutes' "
+                        "ORDER BY meeting_date").fetchall()
+    stats = {"files": 0, "with_attachments": 0, "certified_votes": 0, "exceptions": 0, "missing_pdf": 0}
+    jobs = []
+    known_by_year: dict[int, dict[dt.date, set[str]]] = {}
+    for src, md in rows:
+        path = pdf_dir / src
+        if not path.exists():
+            stats["missing_pdf"] += 1
+            continue
+        pages = _pages_from_db(conn, src)
+        if certified_attachment_start(pages) is None:
+            continue                                   # no forms filed with these minutes
+        d = _date(md)
+        known = None
+        if d:
+            if d.year not in known_by_year:
+                known_by_year[d.year] = known_measure_ids(conn, d.year)
+            yr = known_by_year[d.year]
+            known = {k: v for k, v in yr.items() if abs((k - d).days) <= 70}
+        jobs.append((str(path), src, md, pages, known))
+    dates: set[dt.date] = set()
+    with ProcessPoolExecutor(max_workers=workers, initializer=_worker_init, max_tasks_per_child=20) as pool:
+        futs = {pool.submit(_minutes_grids_one, *j): j for j in jobs}
+        for fut in as_completed(futs):
+            src, res = fut.result()
+            md = _date(futs[fut][2])
+            stats["files"] += 1
+            if res.votes or res.exceptions:
+                stats["with_attachments"] += 1
+            stats["certified_votes"] += store_certified(conn, src, md, res, load_agenda(conn, md) if md else [],
+                                                        "adoption", primary=False)
+            stats["exceptions"] += len(res.exceptions)
+            dates |= set(res.cert_dates.values()) | ({md} if md else set())
+            conn.commit()
+            if stats["files"] % 25 == 0:
+                log.warning("minutes-grids progress %d/%d %s", stats["files"], len(jobs), stats)
+    stats["copies_reconciled"] = boc_dedupe.dedupe_certified_votes(conn)["rows_removed"]
+    for d in sorted(dates):
+        rebuild_minutes_votes(conn, d)
+    conn.commit()
+    return stats
+
+
+def repair_grid_names(conn: sqlite3.Connection | None = None) -> dict[str, int]:
+    """Re-attribute certified grid votes whose column header was misread ('HI' for 'Kelly, III', 'TUCEI',
+    'ZOOM'), using the Board that sat on the vote's date (boc_members): a close OCR match is that member,
+    and a single unreadable column is the one sitting member not otherwise read. A column that still names
+    no member is moved to vote_exceptions; nothing is guessed."""
+    conn = conn or connect()
+    stats = {"grids": 0, "renamed": 0, "moved_to_exceptions": 0}
+    groups = conn.execute(
+        "SELECT source_file, page_number, measure_id, meeting_date, roll_call_seq, group_concat(commissioner, '|') "
+        "FROM votes WHERE vote_basis = 'certified_grid' GROUP BY source_file, page_number, measure_id, roll_call_seq "
+        "HAVING sum(commissioner NOT IN (%s)) > 0" % ",".join("?" * len(ALL_KEYS)), sorted(ALL_KEYS)).fetchall()
+    for src, page, mid, md, seq, names in groups:
+        stats["grids"] += 1
+        cols = names.split("|")
+        roster, exact = grid_roster(_date(md))
+        fixed = resolve_grid_columns(cols, roster, exact)
+        for old, new in zip(cols, fixed):
+            if new == old:
+                continue
+            row = conn.execute("SELECT id, vote FROM votes WHERE source_file = ? AND page_number = ? AND measure_id = ? "
+                               "AND roll_call_seq = ? AND commissioner = ?", (src, page, mid, seq, old)).fetchone()
+            if new.startswith("?") or new not in ALL_KEYS:
+                conn.execute("DELETE FROM votes WHERE id = ?", (row[0],))
+                conn.execute("INSERT INTO vote_exceptions (source_file, page_number, meeting_date, measure_id,"
+                             " commissioner, raw_text, reason, basis) VALUES (?,?,?,?,?,?,?, 'certified_grid')",
+                             (src, page, md, mid, None, f"grid column read as {old!r} (mark {row[1]}) is not a "
+                              f"member of the Board", "grid_column_unidentified"))
+                stats["moved_to_exceptions"] += 1
+            else:
+                twin = conn.execute("SELECT id, vote, page_number FROM votes WHERE source_file = ? AND roll_call_seq = ? "
+                                    "AND measure_id = ? AND commissioner = ?", (src, seq, mid, new)).fetchone()
+                if twin is None:
+                    conn.execute("UPDATE votes SET commissioner = ? WHERE id = ?", (new, row[0]))
+                    stats["renamed"] += 1
+                    continue
+                # the same form's grid read on another page: keep one row; report a disagreement
+                conn.execute("DELETE FROM votes WHERE id = ?", (row[0],))
+                stats["duplicate_dropped"] = stats.get("duplicate_dropped", 0) + 1
+                if twin[1] != row[1]:
+                    conn.execute("INSERT INTO vote_exceptions (source_file, page_number, meeting_date, measure_id,"
+                                 " commissioner, raw_text, reason, basis) VALUES (?,?,?,?,?,?,?, 'certified_grid')",
+                                 (src, page, md, mid, new, f"grid on page {page} marks {row[1]} (column read as "
+                                  f"{old!r}); page {twin[2]} marks {twin[1]}", "grid_conflict"))
+    conn.commit()
+    return stats
+
+
+def redate_certified_ordinances(conn: sqlite3.Connection) -> int:
+    """Certified ordinance votes whose header says final passage was at a later (continued) meeting
+    ('PUBLIC HEARING: DECEMBER 18, 2018 /ADOPTED DECEMBER 20, 2018') are dated by that header, as a fresh
+    ingest would date them. Only moves a vote 1-60 days forward; returns the number of rows moved."""
+    moved = 0
+    rows = conn.execute(
+        "SELECT DISTINCT v.source_file, v.page_number, v.meeting_date, v.measure_id FROM votes v "
+        "JOIN processed_files f USING (source_file) WHERE f.document_type = 'ordinance' "
+        "AND v.vote_basis = 'certified_grid'").fetchall()
+    for src, page, md, mid in rows:
+        text = conn.execute("SELECT text FROM pages WHERE source_file = ? AND page_number = ?", (src, page)).fetchone()
+        adopted = ordinance_adopted_date(text[0]) if text else None
+        if not adopted or not md or adopted.isoformat() == md:
+            continue
+        if 0 < (adopted - dt.date.fromisoformat(md)).days <= 60:
+            moved += conn.execute("UPDATE votes SET meeting_date = ? WHERE source_file = ? AND measure_id = ? "
+                                  "AND vote_basis = 'certified_grid' AND meeting_date = ?",
+                                  (adopted.isoformat(), src, mid, md)).rowcount
+    return moved
+
+
+def rederive(conn: sqlite3.Connection | None = None, chunks: bool = False) -> dict[str, int]:
+    """Recompute everything that is derived from stored page text, without OCR or grid reading:
+    agenda items, law citations, transcript votes (and, with ``chunks``, the search chunks).
+
+    Run after a parser fix. Certified grid votes are image-derived and are left as they are."""
+    conn = conn or connect()
+    stats = {"agendas": 0, "citation_files": 0, "minutes_dates": 0, "transcript_votes": 0, "chunk_files": 0}
+    stats["ordinance_votes_redated"] = redate_certified_ordinances(conn)
+    stats["member_rows"] = sync_member_tables(conn)
+    # re-posted copies (portal + archive, "Adopt" = "Intro" again): count and search each document once
+    dedupe = boc_dedupe.run(conn, rebuild_dates=False)       # minutes votes are rebuilt below for every date
+    stats.update({f"dedupe_{k}": v for k, v in dedupe.items()})
+    copies = boc_dedupe.copy_files(conn)
+    rows = conn.execute("SELECT source_file, meeting_date, document_type, title, sha256 FROM processed_files "
+                        "WHERE document_type != 'law' ORDER BY meeting_date").fetchall()
+    for src, md, dtype, title, sha in rows:
+        pages = _pages_from_db(conn, src)
+        mdate = _date(md)
+        year = mdate.year if mdate else None
+        page_measure: dict[int, str] = {}
+        if dtype in ("resolution", "ordinance"):
+            page_measure, _ = page_measures(pages, DocumentType(dtype), year)
+        if src in copies:      # a copy keeps its pages and ordinance header, never a second set of derived rows
+            if dtype == "ordinance":
+                store_ordinance_headers(conn, parse_ordinance_headers(src, pages, title or src), src)
+            conn.commit()
+            continue
+        if dtype == "agenda":
+            store_agenda(conn, src, mdate, parse_agenda(pages))
+            stats["agendas"] += 1
+        if dtype == "ordinance":
+            stats["ordinance_headers"] = stats.get("ordinance_headers", 0) + store_ordinance_headers(
+                conn, parse_ordinance_headers(src, pages, title or src), src)
+        store_citations(conn, src, md, extract_citations(pages), page_measure)
+        stats["citation_files"] += 1
+        if chunks:
+            meta = DocumentMeta(source_file=src, meeting_date=mdate, document_type=DocumentType(dtype), title=title or "")
+            doc = ExtractedDocument(meta=meta, sha256=sha, pages=pages)  # chunk ids derive from the file hash
+            index_chunks(conn, src, build_chunks(doc, page_measure))
+            stats["chunk_files"] += 1
+        conn.commit()
+    for (md,) in conn.execute("SELECT DISTINCT meeting_date FROM processed_files WHERE document_type = 'minutes' "
+                              "AND meeting_date IS NOT NULL").fetchall():
+        stats["transcript_votes"] += rebuild_minutes_votes(conn, dt.date.fromisoformat(md))
+        stats["minutes_dates"] += 1
+        conn.commit()
+    return stats
+
+
+def persist(conn: sqlite3.Connection, a: Analysis, source_url: str | None = None) -> dict[str, int]:
+    """Write one analysed document. Idempotent per source_file."""
+    m, doc = a.doc.meta, a.doc
+    src, mdate = m.source_file, m.meeting_date
+    stats = {"pages": len(doc.pages), "ocr_pages": sum(p.ocr for p in doc.pages)}
+    conn.execute("DELETE FROM pages WHERE source_file = ?", (src,))
+    conn.executemany("INSERT INTO pages VALUES (?,?,?,?)",
+                     [(src, p.page_number, p.text, int(p.ocr)) for p in doc.pages])
+    affected_dates: set[dt.date] = set()
+    if m.document_type == DocumentType.AGENDA:
+        store_agenda(conn, src, mdate, a.agenda)
+        stats["agenda_items"] = len(a.agenda)
+        if mdate:
+            affected_dates.add(mdate)
+    elif a.certified is not None:
+        action = "adoption"
+        if m.document_type == DocumentType.ORDINANCE and re.search(r"intro", m.title, re.I):
+            action = "introduction"
+        stats["certified_votes"] = store_certified(conn, src, mdate, a.certified, load_agenda(conn, mdate), action,
+                                                   primary=m.document_type != DocumentType.MINUTES)
+        affected_dates |= set(a.certified.cert_dates.values()) | ({mdate} if mdate else set())
+    if a.bill_list is not None:
+        stats["payments"] = store_bill_list(conn, src, mdate, a.bill_list)
+    if m.document_type == DocumentType.ORDINANCE:
+        stats["ordinance_headers"] = store_ordinance_headers(conn, parse_ordinance_headers(src, doc.pages, m.title or src), src)
+    stats["citations"] = store_citations(conn, src, mdate.isoformat() if mdate else None, a.citations, a.page_measure)
+    index_chunks(conn, src, a.chunks)
+    stats["chunks"] = len(a.chunks)
+    fmt = "transcript" if a.transcript else "text"
+    conn.execute(
+        "INSERT OR REPLACE INTO processed_files (sha256, source_file, source_url, meeting_date, document_type, title,"
+        " page_count, ocr_pages, doc_format) VALUES (?,?,?,?,?,?,?,?,?)",
+        (doc.sha256, src, source_url, mdate.isoformat() if mdate else None, m.document_type.value, m.title,
+         len(doc.pages), stats["ocr_pages"], fmt))
+    if m.document_type == DocumentType.MINUTES and mdate:
+        affected_dates.add(mdate)
+    for d in affected_dates:
+        stats["transcript_votes"] = stats.get("transcript_votes", 0) + rebuild_minutes_votes(conn, d)
+    conn.commit()
+    return stats
+
+
+def already_processed(conn: sqlite3.Connection, sha: str) -> bool:
+    return conn.execute("SELECT 1 FROM processed_files WHERE sha256 = ?", (sha,)).fetchone() is not None
+
+
+def ingest_file(path: Path, meta: DocumentMeta, conn: sqlite3.Connection | None = None,
+                source_url: str | None = None) -> dict[str, int] | None:
+    """Ingest a single PDF unless an identical file (same SHA-256) was already ingested."""
+    conn = conn or connect()
+    if already_processed(conn, sha256_file(path)):
+        log.info("skip (already ingested): %s", path.name)
+        return None
+    return persist(conn, analyze(path, meta), source_url)
+
+
+# ---------------------------------------------------------------------------
+# Bulk
+# ---------------------------------------------------------------------------
+
+def _worker_init() -> None:
+    os.environ["OMP_THREAD_LIMIT"] = "1"
+    os.environ["BOC_OCR_WORKERS"] = "1"
+    get_settings.cache_clear()  # forked workers must re-read settings with 1 OCR thread each
+
+
+def pending_documents(conn: sqlite3.Connection) -> list[tuple[Path, DocumentMeta, str]]:
+    s = get_settings()
+    rows = conn.execute(
+        "SELECT r.url, r.local_file, r.meeting_date, r.doc_type, r.title, r.meeting_id, r.sha256 "
+        "FROM remote_documents r WHERE r.status = 'downloaded' "
+        "AND r.sha256 NOT IN (SELECT sha256 FROM processed_files)").fetchall()
+    out = []
+    for url, local, mdate, dtype, title, mid, sha in rows:
+        meta = DocumentMeta(source_file=local, meeting_date=_date(mdate), document_type=DocumentType(dtype),
+                            title=title or "", source_url=url, meeting_id=mid)
+        out.append((Path(s.pdf_dir) / local, meta, url))
+    out.sort(key=lambda x: (x[1].meeting_date or dt.date.min, TYPE_PRIORITY.get(x[1].document_type.value, 3)))
+    return out
+
+
+def ingest_all(workers: int = 3, limit: int | None = None, types: set[str] | None = None) -> dict[str, int]:
+    """Ingest every downloaded, not-yet-ingested document (optionally only some types).
+    Workers are recycled every 20 documents so long OCR runs keep a flat memory profile."""
+    conn = connect()
+    todo = [t for t in pending_documents(conn) if not types or t[1].document_type.value in types][: limit or None]
+    totals = {"documents": 0, "failed": 0}
+    log.warning("ingesting %d documents with %d workers", len(todo), workers)
+    with ProcessPoolExecutor(max_workers=workers, initializer=_worker_init, max_tasks_per_child=20) as pool:
+        futs = {pool.submit(analyze, p, m): (p, m, u) for p, m, u in todo}
+        for fut in as_completed(futs):
+            p, m, u = futs[fut]
+            try:
+                stats = persist(conn, fut.result(), u)
+                totals["documents"] += 1
+                for k, v in stats.items():
+                    totals[k] = totals.get(k, 0) + v
+            except Exception as e:
+                totals["failed"] += 1
+                conn.rollback()
+                conn.execute("CREATE TABLE IF NOT EXISTS ingest_failures (source_file TEXT PRIMARY KEY, error TEXT, at TEXT)")
+                conn.execute("INSERT OR REPLACE INTO ingest_failures VALUES (?,?,datetime('now'))", (m.source_file, str(e)[:500]))
+                conn.commit()
+                log.error("failed %s: %s", m.source_file, e)
+            if totals["documents"] % 25 == 0:
+                log.warning("progress %d/%d %s", totals["documents"], len(todo), totals)
+    if totals["documents"]:
+        # a newly posted file may repeat one already stored under another name
+        totals["dedupe_rows_removed"] = boc_dedupe.run(conn)["votes_rows_removed"]
+    return totals
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.WARNING, format="%(asctime)s %(levelname)s %(message)s")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("file", nargs="?", type=Path)
+    ap.add_argument("--all", action="store_true")
+    ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--limit", type=int)
+    ap.add_argument("--types", help="comma-separated document types to ingest (default: all)")
+    ap.add_argument("--rederive", action="store_true",
+                    help="recompute agenda items, citations and transcript votes from stored text (no OCR)")
+    ap.add_argument("--chunks", action="store_true", help="with --rederive, also rebuild search chunks")
+    ap.add_argument("--refresh-text", action="store_true",
+                    help="re-read text layers with the current extractor (no OCR); then run --rederive --chunks")
+    ap.add_argument("--repair-grid-names", action="store_true",
+                    help="re-attribute certified grid votes whose column header OCR is not a member's name")
+    ap.add_argument("--typed-minutes-only", action="store_true",
+                    help="with --refresh-text, only minutes stored as typed text")
+    ap.add_argument("--minutes-grids", action="store_true",
+                    help="read the certified vote grids filed with already-ingested minutes")
+    ap.add_argument("--date", type=dt.date.fromisoformat)
+    ap.add_argument("--type", default="other", choices=[t.value for t in DocumentType])
+    ap.add_argument("--title", default="")
+    args = ap.parse_args()
+    if args.repair_grid_names:
+        print(repair_grid_names())
+    elif args.refresh_text:
+        print(refresh_text(workers=args.workers, typed_minutes_only=args.typed_minutes_only))
+    elif args.minutes_grids:
+        print(minutes_grids(workers=args.workers))
+    elif args.rederive:
+        print(rederive(chunks=args.chunks))
+    elif args.all:
+        print(ingest_all(args.workers, args.limit, set(args.types.split(",")) if args.types else None))
+    elif args.file:
+        meta = DocumentMeta(source_file=args.file.name, meeting_date=args.date,
+                            document_type=DocumentType(args.type), title=args.title or args.file.stem)
+        print(ingest_file(args.file, meta))
+    else:
+        ap.print_help()

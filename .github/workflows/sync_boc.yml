@@ -1,0 +1,79 @@
+name: Weekly Nutley BoC sync
+
+on:
+  schedule:
+    # Wednesdays 11:17 UTC (6:17 a.m. EST / 7:17 a.m. EDT), the morning after Tuesday meetings.
+    - cron: "17 11 * * 3"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Re-scan every year and the 2008-2020 archive"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boc-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}   # optional; without it the agent runs in evidence mode
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: System packages (OCR + PDF rendering)
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr poppler-utils
+
+      - name: Python packages
+        run: pip install -r requirements.txt
+
+      # The knowledge base (SQLite + Chroma + lessons) persists between runs in the Actions cache.
+      # PDFs are not cached: every page's text is already stored in SQLite.
+      - name: Restore knowledge base
+        id: restore
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/boc.sqlite3
+            data/chroma
+            agent_lessons.json
+          key: boc-kb-${{ github.run_id }}
+          restore-keys: boc-kb-
+
+      - name: First run only - unpack the committed database snapshot
+        if: steps.restore.outputs.cache-matched-key == ''
+        run: |
+          mkdir -p data
+          cat seed/boc.sqlite3.xz.part-* | xz -d > data/boc.sqlite3
+          test "$(sha256sum < data/boc.sqlite3 | cut -d' ' -f1)" = "$(tail -1 seed/SHA256SUMS | cut -d' ' -f1)"
+
+      - name: Sync, ingest and evaluate
+        run: python sync_boc.py ${{ inputs.full && '--full' || '' }}
+
+      - name: Save knowledge base
+        if: always()   # ingestion is resumable, so partial progress is kept
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/boc.sqlite3
+            data/chroma
+            agent_lessons.json
+          key: boc-kb-${{ github.run_id }}
+
+      - name: Upload sync report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sync-report-${{ github.run_id }}
+          path: data/sync_reports/

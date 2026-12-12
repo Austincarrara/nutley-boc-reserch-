@@ -1,0 +1,17 @@
+[project]
+name = "nutley-boc-agent"
+version = "0.1.0"
+description = "Research agent for the Township of Nutley, NJ Board of Commissioners public records"
+requires-python = ">=3.11"
+dependencies = [
+  "langchain>=0.3", "langchain-core", "langchain-google-genai>=2", "langchain-chroma", "chromadb",
+  "pydantic>=2", "pydantic-settings", "pdfplumber", "pypdf", "pytesseract", "pdf2image",
+  "numpy", "requests", "beautifulsoup4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

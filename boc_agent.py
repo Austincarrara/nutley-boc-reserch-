@@ -1,0 +1,816 @@
+"""Question-answering agent over the Nutley Board of Commissioners records.
+
+Pipeline for each question:
+
+1. **Route** to ``SQL_VOTES`` (counts, tallies, who voted how), ``RAG_DOCS`` (text,
+   discussion, reasons, law) or ``BOTH``.
+2. **Gather evidence**: read-only SQL over the vote ledger and/or hybrid retrieval
+   (FTS5 + Chroma) over document chunks.
+3. **Draft** an answer in which every claim carries a citation (source_file, page_number,
+   verbatim quote) or the exact read-only SQL that supports it. Nothing else is allowed.
+4. **Verify** deterministically: every quote must appear verbatim on the cited page; every
+   SQL claim must re-run read-only and return rows.
+5. **Self-audit** (LLM): grade the draft against the evidence. On failure, save a reusable
+   lesson to ``agent_lessons.json`` and retry once with ``BOTH``.
+
+Without ``GOOGLE_API_KEY`` the agent runs in *evidence mode*: deterministic routing and SQL
+templates, and an answer made only of verbatim evidence (no generated prose).
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import difflib
+import functools
+import json
+import logging
+import re
+import time
+from pathlib import Path
+from typing import Any
+
+from pydantic import BaseModel, Field
+
+from boc_config import get_settings
+from boc_db import SCHEMA_FOR_PROMPT, ReadOnlyViolation, get_page_text, run_readonly_select
+from boc_models import (AgentResponse, AuditResult, Chunk, Citation, Claim, DraftAnswer, Route)
+from boc_pdf import normalize_for_match
+from boc_rag import hybrid_search
+
+log = logging.getLogger(__name__)
+
+# ---------------------------------------------------------------------------
+# Lessons (self-improvement memory)
+# ---------------------------------------------------------------------------
+
+
+def load_lessons(path: Path | None = None) -> list[dict[str, Any]]:
+    path = Path(path or get_settings().lessons_path)
+    if not path.exists():
+        return []
+    try:
+        return json.loads(path.read_text())
+    except json.JSONDecodeError:
+        log.warning("agent_lessons.json is not valid JSON; ignoring it")
+        return []
+
+
+def save_lesson(lesson: str, question: str, path: Path | None = None) -> bool:
+    """Append a concise reusable rule; near-duplicates only bump a counter. Returns True if new."""
+    lesson = re.sub(r"\s+", " ", lesson).strip()
+    if not lesson:
+        return False
+    path = Path(path or get_settings().lessons_path)
+    lessons = load_lessons(path)
+    for item in lessons:
+        if difflib.SequenceMatcher(None, item["lesson"].lower(), lesson.lower()).ratio() > 0.85:
+            item["count"] = item.get("count", 1) + 1
+            item["last_seen"] = dt.datetime.now().isoformat(timespec="seconds")
+            path.write_text(json.dumps(lessons, indent=2))
+            return False
+    lessons.append({"lesson": lesson, "count": 1, "source_question": question[:200],
+                    "created": dt.datetime.now().isoformat(timespec="seconds")})
+    path.write_text(json.dumps(lessons, indent=2))
+    return True
+
+
+def lessons_text(limit: int = 25) -> str:
+    items = sorted(load_lessons(), key=lambda x: -x.get("count", 1))[:limit]
+    return "\n".join(f"- {i['lesson']}" for i in items) or "- (none yet)"
+
+
+# ---------------------------------------------------------------------------
+# Routing
+# ---------------------------------------------------------------------------
+
+_VOTE_WORDS = re.compile(r"\b(vote[sd]?|voting|aye|ayes|nay|nays|no votes?|abstain\w*|absent|recus\w*|tally|tallies|"
+                         r"how many|count|unanimous\w*|roll[- ]call|dissent\w*|opposed)\b", re.I)
+_DOC_WORDS = re.compile(r"\b(why|what (?:does|did|is)|say|says|said|text|discuss\w*|reason|purpose|amend\w*|"
+                        r"contract|award\w*|law|statute|n\.?j\.?s\.?a|section|chapter|summar\w*|explain|describe|"
+                        r"public comment|hearing|introduc\w*|adopt\w*|when was)\b", re.I)
+
+
+class RouteDecision(BaseModel):
+    route: Route
+    reason: str = ""
+
+
+_MEMBER_WORDS = re.compile(r"\b(mayor|director|department|served|serv(?:e|es|ing)|terms?|joined|left the board|resign\w*|"
+                           r"elected|sworn|history|biograph\w*|background|who (?:is|was|were) (?:on|the))\b", re.I)
+
+
+# Money questions: answered from the payments ledger (bill lists), with the documents for context.
+_MONEY_WORDS = re.compile(r"\b(paid|pay(?:s|ing)?|payments?|bill\s*lists?|bills|vendors?|payees?|invoices?|spent|"
+                          r"spend\w*|how\s+much|purchase\s+orders?|p\.?o\.?\s*(?:no\.?|number|#)|payroll)\b", re.I)
+_PO_IN_Q = re.compile(r"\b(\d{2}-\d{5})\b")
+# Campaign finance: answered from an outside record the user supplied (boc_campaign.py), never from Township files.
+_CAMPAIGN_WORDS = re.compile(r"\bcampaign|\bELEC\b|contribut|\bdonors?\b|\bdonations?\b|fund-?rais|\braised?\b|"
+                             r"war\s*chest|election\s+(?:spending|expenses|finance)|\bexpenditures?\b", re.I)
+# First words that do not identify a vendor ('TOWNSHIP OF BLOOMFIELD', 'COUNTY OF ESSEX', 'US BANK ...').
+_GENERIC_VENDOR_WORDS = frozenset(
+    "TOWNSHIP COUNTY STATE TREASURER TREAS NEW JERSEY NORTH SOUTH EAST WEST THE BANK AMERICAN NATIONAL FIRST CITY "
+    "ESSEX NUTLEY INC LLC CORP COMPANY ASSOCIATES ASSOC SERVICES SERVICE GROUP PAYROLL AGENCY ACCOUNT SUPPLY SUPPLIES "
+    "MUNICIPAL PUBLIC DEPT DEPARTMENT OFFICE HOME MAJOR LEAGUE GENERAL UNITED STATES SCHOOL MONEY PETTY CASH CUSTODIAN "
+    "FUND TRUST HEALTH POLICE FIRE WATER SEWER COMM COMMISSION AUTHORITY UTILITY ENERGY ELECTRIC EQUIPMENT "
+    "BILL BILLS LIST LISTS ITEM ITEMS PAYMENT PAYMENTS PAID WHICH WHAT MUCH".split())   # words questions use
+
+
+@functools.lru_cache(maxsize=1)
+def _vendors() -> tuple[tuple[str, tuple[str, ...]], ...]:
+    try:
+        rows = run_readonly_select("SELECT vendor_key, MIN(vendor) AS vendor FROM payments GROUP BY vendor_key",
+                                   max_rows=1_000_000)   # every payee, not the answer-sized default
+    except Exception:  # no payments table yet
+        return ()
+    out = []
+    for r in rows:
+        toks = tuple(t for t in re.findall(r"[A-Z0-9]+", r["vendor"].upper())
+                     if len(t) >= 4 and t not in _GENERIC_VENDOR_WORDS)
+        out.append((r["vendor_key"], toks))
+    return tuple(out)
+
+
+def vendor_keys_in(question: str) -> list[str]:
+    """Vendors a question names: the whole name ('777 Nutley LLC' -> 777NUTLEYLLC), else the first distinctive
+    word of the vendor's name ('Inglesino' -> INGLESINO TAYLOR, INGLESINO,WEBSTER,WYCISKALA)."""
+    qkey = re.sub(r"[^A-Z0-9]", "", question.upper())
+    words = set(re.findall(r"[A-Z0-9]+", question.upper()))
+    whole = [k for k, _ in _vendors() if len(k) >= 6 and k in qkey]
+    if whole:
+        return whole[:40]
+    first = [k for k, toks in _vendors() if toks and toks[0] in words]
+    return first if len(first) <= 40 else []
+
+
+@functools.lru_cache(maxsize=1)
+def _givers() -> tuple[tuple[str, str, int], ...]:
+    """(key, name, is_individual) for every contributor and listed employer in the itemized ELEC data."""
+    try:
+        rows = run_readonly_select(
+            "SELECT contributor_key AS k, MIN(contributor) AS n, MAX(is_individual) AS i FROM campaign_contributions "
+            "WHERE contributor_key <> '' GROUP BY contributor_key UNION SELECT employer_key, MIN(employer), 0 "
+            "FROM campaign_contributions WHERE employer_key <> '' GROUP BY employer_key", max_rows=1_000_000)
+    except Exception:  # no contributions imported
+        return ()
+    return tuple((r["k"], r["n"], r["i"]) for r in rows)
+
+
+_GIVER_SKIP = {"NUTLEY", "TOWNSHIP", "COUNTY", "ESSEX", "COMMISSIONER", "COMMISSIONERS", "CAMPAIGN", "CAMPAIGNS",
+               "CONTRIBUTION", "CONTRIBUTIONS", "CONTRIBUTE", "CONTRIBUTED", "CONTRIBUTOR", "CONTRIBUTORS", "DONATED",
+               "DONORS", "DONATIONS", "GIVERS", "VENDOR", "VENDORS", "PAYEE", "PAYEES", "MONEY", "GIVEN", "ELECTION",
+               "MAYOR", "BOARD", "WHICH", "WHAT", "THEIR", "THERE", "ABOUT"}
+
+
+def giver_keys_in(question: str) -> list[str]:
+    """Contributors or employers a question names: the whole name ('Thomas Greco Publishing'), else a distinctive
+    word of an organisation's name ('Greco' -> THOMAS GRECO PUBLISHING INC). People are matched only by full name."""
+    qkey = re.sub(r"[^A-Z0-9]", "", question.upper())
+    whole = [k for k, _, _ in _givers() if len(k) >= 8 and k in qkey]
+    if whole:
+        return whole[:40]
+    words = {w for w in re.findall(r"[A-Z]{5,}", question.upper()) if w not in _GIVER_SKIP} - set(_known_commissioners())
+    hits = [k for k, n, ind in _givers() if not ind and words & set(re.findall(r"[A-Z]{5,}", n.upper()))]
+    return hits if len(hits) <= 40 else []
+
+
+def contribution_sql(q: str, names: list[str]) -> list[tuple[str, tuple]]:
+    """Itemized ELEC contributions (an outside record): per member, per named giver, and giver/payee name matches."""
+    out: list[tuple[str, tuple]] = []
+    prov = ("'ELEC itemized contributions supplied by the user (outside record, not a Township document)' "
+            "AS provenance")
+    if names:
+        ph = ",".join("?" * len(names))
+        out.append((f"SELECT member_key, election_year, COUNT(*) AS contributions, ROUND(SUM(amount),2) AS total, {prov} "
+                    f"FROM campaign_contributions WHERE member_key IN ({ph}) GROUP BY member_key, election_year "
+                    "ORDER BY member_key, election_year DESC", tuple(n.upper() for n in names)))
+        out.append((f"SELECT member_key, contributor, contributor_type, employer, COUNT(*) AS contributions, "
+                    "ROUND(SUM(amount),2) AS total, MIN(contribution_date) AS first, MAX(contribution_date) AS last, "
+                    f"source_file, GROUP_CONCAT(row_number) AS sheet_rows FROM campaign_contributions "
+                    f"WHERE member_key IN ({ph}) GROUP BY member_key, contributor_key ORDER BY total DESC LIMIT 40",
+                    tuple(n.upper() for n in names)))
+    keys = giver_keys_in(q)
+    if keys:
+        ph = ",".join("?" * len(keys))
+        out.append((f"SELECT contribution_date, contributor, employer, occupation, contributor_type, amount, recipient, "
+                    f"election_year, source_file, row_number AS sheet_row, {prov} FROM campaign_contributions "
+                    f"WHERE contributor_key IN ({ph}) OR employer_key IN ({ph}) ORDER BY contribution_date LIMIT 150",
+                    (*keys, *keys)))
+    if re.search(r"vendor|payee|paid|payments?|contracts?|contractor|bill", q, re.I):
+        who = " AND member_key IN (%s)" % ",".join("?" * len(names)) if names else ""
+        out.append(("SELECT match_basis, contributor_names, member_key, contributions, contributed, first_contribution, "
+                    "last_contribution, payee_names, payments, paid, first_payment, last_payment, resolutions, "
+                    "source_file, contribution_rows, 'same NAME only: identity not confirmed; legality not assessed' "
+                    f"AS caution FROM campaign_vendor_matches WHERE individual = 0{who} ORDER BY paid DESC LIMIT 60",
+                    tuple(n.upper() for n in names)))
+    return out
+
+
+def payment_sql(q: str, years: list[str]) -> list[tuple[str, tuple]]:
+    out: list[tuple[str, tuple]] = []
+    yf = (" AND substr(p.meeting_date,1,4) IN (%s)" % ",".join("?" * len(years))) if years else ""
+    keys = vendor_keys_in(q)
+    if keys:
+        ph = ",".join("?" * len(keys))
+        out.append(("SELECT p.vendor_key, MIN(p.vendor) AS vendor, COUNT(*) AS payments, ROUND(SUM(p.amount),2) AS total, "
+                    "MIN(p.meeting_date) AS first_list, MAX(p.meeting_date) AS last_list, "
+                    "SUM(b.status <> 'reconciled') AS lines_on_unreconciled_lists "
+                    f"FROM payments p JOIN bill_lists b USING (source_file) WHERE p.vendor_key IN ({ph}){yf} "
+                    "GROUP BY p.vendor_key ORDER BY total DESC", (*keys, *years)))
+        out.append(("SELECT p.meeting_date, p.po_number, p.vendor, p.amount, b.status AS list_status, p.source_file, "
+                    "p.page_number, p.raw_line FROM payments p JOIN bill_lists b USING (source_file) "
+                    f"WHERE p.vendor_key IN ({ph}){yf} ORDER BY p.meeting_date, p.page_number LIMIT 150", (*keys, *years)))
+    for po in _PO_IN_Q.findall(q):
+        out.append(("SELECT p.meeting_date, p.po_number, p.vendor, p.amount, b.status AS list_status, p.source_file, "
+                    "p.page_number, p.raw_line FROM payments p JOIN bill_lists b USING (source_file) "
+                    "WHERE p.po_number = ? ORDER BY p.meeting_date", (po,)))
+    if not keys and re.search(r"\b(top|largest|biggest|most|highest)\b", q, re.I):
+        out.append(("SELECT p.vendor_key, MIN(p.vendor) AS vendor, COUNT(*) AS payments, ROUND(SUM(p.amount),2) AS total "
+                    f"FROM payments p WHERE 1=1{yf} GROUP BY p.vendor_key ORDER BY total DESC LIMIT 25", tuple(years)))
+    days = _dates_in(q)
+    if days and re.search(r"\bbill|payroll", q, re.I):
+        out.append(("SELECT meeting_date, list_date, line_count, parsed_total, stated_total, status, regular_payroll, "
+                    "overtime_payroll, total_payroll, grand_total, source_file FROM bill_lists WHERE meeting_date IN (%s)"
+                    % ",".join("?" * len(days)), tuple(days)))
+    return out
+
+
+def heuristic_route(question: str) -> Route:
+    v, d = bool(_VOTE_WORDS.search(question)), bool(_DOC_WORDS.search(question))
+    if _CAMPAIGN_WORDS.search(question) or _MONEY_WORDS.search(question) or _PO_IN_Q.search(question):
+        return Route.BOTH
+    if _MEMBER_WORDS.search(question) or re.search(r"(?i)\b(?:resolution|res\.?|ordinance|ord\.?)\s*(?:no\.?|number|#)?\s*\d", question):
+        return Route.BOTH
+    if (v and d) or _CITE_IN_Q.search(question):  # a statute number: its text (docs) + history (SQL)
+        return Route.BOTH
+    if v:
+        return Route.SQL_VOTES
+    return Route.RAG_DOCS
+
+
+# ---------------------------------------------------------------------------
+# Evidence gathering
+# ---------------------------------------------------------------------------
+
+class SqlPlan(BaseModel):
+    queries: list[str] = Field(description="1-3 read-only SELECT statements")
+
+
+def _known_commissioners() -> list[str]:
+    try:
+        return [r["commissioner"] for r in run_readonly_select("SELECT DISTINCT commissioner FROM votes")]
+    except Exception:
+        return []
+
+
+_COMMON_CAPS = set("""what when where which who whom whose why how does did do is was were are the and for with that this
+from about into many much there their have has any all vote voted votes board commissioner commissioners township
+nutley meeting meetings record records tell show give list mayor deputy resolution resolutions ordinance ordinances
+january february march april may june july august september october november december monday tuesday wednesday
+thursday friday saturday sunday essex county jersey state public affairs safety works revenue finance parks
+property department director clerk minutes agenda agendas contract contracts""".split())
+
+
+_MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+           "november", "december"]
+
+
+def _dates_in(q: str) -> list[str]:
+    """ISO dates written in the question: 'May 19, 2020', '5/19/2020', '2020-05-19'."""
+    out = []
+    for mon, day, year in re.findall(r"\b(" + "|".join(_MONTHS) + r")\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})", q, re.I):
+        out.append(f"{year}-{_MONTHS.index(mon.lower()) + 1:02d}-{int(day):02d}")
+    for m_, d_, y_ in re.findall(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", q):
+        out.append(f"{y_}-{int(m_):02d}-{int(d_):02d}")
+    out += re.findall(r"\b(\d{4}-\d{2}-\d{2})\b", q)
+    return out
+
+
+def template_sql(question: str) -> list[tuple[str, tuple]]:
+    """Deterministic SQL for common vote questions (used without an LLM, and as a cross-check)."""
+    q = question
+    out: list[tuple[str, tuple]] = []
+    res = [f"RES {int(a)}-{b}" for a, b in re.findall(r"(?:resolution|res\.?)\s*(?:no\.?|number|#)?\s*(\d{1,3})-(\d{2})", q, re.I)]
+    ords = [f"ORD {n}" for n in re.findall(r"ordinance\s*(?:no\.?|number|#)?\s*(\d{3,5})", q, re.I)]
+    names = [n for n in _known_commissioners() if re.search(r"\b" + re.escape(n) + r"\b", q, re.I)]
+    value = None
+    for pat, val in ((r"\bnays?\b|\bno votes?\b|voted no|against|opposed", "NAY"), (r"abstain|recus", "ABSTAIN"),
+                     (r"absent", "ABSENT"), (r"\bayes?\b|voted yes|in favou?r", "AYE")):
+        if re.search(pat, q, re.I):
+            value = val
+            break
+    years = re.findall(r"\b(20[0-3]\d|19\d\d)\b", q)
+    cols = ("meeting_date, measure_id, action, commissioner, vote, measure_match, source_file, page_number, "
+            "substr(measure_summary,1,160) AS measure_summary")
+    for n in [o.split()[1] for o in ords]:
+        out.append(("SELECT ord_no, file_kind, introduced_by, introduced_on, public_hearing, adopted_on, published_final, "
+                    "substr(title,1,200) AS title, header_text, source_file, page_number FROM ordinance_headers "
+                    "WHERE ord_no = ? ORDER BY file_kind DESC, source_file", (n,)))
+        out.append((f"SELECT {cols} FROM votes WHERE measure_id = ? ORDER BY meeting_date, roll_call_seq, commissioner",
+                    (f"HEARING ORD {n}",)))
+    for mid in res + ords:
+        out.append(("SELECT meeting_date, measure_id, action, vote, COUNT(*) AS n, group_concat(commissioner, ', ') AS members "
+                    "FROM votes WHERE measure_id = ? GROUP BY meeting_date, action, vote ORDER BY meeting_date, vote", (mid,)))
+        out.append((f"SELECT {cols} FROM votes WHERE measure_id = ? ORDER BY meeting_date, roll_call_seq, commissioner", (mid,)))
+        out.append(("SELECT meeting_date, measure_id, commissioner, reason, raw_text, source_file, page_number "
+                    "FROM vote_exceptions WHERE measure_id = ?", (mid,)))
+        out.append(("SELECT meeting_date, measure_id, item_type, sponsor, description, source_file, page_number "
+                    "FROM agenda_items WHERE measure_id = ? ORDER BY meeting_date", (mid,)))
+    for t, c, n in _CITE_IN_Q.findall(q):  # a statute named by number: its text, history, and Board uses
+        sec = f"{t}:{c}-{n}"
+        out.append(("SELECT citation, heading, history_note, version FROM law_sections WHERE section = ?", (sec,)))
+        out.append(("SELECT text FROM law_history WHERE first_section = ?", (sec,)))
+        out.append(("SELECT meeting_date, measure_id, source_file, page_number, citation, substr(quote,1,200) AS quote "
+                    "FROM law_citations WHERE normalized = ? ORDER BY meeting_date LIMIT 50", (f"N.J.S.A. {sec}",)))
+    # a distinctive word ('Sirchie', 'Greco', 'LaRoche') names the measure when no number is given
+    terms = [w for w in re.findall(r"\b[A-Z][a-zA-Z]{3,}\b", q)
+             if w.upper() not in {n.upper() for n in names} and w.lower() not in _COMMON_CAPS][:2]
+    if terms and not (res or ords):
+        for t in terms:
+            w2, p2 = ["measure_summary LIKE ?"], [f"%{t}%"]
+            if names:
+                w2.append("commissioner IN (%s)" % ",".join("?" * len(names)))
+                p2 += [n.upper() for n in names]
+            out.append((f"SELECT {cols} FROM votes WHERE {' AND '.join(w2)} ORDER BY meeting_date, roll_call_seq LIMIT 60",
+                        tuple(p2)))
+    profile = not (res or ords) and (bool(_MEMBER_WORDS.search(q)) or bool(names and not value and not terms))
+    if profile:
+        # who held which office, and when; each row carries the appointing quote
+        where, params = [], []
+        if names:
+            where.append("member_key IN (%s)" % ",".join("?" * len(names)))
+            params += [n.upper() for n in names]
+        offices = [o for o in ("Public Affairs", "Revenue and Finance", "Public Safety", "Public Works",
+                               "Parks and Public Property") if re.search(o.replace(" and ", r"\s+(?:and|&)\s+"), q, re.I)]
+        if offices:
+            where.append("office IN (%s)" % ",".join("?" * len(offices)))
+            params += [f"Director of {o}" for o in offices]
+        elif re.search(r"\bmayor\b", q, re.I) and not re.search(r"\bdirector|department", q, re.I):
+            where.append("office = 'Mayor'")
+        days = _dates_in(q)
+        if days:
+            where.append("(" + " OR ".join(["(start_date <= ? AND (end_date IS NULL OR end_date > ?))"] * len(days)) + ")")
+            for d in days:
+                params += [d, d]
+        elif years:
+            where.append("start_date <= ? AND (end_date IS NULL OR end_date > ?)")
+            params += [f"{max(years)}-12-31", f"{min(years)}-01-01"]
+        w = (" WHERE " + " AND ".join(where)) if where else ""
+        out.append(("SELECT office, person, start_date, end_date, note, quote, source_file, page_number "
+                    f"FROM member_offices{w} ORDER BY start_date, office", tuple(params)))
+        out.append(("SELECT member_key, person, start_date, end_date, quote, source_file, page_number FROM member_terms"
+                    + (" WHERE member_key IN (%s)" % ",".join("?" * len(names)) if names else "")
+                    + " ORDER BY member_key, start_date", tuple(n.upper() for n in names)))
+        # service before the online records (2008), as said on the record
+        out.append(("SELECT member_key, person, said_on, speaker, quote, source_file, page_number FROM member_history"
+                    + (" WHERE member_key IN (%s)" % ",".join("?" * len(names)) if names else "")
+                    + " ORDER BY member_key, said_on", tuple(n.upper() for n in names)))
+    for n in names if profile else []:
+        # a member's whole voting record at a glance: how often each value, first and last vote, dissents
+        out.append(("SELECT commissioner, vote, COUNT(*) AS n, MIN(meeting_date) AS first_date, "
+                    "MAX(meeting_date) AS last_date FROM votes WHERE commissioner = ? GROUP BY vote", (n.upper(),)))
+        if not value:
+            out.append((f"SELECT {cols} FROM votes WHERE commissioner = ? AND vote IN ('NAY','ABSTAIN') "
+                        "ORDER BY meeting_date LIMIT 60", (n.upper(),)))
+    if not (res or ords) and (names or value) and not (profile and not value):
+        where, params = [], []
+        if names:
+            where.append("commissioner IN (%s)" % ",".join("?" * len(names)))
+            params += [n.upper() for n in names]
+        if value:
+            where.append("vote = ?")
+            params.append(value)
+        if years:
+            where.append("substr(meeting_date,1,4) IN (%s)" % ",".join("?" * len(years)))
+            params += years
+        w = " AND ".join(where)
+        out.append((f"SELECT commissioner, vote, COUNT(*) AS n FROM votes WHERE {w} GROUP BY commissioner, vote "
+                    "ORDER BY commissioner", tuple(params)))
+        out.append((f"SELECT {cols} FROM votes WHERE {w} ORDER BY meeting_date LIMIT 100", tuple(params)))
+    if _MONEY_WORDS.search(q) or _PO_IN_Q.search(q):
+        out += payment_sql(q, years)
+    if _CAMPAIGN_WORDS.search(q):
+        out += contribution_sql(q, names)
+        who = " WHERE member_key IN (%s)" % ",".join("?" * len(names)) if names else ""
+        out.append(("SELECT person, election, jurisdiction, office, party, elec_eid, total_contributions, "
+                    "total_expenses, filings, first_filing, last_filing, source_file, page_number, quote, "
+                    "'outside record supplied by the user; not a Township document and not verified against ELEC' "
+                    f"AS provenance FROM campaign_finance{who} ORDER BY member_key, election_year DESC, election",
+                    tuple(n.upper() for n in names)))
+    if names and re.search(r"abstain|abstention|recus|exception|bill\s*list|\bbills?\b|\bitems?\b", q, re.I):
+        # 'Aye, with the exception of Item Number 25-00890, which I abstain on.' -- the AYE is in votes; the
+        # abstention on part of the measure is kept word for word in vote_exceptions
+        out.append(("SELECT meeting_date, measure_id, commissioner, raw_text, source_file, page_number "
+                    "FROM vote_exceptions WHERE reason = 'partial_abstention' AND commissioner IN (%s) "
+                    "ORDER BY meeting_date" % ",".join("?" * len(names)), tuple(n.upper() for n in names)))
+        # ... and the item itself: the P.O. number the member named, looked up on that meeting's bill list
+        out.append(("SELECT e.meeting_date, e.commissioner, p.po_number, p.vendor, p.amount, e.raw_text, "
+                    "e.source_file AS minutes_file, e.page_number AS minutes_page, p.source_file AS bill_list_file, "
+                    "p.page_number AS bill_list_page FROM vote_exceptions e JOIN payments p "
+                    "ON p.meeting_date = e.meeting_date AND p.po_number IS NOT NULL AND instr(e.raw_text, p.po_number) > 0 "
+                    "WHERE e.reason = 'partial_abstention' AND e.commissioner IN (%s) ORDER BY e.meeting_date"
+                    % ",".join("?" * len(names)), tuple(n.upper() for n in names)))
+    return out
+
+
+def run_sql(queries: list[tuple[str, tuple]]) -> list[dict[str, Any]]:
+    results = []
+    for sql, params in queries:
+        try:
+            rows = run_readonly_select(sql, params)
+            results.append({"sql": sql, "params": list(params), "rows": rows, "error": None})
+        except (ReadOnlyViolation, Exception) as e:  # bad LLM SQL is reported, never executed unsafely
+            results.append({"sql": sql, "params": list(params), "rows": [], "error": str(e)[:300]})
+    return results
+
+
+# Questions about what the law requires/permits also retrieve official statute text.
+_LEGAL = re.compile(
+    r"\b(laws?|statut\w*|legal\w*|N\.?\s?J\.?\s?S\.?\s?A|constitution\w*|requir\w*|allow\w*|permit\w*|"
+    r"authori[sz]\w*|prohibit\w*|open public meetings|OPMA|sunshine|OPRA|public records|pay[- ]to[- ]play|"
+    r"ethics|conflicts? of interest|recus\w*|bid(?:s|ding)?|procure\w*|quorum|recall|referendum|initiative|"
+    r"commission form|walsh act|executive session|closed session|second reading|public hearing|budget law|"
+    r"bond law|redevelopment|land use|abatement|PILOT|tax exemption|fair and open|non-fair)\b", re.I)
+_CITE_IN_Q = re.compile(r"\b(\d{1,2}[A-Z]{0,2}):(\d+[A-Z]{0,3})-(\d+(?:\.\d+)*[a-z]?)\b")
+_TIER = {"cited": 0, "core": 1, "chapter_cited": 2, "general": 3}
+
+
+def _doc(c: Chunk) -> dict[str, Any]:
+    return {"source_file": c.source_file, "page_number": c.page_number, "page_end": c.page_end,
+            "meeting_date": c.meeting_date, "document_type": c.document_type, "measure_id": c.measure_id,
+            "section": c.section, "text": c.text}
+
+
+def _law_chunks_for(citations: list[str], per_section: int = 2) -> list[Chunk]:
+    out: list[Chunk] = []
+    for cit in citations:
+        try:
+            rows = run_readonly_select(
+                "SELECT chunk_id, source_file, page_number, page_end, text, section FROM chunks "
+                "WHERE source_file = ? AND document_type = 'law' ORDER BY chunk_id LIMIT ?", (cit, per_section))
+        except Exception:
+            continue
+        out += [Chunk(chunk_id=r["chunk_id"], text=r["text"], source_file=r["source_file"], page_number=1,
+                      page_end=1, meeting_date="", document_type="law", section=r["section"] or "",
+                      measure_id="") for r in rows]
+    return out
+
+
+def _tiers(citations: list[str]) -> dict[str, int]:
+    if not citations:
+        return {}
+    try:
+        rows = run_readonly_select("SELECT citation, relevance FROM law_sections WHERE citation IN (%s)"
+                                   % ",".join("?" * len(citations)), tuple(citations))
+    except Exception:
+        return {}
+    return {r["citation"]: _TIER.get(r["relevance"], 3) for r in rows}
+
+
+def gather_docs(question: str, k: int | None = None) -> list[dict[str, Any]]:
+    """Board records first; official law text when the question is legal or names a statute.
+
+    Law is found three ways: (1) a section number in the question is looked up exactly;
+    (2) for legal questions, a law-only search ranked by relevance tier (sections the Board's
+    own documents cite come first); (3) statutes cited on the pages of the retrieved Board
+    records are attached, so "under what authority" is answered from the record itself."""
+    k = k or get_settings().rag_top_k
+    campaign = bool(_CAMPAIGN_WORDS.search(question))
+    # an outside record (the user's ELEC compilation) is searched only for campaign questions, and kept apart
+    board = hybrid_search(question, k=k, exclude_types=("law", "outside_record"))
+    if campaign:
+        board = hybrid_search(question, k=4, where={"document_type": "outside_record"}) + board
+    law: list[Chunk] = []
+    named = [f"N.J.S.A. {t}:{c}-{n}" for t, c, n in _CITE_IN_Q.findall(question)]
+    exact = _law_chunks_for(named)
+    law += exact
+    exact_ids = {c.chunk_id for c in exact}
+    if _LEGAL.search(question) or named:
+        hits = hybrid_search(question, k=12, where={"document_type": "law"})
+        tier = _tiers([c.source_file for c in hits])
+        hits.sort(key=lambda c: tier.get(c.source_file, 3))  # stable: keeps search order within a tier
+        law += hits[:4]
+        cited: list[str] = []
+        for c in board[:5]:
+            try:
+                rows = run_readonly_select(
+                    "SELECT DISTINCT normalized FROM law_citations WHERE source_file = ? AND page_number BETWEEN ? AND ? "
+                    "AND normalized LIKE 'N.J.S.A. %'", (c.source_file, c.page_number, c.page_end))
+            except Exception:
+                rows = []
+            cited += [r["normalized"] for r in rows if r["normalized"] not in cited]
+        law += _law_chunks_for(cited[:3], per_section=1)
+    seen: set[str] = set()
+    out: list[dict[str, Any]] = []
+    for c in board + law:
+        key = c.chunk_id or f"{c.source_file}:{c.page_number}:{hash(c.text)}"
+        if key in seen:
+            continue
+        seen.add(key)
+        d = _doc(c)
+        d["id"] = f"E{len(out) + 1}"
+        d["exact"] = c.chunk_id in exact_ids  # the question named this section by number
+        out.append(d)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Deterministic verification
+# ---------------------------------------------------------------------------
+
+def verify_citation(c: Citation) -> tuple[bool, str, Citation]:
+    """Quote must appear verbatim (whitespace/quote-mark normalised) on the cited page.
+    If it is on a neighbouring page of the same file, the page number is corrected."""
+    q = normalize_for_match(c.quote)
+    if len(q) < 8:
+        return False, f"quote too short to verify: {c.quote!r}", c
+    page = get_page_text(c.source_file, c.page_number)
+    if page is not None and q in normalize_for_match(page):
+        return True, "", c
+    for delta in (-1, 1, -2, 2):
+        other = get_page_text(c.source_file, c.page_number + delta)
+        if other is not None and q in normalize_for_match(other):
+            fixed = Citation(source_file=c.source_file, page_number=c.page_number + delta, quote=c.quote)
+            return True, f"page corrected {c.page_number}->{fixed.page_number}", fixed
+    if page is None:
+        return False, f"no such page: {c.source_file} p.{c.page_number}", c
+    return False, f"quote not found verbatim on {c.source_file} p.{c.page_number}: {c.quote[:80]!r}", c
+
+
+def verify_claims(claims: list[Claim]) -> tuple[list[Claim], list[str]]:
+    failures: list[str] = []
+    out: list[Claim] = []
+    for cl in claims:
+        cites = []
+        for c in cl.citations:
+            ok, msg, fixed = verify_citation(c)
+            if ok:
+                cites.append(fixed)
+            else:
+                failures.append(msg)
+        sql_ok = False
+        if cl.sql_evidence:
+            try:
+                sql_ok = bool(run_readonly_select(cl.sql_evidence))
+                if not sql_ok:
+                    failures.append(f"SQL evidence returned no rows: {cl.sql_evidence[:120]}")
+            except Exception as e:
+                failures.append(f"SQL evidence invalid: {e}")
+        if not cites and not sql_ok:
+            failures.append(f"claim has no verified evidence: {cl.statement[:100]!r}")
+        out.append(Claim(statement=cl.statement, citations=cites, sql_evidence=cl.sql_evidence if sql_ok else None))
+    return out, failures
+
+
+# ---------------------------------------------------------------------------
+# LLM (Gemini via LangChain)
+# ---------------------------------------------------------------------------
+
+SYSTEM_RULES = """You answer questions about the Township of Nutley, NJ Board of Commissioners using ONLY the
+evidence provided (document excerpts and read-only SQL results from the official records).
+Rules:
+- Every factual claim must cite either (a) source_file + page_number + a quote copied EXACTLY,
+  character for character, from that page of the excerpt (pages are marked [[p.N]]), or
+  (b) sql_evidence: the exact SQL text that produced the supporting rows.
+- Never guess dates, ordinance or resolution numbers, names, amounts or vote totals.
+- If the evidence does not answer the question, set insufficient_evidence=true and say what is missing.
+- Votes: AYE/NAY/ABSTAIN/ABSENT only. Rows from vote_exceptions are NOT votes; mention them as
+  unclear or missing records. measure_match='certified_record' is the official signed record.
+- Resolution numbers can repeat across dates; always state the meeting date with a measure.
+- Report what the records say; do not speculate about motives or wrongdoing. For questions about
+  motives, incentives or "what is going on behind the scenes", answer only with documented facts: who
+  sponsored, moved and voted for what; contracts, amounts and vendors named in resolutions; recusals and
+  abstentions; and statements made on the record, quoted and attributed to the speaker (a statement is
+  evidence that it was said, not that it is true). Label any pattern you point out as a pattern in the
+  records, not as a finding of intent.
+- A vote's meeting_date is the day it was cast: a continued meeting is its own date even when its
+  transcript is filed with the earlier meeting. Say when a measure was voted on more than once.
+- Explain WHY a vote happened (or failed) only from the record: the discussion before the roll call,
+  the measure's own WHEREAS clauses, and the statute it cites. Quote them.
+- Offices and membership come from member_offices / member_terms (each row quotes the appointing
+  record). Ordinance dates come from ordinance_headers (an 'intro' copy shows only SCHEDULED dates).
+- If the minutes of a meeting are not online, say so rather than inferring what happened there.
+- Law excerpts (document_type 'law', source_file like 'N.J.S.A. 10:4-12' or 'N.J. Const. ...') are the
+  official text as of the version stated in law_sources. Quote them exactly. You may set what a statute
+  says beside what the records show, but never conclude that anyone broke the law: that is for a court
+  or the agency that enforces it. If the records do not show whether a requirement was met, say so.
+Lessons learned from earlier mistakes:
+{lessons}"""
+
+
+def _llm():
+    s = get_settings()
+    from langchain_google_genai import ChatGoogleGenerativeAI
+    return ChatGoogleGenerativeAI(model=s.chat_model, temperature=0)
+
+
+_last_call = 0.0
+
+
+def _throttle() -> None:
+    global _last_call
+    wait = 60.0 / get_settings().gemini_rpm - (time.time() - _last_call)
+    if wait > 0:
+        time.sleep(wait)
+    _last_call = time.time()
+
+
+def _structured(model_cls, system: str, user: str):
+    _throttle()
+    return _llm().with_structured_output(model_cls).invoke([("system", system), ("human", user)])
+
+
+def llm_route(question: str) -> Route:
+    prompt = ("Classify the question. SQL_VOTES = counts/tallies/how members voted; RAG_DOCS = content of "
+              "ordinances, resolutions, agendas, minutes, discussion, reasons, law; BOTH = needs both.\n"
+              f"Lessons:\n{lessons_text()}\n\nQuestion: {question}")
+    try:
+        return _structured(RouteDecision, "You are a router.", prompt).route
+    except Exception as e:
+        log.warning("LLM routing failed (%s); using heuristic", e)
+        return heuristic_route(question)
+
+
+def llm_sql(question: str) -> list[tuple[str, tuple]]:
+    prompt = (f"Schema:\n{SCHEMA_FOR_PROMPT}\n\nWrite 1-3 SQLite SELECT statements that retrieve the rows needed to "
+              "answer the question. Always include source_file and page_number columns when selecting rows. "
+              "Use LIKE with % for text in measure_summary/description. Dates are 'YYYY-MM-DD' text.\n"
+              f"Lessons:\n{lessons_text()}\n\nQuestion: {question}")
+    try:
+        plan = _structured(SqlPlan, "You write read-only SQLite queries.", prompt)
+        return [(q, ()) for q in plan.queries[:3]]
+    except Exception as e:
+        log.warning("LLM SQL failed (%s)", e)
+        return []
+
+
+def _evidence_block(docs: list[dict], sql: list[dict]) -> str:
+    parts = []
+    for d in docs:
+        parts.append(f"[{d['id']}] source_file={d['source_file']} pages={d['page_number']}-{d['page_end']} "
+                     f"date={d['meeting_date']} type={d['document_type']} measure={d['measure_id']}\n{d['text']}")
+    for r in sql:
+        rows = json.dumps(r["rows"][:60], default=str)
+        parts.append(f"[SQL] {r['sql']} params={r['params']}\nerror={r['error']}\nrows={rows}")
+    return "\n\n".join(parts) or "(no evidence found)"
+
+
+def llm_answer(question: str, docs: list[dict], sql: list[dict], extra: str = "") -> DraftAnswer:
+    system = SYSTEM_RULES.format(lessons=lessons_text())
+    user = f"Question: {question}\n\nEvidence:\n{_evidence_block(docs, sql)}\n{extra}"
+    return _structured(DraftAnswer, system, user)
+
+
+def llm_audit(question: str, draft: DraftAnswer, docs: list[dict], sql: list[dict], failures: list[str]) -> AuditResult:
+    system = ("You are a strict auditor. Grade the draft answer against the evidence. Fail it if any claim is not "
+              "directly supported, any number/date/name is not in the evidence, it misses an obvious relevant item "
+              "in the evidence, or it refuses although the evidence answers the question. If it fails, write ONE "
+              "concise, reusable rule (not specific to this question's facts) that would prevent the failure.")
+    user = (f"Question: {question}\n\nDraft:\n{draft.model_dump_json(indent=1)}\n\n"
+            f"Deterministic verification failures: {failures or 'none'}\n\nEvidence:\n{_evidence_block(docs, sql)}")
+    try:
+        return _structured(AuditResult, system, user)
+    except Exception as e:
+        log.warning("audit failed to run: %s", e)
+        return AuditResult(passed=not failures, problems=failures)
+
+
+# ---------------------------------------------------------------------------
+# Evidence mode (no LLM): verbatim evidence only
+# ---------------------------------------------------------------------------
+
+def _quote_from(text: str, question: str, width: int = 260) -> tuple[int, str]:
+    """Pick the page and the most relevant verbatim sentence span of a chunk."""
+    terms = [t.lower() for t in re.findall(r"[A-Za-z0-9][A-Za-z0-9'-]{3,}", question)]
+    best_page, best, best_score = None, "", -1
+    page = None
+    for part in re.split(r"(\[\[p\.\d+\]\])", text):
+        m = re.fullmatch(r"\[\[p\.(\d+)\]\]", part)
+        if m:
+            page = int(m.group(1))
+            continue
+        for sent in re.split(r"(?<=[.;:?!])\s+", part):
+            s = sent.strip()
+            if len(s) < 20:
+                continue
+            score = sum(s.lower().count(t) for t in terms)
+            if score > best_score:
+                best_page, best, best_score = page, s[:width], score
+    return best_page or 1, best
+
+
+_Q_STOP = set("""what when where which who whom whose why how does did do is was were are the and for with that this
+from about into many much there their have has any all vote voted votes board commissioner commissioners township
+nutley meeting meetings record records tell show give list""".split())
+
+
+def _relevant(text: str, question: str) -> bool:
+    """Evidence mode keeps a passage only if it contains most of the question's content words,
+    so an off-topic question is refused rather than answered with loosely related text."""
+    terms = {t.lower() for t in re.findall(r"[A-Za-z0-9][A-Za-z0-9'-]{2,}", question)} - _Q_STOP
+    if not terms:
+        return True
+    low = text.lower()
+    hit = sum(1 for t in terms if t in low)
+    return hit / len(terms) >= 0.6
+
+
+def evidence_mode_answer(question: str, docs: list[dict], sql: list[dict]) -> DraftAnswer:
+    claims: list[Claim] = []
+    lines: list[str] = []
+    docs = [d for d in docs if d.get("exact") or _relevant(d["text"], question)]
+    for r in sql:
+        if r["rows"]:
+            lines.append(f"Query `{r['sql']}` with {r['params']} returned {len(r['rows'])} row(s).")
+            # Inline params so the evidence SQL is re-runnable by the verifier.
+            inlined = r["sql"]
+            for p in r["params"]:
+                inlined = inlined.replace("?", "'" + str(p).replace("'", "''") + "'", 1)
+            claims.append(Claim(statement=f"{len(r['rows'])} row(s): " + json.dumps(r["rows"][:30], default=str)[:4000],
+                                sql_evidence=inlined))
+    for d in docs[:5]:
+        page, quote = _quote_from(d["text"], question)
+        if quote:
+            claims.append(Claim(statement=f"{d['document_type']} {d['meeting_date']} {d['measure_id']}".strip(),
+                                citations=[Citation(source_file=d["source_file"], page_number=page, quote=quote)]))
+    if not claims:
+        return DraftAnswer(answer="The records I have do not contain information that answers this question.",
+                           insufficient_evidence=True)
+    head = ("EVIDENCE MODE (no GOOGLE_API_KEY): showing verbatim records only, without a written summary.\n"
+            + "\n".join(lines))
+    return DraftAnswer(answer=head, claims=claims, insufficient_evidence=False)
+
+
+# ---------------------------------------------------------------------------
+# Orchestration
+# ---------------------------------------------------------------------------
+
+def answer(question: str, force_route: Route | None = None) -> AgentResponse:
+    s = get_settings()
+    use_llm = bool(s.google_api_key)
+    route = force_route or (llm_route(question) if use_llm else heuristic_route(question))
+    attempts, extra = 0, ""
+    while True:
+        attempts += 1
+        sql_results: list[dict] = []
+        docs: list[dict] = []
+        if route in (Route.SQL_VOTES, Route.BOTH):
+            queries = template_sql(question) + (llm_sql(question) if use_llm else [])
+            sql_results = run_sql(queries)
+        if route in (Route.RAG_DOCS, Route.BOTH):
+            docs = gather_docs(question)
+        if use_llm:
+            try:
+                draft = llm_answer(question, docs, sql_results, extra)
+            except Exception as e:
+                log.warning("LLM answer failed (%s); falling back to evidence mode", e)
+                draft = evidence_mode_answer(question, docs, sql_results)
+        else:
+            draft = evidence_mode_answer(question, docs, sql_results)
+
+        claims, failures = verify_claims(draft.claims)
+        if draft.insufficient_evidence and not claims:
+            failures = []  # a refusal makes no claims to verify
+        audit = (llm_audit(question, draft, docs, sql_results, failures) if use_llm
+                 else AuditResult(passed=not failures, problems=failures))
+        ok = audit.passed and not failures
+        if not ok:
+            lesson = audit.lesson or (
+                "Copy quotes character-for-character from a single [[p.N]] page section and cite that page."
+                if any("quote" in f for f in failures) else None)
+            if lesson:
+                save_lesson(lesson, question)
+        # "Misses context": a refusal from one tool is retried once with BOTH before it stands.
+        if ok and draft.insufficient_evidence and route != Route.BOTH and attempts <= s.max_retries:
+            route, extra = Route.BOTH, ""
+            continue
+        if ok or attempts > s.max_retries:
+            final_claims = claims if not failures else [c for c in claims if c.citations or c.sql_evidence]
+            return AgentResponse(question=question, route=route, answer=draft.answer, claims=final_claims,
+                                 insufficient_evidence=draft.insufficient_evidence,
+                                 sql_queries=[r["sql"] for r in sql_results], citation_failures=failures,
+                                 audit=audit, attempts=attempts)
+        route = Route.BOTH
+        extra = ("\nYour previous draft failed verification:\n- " + "\n- ".join(failures + audit.problems)
+                 + "\nFix these. Quote exactly from the evidence, or set insufficient_evidence=true.")
+
+
+def format_response(r: AgentResponse) -> str:
+    out = [r.answer, ""]
+    for i, c in enumerate(r.claims, 1):
+        out.append(f"{i}. {c.statement}")
+        for ct in c.citations:
+            out.append(f'   - {ct.source_file}, p.{ct.page_number}: "{ct.quote}"')
+        if c.sql_evidence:
+            out.append(f"   - SQL: {c.sql_evidence}")
+    if r.citation_failures:
+        out.append("\nUnverified items removed: " + "; ".join(r.citation_failures[:5]))
+    out.append(f"\n[route={r.route.value} attempts={r.attempts} audit={'pass' if r.audit and r.audit.passed else 'fail'}]")
+    return "\n".join(out)
+
+
+if __name__ == "__main__":
+    import sys
+
+    logging.basicConfig(level=logging.WARNING)
+    q = " ".join(sys.argv[1:]) or input("Question: ")
+    print(format_response(answer(q)))

@@ -1,0 +1,374 @@
+"""SQLite schema, write helpers for ingestion, and a hardened read-only query path.
+
+The agent only ever touches the database through :func:`run_readonly_select`,
+which enforces SELECT-only access in three independent layers:
+
+1. a static check (single statement, must start with SELECT or WITH),
+2. a read-only connection (``mode=ro`` URI plus ``PRAGMA query_only``),
+3. an SQLite authorizer callback that denies every action except reads.
+"""
+
+from __future__ import annotations
+
+import re
+import sqlite3
+from contextlib import contextmanager
+from pathlib import Path
+from typing import Any, Iterator
+
+from boc_config import get_settings
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS processed_files (
+    sha256        TEXT PRIMARY KEY,
+    source_file   TEXT NOT NULL,
+    source_url    TEXT,
+    meeting_date  TEXT,            -- ISO yyyy-mm-dd
+    document_type TEXT NOT NULL,
+    title         TEXT,
+    page_count    INTEGER NOT NULL,
+    ocr_pages     INTEGER NOT NULL DEFAULT 0,
+    ingested_at   TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS ix_processed_source ON processed_files(source_file);
+
+-- Cleaned text of every page; used to verify that quoted citations are verbatim.
+CREATE TABLE IF NOT EXISTS pages (
+    source_file  TEXT NOT NULL,
+    page_number  INTEGER NOT NULL,
+    text         TEXT NOT NULL,
+    ocr          INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (source_file, page_number)
+);
+
+CREATE TABLE IF NOT EXISTS votes (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    source_file     TEXT NOT NULL,
+    page_number     INTEGER NOT NULL,
+    meeting_date    TEXT,
+    measure_id      TEXT NOT NULL,
+    measure_summary TEXT NOT NULL,
+    commissioner    TEXT NOT NULL,
+    vote            TEXT NOT NULL CHECK (vote IN ('AYE','NAY','ABSTAIN','ABSENT')),
+    action          TEXT NOT NULL DEFAULT '',   -- introduction | adoption | approval | ''
+    roll_call_seq   INTEGER NOT NULL,
+    measure_match   TEXT NOT NULL DEFAULT '',
+    vote_basis      TEXT NOT NULL DEFAULT '',   -- certified_grid | transcript | minutes_summary
+    UNIQUE (source_file, roll_call_seq, measure_id, commissioner)
+);
+CREATE INDEX IF NOT EXISTS ix_votes_measure ON votes(measure_id);
+CREATE INDEX IF NOT EXISTS ix_votes_date ON votes(meeting_date);
+CREATE INDEX IF NOT EXISTS ix_votes_commissioner ON votes(commissioner);
+
+-- Roll-call responses that could not be normalized, and conflicts between sources.
+-- Nothing here is ever guessed into the votes table.
+CREATE TABLE IF NOT EXISTS vote_exceptions (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    source_file   TEXT NOT NULL,
+    page_number   INTEGER NOT NULL,
+    meeting_date  TEXT,
+    measure_id    TEXT,
+    commissioner  TEXT,
+    raw_text      TEXT NOT NULL,
+    reason        TEXT NOT NULL,     -- see SCHEMA_FOR_PROMPT for the full list of reasons
+    basis         TEXT NOT NULL DEFAULT ''   -- certified_grid | minutes: which reader raised it
+);
+CREATE INDEX IF NOT EXISTS ix_vote_exc_date ON vote_exceptions(meeting_date);
+
+-- Items listed on agendas (resolutions and ordinances), used to identify measures.
+CREATE TABLE IF NOT EXISTS agenda_items (
+    source_file  TEXT NOT NULL,
+    page_number  INTEGER NOT NULL,
+    meeting_date TEXT,
+    measure_id   TEXT NOT NULL,     -- e.g. 'RES 275-26' or 'ORD 3626'
+    item_type    TEXT NOT NULL,     -- resolution | ordinance_intro | ordinance_adopt
+    sponsor      TEXT,
+    description  TEXT NOT NULL,
+    PRIMARY KEY (source_file, measure_id, item_type)
+);
+
+-- a posted file whose text repeats another posted file (see boc_dedupe.py); counted and searched once
+CREATE TABLE IF NOT EXISTS document_copies (
+    source_file TEXT PRIMARY KEY,
+    same_as     TEXT NOT NULL,
+    similarity  REAL NOT NULL,
+    rule        TEXT NOT NULL
+);
+"""
+
+# Schema text given to the LLM when it writes SQL.
+SCHEMA_FOR_PROMPT = """
+votes(source_file TEXT, page_number INT, meeting_date TEXT 'YYYY-MM-DD', measure_id TEXT,
+      measure_summary TEXT, commissioner TEXT, vote TEXT, action TEXT, roll_call_seq INT,
+      measure_match TEXT, vote_basis TEXT)
+  -- one row per commissioner per roll call. vote is exactly one of 'AYE','NAY','ABSTAIN','ABSENT'.
+  -- commissioner is the UPPERCASE surname: 'EVANS','TUCCI','SCARPELLI','PETRACCO','KELLY','ROGERS',
+  --   'COCCHIOLA','ORECHIO'. 'SCARPELLI' is Peter C. Scarpelli before 2008-05-20 and Joseph P. Scarpelli
+  --   from 2008-05-20 (see member_terms).
+  -- meeting_date is the day the vote was CAST. Court-reporter files bundle continued sittings (e.g. the
+  --   2018-12-18 file also holds the 2018-12-20 continued meeting); each vote carries its own sitting's date.
+  -- vote_basis (strongest first): 'certified_grid' (X marked on the clerk-certified Record of Vote),
+  --   'transcript' (the member's own spoken response in the court-reporter transcript), or
+  --   'minutes_summary' (typed minutes 2008-2012: e.g. 'All ayes on a roll call vote. Commissioner Evans
+  --   "NAY"'; AYE is derived from 'All ayes' + the attendance roll call).
+  -- action: 'introduction' (ordinance first reading), 'adoption' (ordinance final passage, or a resolution
+  --   adopted), 'approval' (minutes, bills, etc.), 'tabled', or ''.
+  -- measure_id formats: 'RES 275-26' (resolution number-yy; letters allowed: 'RES 91A-08'), 'ORD 3626'
+  --   (ordinance), 'HEARING ORD 3626' (motion to open/close the public hearing on that ordinance; NOT a vote
+  --   on the ordinance itself), 'AMEND ORD 3414' (motion to amend the ordinance before the final vote),
+  --   'READING ORD 3626' (motion on reading by title), 'BUDGET HEARING', 'MINUTES', 'BILLS',
+  --   'COMMUNICATIONS', 'REPORTS', 'ADJOURN', 'EXEC SESSION', 'PUBLIC COMMENT', 'OTHER', or
+  --   'UNIDENTIFIED <date>#<seq>' when the measure could not be identified with certainty
+  --   (measure_summary then quotes what was read before the vote).
+  -- measure_match: 'certified_record' (number printed on the certified form; authoritative), 'spoken'
+  --   (number read aloud), 'spoken_not_on_agenda', 'agenda_match' (matched to the agenda text),
+  --   'minutes_record' (number printed in typed minutes), 'procedural', or 'unidentified'.
+  -- Each roll call is recorded once: a transcript roll call is not stored when a certified record exists
+  --   for the same meeting_date + measure_id (a disagreement is logged as a source_conflict exception).
+  -- A resolution number can be printed on two different measures (e.g. 'RES 264-12' on Oct 2 and Nov 8,
+  --   2012): always group by (meeting_date, measure_id), never by measure_id alone.
+vote_exceptions(source_file TEXT, page_number INT, meeting_date TEXT, measure_id TEXT,
+      commissioner TEXT, raw_text TEXT, reason TEXT, basis TEXT 'certified_grid'|'minutes')
+  -- what could NOT be normalized into votes, and conflicts between sources. Never counted in votes.
+  --   Use it to say a vote is uncertain or unrecorded instead of guessing.
+  -- reason: 'unrecognized_response', 'no_response', 'speaker_mismatch' (reply labeled with a different
+  --   member than the one called), 'not_recorded' (member present but no response captured),
+  --   'partial_abstention' (the member voted AYE/NAY on the measure, which IS in votes, but abstained on
+  --   part of it; raw_text is the member's words, e.g. 'Aye, with the exception of Item Number 25-00890,
+  --   which I abstain on.' -- for bill lists, item numbers are bill-list PO numbers),
+  --   'source_conflict' (transcript vs certified grid disagree; raw_text shows both), 'grid_unreadable',
+  --   'grid_blank' (certified form posted with no marks), 'grid_unassigned' (grid whose number could not be
+  --   read), 'grid_number_unconfirmed', 'grid_column_ambiguous', 'grid_column_blank',
+  --   'grid_column_unidentified', 'grid_conflict' (two copies of a form disagree),
+  --   'duplicate_measure_number' (same number used at two meetings), 'number_conflict',
+  --   'certification_date_conflict' (certification line names a date that is not a meeting),
+  --   'summary_unattributed' (typed minutes give an outcome without saying who voted how),
+  --   'attendance_uncertain', 'unknown_member'.
+agenda_items(source_file TEXT, page_number INT, meeting_date TEXT, measure_id TEXT,
+      item_type TEXT 'resolution'|'ordinance_intro'|'ordinance_adopt', sponsor TEXT, description TEXT)
+  -- what was SCHEDULED: an agenda item is not proof the measure passed (check votes).
+ordinance_headers(ord_no TEXT '3407', source_file TEXT, page_number INT, file_kind TEXT 'intro'|'adopt'|'',
+      introduced_by TEXT, introduced_on TEXT, published_intro TEXT, public_hearing TEXT, adopted_on TEXT,
+      published_final TEXT, title TEXT, header_text TEXT)
+  -- the header block printed on each posted ordinance PDF (2016 onward). In an 'intro' copy the hearing
+  --   and second publication dates are only SCHEDULED; adopted_on is set only from an 'adopt' copy (the
+  --   hearing date, or the separate '/ADOPTED <date>' the header gives). header_text is verbatim: quote it.
+  --   Before 2016 use agenda_items + votes. Pass/fail: count the votes. A bond ordinance needs "the recorded
+  --   affirmative votes of at least 2/3 of the full membership of the governing body" (N.J.S.A. 40A:2-17(b)):
+  --   4 of the 5 commissioners, however many are present.
+member_terms(member_key TEXT, person TEXT, start_date TEXT, end_date TEXT, source_file TEXT, page_number INT,
+      quote TEXT)
+  -- who sat on the Board and when (one row per supporting quote). start_date NULL: before the 2008
+  --   records; end_date NULL: serving on the latest record; end_date is the first day NOT serving.
+member_offices(office TEXT 'Mayor'|'Director of Public Affairs'|'Director of Revenue and Finance'|
+      'Director of Public Safety'|'Director of Public Works'|'Director of Parks and Public Property',
+      member_key TEXT, person TEXT, start_date TEXT, end_date TEXT, source_file TEXT, page_number INT,
+      quote TEXT, note TEXT)
+  -- the Mayor and the five department heads, from the appointing resolutions (2008-2024). A day D is in
+  --   an office when start_date <= D AND (end_date IS NULL OR D < end_date). Rows whose note says 'first seen
+  --   in the online record' start on the earliest online page naming the office; the office began earlier.
+member_history(member_key TEXT, person TEXT, said_on TEXT, speaker TEXT, source_file TEXT, page_number INT, quote TEXT)
+  -- what was said on the record about a member's service before the online records begin (e.g. years of
+  --   service, former Mayor). Evidence that it was said, by whom and when; quote it, do not extend it.
+document_copies(source_file TEXT, same_as TEXT, similarity REAL, rule TEXT 'identical_text'|'same_packet_ocr')
+  -- a posted file that repeats another posted file (re-posted packet, an 'Adopt' file identical to the 'Intro'
+  --   file). Its votes, agenda items and chunks are not counted again; an 'Adopt' copy that repeats the
+  --   'Intro' text is not evidence of adoption.
+meetings(meeting_key TEXT, source TEXT, meeting_date TEXT, title TEXT, cancelled INT, location TEXT, doc_count INT)
+  -- every Board meeting listed on the Township portal/archive (including special meetings).
+media_links(url TEXT, source TEXT, meeting_date TEXT, meeting_id TEXT, kind TEXT 'video'|..., title TEXT)
+law_citations(source_file TEXT, page_number INT, meeting_date TEXT, measure_id TEXT, citation TEXT,
+      normalized TEXT, title_key TEXT, quote TEXT)
+  -- every statute a Board document cites; normalized like 'N.J.S.A. 40A:11-5', title_key 'N.J.S.A. 40A:11'.
+law_sections(citation TEXT, corpus TEXT 'NJSA'|'NJCONST', title_no TEXT, title_name TEXT, chapter TEXT,
+      section TEXT, heading TEXT, text TEXT, history_note TEXT, relevance TEXT, version TEXT)
+  -- official statute sections ('N.J.S.A. 10:4-12', section '10:4-12', chapter '10:4') and constitution
+  --   paragraphs. relevance: 'cited' (a Board document cites it), 'core', 'chapter_cited', 'general'.
+law_history(first_section TEXT, last_section TEXT, origin TEXT, text TEXT)
+  -- Legislative Counsel's table: the session laws that enacted/amended/repealed each section.
+law_changes(citation TEXT, change TEXT 'added'|'amended'|'removed', old_text TEXT, new_text TEXT,
+      old_version TEXT, new_version TEXT, detected_at TEXT)
+law_sources(bundle TEXT, url TEXT, sha256 TEXT, version TEXT, units INT, fetched_at TEXT)
+processed_files(sha256 TEXT, source_file TEXT, source_url TEXT, meeting_date TEXT,
+      document_type TEXT 'agenda'|'minutes'|'ordinance'|'resolution'|'proclamation'|'other',
+      title TEXT, page_count INT, ocr_pages INT, ingested_at TEXT, doc_format TEXT 'transcript'|'text')
+payments(source_file TEXT, page_number INT, line_no INT, meeting_date TEXT, po_number TEXT, vendor TEXT,
+      vendor_key TEXT, amount REAL, public_affairs REAL, revenue_finance REAL, public_safety REAL, public_works REAL,
+      parks_property REAL, water_sewer_utility REAL, check_note TEXT, raw_line TEXT)
+  -- one row per payment line on a bill list the Board approved ('Move the bills.'): purchase order, vendor as
+  --   printed, line total and the department columns. Group a vendor's spellings with vendor_key (letters and
+  --   digits only, e.g. '777NUTLEYLLC'). raw_line is the line word for word. Bill lists start in 2016.
+  -- A total is only as good as its list: JOIN bill_lists USING (source_file) and say when status is not
+  --   'reconciled' (2016-2018 scans whose OCR splits vendors from amounts).
+bill_lists(source_file TEXT, meeting_date TEXT, list_date TEXT, line_count INT, parsed_total REAL,
+      stated_total REAL, status TEXT 'reconciled'|'unreconciled'|'no_stated_total', regular_payroll REAL,
+      overtime_payroll REAL, total_payroll REAL, grand_total REAL, ocr INT, total_note TEXT)
+campaign_finance(member_key TEXT, person TEXT, elec_name TEXT, election_year INT, election TEXT, jurisdiction TEXT,
+      office TEXT, party TEXT, elec_eid TEXT, total_contributions REAL, total_expenses REAL, filings INT,
+      first_filing TEXT, last_filing TEXT, source_file TEXT, page_number INT, quote TEXT)
+campaign_filings(member_key TEXT, election TEXT, elec_eid TEXT, row_no INT, date_received TEXT, report_type TEXT,
+      period TEXT, amendment TEXT, source_file TEXT, page_number INT)
+campaign_contributions(source_file TEXT, row_number INT, member_key TEXT, recipient TEXT, elec_eid TEXT,
+      election_year INT, location TEXT, is_individual INT, contributor TEXT, contributor_key TEXT, employer TEXT,
+      employer_key TEXT, occupation TEXT, contributor_type TEXT, contribution_type TEXT, contribution_date TEXT,
+      amount REAL)
+  -- OUTSIDE RECORD: ELEC's itemized contributions (user-supplied export), one row per contribution; cite the
+  --   spreadsheet row (row_number; it is also the "page" in pages). contributor_type 'MISC/ OTHER' rows are
+  --   ELEC's lumped small (unitemized) contributions, not one giver.
+campaign_vendor_matches(match_basis TEXT, name_key TEXT, contributor_names TEXT, member_key TEXT, contributions INT,
+      contributed REAL, first_contribution TEXT, last_contribution TEXT, contribution_rows TEXT, individual INT,
+      payee_names TEXT, payments INT, paid REAL, first_payment TEXT, last_payment TEXT, resolutions TEXT)
+  -- a contributor (or the employer a contributor listed) whose NAME equals a bill-list payee's. A name match is
+  --   not proof of identity, and nothing here says a law was broken; say both when you use it.
+  -- OUTSIDE RECORD: NJ ELEC campaign-finance summaries (one row per member per election) and filing logs, from a
+  --   document the USER supplied (document_type 'outside_record'). Not a Township record and not checked against
+  --   ELEC: say "according to the ELEC summary the user supplied" whenever you use it. Totals are ELEC's online
+  --   summary figures; $0.00 often means a paper filing, not no money. There are no individual donors here.
+  -- one row per bill list; stated_total is the list's own 'BILL LIST DEPARTMENT TOTALS' figure (bills only);
+  --   grand_total adds payroll.
+""".strip()
+
+
+def connect(path: Path | None = None) -> sqlite3.Connection:
+    """Read-write connection for ingestion code only (never handed to the LLM path)."""
+    path = Path(path or get_settings().sqlite_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(path, timeout=120)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys = ON")
+    try:  # WAL lets the downloader, the ingester and read-only queries run concurrently
+        conn.execute("PRAGMA journal_mode = WAL")
+    except sqlite3.OperationalError:
+        pass
+    conn.executescript(SCHEMA)
+    from boc_payments import PAYMENTS_SCHEMA   # bill lists -> payments ledger
+    conn.executescript(PAYMENTS_SCHEMA)
+    from boc_campaign import CAMPAIGN_SCHEMA   # outside record: ELEC summaries the user supplied
+    conn.executescript(CAMPAIGN_SCHEMA)
+    _migrate(conn)
+    return conn
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    """Add columns introduced after a database was first created."""
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(processed_files)")}
+    if "doc_format" not in cols:
+        conn.execute("ALTER TABLE processed_files ADD COLUMN doc_format TEXT")   # transcript | text
+    vcols = {r[1] for r in conn.execute("PRAGMA table_info(votes)")}
+    if "action" not in vcols:
+        conn.execute("ALTER TABLE votes ADD COLUMN action TEXT NOT NULL DEFAULT ''")
+    if "vote_basis" not in vcols:
+        conn.execute("ALTER TABLE votes ADD COLUMN vote_basis TEXT NOT NULL DEFAULT ''")
+    conn.execute("UPDATE votes SET vote_basis = CASE WHEN measure_match = 'certified_record' "
+                 "THEN 'certified_grid' ELSE 'transcript' END WHERE vote_basis = ''")
+    ecols = {r[1] for r in conn.execute("PRAGMA table_info(vote_exceptions)")}
+    if "basis" not in ecols:
+        conn.execute("ALTER TABLE vote_exceptions ADD COLUMN basis TEXT NOT NULL DEFAULT ''")
+    conn.execute("UPDATE vote_exceptions SET basis = CASE WHEN reason LIKE 'grid%' OR reason IN "
+                 "('certification_date_conflict', 'duplicate_measure_number') AND source_file IN "
+                 "(SELECT source_file FROM processed_files WHERE document_type IN ('resolution', 'ordinance')) "
+                 "THEN 'certified_grid' ELSE 'minutes' END WHERE basis = ''")
+    conn.commit()
+
+
+@contextmanager
+def write_conn(path: Path | None = None) -> Iterator[sqlite3.Connection]:
+    conn = connect(path)
+    try:
+        yield conn
+        conn.commit()
+    finally:
+        conn.close()
+
+
+# ---------------------------------------------------------------------------
+# Read-only access
+# ---------------------------------------------------------------------------
+
+class ReadOnlyViolation(ValueError):
+    """Raised when a query is not a single read-only SELECT."""
+
+
+_FORBIDDEN = re.compile(
+    r"\b(insert|update|delete|drop|alter|create|replace|attach|detach|pragma|vacuum|reindex|"
+    r"analyze|begin|commit|rollback|savepoint|release)\b",
+    re.IGNORECASE,
+)
+
+
+def _strip_sql_comments_and_strings(sql: str) -> str:
+    sql = re.sub(r"--[^\n]*", " ", sql)
+    sql = re.sub(r"/\*.*?\*/", " ", sql, flags=re.S)
+    sql = re.sub(r"'(?:''|[^'])*'", "''", sql)
+    return sql
+
+
+def validate_select(sql: str) -> str:
+    """Return a normalized SQL string, or raise ReadOnlyViolation."""
+    cleaned = sql.strip().rstrip(";").strip()
+    bare = _strip_sql_comments_and_strings(cleaned)
+    if ";" in bare:
+        raise ReadOnlyViolation("Only a single statement is allowed.")
+    if not re.match(r"^\s*(select|with)\b", bare, re.IGNORECASE):
+        raise ReadOnlyViolation("Only SELECT queries are allowed.")
+    if _FORBIDDEN.search(bare):
+        raise ReadOnlyViolation("Query contains a forbidden keyword.")
+    return cleaned
+
+
+_ALLOWED_ACTIONS = {sqlite3.SQLITE_SELECT, sqlite3.SQLITE_READ, sqlite3.SQLITE_FUNCTION}
+# SQLITE_RECURSIVE exists on newer Python builds; allow recursive CTEs when present.
+if hasattr(sqlite3, "SQLITE_RECURSIVE"):
+    _ALLOWED_ACTIONS.add(sqlite3.SQLITE_RECURSIVE)
+
+
+# FTS5 issues this read-only pragma internally on every full-text query. Allowed only as a
+# bare read (no value); user SQL can never contain PRAGMA because validate_select() rejects it.
+_READONLY_PRAGMAS = frozenset({"data_version"})
+
+
+def _authorizer(action: int, arg1: Any = None, arg2: Any = None, *_: Any) -> int:
+    if action in _ALLOWED_ACTIONS:
+        return sqlite3.SQLITE_OK
+    if action == sqlite3.SQLITE_PRAGMA and arg2 is None and str(arg1).lower() in _READONLY_PRAGMAS:
+        return sqlite3.SQLITE_OK
+    return sqlite3.SQLITE_DENY
+
+
+def readonly_conn(path: Path | None = None) -> sqlite3.Connection:
+    path = Path(path or get_settings().sqlite_path)
+    if not path.exists():
+        connect(path).close()  # create schema once so reads don't fail on a fresh install
+    conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True, timeout=60)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA query_only = ON")
+    conn.set_authorizer(_authorizer)
+    return conn
+
+
+def run_readonly_select(
+    sql: str, params: tuple[Any, ...] = (), path: Path | None = None, max_rows: int | None = None
+) -> list[dict[str, Any]]:
+    """Execute one validated SELECT on a read-only connection and return rows as dicts."""
+    sql = validate_select(sql)
+    max_rows = max_rows or get_settings().max_sql_rows
+    conn = readonly_conn(path)
+    try:
+        cur = conn.execute(sql, params)
+        rows = cur.fetchmany(max_rows)
+        return [dict(r) for r in rows]
+    except sqlite3.DatabaseError as e:
+        if "not authorized" in str(e):
+            raise ReadOnlyViolation(str(e)) from e
+        raise
+    finally:
+        conn.close()
+
+
+def get_page_text(source_file: str, page_number: int, path: Path | None = None) -> str | None:
+    rows = run_readonly_select(
+        "SELECT text FROM pages WHERE source_file = ? AND page_number = ?",
+        (source_file, page_number),
+        path=path,
+    )
+    return rows[0]["text"] if rows else None
