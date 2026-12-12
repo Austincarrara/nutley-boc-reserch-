@@ -50,6 +50,10 @@ class Settings(BaseSettings):
 
     # Free-tier throttle (requests per minute) for Gemini calls.
     gemini_rpm: int = Field(default=10, ge=1)
+    # Embedding budget per sync run: the first full pass (~31,000 chunks) is spread over several weekly
+    # runs instead of one run that hits the free tier's per-minute/per-day limits or the job's time limit.
+    embed_max_per_run: int = Field(default=4000, ge=0)
+    embed_minutes: float = Field(default=120.0, ge=0)
 
     @property
     def google_api_key(self) -> str | None:

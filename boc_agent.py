@@ -655,6 +655,16 @@ def _structured(model_cls, system: str, user: str):
     return _llm().with_structured_output(model_cls).invoke([("system", system), ("human", user)])
 
 
+def _safe(fn, fallback, *args):
+    """Call a Gemini step; on any API failure (quota, network, malformed output) use the deterministic
+    fallback, so a rate limit degrades an answer to evidence mode instead of failing it."""
+    try:
+        return fn(*args)
+    except Exception as e:
+        log.warning("%s failed (%s); using the deterministic fallback", fn.__name__, str(e)[:200])
+        return fallback
+
+
 def llm_route(question: str) -> Route:
     prompt = ("Classify the question. SQL_VOTES = counts/tallies/how members voted; RAG_DOCS = content of "
               "ordinances, resolutions, agendas, minutes, discussion, reasons, law; BOTH = needs both.\n"
@@ -783,14 +793,15 @@ def evidence_mode_answer(question: str, docs: list[dict], sql: list[dict]) -> Dr
 def answer(question: str, force_route: Route | None = None) -> AgentResponse:
     s = get_settings()
     use_llm = bool(s.google_api_key)
-    route = force_route or (llm_route(question) if use_llm else heuristic_route(question))
+    route = force_route or (_safe(llm_route, heuristic_route(question), question) if use_llm
+                            else heuristic_route(question))
     attempts, extra = 0, ""
     while True:
         attempts += 1
         sql_results: list[dict] = []
         docs: list[dict] = []
         if route in (Route.SQL_VOTES, Route.BOTH):
-            queries = template_sql(question) + (llm_sql(question) if use_llm else [])
+            queries = template_sql(question) + (_safe(llm_sql, [], question) if use_llm else [])
             sql_results = run_sql(queries)
         if route in (Route.RAG_DOCS, Route.BOTH):
             docs = gather_docs(question)
@@ -806,8 +817,9 @@ def answer(question: str, force_route: Route | None = None) -> AgentResponse:
         claims, failures = verify_claims(draft.claims)
         if draft.insufficient_evidence and not claims:
             failures = []  # a refusal makes no claims to verify
-        audit = (llm_audit(question, draft, docs, sql_results, failures) if use_llm
-                 else AuditResult(passed=not failures, problems=failures))
+        deterministic = AuditResult(passed=not failures, problems=failures)
+        audit = (_safe(llm_audit, deterministic, question, draft, docs, sql_results, failures) if use_llm
+                 else deterministic)
         ok = audit.passed and not failures
         if not ok:
             lesson = audit.lesson or (
@@ -832,12 +844,19 @@ def answer(question: str, force_route: Route | None = None) -> AgentResponse:
 
 def format_response(r: AgentResponse) -> str:
     out = [r.answer, ""]
+    evidence_mode = r.answer.startswith("EVIDENCE MODE")
     for i, c in enumerate(r.claims, 1):
         out.append(f"{i}. {c.statement}")
         for ct in c.citations:
             out.append(f'   - {ct.source_file}, p.{ct.page_number}: "{ct.quote}"')
         if c.sql_evidence:
             out.append(f"   - SQL: {c.sql_evidence}")
+            if not evidence_mode:  # the claim's query result, not only its text (evidence mode already shows rows)
+                try:
+                    rows = [dict(x) for x in run_readonly_select(c.sql_evidence)]
+                    out.append(f"   - result ({len(rows)} row(s)): " + json.dumps(rows[:8], default=str)[:2500])
+                except Exception as e:
+                    out.append(f"   - result unavailable: {str(e)[:120]}")
     if r.citation_failures:
         out.append("\nUnverified items removed: " + "; ".join(r.citation_failures[:5]))
     out.append(f"\n[route={r.route.value} attempts={r.attempts} audit={'pass' if r.audit and r.audit.passed else 'fail'}]")

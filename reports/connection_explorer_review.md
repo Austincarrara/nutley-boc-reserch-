@@ -149,7 +149,7 @@ abstained on one item. The record never states his reason.
 
 ## 5. Township Attorney's firm (confirmed contracts; partnership not in our records)
 
-- Outside litigation counsel in Auriemma v. Township of Nutley, awarded to "Bruno and Ferraro, Esqs.":
+- Outside litigation counsel in a lawsuit by a private individual against the Township (Docket No. ESX-L-1982-23), awarded to "Bruno and Ferraro, Esqs.":
   - RES 300-24 (2024-10-15, 5-0, minutes p.54);
   - RES 283-25 (2025-10-21, 5-0, `2025-10-21_resolution_BOC_Resolutions_-_10-21-25_8669e7.pdf` p.14);
   - **RES 285-26** (2026-10-20, 5-0, `2026-10-20_resolution_BOC_Resolutions_-_10-20-26_34950c.pdf` p.17).

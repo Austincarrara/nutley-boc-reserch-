@@ -150,6 +150,10 @@ def page(today: str, tests: str, evals: str) -> str:
     twp = conn.execute("SELECT COUNT(*), SUM(amount) FROM campaign_contributions WHERE employer_key IN "
                        "('NUTLEYTWP', 'NUTLEYTOWNSHIP', 'TOWNSHIPNUTLEY')").fetchone()
 
+    nut = conn.execute("SELECT COUNT(*), SUM(amount), MIN(meeting_date), MAX(meeting_date) FROM payments "
+                       "WHERE vendor LIKE '%NUTCLIF%'").fetchone()
+    nut_po = dict(conn.execute("SELECT po_number, amount FROM payments WHERE vendor LIKE '%NUTCLIF%' "
+                               "AND po_number IN ('20-01690', '25-01885')").fetchall())
     tiles = [
         (_num(s["meetings"]), "meeting dates listed", f"{_num(s['held'])} held · {_num(s['with_minutes'])} with minutes"),
         (_num(s["docs"]), "documents", f"{_num(s['pages'])} pages · {_num(s['files'] - s['docs'])} re-posted copies"),
@@ -170,6 +174,13 @@ def page(today: str, tests: str, evals: str) -> str:
         "<code>closed_sessions.csv</code> (section 6.5).",
         f"<b>777 Nutley, LLC</b> was paid ${pay777[1] or 0:,.2f} on {pay777[0]} bill-list lines in 2025; "
         f"Commissioner Tucci abstained on {abst777} of those items, giving no reason in the minutes (section 6.6).",
+        (f"<b>PB Nutclif Master, LLC (the former Roche site)</b> was paid ${nut[1]:,.2f} on {nut[0]} bill-list lines "
+         f"({nut[2][:4]}–{nut[3][:4]}), including a ${nut_po['20-01690']:,.2f} property-tax refund in 2020 (RES 130-20) "
+         f"and ${nut_po['25-01885']:,.2f} under a June 2025 settlement (RES 144-25), after the Essex County "
+         "Construction Board of Appeals upheld its appeal that invoices had been improperly charged to its escrow "
+         "accounts. On 2025-07-15 the Board re-authorized a \"Global Settlement Agreement\" with it at the same "
+         "meeting that named it redeveloper (section 6.10).")
+        if nut and nut[0] and len(nut_po) == 2 else "",
         f"<b>Since the 2026-11-05 meeting no votes are online</b> ({after} in the ledger): vote forms were posted "
         "blank and no minutes have been posted, so adoptions after that date are not confirmed (section 7).",
         f"<b>{s['no_minutes']} held meetings have no minutes online</b>; section 9 lists them for an OPRA request.",

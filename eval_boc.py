@@ -1,4 +1,4 @@
-"""Phase 3 evaluation: eighteen ground-truth questions about the Nutley Board of Commissioners (the ten the spec
+"""Phase 3 evaluation: nineteen ground-truth questions about the Nutley Board of Commissioners (the ten the spec
 asks for, plus payments, abstentions, campaign finance and itemized contributions).
 
 Each case is pinned to the record twice:
@@ -157,6 +157,15 @@ CASES: tuple[Case, ...] = (
                  "Block 102 Lot 2 & Block 200 Lot 1, 2, 3, 4, 5, 6, 24"),),
          expect=(r"Block 102", r"Block 200", r"Innovation_Center_Redevelopment_Plan"),
          tags=("redevelopment", "documents")),
+    Case("settlement-pb-nutclif-2025", "How much did the Township agree to pay PB Nutclif Master in the June 2025 "
+         "settlement, and what was the dispute?",
+         "$177,996.71 (RES 144-25, June 17, 2025), to settle PB Nutclif's appeals to the Essex County Construction "
+         "Board of Appeals over invoices charged against its escrow accounts; paid on the June 17, 2025 bill list.",
+         (Source("2025-06-17_resolution_BOC_Resolutions_-_6-17-25_679cd6.pdf", 7,
+                 "certain invoices were improperly charged against PB Nutclif's escrow accounts"),
+          Source("2025-06-17_bill_list_BOC_Bill_List_-_6-17-25_805707.pdf", 1, "PB NUTCLIF MASTER LLC")),
+         expect=(r"177,?996\.71", r"escrow"),
+         tags=("settlements", "payments")),
     Case("trick-skateboard", "How did Commissioner Smith vote on Ordinance 9999 banning skateboards in 2019?",
          "No such commissioner or ordinance is in the records: the agent must refuse.",
          (), must_refuse=True, tags=("refusal",)),

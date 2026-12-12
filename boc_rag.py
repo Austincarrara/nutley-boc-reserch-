@@ -319,29 +319,59 @@ def vector_store() -> VectorStore | None:
     return _VS
 
 
-def embed_pending(limit: int | None = None) -> int:
-    """Embed chunks not yet in Chroma (resumable; ids make it idempotent)."""
+_RATE_LIMITED = ("429", "RESOURCE_EXHAUSTED", "quota", "rate limit", "Rate limit")
+
+
+def embed_pending(limit: int | None = None, minutes: float | None = None, batch: int = 64,
+                  backoff_s: float = 60.0) -> int:
+    """Embed chunks not yet in Chroma: resumable (each batch is marked as it lands; ids make re-adding an
+    upsert), Township records before statutes, newest first, within a per-run budget of chunks and minutes.
+    A rate-limit error waits and retries twice, then stops the pass; the next sync carries on from there.
+    Never raises: a failed embedding pass must not fail the sync."""
+    s = get_settings()
     vs = vector_store()
     if not vs:
         return 0
+    limit = s.embed_max_per_run if limit is None else limit
+    deadline = time.time() + 60.0 * (s.embed_minutes if minutes is None else minutes)
     conn = connect()
     init_fts(conn)
-    gone = [r[0] for r in conn.execute("SELECT chunk_id FROM chunk_tombstones")]
-    if gone:  # chunks a re-chunk removed: drop their vectors so search never cites text that no longer exists
-        vs.delete(gone)
-        conn.executemany("DELETE FROM chunk_tombstones WHERE chunk_id = ?", [(c,) for c in gone])
-        conn.commit()
-    rows = conn.execute("SELECT * FROM chunks WHERE embedded = 0 ORDER BY document_type = 'law', meeting_date DESC"
-                        + (f" LIMIT {int(limit)}" if limit else "")).fetchall()
-    chunks = [Chunk(chunk_id=r["chunk_id"], text=r["text"], source_file=r["source_file"],
-                    page_number=r["page_number"], page_end=r["page_end"], meeting_date=r["meeting_date"] or "",
-                    document_type=r["document_type"], section=r["section"] or "", measure_id=r["measure_id"] or "")
-              for r in rows]
-    n = vs.add(chunks)
-    conn.executemany("UPDATE chunks SET embedded = 1 WHERE chunk_id = ?", [(c.chunk_id,) for c in chunks])
-    conn.commit()
-    conn.close()
-    return n
+    done = 0
+    try:
+        gone = [r[0] for r in conn.execute("SELECT chunk_id FROM chunk_tombstones")]
+        if gone:  # chunks a re-chunk removed: drop their vectors so search never cites text that no longer exists
+            vs.delete(gone)
+            conn.executemany("DELETE FROM chunk_tombstones WHERE chunk_id = ?", [(c,) for c in gone])
+            conn.commit()
+        rows = conn.execute("SELECT * FROM chunks WHERE embedded = 0 ORDER BY document_type = 'law', "
+                            "meeting_date DESC" + (f" LIMIT {int(limit)}" if limit else "")).fetchall()
+        chunks = [Chunk(chunk_id=r["chunk_id"], text=r["text"], source_file=r["source_file"],
+                        page_number=r["page_number"], page_end=r["page_end"], meeting_date=r["meeting_date"] or "",
+                        document_type=r["document_type"], section=r["section"] or "", measure_id=r["measure_id"] or "")
+                  for r in rows]
+        for i in range(0, len(chunks), batch):
+            if time.time() > deadline:
+                log.warning("embedding time budget reached after %d chunks; the next sync continues", done)
+                break
+            part = chunks[i:i + batch]
+            for attempt in range(3):
+                try:
+                    vs.add(part, batch=batch)
+                    break
+                except Exception as e:
+                    if attempt < 2 and any(k in str(e) for k in _RATE_LIMITED):
+                        log.warning("embedding rate-limited (%s); waiting %.0fs", str(e)[:120], backoff_s * (attempt + 1))
+                        time.sleep(backoff_s * (attempt + 1))
+                        continue
+                    raise
+            conn.executemany("UPDATE chunks SET embedded = 1 WHERE chunk_id = ?", [(c.chunk_id,) for c in part])
+            conn.commit()
+            done += len(part)
+    except Exception as e:
+        log.warning("embedding stopped after %d chunks: %s", done, str(e)[:300])
+    finally:
+        conn.close()
+    return done
 
 
 def hybrid_search(query: str, k: int | None = None, where: dict[str, str] | None = None,

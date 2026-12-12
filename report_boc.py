@@ -391,6 +391,158 @@ def audits_section(conn: sqlite3.Connection) -> str:
     return "\n".join(out)
 
 
+# Private individuals named in lawsuits and settlements are masked in this derived report (the cited
+# file has the full text); organisations keep their names.
+_ORG_WORDS = re.compile(r"(?i)\b(LLC|L\.L\.C|Inc|Corp|Corporation|Company|Co\.|Association|Local|Board|Township|"
+                        r"Department|NJDEP|Authority|Foundation|P\.C|LLP|Esqs?|Roche|Prism)\b")
+_PERSON_SLOTS = (
+    re.compile(r"(Plaintiff,?\s+)([A-Z][a-z]+(?:\s+[A-Z]\.)?\s+[A-Z][A-Za-z'-]+)"),
+    re.compile(r"((?:agreement|matter)\s+with\s+)([A-Z][a-z]+\s+[A-Z][A-Za-z'-]+)(?=\s*/)"),
+    re.compile(r"((?:in the matter(?: of)?|in reference to|pertaining to|regarding|concerning)\s+)"
+               r"([A-Z][a-z]+(?:\s+[A-Z][A-Za-z'-]+)?)(?=\s+vs?\.)"),
+    re.compile(r"(/\s*)([A-Z][a-z]+(?:\s+[A-Z][A-Za-z'-]+)?)(?=\s+vs?\.\s)"),
+)
+
+
+def mask_people(text: str) -> str:
+    """Replace a private individual's name in a lawsuit or settlement caption with [private individual]."""
+    def sub(m: re.Match) -> str:
+        return m.group(1) + (m.group(2) if _ORG_WORDS.search(m.group(2)) else "[private individual]")
+    for rx in _PERSON_SLOTS:
+        text = rx.sub(sub, text)
+    return text
+
+
+_SETTLE = re.compile(r"settle", re.I)
+_OPIOID = re.compile(r"opioids?\s+settlement", re.I)
+_LAWSUIT = re.compile(r"(?i)litigation|docket")
+_TAX_JUDGMENT = re.compile(r"(?i)(tax\s+court|judge?ments?)")
+_REFUND = re.compile(r"(?i)refund|overpayment")
+_LAST_AMOUNT = re.compile(r"\$?\s?(\d{1,3}(?:,\d{3})*\.\d{2})\b")
+
+
+def _last_amount(desc: str) -> float | None:
+    found = _LAST_AMOUNT.findall(desc)
+    return float(found[-1].replace(",", "")) if found else None
+
+
+def _roll_call(conn: sqlite3.Connection, day: str, measure: str) -> str:
+    """The fullest recorded roll call on a measure that day, as a tally."""
+    r = conn.execute(
+        "SELECT SUM(vote='AYE'), SUM(vote='NAY'), SUM(vote='ABSTAIN'), SUM(vote='ABSENT'), COUNT(*), source_file, "
+        "MIN(page_number) FROM votes WHERE meeting_date = ? AND measure_id = ? GROUP BY source_file, roll_call_seq "
+        "ORDER BY COUNT(*) DESC, source_file LIMIT 1", (day, measure)).fetchone()
+    if not r:
+        return "no roll call online"
+    parts = [f"{k} {n}" for k, n in zip(("AYE", "NAY", "ABSTAIN", "ABSENT"), r[:4]) if n]
+    note = f"; only {r[4]} members recorded" if r[4] < 5 else ""
+    return f"{', '.join(parts)}{note} ({cite(r[5], r[6])})"
+
+
+def legal_section(conn: sqlite3.Connection) -> str:
+    """6.10: settlements, lawsuits and tax-appeal refunds the Board approved by resolution."""
+    cp = copies(conn)
+    items: dict[tuple[str, str], tuple[str, str, int]] = {}
+    for md, mid, desc, src, pg in conn.execute(
+            "SELECT meeting_date, measure_id, description, source_file, page_number FROM agenda_items "
+            "WHERE measure_id IS NOT NULL ORDER BY meeting_date, source_file, page_number"):
+        if src not in cp and (md, mid) not in items:
+            items[(md, mid)] = (flat(desc), src, pg)
+    settle, suits, opioid, refunds, nutclif = [], [], [], [], []
+    for (md, mid), (desc, src, pg) in sorted(items.items()):
+        if _OPIOID.search(desc):
+            opioid.append((md, mid, _last_amount(desc), src, pg))
+        elif _SETTLE.search(desc):
+            settle.append((md, mid, desc, src, pg))
+        elif _LAWSUIT.search(desc):
+            suits.append((md, mid, desc, src, pg))
+        elif _TAX_JUDGMENT.search(desc) and _REFUND.search(desc):
+            refunds.append((md, mid, _last_amount(desc), desc, src, pg))
+        if re.search(r"(?i)nutcliff?\b", desc):
+            nutclif.append((md, mid, desc, src, pg))
+    if not (settle or suits or refunds):
+        return ""
+    out = ["\n### 6.10 Settlements, lawsuits and tax-appeal refunds approved by resolution\n",
+           "Taken from the agenda text of each resolution, with the fullest roll call recorded on it. Names of "
+           "private individuals in lawsuit captions are shown as [private individual]; the cited page has the "
+           "full text. Amounts are the figures printed on the agenda.\n",
+           f"**Settlement agreements ({len(settle)}).** These include labour agreements reached by \"negotiated "
+           "settlement\" and disputes over water bills.\n"]
+    rows = [(md, mid, cell(mask_people(d), 230), _roll_call(conn, md, mid), cite(src, pg))
+            for md, mid, d, src, pg in settle]
+    out.append(table(["Date", "Measure", "Agenda text", "Roll call", "Source"], rows))
+    srows = [(md, mid, cell(mask_people(d), 230), _roll_call(conn, md, mid), cite(src, pg))
+             for md, mid, d, src, pg in suits]
+    out.append(f"\n**Lawsuits and outside lawyers named in resolutions ({len(suits)}).** Contracts for outside "
+               "litigation counsel and other items that name a docket or a lawsuit:\n")
+    out.append(table(["Date", "Measure", "Agenda text", "Roll call", "Source"], srows))
+    if nutclif:
+        out.append("\n**PB Nutclif Master, LLC (the former Roche site).** A 2016 resolution names the Roche site "
+                   "owner and its successors: \"Hoffmann-La Roche, Inc. (\"HLR\") is the fee owner of the Property "
+                   "... including but not limited to PB Nutclif Med, LLC\" (`2016-08-02_resolution_Resolutions_"
+                   "4d4f15.pdf` p.10). Every agenda item that names PB Nutclif, in order:\n")
+        out.append(table(["Date", "Measure", "Agenda text", "Roll call", "Source"],
+                         [(md, mid, cell(d, 230), _roll_call(conn, md, mid), cite(src, pg))
+                          for md, mid, d, src, pg in nutclif]))
+        if _has(conn, "payments"):
+            paid = conn.execute(
+                "SELECT meeting_date, po_number, amount, source_file, page_number FROM payments "
+                "WHERE vendor LIKE '%NUTCLIF%' ORDER BY meeting_date, po_number").fetchall()
+            if paid:
+                out.append(f"\nBill-list payments to PB Nutclif Master LLC ({len(paid)}, "
+                           f"${sum(r[2] for r in paid):,.2f} in all):\n")
+                out.append(table(["Bill list", "P.O.", "Amount", "Source"],
+                                 [(d, po, f"${a:,.2f}", cite(src, pg)) for d, po, a, src, pg in paid]))
+                out.append("\nThe $587,203.81 on the 2020-06-16 list matches the tax-overpayment refund for 340 Kingsland "
+                           "Street (the PB Nutclif site, RES 159-18 above) in RES 130-20: \"340 KINGSLAND STREET "
+                           "$587,203.81/2020\" (`2020-06-04_resolution_Resolutions_5cc103.pdf` p.17).\n")
+        out.append("\nWhat the 2025 settlement resolved, in the resolution's words: PB Nutclif appealed to the "
+                   "Essex County Construction Board of Appeals \"alleging that certain invoices were improperly "
+                   "charged against PB Nutclif's escrow accounts\"; the first appeal \"resulted in the Board "
+                   "affirming PB Nutclif's appeal in the amount of $127,608.31\", a second appeal concerned "
+                   "\"$52,418.81\", and the Township agreed to \"refund PB Nutclif $177,996.71\" "
+                   "(`2025-06-17_resolution_BOC_Resolutions_-_6-17-25_679cd6.pdf` p.7). Escrow accounts pay the "
+                   "Township's outside professionals for reviewing a developer's applications. The governing law, "
+                   "N.J.S.A. 40:55D-53.2a(d): \"If a charge is disallowed after payment to a professional or "
+                   "consultant who is not an employee of the municipality, the professional or consultant shall "
+                   "reimburse the municipality in the amount of any such disallowed charge.\" No record online "
+                   "says which professionals' invoices were disallowed or whether any reimbursed the Township.\n")
+    if refunds:
+        by_year: dict[str, list] = defaultdict(list)
+        for r in refunds:
+            by_year[r[0][:4]].append(r)
+        def biggest(rs: list) -> str:
+            top = max((r for r in rs if r[2] is not None), key=lambda r: r[2], default=None)
+            return f"${top[2]:,.2f} ({top[1]}, {top[0]})" if top else ""
+        out.append(f"\n**Property-tax refunds after successful tax appeals ({len(refunds)} resolutions).** Refunds "
+                   "the Board authorized after a Tax Court or County Board of Taxation judgment, by year:\n")
+        out.append(table(["Year", "Resolutions", "Sum of amounts printed", "Largest"],
+                         [(y, len(rs), f"${sum(r[2] or 0 for r in rs):,.2f}", biggest(rs))
+                          for y, rs in sorted(by_year.items())]))
+        unpriced = sum(1 for r in refunds if r[2] is None)
+        if unpriced:
+            out.append(f"\n{unpriced} of these resolutions print no amount on the agenda.\n")
+    if opioid:
+        total = sum(a or 0 for _, _, a, _, _ in opioid)
+        unpriced = [mid for _, mid, a, _, _ in opioid if a is None]
+        out.append(f"\n**National opioid settlement money.** {len(opioid)} resolutions ({opioid[0][0][:4]}–"
+                   f"{opioid[-1][0][:4]}) insert opioid-settlement grant revenue into the budget; amounts printed: "
+                   f"${total:,.2f} in all"
+                   + (f" ({', '.join(unpriced)} prints no amount)" if unpriced else "")
+                   + ". This is money paid to the Township, not a settlement it made.\n")
+    write_csv("settlements_and_lawsuits.csv", ["kind", "date", "measure", "agenda_text", "amount", "roll_call",
+                                               "source_file", "page_number"],
+              [("settlement", md, mid, mask_people(d), _last_amount(d), _roll_call(conn, md, mid), src, pg)
+               for md, mid, d, src, pg in settle]
+              + [("lawsuit", md, mid, mask_people(d), _last_amount(d), _roll_call(conn, md, mid), src, pg)
+                 for md, mid, d, src, pg in suits]
+              + [("tax_appeal_refund", md, mid, mask_people(d), a, _roll_call(conn, md, mid), src, pg)
+                 for md, mid, a, d, src, pg in refunds]
+              + [("opioid_settlement_revenue", md, mid, "", a, _roll_call(conn, md, mid), src, pg)
+                 for md, mid, a, src, pg in opioid])
+    return "\n".join(out)
+
+
 def offices_timeline(conn: sqlite3.Connection) -> str:
     out = ["## 3. Mayors and department directors\n",
            "Under the commission form (N.J.S.A. 40:72-6, quoted in section 10) the Board chooses its Mayor "
@@ -602,7 +754,7 @@ def money(conn: sqlite3.Connection) -> str:
         seen.add((md, mid))
         amt = _AMOUNT.search(desc)
         t = tallies.get((md, mid))
-        full.append((md, mid, _vendor(desc), amt.group(1) if amt else "", flat(desc),
+        full.append((md, mid, _vendor(desc), amt.group(1) if amt else "", mask_people(flat(desc)),
                      f"AYE {t[0]} NAY {t[1]} ABST {t[2]} ABS {t[3]}" if t else "no roll call online",
                      f"{src} p.{page}"))
     write_csv("non_fair_and_open_contracts.csv",
@@ -688,6 +840,7 @@ def money(conn: sqlite3.Connection) -> str:
     out.append(campaign_section(conn))
     out.append(contributions_section(conn))
     out.append(audits_section(conn))
+    out.append(legal_section(conn))
     return "\n".join(out)
 
 
