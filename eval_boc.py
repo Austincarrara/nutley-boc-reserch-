@@ -1,4 +1,4 @@
-"""Phase 3 evaluation: seventeen ground-truth questions about the Nutley Board of Commissioners (the ten the spec
+"""Phase 3 evaluation: eighteen ground-truth questions about the Nutley Board of Commissioners (the ten the spec
 asks for, plus payments, abstentions, campaign finance and itemized contributions).
 
 Each case is pinned to the record twice:
@@ -150,6 +150,13 @@ CASES: tuple[Case, ...] = (
                  "Alphonse Petracco Mayor (from 05/08112), Director of Public Safety"),),
          expect=(r"(?i)petracco", r"(?i)tucci", r"(?i)cocchiola", r"undated_financial_2012_Audit_c5f3f8\.pdf"),
          tags=("audit", "officials", "member_history")),
+    Case("redevelopment-innovation-center", "Which blocks and lots does the Roche Innovation Center Redevelopment Plan cover?",
+         "Block 102 Lot 2 and Block 200 Lots 1, 2, 3, 4, 5, 6 and 24 (the plan's cover page: introduced June 18th, "
+         "2025 and adopted July 1st, 2025).",
+         (Source("2025-07-01_attachment_Innovation_Center_Redevelopment_Plan_20ef52.pdf", 1,
+                 "Block 102 Lot 2 & Block 200 Lot 1, 2, 3, 4, 5, 6, 24"),),
+         expect=(r"Block 102", r"Block 200", r"Innovation_Center_Redevelopment_Plan"),
+         tags=("redevelopment", "documents")),
     Case("trick-skateboard", "How did Commissioner Smith vote on Ordinance 9999 banning skateboards in 2019?",
          "No such commissioner or ordinance is in the records: the agent must refuse.",
          (), must_refuse=True, tags=("refusal",)),

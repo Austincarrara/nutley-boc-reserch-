@@ -81,7 +81,7 @@ second vote: an unnumbered motion is matched to the agenda ordinance whose title
 | `boc_campaign.py` | Imports outside records the user supplies: a Word compilation of NJ ELEC campaign-finance summaries -> `campaign_finance`, `campaign_filings`; ELEC's itemized contributions export (.xlsx) -> `campaign_contributions`, plus giver/payee name matches -> `campaign_vendor_matches` |
 | `report_boc.py` | Writes `reports/boc_knowledge_report.md` and CSVs (meetings, ordinances, split votes, non-fair-and-open contracts, closed sessions) from the read-only database |
 | `overview_boc.py` | One-page HTML overview (`reports/overview.html`): coverage, findings, members, the eval questions and the modules, all read from the database and the report |
-| `eval_boc.py` | Seventeen ground-truth questions (the spec's ten plus payments, abstentions, campaign finance, contributions and the annual audits); exits non-zero unless all pass |
+| `eval_boc.py` | Eighteen ground-truth questions (the spec's ten plus payments, abstentions, campaign finance, contributions, the annual audits and a redevelopment plan); exits non-zero unless all pass |
 
 All models are Pydantic v2 (`boc_models.py`); settings come from `boc_config.py` (env prefix `BOC_`).
 
