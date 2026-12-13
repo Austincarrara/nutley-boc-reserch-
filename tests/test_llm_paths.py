@@ -217,7 +217,7 @@ def test_copying_slips_that_change_no_word_are_accepted_and_others_refused(monke
 def test_marked_yes_question_gets_the_measures_the_member_missed() -> None:
     q = "Did a commissioner ask the clerk to mark him yes on resolutions he missed while out of the room?"
     first = boc_agent.run_sql(boc_agent.absent_vote_sql(q)[:1])[0]
-    assert {(r["meeting_date"], r["measure_id"], r["commissioner"]) for r in first["rows"]} >= {
+    assert {(r["meeting_date"], r["measure"], r["commissioner"]) for r in first["rows"]} >= {
         ("2025-07-01", "RES 167-25", "SCARPELLI"), ("2025-07-01", "RES 168-25", "SCARPELLI")}
 
 

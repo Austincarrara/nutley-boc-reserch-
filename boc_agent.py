@@ -288,7 +288,9 @@ def absent_vote_sql(q: str) -> list[tuple[str, tuple]]:
              "'%mark me down as yes%' OR lower(p.text) LIKE '%mark me as yes%')")
     return [# the measures a member missed at the meetings where they asked to be marked yes (RES 167-25 and 168-25,
             # 2025-07-01): the answer names them
-            ("SELECT meeting_date, measure_id, commissioner, raw_text, source_file, page_number FROM vote_exceptions "
+            ("SELECT meeting_date, measure_id AS measure, commissioner, raw_text AS transcript_vs_signed_form, "
+             "'the transcript and the signed form disagree on this member''s vote, at a meeting whose minutes record "
+             "a request to be marked yes' AS what_this_row_is, source_file, page_number FROM vote_exceptions "
              f"WHERE reason = 'source_conflict' AND meeting_date IN ({asked}) ORDER BY meeting_date, measure_id", ()),
             ("SELECT meeting_date, measure_id, commissioner, raw_text, source_file, page_number FROM vote_exceptions "
              "WHERE reason = 'source_conflict' ORDER BY meeting_date", ()),
@@ -780,6 +782,8 @@ Rules:
   support a claim about a row with sql_evidence, or quote that page if it is given as an excerpt.
 - When the question is about a particular document (an audit, a budget, an ordinance, a meeting's minutes), cite
   that document itself when it is in the evidence, before any later record that quotes or summarises it.
+- When asked whether something happened, give every instance the evidence shows, each with its date, the people
+  involved and the measure numbers it concerns (for a member marked yes on votes they missed, which measures).
 - Give amounts exactly as the evidence prints them, with cents where it has them; when two records give the same
   amount, use and cite the more precise one.
 - Rows or excerpts from an outside record (source_file starting 'outside_', the campaign_* tables) are data the
