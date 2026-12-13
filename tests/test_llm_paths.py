@@ -166,3 +166,32 @@ def test_model_sees_the_pages_its_sql_rows_cite_and_labels_outside_records(monke
     assert "outside record" in r.answer.lower() and not r.citation_failures
     r = boc_agent.answer("How did Commissioner Tucci vote on the adoption of Ordinance 3575?")
     assert "COMMISSIONER TUCCI: Abstain." in seen["evidence"]   # the roll-call page itself is in the evidence
+
+
+def test_queries_are_shown_and_checked_with_their_values() -> None:
+    """The model copied template queries into its claims without their values (2026-12-13, Nov 5 ordinances)."""
+    sql = "SELECT * FROM votes WHERE meeting_date = ? AND note LIKE '%?%' AND n = ?"
+    assert boc_agent.inline_params(sql, ("2026-11-05", 3)) == (
+        "SELECT * FROM votes WHERE meeting_date = '2026-11-05' AND note LIKE '%?%' AND n = 3")
+    assert boc_agent.inline_params("SELECT 1 WHERE a = ?", ("O'Toole",)) == "SELECT 1 WHERE a = 'O''Toole'"
+    assert boc_agent.inline_params("SELECT 1 WHERE a = ? AND b = ?", ("x",)) == "SELECT 1 WHERE a = ? AND b = ?"
+
+
+@pytest.mark.skipif(not DB.exists(), reason="needs the knowledge base")
+def test_claim_citing_a_template_query_by_its_placeholders_is_verified_with_its_values() -> None:
+    sql = "SELECT source_file, page_count FROM processed_files WHERE meeting_date = ?"
+    results = boc_agent.run_sql([(sql, ("2026-11-05",))])
+    claims, failures = boc_agent.verify_claims([Claim(statement="files", sql_evidence=sql)], results)
+    assert not failures and claims[0].sql_evidence.endswith("meeting_date = '2026-11-05'")
+
+
+def test_pages_cited_by_the_most_targeted_query_come_first(monkeypatch) -> None:
+    monkeypatch.setattr(boc_agent, "get_page_text", lambda f, p: f"text of {f} p.{p}")
+    broad = {"sql": "q1", "params": [], "error": None,
+             "rows": [{"source_file": f"old{i}.pdf", "page_number": i} for i in range(1, 17)]}
+    narrow = {"sql": "q2", "params": [], "error": None,
+              "rows": [{"source_file": "2025-07-01_minutes.pdf", "page_number": 129}]}
+    pages = boc_agent.row_pages([broad, narrow], have=[])
+    assert [(d["source_file"], d["page_number"]) for d in pages][:2] == [("2025-07-01_minutes.pdf", 129),
+                                                                         ("old1.pdf", 1)]
+    assert len(pages) == 4 and pages[0]["text"].startswith("[[p.129]]")

@@ -528,6 +528,37 @@ def audit_sql(q: str, names: list[str], years: list[str]) -> list[tuple[str, tup
     return out
 
 
+def _sql_literal(v: Any) -> str:
+    if v is None:
+        return "NULL"
+    if isinstance(v, bool):
+        return str(int(v))
+    if isinstance(v, (int, float)):
+        return repr(v)
+    return "'" + str(v).replace("'", "''") + "'"
+
+
+def inline_params(sql: str, params: list | tuple) -> str:
+    """The query with each ? outside a string literal replaced by its value as an SQL literal: the model copies
+    queries into its claims without their parameters ('Incorrect number of bindings supplied', 2026-12-13), so
+    it is shown, and its claims are checked with, statements that run as they stand. Unchanged if the count of
+    placeholders and values differ."""
+    if not params:
+        return sql
+    out, n, in_str = [], 0, False
+    for ch in sql:
+        if ch == "'":
+            in_str = not in_str
+        if ch == "?" and not in_str:
+            if n >= len(params):
+                return sql
+            out.append(_sql_literal(params[n]))
+            n += 1
+        else:
+            out.append(ch)
+    return "".join(out) if n == len(params) else sql
+
+
 def run_sql(queries: list[tuple[str, tuple]]) -> list[dict[str, Any]]:
     results = []
     for sql, params in queries:
@@ -668,10 +699,16 @@ def verify_citation(c: Citation) -> tuple[bool, str, Citation]:
     return False, f"quote not found verbatim on {c.source_file} p.{c.page_number}: {c.quote[:80]!r}", c
 
 
-def verify_claims(claims: list[Claim]) -> tuple[list[Claim], list[str]]:
+def verify_claims(claims: list[Claim], sql_results: list[dict] | None = None) -> tuple[list[Claim], list[str]]:
     failures: list[str] = []
     out: list[Claim] = []
+    template = {" ".join(r["sql"].split()): r["params"] for r in sql_results or [] if r.get("params")}
     for cl in claims:
+        if cl.sql_evidence and "?" in cl.sql_evidence:
+            params = template.get(" ".join(cl.sql_evidence.split()))
+            if params:
+                cl = Claim(statement=cl.statement, citations=cl.citations,
+                           sql_evidence=inline_params(cl.sql_evidence, params))
         cites = []
         for c in cl.citations:
             ok, msg, fixed = verify_citation(c)
@@ -808,8 +845,9 @@ def row_pages(sql: list[dict], have: list[dict], limit: int = 4) -> list[dict[st
     seen = {(d["source_file"], p) for d in have
             for p in range(d["page_number"], (d.get("page_end") or d["page_number"]) + 1)}
     out: list[dict[str, Any]] = []
-    for r in sql:
-        for row in r.get("rows") or []:
+    # the most targeted queries first: two rows quoting 'mark me yes' before sixteen exception rows
+    for r in sorted((r for r in sql if r.get("rows")), key=lambda r: len(r["rows"])):
+        for row in r["rows"]:
             src, page = row.get("source_file"), row.get("page_number")
             if not isinstance(src, str) or not isinstance(page, int) or (src, page) in seen:
                 continue
@@ -833,7 +871,9 @@ def _evidence_block(docs: list[dict], sql: list[dict]) -> str:
                      f"date={d['meeting_date']} type={d['document_type']} measure={d['measure_id']}\n{d['text']}")
     for r in sql:
         rows = json.dumps(r["rows"][:60], default=str)
-        parts.append(f"[SQL] {r['sql']} params={r['params']}\nerror={r['error']}\nrows={rows}")
+        shown = inline_params(r["sql"], r["params"])
+        params = f" params={r['params']}" if shown == r["sql"] and r["params"] else ""
+        parts.append(f"[SQL] {shown}{params}\nerror={r['error']}\nrows={rows}")
     return "\n\n".join(parts) or "(no evidence found)"
 
 
@@ -955,7 +995,11 @@ def answer(question: str, force_route: Route | None = None) -> AgentResponse:
         if route in (Route.RAG_DOCS, Route.BOTH):
             docs = gather_docs(question)
         if use_llm and sql_results:
-            docs = docs + row_pages(sql_results, docs)
+            # the pages the query rows cite are the most specific excerpts: they go first, where the model reads
+            # them (a 43,000-character block once buried the answer after eight unrelated search hits)
+            docs = row_pages(sql_results, docs) + docs
+            for i, d in enumerate(docs, 1):
+                d["id"] = f"E{i}"
         if use_llm:
             try:
                 draft = llm_answer(question, docs, sql_results, extra)
@@ -965,7 +1009,7 @@ def answer(question: str, force_route: Route | None = None) -> AgentResponse:
         else:
             draft = evidence_mode_answer(question, docs, sql_results)
 
-        claims, failures = verify_claims(draft.claims)
+        claims, failures = verify_claims(draft.claims, sql_results)
         if draft.insufficient_evidence and not claims:
             failures = []  # a refusal makes no claims to verify
         deterministic = AuditResult(passed=not failures, problems=failures)
