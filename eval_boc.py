@@ -255,9 +255,14 @@ def main(argv: list[str] | None = None) -> int:
     cases = [c for c in CASES if not args.only or c.id in args.only]
     results = [run_case(c, conn) for c in cases]
     passed = sum(r["passed"] for r in results)
+    llm = bool(get_settings().google_api_key)
+    # With a key, an answer can still fall back to evidence mode when a Gemini call fails (a free-tier rate
+    # limit): such a pass is not a pass of a model-written answer, and the report says how many there were.
+    fell_back = [r["id"] for r in results if llm and r.get("response", "").startswith("EVIDENCE MODE")]
     report = {"passed": passed, "failed": len(results) - passed, "total": len(results),
               "accuracy": round(passed / max(1, len(results)), 3),
-              "llm": bool(get_settings().google_api_key), "results": results}
+              "llm": llm, "model_written": len(results) - len(fell_back) if llm else 0,
+              "fell_back_to_evidence_mode": fell_back, "results": results}
     if args.json:
         print(json.dumps(report, default=str))          # one line: sync_boc.py reads the last line
     else:
@@ -265,8 +270,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[{'PASS' if r['passed'] else 'FAIL'}] {r['id']}: {r['question']}")
             for p in r["problems"]:
                 print(f"        - {p}")
-        print(f"\n{passed}/{len(results)} passed ({report['accuracy']:.0%})"
-              f"{'' if report['llm'] else ' - evidence mode (no GOOGLE_API_KEY)'}")
+        mode = (" - evidence mode (no GOOGLE_API_KEY)" if not llm else
+                f" - {report['model_written']} written by the model, {len(fell_back)} fell back to evidence mode "
+                f"(a Gemini call failed: {', '.join(fell_back)})" if fell_back else " - all written by the model")
+        print(f"\n{passed}/{len(results)} passed ({report['accuracy']:.0%}){mode}")
     return 0 if passed == len(results) else 1
 
 

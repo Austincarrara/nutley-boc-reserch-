@@ -260,4 +260,12 @@ if __name__ == "__main__":
                                           "eval")
                       if k in rep}, default=str))
     ev = rep.get("eval") or {}
+    if ev.get("total"):
+        back = ev.get("fell_back_to_evidence_mode") or []
+        print(f"eval: {ev['passed']}/{ev['total']} passed; " + (
+            f"{ev.get('model_written', 0)} written by the model, {len(back)} fell back to evidence mode"
+            if ev.get("llm") else "evidence mode (no GOOGLE_API_KEY)"))
+        if back:   # shown on the run's summary page: a pass in evidence mode is not a pass of the model's answer
+            print(f"::warning::{len(back)} eval answers fell back to evidence mode because a Gemini call failed "
+                  f"(usually the free tier's rate limit): {', '.join(back)}")
     sys.exit(1 if ev.get("failed") else 0)
