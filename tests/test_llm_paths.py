@@ -125,7 +125,7 @@ def test_quote_differing_only_in_letter_case_shows_the_pages_own_text(monkeypatc
     monkeypatch.setattr(boc_agent, "get_page_text", lambda f, p: page if p == 23 else "")
     ok, note, fixed = boc_agent.verify_citation(Citation(source_file="m.pdf", page_number=23,
                                                          quote="ORDINANCE NUMBER 3575, ordinance of the board"))
-    assert ok and "letter case" in note and fixed.quote == "Ordinance Number 3575, ordinance of the Board"
+    assert ok and "page's own text" in note and fixed.quote == "Ordinance Number 3575, ordinance of the Board"
     ok, note, _ = boc_agent.verify_citation(Citation(source_file="m.pdf", page_number=23, quote="ORDINANCE NO. 3575"))
     assert not ok and "not found verbatim" in note     # different words are still refused
 
@@ -195,3 +195,43 @@ def test_pages_cited_by_the_most_targeted_query_come_first(monkeypatch) -> None:
     assert [(d["source_file"], d["page_number"]) for d in pages][:2] == [("2025-07-01_minutes.pdf", 129),
                                                                          ("old1.pdf", 1)]
     assert len(pages) == 4 and pages[0]["text"].startswith("[[p.129]]")
+
+
+def test_copying_slips_that_change_no_word_are_accepted_and_others_refused(monkeypatch) -> None:
+    """2026-10-20 RES 284-26 p.15: a quote ended with a period where the page goes on, or with a scan's
+    '6- 01-402-299' closed up, is the same words; a different amount is not."""
+    from boc_models import Citation
+    page = ("WHEREAS, the anticipated term of this contract is November 1, 2026, through October 31, 2027, at a "
+            "total cost of $87,000.00, with $14,500.00 allocated to accounts 6-01-302-299, 6- 01-402-299, and")
+    monkeypatch.setattr(boc_agent, "get_page_text", lambda f, p: page if p == 15 else "")
+    def check(q: str):
+        return boc_agent.verify_citation(Citation(source_file="r.pdf", page_number=15, quote=q))
+    ok, _, fixed = check("through October 31, 2027, at a total cost of $87,000.00.")
+    assert ok and fixed.quote.endswith("$87,000.00")
+    assert check("allocated to accounts 6-01-302-299, 6-01-402-299, and")[0]
+    assert not check("through October 31, 2027, at a total cost of $97,000.00.")[0]
+    assert not check("at a total cost of $87,000.00 per year")[0]
+
+
+@pytest.mark.skipif(not DB.exists(), reason="needs the knowledge base")
+def test_marked_yes_question_gets_the_measures_the_member_missed() -> None:
+    q = "Did a commissioner ask the clerk to mark him yes on resolutions he missed while out of the room?"
+    first = boc_agent.run_sql(boc_agent.absent_vote_sql(q)[:1])[0]
+    assert {(r["meeting_date"], r["measure_id"], r["commissioner"]) for r in first["rows"]} >= {
+        ("2025-07-01", "RES 167-25", "SCARPELLI"), ("2025-07-01", "RES 168-25", "SCARPELLI")}
+
+
+def test_adopting_a_snapshot_keeps_embedded_vectors_and_drops_orphans(monkeypatch, tmp_path) -> None:
+    import chromadb
+    import sync_boc
+    col = chromadb.PersistentClient(path=str(tmp_path / "chroma")).get_or_create_collection("kb_test")
+    col.add(ids=["c1", "c2", "gone"], embeddings=[[0.1, 0.2], [0.2, 0.1], [0.3, 0.3]])
+    db = sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE chunks (chunk_id TEXT PRIMARY KEY, embedded INTEGER NOT NULL DEFAULT 0)")
+    db.executemany("INSERT INTO chunks (chunk_id) VALUES (?)", [("c1",), ("c2",), ("new",)])
+    monkeypatch.setattr(sync_boc, "get_settings",
+                        lambda: SimpleNamespace(chroma_dir=tmp_path / "chroma", collection_name="kb_test"))
+    monkeypatch.setattr(sync_boc, "connect", lambda: db)
+    assert sync_boc.adopt_snapshot_vectors() == {"kept": 2, "removed": 1}
+    assert dict(db.execute("SELECT chunk_id, embedded FROM chunks")) == {"c1": 1, "c2": 1, "new": 0}
+    assert sorted(col.get(include=[])["ids"]) == ["c1", "c2"]

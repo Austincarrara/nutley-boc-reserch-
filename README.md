@@ -160,8 +160,11 @@ Township vendors?*
 `.github/workflows/sync_boc.yml` runs `sync_boc.py` **every Wednesday at 11:17 UTC** (6:17 a.m.
 EST / 7:17 a.m. EDT), the morning after the Board's Tuesday meetings, again **on Saturdays at 15:41
 UTC** (for minutes and vote forms posted later in the week), and on demand. The knowledge base
-persists in the Actions cache (the first run unpacks `seed/` instead of starting from nothing); the
-Saturday run also keeps that cache from expiring, since GitHub deletes a cache unused for 7 days.
+persists in the Actions cache. A run unpacks `seed/` when there is no cache yet or when the committed
+snapshot is newer than the one the cached database started from (its checksum is kept in
+`data/seed_sha256`): the sync then fetches anything posted since, and the vectors already embedded are
+kept (`python sync_boc.py --adopt-snapshot`). The Saturday run also keeps that cache from expiring,
+since GitHub deletes a cache unused for 7 days.
 When the parsing code has changed since the stored rows were derived, the sync derives them again
 from the stored page text (a fingerprint of the code is kept in `kb_meta`), so a parser fix applies to
 every meeting, not only new ones. The sync report is uploaded as an artifact. Store the key as the

@@ -50,16 +50,27 @@ jobs:
           path: |
             data/boc.sqlite3
             data/chroma
+            data/seed_sha256
             agent_lessons.json
           key: boc-kb-${{ github.run_id }}
           restore-keys: boc-kb-
 
-      - name: First run only - unpack the committed database snapshot
-        if: steps.restore.outputs.cache-matched-key == ''
+      # The committed snapshot (seed/) is rebuilt and checked locally after each review round. When it is newer
+      # than the snapshot the cached database started from (or there is no cache yet), it replaces the cached
+      # database: the sync then fetches anything posted since, and the vectors already embedded are kept.
+      - name: Use the committed database snapshot when it is newer than the cached copy
         run: |
-          mkdir -p data
-          cat seed/boc.sqlite3.xz.part-* | xz -d > data/boc.sqlite3
-          test "$(sha256sum < data/boc.sqlite3 | cut -d' ' -f1)" = "$(tail -1 seed/SHA256SUMS | cut -d' ' -f1)"
+          want="$(tail -1 seed/SHA256SUMS | cut -d' ' -f1)"
+          if [ "$want" != "$(cat data/seed_sha256 2>/dev/null)" ]; then
+            mkdir -p data
+            cat seed/boc.sqlite3.xz.part-* | xz -d > data/boc.sqlite3.seed
+            test "$(sha256sum < data/boc.sqlite3.seed | cut -d' ' -f1)" = "$want"
+            mv data/boc.sqlite3.seed data/boc.sqlite3
+            echo "$want" > data/seed_sha256
+            python sync_boc.py --adopt-snapshot
+          else
+            echo "cached database already started from this snapshot"
+          fi
 
       - name: Sync, ingest and evaluate
         run: python sync_boc.py ${{ inputs.full && '--full' || '' }}
@@ -71,6 +82,7 @@ jobs:
           path: |
             data/boc.sqlite3
             data/chroma
+            data/seed_sha256
             agent_lessons.json
           key: boc-kb-${{ github.run_id }}
 

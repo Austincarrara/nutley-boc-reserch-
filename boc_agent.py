@@ -283,7 +283,14 @@ def absent_vote_sql(q: str) -> list[tuple[str, tuple]]:
     where a member asks the clerk to mark a yes vote."""
     if not _ABSENT_VOTE_WORDS.search(q):
         return []
-    return [("SELECT meeting_date, measure_id, commissioner, raw_text, source_file, page_number FROM vote_exceptions "
+    asked = ("SELECT f.meeting_date FROM pages p JOIN processed_files f ON f.source_file = p.source_file "
+             "WHERE f.document_type = 'minutes' AND (lower(p.text) LIKE '%mark me yes%' OR lower(p.text) LIKE "
+             "'%mark me down as yes%' OR lower(p.text) LIKE '%mark me as yes%')")
+    return [# the measures a member missed at the meetings where they asked to be marked yes (RES 167-25 and 168-25,
+            # 2025-07-01): the answer names them
+            ("SELECT meeting_date, measure_id, commissioner, raw_text, source_file, page_number FROM vote_exceptions "
+             f"WHERE reason = 'source_conflict' AND meeting_date IN ({asked}) ORDER BY meeting_date, measure_id", ()),
+            ("SELECT meeting_date, measure_id, commissioner, raw_text, source_file, page_number FROM vote_exceptions "
              "WHERE reason = 'source_conflict' ORDER BY meeting_date", ()),
             ("SELECT p.source_file, p.page_number, substr(p.text, max(1, instr(lower(p.text), 'mark me') - 220), 460) "
              "AS words FROM pages p JOIN processed_files f ON f.source_file = p.source_file "
@@ -673,7 +680,18 @@ def _quote_on(page: str | None, q: str) -> str | None:
     if q in text:
         return q
     m = re.search(re.escape(q), text, re.I)
-    return m.group(0) if m else None
+    if m:
+        return m.group(0)
+    # Two copying slips that change no word: a space the scan left after a hyphen ('6- 01-402-299' copied as
+    # '6-01-402-299') and punctuation added at the end of the quote ('$87,000.00.' where the page goes on
+    # ', with ...'). The page's own span (spaces after hyphens closed up) is what is shown.
+    loose = re.sub(r"(?<=[-\u2013])\s+", "", text)
+    lq = re.sub(r"(?<=[-\u2013])\s+", "", q).rstrip(".,;: ")
+    if len(lq) >= 8:
+        m = re.search(re.escape(lq), loose, re.I)
+        if m:
+            return m.group(0)
+    return None
 
 
 def verify_citation(c: Citation) -> tuple[bool, str, Citation]:
@@ -692,7 +710,7 @@ def verify_citation(c: Citation) -> tuple[bool, str, Citation]:
         fixed = Citation(source_file=c.source_file, page_number=c.page_number + delta,
                          quote=c.quote if found == q else found)
         notes = ([f"page corrected {c.page_number}->{fixed.page_number}"] if delta else []) + (
-            ["quote letter case corrected to the page's"] if found != q else [])
+            ["quote matched to the page's own text (letter case, a space after a hyphen, end punctuation)"] if found != q else [])
         return True, "; ".join(notes), fixed
     if page is None:
         return False, f"no such page: {c.source_file} p.{c.page_number}", c

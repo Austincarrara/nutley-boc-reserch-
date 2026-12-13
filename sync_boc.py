@@ -210,6 +210,37 @@ def sync(full: bool = False, refresh_days: int = 120, workers: int = 3, evaluate
     return report
 
 
+def adopt_snapshot_vectors() -> dict[str, int]:
+    """After the workflow swaps the cached database for a newer committed snapshot (seed/), keep the vectors the
+    earlier runs embedded: mark their chunks as embedded, and drop vectors whose chunk the snapshot does not have,
+    so search never cites text that is no longer in the database. The free embedding quota is small (a few
+    hundred chunks a run), so none of it is spent twice."""
+    s = get_settings()
+    if not Path(s.chroma_dir).exists():
+        return {"kept": 0, "removed": 0}
+    import chromadb
+    try:
+        col = chromadb.PersistentClient(path=str(s.chroma_dir)).get_collection(s.collection_name)
+    except Exception as e:   # no collection yet
+        log.warning("no vector collection to keep: %s", e)
+        return {"kept": 0, "removed": 0}
+    ids: list[str] = []
+    while True:
+        got = col.get(include=[], limit=5000, offset=len(ids))["ids"]
+        if not got:
+            break
+        ids += got
+    conn = connect()
+    have = {r[0] for r in conn.execute("SELECT chunk_id FROM chunks")}
+    keep = [i for i in ids if i in have]
+    stale = [i for i in ids if i not in have]
+    for k in range(0, len(stale), 500):
+        col.delete(ids=stale[k:k + 500])
+    conn.executemany("UPDATE chunks SET embedded = 1 WHERE chunk_id = ?", [(i,) for i in keep])
+    conn.commit()
+    return {"kept": len(keep), "removed": len(stale)}
+
+
 if __name__ == "__main__":
     logging.basicConfig(level=logging.WARNING, format="%(asctime)s %(levelname)s %(message)s")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -218,7 +249,12 @@ if __name__ == "__main__":
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--no-eval", action="store_true")
     ap.add_argument("--no-law", action="store_true", help="skip the weekly statute refresh")
+    ap.add_argument("--adopt-snapshot", action="store_true",
+                    help="after replacing data/boc.sqlite3 with seed/, keep the vectors already embedded, then exit")
     a = ap.parse_args()
+    if a.adopt_snapshot:
+        print(json.dumps(adopt_snapshot_vectors()))
+        sys.exit(0)
     rep = sync(a.full, a.refresh_days, a.workers, not a.no_eval, law=not a.no_law)
     print(json.dumps({k: rep[k] for k in ("new_doc_urls", "download", "replaced_files", "ingest", "rederived", "law",
                                           "eval")
