@@ -633,20 +633,36 @@ def gather_docs(question: str, k: int | None = None) -> list[dict[str, Any]]:
 # Deterministic verification
 # ---------------------------------------------------------------------------
 
+def _quote_on(page: str | None, q: str) -> str | None:
+    """The quote as the page prints it: the same characters (whitespace/quote marks normalised), or the page's own
+    span when the quote differs only in letter case ('ORDINANCE NO. 3575' for 'Ordinance No. 3575')."""
+    if page is None:
+        return None
+    text = normalize_for_match(page)
+    if q in text:
+        return q
+    m = re.search(re.escape(q), text, re.I)
+    return m.group(0) if m else None
+
+
 def verify_citation(c: Citation) -> tuple[bool, str, Citation]:
     """Quote must appear verbatim (whitespace/quote-mark normalised) on the cited page.
-    If it is on a neighbouring page of the same file, the page number is corrected."""
+    If it is on a neighbouring page of the same file, the page number is corrected; if it differs from the page
+    only in letter case, the page's own text replaces it, so what is shown is always what the page prints."""
     q = normalize_for_match(c.quote)
     if len(q) < 8:
         return False, f"quote too short to verify: {c.quote!r}", c
     page = get_page_text(c.source_file, c.page_number)
-    if page is not None and q in normalize_for_match(page):
-        return True, "", c
-    for delta in (-1, 1, -2, 2):
-        other = get_page_text(c.source_file, c.page_number + delta)
-        if other is not None and q in normalize_for_match(other):
-            fixed = Citation(source_file=c.source_file, page_number=c.page_number + delta, quote=c.quote)
-            return True, f"page corrected {c.page_number}->{fixed.page_number}", fixed
+    for delta in (0, -1, 1, -2, 2):
+        text = page if delta == 0 else get_page_text(c.source_file, c.page_number + delta)
+        found = _quote_on(text, q)
+        if found is None:
+            continue
+        fixed = Citation(source_file=c.source_file, page_number=c.page_number + delta,
+                         quote=c.quote if found == q else found)
+        notes = ([f"page corrected {c.page_number}->{fixed.page_number}"] if delta else []) + (
+            ["quote letter case corrected to the page's"] if found != q else [])
+        return True, "; ".join(notes), fixed
     if page is None:
         return False, f"no such page: {c.source_file} p.{c.page_number}", c
     return False, f"quote not found verbatim on {c.source_file} p.{c.page_number}: {c.quote[:80]!r}", c
@@ -705,6 +721,14 @@ Rules:
 - Offices and membership come from member_offices / member_terms (each row quotes the appointing
   record). Ordinance dates come from ordinance_headers (an 'intro' copy shows only SCHEDULED dates).
 - If the minutes of a meeting are not online, say so rather than inferring what happened there.
+- Quote only from the document excerpts ([E...] blocks). An SQL row's source_file and page_number are not text:
+  support a claim about a row with sql_evidence, or quote that page if it is given as an excerpt.
+- When the question is about a particular document (an audit, a budget, an ordinance, a meeting's minutes), cite
+  that document itself when it is in the evidence, before any later record that quotes or summarises it.
+- Give amounts exactly as the evidence prints them, with cents where it has them; when two records give the same
+  amount, use and cite the more precise one.
+- Rows or excerpts from an outside record (source_file starting 'outside_', the campaign_* tables) are data the
+  user supplied, not Township documents: call them an outside record whenever you use them.
 - Law excerpts (document_type 'law', source_file like 'N.J.S.A. 10:4-12' or 'N.J. Const. ...') are the
   official text as of the version stated in law_sources. Quote them exactly. You may set what a statute
   says beside what the records show, but never conclude that anyone broke the law: that is for a court
@@ -745,6 +769,14 @@ def _safe(fn, fallback, *args):
         return fallback
 
 
+def combine_routes(heuristic: Route, model: Route) -> Route:
+    """The model's route, except that a question the deterministic router sends to BOTH (it names a member, a
+    measure number, money, an audit, a budget figure or a campaign, so read-only SQL templates exist for it) keeps
+    both tools: the model once sent 'How much did the 2024 budget raise by taxation?' to the documents alone and
+    answered with the cap sheet's rounded figure instead of the budget line's exact amount."""
+    return Route.BOTH if heuristic == Route.BOTH else model
+
+
 def llm_route(question: str) -> Route:
     prompt = ("Classify the question. SQL_VOTES = counts/tallies/how members voted; RAG_DOCS = content of "
               "ordinances, resolutions, agendas, minutes, discussion, reasons, law; BOTH = needs both.\n"
@@ -767,6 +799,31 @@ def llm_sql(question: str) -> list[tuple[str, tuple]]:
     except Exception as e:
         log.warning("LLM SQL failed (%s)", e)
         return []
+
+
+def row_pages(sql: list[dict], have: list[dict], limit: int = 4) -> list[dict[str, Any]]:
+    """The pages the SQL rows cite (a vote's roll call, a budget line, an audit's recommendation), as excerpts, so
+    a claim about a row can quote the page it came from. Without them the model once 'quoted' ORDINANCE NO. 3575
+    from a roll-call page that reads 'I'll move it. ... COMMISSIONER TUCCI: Abstain.' (2025-01-07 p.24)."""
+    seen = {(d["source_file"], p) for d in have
+            for p in range(d["page_number"], (d.get("page_end") or d["page_number"]) + 1)}
+    out: list[dict[str, Any]] = []
+    for r in sql:
+        for row in r.get("rows") or []:
+            src, page = row.get("source_file"), row.get("page_number")
+            if not isinstance(src, str) or not isinstance(page, int) or (src, page) in seen:
+                continue
+            seen.add((src, page))
+            text = get_page_text(src, page)
+            if not text:
+                continue
+            out.append({"id": f"E{len(have) + len(out) + 1}", "source_file": src, "page_number": page,
+                        "page_end": page, "meeting_date": row.get("meeting_date"), "document_type": "page cited by "
+                        "an SQL row", "measure_id": row.get("measure_id"), "text": f"[[p.{page}]]\n{text[:6000]}",
+                        "exact": False, "section": ""})
+            if len(out) >= limit:
+                return out
+    return out
 
 
 def _evidence_block(docs: list[dict], sql: list[dict]) -> str:
@@ -870,11 +927,23 @@ def evidence_mode_answer(question: str, docs: list[dict], sql: list[dict]) -> Dr
 # Orchestration
 # ---------------------------------------------------------------------------
 
+OUTSIDE_RECORD_NOTE = ("Source note: the campaign-finance figures above come from an outside record (ELEC data "
+                       "supplied by the user), not a Township document, and were not checked against ELEC.")
+_OUTSIDE_SQL = re.compile(r"(?i)\bcampaign_\w+")
+
+
+def uses_outside_record(claims: list[Claim]) -> bool:
+    """Whether any verified claim rests on the outside record (a cited 'outside_' file or a campaign_* table)."""
+    return any(ct.source_file.startswith("outside_") for cl in claims for ct in cl.citations) or any(
+        cl.sql_evidence and _OUTSIDE_SQL.search(cl.sql_evidence) for cl in claims)
+
+
 def answer(question: str, force_route: Route | None = None) -> AgentResponse:
     s = get_settings()
     use_llm = bool(s.google_api_key)
-    route = force_route or (_safe(llm_route, heuristic_route(question), question) if use_llm
-                            else heuristic_route(question))
+    heuristic = heuristic_route(question)
+    route = force_route or (combine_routes(heuristic, _safe(llm_route, heuristic, question)) if use_llm
+                            else heuristic)
     attempts, extra = 0, ""
     while True:
         attempts += 1
@@ -885,6 +954,8 @@ def answer(question: str, force_route: Route | None = None) -> AgentResponse:
             sql_results = run_sql(queries)
         if route in (Route.RAG_DOCS, Route.BOTH):
             docs = gather_docs(question)
+        if use_llm and sql_results:
+            docs = docs + row_pages(sql_results, docs)
         if use_llm:
             try:
                 draft = llm_answer(question, docs, sql_results, extra)
@@ -913,7 +984,10 @@ def answer(question: str, force_route: Route | None = None) -> AgentResponse:
             continue
         if ok or attempts > s.max_retries:
             final_claims = claims if not failures else [c for c in claims if c.citations or c.sql_evidence]
-            return AgentResponse(question=question, route=route, answer=draft.answer, claims=final_claims,
+            text = draft.answer
+            if uses_outside_record(final_claims) and "outside record" not in text.lower():
+                text += "\n\n" + OUTSIDE_RECORD_NOTE
+            return AgentResponse(question=question, route=route, answer=text, claims=final_claims,
                                  insufficient_evidence=draft.insufficient_evidence,
                                  sql_queries=[r["sql"] for r in sql_results], citation_failures=failures,
                                  audit=audit, attempts=attempts)

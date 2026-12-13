@@ -105,3 +105,64 @@ def test_embedding_backs_off_on_rate_limit_then_stops_without_raising(monkeypatc
     _wire(monkeypatch, conn2, stuck)
     assert boc_rag.embed_pending(batch=3) == 0                     # persistent 429: stop, keep nothing marked
     assert conn2.execute("SELECT SUM(embedded) FROM chunks").fetchone()[0] == 0
+
+
+# ---- fixes from the first scheduled run with a Gemini key (2026-12-13: 16/20) ----
+
+def test_questions_with_sql_templates_keep_both_tools_whatever_the_model_routes() -> None:
+    """The model sent the 2024 tax-levy and 2025 audit questions to the documents alone and missed the exact rows."""
+    for q in ("How much did Nutley's 2024 adopted budget raise by taxation for municipal purposes?",
+              "What did the auditor recommend in the Township's 2025 audit?",
+              "Did Antonelli Kantor Rivera contribute to any commissioner's campaign?"):
+        assert boc_agent.heuristic_route(q) == Route.BOTH
+        assert boc_agent.combine_routes(boc_agent.heuristic_route(q), Route.RAG_DOCS) == Route.BOTH
+    assert boc_agent.combine_routes(Route.RAG_DOCS, Route.SQL_VOTES) == Route.SQL_VOTES
+
+
+def test_quote_differing_only_in_letter_case_shows_the_pages_own_text(monkeypatch) -> None:
+    from boc_models import Citation
+    page = "MAYOR KELLY: Now the second piece, this is Ordinance Number 3575, ordinance of the Board of Commissioners"
+    monkeypatch.setattr(boc_agent, "get_page_text", lambda f, p: page if p == 23 else "")
+    ok, note, fixed = boc_agent.verify_citation(Citation(source_file="m.pdf", page_number=23,
+                                                         quote="ORDINANCE NUMBER 3575, ordinance of the board"))
+    assert ok and "letter case" in note and fixed.quote == "Ordinance Number 3575, ordinance of the Board"
+    ok, note, _ = boc_agent.verify_citation(Citation(source_file="m.pdf", page_number=23, quote="ORDINANCE NO. 3575"))
+    assert not ok and "not found verbatim" in note     # different words are still refused
+
+
+def test_answer_resting_on_the_outside_record_always_says_so() -> None:
+    from boc_models import Citation
+    outside = Claim(statement="gift", citations=[Citation(source_file="outside_All_Nutley_BoC_ELEC_Contributions.xlsx",
+                                                          page_number=301, quote="ANTONELLI KANTOR RIVERA")])
+    by_sql = Claim(statement="gift", sql_evidence="SELECT amount FROM campaign_contributions WHERE row_number = 301")
+    votes = Claim(statement="vote", sql_evidence="SELECT vote FROM votes WHERE measure_id = 'ORD 3575'")
+    assert boc_agent.uses_outside_record([outside]) and boc_agent.uses_outside_record([votes, by_sql])
+    assert not boc_agent.uses_outside_record([votes])
+
+
+@pytest.mark.skipif(not DB.exists(), reason="needs the knowledge base")
+def test_model_sees_the_pages_its_sql_rows_cite_and_labels_outside_records(monkeypatch) -> None:
+    from boc_models import DraftAnswer
+    monkeypatch.setenv("GOOGLE_API_KEY", "dummy-key-for-test")
+    monkeypatch.setattr(boc_rag, "vector_store", lambda: None)
+    monkeypatch.setattr(boc_agent, "save_lesson", lambda *a, **k: None)
+    seen: dict[str, str] = {}
+
+    def fake(model_cls, system, user):
+        if model_cls is boc_agent.RouteDecision:
+            return boc_agent.RouteDecision(route=Route.SQL_VOTES)
+        if model_cls is boc_agent.SqlPlan:
+            return boc_agent.SqlPlan(queries=[])
+        if model_cls is DraftAnswer:
+            seen["evidence"] = user
+            return DraftAnswer(answer="Yes: two gifts to Commissioner Petracco's 2024 campaign.", claims=[
+                Claim(statement="gifts", sql_evidence="SELECT contributor, amount FROM campaign_contributions "
+                                                      "WHERE contributor LIKE '%ANTONELLI KANTOR RIVERA%'")])
+        return boc_agent.AuditResult(passed=True)
+
+    monkeypatch.setattr(boc_agent, "_structured", fake)
+    r = boc_agent.answer("Did Antonelli Kantor Rivera contribute to any commissioner's campaign?")
+    assert r.route == Route.BOTH                        # the model's SQL_VOTES did not drop the documents
+    assert "outside record" in r.answer.lower() and not r.citation_failures
+    r = boc_agent.answer("How did Commissioner Tucci vote on the adoption of Ordinance 3575?")
+    assert "COMMISSIONER TUCCI: Abstain." in seen["evidence"]   # the roll-call page itself is in the evidence

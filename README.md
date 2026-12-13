@@ -180,8 +180,13 @@ Without GitHub, the equivalent cron line:
   connection is opened `mode=ro` with `PRAGMA query_only`; an SQLite authorizer denies every action
   except reads. LLM-written SQL that fails any layer is reported, never executed.
 * **Zero-hallucination grounding**: every claim needs a verified quote (whitespace-normalised, exact
-  otherwise; a quote found on a neighbouring page is re-cited to that page) or the SQL that produced
-  it. Unverified claims are removed and the failure is logged.
+  otherwise; a quote found on a neighbouring page is re-cited to that page, and one that differs from
+  the page only in letter case is replaced by the page's own text) or the SQL that produced it.
+  Unverified claims are removed and the failure is logged. The model is shown the pages its SQL rows
+  cite (a roll call, a budget line) so it can quote them, and may quote nothing else.
+* **Routing**: the model chooses the tools, but a question the deterministic router sends to `BOTH`
+  (it names a member, a measure number, money, an audit, a budget figure or a campaign) keeps both.
+  An answer that uses the outside campaign record always says so.
 * **Self-audit**: after drafting, the answer is graded against the evidence. A failure writes one
   concise, reusable rule to `agent_lessons.json` (near-duplicates only bump a counter) and the
   question is retried with `BOTH` tools. Lessons are fed into later prompts.
