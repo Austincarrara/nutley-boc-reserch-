@@ -606,3 +606,557 @@ def test_executive_session_motion_is_not_the_item_announced_for_after_it():
     closed = AgendaItem("RES 99-22", "resolution", "TUCCI", "Executive Session - Contract Negotiations", 2)
     led = build_transcript_votes("t.pdf", pages, dt.date(2022, 4, 5), [budget, closed])
     assert {v.measure_id for v in led.votes} == {"RES 99-22"}
+
+
+def test_member_answer_without_a_colon_is_read():
+    """2025-09-16 p.33: the reporter left out the colon after every one of the Mayor's answers ('MAYOR KELLY Aye.'),
+    so Mayor Kelly's votes at that meeting were missing."""
+    import datetime as dt
+    from boc_models import PageText
+    from boc_votes import build_transcript_votes
+    text = ("DEPUTY MAYOR EVANS: ... that the Treasurer is hereby authorized to refund overpayments of tax charges in "
+            "the amount of $5,719.18 for Block 5800, Lot 28. So move.\nCOMMISSIONER TUCCI: Second.\n"
+            "THE CLERK: Deputy Mayor Evans?\nDEPUTY MAYOR EVANS: Aye.\nTHE CLERK: Commissioner Tucci?\n"
+            "COMMISSIONER TUCCI: Aye.\nTHE CLERK: Commissioner Scarpelli?\nCOMMISSIONER SCARPELLI: Aye.\n"
+            "THE CLERK: Commissioner Petracco?\nCOMMISSIONER PETRACCO: Aye.\nTHE CLERK: Mayor Kelly?\n"
+            "MAYOR KELLY Aye.\nDEPUTY MAYOR EVANS: Whereas, David Berry, Jr. is employed by the Township\n")
+    led = build_transcript_votes("t.pdf", [PageText(page_number=33, text=text, ocr=False)], dt.date(2025, 9, 16), [])
+    assert {v.commissioner: v.vote.value for v in led.votes} == {m: "AYE" for m in
+                                                                ("EVANS", "TUCCI", "SCARPELLI", "PETRACCO", "KELLY")}
+
+
+def test_meeting_question_reads_the_ordinance_headers_as_well_as_the_agenda() -> None:
+    """An agenda need not list every ordinance introduced that night, so a question about a meeting named by its
+    date also reads the ordinances whose own headers give that date, and goes to both tools."""
+    from boc_agent import Route, heuristic_route, meeting_sql
+    q = "What ordinances were introduced at the November 5, 2026 meeting?"
+    assert heuristic_route(q) is Route.BOTH
+    queries = meeting_sql(q)
+    assert any("ordinance_headers" in sql and args == ("2026-11-05",) for sql, args in queries)
+    assert any("agenda_items" in sql for sql, _ in queries)
+    assert all(sql.lstrip().upper().startswith("SELECT") for sql, _ in queries)
+    assert meeting_sql("How many NAY votes did Evans cast?") == []
+
+
+def test_vote_quoted_with_apostrophes_is_read() -> None:
+    """Some 2013 transcripts quote a vote with doubled apostrophes: "COMMISSIONER SCARPELLI: ''AYE''."."""
+    from boc_votes import VoteValue, classify_response
+    assert classify_response("''AYE''.") is VoteValue.AYE
+    assert classify_response("'AYE.e''") is VoteValue.AYE
+    assert classify_response("I'll abstain.") is VoteValue.ABSTAIN
+    assert classify_response("'No.'") is VoteValue.NAY
+
+
+def test_spoken_votes_with_leading_words_or_slips_are_read() -> None:
+    """Votes found in transcripts that the reader used to leave unclassified: each one is an aye in context
+    (e.g. 2019-02-19 p.53 'COMMISSIONER TUCCI: As amended, aye.'); nothing that says no is ever read as aye."""
+    from boc_votes import VoteValue, classify_response
+    for said in ("Ayee.", "Ayee. Okay. Resolutions, Commissioner Scarpelli.", "As amended, aye.", "Absolutely, aye.",
+                 "Absolutely, aye. ,-", "Here. Aye.", "I was looking for -- aye.", "A ye ."):
+        assert classify_response(said) is VoteValue.AYE, said
+    assert classify_response("Here.") == "ATTENDANCE"
+    assert classify_response("I have to abstain on this one .") is VoteValue.ABSTAIN
+    assert classify_response("Absolutely, yes.") is VoteValue.AYE and classify_response("Here. Yes.") is VoteValue.AYE
+    for unclear in ("No, aye.", "I would say no -- aye.", "If I have to abstain, yes.", "Second.",
+                    "Excuse me, resolutions.", "Song and a dance, yes.", "That's the one on Franklin, yes."):
+        assert classify_response(unclear) is None, unclear
+
+
+def test_vote_with_an_excepted_part_keeps_the_members_words():
+    """'With the exception of December 20th, aye.' counts as the member's AYE and keeps the words as a
+    partial_exception, so the excepted part is never lost or read as a plain aye."""
+    import datetime as dt
+    from boc_models import PageText
+    from boc_votes import build_transcript_votes
+    text = ("MAYOR TUCCI: I move the minutes.\nCOMMISSIONER EVANS: Second.\nMADAM CLERK: Commissioner Evans?\n"
+            "COMMISSIONER EVANS: With the exception of December 20th, aye.\nMADAM CLERK: Commissioner Petracco?\n"
+            "COMMISSIONER PETRACCO: Aye.\nMADAM CLERK: Mayor Tucci?\nMAYOR TUCCI: Aye.\n")
+    led = build_transcript_votes("t.pdf", [PageText(page_number=4, text=text)], dt.date(2012, 1, 3), [])
+    assert ("EVANS", "AYE") in {(v.commissioner, v.vote.value) for v in led.votes}
+    assert [(e.commissioner, e.reason) for e in led.exceptions if e.reason.startswith("partial")] == [
+        ("EVANS", "partial_exception")]
+
+
+def test_member_who_stepped_out_is_absent_for_that_vote_unless_back_in_time():
+    """2021-04-06 p.46: 'MADAM CLERK: Commissioner Evans. COMMISSIONER KELLY: He stepped out.' Evans cast no vote
+    on that roll call (ABSENT); a member who comes back and votes in the same roll call keeps the vote."""
+    from boc_models import PageText
+    from boc_votes import VoteValue, parse_transcript_rollcalls
+    text = ("MADAM CLERK: Commissioner Kelly.\nCOMMISSIONER KELLY: Aye.\nMADAM CLERK: Commissioner Evans.\n"
+            "COMMISSIONER KELLY: He stepped out.\nMADAM CLERK: Commissioner Petracco.\nCOMMISSIONER PETRACCO: Aye.\n"
+            "MADAM CLERK: Mayor Scarpelli.\nMAYOR SCARPELLI: Aye.\n")
+    (rc,) = parse_transcript_rollcalls([PageText(page_number=46, text=text)])
+    assert {e.name: e.value for e in rc.entries} == {"KELLY": VoteValue.AYE, "EVANS": VoteValue.ABSENT,
+                                                     "PETRACCO": VoteValue.AYE, "SCARPELLI": VoteValue.AYE}
+    back = text.replace("MAYOR SCARPELLI: Aye.\n", "MAYOR SCARPELLI: Aye.\nCOMMISSIONER EVANS: Aye.\n")
+    (rc,) = parse_transcript_rollcalls([PageText(page_number=46, text=back)])
+    assert {e.name: e.value for e in rc.entries}["EVANS"] is VoteValue.AYE
+    other = text.replace("He stepped out.", "Mayor, a question on the bills.")
+    (rc,) = parse_transcript_rollcalls([PageText(page_number=46, text=other)])
+    assert {e.name: e.value for e in rc.entries}["EVANS"] is None
+
+
+def test_presence_follows_the_meeting():
+    """2015-05-19 p.3: 'MADAM CLERK: All present, except for Mayor Petracco.' -> the Mayor is ABSENT on every vote;
+    2015-12-01 p.13: 'MAYOR PETRACCO: Aye. I am going to be leaving the meeting at this point' -> ABSENT afterwards.
+    'excused from voting' (a recusal) and talk of other dates never make a member absent."""
+    import datetime as dt
+    from boc_models import PageText
+    from boc_votes import build_transcript_votes, presence_events
+    call = ("MADAM CLERK: Commissioner Rogers?\nCOMMISSIONER ROGERS: {r}\nMADAM CLERK: Commissioner Tucci?\n"
+            "COMMISSIONER TUCCI: {t}\nMADAM CLERK: Deputy Mayor Evans?\nDEPUTY MAYOR EVANS: {e}\n"
+            "MADAM CLERK: Commissioner Scarpelli?\nCOMMISSIONER SCARPELLI: {s}\n")
+    text = ("MADAM CLERK: Notice of this meeting was published in the Nutley Sun.\n"
+            + call.format(r="Aye.", t="Here.", e="Here.", s="Here.")
+            + "MADAM CLERK: All present, except for Mayor Petracco.\nDEPUTY MAYOR EVANS: I move the bills.\n"
+              "COMMISSIONER TUCCI: Second.\n" + call.format(r="Aye.", t="Aye.", e="Aye.", s="Aye."))
+    pages = [PageText(page_number=3, text=text)]
+    led = build_transcript_votes("t.pdf", pages, dt.date(2015, 5, 19), [])
+    got = {(v.commissioner, v.vote.value) for v in led.votes}
+    assert ("PETRACCO", "ABSENT") in got and ("ROGERS", "AYE") in got
+    assert not [e for e in led.exceptions if e.commissioner == "PETRACCO"]
+    assert len({v.roll_call_seq for v in led.votes}) == 1          # the attendance call is not a vote
+    day = dt.date(2015, 12, 1)
+    known = {"ROGERS", "PETRACCO", "TUCCI", "EVANS", "SCARPELLI"}
+    assert presence_events("MAYOR PETRACCO: Aye. I am going to be leaving the meeting at this point", day, known) == [
+        "PETRACCO"]
+    assert presence_events("MAYOR PETRACCO: Commissioner Rogers is excused from voting on this one.", day, known) == []
+    assert presence_events("COMMISSIONER ROGERS: I may have to leave early once we're done.", day, known) == []
+    assert presence_events("MADAM CLERK: All present, Mayor, except for Commissioner Rogers and Commissioner Petracco.",
+                           day, known) == ["ROGERS", "PETRACCO"]
+
+
+def test_clerk_naming_the_absent_is_not_a_call():
+    from boc_votes import Turn, _is_call
+    assert _is_call(Turn("THE CLERK", "All present, Mayor, except for Commissioner Rogers and Commissioner Petracco.", 16)) is None
+    assert _is_call(Turn("THE CLERK", "Commissioner Rogers?", 16)) is not None
+    assert _is_call(Turn("MADAM CLERK", "All present, except for Mayor Petracco.", 3)) is None
+    # 2015-01-20 p.58: the closed-session resolution read by the clerk ends with the first call
+    assert _is_call(Turn("MADAM CLERK", "... and other matters within the exceptions provided for by the statute. "
+                                        "Commissioner Tucci?", 58)) is not None
+
+
+def test_member_who_says_they_are_leaving_stays_absent_through_their_closing_words():
+    """2015-12-01 p.13: 'MAYOR PETRACCO: Aye. I am going to be leaving the meeting at this point but before I leave,
+    I just want to thank ...' -- the thanks that follow do not bring the Mayor back; the next votes are ABSENT."""
+    import datetime as dt
+    from boc_models import PageText
+    from boc_votes import build_transcript_votes
+    call = ("MADAM CLERK: Commissioner Rogers?\nCOMMISSIONER ROGERS: Aye.\nMADAM CLERK: Commissioner Tucci?\n"
+            "COMMISSIONER TUCCI: Aye.\nMADAM CLERK: Mayor Petracco?\nMAYOR PETRACCO: {p}\n")
+    text = ("COMMISSIONER ROGERS: I move the resolution.\nCOMMISSIONER TUCCI: Second.\n"
+            + call.format(p="Aye. I am going to be leaving the meeting at this point but before I leave")
+            + "MAYOR PETRACCO: I just want to thank all the Commissioners.\nDEPUTY MAYOR EVANS: Thank you, Mayor.\n"
+              "COMMISSIONER ROGERS: I move the next resolution.\nCOMMISSIONER TUCCI: Second.\n"
+              "MADAM CLERK: Commissioner Rogers?\nCOMMISSIONER ROGERS: Aye.\nMADAM CLERK: Commissioner Tucci?\n"
+              "COMMISSIONER TUCCI: Aye.\n")
+    led = build_transcript_votes("t.pdf", [PageText(page_number=13, text=text)], dt.date(2015, 12, 1), [])
+    by_seq = {}
+    for v in led.votes:
+        by_seq.setdefault(v.roll_call_seq, {})[v.commissioner] = v.vote.value
+    first, second = (by_seq[k] for k in sorted(by_seq))
+    assert first["PETRACCO"] == "AYE" and second["PETRACCO"] == "ABSENT"
+
+
+def test_a_reading_labelled_with_an_absent_members_name_does_not_bring_them_back():
+    """2012-10-02: Tucci and Evans 'both absent/excused this evening'; Tucci's resolution, read for him, is labelled
+    'COMMISSIONER TUCCI: Be it resolved ...' (p.18). He stays ABSENT on the votes he was not called for."""
+    import datetime as dt
+    from boc_models import PageText
+    from boc_votes import build_transcript_votes
+    call = ("MADAM CLERK: Commissioner Rogers?\nCOMMISSIONER ROGERS: {r}\nMADAM CLERK: Commissioner Scarpelli?\n"
+            "COMMISSIONER SCARPELLI: {s}\nMADAM CLERK: Mayor Petracco?\nMAYOR PETRACCO: {p}\n")
+    text = (call.format(r="Here.", s="Here.", p="Here.")
+            + "MADAM CLERK: All present, Mayor, with the exception of Commissioner Tucci and Commissioner Evans, who "
+              "are both absent/excused this evening.\nCOMMISSIONER SCARPELLI: Commissioner Tucci's resolution.\n"
+              "COMMISSIONER TUCCI: Be it resolved, by the Board of Commissioners of the Township of Nutley.\n"
+              "COMMISSIONER SCARPELLI: I move the resolution.\nMAYOR PETRACCO: Second.\n"
+            + call.format(r="Aye.", s="Aye.", p="Aye."))
+    led = build_transcript_votes("t.pdf", [PageText(page_number=18, text=text)], dt.date(2012, 10, 2), [])
+    got = {(v.commissioner, v.vote.value) for v in led.votes}
+    assert {("TUCCI", "ABSENT"), ("EVANS", "ABSENT"), ("ROGERS", "AYE")} <= got
+    assert not [e for e in led.exceptions if e.reason == "not_recorded"]
+
+
+def test_clerk_repeating_a_call_after_thanks_keeps_one_roll_call():
+    """2023-12-05 p.11: 'COMMISSIONER TUCCI: And personnel, aye.' 'MADAM CLERK: And personnel, thank you.
+    Commissioner Tucci.' 'COMMISSIONER TUCCI: Aye.' -- one roll call; 'Commissioner 4 Scarpelli?' (a line number
+    inside the call, 2011-12-06 p.47) is still a call."""
+    from boc_models import PageText
+    from boc_votes import Turn, _is_call, parse_transcript_rollcalls
+    text = ("MADAM CLERK: Commissioner Evans.\nCOMMISSIONER EVANS: Aye.\nMADAM CLERK: Commissioner Petracco.\n"
+            "COMMISSIONER PETRACCO: Aye.\nMADAM CLERK: Commissioner Tucci.\nCOMMISSIONER TUCCI: And personnel, aye.\n"
+            "MADAM CLERK: And personnel, thank you. Commissioner Tucci.\nCOMMISSIONER TUCCI: Aye.\n"
+            "MADAM CLERK: And Mayor Scarpelli.\nMAYOR SCARPELLI: Aye.\n")
+    calls = parse_transcript_rollcalls([PageText(page_number=11, text=text)])
+    assert [[(e.name, e.raw) for e in rc.entries] for rc in calls] == [[
+        ("EVANS", "Aye."), ("PETRACCO", "Aye."), ("TUCCI", "Aye."), ("SCARPELLI", "Aye.")]]
+    assert _is_call(Turn("MADAM CLERK", "Commissioner 4 Scarpelli?", 47)).group(2) == "Scarpelli"
+    assert _is_call(Turn("MADAM CLERK", "Okay. Seconded by Commissioner 1 Scarpelli?", 15)) is None
+    assert _is_call(Turn("MADAM CLERK", "Moved by Commissioner Rogers, seconded by Commissioner Scarpelli. "
+                                        "Commissioner Rogers?", 15)).group(2) == "Rogers"
+
+
+def test_answer_printed_inside_the_clerks_call_is_read():
+    """2013-04-25 p.15: 'MADAM CLERK: Mayor Petracco? "AYE.' then 'MAYOR PETRACCO: II (Pause)' -- the answer was
+    printed before the Mayor's label. 2014-11-25 p.29: garbled labels leave two calls and answers in one turn.
+    A clerk asking who seconded ('Seconded by Commissioner Evans? Yes.') or saying more than an answer is unchanged."""
+    from boc_models import PageText
+    from boc_votes import parse_transcript_rollcalls, to_turns
+    text = ('MADAM CLERK: Commissioner Rogers?\nCOMMISSIONER ROGERS: "AYE".\nMADAM CLERK: Commissioner Tucci?\n'
+            'COMMISSIONER TUCCI: "AYE".\nMADAM CLERK: Mayor Petracco?\n"AYE.\nMAYOR PETRACCO:\nII\n(Pause)\n'
+            'MAYOR PETRACCO: Our budgets passed.\n')
+    calls = parse_transcript_rollcalls([PageText(page_number=15, text=text)])
+    assert [[(e.name, e.value.value) for e in rc.entries] for rc in calls] == [
+        [("ROGERS", "AYE"), ("TUCCI", "AYE"), ("PETRACCO", "AYE")]]
+    garbled = ("MADAM CLERK: Commissioner Rogers? COMMISSION3:R ROGERS: Aye.\n"
+               "MADAM CLERK: Commissioner Tucci? Aye. COMMISSIOclZR TUCCI: MA8AM CLERK: Commissioner Evans? Aye .\n"
+               "COMMISSIONER EVANS:\nMADAM CLERK: Mayor Petracco?\nMAYOR PETRACCO: Aye.\n")
+    calls = parse_transcript_rollcalls([PageText(page_number=29, text=garbled)])
+    assert [[(e.name, e.value.value) for e in rc.entries] for rc in calls] == [
+        [("ROGERS", "AYE"), ("TUCCI", "AYE"), ("EVANS", "AYE"), ("PETRACCO", "AYE")]]
+    kept = to_turns([PageText(page_number=4, text="MADAM CLERK: Okay. Seconded by Commissioner Evans? Yes.\n"
+                                                     "MADAM CLERK: Commissioner Tucci? Yes? Okay.\n")])
+    assert [(t.speaker, t.text) for t in kept] == [("MADAM CLERK", "Okay. Seconded by Commissioner Evans? Yes."),
+                                                   ("MADAM CLERK", "Commissioner Tucci? Yes? Okay.")]
+
+
+def test_calls_the_scan_or_the_transcript_marked_up_are_still_calls():
+    """Marks after a call ('Commissioner Rogers? I', 2014-09-16 p.20), a line number after it ('Mayor Petracco. 9',
+    2012-12-04 p.13), a misread title ('Corrunissioner Evans?', 'Commis sioner Petracco?') and a split label
+    ('COMMIS SIONER EVANS:'); a longer tail counts only when the member called answers next."""
+    from boc_models import PageText
+    from boc_votes import Turn, _is_call, parse_transcript_rollcalls, to_turns
+    for text in ("Commissioner Rogers? I", "Commissioner Tucci? I !", "Mayor Petracco. 9", "Corrunissioner Evans?",
+                 "Conunissioner Rogers?", "Commis sioner Petracco?"):
+        assert _is_call(Turn("MADAM CLERK", text, 1)), text
+    for text in ("Commissioner Evans? I'm sorry", "Commissioners Rogers?", "Okay. Seconded by Corrunissioner Evans?"):
+        assert not _is_call(Turn("MADAM CLERK", text, 1)), text
+    assert [t.speaker for t in to_turns([PageText(page_number=1, text="COMMIS SIONER EVANS: Aye.\n")])] == [
+        "COMMISSIONER EVANS"]
+    text = ("MADAM CLERK: Commissioner Rogers? it I~\nCOMMISSIONER ROGERS: Aye. ~ '\nMADAM CLERK: Commissioner Tucci?\n"
+            "COMMISSIONER TUCCI: Aye. it II\nMADAM CLERK: Commissioner Scarpelli? ,, H u\nCOMMISSIONER SCARPELLI: Aye.\n"
+            "MADAM CLERK: Mayor Petracco? Il I\nMAYOR PETRACCO: Aye.\n")
+    calls = parse_transcript_rollcalls([PageText(page_number=6, text=text)])
+    assert [[e.name for e in rc.entries] for rc in calls] == [["ROGERS", "TUCCI", "SCARPELLI", "PETRACCO"]]
+    # the same tail with no answer from the member called stays the clerk's words
+    assert to_turns([PageText(page_number=6, text="MADAM CLERK: Commissioner Rogers? it I~\nMAYOR PETRACCO: Okay.\n")])[
+        0].text == "Commissioner Rogers? it I~"
+
+
+def test_member_called_again_after_an_interruption_stays_in_the_roll_call():
+    """2014-02-04 p.5: Rodgers breaks in after the clerk calls Tucci; the clerk calls Tucci again -- one roll call,
+    with Tucci's own answer."""
+    from boc_models import PageText
+    from boc_votes import parse_transcript_rollcalls
+    text = ("MADAM CLERK: Commissioner Rodgers?\nCOMMISSIONER RODGERS: All except September 17th, where I abstain.\n"
+            "MADAM CLERK: Commissioner Tucci?\nCOMMISSIONER RODGERS: Correction. The 17th and November 19th.\n"
+            "MADAM CLERK: September 17th, Commissioner?\nCOMMISSIONER RODGERS: Yes, September 17th and November.\n"
+            "MADAM CLERK: Okay. Corrrrnissioner Tucci?\nCOMMISSIONER TUCCI: Aye.\n"
+            "MADAM CLERK: Commissioner Evans?\nCOMMISSIONER EVANS: Aye.\nMADAM CLERK: Mayor Petracco?\nMAYOR PETRACCO: Aye.\n")
+    calls = parse_transcript_rollcalls([PageText(page_number=5, text=text)])
+    assert [[(e.name, e.issue) for e in rc.entries] for rc in calls] == [
+        [("RODGERS", ""), ("TUCCI", ""), ("EVANS", ""), ("PETRACCO", "")]]
+
+
+def test_roll_call_ends_at_the_end_of_a_recording():
+    """2019-05-07 p.89: the attendance call of the session continued on May 13 is not part of the meeting's last
+    vote on May 7; a member said to have exited the session is away."""
+    import datetime as dt
+    from boc_models import PageText
+    from boc_votes import parse_transcript_rollcalls, presence_events
+    text = ("THE CLERK: Commissioner Evans?\nCOMMISSIONER EVANS: Aye.\nTHE CLERK: Mayor Scarpelli?\nMAYOR SCARPELLI: Aye.\n"
+            "MAYOR SCARPELLI: All right. Everybody have a good Mother's Day.\n"
+            "THE CLERK: Bye, everybody. The time is now 11:33. (End of Recording)\n"
+            "THE CLERK: This is a continuation meeting from May 10, 2019. Commissioner Rogers is absent/excused.\n"
+            "THE CLERK: Commissioner Tucci?\nCOMMISSIONER TUCCI: Here.\nTHE CLERK: Mayor Scarpelli?\nMAYOR SCARPELLI: Here.\n")
+    calls = parse_transcript_rollcalls([PageText(page_number=89, text=text)])
+    assert [[e.name for e in rc.entries] for rc in calls] == [["EVANS", "SCARPELLI"], ["TUCCI", "SCARPELLI"]]
+    assert presence_events("MADAM CLERK: And everyone is in favor with the exception of Mayor Cocchiola who exited "
+                           "the public session at 9:13 a.m.", dt.date(2012, 1, 17), {"COCCHIOLA", "TUCCI"}) == ["COCCHIOLA"]
+
+
+def test_member_not_called_after_stepping_out_is_flagged_with_the_reason():
+    """2025-07-01: Scarpelli 'stepped out for a second' (p.126), was not called on the next resolution (p.128) and
+    on his return asked 'can you mark me yes on the resolutions I missed' (p.129). The next vote is not guessed:
+    it is flagged, with the page where he was said to have stepped out."""
+    import datetime as dt
+    from boc_models import PageText
+    from boc_votes import build_transcript_votes
+    call = ("MADAM CLERK: Commissioner Evans.\nCOMMISSIONER EVANS: Aye.\nMADAM CLERK: Commissioner Scarpelli.\n{s}"
+            "MADAM CLERK: Mayor Kelly.\nMAYOR KELLY: Aye.\n")
+    pages = [PageText(page_number=126, text="COMMISSIONER EVANS: I move the resolution.\nMAYOR KELLY: Second.\n"
+                      + call.format(s="COMMISSIONER PETRACCO: Thank you. He stepped out for a second.\n")),
+             PageText(page_number=128, text="COMMISSIONER EVANS: I move the resolution.\nMAYOR KELLY: Second.\n"
+                      "MADAM CLERK: Commissioner Evans.\nCOMMISSIONER EVANS: Aye.\nMADAM CLERK: Mayor Kelly.\n"
+                      "MAYOR KELLY: Aye.\n"),
+             PageText(page_number=129, text="COMMISSIONER EVANS: I move the resolution.\nMAYOR KELLY: Second.\n"
+                      + call.format(s="COMMISSIONER SCARPELLI: Aye. And, Madam Clerk, can you mark me yes on the "
+                                      "resolutions I missed, please?\n"))]
+    led = build_transcript_votes("t.pdf", pages, dt.date(2025, 7, 1), [])
+    by_seq = {}
+    for v in led.votes:
+        by_seq.setdefault(v.roll_call_seq, {})[v.commissioner] = v.vote.value
+    assert by_seq[1]["SCARPELLI"] == "ABSENT" and by_seq[3]["SCARPELLI"] == "AYE"
+    assert "SCARPELLI" not in by_seq[2]
+    (flag,) = [e for e in led.exceptions if e.commissioner == "SCARPELLI"]
+    assert flag.reason == "not_recorded" and "stepped out on p.126" in flag.raw_text
+
+
+@pytest.mark.parametrize("raw,expected", [
+    ("No worries. Thank you.", None),                       # Kelly to the Deputy Mayor, 2025-10-21 p.36
+    ("No problem. Aye.", "AYE"),
+    ("Commissioner Tucci is no, yes.", "NAY"),              # confirming 'you're voting no, correct?'
+    ('No --yes on all except the Huddle is a "no".', "AYE"),
+    ('I\'m voting on all but the Huddle Sports Bar, which I will vote "no".', "AYE"),
+    ("I will also vote on everything but the Huddle Sports Bar, if that's legal. I'll abstain on that one.", "AYE"),
+    ('I will follow suit with the Board and abstain from voting on the Huddle Inn and vote "yes" for the rest.', "AYE"),
+    ("I'll abstain on that one. Aye.", "AYE"),               # one meeting's minutes excepted, 2022-11-14 p.5
+    ("So with that, and with all your concerns, and they did not fall on deaf ears, I'm voting aye tonight.", "AYE"),
+    ("I am not currently in a position to vote yes on this ordinance. My vote is no.", "NAY"),
+    ("I'm only going to vote yes if you teach me.", None),
+    ("I very happily vote yes.", "AYE"), ("Reluctantly aye.", "AYE"),
+    ("Happy holidays. Aye. (Whereupon, the meeting was adjourned.)", "AYE"),
+])
+def test_vote_response_classification_in_context(raw, expected):
+    from boc_votes import classify_response
+    got = classify_response(raw)
+    assert (got.value if hasattr(got, "value") else got) == expected
+
+
+def _roll(text: str, page: int = 38):
+    from boc_models import PageText
+    from boc_votes import parse_transcript_rollcalls
+    return parse_transcript_rollcalls([PageText(page_number=page, text=text)])
+
+
+def test_member_correcting_a_vote_after_the_clerk_queries_it():
+    """2019-02-19 p.40-41 (Ordinance 3412, defeated on purpose): Rogers says 'Aye.', the clerk asks 'No?', and Rogers
+    corrects it; Evans answers after Rogers's interjection. All five NAY, the first answer kept."""
+    text = ("COMMISSIONER EVANS: Move the ordinance.\nCOMMISSIONER TUCCI: Second.\nTHE CLERK: Commissioner Rogers?\n"
+            "COMMISSIONER ROGERS: Aye.\nTHE CLERK: No?\nCOMMISSIONER ROGERS: No, no. All right.\nI'm mixed up guys, sorry.\n"
+            "THE CLERK: Commissioner Tucci?\nCOMMISSIONER TUCCI: No.\nTHE CLERK: Commissioner Evans?\n"
+            "COMMISSIONER ROGERS: Procedures.\nCOMMISSIONER EVANS: No.\nTHE CLERK: Commissioner Petracco?\n"
+            "COMMISSIONER PETRACCO: No.\nTHE CLERK: Mayor Scarpelli?\nMAYOR SCARPELLI: No.\nTHE CLERK: Okay.\n")
+    (rc,) = _roll(text)
+    assert [(e.name, e.value.value) for e in rc.entries] == [
+        ("ROGERS", "NAY"), ("TUCCI", "NAY"), ("EVANS", "NAY"), ("PETRACCO", "NAY"), ("SCARPELLI", "NAY")]
+    assert rc.entries[0].corrected == "Aye."
+
+
+def test_muddled_roll_call_with_late_answers_is_one_roll_call():
+    """2019-02-19 p.38-39 (Ordinance 3411): members answer out of turn, the clerk comes back to Tucci after counsel
+    explains, Tucci answers naming himself and Petracco answers late ('Okay, no.')."""
+    text = ("COMMISSIONER EVANS: Yes. Move the ordinance.\nCOMMISSIONER TUCCI: Second.\nTHE CLERK: Commissioner Rogers?\n"
+            "COMMISSIONER ROGERS: Aye.\nCOMMISSIONER EVANS: No --\nCOMMISSIONER TUCCI: No.\nCOMMISSIONER ROGERS: No.\n"
+            "COMMISSIONER EVANS: No.\nCOMMISSIONER ROGERS: No.\nTHE CLERK: Commissioner Tucci, I'm sorry.\n"
+            "MR.GENITEMPO: We're defeating this ordinance for purposes of --\nCOMMISSIONER ROGERS: Oh, I'm --\n"
+            "COMMISSIONER EVANS: Procedurally --\nCOMMISSIONER TUCCI: Because we've reintroduced --\n"
+            "COMMISSIONER EVANS: It's just a procedural requirement.\nCOMMISSIONER TUCCI: Uh-huh.\nCOMMISSIONER EVANS: So.\n"
+            "THE CLERK: So, Commissioner Tucci, you're voting no, correct?\nCOMMISSIONER TUCCI: Commissioner Tucci is no, yes.\n"
+            "THE CLERK: Commissioner Evans?\nCOMMISSIONER EVANS: No.\nTHE CLERK: Commissioner Petracco?\n"
+            "COMMISSIONER PETRACCO: I don't know. Are you sure it's a no?\nCOMMISSIONER EVANS: It's a no.\n"
+            "COMMISSIONER PETRACCO: Okay, no.\nTHE CLERK: Mayor Scarpelli?\nMAYOR SCARPELLI: No.\n")
+    (rc,) = _roll(text)
+    assert sorted((e.name, e.value.value) for e in rc.entries) == [
+        ("EVANS", "NAY"), ("PETRACCO", "NAY"), ("ROGERS", "NAY"), ("SCARPELLI", "NAY"), ("TUCCI", "NAY")]
+
+
+def test_courtesy_to_another_member_is_not_a_vote_and_the_real_call_counts():
+    """2025-10-21 p.36 (RES 282-25): Kelly's 'No worries. Thank you.' to the Deputy Mayor is not a NAY; his vote is
+    the 'Aye.' when the clerk calls him."""
+    text = ("COMMISSIONER TUCCI: Second.\nMADAM CLERK: Deputy Mayor Evans?\nDEPUTY MAYOR EVANS: Aye. Just a minor\n"
+            "modification. It doesn't change anything, but it's a clarification.\nJohn, I'm sorry. That should have been in\n"
+            "there.\nMAYOR KELLY: No worries. Thank you.\nMADAM CLERK: Commissioner Tucci.\nCOMMISSIONER TUCCI: Aye.\n"
+            "MADAM CLERK: Commissioner Scarpelli.\nCOMMISSIONER SCARPELLI: Aye.\nMADAM CLERK: Commissioner Petracco.\n"
+            "COMMISSIONER PETRACCO: Aye.\nMADAM CLERK: Mayor Kelly.\nMAYOR KELLY: Aye.\n")
+    (rc,) = _roll(text, 36)
+    assert {e.name: e.value.value for e in rc.entries} == {
+        "EVANS": "AYE", "TUCCI": "AYE", "SCARPELLI": "AYE", "PETRACCO": "AYE", "KELLY": "AYE"}
+
+
+def test_revote_replaces_the_first_roll_call():
+    """2017-06-20 p.43-46 (RES 140-17, liquor licence renewals): the Board voted again after counsel's advice; the
+    revote is the vote, the first answers are kept as exceptions, and 'the same way' repeats the last vote."""
+    import datetime as dt
+    from boc_models import PageText
+    from boc_votes import AgendaItem, build_transcript_votes
+    text = ("MAYOR SCARPELLI: The renewal of liquor licenses for the 2017-2018 licensing term.\n"
+            "MADAM CLERK: I need a motion.\nMAYOR SCARPELLI: I move the Resolution.\nCOMMISSIONER TUCCI: Second.\n"
+            "MADAM CLERK: Commissioner Rogers?\nCOMMISSIONER ROGERS: I'm voting on all but the\nHuddle Sports Bar, which "
+            "I will vote \"no\".\nMADAM CLERK: Commissioner Tucci?\nCOMMISSIONER TUCCI: I will also vote on\neverything "
+            "but the Huddle Sports Bar, if that's legal. I'll\nabstain on that one.\nMADAM CLERK: Commissioner Evans?\n"
+            "COMMISSIONER EVANS: But, having said that, I vote \"yes\" with the\nqualification that we'll review the "
+            "ordinance.\nMADAM CLERK: Commissioner Petracco?\nCOMMISSIONER PETRACCO: I will follow suit with\nthe Board "
+            "and abstain from voting on the Huddle Inn and vote\n\"yes\" for the rest of the ordinance.\n"
+            "MADAM CLERK: Mayor Scarpelli?\nMAYOR SCARPELLI: I'll vote the same way, Madam\nClerk.\n"
+            "MR. GENITEMPO: If you'd like to rescind your vote and redo the vote, you can do that.\n"
+            "MAYOR SCARPELLI: Revote.\nMADAM CLERK: Revote.\nMAYOR SCARPELLI: Madam Clerk -- call the roll again.\n"
+            "MADAM CLERK: Okay. Okay. So, we need a second.\nCOMMISSIONER PETRACCO: I second it.\n"
+            "MADAM CLERK: Commissioner Rogers?\nCOMMISSIONER ROGERS: No --yes on all except the Huddle is a \"no\".\n"
+            "MADAM CLERK: Commissioner Tucci?\nCOMMISSIONER TUCCI: Yes on all except Huddle which I'll vote \"no\".\n"
+            "MADAM CLERK: Commissioner Evans?\nCOMMISSIONER EVANS: I'll vote \"yes\" on all and I'll vote \"no\" on the "
+            "Huddle.\nMADAM CLERK: Commissioner Petracco?\nCOMMISSIONER PETRACCO: I will follow suit again. I'll vote "
+            "\"no\" -- I vote \"yes\" on all of them except for the Huddle.\nMADAM CLERK: And Mayor Scarpelli?\n"
+            "MAYOR SCARPELLI: I'm going to vote the same way, Madam Clerk.\n")
+    agenda = [AgendaItem(measure_id="RES 140-17", item_type="resolution", sponsor="SCARPELLI",
+                         description="Renewal of Liquor Licenses / 2017-2018 Licensing Term", page_number=2)]
+    led = build_transcript_votes("t.pdf", [PageText(page_number=43, text=text)], dt.date(2017, 6, 20), agenda)
+    assert sorted((v.measure_id, v.commissioner, v.vote.value) for v in led.votes) == [
+        ("RES 140-17", n, "AYE") for n in ("EVANS", "PETRACCO", "ROGERS", "SCARPELLI", "TUCCI")]
+    assert len({v.roll_call_seq for v in led.votes}) == 1
+    assert {x.measure_id for x in led.exceptions} == {"RES 140-17"}   # the first roll call was on the same measure
+    reasons = sorted((x.commissioner, x.reason) for x in led.exceptions)
+    assert reasons.count(("SCARPELLI", "superseded_by_revote")) == 1          # no duplicate notes
+    assert ("SCARPELLI", "partial_exception") in reasons and ("ROGERS", "partial_exception") in reasons
+
+
+def test_vote_stated_at_the_end_of_the_members_next_turn():
+    """2018-04-03 p.26-28: Evans's first answer is a remark; after an exchange he ends his next turn with 'that's why I
+    vote yes.' A 'Yes' opening a turn answers whoever spoke ('Yes, it was.'), unless the clerk asked for the vote."""
+    text = ("MADAM CLERK: Commissioner Rogers?\nCOMMISSIONER ROGERS: So I vote yes.\nMADAM CLERK: Commissioner Evans?\n"
+            "COMMISSIONER EVANS: 15 years and I probably won't be that old to be gone.\nCOMMISSIONER ROGERS: (Indiscernible).\n"
+            "COMMISSIONER EVANS: I agree with you. That's my understanding and that's why I vote yes.\n"
+            "COMMISSIONER PETRACCO: Thank you.\nMADAM CLERK: Commissioner Petracco?\nCOMMISSIONER PETRACCO: I vote yes.\n"
+            "MADAM CLERK: Mayor Scarpelli?\nMAYOR SCARPELLI: Aye.\n")
+    (rc,) = _roll(text, 26)
+    assert {e.name: e.value.value for e in rc.entries}["EVANS"] == "AYE"
+    text2 = ("MADAM CLERK: Commissioner Rogers?\nCOMMISSIONER ROGERS: Vote on this transfer?\n"
+             "MADAM CLERK: It's to close the public hearing.\nCOMMISSIONER ROGERS: Oh, to close the hearing.\n"
+             "MADAM CLERK: Was that an aye, Commissioner?\nCOMMISSIONER ROGERS: Yes, it was.\n"
+             "MADAM CLERK: Thank you. Commissioner Tucci?\nCOMMISSIONER TUCCI: Aye.\n")
+    (rc2,) = _roll(text2, 75)
+    assert {e.name: e.value.value for e in rc2.entries} == {"ROGERS": "AYE", "TUCCI": "AYE"}
+    text3 = ("THE CLERK: Commissioner Kelly.\nCOMMISSIONER KELLY: Aye.\nTHE CLERK: Commissioner Evans.\n"
+             "COMMISSIONER EVANS: Thank you. The property was going to be sold to a New York developer.\n"
+             "UNIDENTIFIED: (Indiscernible).\nCOMMISSIONER EVANS: Yes, it was.\nUNIDENTIFIED: (Indiscernible).\n"
+             "COMMISSIONER EVANS: I know him very well. Based upon my comments, I vote yes.\n"
+             "THE CLERK: Commissioner Petracco?\nCOMMISSIONER PETRACCO: Aye.\n")
+    (rc3,) = _roll(text3, 133)
+    ev = next(e for e in rc3.entries if e.name == "EVANS")
+    assert ev.value.value == "AYE" and "Based upon my comments" in ev.raw
+
+
+def test_clerk_call_run_into_a_members_reading_starts_the_roll_call():
+    """2017-06-20 p.17: the reporter ran the clerk's 'Commissioner Rogers?' into Tucci's reading of the closed-session
+    resolution; Rogers's 'Aye.' is the first vote, and the reading is what was voted on."""
+    text = ("COMMISSIONER TUCCI: Whereas, the Board of Commissioners desires to proceed to close executive session to "
+            "discuss legal, personnel, contractual matters and other matters within the exceptions provided for by "
+            "statute. Commissioner Rogers?\nCOMMISSIONER ROGERS: Aye.\nMADAM CLERK: Commissioner Tucci?\n"
+            "COMMISSIONER TUCCI: Aye.\nMADAM CLERK: Commissioner Evans?\nCOMMISSIONER EVANS: Aye.\n")
+    (rc,) = _roll(text, 17)
+    assert [e.name for e in rc.entries] == ["ROGERS", "TUCCI", "EVANS"]
+    assert "executive session" in rc.window
+
+
+# ---- which measure a transcript roll call is on (hearings, spoken numbers, procedural motions) ----
+
+def _votes_on(motions: list[str], agenda=(), date=(2022, 11, 1), **kw):
+    """Ledger for motions each followed by a three-member roll call; returns [(seq, measure_id, summary)]."""
+    import datetime as dt
+    from boc_models import PageText
+    from boc_votes import build_transcript_votes
+    call = ("MADAM CLERK: Commissioner Evans?\nCOMMISSIONER EVANS: Yes.\nMADAM CLERK: Commissioner Petracco?\n"
+            "COMMISSIONER PETRACCO: Yes.\nMADAM CLERK: Mayor Tucci?\nMAYOR TUCCI: Yes.\n")
+    text = "".join(m.rstrip("\n") + "\n" + call for m in motions)
+    led = build_transcript_votes("t.pdf", [PageText(page_number=10, text=text)], dt.date(*date), list(agenda), **kw)
+    return sorted({(v.roll_call_seq, v.measure_id, v.measure_summary) for v in led.votes})
+
+
+def test_ordinance_numbers_read_aloud_are_recognised():
+    from boc_votes import _ordinance_mentions_at
+    def nums(s: str) -> list[str]:
+        return [n for _, n in _ordinance_mentions_at(s)]
+    assert nums("MADAM CLERK: Ordinance Number 34-65, AN ORDINANCE AMENDING CHAPTER 7") == ["3465"]     # 2021-03-02
+    assert nums("MAYOR SCARPELLI: The ordinance is 3229, an ordinance to amend") == ["3229"]
+    assert nums("MAYOR TUCCI: This is 3591, an ordinance amending the Code") == ["3591"]
+    assert nums("so the ordinance can be heard on 3339 tonight") == ["3339"]
+    # a resolution cancelling what is left of a bond ordinance is not a vote on it (RES 155-26, 2026-06-16)
+    assert nums("canceling the unexpended and unappropriated balance of Ordinance No. 3592") == []
+
+
+def test_spoken_number_of_an_ordinance_not_current_at_the_meeting_is_not_an_ordinance_vote():
+    """2021-04-06: '34-43' was read before a motion; Ordinance 3443 was adopted on June 4, 2020 (its header), so
+    the number is not that ordinance's."""
+    motion = "COMMISSIONER EVANS: Ordinance Number 34-43, I move it.\nCOMMISSIONER PETRACCO: Second."
+    assert [m for _, m, _ in _votes_on([motion])] == ["ORD 3443"]
+    assert [m for _, m, _ in _votes_on([motion], ordinance_ok=lambda n: n != "3443")] != ["ORD 3443"]
+
+
+def test_hearing_closed_on_the_only_ordinance_up_for_adoption():
+    """2022-11-01 (ORD 3501, Franklin Avenue Redevelopment Plan): the hearing is opened and closed without the
+    number; the one ordinance on the agenda for adoption whose title was read is the one heard."""
+    from boc_votes import AgendaItem
+    agenda = [AgendaItem(measure_id="ORD 3501", item_type="ordinance_adopt", sponsor="TUCCI", page_number=2,
+                         description="AN ORDINANCE ADOPTING THE FRANKLIN AVENUE REDEVELOPMENT PLAN")]
+    motion = ("MAYOR TUCCI: Second reading of the ordinance adopting the Franklin Avenue Redevelopment Plan. Seeing "
+              "no one from the public, I need a motion to close the public hearing.\nCOMMISSIONER EVANS: So moved.\n"
+              "COMMISSIONER PETRACCO: Second.")
+    assert [m for _, m, _ in _votes_on([motion], agenda)] == ["HEARING ORD 3501"]
+
+
+def test_procedural_motions_are_named_by_what_was_moved():
+    exec_motion = ("MAYOR TUCCI: I need a motion to go into executive.\nCOMMISSIONER EVANS: So moved.\n"
+                   "COMMISSIONER PETRACCO: Second.")
+    # the clerk's question after the second is not the motion (2017-08-15 p.49)
+    close_motion = ("MAYOR TUCCI: Could we have a motion to close the public portion of the meeting?\n"
+                    "COMMISSIONER PETRACCO: Move it.\nCOMMISSIONER EVANS: Second.\nMADAM CLERK: Are we going into "
+                    "executive?\nMAYOR TUCCI: Let's close this portion first.")
+    hearing = ("MAYOR TUCCI: Motion to close the public hearing on the budget.\nCOMMISSIONER EVANS: So moved.\n"
+               "COMMISSIONER PETRACCO: Second.")
+    assert [m for _, m, _ in _votes_on([exec_motion, close_motion, hearing])] == [
+        "EXEC SESSION", "PUBLIC COMMENT", "PUBLIC HEARING"]
+
+
+def test_correspondence_vote_is_not_the_raffle_resolution_it_mentions():
+    """2019-09-17: the clerk's correspondence vote had been taken for the raffle licence resolution read later."""
+    from boc_votes import AgendaItem
+    agenda = [AgendaItem(measure_id="RES 219-19", item_type="resolution", sponsor="TUCCI", page_number=3,
+                         description="Raffle License - Nutley Family Service Bureau")]
+    motion = ("MAYOR TUCCI: Correspondence.\nMADAM CLERK: We received a letter from the Nutley Family Service Bureau "
+              "requesting a raffle license for their event.\nMAYOR TUCCI: Motion to accept the correspondence.\n"
+              "COMMISSIONER EVANS: So moved.\nCOMMISSIONER PETRACCO: Second.")
+    assert [m for _, m, _ in _votes_on([motion], agenda, date=(2019, 9, 17))] == ["COMMUNICATIONS"]
+
+
+def test_words_like_communications_or_executive_session_inside_a_resolution_do_not_name_it():
+    """2023-01-17 (RES 16-23, a contract with Hoplite Communications) and 2014-12-02 p.20 (the meeting-schedule
+    resolution, which explains how executive sessions will be held)."""
+    from boc_votes import AgendaItem
+    agenda = [AgendaItem(measure_id="RES 16-23", item_type="resolution", sponsor="TUCCI", page_number=3,
+                         description="Award contract to Hoplite Communications for information technology services")]
+    vendor = ("MAYOR TUCCI: Resolution awarding a contract to Hoplite Communications for information technology "
+              "services. I move the resolution.\nCOMMISSIONER EVANS: Second.")
+    assert [m for _, m, _ in _votes_on([vendor], agenda, date=(2023, 1, 17))] == ["RES 16-23"]
+    schedule = ("MAYOR TUCCI: Our meeting list is January 6th, January 20th and February 3rd. What we're trying to "
+                "accomplish is when we do have to go into an executive session, not to keep the public waiting. I "
+                "move the resolution.\nCOMMISSIONER EVANS: Second.")
+    assert [m for _, m, _ in _votes_on([schedule], date=(2014, 12, 2))] == ["UNIDENTIFIED 2014-12-02#1"]
+
+
+def test_agenda_number_already_used_at_an_earlier_meeting_is_not_given_to_the_next_item():
+    """2024-03-05: the agenda numbers a proclamation RES 48-24, a number a signed form records for the 02-20
+    closed-session resolution; the reading is unidentified, and RES 54-24 stays with its own reading."""
+    from boc_votes import AgendaItem
+    agenda = [AgendaItem(measure_id="RES 48-24", item_type="resolution", sponsor="TUCCI", page_number=3,
+                         description="Proclaim March as Developmental Disabilities Awareness Month"),
+              AgendaItem(measure_id="RES 54-24", item_type="resolution", sponsor="EVANS", page_number=3,
+                         description="Award contract to Garden State Paving for road resurfacing")]
+    first = ("MAYOR TUCCI: Proclaiming March as Developmental Disabilities Awareness Month. I move the resolution.\n"
+             "COMMISSIONER EVANS: Second.")
+    second = ("COMMISSIONER EVANS: Award of a contract to Garden State Paving for road resurfacing. I move the "
+              "resolution.\nCOMMISSIONER PETRACCO: Second.")
+    out = _votes_on([first, second], agenda, date=(2024, 3, 5), adopted_before=frozenset({"RES 48-24"}))
+    assert [m for _, m, _ in out] == ["UNIDENTIFIED 2024-03-05#1", "RES 54-24"]
+    assert "earlier meeting" in out[0][2]
+
+
+def test_several_ordinances_moved_in_one_motion_are_each_voted_on():
+    """2018-12-04 p.30: 'I move all three ordinances' after Ordinances 3407 and 3408 were read by number (the
+    third was read by title only, so it cannot be named)."""
+    motion = ("MADAM CLERK: Ordinance No. 3407, AN ORDINANCE AMENDING CHAPTER 1, on first reading. Ordinance No. "
+              "3408, AN ORDINANCE AMENDING CHAPTER 2, on first reading. And an ordinance amending Chapter 3.\n"
+              "MAYOR SCARPELLI: I move all three ordinances.\nCOMMISSIONER EVANS: Second.")
+    out = _votes_on([motion], date=(2018, 12, 4))
+    assert [(s, m) for s, m, _ in out] == [(1, "ORD 3407"), (1, "ORD 3408")]
+    assert all("moved in one motion" in summary for _, _, summary in out)

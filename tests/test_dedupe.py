@@ -29,7 +29,9 @@ SALARY = ("ORDINANCE NO. {n} INTRODUCED BY: COMMISSIONER THOMAS J. EVANS AN ORDI
           "that the salaries of certain officers and employees shall be as follows: Director of Public Affairs "
           "$2,250.00 $2,250.00 Health Officer $90,000.00 $150,000.00 Keyboarding Clerk 1 $30,000.00 $100,000.00")
 
-PACKET = ("Introduced by: Commissioner Tucci Seconded by: Commissioner Evans No. {n}-16 RESOLUTION WHEREAS the "
+# laid out as the forms are: the "Introduced by" and "Seconded by ... No." lines are separate lines in every packet
+PACKET = ("Resolution\nIntroduced by: Commissioner Tucci Date: January 5, 2016\nSeconded by: Commissioner Evans "
+          "No. {n}-16\nWHEREAS the "
           "Township of Nutley requires the purchase of road salt for the winter season and the vendor has been "
           "selected under the state contract; NOW THEREFORE BE IT RESOLVED by the Board of Commissioners of the "
           "Township of Nutley that the purchase is approved in an amount not to exceed ten thousand dollars "

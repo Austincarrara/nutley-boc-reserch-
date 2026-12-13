@@ -155,7 +155,17 @@ def sync(full: bool = False, refresh_days: int = 120, workers: int = 3, evaluate
     report["replaced_files"] = refresh_recent(conn, refresh_days)
     report["requeued_missing"] = requeue_missing(conn)
     report["download"] = download_pending(conn)
+    packets_before = {r[0] for r in conn.execute(
+        "SELECT source_file FROM processed_files WHERE document_type = 'resolution'")}
     report["ingest"] = ingest_all(workers=workers)
+    # A packet's form numbers that needed OCR repairs are confirmed against its meeting's agenda and minutes,
+    # which may have been read in this same run after the packet was: read a new packet's unfiled grids again.
+    unfiled = sorted({r[0] for r in conn.execute(
+        "SELECT source_file FROM vote_exceptions WHERE reason = 'grid_unassigned' AND source_file IN "
+        "(SELECT source_file FROM processed_files WHERE document_type = 'resolution')")} - packets_before)
+    if unfiled:
+        from boc_ingest import regrid
+        report["regrid_new_packets"] = regrid(conn, files=unfiled)
     from boc_ingest import (derive_fingerprint, rebuild_minutes_votes, redate_certified_resolutions, rederive,
                             stored_fingerprint)
     if stored_fingerprint(conn) != derive_fingerprint():

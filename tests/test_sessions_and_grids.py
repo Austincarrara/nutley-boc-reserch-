@@ -85,6 +85,45 @@ def test_sittings_only_move_forward():
     assert [d for d, _ in split_sittings(pages, D(2012, 1, 17))] == [D(2012, 1, 20), D(2012, 1, 25)]
 
 
+def test_continuation_cover_and_resumed_notes_start_sittings():
+    # a transcript filed under August 15 is the August 22 continuation ('Continuation of', not 'Continued Meeting of')
+    pages = [P(1, "TOWNSHIP OF NUTLEY, NEW JERSEY\nBOARD OF COMMISSIONERS ) PUBLIC MEETING\nTRANSCRIPT OF\n"
+                  "PROCEEDINGS:\nAugust 22nd, 2017\nContinuation of August 15th, 2017\nBEFORE:"),
+             P(2, "MADAM CLERK: Board of Commissioners public meeting continuation from August 15th. "
+                  "Today is Tuesday, August 22nd, 2017.")]
+    assert [d for d, _ in split_sittings(pages, D(2017, 8, 15))] == [D(2017, 8, 22)]
+    # one file, three sittings (2019-05-07 pp. 86, 89)
+    pages = [P(85, "COMMISSIONER EVANS: Yes. That's Friday, May 10th, right?"),
+             P(86, "MAYOR SCARPELLI: Aye.\nTHE CLERK: The time is 9:53.\n(End of Recording)\n"
+                   "(Public Session Resumed on 5/10/2019)\nMAYOR SCARPELLI: Madam Clerk, this is a continuation"),
+             P(89, "THE CLERK: The time is now 11:33.\n(End of Recording)\n(Public session resumed on 5/13/2019)\n"
+                   "THE CLERK: This is a continuation meeting from May 10, 2019. Today is May 13, 2019")]
+    segs = split_sittings(pages, D(2019, 5, 7))
+    assert [d for d, _ in segs] == [D(2019, 5, 7), D(2019, 5, 10), D(2019, 5, 13)]
+    assert segs[0][1][-1].text.endswith("(End of Recording)\n")
+    assert segs[1][1][0].text.startswith("(Public Session Resumed on 5/10/2019)")
+    assert segs[2][1][0].text.startswith("(Public session resumed on 5/13/2019)")
+
+
+def test_form_adopted_at_a_continued_meeting_is_dated_by_it():
+    from boc_ingest import continued_sitting_date
+    budget = ("BOARD OF COMMISSIONERS TOWNSHIP OF NUTLEY, NEW JERSEY Resolution Continued Meeting of Tuesday, March 19, "
+              "2013 Introduced by: Commissioner Thomas J. Evans Date: March 22, 2013 Seconded by: Commissioner Joseph P. "
+              "Scarpelli No. 88-13 MUNICIPAL BUDGET NOTICE")
+    assert continued_sitting_date(budget, D(2013, 3, 19)) == D(2013, 3, 22)
+    # the scan garbles the 'Date' label and the year; the certification line agrees
+    garbled = ("Resolution !nlroduced by: Commissioner Joseph Scarpelli Dale.\u00b7 December 9, 2011 (Continued Meetingof "
+               "December 6, 20 I J) ... adopted by the Board ofCommissioners at a regular meeting held December 9, 2011 "
+               "(Continued Meeti g fDecember 6, 2011.)")
+    assert continued_sitting_date(garbled, D(2011, 12, 6)) == D(2011, 12, 9)
+    # dated at its own meeting, or no continued meeting named: left as it is
+    assert continued_sitting_date("Resolution Continued Meeting of March 19, 2013 Date: March 19, 2013", D(2013, 3, 19)) is None
+    assert continued_sitting_date("Resolution Introduced by: Commissioner Tucci Date: March 22, 2013", D(2013, 3, 19)) is None
+    # two different later days are not guessed between
+    assert continued_sitting_date("Continued Meeting of March 19, 2013 Date: March 22, 2013 ... at a regular meeting "
+                                  "held March 25, 2013", D(2013, 3, 19)) is None
+
+
 def test_title_names_a_later_day():
     assert title_session_date("Minutes - 9/20 M", D(2018, 9, 18)) == D(2018, 9, 20)
     assert title_session_date("BOC Minutes - 12-2-25", D(2025, 12, 2)) == D(2025, 12, 2)
@@ -116,6 +155,25 @@ def test_continued_meeting_held_on():
     assert sittings("A continued meeting of January 26, 2010 was held on Friday, January 29,\n2010") == ["January 29, 2010"]
     assert sittings("A continued meeting will be held on Friday, September 21, 2012 at") == []
     assert sittings("(Continued Meeting of Tuesday, September 4, 2012)") == []
+
+
+def test_typed_minutes_heading_naming_both_sittings_does_not_move_votes():
+    first = ("Township of Nutley Board of Commissioners Meeting Minutes Tuesday, January 3, 2012 at 7:00 P.M. AND "
+             "Continued Meeting Held on Friday, January 6, 2012 at 9:00 A.M.\nROLL CALL:\n"
+             "Commissioner Scarpelli -Present\nCommissioner Petracco -Present\nCommissioner Evans -Present\n"
+             "Commissioner Tucci -Present\nMayor Cocchiola -Present\n"
+             "BILLS: Motion to approve the bills by Commissioner Evans, seconded by Commissioner Tucci. "
+             "All ayes on a roll call vote.\n"
+             "Mayor Cocchiola announced that this meeting would be continued to Friday, January 6, 2012 at 9:00 A.M.\n")
+    later = ("Continued Meeting Friday, January 6 2012 at 9:00 A.M.\nROLL CALL:\n"
+             "Commissioner Scarpelli -Present\nCommissioner Petracco -Present\nCommissioner Evans -Present\n"
+             "Commissioner Tucci -Present\nMayor Cocchiola -Present\n"
+             "ADJOURNMENT: Motion to adjourn by Commissioner Evans, Seconded by Commissioner Scarpelli. "
+             "All Ayes on a roll call vote.\n")
+    led = build_typed_minutes_votes("t.pdf", [P(1, first), P(5, later)], D(2012, 1, 3), [])
+    days = {(v.measure_id, v.meeting_date) for v in led.votes}
+    assert ("BILLS", D(2012, 1, 3)) in days and ("ADJOURN", D(2012, 1, 6)) in days
+    assert not {d for m, d in days if m == "BILLS"} - {D(2012, 1, 3)}
 
 
 WORKSHOP = """Township of Nutley
@@ -435,3 +493,207 @@ def test_two_closed_sessions_pair_with_their_certified_resolutions():
     # one roll call whose votes agree with neither resolution: kept, not forced onto one
     store_transcript(conn, "m.pdf", D(2018, 2, 6), TranscriptLedger(call(23, nay="EVANS"), [], set(members)))
     assert conn.execute("SELECT COUNT(*), MIN(measure_id) FROM votes WHERE source_file = 'm.pdf'").fetchone() == (3, "EXEC SESSION")
+
+
+def _vote_form(left_border: bool, tilt: int = 0):
+    """A Record of Vote table like the Township's: a label column and five member columns, one X per member in
+    the Yes row. ``left_border=False`` breaks the left border as the 2012-2014 scans (and hole punches) do."""
+    from PIL import Image, ImageDraw, ImageFont
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 26)
+    img = Image.new("L", (1700, 2200), 255)            # a letter page at 200 dpi; the table sits near the foot
+    d = ImageDraw.Draw(img)
+    xs = [90, 350, 580, 825, 1070, 1320, 1570]
+    ys = [1700, 1810, 1875, 1940, 2005, 2070]
+    for i, y in enumerate(ys):
+        d.line([(xs[0], y + tilt * i // 5), (xs[-1], y - tilt + tilt * i // 5)], fill=0, width=3)
+    for j, x in enumerate(xs):
+        if j == 0 and not left_border:
+            for y0 in range(ys[0], ys[-1], 60):          # broken: short dashes, never a long run
+                d.line([(x, y0), (x, y0 + 20)], fill=0, width=3)
+            continue
+        d.line([(x, ys[0]), (x, ys[-1])], fill=0, width=3)
+    d.text((105, ys[0] + 40), "Record of Vote", font=font, fill=0)
+    for (x0, x1), name in zip(zip(xs[1:], xs[2:]), ["Rogers", "Tucci", "Evans", "Scarpelli", "Petracco"]):
+        title = "Mayor" if name == "Petracco" else "Commissioner"
+        d.text((x0 + 20, ys[0] + 15), title, font=font, fill=0)
+        d.text((x0 + 40, ys[0] + 55), name, font=font, fill=0)
+        d.text(((x0 + x1) // 2 - 8, ys[1] + 15), "X", font=font, fill=0)
+    for y, label in zip(ys[1:], ["Yes", "No", "Not Voting", "Absent/Excused"]):
+        d.text((105, y + 15), label, font=font, fill=0)
+    return img.convert("RGB")
+
+
+@pytest.mark.parametrize("left_border", [True, False])
+def test_vote_form_with_a_faint_left_border_keeps_the_first_members_column(left_border):
+    """2013-01-15 p.38 (and 2023 forms with a hole punch through the border): the left border was not found as a
+    ruled line, so Commissioner Rogers' column was read as the row labels and his votes were lost."""
+    from boc_votes import read_vote_grid
+    roster = {"ROGERS", "TUCCI", "EVANS", "SCARPELLI", "PETRACCO"}
+    g = read_vote_grid(_vote_form(left_border), roster, 1, True)
+    assert g is not None and g.columns == ["ROGERS", "TUCCI", "EVANS", "SCARPELLI", "PETRACCO"]
+    assert {k: [v.value for v in vs] for k, vs in g.marks.items()} == {m: ["AYE"] for m in g.columns}
+
+
+def test_form_number_with_ocr_letters_starts_its_own_resolution():
+    """2018-04-17 packet: p.12 is printed 'No. I I0-18' (110-18, a closed session certified for April 3). Unread,
+    it was filed under 109-18 on p.11, and its April 3 date replaced that resolution's."""
+    from boc_models import DocumentType, PageText
+    from boc_votes import page_measures
+    pages = [PageText(page_number=11, ocr=False, text="Resolution\nIntroduced by Commissioner Thomas J. Evans Date April 17,"
+                      "2018\nSeconded by: Commissioner Mauro G. Tucci No. 109-18\nWHEREAS, the Board adopted Resolution "
+                      "No.4-18 on January 2, 2018"),
+             PageText(page_number=12, ocr=False, text="Resolution\nIntroduced by Commissioner Mauro G. Tucci Date April 3,2018"
+                      "\nSeconded by: Commissioner Alphonse Petracco No. I I0-18\nWHEREAS, Section 8 of the Open Public "
+                      "Meetings Act"),
+             PageText(page_number=13, ocr=False, text="Seconded by: Commissioner Tucci No. I 2 1-18\nWHEREAS, Lot No. 5 - 12")]
+    pm, _ = page_measures(pages, DocumentType.RESOLUTION, 2018)
+    assert pm == {11: "RES 109-18", 12: "RES 110-18", 13: "RES 121-18"}
+
+
+def _form(page: int, seconded: str, body: str = "WHEREAS, the Board", date: str = "July 1, 2025"):
+    from boc_models import PageText
+    return PageText(page_number=page, ocr=False, text=("BOARD OF COMMISSIONERS\nTOWNSHIP OF NUTLEY, NEW JERSEY\n"
+                    f"Resolution\nIntroduced by: Commissioner Alphonse Petracco Date: {date}\n"
+                    f"Seconded by: {seconded}\n{body}"))
+
+
+@pytest.mark.parametrize("seconded, body, yy, expected", [
+    # a stray mark after the year: the 2025-07-01 form for RES 168-25 (p.5)
+    ("Commissioner Mauro G. Tucci 168-258", "WHEREAS, N.J.S.A. 40A:4-87", "25", (["RES 168-25"], "repaired")),
+    # no 'No.' at all, and a resolution number in the body (2016-10-04 p.9 had been filed under 216-16)
+    ("Commissioner Mauro G. Tucci 238-16", "WHEREAS, Resolution No. 216-16 to appoint", "16", (["RES 238-16"], "printed")),
+    # a raffle licence number in the body (2021-06-15 p.22 had been filed under 17-21)
+    ("Commissioner Alphonse Petracco No. 149-2]", "WHERKAS, raffle\nStuart E. Edgar License No. 17-21", "21",
+     (["RES 149-21"], "repaired")),
+    ("Commissioner Alphonse Petracco No I 69-l 9", "WHEREAS", "19", (["RES 169-19"], "repaired")),
+    ("Commissioner Steven L. i/o. I 39-19", "WHEREAS", "19", (["RES 139-19"], "repaired")),
+    ("Commissioner Thomas J. Evans o. 53-18", "WHEREAS", "18", (["RES 53-18"], "printed")),
+    ("Commissioner Mauro G. Tucci No. I s6-I 9", "WHEREAS", "19", (["RES 136-19", "RES 156-19"], "repaired")),
+    ("Commissioner Mauro G. Tucci No. 04-23", "WHEREAS", "24", (["RES 4-24"], "off_year")),
+    ("_____ Commissioner Thomas J.Evans__ Now 2926", "WHEREAS", "26", (["RES 29-26"], "repaired")),
+    ("Commissioner Mauro G. Tucci No.", "WHEREAS", "16", ([], "")),
+])
+def test_form_number_is_read_from_the_seconded_line(seconded, body, yy, expected):
+    from boc_votes import form_number_reading
+    assert form_number_reading(_form(1, seconded, body).text, yy) == expected
+
+
+def test_form_number_below_a_scanned_label():
+    """2016-02-02 p.9: the scan put rules and specks between 'Seconded by:' and the seconder's line."""
+    from boc_models import PageText
+    from boc_votes import form_number_reading
+    text = ("Resolution\nIntroduced by: Commissioner Steven L. Rogers Date: February 2,2016\n______\nSeconded by:\n"
+            "~ ~ _ _ _ _ _\n_ ____\nL - ~\n______ __\nCommissioner Joseph P. Scarpelli No. 42-16\n____~ ~ __\n"
+            "WHEREAS, more than 64 million Americans suffer from one or more forms of cardiovascular disease")
+    assert form_number_reading(text, "16") == (["RES 42-16"], "printed")
+    assert form_number_reading(PageText(page_number=1, ocr=False, text=text.replace("No. 42-16", "")).text, "16") == ([], "")
+
+
+def test_repaired_form_numbers_must_be_confirmed():
+    """A number that needed OCR repairs is taken when the meeting's agenda or minutes name it or it sits next to
+    a confirmed number; otherwise the form's grid is not credited to anything, least of all the form before it."""
+    import datetime as dt
+    from boc_models import DocumentType
+    from boc_votes import page_measures
+    day = dt.date(2019, 11, 7)
+    pages = [_form(4, "Commissioner Mauro G. Tucci No. 258-19"),
+             _form(5, "Commissioner Mauro G. Tucci Now 59-19"),          # 'No. 2' read as 'Now'
+             _form(6, "Commissioner Mauro G. Tucci No. 260-19"),
+             _form(7, "Commissioner Thomas J. Evans No. r 63-1 9"),       # 163? not near 260, not on the agenda
+             _form(8, "Commissioner Thomas J. Evans No. 2 6 2-1 9"),      # named by the agenda
+             _form(9, "Commissioner Thomas J. Evans No. 263-l9")]         # next to 262
+    known = {day: {"RES 258-19", "RES 260-19", "RES 262-19"}}
+    pm, _ = page_measures(pages, DocumentType.RESOLUTION, 2019, known=known, packet_date=day)
+    assert pm == {4: "RES 258-19", 5: "RES 259-19", 6: "RES 260-19", 8: "RES 262-19", 9: "RES 263-19"}
+    # no records of the meeting at all: a single repaired reading is taken, a misprinted year never
+    pm, _ = page_measures([_form(1, "Commissioner Mauro G. Tucci No. I 26-1 8"),
+                           _form(2, "Commissioner Mauro G. Tucci No. 04-17")], DocumentType.RESOLUTION, 2018)
+    assert pm == {1: "RES 126-18"}
+
+
+def test_misprinted_year_and_a_form_certified_the_year_before():
+    """'No. 04-23' on a form in the January 2, 2024 packet is RES 4-24 when the agenda names it; a form certified
+    in December 2023 keeps its 2023 number."""
+    import datetime as dt
+    from boc_models import DocumentType
+    from boc_votes import page_measures
+    day = dt.date(2024, 1, 2)
+    pages = [_form(1, "Commissioner Mauro G. Tucci No. 3-24", date="January 2, 2024"),
+             _form(2, "Commissioner Mauro G. Tucci No. 04-23", date="January 2, 2024"),
+             _form(3, "Commissioner Mauro G. Tucci No. 350-23", date="December 19, 2023",
+                   body="WHEREAS, the Board\nadopted by the Board of Commissioners at a regular meeting held on "
+                        "December 19, 2023")]
+    pm, _ = page_measures(pages, DocumentType.RESOLUTION, 2024, known={day: {"RES 3-24", "RES 4-24"}},
+                          packet_date=day)
+    assert pm == {1: "RES 3-24", 2: "RES 4-24", 3: "RES 350-23"}
+
+
+def test_a_form_filed_twice_in_a_packet_is_stored_once():
+    """2021-09-21: RES 244-21 on p.17 and again on p.32-33. Marks that agree are kept once; a member marked
+    differently on two copies is reported and that measure's grids are not stored."""
+    from boc_models import VoteValue as V
+    from boc_votes import CertifiedResult, CertifiedVote, _merge_repeated_forms
+    res = CertifiedResult()
+    res.votes = [CertifiedVote("RES 244-21", 17, k, V.AYE) for k in ("EVANS", "KELLY", "PETRACCO")]
+    res.votes += [CertifiedVote("RES 244-21", 33, k, V.AYE) for k in ("EVANS", "PETRACCO", "TUCCI")]
+    res.votes += [CertifiedVote("RES 245-21", 18, "EVANS", V.AYE), CertifiedVote("RES 245-21", 19, "EVANS", V.ABSENT)]
+    _merge_repeated_forms(res)
+    assert sorted((v.measure_id, v.page_number, v.commissioner) for v in res.votes) == [
+        ("RES 244-21", 17, "EVANS"), ("RES 244-21", 17, "KELLY"), ("RES 244-21", 17, "PETRACCO"),
+        ("RES 244-21", 33, "TUCCI")]
+    assert [(e.measure_id, e.reason) for e in res.exceptions] == [("RES 245-21", "grid_conflict")]
+
+
+def test_transcript_fills_members_a_signed_form_left_unmarked():
+    """2024-06-18 RES 164-24: the form's grid marks only Tucci (absent). The members it shows no mark for keep the
+    answers the transcript records; a member it does mark keeps the form's mark, and a transcript answer that
+    differs from it is reported."""
+    from boc_db import SCHEMA
+    from boc_models import VoteRecord, VoteValue
+    from boc_ordinances import SCHEMA as ORD_SCHEMA
+    from boc_votes import TranscriptLedger, store_transcript
+    conn = sqlite3.connect(":memory:")
+    conn.executescript(SCHEMA + ORD_SCHEMA)
+    conn.execute("INSERT INTO votes (source_file, page_number, meeting_date, measure_id, measure_summary, commissioner, "
+                 "vote, action, roll_call_seq, measure_match, vote_basis) VALUES ('r.pdf', 6, '2024-06-18', "
+                 "'RES 164-24', '', 'TUCCI', 'ABSENT', 'adoption', 0, 'certified_record', 'certified_grid')")
+    said = {"EVANS": VoteValue.AYE, "KELLY": VoteValue.AYE, "TUCCI": VoteValue.AYE}
+    votes = [VoteRecord(source_file="m.pdf", page_number=40, meeting_date=D(2024, 6, 18), measure_id="RES 164-24",
+                        measure_summary="", commissioner=k, vote=v, roll_call_seq=7, measure_match="spoken",
+                        vote_basis="transcript") for k, v in said.items()]
+    store_transcript(conn, "m.pdf", D(2024, 6, 18), TranscriptLedger(votes, [], set(said)))
+    got = conn.execute("SELECT commissioner, vote, vote_basis FROM votes WHERE measure_id = 'RES 164-24' "
+                       "ORDER BY 1").fetchall()
+    assert got == [("EVANS", "AYE", "transcript"), ("KELLY", "AYE", "transcript"), ("TUCCI", "ABSENT", "certified_grid")]
+    assert conn.execute("SELECT commissioner, reason, raw_text FROM vote_exceptions").fetchall() == [
+        ("TUCCI", "source_conflict", "transcript=AYE certified=ABSENT")]
+
+
+def test_signed_form_settles_a_vote_the_transcript_did_not_capture():
+    """A member the transcript did not capture on a measure the signed form records: the form's vote stands and the
+    gap is not reported. A member the transcript shows out of the room (not called after stepping out) whom the
+    form records as voting yes is a disagreement between the two (2022-08-16 RES 221-22)."""
+    from boc_db import SCHEMA
+    from boc_ordinances import SCHEMA as ORD_SCHEMA
+    from boc_votes import Exception_, TranscriptLedger, store_transcript
+    conn = sqlite3.connect(":memory:")
+    conn.executescript(SCHEMA + ORD_SCHEMA)
+    for who, vote in (("TUCCI", "AYE"), ("EVANS", "AYE"), ("KELLY", "ABSENT")):
+        conn.execute("INSERT INTO votes (source_file, page_number, meeting_date, measure_id, measure_summary, "
+                     "commissioner, vote, action, roll_call_seq, measure_match, vote_basis) VALUES "
+                     "('r.pdf', 5, '2022-08-16', 'RES 221-22', '', ?, ?, 'adoption', 0, 'certified_record', "
+                     "'certified_grid')", (who, vote))
+    flags = [Exception_(128, "RES 221-22", "TUCCI", "Not called for this vote; said to have stepped out on p.127 and "
+                                                    "not heard voting since", "not_recorded"),
+             Exception_(128, "RES 221-22", "KELLY", "Not called for this vote; said to have stepped out on p.120 and "
+                                                    "not heard voting since", "not_recorded"),
+             Exception_(128, "RES 221-22", "EVANS", "Member present at roll call but no response captured for this vote",
+                        "not_recorded"),
+             Exception_(128, "RES 222-22", "EVANS", "Member present at roll call but no response captured for this vote",
+                        "not_recorded")]
+    store_transcript(conn, "m.pdf", D(2022, 8, 16), TranscriptLedger([], flags, {"TUCCI", "EVANS", "KELLY"}))
+    got = conn.execute("SELECT measure_id, commissioner, reason, raw_text FROM vote_exceptions ORDER BY 1, 2").fetchall()
+    assert got == [("RES 221-22", "TUCCI", "source_conflict", "transcript=not called (said to have stepped out on "
+                    "p.127 and not heard voting since) certified=AYE"),
+                   ("RES 222-22", "EVANS", "not_recorded", "Member present at roll call but no response captured for "
+                    "this vote")]

@@ -243,8 +243,61 @@ def payment_sql(q: str, years: list[str]) -> list[tuple[str, tuple]]:
     return out
 
 
+# What a meeting named by its date took up ('What ordinances were introduced at the November 5, 2026 meeting?')
+_MEETING_WORDS = re.compile(r"(?i)\b(?:meeting|agenda|introduc\w*|adopt\w*|pass(?:ed)?|approv\w*|happen\w*|"
+                            r"discuss\w*|took\s+up|consider\w*|voted\s+on|on\s+the\s+table)\b")
+
+
+def meeting_sql(q: str) -> list[tuple[str, tuple]]:
+    """For a question naming a meeting by its date: the agenda's items, the ordinances whose own headers give that
+    date (introduced, heard or adopted), the roll calls recorded that day and the documents posted for it. An
+    agenda does not list everything: on 2026-11-05 Ordinance 3629 was introduced though the agenda lists only
+    3627 and 3628, so the ordinance headers are read as well."""
+    days = _dates_in(q)
+    if not days or not _MEETING_WORDS.search(q):
+        return []
+    out: list[tuple[str, tuple]] = []
+    for d in days[:2]:
+        out.append(("SELECT meeting_date, measure_id, item_type, sponsor, description, source_file, page_number "
+                    "FROM agenda_items WHERE meeting_date = ? ORDER BY item_type, measure_id", (d,)))
+        out.append(("SELECT ord_no, file_kind, introduced_on, public_hearing, adopted_on, substr(title,1,200) AS title, "
+                    "source_file, page_number FROM ordinance_headers WHERE ? IN (introduced_on, public_hearing, adopted_on) "
+                    "ORDER BY ord_no, file_kind", (d,)))
+        out.append(("SELECT measure_id, action, vote, COUNT(*) AS n, group_concat(commissioner, ', ') AS members, "
+                    "MIN(source_file) AS source_file, MIN(page_number) AS page_number FROM votes WHERE meeting_date = ? "
+                    "GROUP BY measure_id, action, vote ORDER BY measure_id", (d,)))
+        out.append(("SELECT document_type, title, source_file, page_count FROM processed_files WHERE meeting_date = ? "
+                    "ORDER BY document_type, source_file", (d,)))
+    return out
+
+
+# A member out of the room on a vote, or asking to be recorded on one: 'Did a commissioner ask the clerk to mark him
+# yes on resolutions he missed?' (Scarpelli, 2025-07-01 p.129: 'can you mark me yes on the resolutions I missed')
+_ABSENT_VOTE_WORDS = re.compile(r"(?i)\b(?:stepped\s+out|out\s+of\s+the\s+room|left\s+the\s+room|mark(?:ed)?\s+(?:\w+\s+)?"
+                                r"(?:down\s+)?(?:as\s+)?(?:a\s+)?(?:yes|aye)|recorded\s+as\s+(?:voting|yes|aye)|missed\s+"
+                                r"(?:the\s+|a\s+)?(?:votes?|resolutions?|roll\s*calls?)|sources?\s+disagree|conflict\w*)\b")
+
+
+def absent_vote_sql(q: str) -> list[tuple[str, tuple]]:
+    """Votes the signed form records for a member the transcript shows out of the room, and the transcript passages
+    where a member asks the clerk to mark a yes vote."""
+    if not _ABSENT_VOTE_WORDS.search(q):
+        return []
+    return [("SELECT meeting_date, measure_id, commissioner, raw_text, source_file, page_number FROM vote_exceptions "
+             "WHERE reason = 'source_conflict' ORDER BY meeting_date", ()),
+            ("SELECT p.source_file, p.page_number, substr(p.text, max(1, instr(lower(p.text), 'mark me') - 220), 460) "
+             "AS words FROM pages p JOIN processed_files f ON f.source_file = p.source_file "
+             "WHERE f.document_type = 'minutes' AND lower(p.text) LIKE '%mark me%' AND (lower(p.text) LIKE '%mark me yes%' "
+             "OR lower(p.text) LIKE '%mark me down as yes%' OR lower(p.text) LIKE '%mark me as yes%') "
+             "ORDER BY p.source_file", ())]
+
+
 def heuristic_route(question: str) -> Route:
     v, d = bool(_VOTE_WORDS.search(question)), bool(_DOC_WORDS.search(question))
+    if _ABSENT_VOTE_WORDS.search(question):
+        return Route.BOTH            # the disagreements and requests (SQL) and the transcript's words (documents)
+    if _dates_in(question) and _MEETING_WORDS.search(question):
+        return Route.BOTH            # the meeting's agenda and roll calls (SQL) and what was said (documents)
     if (_CAMPAIGN_WORDS.search(question) or _MONEY_WORDS.search(question) or _PO_IN_Q.search(question)
             or _AUDIT_WORDS.search(question) or _OFFICIAL_WORDS.search(question)
             or _LEVY_WORDS.search(question)):
@@ -411,17 +464,19 @@ def template_sql(question: str) -> list[tuple[str, tuple]]:
         # 'Aye, with the exception of Item Number 25-00890, which I abstain on.' -- the AYE is in votes; the
         # abstention on part of the measure is kept word for word in vote_exceptions
         out.append(("SELECT meeting_date, measure_id, commissioner, raw_text, source_file, page_number "
-                    "FROM vote_exceptions WHERE reason = 'partial_abstention' AND commissioner IN (%s) "
+                    "FROM vote_exceptions WHERE reason IN ('partial_abstention', 'partial_exception') AND commissioner IN (%s) "
                     "ORDER BY meeting_date" % ",".join("?" * len(names)), tuple(n.upper() for n in names)))
         # ... and the item itself: the P.O. number the member named, looked up on that meeting's bill list
         out.append(("SELECT e.meeting_date, e.commissioner, p.po_number, p.vendor, p.amount, e.raw_text, "
                     "e.source_file AS minutes_file, e.page_number AS minutes_page, p.source_file AS bill_list_file, "
                     "p.page_number AS bill_list_page FROM vote_exceptions e JOIN payments p "
                     "ON p.meeting_date = e.meeting_date AND p.po_number IS NOT NULL AND instr(e.raw_text, p.po_number) > 0 "
-                    "WHERE e.reason = 'partial_abstention' AND e.commissioner IN (%s) ORDER BY e.meeting_date"
+                    "WHERE e.reason IN ('partial_abstention', 'partial_exception') AND e.commissioner IN (%s) ORDER BY e.meeting_date"
                     % ",".join("?" * len(names)), tuple(n.upper() for n in names)))
     out += audit_sql(q, names, years)
     out += levy_sql(q, years)
+    out += meeting_sql(q)
+    out += absent_vote_sql(q)
     return out
 
 

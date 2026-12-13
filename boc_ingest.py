@@ -14,6 +14,7 @@ Usage::
 from __future__ import annotations
 
 import argparse
+import bisect
 import datetime as dt
 import hashlib
 import logging
@@ -21,6 +22,7 @@ import os
 import re
 import sqlite3
 import time
+from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -86,10 +88,14 @@ def analyze(path: Path, meta: DocumentMeta) -> Analysis:
     year = meta.meeting_date.year if meta.meeting_date else None
     a = Analysis(doc=doc, transcript=transcript)
     if meta.document_type in (DocumentType.RESOLUTION, DocumentType.ORDINANCE):
-        a.page_measure, _ = page_measures(pages, meta.document_type, year)
+        # a form number that needed OCR repairs is confirmed against the meeting's agenda and minutes
+        known = (_known_near(meta.meeting_date) if meta.meeting_date
+                 and meta.document_type == DocumentType.RESOLUTION else None)
+        a.page_measure, _ = page_measures(pages, meta.document_type, year, known=known,
+                                          packet_date=meta.meeting_date)
         a.certified = parse_certified_document(path, pages, meta.document_type, roster=None,
                                                dpi=get_settings().grid_dpi, year=year,
-                                               meeting_date=meta.meeting_date)
+                                               meeting_date=meta.meeting_date, known=known)
     elif meta.document_type == DocumentType.AGENDA:
         a.agenda = parse_agenda(pages)
     elif meta.document_type == DocumentType.BILL_LIST:
@@ -188,6 +194,49 @@ def measure_texts(conn: sqlite3.Connection, meeting_date: dt.date, agenda: list[
     return MeasureTexts(texts, common_resolution_wording(conn))
 
 
+def plausible_ordinances(conn: sqlite3.Connection, meeting_date: dt.date) -> Callable[[str], bool]:
+    """Whether an ordinance number read aloud at a meeting can be the measure on the floor. Ordinances are
+    numbered in the order they are introduced, and an ordinance is voted on only between its introduction and its
+    adoption, so a number is out of place when the ordinance itself (or, if its own dates are not on file, the three
+    nearest numbers on each side) was last seen more than 180 days before the meeting or first seen more than 120
+    days after it. Dates come from the agendas, the ordinances' own headers and the signed vote forms.
+
+    Out-of-place numbers are slips or citations: 'This is Ordinance Number 34-43' introducing the 2021 cap-bank
+    ordinance (No. 3469; No. 3443 was the 2020 one, adopted 2020-06-04), 'I have Ordinance Number 33-23' moving
+    Resolution 33-23 (2023-02-07), and 'Ordinance Number 3592, August 14th, 2025' read from a 2026 resolution
+    cancelling that ordinance's unspent balance."""
+    seen: dict[int, list[str]] = {}
+    rows = list(conn.execute("SELECT measure_id, meeting_date FROM agenda_items WHERE item_type LIKE 'ordinance%'"))
+    rows += conn.execute("SELECT DISTINCT measure_id, meeting_date FROM votes WHERE vote_basis = 'certified_grid' "
+                         "AND measure_id LIKE 'ORD %'").fetchall()
+    for ord_no, *dates in conn.execute("SELECT ord_no, introduced_on, public_hearing, adopted_on FROM ordinance_headers"):
+        rows += [(f"ORD {ord_no}", d) for d in dates]
+    for mid, d in rows:
+        num = mid.split()[-1] if mid else ""
+        if num.isdigit() and d and re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
+            seen.setdefault(int(num), []).append(d)
+    known = sorted(seen)
+    first = {n: min(seen[n]) for n in known}
+    last = {n: max(seen[n]) for n in known}
+    earliest = (meeting_date - dt.timedelta(days=180)).isoformat()   # last seen before this: already adopted
+    latest = (meeting_date + dt.timedelta(days=120)).isoformat()     # first seen after this: not yet introduced
+
+    def ok(number: str) -> bool:
+        if not number.isdigit():
+            return True
+        n = int(number)
+        if n in seen:
+            return last[n] >= earliest and first[n] <= latest
+        i = bisect.bisect_left(known, n)
+        below, above = known[max(0, i - 3):i], known[i:i + 3]
+        if len(below) == 3 and sorted(first[k] for k in below)[1] > latest:
+            return False
+        if len(above) == 3 and sorted(last[k] for k in above)[1] < earliest:
+            return False
+        return True
+    return ok
+
+
 def rebuild_minutes_votes(conn: sqlite3.Connection, meeting_date: dt.date) -> int:
     """Recompute minutes-derived votes for a date (after its agenda or certified records arrive):
     court-reporter transcripts (spoken responses) and typed minutes (the clerk's summaries)."""
@@ -214,7 +263,8 @@ def rebuild_minutes_votes(conn: sqlite3.Connection, meeting_date: dt.date) -> in
                 "source_file <> ? AND source_file NOT IN (SELECT source_file FROM document_copies)",
                 (meeting_date.isoformat(), src)).fetchone()[0] > 0
             ledger = build_transcript_votes(src, pages, meeting_date, [] if reorg else agenda, title,
-                                            None if reorg else texts, adopted_before)
+                                            None if reorg else texts, adopted_before,
+                                            plausible_ordinances(conn, meeting_date))
             # the clerk's typed minutes bound into the same file (workshop session, continued meeting)
             for k, sec in enumerate(typed_sections(pages), start=1):
                 typed = build_typed_minutes_votes(src, sec, title_session_date(title, meeting_date), agenda)
@@ -355,6 +405,75 @@ def minutes_grids(conn: sqlite3.Connection | None = None, workers: int = 3) -> d
     return stats
 
 
+def _regrid_one(path: str, source_file: str, doc_type: str, meeting_date: str | None, pages: list[PageText],
+                known: dict[dt.date, set[str]] | None) -> tuple[str, CertifiedResult]:
+    d = _date(meeting_date)
+    year = d.year if d else None
+    if doc_type == DocumentType.MINUTES.value:
+        return source_file, parse_minutes_attachments(Path(path), pages, year, dpi=get_settings().grid_dpi,
+                                                      packet_date=d, known=known)
+    return source_file, parse_certified_document(Path(path), pages, DocumentType(doc_type), roster=None,
+                                                 dpi=get_settings().grid_dpi, year=year, meeting_date=d,
+                                                 known=known if doc_type == DocumentType.RESOLUTION.value else None)
+
+
+def regrid_candidates(conn: sqlite3.Connection) -> list[str]:
+    """Files whose Record-of-Vote reading looks incomplete: a roll call with fewer than five members, or a grid
+    reported unreadable, unassigned or with a column that could not be named."""
+    rows = conn.execute(
+        "SELECT source_file FROM votes WHERE vote_basis = 'certified_grid' "
+        "GROUP BY source_file, roll_call_seq, measure_id HAVING COUNT(*) < 5 "
+        "UNION SELECT source_file FROM vote_exceptions WHERE basis = 'certified_grid' AND reason IN "
+        "('grid_unreadable', 'grid_unassigned', 'grid_column_unidentified', 'grid_column_blank', "
+        "'grid_column_ambiguous')").fetchall()
+    return sorted(r[0] for r in rows)
+
+
+def regrid(conn: sqlite3.Connection | None = None, files: list[str] | None = None, workers: int = 3) -> dict[str, int]:
+    """Read the Record-of-Vote grids of already-ingested files again, as ingestion does, and store them (by
+    default every file ``regrid_candidates`` lists). Use after a fix to the grid reader; afterwards run
+    ``--rederive --chunks`` so dates, copies and the transcript votes of the touched meetings follow."""
+    conn = conn or connect()
+    pdf_dir = Path(get_settings().pdf_dir)
+    files = files if files is not None else regrid_candidates(conn)
+    stats = {"files": 0, "missing_pdf": 0, "certified_votes_before": 0, "certified_votes": 0, "exceptions": 0}
+    jobs, info = [], {}
+    known_by_year: dict[int, dict[dt.date, set[str]]] = {}
+    for src in files:
+        row = conn.execute("SELECT document_type, meeting_date, title FROM processed_files WHERE source_file = ?",
+                           (src,)).fetchone()
+        if row is None or row[0] not in ("minutes", "resolution", "ordinance"):
+            continue
+        if not (pdf_dir / src).exists():
+            stats["missing_pdf"] += 1
+            continue
+        dtype, md, title = row
+        stats["certified_votes_before"] += conn.execute(
+            "SELECT COUNT(*) FROM votes WHERE source_file = ? AND vote_basis = 'certified_grid'", (src,)).fetchone()[0]
+        d = _date(md)
+        known = None
+        if dtype in ("minutes", "resolution") and d:
+            if d.year not in known_by_year:
+                known_by_year[d.year] = known_measure_ids(conn, d.year)
+            known = {k: v for k, v in known_by_year[d.year].items() if abs((k - d).days) <= 70}
+        info[src] = (dtype, d, title or "")
+        jobs.append((str(pdf_dir / src), src, dtype, md, _pages_from_db(conn, src), known))
+    with ProcessPoolExecutor(max_workers=workers, initializer=_worker_init, max_tasks_per_child=20) as pool:
+        futs = [pool.submit(_regrid_one, *j) for j in jobs]
+        for fut in as_completed(futs):
+            src, res = fut.result()
+            dtype, d, title = info[src]
+            action = "introduction" if dtype == "ordinance" and re.search(r"intro", title, re.I) else "adoption"
+            stats["certified_votes"] += store_certified(conn, src, d, res, load_agenda(conn, d) if d else [], action,
+                                                        primary=dtype != "minutes")
+            stats["exceptions"] += len(res.exceptions)
+            stats["files"] += 1
+            conn.commit()
+            if stats["files"] % 25 == 0:
+                log.warning("regrid progress %d/%d %s", stats["files"], len(jobs), stats)
+    return stats
+
+
 def repair_grid_names(conn: sqlite3.Connection | None = None) -> dict[str, int]:
     """Re-attribute certified grid votes whose column header was misread ('HI' for 'Kelly, III', 'TUCEI',
     'ZOOM'), using the Board that sat on the vote's date (boc_members): a close OCR match is that member,
@@ -425,14 +544,41 @@ def redate_certified_ordinances(conn: sqlite3.Connection) -> int:
 
 _FORM_HEADER_DATE = re.compile(r"(?is)Introduced\s+by.{0,120}?Date\s*[:;]?\s*(January|February|March|April|May|June|"
                                r"July|August|September|October|November|December)\s+(\d{1,2})\s*,?\s*(\d{4})")
+_FORM_CONTINUED = re.compile(r"(?i)\b(?:continued|adjourned|reconvened)\s*meeting|\bcontinuation\s+of\b")
+_FORM_SITTING_DATE = re.compile(r"(?i)(?:\bDa[tl]e\W{0,3}|\bmeeting\s+held\W{0,3})(January|February|March|April|May|June|"
+                                r"July|August|September|October|November|December)\s+(\d{1,2})(?:st|nd|rd|th)?\b")
+
+
+def continued_sitting_date(text: str, packet: dt.date) -> dt.date | None:
+    """The later day a signed form says it was adopted, when that was a continued meeting of its packet's meeting:
+    'Date: January 7, 2011 ... (Continued meeting of January 4, 2011)', or the certification '... adopted ... at a
+    regular meeting held December 9, 2011 (Continued Meeting of December 6, 2011)'. The year is taken from the
+    packet, because scans garble it ('20 I J', '201 l'); only days 1-60 after the packet count, and every such
+    date on the form must agree."""
+    if not _FORM_CONTINUED.search(text):
+        return None
+    later: set[dt.date] = set()
+    for m in _FORM_SITTING_DATE.finditer(text):
+        month = dt.datetime.strptime(m.group(1).title(), "%B").month
+        for year in (packet.year, packet.year + 1):
+            try:
+                d = dt.date(year, month, int(m.group(2)))
+            except ValueError:
+                continue
+            if 0 < (d - packet).days <= 60:
+                later.add(d)
+    return later.pop() if len(later) == 1 else None
 
 
 def redate_certified_resolutions(conn: sqlite3.Connection) -> set[str]:
     """Correct the meeting date of a certified resolution where the form's other evidence outweighs the date used.
 
     A form is dated by its certification line ('... adopted by the Board of Commissioners at a regular meeting
-    held <date>'), else by its packet. Three cases are corrected, resolutions only (an ordinance's header gives its
+    held <date>'), else by its packet. These cases are corrected, resolutions only (an ordinance's header gives its
     introduction):
+    - dated by its packet, but the form says it was adopted at a continued meeting held days later (see
+      continued_sitting_date): RES 88-13, the 2013 budget introduction, 'Continued Meeting of Tuesday, March 19,
+      2013 ... Date: March 22, 2013', is a March 22 vote;
     - dated by its packet, but the form's own header ('Introduced by: ... Date: January 7, 2025') names another
       meeting whose agenda lists it: the '2-4-25' resolutions file holds the January 7, 2025 forms;
     - the certification line names an earlier meeting while the header and the packet agree on the packet's
@@ -459,7 +605,11 @@ def redate_certified_resolutions(conn: sqlite3.Connection) -> set[str]:
                 header = None
         yy = mid.rsplit("-", 1)[1]
         target = None
-        if stored == packet:
+        sitting = continued_sitting_date(text[0], dt.date.fromisoformat(packet)) if text else None
+        if sitting and stored in (packet, sitting.isoformat()):
+            # (once moved, a form stays with its sitting when the step runs again)
+            target = sitting.isoformat()
+        elif stored == packet:
             if header and header != packet and conn.execute(
                     "SELECT 1 FROM agenda_items WHERE meeting_date = ? AND measure_id = ?", (header, mid)).fetchone():
                 target = header
@@ -474,6 +624,11 @@ def redate_certified_resolutions(conn: sqlite3.Connection) -> set[str]:
                 "UPDATE votes SET meeting_date = ? WHERE source_file = ? AND measure_id = ? "
                 "AND vote_basis = 'certified_grid' AND meeting_date = ?", (target, src, mid, stored)).rowcount:
             touched |= {stored, target}
+        if sitting and (target or stored) == sitting.isoformat():
+            # the date certified is that continued sitting, so the note that it 'is not a known meeting date' no
+            # longer holds (RES 261-11, certified 'December 9, 2011', the meeting of December 6 continued)
+            conn.execute("DELETE FROM vote_exceptions WHERE source_file = ? AND measure_id = ? "
+                         "AND reason = 'certification_date_conflict'", (src, mid))
     return touched
 
 
@@ -516,13 +671,19 @@ def rederive(conn: sqlite3.Connection | None = None, chunks: bool = False) -> di
     copies = boc_dedupe.copy_files(conn)
     rows = conn.execute("SELECT source_file, meeting_date, document_type, title, sha256 FROM processed_files "
                         "WHERE document_type != 'law' ORDER BY meeting_date").fetchall()
+    known_by_year: dict[int, dict[dt.date, set[str]]] = {}
     for src, md, dtype, title, sha in rows:
         pages = _pages_from_db(conn, src)
         mdate = _date(md)
         year = mdate.year if mdate else None
         page_measure: dict[int, str] = {}
         if dtype in ("resolution", "ordinance"):
-            page_measure, _ = page_measures(pages, DocumentType(dtype), year)
+            known = None
+            if dtype == "resolution" and mdate:
+                if mdate.year not in known_by_year:
+                    known_by_year[mdate.year] = known_measure_ids(conn, mdate.year)
+                known = known_by_year[mdate.year]
+            page_measure, _ = page_measures(pages, DocumentType(dtype), year, known=known, packet_date=mdate)
         if src in copies:      # a copy keeps its pages and ordinance header, never a second set of derived rows
             if dtype == "ordinance":
                 store_ordinance_headers(conn, parse_ordinance_headers(src, pages, title or src), src)
@@ -688,6 +849,9 @@ if __name__ == "__main__":
                     help="with --refresh-text, only minutes stored as typed text")
     ap.add_argument("--minutes-grids", action="store_true",
                     help="read the certified vote grids filed with already-ingested minutes")
+    ap.add_argument("--regrid", nargs="*", metavar="SOURCE_FILE",
+                    help="read the vote grids of these ingested files again (none named: every file whose grid "
+                         "reading looks incomplete); then run --rederive --chunks")
     ap.add_argument("--date", type=dt.date.fromisoformat)
     ap.add_argument("--type", default="other", choices=[t.value for t in DocumentType])
     ap.add_argument("--title", default="")
@@ -698,6 +862,8 @@ if __name__ == "__main__":
         print(refresh_text(workers=args.workers, typed_minutes_only=args.typed_minutes_only))
     elif args.minutes_grids:
         print(minutes_grids(workers=args.workers))
+    elif args.regrid is not None:
+        print(regrid(files=args.regrid or None, workers=args.workers))
     elif args.rederive:
         print(rederive(chunks=args.chunks))
     elif args.all:

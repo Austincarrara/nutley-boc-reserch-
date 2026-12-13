@@ -37,7 +37,13 @@ the records do not answer a question, the agent says so.
 1. **`certified_grid`** - the X marks on the clerk-certified *Record of Vote* table printed on each
    resolution/ordinance (2010+; read with line detection + Tesseract). Columns are matched to the
    members who sat that day (`boc_members.py`), so an OCR'd header such as `HIT` (for "Kelly, III")
-   is still attributed correctly; anything unresolvable goes to `vote_exceptions`.
+   is still attributed correctly; anything unresolvable goes to `vote_exceptions`. A form's own
+   number is read from its "Seconded by ... No. NNN-YY" line, never from its body (a raffle licence
+   number, or a resolution the form amends). A number that needed OCR repairs (`168-258`,
+   `No. 145-2]`, `Now 59-19` for 259-19) is taken only when the meeting's agenda or minutes name it
+   or it sits next to a confirmed number; otherwise the grid is reported (`grid_unassigned`, quoting
+   the form's number line) and credited to no resolution. A form filed twice in one packet is
+   stored once; copies marked differently are reported (`grid_conflict`).
 2. **`transcript`** - the member's own spoken answer to the clerk's roll call in the court-reporter
    transcript. The parser handles reporter typos (`COMMISIONER TUCCI`), spellings (`RODGERS`),
    replies with no transcribed call, remarks in the middle of a roll call ("Could you read that
@@ -63,7 +69,7 @@ ordinance's public hearing ("Anybody like to be heard on Ordinance 3519? ... Mov
 recorded as `HEARING ORD 3519`, a motion to amend as `AMEND ORD 3414`, and only "Move the ordinance"
 is the vote on the ordinance. An ordinance already voted on at a sitting is not credited with a
 second vote: an unnumbered motion is matched to the agenda ordinance whose title was read, or left
-`UNIDENTIFIED` (its summary keeps what was read). A bare "I'll move it." right after a hearing is closed is the vote on that ordinance. When a member votes Aye on a list but abstains on one item ("Aye, with the exception of Item Number 25-00890, which I abstain on."), the AYE stays in `votes` and the member's words go to `vote_exceptions` as `partial_abstention`.
+`UNIDENTIFIED` (its summary keeps what was read). A bare "I'll move it." right after a hearing is closed is the vote on that ordinance. When a member votes Aye on a list but abstains on one item ("Aye, with the exception of Item Number 25-00890, which I abstain on."), the AYE stays in `votes` and the member's words go to `vote_exceptions` as `partial_abstention`. A member who answers, is queried ("No?") and answers differently is recorded with the corrected answer, and both answers are kept as `vote_corrected` ("Aye. … No, no. All right. I'm mixed up guys, sorry.", Feb 19, 2019). When the Board takes a roll call again ("Revote. … call the roll again.", June 20, 2017), the revote is the vote and the first answers are kept as `superseded_by_revote`, so nothing is counted twice. Courtesies are not votes ("No worries. Thank you." is not a NAY).
 
 ## Architecture
 
@@ -193,7 +199,29 @@ filed text read aloud (`text_match`). For the last, each resolution is cut out o
 own form lines, wording that three or more resolutions of the same year share (contract
 boilerplate) is ignored, and the match must be at least three times stronger than any other
 resolution of that meeting and not one whose number is spoken at another roll call. Anything less
-certain stays `UNIDENTIFIED`.
+certain stays `UNIDENTIFIED`. Further rules, each from a case found in the transcripts:
+
+* **Numbers said aloud.** "Ordinance Number 34-65", "the ordinance is 3229", "This is 3591, an
+  ordinance" and "heard on 3339" are read as ordinance numbers. A number is kept only if that
+  ordinance is current at the meeting: its first recorded date (agenda, header, signed form) is no
+  more than 120 days after the meeting and its last no more than 180 days before it; an unknown
+  number is judged by its three nearest known neighbours on each side. So "34-43" read on
+  2021-04-06 is not taken for Ordinance 3443, adopted June 4, 2020.
+* **Hearings.** A hearing opened or closed without its number is credited to the one ordinance up
+  for adoption whose title was read (`HEARING ORD 3501`, 2022-11-01); otherwise it is
+  `PUBLIC HEARING`, kept apart from `PUBLIC COMMENT` (the residents' comment period).
+* **Procedural motions.** "Go into executive", "closed session" and "exclusion of the public" are
+  `EXEC SESSION`, but not a question about it asked after the motion was seconded, and not a
+  resolution that only mentions executive sessions (the 2014-12-02 meeting schedule). The clerk's
+  correspondence ("We received a letter ... requesting a raffle license") is `COMMUNICATIONS`, not
+  the raffle resolution read later; "Communications" in a firm's name is not. A procedural word
+  followed by "I move the resolution" gives way to the resolution.
+* **Several measures, one motion.** "I move all three ordinances" records a vote on each ordinance
+  read by number since the last vote (one read by title only cannot be named).
+* **Agenda numbers already used.** When an agenda gives an item a number that a signed form records
+  for a resolution adopted at an earlier meeting (RES 48-24 on the 2024-03-05 agenda), a reading
+  that matches the item is left `UNIDENTIFIED`, with the conflict in its summary, rather than given
+  the next-best resolution's number.
 
 ## Data coverage and known gaps
 
@@ -228,9 +256,9 @@ certain stays `UNIDENTIFIED`.
 * An "Adopt" ordinance file is not proof of adoption: 36 of them repeat the introduction file word
   for word. The report counts an ordinance as adopted only on a recorded adoption roll call.
 
-Coverage on 2026-12-12: 2,653 files (2,590 documents once 63 re-posted copies are counted once),
-51,726 document pages, 518 meeting dates (500 held, 443 with minutes online), 9,854 roll calls and
-47,015 member votes (19,578 from certified forms, 21,633 from transcripts, 5,804 from typed
+Coverage on 2026-12-13: 2,653 files (2,585 documents once 68 re-posted copies are counted once),
+51,726 document pages, 518 meeting dates (500 held, 443 with minutes online), 10,043 roll calls and
+48,445 member votes (21,237 from certified forms, 21,393 from transcripts, 5,815 from typed
 minutes), 505 ordinance numbers, 54,742 bill-list payment lines from 258 bill lists, 122 Township
 finance records (7,777 pages; 17 annual audits, 2009-2025, with 58 recommendations and 335
 officials-schedule rows), 373 department reports, 1,243 itemized campaign contributions (outside

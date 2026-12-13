@@ -15,6 +15,7 @@ the Markdown report shows the totals and the most useful rows of each.
 from __future__ import annotations
 
 import argparse
+import collections
 import csv
 import datetime as dt
 import re
@@ -749,6 +750,17 @@ def voting(conn: sqlite3.Connection) -> str:
                       "Source"], split_rows))
     write_csv("split_votes.csv", ["date", "measure", "summary", "aye", "nay", "abstain", "absent", "not_read", "basis",
                                   "source"], split_rows)
+    changed = conn.execute(
+        "SELECT meeting_date, measure_id, commissioner, reason, raw_text, source_file, page_number FROM vote_exceptions "
+        "WHERE reason IN ('vote_corrected', 'superseded_by_revote') ORDER BY meeting_date, measure_id, reason, "
+        "commissioner").fetchall()
+    out.append("\n### Answers changed during a roll call\n")
+    out.append("A member who answered and then, queried by the clerk or catching the slip, answered differently is "
+               "recorded with the second answer (*corrected*). When the Board took a roll call again (*revote*), the "
+               "revote is the vote and the first answers are shown here, word for word. Neither kind is counted twice.\n")
+    out.append(table(["Date", "Measure", "Member", "Kind", "What was said", "Source"], [
+        (md, mid, who, "corrected" if why == "vote_corrected" else "first roll call, retaken", f"\"{cell(raw, 140)}\"",
+         cite(src, pg)) for md, mid, who, why, raw, src, pg in changed]))
     return "\n".join(out)
 
 
@@ -1308,7 +1320,7 @@ def payments_section(conn: sqlite3.Connection) -> str:
     found = []
     for md, mid, who, raw, src, pg in conn.execute(
             "SELECT meeting_date, measure_id, commissioner, raw_text, source_file, page_number FROM vote_exceptions "
-            "WHERE reason = 'partial_abstention' ORDER BY meeting_date"):
+            "WHERE reason IN ('partial_abstention', 'partial_exception') ORDER BY meeting_date"):
         for po in sorted(set(_PO.findall(raw or ""))):
             hits = conn.execute("SELECT vendor, amount, source_file, page_number FROM payments WHERE meeting_date = ? "
                                 "AND po_number = ?", (md, po)).fetchall()
@@ -1374,9 +1386,27 @@ def missing_records(conn: sqlite3.Connection, today: str) -> str:
                          "('grid_blank', 'grid_column_blank') GROUP BY 1").fetchall()
     out.append("\n- Signed vote forms posted **blank or partly blank**, by year: "
                + ", ".join(f"{y}: {n}" for y, n in blank) + ".")
-    unread = conn.execute("SELECT COUNT(*) FROM vote_exceptions WHERE reason IN ('grid_unreadable', "
-                          "'grid_unassigned', 'not_recorded', 'unrecognized_response', 'no_response')").fetchone()[0]
-    out.append(f"- Roll-call entries that could not be read from the posted copy: **{unread:,}** "
+    cp = copies(conn)
+    unfiled = [r for r in conn.execute(
+        "SELECT meeting_date, source_file, page_number, raw_text FROM vote_exceptions WHERE reason = 'grid_unassigned' "
+        "ORDER BY meeting_date, source_file, page_number").fetchall() if r[1] not in cp]
+    if unfiled:
+        by_year = collections.Counter((r[0] or "undated")[:4] for r in unfiled)
+        quoted = [(r[0], cite(r[1], r[2]), cell(m.group(1), 80)) for r in unfiled
+                  if (m := re.search(r"number line reads: (.*)\)$", r[3]))]
+        out.append(f"- Signed vote forms whose **resolution number cannot be read: {len(unfiled)}** (by year: "
+                   + ", ".join(f"{y}: {n}" for y, n in sorted(by_year.items())) + "). Their marks are credited to no "
+                   "resolution; the transcript's roll call, where there is one, still counts. Each is in "
+                   "`vote_exceptions` (reason `grid_unassigned`) with its file and page. The forms below show the "
+                   "number line as scanned: blank, \"NA\", or too damaged to read.\n")
+        if quoted:
+            out.append(table(["Date", "Form", "The number line as scanned"], quoted))
+            out.append("")
+    unread = conn.execute("SELECT COUNT(*) FROM vote_exceptions e WHERE reason IN ('grid_unreadable', "
+                          "'grid_unassigned', 'not_recorded', 'unrecognized_response', 'no_response') AND NOT EXISTS "
+                          "(SELECT 1 FROM votes v WHERE v.meeting_date = e.meeting_date AND v.measure_id = e.measure_id "
+                          "AND v.commissioner = e.commissioner)").fetchone()[0]
+    out.append(f"- Roll-call entries that could not be read from any posted copy: **{unread:,}** "
                "(listed in the `vote_exceptions` table with file and page).")
     out.append("- Executive (closed) session minutes are not posted; the Board approves them separately "
                "(for example 2026-02-03 minutes p.4).\n")
@@ -1498,13 +1528,66 @@ def discrepancies(conn: sqlite3.Connection) -> str:
         if sched and done and not (sched & done):
             rows.append((r["ord_no"], cell(r["title"], 90), ", ".join(sorted(sched)), ", ".join(sorted(done))))
     out.append(table(["Ord.", "Title", "Hearing scheduled at introduction", "Adoption date in the record"], rows))
-    out.append("\n### 8.5 Two sources disagree on a member's vote (not entered in the ledger)\n")
+    out.append("\n### 8.5 Two sources disagree on a member's vote\n")
+    out.append("Where a transcript and the signed vote form disagree, the ledger keeps the signed form and the "
+               "transcript's reading is listed here; where two copies of a signed form disagree, neither is entered. "
+               "'transcript=ABSENT' means the transcript shows the member out of the room for that vote (for "
+               "example, another member answering the call with 'He stepped out').\n")
     out.append(table(["Date", "Measure", "Member", "What each source shows", "Source"], [
         (r[0], r[1], r[2], cell(r[3], 220), cite(r[4], r[5])) for r in conn.execute(
             "SELECT meeting_date, measure_id, commissioner, raw_text, source_file, page_number FROM vote_exceptions "
             "WHERE reason = 'source_conflict' ORDER BY meeting_date")]))
+    out.append("\nA member asking, on the record, to be marked as voting yes (word for word from the transcript):\n")
+    out.append(table(["Date", "Words", "The ledger for that member that day", "Source"], recorded_vote_requests(conn)))
     out.append(audit_vs_minutes(conn))
     return "\n".join(out)
+
+
+# 'Madam Clerk, can you mark me down as yes on Resolution 214-20?' (2020-10-06 p.76); 'can you mark me yes on the
+# resolutions I missed, please?' (2025-07-01 p.129)
+_MARK_ME = re.compile(r"(?i)\b(?:mark|put|record|count|list)\s+me\s+(?:down\s+)?(?:as\s+)?(?:a\s+)?(?:yes|aye|in\s+favor)\b")
+
+
+def recorded_vote_requests(conn: sqlite3.Connection) -> list[tuple]:
+    """Transcript passages where a member asks the clerk to record a yes vote: the member's words and the clerk's
+    answer, with the file and page."""
+    rows = []
+    for src, page, text in conn.execute(
+            "SELECT p.source_file, p.page_number, p.text FROM pages p JOIN processed_files f ON f.source_file = "
+            "p.source_file WHERE f.document_type = 'minutes' AND (p.text LIKE '%mark me%' OR p.text LIKE '%put me%' "
+            "OR p.text LIKE '%record me%' OR p.text LIKE '%count me%' OR p.text LIKE '%list me%') "
+            "ORDER BY p.source_file, p.page_number"):
+        t = flat(text)
+        for m in _MARK_ME.finditer(t):
+            start = max((x.start() for x in re.finditer(r"(?:COMMISSIONER|MAYOR|DEPUTY MAYOR) [A-Z][A-Z'-]+:",
+                                                        t[: m.start()])), default=max(0, m.start() - 160))
+            reply = re.search(r"(?:MADAM CLERK|THE CLERK):[^:]{0,60}?(?=[A-Z]{3,}[A-Z .'-]*:|$)", t[m.end():])
+            end = m.end() + (reply.end() if reply else 80)
+            words = t[start:end].strip()
+            who = re.match(r"(?:COMMISSIONER|MAYOR|DEPUTY MAYOR) ([A-Z][A-Z'-]+):", words)
+            rows.append((src[:10], f"\"{cell(words, 300)}\"", _request_context(conn, src[:10], who.group(1) if who
+                                                                               else None, words), cite(src, page)))
+    return rows
+
+
+def _request_context(conn: sqlite3.Connection, day: str, member: str | None, words: str) -> str:
+    """The ledger for the member on that day: the vote on each resolution named in the request, or else the
+    member's flagged votes that day (a source conflict or a vote not recorded)."""
+    if not member:
+        return ""
+    named = [f"RES {n}" for n in re.findall(r"\b(\d{1,3}-\d{2})\b", words)]
+    out = []
+    for mid in named:
+        for vote, basis, src, pg in conn.execute(
+                "SELECT vote, vote_basis, source_file, page_number FROM votes WHERE meeting_date = ? AND measure_id = ?"
+                " AND commissioner = ?", (day, mid, member)):
+            out.append(f"{mid}: {vote} ({basis.replace('_', ' ')}, {cite(src, pg)})")
+    if not named:
+        for mid, reason, raw in conn.execute(
+                "SELECT measure_id, reason, raw_text FROM vote_exceptions WHERE meeting_date = ? AND commissioner = ? "
+                "AND reason IN ('source_conflict', 'not_recorded') ORDER BY measure_id", (day, member)):
+            out.append(f"{mid}: {cell(raw, 110)}")
+    return "; ".join(out)
 
 
 _OFFICE_WORDS = {"Mayor": r"\bMayor\b", "Director of Public Affairs": r"Public\s+Affairs",

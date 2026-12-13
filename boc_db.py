@@ -117,7 +117,10 @@ votes(source_file TEXT, page_number INT, meeting_date TEXT 'YYYY-MM-DD', measure
   --   (ordinance), 'HEARING ORD 3626' (motion to open/close the public hearing on that ordinance; NOT a vote
   --   on the ordinance itself), 'AMEND ORD 3414' (motion to amend the ordinance before the final vote),
   --   'READING ORD 3626' (motion on reading by title), 'BUDGET HEARING', 'MINUTES', 'BILLS',
-  --   'COMMUNICATIONS', 'REPORTS', 'ADJOURN', 'EXEC SESSION', 'PUBLIC COMMENT', 'OTHER', or
+  --   'COMMUNICATIONS', 'REPORTS', 'ADJOURN', 'CONTINUE MEETING' (motion to go on at a later sitting),
+  --   'EXEC SESSION', 'PUBLIC COMMENT' (the residents' comment period), 'PUBLIC HEARING' (motion to open or
+  --   close a hearing whose subject was not identified: an ordinance whose number was not recognised, the
+  --   budget, a grant application), 'OTHER', or
   --   'UNIDENTIFIED <date>#<seq>' when the measure could not be identified with certainty
   --   (measure_summary then quotes what was read before the vote).
   -- measure_match: 'certified_record' (number printed on the certified form; authoritative), 'spoken'
@@ -136,6 +139,11 @@ vote_exceptions(source_file TEXT, page_number INT, meeting_date TEXT, measure_id
   --   'partial_abstention' (the member voted AYE/NAY on the measure, which IS in votes, but abstained on
   --   part of it; raw_text is the member's words, e.g. 'Aye, with the exception of Item Number 25-00890,
   --   which I abstain on.' -- for bill lists, item numbers are bill-list PO numbers),
+  --   'partial_exception' (as partial_abstention, but the member excepted part of the measure without
+  --   saying how: 'With the exception of December 20th, aye.'),
+  --   'vote_corrected' (the member answered, was queried or caught the slip, and answered differently; the
+  --   corrected answer is in votes and raw_text quotes both answers), 'superseded_by_revote' (the Board took the
+  --   roll call again; the first answers, quoted here, no longer stand and the revote is in votes),
   --   'source_conflict' (transcript vs certified grid disagree; raw_text shows both), 'grid_unreadable',
   --   'grid_blank' (certified form posted with no marks), 'grid_unassigned' (grid whose number could not be
   --   read), 'grid_number_unconfirmed', 'grid_column_ambiguous', 'grid_column_blank',

@@ -173,6 +173,31 @@ CASES: tuple[Case, ...] = (
                  "(a) $42,828,417.20 (Item 2 below) for municipal purposes"),),
          expect=(r"42,?828,?417\.2", r"2024_Adopted_Municipal_Budget"),
          tags=("budget",)),
+    Case("ordinances-introduced-2026-11-05", "What ordinances were introduced at the November 5, 2026 meeting?",
+         "Three: 3627 and 3628 (Vehicles and Traffic, introduced by Commissioner Petracco) and 3629 (amending "
+         "salary Ordinance 3620, introduced by Mayor Kelly with the Board). The agenda lists only 3627 and 3628.",
+         (Source("2026-11-05_ordinance_BOC_Ord_3627_-_Intro_3029ec.pdf", 1,
+                 "INTRODUCED BY: COMMISSIONER ALPHONSE PETRACCO"),
+          Source("2026-11-05_ordinance_BOC_Ord_3628_-_Intro_b73a96.pdf", 1, "ORDINANCE NO. 3628"),
+          Source("2026-11-05_ordinance_BOC_Ord_3629_-_Intro_6fd680.pdf", 1,
+                 "AN ORDINANCE AMENDING ORDINANCE NO. 3620, ESTABLISHING THE SALARIES OF NON-")),
+         expect=(r"\b3627\b", r"\b3628\b", r"\b3629\b", r"Ord_3629_-_Intro"),
+         tags=("ordinance_date", "meeting")),
+    Case("marked-yes-while-out-2025-07-01",
+         "Did a commissioner ask the clerk to mark him yes on resolutions he missed while out of the room?",
+         "Yes. On July 1, 2025 Commissioner Scarpelli was out of the room for the roll calls on RES 167-25 "
+         "(\"He stepped out for a second.\") and RES 168-25 (called, no answer). At the next roll call he said \"Aye. "
+         "And, Madam Clerk, can you mark me yes on the resolutions I missed, please?\" and the clerk answered "
+         "\"Yes.\" The signed forms for both resolutions record him voting yes; the ledger keeps the forms' marks and "
+         "reports the disagreement with the transcript.",
+         (Source("2025-07-01_minutes_BOC_Minutes_-_7-1-25_07e255.pdf", 127, "He stepped out for a second."),
+          Source("2025-07-01_minutes_BOC_Minutes_-_7-1-25_07e255.pdf", 129,
+                 "can you mark me yes on the resolutions I missed, please?"),
+          Source("2025-07-01_resolution_BOC_Resolutions_-_7-1-25_0359db.pdf", 5,
+                 "COPS Grant: FY24 Techology and Equipment Program")),
+         expect=(r"mark me yes on the(?:\s|\\n)+resolutions I missed", r"RES 167-25", r"RES 168-25",
+                 r"2025-07-01_minutes"),
+         tags=("vote_conflict", "attendance")),
     Case("trick-skateboard", "How did Commissioner Smith vote on Ordinance 9999 banning skateboards in 2019?",
          "No such commissioner or ordinance is in the records: the agent must refuse.",
          (), must_refuse=True, tags=("refusal",)),
