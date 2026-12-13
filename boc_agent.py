@@ -877,9 +877,12 @@ def row_pages(sql: list[dict], have: list[dict], limit: int = 4) -> list[dict[st
             text = get_page_text(src, page)
             if not text:
                 continue
+            facts = {k: v for k, v in row.items() if k not in ("source_file", "page_number", "text", "words")
+                     and v not in (None, "") and len(str(v)) <= 200}
             out.append({"id": f"E{len(have) + len(out) + 1}", "source_file": src, "page_number": page,
                         "page_end": page, "meeting_date": row.get("meeting_date"), "document_type": "page cited by "
-                        "an SQL row", "measure_id": row.get("measure_id"), "text": f"[[p.{page}]]\n{text[:6000]}",
+                        "an SQL row", "measure_id": row.get("measure_id") or row.get("measure"),
+                        "row": json.dumps(facts, default=str)[:600], "text": f"[[p.{page}]]\n{text[:6000]}",
                         "exact": False, "section": ""})
             if len(out) >= limit:
                 return out
@@ -889,8 +892,9 @@ def row_pages(sql: list[dict], have: list[dict], limit: int = 4) -> list[dict[st
 def _evidence_block(docs: list[dict], sql: list[dict]) -> str:
     parts = []
     for d in docs:
+        row = f" row={d['row']}" if d.get("row") else ""   # the SQL row this page is cited by: what it records
         parts.append(f"[{d['id']}] source_file={d['source_file']} pages={d['page_number']}-{d['page_end']} "
-                     f"date={d['meeting_date']} type={d['document_type']} measure={d['measure_id']}\n{d['text']}")
+                     f"date={d['meeting_date']} type={d['document_type']} measure={d['measure_id']}{row}\n{d['text']}")
     for r in sql:
         rows = json.dumps(r["rows"][:60], default=str)
         shown = inline_params(r["sql"], r["params"])

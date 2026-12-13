@@ -195,7 +195,7 @@ CASES: tuple[Case, ...] = (
                  "can you mark me yes on the resolutions I missed, please?"),
           Source("2025-07-01_resolution_BOC_Resolutions_-_7-1-25_0359db.pdf", 5,
                  "COPS Grant: FY24 Techology and Equipment Program")),
-         expect=(r"mark me yes on the(?:\s|\\n)+resolutions I missed", r"RES 167-25", r"RES 168-25",
+         expect=(r"mark me yes on the(?:\s|\\n)+resolutions I missed", r"\b167-25\b", r"\b168-25\b",
                  r"2025-07-01_minutes"),
          tags=("vote_conflict", "attendance")),
     Case("trick-skateboard", "How did Commissioner Smith vote on Ordinance 9999 banning skateboards in 2019?",

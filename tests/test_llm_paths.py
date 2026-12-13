@@ -235,3 +235,13 @@ def test_adopting_a_snapshot_keeps_embedded_vectors_and_drops_orphans(monkeypatc
     assert sync_boc.adopt_snapshot_vectors() == {"kept": 2, "removed": 1}
     assert dict(db.execute("SELECT chunk_id, embedded FROM chunks")) == {"c1": 1, "c2": 1, "new": 0}
     assert sorted(col.get(include=[])["ids"]) == ["c1", "c2"]
+
+
+def test_a_page_cited_by_a_row_is_shown_with_what_the_row_records(monkeypatch) -> None:
+    """The model found 'mark me yes on the resolutions I missed' but never named them: only the rows did."""
+    monkeypatch.setattr(boc_agent, "get_page_text", lambda f, p: "COMMISSIONER SCARPELLI: He stepped out for a second.")
+    rows = [{"meeting_date": "2025-07-01", "measure": "RES 167-25", "commissioner": "SCARPELLI",
+             "transcript_vs_signed_form": "transcript=ABSENT certified=AYE", "source_file": "m.pdf", "page_number": 127}]
+    pages = boc_agent.row_pages([{"sql": "q", "params": [], "error": None, "rows": rows}], have=[])
+    header = boc_agent._evidence_block(pages, []).splitlines()[0]
+    assert "measure=RES 167-25" in header and "transcript=ABSENT certified=AYE" in header
