@@ -89,7 +89,8 @@ class VoteRecord(BaseModel):
     roll_call_seq: int = Field(description="Order of the roll call within the document (1-based)")
     measure_match: str = Field(
         default="",
-        description="How measure_id was determined: spoken, agenda_match, procedural, unidentified",
+        description="How measure_id was determined: certified_record, spoken, spoken_not_on_agenda, agenda_match, "
+                    "text_match, ordinance_file_match, after_hearing, minutes_record, procedural, unidentified",
     )
     vote_basis: str = Field(
         default="",

@@ -801,6 +801,10 @@ def ordinance_rows(conn: sqlite3.Connection) -> list[dict]:
         passed = [v for v in adopt_votes if v[6] >= need]
         # a roll call is complete when every member seated that day has a recorded response
         complete = [v for v in adopt_votes if v[1] and sum(v[6:10]) >= len(roster_on(dt.date.fromisoformat(v[1])))]
+        # an introduction every member answered and more voted no than aye (Ordinance 3223, the police table of
+        # organization, 2012-11-20: 'three no's, two yeses')
+        intro_down = [v for v in intro_votes if v[1] and v[7] > v[6]
+                      and sum(v[6:10]) >= len(roster_on(dt.date.fromisoformat(v[1])))]
         if passed:
             status = "adopted: roll call recorded"
         elif complete:
@@ -811,6 +815,8 @@ def ordinance_rows(conn: sqlite3.Connection) -> list[dict]:
             status = "adopt copy states the adoption date; no roll call online"
         elif posted:
             status = "posted as an adoption copy; no roll call online"
+        elif intro_votes and len(intro_down) == len(intro_votes):
+            status = "introduction voted down on its recorded roll call (see tally)"
         else:
             status = "introduction only in the online record"
         same = [f"{h[1]} repeats {cp[h[1]]}" for h in adopt_heads if h[1] in cp]

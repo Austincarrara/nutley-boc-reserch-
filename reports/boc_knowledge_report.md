@@ -1,6 +1,6 @@
 # Nutley Board of Commissioners: knowledge report
 
-Built 2026-12-20T03:26 from `data/boc.sqlite3`. Every figure is a count from the database; every row names its file and page; every quotation is verbatim. Where the record is silent the report says so. Full lists are in the CSV files beside this report.
+Built 2026-12-20T21:45 from `data/boc.sqlite3`. Every figure is a count from the database; every row names its file and page; every quotation is verbatim. Where the record is silent the report says so. Full lists are in the CSV files beside this report.
 
 Contents: 1 What the database holds · 2 The commissioners · 3 Mayors and directors · 4 How the Board votes · 5 Ordinances · 6 Money, contracts and interests · 7 Changes after 2026-11-05 · 8 Inconsistencies in the Township's documents · 9 Records not online (OPRA) · 10 NJ law (verbatim) · 11 Asking the agent
 
@@ -45,12 +45,12 @@ Meeting dates listed by the Township (portal and archive): **518**; cancelled: *
 | 2026 | 31 | 2 | 28 | 9 | 24 | 17 | 5 | 1 |
 
 
-Recorded votes (one row per member per roll call): **47,445** in **9,842** roll calls.
+Recorded votes (one row per member per roll call): **47,556** in **9,865** roll calls.
 
 | How the vote was read | Rows | First | Last |
 |---|---|---|---|
 | certified_grid | 21237 | 2010-01-26 | 2026-10-20 |
-| transcript | 20393 | 2008-06-17 | 2026-10-20 |
+| transcript | 20504 | 2008-06-17 | 2026-10-20 |
 | minutes_summary | 5815 | 2008-01-02 | 2018-08-20 |
 
 
@@ -59,19 +59,19 @@ Recorded votes (one row per member per roll call): **47,445** in **9,842** roll 
 | Unresolved item (not entered as a vote) | Source | Count |
 |---|---|---|
 | grid_blank | certified_grid | 886 |
-| not_recorded | minutes | 414 |
+| not_recorded | minutes | 412 |
 | grid_unreadable | certified_grid | 249 |
 | grid_unassigned | certified_grid | 152 |
-| unrecognized_response | minutes | 130 |
+| unrecognized_response | minutes | 128 |
 | grid_column_blank | certified_grid | 115 |
-| no_response | minutes | 113 |
+| no_response | minutes | 115 |
 | speaker_mismatch | minutes | 70 |
 | partial_exception | minutes | 46 |
+| partial_abstention | minutes | 30 |
 | duplicate_measure_number | certified_grid | 29 |
 | grid_number_unconfirmed | certified_grid | 29 |
-| partial_abstention | minutes | 29 |
 | source_conflict | minutes | 18 |
-| certification_date_conflict | certified_grid | 12 |
+| certification_date_conflict | certified_grid | 11 |
 | attendance_uncertain | minutes | 10 |
 | grid_column_ambiguous | certified_grid | 10 |
 | grid_conflict | certified_grid | 7 |
@@ -122,7 +122,7 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2010 audit: Mayor; Director of Public Affairs (`undated_financial_2010_Audit_6721c1.pdf` p.73)
   - 2011 audit: Mayor; Director of Public Affairs (to 12/30/11) (`undated_financial_2011_Audit_dae8db.pdf` p.70)
   - 2012 audit: Mayor and Director of Public Affairs (to 01131112) (`undated_financial_2012_Audit_c5f3f8.pdf` p.69)
-- Recorded votes: AYE **1754**, NAY **0**, ABSTAIN **18**, ABSENT **148** on **112** meeting dates, 2008-01-02 to 2012-01-25.
+- Recorded votes: AYE **1753**, NAY **0**, ABSTAIN **18**, ABSENT **148** on **112** meeting dates, 2008-01-02 to 2012-01-25.
 - Every ABSTAIN vote (18), with the member's own words where the transcript has them:
   - 2009-06-09 ORD 3104: Ordinance 3104 (adoption) [minutes_summary] (`2009-06-09_minutes_Minutes_ea6dd5.pdf` p.5)
   - 2009-06-09 RES 161-09: WHEREAS, Bids for Construction of Bloomfield Avenue Section 4 for paving of street and sidewalk and curb repl… [minutes_summary] (`2009-06-09_minutes_Minutes_ea6dd5.pdf` p.6)
@@ -181,10 +181,10 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2023 audit: Director of Parks and Public Property (`undated_financial_2023_Audit_61eaa6.pdf` p.87)
   - 2024 audit: Director of Parks and Public Property (`undated_financial_2024_Audit_1ec713.pdf` p.87)
   - 2025 audit: Director of Parks and Public Property (`undated_financial_2025_Audit_14b4b2.pdf` p.87)
-- Recorded votes: AYE **8157**, NAY **5**, ABSTAIN **54**, ABSENT **1281** on **498** meeting dates, 2008-01-02 to 2026-10-20.
+- Recorded votes: AYE **8170**, NAY **5**, ABSTAIN **54**, ABSENT **1288** on **498** meeting dates, 2008-01-02 to 2026-10-20.
 - Every NAY vote:
   - 2009-01-20 UNIDENTIFIED 2009-01-20#10: a contract for furnishing and delivering one Tactical Truck be and is hereby awarded to Sirchie Acquisition Company LLC d/b/a Sirchie Finge… [transcript] (`2009-01-20_minutes_Minutes_1da5e7.pdf` p.23)
-  - 2012-11-20 ORD 3223: Ordinance 3223 (adoption) [transcript] (`2012-11-20_minutes_Minutes_b8d3fb.pdf` p.12)
+  - 2012-11-20 ORD 3223: Ordinance 3223 (introduction) [transcript] (`2012-11-20_minutes_Minutes_b8d3fb.pdf` p.12)
   - 2017-09-19 RES 209-17: Approve Change Order / Cleary, Giacobbe, Alfieri, Jacobs, LLC / Amount of $2,044.00 [certified_grid] (`2017-09-19_resolution_Resolutions_f27a33.pdf` p.13)
   - 2019-02-19 ORD 3411: ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 100 METRO URBAN RENEWAL, LLC AND GRANTING… [transcript] (`2019-02-19_minutes_Minutes_cfc2ee.pdf` p.39)
   - 2019-02-19 ORD 3412: ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 200 METRO URBAN RENEWAL, LLC AND GRANTING… [transcript] (`2019-02-19_minutes_Minutes_cfc2ee.pdf` p.41)
@@ -278,10 +278,11 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2023 audit: Director of Revenue and Finance (`undated_financial_2023_Audit_61eaa6.pdf` p.87)
   - 2024 audit: Director of Revenue and Finance (`undated_financial_2024_Audit_1ec713.pdf` p.87)
   - 2025 audit: Director of Revenue and Finance (`undated_financial_2025_Audit_14b4b2.pdf` p.87)
-- Recorded votes: AYE **8565**, NAY **5**, ABSTAIN **15**, ABSENT **960** on **498** meeting dates, 2008-01-02 to 2026-10-20.
+- Recorded votes: AYE **8590**, NAY **6**, ABSTAIN **15**, ABSENT **959** on **498** meeting dates, 2008-01-02 to 2026-10-20.
 - Every NAY vote:
   - 2009-12-01 RES 302-09: Award Contract Non-Fair & Open Contract/Consulting Services/The Rodgers Group, LLC, P.O. Box 831, Island Heights, NJ 08732/Not to Exceed $3… [minutes_summary] (`2009-12-01_minutes_Minutes_d72225.pdf` p.3)
   - 2012-01-17 RES 21-12: Fill Vacancy Office of the Mayor/Effective January 31, 2012 [certified_grid] (`2012-01-17_minutes_Minutes_5f3800.pdf` p.114)
+  - 2012-11-20 ORD 3223: Ordinance 3223 (introduction) [transcript] (`2012-11-20_minutes_Minutes_b8d3fb.pdf` p.10)
   - 2018-09-18 ORD 3398: ORDINANCE TO AMEND AN ORDINANCE CODIFIED IN THE CODE OF THE TOWNSHIP OF NUTLEY, CHAPTER 96, ENTITLED "LENGTH OF SERVICE AWARDS PROGRAM" [certified_grid] (`2018-09-18_ordinance_Ord_3398_Intro_db749c.pdf` p.6)
   - 2019-02-19 ORD 3411: ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 100 METRO URBAN RENEWAL, LLC AND GRANTING… [transcript] (`2019-02-19_minutes_Minutes_cfc2ee.pdf` p.39)
   - 2019-02-19 ORD 3412: ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 200 METRO URBAN RENEWAL, LLC AND GRANTING… [transcript] (`2019-02-19_minutes_Minutes_cfc2ee.pdf` p.41)
@@ -352,7 +353,7 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2023 audit: Mayor, Director of Public Works (`undated_financial_2023_Audit_61eaa6.pdf` p.87)
   - 2024 audit: Director of Public Works (`undated_financial_2024_Audit_1ec713.pdf` p.87)
   - 2025 audit: Director of Public Works (`undated_financial_2025_Audit_14b4b2.pdf` p.87)
-- Recorded votes: AYE **9157**, NAY **2**, ABSTAIN **13**, ABSENT **191** on **490** meeting dates, 2008-05-20 to 2026-10-20.
+- Recorded votes: AYE **9179**, NAY **2**, ABSTAIN **13**, ABSENT **191** on **490** meeting dates, 2008-05-20 to 2026-10-20.
 - Every NAY vote:
   - 2019-02-19 ORD 3411: ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 100 METRO URBAN RENEWAL, LLC AND GRANTING… [transcript] (`2019-02-19_minutes_Minutes_cfc2ee.pdf` p.39)
   - 2019-02-19 ORD 3412: ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 200 METRO URBAN RENEWAL, LLC AND GRANTING… [transcript] (`2019-02-19_minutes_Minutes_cfc2ee.pdf` p.41)
@@ -403,9 +404,9 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2023 audit: Director of Public Safety (`undated_financial_2023_Audit_61eaa6.pdf` p.87)
   - 2024 audit: Director of Public Safety (`undated_financial_2024_Audit_1ec713.pdf` p.87)
   - 2025 audit: Director of Public Safety (`undated_financial_2025_Audit_14b4b2.pdf` p.87)
-- Recorded votes: AYE **8144**, NAY **3**, ABSTAIN **30**, ABSENT **1094** on **488** meeting dates, 2008-05-20 to 2026-10-20.
+- Recorded votes: AYE **8164**, NAY **3**, ABSTAIN **30**, ABSENT **1095** on **488** meeting dates, 2008-05-20 to 2026-10-20.
 - Every NAY vote:
-  - 2013-03-19 ORD 3229: Ordinance 3229 [transcript] (`2013-03-19_minutes_Minutes_6981a6.pdf` p.69)
+  - 2013-03-19 ORD 3229: Ordinance 3229 (adoption) [transcript] (`2013-03-19_minutes_Minutes_6981a6.pdf` p.69)
   - 2019-02-19 ORD 3411: ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 100 METRO URBAN RENEWAL, LLC AND GRANTING… [transcript] (`2019-02-19_minutes_Minutes_cfc2ee.pdf` p.39)
   - 2019-02-19 ORD 3412: ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 200 METRO URBAN RENEWAL, LLC AND GRANTING… [transcript] (`2019-02-19_minutes_Minutes_cfc2ee.pdf` p.41)
 - Every ABSTAIN vote (30), with the member's own words where the transcript has them:
@@ -459,8 +460,9 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2018 audit: Director of Public Affairs (`undated_financial_2018_Audit_529168.pdf` p.85)
   - 2019 audit: Director of Public Affairs (`undated_financial_2019_Audit_3c852e.pdf` p.88)
   - 2020 audit: Director of Public Affairs (`undated_financial_2020_Audit_8f0547.pdf` p.90)
-- Recorded votes: AYE **3662**, NAY **3**, ABSTAIN **32**, ABSENT **699** on **227** meeting dates, 2012-05-15 to 2020-05-05.
+- Recorded votes: AYE **3675**, NAY **4**, ABSTAIN **32**, ABSENT **713** on **227** meeting dates, 2012-05-15 to 2020-05-05.
 - Every NAY vote:
+  - 2012-11-20 ORD 3223: Ordinance 3223 (introduction) [transcript] (`2012-11-20_minutes_Minutes_b8d3fb.pdf` p.9)
   - 2013-02-05 RES 46-13: Award Professional Services Contract/"Analysis of the Nutley Police Department/SDM Protective Consulting, LLC, 5 Fieldstone Court, East Han… [certified_grid] (`2013-02-05_minutes_Minutes_218f32.pdf` p.77) — the records disagree: transcript=AYE certified=NAY (`2013-02-05_minutes_Minutes_218f32.pdf` p.22)
   - 2019-02-19 ORD 3411: ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 100 METRO URBAN RENEWAL, LLC AND GRANTING… [transcript] (`2019-02-19_minutes_Minutes_cfc2ee.pdf` p.38)
   - 2019-02-19 ORD 3412: ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 200 METRO URBAN RENEWAL, LLC AND GRANTING… [transcript] (`2019-02-19_minutes_Minutes_cfc2ee.pdf` p.41)
@@ -469,7 +471,7 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2012-09-18 MINUTES: minutes this evening, Mayor. MAYOR PETRACCO: Thank you. Move it. UNIDENTIFIED MALE SPEAKER: Second. [transcript] (`2012-09-18_minutes_Minutes_25af1c.pdf` p.3) — "I abstain on the 17th of April, the 1st of May -- I wasn't here. I vote aye on May 15th and June 5th." (`2012-09-18_minutes_Minutes_25af1c.pdf` p.3)
   - 2013-10-01 RES 239-13: Nutley PBA Local# 33/Memorandum of Understanding/4 Year Contract [certified_grid] (`2013-10-01_minutes_Minutes_771bcb.pdf` p.65)
   - 2014-02-04 MINUTES: minutes this evening. I'll read the dates into the record. September 17th, 2013; October 1st, 2013; October 1… [transcript] (`2014-02-04_minutes_Minutes_a0a319.pdf` p.5)
-  - 2014-09-02 ORD 3298: Ordinance 3298 (adoption) [transcript] (`2014-09-02_minutes_Minutes_b9d318.pdf` p.10) — "I abstain on the advice of counsel." (`2014-09-02_minutes_Minutes_b9d318.pdf` p.10)
+  - 2014-09-02 ORD 3298: Ordinance 3298 (introduction) [transcript] (`2014-09-02_minutes_Minutes_b9d318.pdf` p.10) — "I abstain on the advice of counsel." (`2014-09-02_minutes_Minutes_b9d318.pdf` p.10)
   - 2014-10-07 MINUTES: minutes for 2005. I need a motion. UNIDENTIFIED SPEAKER: Move it. UNIDENTIFIED SPEAKER: Second. [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.40) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.40)
   - 2014-10-07 MINUTES: minutes for 20 07. \._ I need a motion. UNIDENTIFIED SPEAKER: Move it. UNIDENTIFIED SPEAKER: Second. [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.43) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.43)
   - 2014-10-07 MINUTES: minutes for 2008? I need a motion. UNIDENTIFIED SPEAKER: Motion. UNIDENTIFIED SPEAKER: Second. [transcript] (`2014-10-07_minutes_Minutes_3abe51.pdf` p.43) — "Abstain." (`2014-10-07_minutes_Minutes_3abe51.pdf` p.43)
@@ -486,7 +488,7 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2016-05-17 UNIDENTIFIED 2016-05-17#3: Steven L. Rogers be appointed as Director of Public Affairs (resolution) [transcript] (`2016-05-17_minutes_Minutes_22cd74.pdf` p.26) — "Abstain." (`2016-05-17_minutes_Minutes_22cd74.pdf` p.26)
   - 2016-10-18 UNIDENTIFIED 2016-10-18#16: the Board of Commissioners of the Township of Nutley hereby expresses support for passage of an amendment of… [transcript] (`2016-10-18_minutes_Minutes_adff7c.pdf` p.45) — "I abstain." (`2016-10-18_minutes_Minutes_adff7c.pdf` p.45)
   - 2016-11-01 MINUTES: minutes for September 20th, 2016 and October 4th, 2016. COMMISSIONER TUCCI: Move it. COMMISSIONER EVANS: Seco… [transcript] (`2016-11-01_minutes_Minutes_e30204.pdf` p.30) — "Abstain October 4th." (`2016-11-01_minutes_Minutes_e30204.pdf` p.30)
-  - 2017-03-07 RES 69-17: SETTLEMENT AGREEMENT BETWEEN THE TOWNSHIP OF NUTLEY AND PBA LOCAL 33 AND PBA LOCAL 33 (SUPERIORS) WHEREAS, th… [certified_grid] (`2017-03-07_resolution_Resolutions_5c06ba.pdf` p.2)
+  - 2017-03-13 RES 69-17: SETTLEMENT AGREEMENT BETWEEN THE TOWNSHIP OF NUTLEY AND PBA LOCAL 33 AND PBA LOCAL 33 (SUPERIORS) WHEREAS, th… [certified_grid] (`2017-03-07_resolution_Resolutions_5c06ba.pdf` p.2)
   - 2017-10-03 HEARING ORD 3365: Hearing on: AN ORDINANCE TO FIX THE SALARIES OF CERTAIN OFFICERS AND EMPLOYEES OF THE TOWNSHIP OF NUTLEY, COU… [transcript] (`2017-10-03_minutes_Minutes_634040.pdf` p.46) — "Abstain on advice on counsel." (`2017-10-03_minutes_Minutes_634040.pdf` p.46)
   - 2017-10-03 HEARING ORD 3366: Hearing on: AN ORDINANCE TO FIX THE SALARIES OF CERTAIN OFFICERS AND EMPLOYEES OF THE TOWNSHIP OF NUTLEY, COU… [transcript] (`2017-10-03_minutes_Minutes_634040.pdf` p.48) — "Abstain." (`2017-10-03_minutes_Minutes_634040.pdf` p.48)
   - 2017-10-03 ORD 3366: AN ORDINANCE TO FIX THE SALARIES OF CERTAIN OFFICERS AND EMPLOYEES OF THE TOWNSHIP OF NUTLEY, COUNTY OF ESSEX… [transcript] (`2017-10-03_minutes_Minutes_634040.pdf` p.48) — "Abstain." (`2017-10-03_minutes_Minutes_634040.pdf` p.48)
@@ -514,7 +516,7 @@ Terms and offices come from the quoted pages. Vote counts are rows in the ledger
   - 2023 audit: Director of Public Affairs (`undated_financial_2023_Audit_61eaa6.pdf` p.87)
   - 2024 audit: Mayor, Director of Public Affairs (`undated_financial_2024_Audit_1ec713.pdf` p.87)
   - 2025 audit: Mayor, Director of Public Affairs (`undated_financial_2025_Audit_14b4b2.pdf` p.87)
-- Recorded votes: AYE **2812**, NAY **1**, ABSTAIN **22**, ABSENT **219** on **150** meeting dates, 2020-05-19 to 2026-10-20.
+- Recorded votes: AYE **2808**, NAY **1**, ABSTAIN **22**, ABSENT **219** on **150** meeting dates, 2020-05-19 to 2026-10-20.
 - Every NAY vote:
   - 2026-09-15 RES 254-26: Municipal and State support for timely regulation of Artificial Intelligence Technology to protect public health, safety, and welfare [certified_grid] (`2026-09-15_resolution_BOC_Resolutions_-_9-15-26_db4d6b.pdf` p.25)
 - Every ABSTAIN vote (22), with the member's own words where the transcript has them:
@@ -771,7 +773,7 @@ The Township's appointed officers in the same schedules (clerk, chief financial 
 
 ## 4. How the Board votes
 
-- Roll calls in the ledger: **9,842**. Every member present voted AYE in **9,663** (**98.2%**).
+- Roll calls in the ledger: **9,865**. Every member present voted AYE in **9,686** (**98.2%**).
 - Roll calls with at least one NAY: **11**. Roll calls with at least one ABSTAIN: **169**.
 
 | Year | Roll calls | with a NAY | with an ABSTAIN |
@@ -779,19 +781,19 @@ The Township's appointed officers in the same schedules (clerk, chief financial 
 | 2008 | 392 | 0 | 5 |
 | 2009 | 555 | 2 | 5 |
 | 2010 | 484 | 0 | 10 |
-| 2011 | 508 | 0 | 7 |
+| 2011 | 507 | 0 | 7 |
 | 2012 | 582 | 2 | 12 |
-| 2013 | 536 | 2 | 11 |
-| 2014 | 582 | 0 | 24 |
-| 2015 | 666 | 0 | 9 |
-| 2016 | 570 | 0 | 15 |
+| 2013 | 560 | 2 | 11 |
+| 2014 | 581 | 0 | 24 |
+| 2015 | 673 | 0 | 9 |
+| 2016 | 569 | 0 | 15 |
 | 2017 | 564 | 1 | 13 |
-| 2018 | 586 | 1 | 3 |
+| 2018 | 587 | 1 | 3 |
 | 2019 | 553 | 2 | 4 |
-| 2020 | 510 | 0 | 14 |
-| 2021 | 544 | 0 | 3 |
+| 2020 | 504 | 0 | 14 |
+| 2021 | 545 | 0 | 3 |
 | 2022 | 526 | 0 | 5 |
-| 2023 | 550 | 0 | 2 |
+| 2023 | 549 | 0 | 2 |
 | 2024 | 350 | 0 | 12 |
 | 2025 | 514 | 0 | 11 |
 | 2026 | 270 | 1 | 4 |
@@ -806,9 +808,9 @@ A name under *Not read* means that member's response on this roll call was not c
 | 2009-01-20 | UNIDENTIFIED 2009-01-20#10 | a contract for furnishing and delivering one Tactical Truck be and is hereby awarded to Sirchie Acquisition Company LLC d/b/a Sirchie Finger Print La… | COCCHIOLA, EVANS, PETRACCO, SCARPELLI | TUCCI |  |  |  | transcript | `2009-01-20_minutes_Minutes_1da5e7.pdf` p.23 |
 | 2009-12-01 | RES 302-09 | Award Contract Non-Fair & Open Contract/Consulting Services/The Rodgers Group, LLC, P.O. Box 831, Island Heights, NJ 08732/Not to Exceed $34,000.00 | COCCHIOLA, PETRACCO, SCARPELLI, TUCCI | EVANS |  |  |  | minutes_summary | `2009-12-01_minutes_Minutes_d72225.pdf` p.3 |
 | 2012-01-17 | RES 21-12 | Fill Vacancy Office of the Mayor/Effective January 31, 2012 | PETRACCO, SCARPELLI, TUCCI | EVANS | COCCHIOLA |  |  | certified_grid | `2012-01-17_minutes_Minutes_5f3800.pdf` p.114 |
-| 2012-11-20 | ORD 3223 | Ordinance 3223 (adoption) | PETRACCO, SCARPELLI | TUCCI |  |  | EVANS, ROGERS | transcript | `2012-11-20_minutes_Minutes_b8d3fb.pdf` p.12 |
+| 2012-11-20 | ORD 3223 | Ordinance 3223 (introduction) | PETRACCO, SCARPELLI | EVANS, ROGERS, TUCCI |  |  |  | transcript | `2012-11-20_minutes_Minutes_b8d3fb.pdf` p.9 |
 | 2013-02-05 | RES 46-13 | Award Professional Services Contract/"Analysis of the Nutley Police Department/SDM Protective Consulting, LLC, 5 Fieldstone Court, East Hanover, NJ 0… | EVANS, SCARPELLI | ROGERS |  | PETRACCO, TUCCI |  | certified_grid | `2013-02-05_minutes_Minutes_218f32.pdf` p.77 |
-| 2013-03-19 | ORD 3229 | Ordinance 3229 | EVANS, ROGERS, SCARPELLI, TUCCI | PETRACCO |  |  |  | transcript | `2013-03-19_minutes_Minutes_6981a6.pdf` p.69 |
+| 2013-03-19 | ORD 3229 | Ordinance 3229 (adoption) | EVANS, ROGERS, SCARPELLI, TUCCI | PETRACCO |  |  |  | transcript | `2013-03-19_minutes_Minutes_6981a6.pdf` p.69 |
 | 2017-09-19 | RES 209-17 | Approve Change Order / Cleary, Giacobbe, Alfieri, Jacobs, LLC / Amount of $2,044.00 | EVANS, PETRACCO, ROGERS, SCARPELLI | TUCCI |  |  |  | certified_grid | `2017-09-19_resolution_Resolutions_f27a33.pdf` p.13 |
 | 2018-09-18 | ORD 3398 | ORDINANCE TO AMEND AN ORDINANCE CODIFIED IN THE CODE OF THE TOWNSHIP OF NUTLEY, CHAPTER 96, ENTITLED "LENGTH OF SERVICE AWARDS PROGRAM" | PETRACCO, ROGERS, SCARPELLI, TUCCI | EVANS |  |  |  | certified_grid | `2018-09-18_ordinance_Ord_3398_Intro_db749c.pdf` p.6 |
 | 2019-02-19 | ORD 3411 | ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 100 METRO URBAN RENEWAL, LLC AND GRANTING A TAX EXEM… |  | EVANS, PETRACCO, ROGERS, SCARPELLI, TUCCI |  |  |  | transcript | `2019-02-19_minutes_Minutes_cfc2ee.pdf` p.38 |
@@ -833,15 +835,17 @@ A member who answered and then, queried by the clerk or catching the slip, answe
 
 ## 5. Ordinances
 
-Ordinance numbers in the record: **505** (all of them, with titles, dates, sponsors, roll calls and files, are in `reports/ordinances.csv`). Bond ordinances: **32**.
+Ordinance numbers in the record: **517** (all of them, with titles, dates, sponsors, roll calls and files, are in `reports/ordinances.csv`). Bond ordinances: **32**.
 
 | Status in the online record | Ordinances |
 |---|---|
-| adopted: roll call recorded | 355 |
-| introduction only in the online record | 92 |
-| posted as an adoption copy; no roll call online | 50 |
-| posted as an adoption copy that repeats the introduction file; no roll call online | 5 |
-| adoption roll call only partly captured; the outcome is not stated in the ledger | 3 |
+| adopted: roll call recorded | 401 |
+| introduction only in the online record | 62 |
+| posted as an adoption copy; no roll call online | 46 |
+| posted as an adoption copy that repeats the introduction file; no roll call online | 4 |
+| adoption roll call recorded with fewer than the required AYE votes (see tally) | 2 |
+| introduction voted down on its recorded roll call (see tally) | 1 |
+| adoption roll call only partly captured; the outcome is not stated in the ledger | 1 |
 
 
 An *adoption copy* is the file the Township posts under the adoption meeting. **36** adoption copies repeat the introduction copy word for word, so the copy alone does not show that the ordinance passed; a roll call does. Bond ordinances need 4 of 5 votes (N.J.S.A. 40A:2-17(b), section 10); others need a majority.
@@ -930,8 +934,8 @@ Amounts are the figures printed in agenda descriptions (usually "not to exceed" 
 | 3346 | ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH KINGSLAND STREET URBAN RENEW AL, LLC AND GRANTING ATA X E… | 2016-08-02 | adopted: roll call recorded | 2016-08-16 AYE 3 NAY 0 ABST 0 ABS 2 [certified_grid] 2016-08-16_ordinance_Ord_3… |
 | 3347 | AN ORDINANCE OF THE TOWNSHIP OF NUTLEY, IN THE COUNTY OF ESSEX, STATE OF NEW JERSEY, PROVIDING FOR THE SPECIAL ASSESSMENT OF THE COST OF CERTAIN IMPR… | 2016-08-02 | adopted: roll call recorded | 2016-08-16 AYE 3 NAY 0 ABST 0 ABS 2 [certified_grid] 2016-08-16_ordinance_Ord_3… |
 | 3392 | AN ORDINANCE OF THE BOARD OF COMMISSIONERS OF THE TOWNSHIP OF NUTLEY IN THE COUNTY OF ESSEX ADOPTING THE NUTLEY PHASE IIA REDEVELOPMENT PLAN | 2018-07-17 | adopted: roll call recorded | 2018-08-07 AYE 5 NAY 0 ABST 0 ABS 0 [certified_grid] 2018-08-07_ordinance_Ord_3… |
-| 3411 | ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 100 METRO URBAN RENEWAL, LLC AND GRANTING A TAX EXEM… | 2018-12-04 | introduction only in the online record |  |
-| 3412 | ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 200 METRO URBAN RENEWAL, LLC AND GRANTING A TAX EXEM… | 2018-12-04 | introduction only in the online record |  |
+| 3411 | ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 100 METRO URBAN RENEWAL, LLC AND GRANTING A TAX EXEM… | 2018-12-04 | adoption roll call recorded with fewer than the required AYE votes (see tally) | 2019-02-19 AYE 0 NAY 5 ABST 0 ABS 0 [transcript] 2019-02-19_minutes_Minutes_cfc… |
+| 3412 | ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 200 METRO URBAN RENEWAL, LLC AND GRANTING A TAX EXEM… | 2018-12-04 | adoption roll call recorded with fewer than the required AYE votes (see tally) | 2019-02-19 AYE 0 NAY 5 ABST 0 ABS 0 [transcript] 2019-02-19_minutes_Minutes_cfc… |
 | 3416 | ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 100 METRO URBAN RENEWAL, LLC AND GRANTING A TAX EXEM… | 2019-02-19 | adopted: roll call recorded | 2019-03-05 AYE 5 NAY 0 ABST 0 ABS 0 [transcript] 2019-03-05_minutes_Minutes_a68… |
 | 3417 | ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WITH PB - 200 METRO URBAN RENEWAL, LLC AND GRANTING A TAX EXEM… | 2019-02-19 | adopted: roll call recorded | 2019-03-05 AYE 5 NAY 0 ABST 0 ABS 0 [transcript] 2019-03-05_minutes_Minutes_a68… |
 | 3446 | AN ORDINANCE OF THE BOARD OF COMMISSIONERS OF THE TOWNSHIP OF NUTLEY IN THE COUNTY OF ESSEX ADOPTING THE AMENDED NUTLEY PHASE IIA REDEVELOPMENT PLAN | 2020-07-09 | introduction only in the online record |  |
@@ -1851,12 +1855,12 @@ Each is counted once (the `document_copies` table). Rules: `identical_text` = th
 | 3366 | AN ORDINANCE TO FIX THE SALARIES OF CERTAIN OFFICERS AND EMPLOYEES OF THE TOWNSHIP OF NUT… | 2017-08-01 | 2017-10-03 |
 | 3367 | AN ORDINANCE TO FIX THE SALARIES OF CERTAIN OFFICERS AND EMPLOYEES OF THE TOWNSHIP OF NUT… | 2017-08-01 | 2017-10-03 |
 | 3394 | AN ORDINANCE TO AMEND AN ORDINANCE CODIFIED IN THE CODE OF THE TOWNSHIP OF NUTLEY, CHAPTE… | 2018-08-21 | 2018-09-04 |
-| 3397 | AN ORDINANCE TO AMEND AN ORDINANCE CODIFIED IN THE CODE OF THE TOWNSHIP OF NUTLEY, CHAPTE… | 2018-10-02 | 2018-11-07 |
 | 3399 | AN ORDINANCE TO AMEND ORDINANCE 412 OF THE CODE OF THE TOWNSHIP OF NUTLEY, ENTITLED WATER… | 2018-11-07 | 2018-12-04 |
 | 3406 | AN ORDINANCE TO AMEND AN ORDINANCE, CODIFIED IN THE CODE OF THE TOWNSHIP OF NUTLEY, CHAPT… | 2018-12-18 | 2019-01-15 |
-| 3407 | BOND ORDINANCE PROVIDING FOR THE RECONSTRUCTION OF VARIOUS ROADWAYS AND SIDEWALKS IN THE… | 2018-12-18 | 2018-12-20 |
 | 3408 | BOND ORDINANCE APPROPRIATING $1,670,000, AND AUTHORIZING THE ISSUANCE OF $1,586,500 BONDS… | 2018-12-18 | 2018-12-20 |
 | 3409 | BOND ORDINANCE APPROPRIATING $256,600, AND AUTHORIZING THE ISSUANCE OF $243,750 BONDS OR… | 2018-12-18 | 2018-12-20 |
+| 3411 | ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WI… | 2018-12-18 | 2019-02-19 |
+| 3412 | ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A FINANCIAL AGREEMENT WI… | 2018-12-18 | 2019-02-19 |
 | 3431 | AN ORDINANCE TO FIX THE SALARIES OF CERTAIN OFFICERS AND EMPLOYEES OF THE TOWNSHIP OF NUT… | 2019-12-17 | 2020-01-02 |
 | 3434 | AN ORDINANCE TO FIX THE SALARIES OF CERTAIN OFFICERS AND EMPLOYEES OF THE TOWNSHIP OF NUT… | 2019-12-31 | 2020-01-02 |
 | 3435 | AN ORDINANCE TO FIX THE SALARIES OF CERTAIN OFFICERS AND EMPLOYEES OF THE TOWNSHIP OF NUT… | 2019-12-31 | 2020-01-02 |
@@ -2013,7 +2017,7 @@ Agendas, resolutions and minutes that cite the same Superior Court docket number
 | 2025-12-16 | `2025-12-16_resolution_BOC_Resolutions_-_12-16-25_81f7ef.pdf` p.48 | by: _____ Commissioner Mauro G. Tucci Nw 77S |
 
 
-- Roll-call entries that could not be read from any posted copy: **914** (listed in the `vote_exceptions` table with file and page).
+- Roll-call entries that could not be read from any posted copy: **916** (listed in the `vote_exceptions` table with file and page).
 - Executive (closed) session minutes are not posted; the Board approves them separately (for example 2026-02-03 minutes p.4).
 
 Under N.J.S.A. 47:1A-1.1 the custodian of a municipality's records is the municipal clerk; under 47:1A-5 the custodian must answer "as soon as possible, but not later than seven business days after receiving the request"; under 10:4-14 minutes must be "promptly available to the public" (full text in section 10).

@@ -58,7 +58,7 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2010-02-16,"Tuesday, February 16",False,True,True,False,False,100,False,agenda; minutes
 2010-03-02,"Tuesday, March 2",False,True,True,False,False,62,False,agenda; minutes
 2010-03-16,"Tuesday, March 16",False,True,True,False,False,95,False,agenda; minutes
-2010-04-06,"Thursday, April 6",False,True,True,False,False,82,False,agenda; minutes
+2010-04-06,"Thursday, April 6",False,True,True,False,False,83,False,agenda; minutes
 2010-04-22,"Tuesday, April 22",False,True,True,False,False,81,False,agenda; minutes
 2010-05-04,"Tuesday, May 4",False,True,True,False,False,58,False,agenda; minutes
 2010-05-18,"Tuesday, May 18",False,True,True,False,False,115,False,agenda; minutes
@@ -129,7 +129,7 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2012-10-29,"Monday, October 29 - Emergency",False,True,True,False,False,15,False,agenda; minutes
 2012-10-30,"Tuesday, October 30 - Emergency",False,True,True,False,False,5,False,agenda; minutes
 2012-11-08,"Thursday, November 8",False,True,True,False,False,125,False,agenda; minutes
-2012-11-20,"Tuesday, November 20",False,True,True,False,False,51,False,agenda; minutes
+2012-11-20,"Tuesday, November 20",False,True,True,False,False,53,False,agenda; minutes
 2012-12-04,"Tuesday, December 4",False,True,True,False,False,120,False,agenda; minutes
 2012-12-18,"Tuesday, December 18",False,True,True,False,False,123,False,agenda; minutes
 2012-12-31,"Tuesday, December 31",False,True,True,False,False,29,False,agenda; minutes
@@ -142,7 +142,7 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2013-04-02,Tuesday April 2,False,True,True,False,False,65,False,agenda; minutes
 2013-04-25,"Thursday, April 25",False,True,True,False,False,129,False,agenda; minutes
 2013-05-07,"Tuesday, May 7",False,True,True,False,False,65,False,agenda; minutes
-2013-05-16,"Thursday, May 16",False,True,True,False,False,89,False,agenda; minutes
+2013-05-16,"Thursday, May 16",False,True,True,False,False,85,False,agenda; minutes
 2013-06-04,"Tuesday, June 4",False,True,True,False,False,85,False,agenda; minutes
 2013-06-18,"Tuesday, June 18",False,True,True,False,False,157,False,agenda; minutes
 2013-07-02,"Tuesday, July 2",False,True,True,False,False,94,False,agenda; minutes
@@ -152,11 +152,11 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2013-09-03,"Tuesday, September 3",False,True,True,False,False,64,False,agenda; minutes
 2013-09-17,"Tuesday, September 17",False,True,True,False,False,69,False,agenda; minutes
 2013-10-01,"Tuesday, October 1",False,True,True,False,False,84,False,agenda; minutes
-2013-10-15,"Tuesday, October 15",False,True,True,False,False,118,False,agenda; minutes
+2013-10-15,"Tuesday, October 15",False,True,True,False,False,133,False,agenda; minutes
 2013-11-07,"Thursday, November 7",False,True,True,False,False,88,False,agenda; minutes
-2013-11-19,"Tuesday, November 19",False,True,True,False,False,101,False,agenda; minutes
+2013-11-19,"Tuesday, November 19",False,True,True,False,False,170,False,agenda; minutes
 2013-12-03,"Tuesday, December 3",False,True,True,False,False,128,False,agenda; minutes
-2013-12-17,"Tuesday, December 17",False,True,True,False,False,122,False,agenda; minutes
+2013-12-17,"Tuesday, December 17",False,True,True,False,False,152,False,agenda; minutes
 2013-12-31,"Tuesday, December 31 - CANCELLED",True,False,True,False,False,0,False,agenda
 2014-01-07,"Tuesday, January 7",False,True,True,False,False,40,False,agenda; minutes
 2014-01-24,"Tuesday, January 24",False,True,True,False,False,149,False,agenda; minutes
@@ -197,10 +197,10 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2015-05-19,"Tuesday, May 19",False,True,True,False,False,160,True,agenda; minutes
 2015-06-02,"Tuesday, June 2",False,True,True,False,False,93,True,agenda; minutes
 2015-06-16,"Tuesday, June 16",False,True,True,False,False,150,True,agenda; minutes
-2015-07-07,"Tuesday, July 7",False,True,True,False,False,134,True,agenda; minutes
+2015-07-07,"Tuesday, July 7",False,True,True,False,False,161,True,agenda; minutes
 2015-07-21,"Tuesday, July 21",False,True,True,False,False,79,True,agenda; minutes
 2015-08-04,"Tuesday, August 4",False,True,True,False,False,105,True,agenda; minutes
-2015-08-18,"Tuesday, August 18",False,True,True,False,False,110,True,agenda; minutes
+2015-08-18,"Tuesday, August 18",False,True,True,False,False,115,True,agenda; minutes
 2015-09-01,"Tuesday, September 1",False,True,True,False,False,134,True,agenda; minutes
 2015-09-15,"Tuesday, September 15",False,True,True,False,False,130,True,agenda; minutes
 2015-09-23,"Wendesday, September 23 - Special Meeting",False,True,True,False,False,25,False,agenda; minutes
@@ -232,20 +232,20 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2016-07-19,"Board of Commissioners Meeting,Tuesday, July 19",False,True,True,True,True,113,True,agenda; bill_list; minutes; ordinance; resolution
 2016-08-02,"Tuesday, August 2",False,True,True,True,True,66,True,agenda; bill_list; minutes; ordinance; resolution
 2016-08-16,"Tuesday, August 16",False,True,True,True,True,75,True,agenda; bill_list; minutes; ordinance; resolution
-2016-09-06,"Tuesday, September 6",False,True,True,True,True,99,True,agenda; bill_list; minutes; ordinance; resolution
+2016-09-06,"Tuesday, September 6",False,True,True,True,True,100,True,agenda; bill_list; minutes; ordinance; resolution
 2016-09-20,"Tuesday, September 20",False,True,True,True,True,113,True,agenda; bill_list; minutes; ordinance; resolution
 2016-10-04,"Tuesday, October 4",False,True,True,True,True,105,True,agenda; bill_list; minutes; ordinance; resolution
 2016-10-18,"Tuesday, October 18",False,True,True,False,True,75,True,agenda; bill_list; minutes; ordinance; proclamation
 2016-11-01,"Tuesday, November 1",False,True,True,True,True,150,True,agenda; bill_list; minutes; ordinance; proclamation; resolution
-2016-11-21,"Monday, November 21 ( Re-Scheduled )",False,True,True,True,False,170,True,agenda; bill_list; minutes; resolution
-2016-12-06,"Tuesday, December 6",False,True,True,True,False,144,True,agenda; bill_list; minutes; resolution
+2016-11-21,"Monday, November 21 ( Re-Scheduled )",False,True,True,True,False,165,True,agenda; bill_list; minutes; resolution
+2016-12-06,"Tuesday, December 6",False,True,True,True,False,146,True,agenda; bill_list; minutes; resolution
 2016-12-20,"Tuesday, December 20",False,True,True,True,False,141,True,agenda; bill_list; minutes; resolution
 2016-12-29,"Thursday, December 29 ( Re-Scheduled )",False,True,True,True,True,99,True,agenda; minutes; ordinance; resolution
 2017-01-03,"Tuesday, January 3",False,True,True,True,False,85,True,agenda; bill_list; minutes; resolution
-2017-01-17,"Tuesday, January 17",False,True,True,True,False,149,True,agenda; bill_list; minutes; resolution
+2017-01-17,"Tuesday, January 17",False,True,True,True,False,148,True,agenda; bill_list; minutes; resolution
 2017-02-07,"Tuesday, February 7",False,True,True,True,False,136,True,agenda; bill_list; minutes; resolution
 2017-02-21,"Tuesday, February 21",False,True,True,True,False,90,True,agenda; bill_list; minutes; resolution
-2017-03-07,"Tuesday, March 7 Continued to Monday, March 13",False,True,True,True,True,115,True,agenda; bill_list; minutes; ordinance; resolution
+2017-03-07,"Tuesday, March 7 Continued to Monday, March 13",False,True,True,True,True,110,True,agenda; bill_list; minutes; ordinance; resolution
 2017-03-10,"Friday, March 10 - Budget Workshop",False,True,True,False,False,4,False,agenda; minutes
 2017-03-21,"Tuesday, March 21",False,True,True,True,True,82,True,agenda; bill_list; minutes; ordinance; proclamation; resolution
 2017-04-04,Tuesday April 4,False,True,True,True,True,160,True,agenda; bill_list; minutes; ordinance; resolution
@@ -284,7 +284,7 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2018-02-06,"Tuesday, February 6 7:00 PM",False,True,True,True,False,135,True,agenda; bill_list; minutes; report; resolution
 2018-02-20,"Tuesday, February 20 7:00 PM",False,True,True,True,True,105,True,agenda; bill_list; minutes; ordinance; report; resolution
 2018-03-02,"Friday, March 2 Budget Workshop 1:30 PM",False,True,True,False,False,5,False,agenda; minutes
-2018-03-06,"Tuesday, March 6 7:00 PM",False,True,True,True,True,74,True,agenda; bill_list; minutes; ordinance; report; resolution
+2018-03-06,"Tuesday, March 6 7:00 PM",False,True,True,True,True,70,True,agenda; bill_list; minutes; ordinance; report; resolution
 2018-03-20,"Tuesday, March 20 7:00 PM",False,True,True,True,True,135,True,agenda; bill_list; minutes; ordinance; report; resolution
 2018-04-03,Tuesday April 3 7:00 PM,False,True,True,True,True,125,True,agenda; bill_list; minutes; ordinance; resolution
 2018-04-17,"Tuesday, April 17 7:00 PM",False,True,True,True,True,95,True,agenda; bill_list; minutes; ordinance; proclamation; report; resolution
@@ -303,20 +303,20 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2018-10-16,"Tuesday, October 16 7:00 PM",False,True,True,True,True,94,True,agenda; bill_list; minutes; ordinance; proclamation; report; resolution
 2018-11-07,"Wednesday, November 7 7:00 PM",False,True,True,True,True,150,True,agenda; bill_list; minutes; ordinance; report; resolution
 2018-11-20,"Tuesday, November 20 7:00 PM",False,True,True,True,True,129,True,agenda; bill_list; minutes; ordinance; report; resolution
-2018-12-04,"Tuesday, December 4 7:00 PM",False,True,True,True,True,240,True,agenda; bill_list; minutes; ordinance; report; resolution
+2018-12-04,"Tuesday, December 4 7:00 PM",False,True,True,True,True,250,True,agenda; bill_list; minutes; ordinance; report; resolution
 2018-12-18,"Tuesday, December 18 7:00 PM",False,True,True,True,True,225,True,agenda; bill_list; minutes; ordinance; report; resolution
 2018-12-31,"Monday, December 31 9:00 AM",False,False,True,False,False,0,True,agenda
 2019-01-02,"Wednesday, January 2 7:00 PM",False,True,True,True,False,64,True,agenda; bill_list; minutes; resolution
 2019-01-15,"Tuesday, January 15 7:00 PM",False,True,True,True,True,140,True,agenda; bill_list; minutes; ordinance; report; resolution
 2019-02-05,"Tuesday, February 5 7:00 PM",False,True,True,True,True,155,True,agenda; bill_list; minutes; ordinance; resolution
-2019-02-19,"Tuesday, February 19 7:00 PM",False,True,True,True,True,150,True,agenda; bill_list; minutes; ordinance; report; resolution
+2019-02-19,"Tuesday, February 19 7:00 PM",False,True,True,True,True,155,True,agenda; bill_list; minutes; ordinance; report; resolution
 2019-03-05,"Tuesday, March 5 6:00 PM - Budget Workshop 7:00 PM",False,True,True,True,True,131,True,agenda; bill_list; minutes; ordinance; resolution
 2019-03-19,"Tuesday, March 19 7:00 PM",False,True,True,True,False,99,True,agenda; bill_list; minutes; report; resolution
 2019-04-02,Tuesday April 2 7:00 PM,False,True,True,True,True,105,True,agenda; bill_list; minutes; ordinance; report; resolution
 2019-04-16,"Tuesday, April 16 7:00 PM",False,True,True,True,True,105,True,agenda; bill_list; minutes; ordinance; report; resolution
 2019-05-07,"Tuesday, May 7 7:00 PM / Budget Hearing Continued Meetings: Friday, May 10 11:00 AM Monday, May 13 2:00 PM",False,True,True,True,True,120,True,agenda; bill_list; minutes; ordinance; report; resolution
 2019-05-21,"Tuesday, May 21 7:00 PM",False,True,True,True,False,110,True,agenda; bill_list; minutes; report; resolution
-2019-06-06,"Thursday, June 6 7:00 PM",False,True,True,True,False,65,True,agenda; bill_list; minutes; proclamation; report; resolution
+2019-06-06,"Thursday, June 6 7:00 PM",False,True,True,True,False,60,True,agenda; bill_list; minutes; proclamation; report; resolution
 2019-06-18,"Tuesday, June 18 7:00 PM",False,True,True,True,True,105,True,agenda; bill_list; minutes; ordinance; proclamation; report; resolution
 2019-06-21,"Friday, June 21 - Emergency 10:00 AM",False,True,True,True,False,20,True,agenda; minutes; resolution
 2019-07-02,"Tuesday, July 2 7:00 PM",False,True,True,True,True,110,True,agenda; bill_list; minutes; ordinance; report; resolution
@@ -332,7 +332,7 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2019-12-03,"Tuesday, December 3 7:00 PM",False,True,True,True,True,165,True,agenda; bill_list; minutes; ordinance; resolution
 2019-12-17,"Tuesday, December 17 7:00 PM",False,True,True,True,True,120,True,agenda; bill_list; minutes; ordinance; proclamation; report; resolution
 2019-12-31,"Tuesday, December 31 9:00 AM",False,True,True,True,False,45,True,agenda; minutes; resolution
-2020-01-02,"Thursday, January 2 7:00 PM",False,True,True,True,True,79,True,agenda; bill_list; minutes; ordinance; resolution
+2020-01-02,"Thursday, January 2 7:00 PM",False,True,True,True,True,74,True,agenda; bill_list; minutes; ordinance; resolution
 2020-01-14,"Tuesday, January 14 7:00 PM",False,False,True,True,False,60,True,agenda; bill_list; report; resolution
 2020-02-04,"Tuesday, February 4 7:00 PM",False,True,True,True,True,145,True,agenda; bill_list; minutes; ordinance; report; resolution
 2020-02-18,"Tuesday, February 18 7:00 PM",False,True,False,True,True,125,True,bill_list; minutes; ordinance; proclamation; report; resolution
@@ -342,7 +342,7 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2020-04-07,Tuesday April 7 - Teleconference 7:00 PM,False,True,True,True,False,45,True,agenda; bill_list; minutes; report; resolution
 2020-04-21,"Tuesday, April 21 - Teleconference 7:00 PM",False,True,True,True,False,44,True,agenda; bill_list; minutes; proclamation; report; resolution
 2020-05-05,"Tuesday, May 5 - Virtual 7:00 PM Zoom Mtg Info",False,True,True,True,True,25,True,agenda; bill_list; minutes; ordinance; proclamation; report; resolution
-2020-05-19,"Tuesday, May 19 - Virtual 7:00 PM Zoom Mtg Info",False,True,True,True,False,170,True,agenda; bill_list; minutes; report; resolution
+2020-05-19,"Tuesday, May 19 - Virtual 7:00 PM Zoom Mtg Info",False,True,True,True,False,145,True,agenda; bill_list; minutes; report; resolution
 2020-06-04,"Thursday, June 4 - Virtual 7:00 PM Zoom Mtg Info Continued Meeting - June 11 3:00 PM Zoom Mtg Info",False,True,True,True,True,130,True,agenda; bill_list; minutes; ordinance; proclamation; report; resolution
 2020-06-16,"Tuesday, June 16 - Virtual 7:00 PM Zoom Mtg Info",False,True,True,True,True,64,True,agenda; bill_list; minutes; ordinance; report; resolution
 2020-07-09,"Thursday, July 9 - Virtual 7:00 PM Zoom Mtg Info",False,True,True,True,True,105,True,agenda; bill_list; minutes; ordinance; report; resolution
@@ -376,9 +376,9 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2021-08-17,Board of Commissioners Meeting,False,True,True,True,False,125,False,agenda; bill_list; minutes; report; resolution
 2021-09-07,Board of Commissioners Meeting,False,True,True,True,True,160,False,agenda; bill_list; minutes; ordinance; report; resolution
 2021-09-21,Board of Commissioners Meeting,False,True,True,True,False,170,False,agenda; bill_list; minutes; report; resolution
-2021-10-05,Board of Commissioners Meeting,False,True,True,True,True,155,False,agenda; bill_list; minutes; ordinance; resolution
+2021-10-05,Board of Commissioners Meeting,False,True,True,True,True,150,False,agenda; bill_list; minutes; ordinance; resolution
 2021-10-19,Board of Commissioners Meeting,False,True,True,True,True,90,False,agenda; bill_list; minutes; ordinance; report; resolution
-2021-11-04,Board of Commissioners Meeting,False,True,True,True,True,160,True,agenda; bill_list; minutes; ordinance; report; resolution
+2021-11-04,Board of Commissioners Meeting,False,True,True,True,True,170,True,agenda; bill_list; minutes; ordinance; report; resolution
 2021-11-30,Board of Commissioners Meeting (Re-Scheduled from 11/16),False,True,True,True,True,229,True,agenda; bill_list; minutes; ordinance; proclamation; report; resolution
 2021-12-07,Board of Commissioners Meeting,False,True,True,True,False,135,True,agenda; bill_list; minutes; report; resolution
 2021-12-21,Board of Commissioners Meeting,False,True,True,True,True,83,True,agenda; bill_list; minutes; ordinance; report; resolution
@@ -432,7 +432,7 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2023-11-09,Board of Commissioners Meeting,False,True,True,True,True,175,True,agenda; bill_list; minutes; ordinance; report; resolution
 2023-11-21,Board of Commissioners Meeting,False,True,True,True,True,105,True,agenda; bill_list; minutes; ordinance; proclamation; report; resolution
 2023-12-05,Board of Commissioners Meeting,False,True,True,True,False,125,True,agenda; bill_list; minutes; report; resolution
-2023-12-19,Board of Commissioners Meeting,False,True,True,True,True,247,True,agenda; bill_list; minutes; ordinance; report; resolution
+2023-12-19,Board of Commissioners Meeting,False,True,True,True,True,244,True,agenda; bill_list; minutes; ordinance; report; resolution
 2023-12-29,Board of Commissioners Meeting - Cancelled,True,False,False,False,False,0,False,
 2024-01-02,Board of Commissioners Meeting,False,True,True,True,True,55,True,agenda; bill_list; minutes; ordinance; resolution
 2024-01-16,Board of Commissioners Meeting,False,True,True,True,True,120,True,agenda; bill_list; minutes; ordinance; report; resolution
@@ -474,7 +474,7 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2025-06-17,Board of Commissioners Meeting,False,True,True,True,True,148,True,agenda; bill_list; minutes; ordinance; proclamation; report; resolution
 2025-07-01,Board of Commissioners Meeting,False,True,True,True,True,179,True,agenda; attachment; bill_list; minutes; ordinance; resolution
 2025-07-15,Board of Commissioners Meeting,False,True,True,True,True,83,True,agenda; bill_list; minutes; ordinance; proclamation; report; resolution
-2025-08-05,Board of Commissioners Meeting,False,True,True,True,True,90,True,agenda; bill_list; minutes; ordinance; report; resolution
+2025-08-05,Board of Commissioners Meeting,False,True,True,True,True,95,True,agenda; bill_list; minutes; ordinance; report; resolution
 2025-08-19,Board of Commissioners Meeting,False,False,True,True,True,0,False,agenda; bill_list; ordinance; report; resolution
 2025-09-02,Board of Commissioners Meeting,False,False,True,True,True,0,False,agenda; bill_list; ordinance; report; resolution
 2025-09-03,Board of Commissioners Meeting (Continued from 9/2),False,False,False,False,False,0,False,
@@ -483,7 +483,7 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2025-10-21,Board of Commissioners Meeting,False,True,True,True,True,85,True,agenda; bill_list; minutes; ordinance; proclamation; report; resolution
 2025-11-05,Board of Commissioners Meeting,False,True,True,True,False,129,True,agenda; bill_list; minutes; report; resolution
 2025-11-17,Board of Commissioners Meeting,False,True,True,True,False,132,True,agenda; bill_list; minutes; resolution
-2025-12-02,Board of Commissioners Meeting,False,True,True,True,True,199,True,agenda; bill_list; minutes; ordinance; report; resolution
+2025-12-02,Board of Commissioners Meeting,False,True,True,True,True,194,True,agenda; bill_list; minutes; ordinance; report; resolution
 2025-12-16,Board of Commissioners Meeting,False,True,True,True,True,190,True,agenda; bill_list; minutes; ordinance; report; resolution
 2025-12-31,Board of Commissioners Meeting,False,False,True,True,True,15,False,agenda; ordinance; resolution
 2026-01-06,Board of Commissioners Meeting,False,True,True,True,True,70,True,agenda; bill_list; minutes; ordinance; report; resolution

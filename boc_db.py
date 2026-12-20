@@ -125,6 +125,9 @@ votes(source_file TEXT, page_number INT, meeting_date TEXT 'YYYY-MM-DD', measure
   --   (measure_summary then quotes what was read before the vote).
   -- measure_match: 'certified_record' (number printed on the certified form; authoritative), 'spoken'
   --   (number read aloud), 'spoken_not_on_agenda', 'agenda_match' (matched to the agenda text),
+  --   'text_match' (the reading matched the resolution's own text in the packet), 'ordinance_file_match' (the
+  --   title read matched an ordinance the agenda does not list, whose own file names that day for its
+  --   introduction or adoption), 'after_hearing' (a bare motion right after the ordinance's hearing closed),
   --   'minutes_record' (number printed in typed minutes), 'procedural', or 'unidentified'.
   -- Each roll call is recorded once: a transcript roll call is not stored when a certified record exists
   --   for the same meeting_date + measure_id (a disagreement is logged as a source_conflict exception).

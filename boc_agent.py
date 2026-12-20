@@ -728,6 +728,43 @@ def _quote_on(page: str | None, q: str) -> str | None:
         m = re.search(re.escape(lq), loose, re.I)
         if m:
             return m.group(0)
+    return _scan_slip_span(text, q)
+
+
+def _dropped_letter(page_word: str, quote_word: str) -> bool:
+    """Whether the page's word is the quote's word with one letter the scan dropped: 'f' for 'of', 'Scapelli' for
+    'Scarpelli'. Only a dropped letter, never a changed one ('not' and 'now' are both words), and only where the
+    page's word is a lone letter (other than 'a' or 'I') or at least four letters long."""
+    p, q = page_word.lower(), quote_word.lower()
+    if len(q) != len(p) + 1 or not (len(p) >= 4 or (len(p) == 1 and p not in "ai")):
+        return False
+    return any(q[:i] + q[i + 1:] == p for i in range(len(q)))
+
+
+def _scan_slip_span(text: str, q: str) -> str | None:
+    """The page's own span for a quote that silently restores a letter the scan dropped: the scan prints 'Record f
+    Vote' and the quote 'Record of Vote' (2013-02-05 p.77). The same words in the same order, at most one word in
+    five differing that way, and every word with a digit in it identical; the page's text is what is shown, so
+    the citation stays verbatim. Quotes under four words are never matched this way."""
+    qw = q.split()
+    n = len(qw)
+    if n < 4:
+        return None
+    spans = [(m.start(), m.end(), m.group(0)) for m in re.finditer(r"\S+", text)]
+    allowed = max(1, n // 5)
+    for i in range(len(spans) - n + 1):
+        diff = 0
+        for a, (_, _, b) in zip(qw, spans[i:i + n]):
+            if a.lower() == b.lower():
+                continue
+            if re.search(r"\d", a + b) or not _dropped_letter(b, a):
+                diff = allowed + 1
+                break
+            diff += 1
+            if diff > allowed:
+                break
+        if 0 < diff <= allowed:
+            return text[spans[i][0]:spans[i + n - 1][1]]
     return None
 
 
@@ -747,7 +784,8 @@ def verify_citation(c: Citation) -> tuple[bool, str, Citation]:
         fixed = Citation(source_file=c.source_file, page_number=c.page_number + delta,
                          quote=c.quote if found == q else found)
         notes = ([f"page corrected {c.page_number}->{fixed.page_number}"] if delta else []) + (
-            ["quote matched to the page's own text (letter case, a space after a hyphen, end punctuation)"] if found != q else [])
+            ["quote matched to the page's own text (letter case, a space after a hyphen, end punctuation, a "
+             "letter the scan dropped)"] if found != q else [])
         return True, "; ".join(notes), fixed
     if page is None:
         return False, f"no such page: {c.source_file} p.{c.page_number}", c
@@ -801,6 +839,9 @@ Rules:
   missing or conflicting records, naming the measure, its meeting date and what each record shows (a
   source_conflict row such as 'transcript=ABSENT certified=AYE' means the transcript and the signed form
   disagree). measure_match='certified_record' is the official signed record.
+- A signed vote form's grid ('Record of Vote ... Yes X X') is printed in columns that the page's text cannot tie
+  to members: support how a member voted on a signed form with the ledger query (sql_evidence on votes or
+  vote_exceptions), never with a quote from the grid.
 - Resolution numbers can repeat across dates; always state the meeting date with a measure.
 - Report what the records say; do not speculate about motives or wrongdoing. For questions about
   motives, incentives or "what is going on behind the scenes", answer only with documented facts: who

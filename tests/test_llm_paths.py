@@ -130,6 +130,27 @@ def test_quote_differing_only_in_letter_case_shows_the_pages_own_text(monkeypatc
     assert not ok and "not found verbatim" in note     # different words are still refused
 
 
+def test_quote_restoring_a_letter_the_scan_dropped_shows_the_pages_own_text(monkeypatch) -> None:
+    """2026-12-20 run: the model quoted the 2013-02-05 p.77 vote grid as 'Record of Vote ...'; the scan prints
+    'Record f Vote ...'. The page's own span is shown; changed letters, changed digits and short quotes are not."""
+    from boc_models import Citation
+    page = ("foregoing is a tr co y of a resolution adopted\nRecord f Vote Commissioner Commissioner Commissioner "
+            "Commissioner Mayor\nRogers Tucci Evans Scarpelli Petracco\nYes X X\nthe Board did not adopt it in the "
+            "amount of $6,981.60 for block 8602")
+    monkeypatch.setattr(boc_agent, "get_page_text", lambda f, p: page if p == 77 else "")
+    ok, note, fixed = boc_agent.verify_citation(Citation(
+        source_file="m.pdf", page_number=77,
+        quote="Record of Vote Commissioner Commissioner Commissioner Commissioner Mayor\nRogers"))
+    assert ok and "dropped" in note
+    assert fixed.quote == "Record f Vote Commissioner Commissioner Commissioner Commissioner Mayor Rogers"
+    for wrong in ("the Board did now adopt it",          # a changed letter makes another word: refused
+                  "the Board did note adopt it",         # 'not' is too short to have lost a letter
+                  "in the amount of $6,981.50 for block 8602",   # digits must be identical
+                  "Record of Vote"):                     # under four words: never repaired
+        ok, note, _ = boc_agent.verify_citation(Citation(source_file="m.pdf", page_number=77, quote=wrong))
+        assert not ok, wrong
+
+
 def test_answer_resting_on_the_outside_record_always_says_so() -> None:
     from boc_models import Citation
     outside = Claim(statement="gift", citations=[Citation(source_file="outside_All_Nutley_BoC_ELEC_Contributions.xlsx",

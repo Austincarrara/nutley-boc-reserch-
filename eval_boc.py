@@ -1,5 +1,6 @@
-"""Phase 3 evaluation: twenty ground-truth questions about the Nutley Board of Commissioners (the ten the spec
-asks for, plus payments, abstentions, campaign finance and itemized contributions).
+"""Phase 3 evaluation: twenty-four ground-truth questions about the Nutley Board of Commissioners (the ten the
+spec asks for, plus payments, abstentions, campaign finance, itemized contributions, audits, budgets, settlements and
+votes the record shows in unusual ways).
 
 Each case is pinned to the record twice:
 
@@ -210,6 +211,19 @@ CASES: tuple[Case, ...] = (
          expect=(r"\b46-13\b", r"(?i)\bnay\b|\bno\b", r"(?i)\baye\b",
                  r"(?i)disagree|conflict|transcript=AYE certified=NAY|differ"),
          tags=("vote_conflict",)),
+    Case("ordinance-3223-voted-down-2012-11-20",
+         "What happened to Ordinance 3223, the police department table of organization, on November 20, 2012?",
+         "Its introduction was voted down 2-3 on the transcript's roll call: Commissioners Rogers, Evans and Tucci "
+         "voted no, Commissioner Scarpelli and Mayor Petracco yes (\"I have three no's, two yeses\", p.13). It had been "
+         "set for introduction on October 16, 2012, when the copy in the minutes is stamped \"NOT INTRODUCED AT THIS "
+         "MEETING\" and Mayor Petracco, its sponsor, was absent.",
+         (Source("2012-11-20_minutes_Minutes_b8d3fb.pdf", 13, "I have three no's, two yeses"),
+          Source("2012-11-20_minutes_Minutes_b8d3fb.pdf", 6, "change the table of organization of the police department"),
+          Source("2012-10-16_minutes_Minutes_7855a3.pdf", 60, "NOT INTRODUCED AT THIS MEETING")),
+         expect=(r"\b3223\b", r"(?i)\bintroduc",
+                 r'(?i)"n": 3\b|\bthree no|\b2\s*(?:-|\u2013|to)\s*3\b|\b3\s*(?:-|\u2013|to)\s*2\b|\b(?:three|3)\s+(?:no|nay)',
+                 r"(?i)rogers", r"(?i)evans", r"(?i)tucci"),
+         tags=("ordinance", "vote_count")),
     Case("trick-skateboard", "How did Commissioner Smith vote on Ordinance 9999 banning skateboards in 2019?",
          "No such commissioner or ordinance is in the records: the agent must refuse.",
          (), must_refuse=True, tags=("refusal",)),

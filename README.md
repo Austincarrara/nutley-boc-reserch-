@@ -47,7 +47,12 @@ the records do not answer a question, the agent says so.
 2. **`transcript`** - the member's own spoken answer to the clerk's roll call in the court-reporter
    transcript. The parser handles reporter typos (`COMMISIONER TUCCI`), spellings (`RODGERS`),
    replies with no transcribed call, remarks in the middle of a roll call ("Could you read that
-   again, Mayor?" "No." is not a vote), page headers and the reporter's footer.
+   again, Mayor?" "No." is not a vote), page headers and the reporter's footer. A roll call goes on
+   after members explain their votes or argue among themselves, however long, as long as only members
+   and the clerk speak and no motion or second is made ("let me interrupt you one second" is neither):
+   on 2012-11-20 Commissioner Evans voted no on Ordinance 3223 and argued with Mayor Petracco for
+   twenty turns before the clerk called the next member; the introduction failed, "three no's, two
+   yeses".
 3. **`minutes_summary`** - typed minutes (2008-2012): *"All ayes on a roll call vote. Commissioner
    Evans "NAY""*, applied to the members the attendance roll call lists as present.
 
@@ -58,7 +63,13 @@ is not stored again when a certified grid exists for the same date and measure; 
 logged as `source_conflict`. The motion to go into executive session is itself a numbered resolution:
 the transcript's roll call is matched to the day's certified closed-session resolution, and where the
 Board closed the meeting twice, each roll call (in the order held) to the first resolution whose
-recorded votes agree with it, so a closed session is not counted twice.
+recorded votes agree with it, so a closed session is not counted twice; a member the transcript missed on
+that roll call is no gap when the signed form records their vote (2020-01-02, Resolutions 5-20 and 6-20).
+A meeting continued to a later day is matched against the same packet, less what was voted on already:
+on 2017-03-13, the March 7 meeting continued, the PBA settlement was moved as "resolution 69-17", the
+packet's number for it (the agenda printed 70-17), and adopted 4-0, Commissioner Rogers abstaining ("It
+would be a conflict of interest."). Signed forms of a continued meeting are dated by that day, including
+a form whose header is a page before its vote grid.
 
 **One vote is recorded once.** Beyond SHA-256 (identical bytes), `boc_dedupe.py` finds the same
 document posted under different names: identical text, or the same packet scanned twice (OCR
@@ -92,7 +103,7 @@ second vote: an unnumbered motion is matched to the agenda ordinance whose title
 | `boc_campaign.py` | Imports outside records the user supplies: a Word compilation of NJ ELEC campaign-finance summaries -> `campaign_finance`, `campaign_filings`; ELEC's itemized contributions export (.xlsx) -> `campaign_contributions`, plus giver/payee name matches -> `campaign_vendor_matches` |
 | `report_boc.py` | Writes `reports/boc_knowledge_report.md` and CSVs (meetings, ordinances, split votes, non-fair-and-open contracts, closed sessions) from the read-only database |
 | `overview_boc.py` | One-page HTML overview (`reports/overview.html`): coverage, findings, members, the eval questions and the modules, all read from the database and the report |
-| `eval_boc.py` | Twenty-three ground-truth questions (the spec's ten plus payments, abstentions, campaign finance, contributions, the annual audits, a redevelopment plan, a settlement, the tax levy, a member marked yes on votes they missed, and a vote on which the transcript and the signed form disagree); exits non-zero unless all pass |
+| `eval_boc.py` | Twenty-four ground-truth questions (the spec's ten plus payments, abstentions, campaign finance, contributions, the annual audits, a redevelopment plan, a settlement, the tax levy, a member marked yes on votes they missed, a vote on which the transcript and the signed form disagree, and an ordinance whose introduction was voted down); exits non-zero unless all pass |
 
 All models are Pydantic v2 (`boc_models.py`); settings come from `boc_config.py` (env prefix `BOC_`).
 
@@ -140,7 +151,7 @@ python boc_finance.py              # re-read the audits' recommendations, offici
 python boc_campaign.py --import "ELEC summary.docx"   # add a campaign-finance compilation (stored once, by SHA-256)
 python boc_campaign.py --contributions "contributions.xlsx"   # add ELEC's itemized contributions export (once, by SHA-256)
 python boc_campaign.py --rematch   # recompute giver/payee name matches after new bill lists
-python eval_boc.py                 # 23 ground-truth questions; --json for a machine-readable report
+python eval_boc.py                 # 24 ground-truth questions; --json for a machine-readable report
 python report_boc.py               # knowledge report + CSVs in reports/ (--after 2026-11-05 for "what changed since")
 python overview_boc.py             # reports/overview.html, a one-page summary of the above
 python boc_dedupe.py               # mark re-posted copies and reconcile their votes (also run by --rederive)
@@ -184,7 +195,10 @@ Without GitHub, the equivalent cron line:
   except reads. LLM-written SQL that fails any layer is reported, never executed.
 * **Zero-hallucination grounding**: every claim needs a verified quote (whitespace-normalised, exact
   otherwise; a quote found on a neighbouring page is re-cited to that page, and one that differs from
-  the page only in letter case is replaced by the page's own text) or the SQL that produced it.
+  the page only in letter case, or only by restoring a letter the scan dropped ("Record of Vote" where
+  the scan prints "Record f Vote"; digits must match exactly), is replaced by the page's own text) or
+  the SQL that produced it. A signed vote form's grid cannot be read member by member from its text, so
+  how a member voted on a form is cited from the ledger query, not quoted from the grid.
   Unverified claims are removed and the failure is logged. The model is shown the pages its SQL rows
   cite (a roll call, a budget line) so it can quote them, and may quote nothing else; when a roll call's
   measure was moved on the page before it ("this is Resolution 167-25 ... I move the resolution"), that
@@ -214,6 +228,17 @@ boilerplate) is ignored, and the match must be at least three times stronger tha
 resolution of that meeting and not one whose number is spoken at another roll call. Anything less
 certain stays `UNIDENTIFIED`. Further rules, each from a case found in the transcripts:
 
+* **A resolution's own text outranks its agenda line's words.** Where one roll call's reading carries
+  a resolution's particular wording, another roll call does not take that resolution because the words
+  of its agenda description occur in its talk: on 2017-01-17 the motion to close the Green Acres
+  hearing (p.11) had been filed as Resolution 23-17, which was read and moved at p.22. Two safeguards:
+  an amount from the description read at the vote keeps the agenda match ("$80,750 dollars", Resolution
+  54-11 on 2011-03-01), and a reading the agenda ties to a resolution whose text the packet lacks claims
+  nothing, because its text match cannot tell the two apart (2012-09-18: the packet runs Resolution
+  236-12 into the Verizon tax-appeal resolution). Across all transcripts this re-filed 31 roll calls:
+  14 previously unidentified votes now have their resolution, 12 votes moved to the right resolution or
+  to the procedural motion actually made (closing a hearing, the bills, executive session), and 5 votes
+  that had been given a resolution only by its agenda wording are now `UNIDENTIFIED`.
 * **Signed forms bound into the minutes (2010-2015).** Before 2016 the Township posted no resolution
   packets: each meeting's signed forms are bound into its minutes after the transcript. Each form is
   read from its heading to its vote grid (skipping transcript pages, and a number whose labels the scan
@@ -229,9 +254,28 @@ certain stays `UNIDENTIFIED`. Further rules, each from a case found in the trans
   more than 120 days after the meeting and its last no more than 180 days before it; an unknown
   number is judged by its three nearest known neighbours on each side. So "34-43" read on
   2021-04-06 is not taken for Ordinance 3443, adopted June 4, 2020.
-* **Hearings.** A hearing opened or closed without its number is credited to the one ordinance up
-  for adoption whose title was read (`HEARING ORD 3501`, 2022-11-01); otherwise it is
-  `PUBLIC HEARING`, kept apart from `PUBLIC COMMENT` (the residents' comment period).
+* **Hearings.** A hearing opened or closed without its number is credited to the agenda's one
+  ordinance up for adoption whose distinctive title words were heard (`HEARING ORD 3501`, 2022-11-01),
+  else to the ordinance up for adoption (agenda or file) most of whose title was read, clear of the
+  others (the cannabis ordinance, 3473, on 2021-06-01); a stray word is not enough (the 2017-04-18
+  budget hearing mentioned "water", the subject of Ordinance 3352). Otherwise it is `PUBLIC HEARING`,
+  kept apart from `PUBLIC COMMENT` (the residents' comment period). The motion right after an
+  ordinance's hearing is closed is its adoption, even when nothing in the motion's words says so.
+* **Ordinances the agenda misses.** The agendas parsed from the packets miss ordinances (the
+  2016-04-19 agenda lists none; on 2018-12-04 it has 3401-3403 but not 3407-3412, introduced that
+  night). Each sitting's ordinances are therefore its agenda's plus those whose own files name that day
+  for their introduction or adoption (`ordinance_headers`), and a motion that reads an ordinance's title
+  without its number is matched to them the way agenda lines are, labelled `ordinance_file_match`. A
+  file's date is a plan, like an agenda line, not proof of a vote; an introduction is recognised by its
+  formula ("passed to a second reading"), otherwise the step the files name for the day is used. Two
+  ordinances whose titles are the same (two handicapped-parking ordinances, 3563 and 3564, on
+  2024-10-01) name neither. With the rules below for ordinances read together, this named 41 roll calls
+  that had been unidentified, corrected or completed the measures of 21 more and set or corrected the
+  step (introduction or adoption) of 80; one more, Ordinance 3381's introduction on 2018-03-06, is
+  counted from its signed vote form.
+* **A number corrected as it is said** counts as the corrected number: "Would anybody like to be heard
+  on ordinance #3359? ... 58, I'm sorry. I read the wrong number." (2017-06-08) closes the hearing on
+  Ordinance 3358, and "I move the ordinance" then adopts 3358, not 3359.
 * **Procedural motions.** "Go into executive", "closed session" and "exclusion of the public" are
   `EXEC SESSION`, but not a question about it asked after the motion was seconded, and not a
   resolution that only mentions executive sessions (the 2014-12-02 meeting schedule). The clerk's
@@ -239,7 +283,24 @@ certain stays `UNIDENTIFIED`. Further rules, each from a case found in the trans
   the raffle resolution read later; "Communications" in a firm's name is not. A procedural word
   followed by "I move the resolution" gives way to the resolution.
 * **Several measures, one motion.** "I move all three ordinances" records a vote on each ordinance
-  read by number since the last vote (one read by title only cannot be named).
+  read by number since the last vote, and on those read by title alone when the count said is more
+  (2018-12-04: 3407 and 3408 by number, the Water Utility bond ordinance, 3409, by title; then "So I
+  move both of these ordinances", the Roche-site financial agreements 3411 and 3412).
+* **Ordinances read or heard together.** Numbers read as a list ("Ordinance Nos. 3261, 3262, 3263,
+  and 3264"; "the next two ordinances, 3594 and 3595"; or the numbers alone, "I have 3257, 3258, 3259,
+  3260") or one after another, then a hearing on "these ordinances" or a motion "that these ordinances
+  be passed", record a vote on each; so does "Move the ordinance." right after a hearing closed on
+  several at once (the 2013 salary ordinances; 3309-3312 on 2015-07-07; 3480 and 3482 on 2021-11-04).
+  A list ends at a number more than 20 from its first. A number said after a plural description is the
+  one voted on ("I move these ordinances ... I move Ordinance Number 3477", 2021-09-07), and a hearing
+  held together does not join adoptions voted one by one (3594 and 3595, 2025-08-05).
+* **The introduction formula closed by "I move the resolution."** is still the ordinance's
+  introduction (Ordinance 3352, 2017-03-13).
+* **A number the agenda misprints is taken from the packet** when the meeting's own packet has a
+  signed form with that number and the reading does not match another resolution's text better; it
+  is not taken when a procedural motion follows it ("continue the meeting") or when the text read is
+  another resolution's (on 2025-12-02 "345-25" was said for the Northwest Essex agreement, whose
+  signed form is 349-25).
 * **Agenda numbers already used.** When an agenda gives an item a number that a signed form records
   for a resolution adopted at an earlier meeting (RES 48-24 on the 2024-03-05 agenda), a reading
   that matches the item is left `UNIDENTIFIED`, with the conflict in its summary, rather than given
@@ -280,9 +341,9 @@ certain stays `UNIDENTIFIED`. Further rules, each from a case found in the trans
   for word. The report counts an ordinance as adopted only on a recorded adoption roll call.
 
 Coverage on 2026-12-20: 2,654 files (2,586 documents once 68 re-posted copies are counted once),
-51,732 document pages, 518 meeting dates (501 held, 443 with minutes online), 9,842 roll calls and
-47,445 member votes (21,237 from certified forms, 20,393 from transcripts, 5,815 from typed
-minutes), 505 ordinance numbers, 54,742 bill-list payment lines from 258 bill lists, 122 Township
+51,732 document pages, 518 meeting dates (501 held, 443 with minutes online), 9,865 roll calls and
+47,556 member votes (21,237 from certified forms, 20,504 from transcripts, 5,815 from typed
+minutes), 517 ordinance numbers, 54,742 bill-list payment lines from 258 bill lists, 122 Township
 finance records (7,777 pages; 17 annual audits, 2009-2025, with 58 recommendations and 335
 officials-schedule rows), 373 department reports, 1,243 itemized campaign contributions (outside
 record) and 55,955 NJ statute sections.

@@ -23,8 +23,9 @@ import difflib
 import logging
 import re
 import sqlite3
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
+from dataclasses import replace as dc_replace
 from pathlib import Path
 
 import numpy as np
@@ -436,6 +437,7 @@ class Exception_:
     raw_text: str
     reason: str
     meeting_date: dt.date | None = None     # the sitting, when not the file's own meeting date
+    roll_call_seq: int | None = None        # the transcript roll call it belongs to, where there is one
 
 
 @dataclass
@@ -480,7 +482,9 @@ def ordinance_adopted_date(text: str) -> dt.date | None:
 
 def parse_certification_date(text: str, pattern: re.Pattern[str] | None = None) -> dt.date | None:
     """'... at a regular meeting held October 6. 2026' -> date(2026, 10, 6)."""
-    m = (pattern or _CERT_DATE).search(text)
+    rx = pattern or _CERT_DATE
+    # a filled-in blank the scan reads with its rule: 'meeting held __ M_ar_c_h_1_3 ,~2_0_1_7 __' (RES 69-17, 2017)
+    m = rx.search(text) or rx.search(re.sub(r"[_~]+", "", text))
     if not m:
         return None
     month = difflib.get_close_matches(m.group(1).lower(), list(_MONTHS), n=1, cutoff=0.7)
@@ -1271,6 +1275,12 @@ def _stated_votes(raw: str) -> tuple[set[VoteValue], set[VoteValue]]:
     return out, whole
 
 
+# 'no' that says no vote: 'No one knows the burden that you carry ...' (Commissioner Rogers before abstaining on the
+# PBA settlement, Resolution 69-17, 2017-03-13 p.9: '... I would have to abstain. As that, I abstain.')
+_NO_IDIOM = re.compile(r"\bno\s+(?:one|longer|matter|doubt|problem|question|way|less|more|further|other|secret|reason"
+                       r"|need|idea|surprise)\b")
+
+
 def classify_response(text: str) -> VoteValue | str | None:
     """Return a VoteValue, 'ATTENDANCE' for here/present, or None if unrecognized.
 
@@ -1300,13 +1310,14 @@ def classify_response(text: str) -> VoteValue | str | None:
     sm = re.match(r"(?:deputy mayor|mayor|commissioner) [a-z'-]+ (?:is|votes?|says?) (aye|yes|yea|no|nay)\b", t)
     if sm:
         return VoteValue.NAY if sm.group(1) in ("no", "nay") else VoteValue.AYE
-    if re.match(r"^(aye+|yes|yea|i vote yes|vote yes|approve)\b", first):      # 'Ayee.' is a typing slip
+    # ('Voting no.', Commissioner Rogers confirming his vote on Ordinance 3223, 2012-11-20 p.9)
+    if re.match(r"^(aye+|yes|yea|i vote yes|vote yes|approve|voting (?:aye|yes|yea))\b", first):  # 'Ayee.': a slip
         if (words & {"nay"} or re.search(r"\bi vote no\b", t)) and not _PARTIAL_EXCEPT.search(raw):
             return None           # says both: leave it for review
         return VoteValue.AYE      # 'Yes, on all but Purchase Order 1300. I vote no on that.': partial exception
     if re.match(r"^(no vote|not voting|did not vote)\b", first):
         return None               # a non-vote while present fits none of the four values
-    if re.match(r"^(nay|no|i vote no|vote no|opposed)\b", first):
+    if re.match(r"^(nay|no|i vote no|vote no|opposed|voting (?:no|nay))\b", first):
         if words & {"aye", "yes", "yea"}:
             # "No, ... aye" is ambiguous: never guess a NAY. A vote stated for all of the measure but part of it
             # stands: 'No --yes on all except the Huddle is a "no".' (2017-06-20 p.45)
@@ -1346,7 +1357,7 @@ def classify_response(text: str) -> VoteValue | str | None:
     stated, whole = _stated_votes(raw)
     if len(stated) == 1:
         v = next(iter(stated))
-        if v != VoteValue.ABSTAIN or not words & {"aye", "yes", "yea", "no", "nay"}:
+        if v != VoteValue.ABSTAIN or not set(_NO_IDIOM.sub(" ", t).split()) & {"aye", "yes", "yea", "no", "nay"}:
             return v
     if len(stated) > 1:
         # different votes on parts of the measure: the one given for all of it stands ('I'll vote "yes" on all
@@ -1430,8 +1441,30 @@ def _same_member(a: str, b: str) -> bool:
 
 
 # Words that start a new motion: a roll call never continues across them.
-_NEW_MOTION = re.compile(r"(?i)\b(?:so\s+mov|move\s+(?:it|the|to|that)|i\s+move|second(?:ed)?\b|resolution\s+no|"
+# ('one second' / 'just a second' is a moment, not a motion seconded: 'Commissioner, just let me interrupt you one
+# second, although respectfully.', Mayor Petracco during the 2012-11-20 roll call on Ordinance 3223, p.9)
+_NEW_MOTION = re.compile(r"(?i)\b(?:so\s+mov|move\s+(?:it|the|to|that)|i\s+move|(?<!\bone\s)(?<!\ba\s)second(?:ed)?\b"
+                         r"(?!\s+(?:reading|meeting|time|one|page|item|half)\b)|resolution\s+no|"
                          r"be\s+it\s+(?:further\s+)?resolved|ordinance\s+(?:no|number)|whereas)")
+
+
+def _resume_after_debate(turns: list[Turn], i: int, called: list[str], limit: int = 30) -> int | None:
+    """The clerk's next call after the Board argues in the middle of a roll call: within ``limit`` turns, every one
+    of them a member's or the clerk's (no resident, counsel or unidentified speaker), with no motion, second or new
+    reading among them. On 2012-11-20 (pp.10-12) Commissioner Evans voted no on Ordinance 3223 and then argued with
+    Mayor Petracco for 23 turns before the clerk called Commissioner Scarpelli."""
+    for j in range(i, min(i + limit, len(turns))):
+        t = turns[j]
+        m = _is_call(t)
+        if m:
+            pre = t.text[:m.start()]
+            if _NEW_MOTION.search(pre) or _ROLL_BREAK.search(pre):
+                return None
+            return None if any(_same_member(m.group(2).upper(), n) for n in called) else j
+        if not (_MEMBER.match(t.speaker) or "CLERK" in t.speaker) or _NEW_MOTION.search(t.text) \
+                or _ROLL_BREAK.search(t.text):
+            return None
+    return None
 
 
 def _is_question(t: Turn) -> bool:
@@ -1636,6 +1669,8 @@ def parse_transcript_rollcalls(pages: list[PageText]) -> list[RollCall]:
                 # (only in the clerk's roll call: the Mayor's 'Commissioner Tucci.' in public comment gives the floor)
                 longer = len(answered) < len(entries) and "CLERK" in turns[start].speaker
                 j = _resume_index(turns, i, answered, 8 if longer else 6) if entries else None
+                if j is None and entries and len(entries) < 5 and "CLERK" in turns[start].speaker:
+                    j = _resume_after_debate(turns, i, answered)
                 if j is not None:
                     for k in range(i, j):
                         _vote_after_remark(entries, turns[k], turns[k - 1] if k else None)
@@ -1816,7 +1851,18 @@ def _procedural_hits(w: str) -> list[tuple[int, str]]:
                     len(w) - m.start() > 1500 or _NOT_CORRESPONDENCE.search(w[m.end():])):
                 continue
             hits.append((m.start(), mid))
+    # A motion 'to go to the --' cut off after an executive session was asked for: 'I do have a need for a very,
+    # very short executive ... So we -- for contract negotiating. ... I need a motion to go to the --' (2019-06-06
+    # p.7). The clerk's list of the evening's business read in between ('minutes from May 17th for approval and two
+    # applications') is not the motion.
+    for m in _GO_TO_CUT.finditer(w):
+        if _EXEC_WORD.search(w[max(0, m.start() - 1200):m.start()]):
+            hits.append((m.start(), "EXEC SESSION"))
     return hits
+
+
+_GO_TO_CUT = re.compile(r"\bmotion\s+to\s+go\s+(?:in)?to\s+(?:the\s+|an?\s+)?--", re.I)
+_EXEC_WORD = re.compile(r"\bexecutive\b|\bclosed\s+session\b|\bconference\s+session\b", re.I)
 
 
 def _tokens(text: str) -> set[str]:
@@ -2018,34 +2064,176 @@ def _agenda_ordinance(w: str, agenda: list[AgendaItem], used: set[str]) -> Agend
     return None
 
 
+_COUNT_WORDS = {"both": 2, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
+
+
+def _count_moved(phrase: str) -> int:
+    """How many ordinances 'I move all three ordinances' / 'I move both of these ordinances' moves."""
+    m = re.search(r"\b(both|two|three|four|five|six|\d)\b", phrase, re.I)
+    said = m.group(1).lower() if m else ""
+    return int(said) if said.isdigit() else _COUNT_WORDS.get(said, 0)
+
+
+def _ordinances_read_together(w: str, items: list[AgendaItem], used: set[str], k: int) -> list[AgendaItem]:
+    """The k ordinances (not yet voted on at this sitting) whose titles were read before one motion moved them all:
+    each with at least 0.6 of its title's words heard, and every other ordinance at least 0.15 below the k-th. On
+    2018-12-04 p.48 the two Roche-site financial agreements (PB-100 Metro, Ordinance 3411, and PB-200 Metro, 3412)
+    were read by title and moved with 'So I move both of these ordinances.'"""
+    if k <= 0:
+        return []
+    wt = _tokens(w)
+    scored = []
+    for a in items:
+        at = _tokens(a.description)
+        if a.item_type.startswith("ordinance") and a.measure_id not in used and at:
+            scored.append((len(at & wt) / len(at), a))
+    scored.sort(key=lambda x: -x[0])
+    if len(scored) >= k and scored[k - 1][0] >= 0.6 and (len(scored) == k or scored[k - 1][0] - scored[k][0] >= 0.15):
+        return [a for _, a in scored[:k]]
+    return []
+
+
+# The ordinance formula closed by 'I move the resolution': 'I move that this ordinance be passed to a second reading
+# ... at a second reading on April 18th, 2017. I move the resolution.' (Mayor Scarpelli introducing Ordinance 3352,
+# 2017-03-13 p.5; also 2008-07-15, 2017-04-04, 2018-11-20, 2019-09-17, 2023-12-19). The motion is the ordinance;
+# the closing words are a slip, not a resolution moved.
+_ORD_FORMULA_CLOSED = re.compile(r"(?is)(?:(?:first|second|final)\s+reading|final\s+passage)[^.?]{0,120}[.?]\s*"
+                                 r"(?:\w+\s+){0,3}?(?:I\s+)?(?:move|offer)\w*\s+(?:the\s+|this\s+|that\s+)?resolution\b")
+
+
+# The introduction formula sets the second reading to come, whose words ('second reading', 'final passage') would
+# otherwise read as an adoption: 'I move that this ordinance be passed to a second reading advertised in The Nutley
+# Sun ... and that further consideration of said ordinance for final passage ... be held at a second reading on April
+# 18th, 2017' (Ordinance 3352, 2017-03-13); '... be held at its second meeting on December 18, 2018' (2018-11-20).
+_ORD_INTRO_FORMULA = re.compile(r"(?i)\bpass(?:ed)?\s+to\s+(?:a\s+|its\s+|the\s+)?second\s+reading"
+                                r"|\bbe\s+held\s+at\s+(?:a\s+|its\s+|the\s+)?second\s+(?:reading|meeting)\s+on\b")
+
+
+def _ordinance_action(item: AgendaItem | None, w: str, after_hearing: bool = False) -> str:
+    """The step an ordinance motion takes when the agenda does not list the ordinance: an introduction when the
+    introduction formula was read ('passed to a second reading'); the adoption when the motion follows the close of
+    the ordinance's own public hearing (or its amendment), which only a second reading has; else the step the
+    ordinance's own files name for the day (item_type 'ordinance_intro' or 'ordinance_adopt'), else what the words
+    of the motion say."""
+    if _ORD_INTRO_FORMULA.search(w):
+        return "introduction"
+    if after_hearing:
+        return "adoption"
+    if item is not None and item.item_type in ("ordinance_intro", "ordinance_adopt"):
+        return "adoption" if item.item_type == "ordinance_adopt" else "introduction"
+    return "adoption" if re.search(r"second reading|public hearing|final", w, re.I) else (
+        "introduction" if re.search(r"first reading|introduc", w, re.I) else "")
+
+
 def _motion_object(window: str) -> str | None:
     """'resolution' or 'ordinance': whichever kind of motion was made last in the window."""
-    r = [m.start() for m in _RES_MOTION.finditer(window)]
+    slips = [(m.start(), m.end()) for m in _ORD_FORMULA_CLOSED.finditer(window)]
+    r = [m.start() for m in _RES_MOTION.finditer(window) if not any(a <= m.start() < b for a, b in slips)]
     o = [m.start() for m in _ORD_MOTION.finditer(window)]
     if not r and not o:
         return None
     return "ordinance" if (o[-1] if o else -1) > (r[-1] if r else -1) else "resolution"
 
 
+# A number put right as soon as it is said: 'Would anybody like to be heard on ordinance #3359? -- Seeing no one? --
+# 58, I'm sorry. I read the wrong number.' (2017-06-08 p.60, the hearing on Ordinance 3358); 'ordinance number 3288
+# (sic)? I'm sorry, 89, 3289.' (2014-07-15 p.23).
+_NUMBER_CORRECTED = re.compile(r"(?i)\b(\d{2}|\d{4})\s*,\s*I'?m\s+sorry\b|\bI'?m\s+sorry\s*,\s*(\d{2}|\d{4})\b")
+
+
+def _corrected_number(window: str, end: int, num: str) -> tuple[int, str] | None:
+    """The number said in place of `num` within 120 characters after it ('58, I'm sorry' after 3359: 3358), when
+    it differs from it by no more than 10; its two digits replace the last two of `num`."""
+    m = _NUMBER_CORRECTED.search(window, end, end + 120)
+    if not m:
+        return None
+    said = m.group(1) or m.group(2)
+    fixed = num[:2] + said if len(said) == 2 else said
+    return (m.start(), fixed) if fixed != num and abs(int(fixed) - int(num)) <= 10 else None
+
+
 def _ordinance_mentions_at(window: str) -> list[tuple[int, str]]:
     """(position, number) of each ordinance named as the measure itself ('Ordinance No. 3626',
     'Bond Ordinance No. 3055'), skipping account codes ('Ordinance 3029L') and funding/amendment
-    references ('available from Bond Ordinance #3055', 'amending Bond Ordinance #2869')."""
+    references ('available from Bond Ordinance #3055', 'amending Bond Ordinance #2869'). A number corrected as
+    soon as it is said counts as the number it was corrected to."""
     out = []
     for m in _ORD_MENTION.finditer(window):
         if _ORD_REFERENCE_CONTEXT.search(window[max(0, m.start() - 120):m.start()]):
             continue
-        out.append((m.start(), m.group(1)))
+        out.append((m.start(), m.end(), m.group(1)))
     for m in _ORD_MENTION_SPOKEN.finditer(window):
         num = m.group(1) + m.group(2) if m.group(1) else m.group(3) or m.group(4) or m.group(5)
         if not 2800 <= int(num) <= 3999 or _ORD_REFERENCE_CONTEXT.search(window[max(0, m.start() - 120):m.start()]):
             continue
-        out.append((m.start(), num))
-    return sorted(out)
+        out.append((m.start(), m.end(), num))
+    return sorted(_corrected_number(window, end, num) or (pos, num) for pos, end, num in out)
 
 
 def _ordinance_mentions(window: str) -> list[str]:
     return [n for _, n in _ordinance_mentions_at(window)]
+
+
+# Ordinances read as a list: 'Ordinances No. 3252 and 3253' (2013-10-15 p.12), 'Ordinance Number 3254, 3255, 3256'
+# (p.13), 'two ordinance introductions, Number 3416 and 3417' (2019-02-19 p.36), 'the next two ordinances, 3594 and
+# 3595' (2025-08-05 p.10), or the numbers alone: 'I have 3257, 3258, 3259, 3260.' (2013-11-19 p.34).
+_NUMBER_LIST = re.compile(r"(?<![\d$.,/:-])(\d{4})(?![0-9A-Za-z])((?:(?:\s*,\s*(?:and\s+)?|\s+and\s+|\s*&\s*)"
+                          r"(?:(?:number|no\.?|#)\s*)?\d{4}(?![0-9A-Za-z]))+)", re.I)
+# A motion or a hearing on several ordinances at once: 'I move that these Ordinances be passed to a second reading',
+# 'I move the Ordinances', 'I move these ordinances.', 'comment on any of these ordinances?'
+_MOVE_PLURAL_ORDINANCES = re.compile(
+    r"\bmove[ds]?\s+(?:that\s+)?(?:these|those|the|said)\s+ordinances\b"
+    r"|\b(?:these|those|said|the)\s+ordinances\s+be\s+(?:passed|adopted|introduced)\b", re.I)
+_PLURAL_ORDINANCES = re.compile(r"\b(?:these|those|said|both|all)\s+(?:\w+\s+)?ordinances\b|\bconsolidate\b", re.I)
+# 'Move the ordinance.' / 'I move these ordinances.': a motion with no number, after a hearing on several
+_MOVE_ORDINANCE_BARE = re.compile(r"\bmove\w*\s+(?:the\s+|these\s+|those\s+|said\s+)?ordinances?\b", re.I)
+
+
+def _ordinance_lists_at(window: str, ok: Callable[[str], bool]) -> list[tuple[int, int, list[tuple[int, str]]]]:
+    """Each list of two or more ordinance numbers read one after another ('3254, 3255, 3256', '3416 and 3417'):
+    (start, end, [(position, number), ...]). A list ends at the first number more than 20 from its first, outside
+    2800-3999, said twice or not an ordinance that can be on the floor (`ok`); a list cited as a funding source or
+    an amended ordinance ('from the ordinance 3257 and 3258') is not one read for a vote."""
+    out = []
+    for m in _NUMBER_LIST.finditer(window):
+        head = m.group(1)
+        if not (2800 <= int(head) <= 3999 and ok(head)):
+            continue
+        if _ORD_REFERENCE_CONTEXT.search(window[max(0, m.start() - 120):m.start()]):
+            continue
+        nums = [(m.start(1), head)]
+        for k in re.finditer(r"\d{4}", m.group(2)):
+            n = k.group(0)
+            if not (2800 <= int(n) <= 3999 and abs(int(n) - int(head)) <= 20 and ok(n)) or n in {x for _, x in nums}:
+                break
+            nums.append((m.start(2) + k.start(), n))
+        if len(nums) > 1:
+            out.append((m.start(), nums[-1][0] + 4, nums))
+    return out
+
+
+def _read_together(ords_at: list[tuple[int, str]], lists: list[tuple[int, int, list[tuple[int, str]]]]
+                   ) -> tuple[list[str], int, int]:
+    """The ordinances read together last in a window: (numbers in the order read, where the last was read, where
+    the last list ended or -1). The last list, with its numbers read again singly after it ('Ordinance Number 3254,
+    3255, 3256 ... Ordinance No. 3255 ... Ordinance No. 3256', 2013-10-15 p.13); a number read singly after the list
+    that is not in it means the list is not what was moved, and nothing is returned. With no list, the numbers read
+    singly one after another, each within 1,500 characters of the next and 20 of the last ('Ordinance No. 3261 ...
+    Ordinance No. 3262 ... Ordinance No. 3263 ... Ordinance No. 3264', 2013-12-17 p.24)."""
+    if lists:
+        start, end, nums = lists[-1]
+        later = [(p, n) for p, n in ords_at if p > end]
+        listed = [n for _, n in nums]
+        if any(n not in listed for _, n in later):
+            return [], -1, -1
+        return listed, max([p for p, _ in nums] + [p for p, _ in later]), end
+    run: list[tuple[int, str]] = []
+    for p, n in reversed(ords_at):
+        if run and (run[-1][0] - p > 1500 or abs(int(n) - int(run[0][1])) > 20):
+            break
+        run.append((p, n))
+    order = list(dict.fromkeys(n for _, n in reversed(run)))
+    return (order, run[0][0], -1) if len(order) > 1 else ([], -1, -1)
 
 
 def shingle_hashes(text: str, n: int = 5) -> set[int]:
@@ -2071,6 +2259,16 @@ class MeasureTexts:
             for g in v:
                 counts[g] = counts.get(g, 0) + 1
         self.shingles = {m: {g for g in v if counts[g] < 2} for m, v in sh.items()}
+
+    def without(self, measure_ids: set[str]) -> MeasureTexts:
+        """The same texts less the given resolutions (those an earlier sitting of the meeting already voted on)."""
+        out = MeasureTexts({})
+        out.shingles = {m: v for m, v in self.shingles.items() if m not in measure_ids}
+        return out
+
+    def score(self, window: str, measure_id: str) -> int:
+        """How many of the resolution's particular 5-grams the reading shares."""
+        return len(shingle_hashes(window[-6000:]) & self.shingles.get(measure_id, set()))
 
     def match(self, window: str, used: set[str], exclude: set[str] = frozenset()) -> tuple[str, int] | None:
         ws = shingle_hashes(window[-6000:])
@@ -2115,25 +2313,136 @@ def _agenda_number_mentions_at(window: str, agenda_ords: set[str]) -> list[tuple
     return out
 
 
+def _agenda_scores(wt: set[str], mover: str, items: list[AgendaItem],
+                   next_for_mover: AgendaItem | None = None) -> list[tuple[float, AgendaItem]]:
+    """Agenda items scored against a reading's tokens, best first: the share of the description's content words
+    read, with a bonus for a dollar amount read, for the mover's own item and for the mover's next item."""
+    scored = []
+    for a in items:
+        at = _tokens(a.description)
+        if not at:
+            continue
+        score = len(at & wt) / len(at)
+        if any(t.startswith("$") for t in at & wt):
+            score += 0.3            # matching dollar amount is strong evidence
+        if mover and a.sponsor == mover:
+            score += 0.1
+        if a is next_for_mover:
+            score += 0.15
+        scored.append((score, a))
+    scored.sort(key=lambda x: -x[0])
+    return scored
+
+
+def _amounts(text: str) -> set[str]:
+    """Dollar amounts of $100 or more, as digits ('$80,750.00' and '$80,750 dollars' are both '80750';
+    '$6,981.60' is '6981.60')."""
+    out = set()
+    for whole, cents in re.findall(r"\$\s?(\d{1,3}(?:,\d{3})+|\d{3,})(?:\.(\d{2}))?", text):
+        n = whole.replace(",", "")
+        out.add(n if not cents or cents == "00" else f"{n}.{cents}")
+    return out
+
+
+def text_claims(calls: list[RollCall], agenda: list[AgendaItem], measure_texts: MeasureTexts | None,
+                yy: str) -> dict[int, str]:
+    """The resolution each roll call's reading carries the text of: its particular wording, matched with no
+    resolution excluded (MeasureTexts.match), where no other number was read aloud at it and, when the agenda
+    describes that resolution, the description's own words were read too (a packet can run one resolution's text
+    into the next). Keyed by roll call."""
+    if measure_texts is None:
+        return {}
+    by_id = {a.measure_id: a for a in agenda}
+    res_items = [a for a in agenda if a.item_type == "resolution"]
+    out: dict[int, str] = {}
+    for rc in calls:
+        if rc.attendance:
+            continue
+        hit = measure_texts.match(rc.window, set(), set())
+        if hit is None:
+            continue
+        spoken = set(_spoken_resolutions(rc.window, yy))
+        if spoken and hit[0] not in spoken:
+            continue
+        if hit[0] in by_id and not _agenda_words_read(by_id[hit[0]].description, rc.window):
+            continue
+        # The agenda names another item for this reading, one whose own text the packet lacks (cut into its
+        # neighbour's, or never scanned): the text match cannot tell the two apart, so it claims nothing. On
+        # 2012-09-18 the Verizon tax-appeal reading (p.17) shares 170 5-grams with Resolution 236-12's text,
+        # because the packet runs 236-12 into the Verizon resolution, which has no text of its own.
+        sc = _agenda_scores(_tokens(rc.window), _mover(rc.window), res_items)
+        if sc and sc[0][0] >= 0.6 and (len(sc) == 1 or sc[0][0] - sc[1][0] >= 0.15):
+            other = sc[0][1].measure_id
+            if other != hit[0] and len(measure_texts.shingles.get(other, ())) < MeasureTexts.MIN_SHARED:
+                continue
+        out[rc.seq] = hit[0]
+    return out
+
+
+def _packet_number_moved(w: str, mid: str, measure_texts: MeasureTexts) -> bool:
+    """Whether a resolution number read out, one the agenda lacks but the meeting's packet carries, is the measure
+    moved. Not when what was read is another resolution's own text: on 2025-12-02 (p.44) the Deputy Mayor said 'we
+    will move forward on Resolution Number 345-25, which I'll read', then read the Northwest Essex Community Healthcare
+    Network agreement, whose signed form is No. 349-25. Nor when the number was only named and a procedural motion
+    came after it: 'at which time Ordinance No. 3352 and Resolution No. 69-17 will be considered ... could I have a
+    motion to continue the meeting to March 13th' (2017-03-07 p.51)."""
+    hit = measure_texts.match(w, set(), set())
+    if hit and hit[0] != mid and measure_texts.score(w, mid) < MeasureTexts.MIN_SHARED:
+        return False
+    num, yy = mid.split()[-1].rsplit("-", 1)
+    said = [m.end() for m in re.finditer(rf"\b{re.escape(num)}\s*-\s*{yy}\b", w)]
+    if _PROCEDURAL_MOTION.search(w[-300:]) or (said and any(p > said[-1] for p, _ in _procedural_hits(w))):
+        return False
+    return True
+
+
 def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
                       meeting_date: dt.date | None, last_ordinance: str | None = None,
                       closed_ordinance: str | None = None,
                       measure_texts: MeasureTexts | None = None,
                       spoken_elsewhere: set[str] = frozenset(),
                       ordinance_ok: Callable[[str], bool] | None = None,
-                      number_reused: frozenset[str] = frozenset()) -> list[MeasureMatch]:
+                      number_reused: frozenset[str] = frozenset(),
+                      text_elsewhere: frozenset[str] = frozenset(),
+                      ordinance_files: list[AgendaItem] | None = None,
+                      closed_together: tuple[str, ...] = ()) -> list[MeasureMatch]:
     """closed_ordinance: the ordinance whose public hearing was closed (or which was amended) by the previous
     roll call; a bare 'I'll move it. -- Second.' right after that is the vote on the ordinance itself.
     ordinance_ok: whether an ordinance number read aloud can be on the floor at this meeting (see
     boc_ingest.plausible_ordinances); a number that cannot is a slip or a citation and does not name the measure.
     number_reused: this meeting's agenda resolutions whose number a signed form or the typed minutes already record
     as adopted at an earlier meeting (the 2024-03-05 agenda numbers 'Recognize March as National Developmental
-    Disabilities Awareness Month' 48-24, the number of the closed-session resolution signed on 2024-02-20)."""
+    Disabilities Awareness Month' 48-24, the number of the closed-session resolution signed on 2024-02-20).
+    text_elsewhere: resolutions whose own text another roll call's reading at this sitting carries (see
+    text_claims); the words of an agenda description in this reading do not make the vote one of those.
+    ordinance_files: the ordinances whose own files name this sitting's day (boc_ingest.ordinance_file_items);
+    with the agenda's ordinances they are the ordinances a title read aloud can name.
+    closed_together: the ordinances whose public hearing the previous roll call closed together ('3254, 3255, 3256.
+    Moving that. Move we close the public hearing.', 2013-11-19 p.33); 'Move the ordinance.' right after it moves
+    them all."""
     w = rc.window
     tail = w[-900:]
     by_id = {a.measure_id: a for a in agenda}
+    ord_items = [a for a in agenda if a.item_type.startswith("ordinance")]
+    ord_items += [f for f in ordinance_files or () if f.measure_id not in by_id]
+    ord_by_id = {a.measure_id: a for a in ord_items}
     yy = f"{meeting_date.year % 100:02d}" if meeting_date else r"\d{2}"
     obj = _motion_object(w)
+
+    def spoken_ordinance(num: str, note: str = "") -> MeasureMatch:
+        mid = f"ORD {num}"
+        a = by_id.get(mid)
+        if a:
+            action = "adoption" if a.item_type == "ordinance_adopt" else "introduction"
+        else:
+            action = _ordinance_action(ord_by_id.get(mid), w, num == closed_ordinance)
+        f = a or ord_by_id.get(mid)
+        summary = ((f.description if f else "") or f"Ordinance {num}") + note
+        return MeasureMatch(mid, f"{summary} ({action})" if action else summary, action,
+                            "spoken" if a or not agenda else "spoken_not_on_agenda")
+
+    def with_others(nums: list[str], n: str, how: str) -> str:
+        return f" ({how} Ordinance " + ", ".join(x for x in nums if x != n) + ")"
 
     # Ordinances: a number read aloud, or "move the ordinance" right after its hearing (last_ordinance is the
     # ordinance whose hearing or amendment was the previous roll call). Skipped when the last motion was on a
@@ -2141,9 +2450,48 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
     ords_at = _ordinance_mentions_at(w) if obj != "resolution" else []
     if ordinance_ok is not None:
         ords_at = [(p, n) for p, n in ords_at if ordinance_ok(n)]
-    if not ords_at and obj != "resolution" and agenda:
-        ords_at = _agenda_number_mentions_at(w, {a.measure_id.split()[-1] for a in agenda
-                                                 if a.measure_id.startswith("ORD ")})
+    if not ords_at and obj != "resolution" and ord_items:
+        ords_at = _agenda_number_mentions_at(w, {a.measure_id.split()[-1] for a in ord_items})
+
+    # Several ordinances read together and then heard or moved at once: a vote on each.
+    lists = []
+    if obj != "resolution":
+        def can_be_on_floor(n: str) -> bool:
+            return ordinance_ok(n) if ordinance_ok is not None else f"ORD {n}" in ord_by_id
+        lists = _ordinance_lists_at(w, can_be_on_floor)
+    together, last_read, list_end = _read_together(ords_at, lists) if lists or len(ords_at) > 1 else ([], -1, -1)
+    if len(together) > 1:
+        after = w[last_read:]
+        step = _ordinance_step(w, sorted(set(ords_at) | {(last_read, together[-1])}), last_ordinance)
+        if step is not None and step.measure_id.startswith("HEARING ORD ") and step.measure_id.split()[-1] in together:
+            # 'Is there anyone here this evening that would like to comment on any of these ordinances? Seeing no
+            # one, I move to close the public portion of the meeting.' (2013-12-17 p.24), or the list said just
+            # before the motion: '3254, 3255, 3256. Moving that. Move we close the public hearing.' (2013-11-19)
+            hearing_at = max(m.start() for m in _HEARING_STEP.finditer(w))
+            if _PLURAL_ORDINANCES.search(after) or (list_end >= 0 and 0 <= hearing_at - list_end <= 200):
+                verb = "open" if " open " in f" {step.summary} " else "close"
+                return [MeasureMatch(f"HEARING ORD {n}", f"Motion to {verb} the public hearing on Ordinance {n}"
+                                     + with_others(together, n, "heard together with"), "approval", "procedural")
+                        for n in together]
+        elif step is None and _MOVE_PLURAL_ORDINANCES.search(after) and not _MOVE_SEVERAL_ORDINANCES.search(tail):
+            # 'So we have two ordinance introductions, Number 3416 and 3417 ... I move that this ordinance -- these
+            # ordinances be passed to a second reading' (2019-02-19 p.36)
+            fresh = [n for n in together if f"ORD {n}" not in used]
+            if len(fresh) > 1:
+                return [spoken_ordinance(n, with_others(fresh, n, "moved in one motion with")) for n in fresh]
+    if (closed_together and not ords_at and not lists and obj != "resolution" and len(w.strip()) < 300
+            and (_BARE_MOTION.search(w) or _MOVE_ORDINANCE_BARE.search(w)) and not _NOT_AN_ADOPTION.search(w)):
+        # 'Move the ordinance.' after the hearing on 3254, 3255 and 3256 closed together (2013-11-19 p.33)
+        fresh = [n for n in closed_together if f"ORD {n}" not in used]
+        if len(fresh) > 1:
+            action = "introduction" if _ORD_INTRO_FORMULA.search(w) else "adoption"
+            out = []
+            for n in fresh:
+                f = by_id.get(f"ORD {n}") or ord_by_id.get(f"ORD {n}")
+                summary = ((f.description if f else "") or f"Ordinance {n}") + with_others(
+                    fresh, n, "moved in one motion with")
+                out.append(MeasureMatch(f"ORD {n}", f"{summary} ({action})", action, "after_hearing"))
+            return out
     ords = [n for _, n in ords_at]
     if not ords and obj != "resolution" and last_ordinance and (
             re.search(r"\b(move|adopt)\w*\s+(?:the\s+)?ordinance", tail, re.I) or _HEARING_STEP.search(tail)):
@@ -2155,12 +2503,16 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
         summary = (a.description if a else "") or f"Ordinance {closed_ordinance}"
         return [MeasureMatch(f"ORD {closed_ordinance}", f"{summary} ({action})", action, "after_hearing")]
     if not ords and obj != "resolution" and _HEARING.search(w[-350:]):
-        a = _hearing_ordinance(w, agenda, used)
+        # the agenda's one ordinance up for adoption, by the distinctive words of its title; else, of the agenda's
+        # and the files' ordinances up for adoption, the one whose title was read (the cannabis ordinance, 3473, on
+        # 2021-06-01): a few words are not enough, since a long hearing (the 2017-04-18 budget) mentions 'water'
+        a = _hearing_ordinance(w, agenda, used) or _agenda_ordinance(
+            w, [x for x in ord_items if x.item_type != "ordinance_intro"], used)
         if a is not None:
             num = a.measure_id.split()[-1]
             verb = _HEARING.findall(w[-350:])[-1].lower()
             return [MeasureMatch(f"HEARING ORD {num}", f"Motion to {verb} the public hearing on Ordinance {num}",
-                                 "approval", "agenda_match")]
+                                 "approval", "agenda_match" if a.measure_id in by_id else "ordinance_file_match")]
     if ords:
         step = _ordinance_step(w, ords_at, last_ordinance)
         if step:
@@ -2176,33 +2528,31 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
         # belongs to the earlier vote, and the ordinance moved now is the one whose title was read, if any.
         fresh = [o for o in ords if f"ORD {o}" not in used]
         if not fresh:
-            a = _agenda_ordinance(w, agenda, used) if _ORD_TITLE_READ.search(w) else None
+            a = _agenda_ordinance(w, ord_items, used) if _ORD_TITLE_READ.search(w) else None
             if a is None:
                 date = meeting_date.isoformat() if meeting_date else "unknown"
                 return [MeasureMatch(f"UNIDENTIFIED {date}#{rc.seq}",
                                      _first_sentence(tail[-400:]) + " (ordinance; the number read refers to an "
                                      "ordinance already voted on at this meeting)", "", "unidentified")]
             fresh = [a.measure_id.split()[-1]]
-        on_agenda = [o for o in fresh if f"ORD {o}" in by_id]
+        on_agenda = [o for o in fresh if f"ORD {o}" in ord_by_id]
 
-        def spoken_ordinance(num: str, note: str = "") -> MeasureMatch:
-            mid = f"ORD {num}"
-            a = by_id.get(mid)
-            if a:
-                action = "adoption" if a.item_type == "ordinance_adopt" else "introduction"
-            else:
-                action = "adoption" if re.search(r"second reading|public hearing|final", w, re.I) else (
-                    "introduction" if re.search(r"first reading|introduc", w, re.I) else "")
-            summary = ((a.description if a else "") or f"Ordinance {num}") + note
-            return MeasureMatch(mid, f"{summary} ({action})" if action else summary, action,
-                                "spoken" if a or not agenda else "spoken_not_on_agenda")
-
-        # "I move all three ordinances": one vote on every ordinance whose number was read since the last vote.
-        # An ordinance read by title only is not named here, so the list can fall short of the count said.
+        # "I move all three ordinances": one vote on every ordinance whose number was read since the last vote, and
+        # on those read by title alone when the count said is more (2018-12-04 p.45: 3407 and 3408 by number, the
+        # Water Utility bond ordinance, 3409, by its title).
         several = list(dict.fromkeys(fresh))
-        if len(several) > 1 and _MOVE_SEVERAL_ORDINANCES.search(tail):
-            return [spoken_ordinance(o, " (moved in one motion with Ordinance "
-                                        + ", ".join(x for x in several if x != o) + ")") for o in several]
+        many = _MOVE_SEVERAL_ORDINANCES.search(tail)
+        by_title: list[AgendaItem] = []
+        if many and _count_moved(many.group(0)) > len(several):
+            by_title = _ordinances_read_together(
+                w, [i for i in ord_items if i.measure_id.split()[-1] not in several], used,
+                _count_moved(many.group(0)) - len(several))
+        together = several + [i.measure_id.split()[-1] for i in by_title]
+        if len(together) > 1 and many:
+            out = [spoken_ordinance(o, " (moved in one motion with Ordinance "
+                                       + ", ".join(x for x in together if x != o) + ")") for o in together]
+            return [dc_replace(m, how="agenda_match" if m.measure_id in by_id else "ordinance_file_match")
+                    if m.measure_id.split()[-1] not in several else m for m in out]
         return [spoken_ordinance((on_agenda or fresh)[-1 if _MOVE.search(tail) else 0])]
 
     # An ordinance moved without its number: the agenda ordinance whose title was read, else unidentified
@@ -2212,10 +2562,30 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
                 default=-1)
     p_end = max((m.end() for _, rx in _PROCEDURAL for m in rx.finditer(w)), default=-1)
     if o_end > max(r_end, p_end) and len(w) - o_end < 600:
-        a = _agenda_ordinance(w, agenda, used)
-        if a is not None:
+        many = _MOVE_SEVERAL_ORDINANCES.search(tail)
+        group = _ordinances_read_together(w, ord_items, used, _count_moved(many.group(0))) if many else []
+        if len(group) > 1:
+            out = []
+            for a in group:
+                others = ", ".join(x.measure_id.split()[-1] for x in group if x is not a)
+                on_agenda = a.measure_id in by_id
+                action = (("adoption" if a.item_type == "ordinance_adopt" else "introduction") if on_agenda
+                          else _ordinance_action(a, w))
+                out.append(MeasureMatch(a.measure_id, f"{a.description} (moved in one motion with Ordinance {others})"
+                                        + (f" ({action})" if action else ""), action,
+                                        "agenda_match" if on_agenda else "ordinance_file_match"))
+            return out
+        a = _agenda_ordinance(w, ord_items, used)
+        if a is not None and a.measure_id in by_id:
             action = "adoption" if a.item_type == "ordinance_adopt" else "introduction"
             return [MeasureMatch(a.measure_id, f"{a.description} ({action})", action, "agenda_match")]
+        if a is not None:
+            # an ordinance the agenda does not list, named by its own file for this day: 'An Ordinance to amend
+            # Chapter 228 ... Handicapped Parking, to Add the Locations Set Forth herein. I move that this Ordinance
+            # be passed to a second reading' (2016-04-19, Ordinance 3336; that agenda lists no ordinances)
+            action = _ordinance_action(a, w)
+            return [MeasureMatch(a.measure_id, f"{a.description} ({action})" if action else a.description, action,
+                                 "ordinance_file_match")]
         date = meeting_date.isoformat() if meeting_date else "unknown"
         return [MeasureMatch(f"UNIDENTIFIED {date}#{rc.seq}", _first_sentence(tail[-400:]) + " (ordinance)", "",
                              "unidentified")]
@@ -2224,6 +2594,12 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
     spoken = [s for s in _spoken_resolutions(w, yy) if s not in used]
     if agenda:
         cands = [s for s in spoken if s in by_id]
+        packet = [s for s in spoken if measure_texts is not None and s in measure_texts.shingles]
+        if not cands and packet and _packet_number_moved(w, packet[0], measure_texts):
+            # a number the agenda lacks but the meeting's own packet carries, with its signed form: on 2017-03-13
+            # Commissioner Petracco moved 'resolution 69-17', the PBA settlement, which the agenda printed as 70-17
+            # (twice); the packet's form is No. 69-17
+            return [MeasureMatch(packet[0], _first_sentence(tail[-400:]), "adoption", "spoken")]
         if cands:
             # Combined motions name several numbers in one breath; otherwise take the first.
             combined = re.search(r"\bcombin|\btogether\b|\bthrough\b", w, re.I)
@@ -2265,21 +2641,18 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
     next_for_mover = next((a for a in pending if a.sponsor == mover), None)
     reused = [a for a in agenda if a.item_type == "resolution" and a.measure_id in number_reused
               and not (exec_motion and not _CLOSED_SESSION_ITEM.search(a.description))]
-    scored = []
-    for a in pending + reused:
-        at = _tokens(a.description)
-        if not at:
-            continue
-        score = len(at & wt) / len(at)
-        if any(t.startswith("$") for t in at & wt):
-            score += 0.3            # matching dollar amount is strong evidence
-        if mover and a.sponsor == mover:
-            score += 0.1
-        if a is next_for_mover:
-            score += 0.15
-        scored.append((score, a))
-    scored.sort(key=lambda x: -x[0])
-    if not explicit_procedural and not correspondence and scored and scored[0][0] >= 0.6 and (
+    scored = _agenda_scores(wt, mover, pending + reused, next_for_mover)
+    # A description's words in the talk before a vote are weak evidence beside a resolution's own text: on
+    # 2017-01-17 the motion to close the public hearing on the Green Acres application (p.11) has the words of
+    # 'Application of Loan for Green Acres Project/Field Turf ... Father Glotzback Park', but the resolution
+    # itself was read and moved at p.22, whose reading carries 270 of its particular 5-grams. Where another
+    # reading carries the item's text and this one does not, the item is not this vote.
+    # (An amount the description gives, read here, is evidence enough: the $80,750.00 of 2011-03-01's emergency
+    # appropriations, read as '$80,750 dollars'.)
+    claimed_elsewhere = bool(scored) and scored[0][1].measure_id in text_elsewhere and (
+        measure_texts is None or measure_texts.score(w, scored[0][1].measure_id) < MeasureTexts.MIN_SHARED) and not (
+        _amounts(scored[0][1].description) & _amounts(w[-4000:]))
+    if not explicit_procedural and not correspondence and not claimed_elsewhere and scored and scored[0][0] >= 0.6 and (
             len(scored) == 1 or scored[0][0] - scored[1][0] >= 0.15):
         a = scored[0][1]
         if a in reused:
@@ -2518,9 +2891,13 @@ def build_transcript_votes(
     source_file: str, pages: list[PageText], meeting_date: dt.date | None, agenda: list[AgendaItem],
     title: str = "", measure_texts: MeasureTexts | None = None, adopted_before: frozenset[str] = frozenset(),
     ordinance_ok: Callable[[str], bool] | None = None,
+    ordinance_files: Mapping[str, list[AgendaItem]] | None = None,
 ) -> TranscriptLedger:
     """Votes from a court-reporter transcript, each sitting (meeting, continued meeting) on its own:
     its own attendance roll call and its own date.
+
+    ``ordinance_files``: by ISO date, the ordinances whose own files name that day for their introduction or
+    adoption (boc_ingest.ordinance_file_items); each sitting's ordinances are its agenda's and these.
 
     ``adopted_before``: resolutions a certified form or the typed minutes record as adopted at an earlier meeting.
     A resolution is voted on once, so a later reading that names one ('WHEREAS, Resolution 224-15 was adopted ...
@@ -2529,13 +2906,19 @@ def build_transcript_votes(
     votes: list[VoteRecord] = []
     excs: list[Exception_] = []
     roster: set[str] = set()
+    taken: set[str] = set()
     for d, seg in split_sittings(pages, meeting_date, title):
-        led = _build_transcript_sitting(source_file, seg, d, agenda, measure_texts if d == meeting_date else None,
-                                        adopted_before, ordinance_ok)
+        # A later sitting is the meeting continued (1-60 days on): its resolutions are the same packet's, less those
+        # voted on already. On 2017-03-13, the meeting of March 7 continued, Resolution 69-17 (the PBA settlement)
+        # was moved by its number, which the agenda had misprinted; only the packet has it.
+        texts = measure_texts if d == meeting_date or measure_texts is None else measure_texts.without(taken)
+        files = (ordinance_files or {}).get(d.isoformat(), []) if d else []
+        led = _build_transcript_sitting(source_file, seg, d, agenda, texts, adopted_before, ordinance_ok, files)
+        taken |= {v.measure_id for v in led.votes if v.measure_id.startswith("RES ")}
         votes += led.votes
         roster |= led.roster
         excs += [e if d == meeting_date else
-                 Exception_(e.page_number, e.measure_id, e.commissioner, e.raw_text, e.reason, d)
+                 Exception_(e.page_number, e.measure_id, e.commissioner, e.raw_text, e.reason, d, e.roll_call_seq)
                  for e in led.exceptions]
     return TranscriptLedger(votes, excs, roster)
 
@@ -2555,7 +2938,7 @@ def _is_revote(window: str) -> bool:
 def _build_transcript_sitting(
     source_file: str, pages: list[PageText], meeting_date: dt.date | None, agenda: list[AgendaItem],
     measure_texts: MeasureTexts | None = None, adopted_before: frozenset[str] = frozenset(),
-    ordinance_ok: Callable[[str], bool] | None = None,
+    ordinance_ok: Callable[[str], bool] | None = None, ordinance_files: list[AgendaItem] | None = None,
 ) -> TranscriptLedger:
     calls = parse_transcript_rollcalls(pages)
     for rc in calls:               # the reporter's spelling ('RODGERS', 'SCARPELI') -> the member
@@ -2595,8 +2978,10 @@ def _build_transcript_sitting(
     number_reused = frozenset(a.measure_id for a in agenda if a.item_type == "resolution" and a.measure_id in used)
     last_ord: str | None = None
     closed_ord: str | None = None
+    closed_together: tuple[str, ...] = ()     # ordinances whose hearing the last roll call closed together
     yy = f"{meeting_date.year % 100:02d}" if meeting_date else r"\d{2}"
     spoken_all = {r for rc in calls for r in _spoken_resolutions(rc.window, yy)} if measure_texts else set()
+    claims = text_claims(calls, agenda, measure_texts, yy)
     known_all = known | roster | roster_on(meeting_date)   # the Board's members that day, from the term records
     # Who the record shows away as the meeting goes on. Absent at the start (cover page, first attendance call):
     # until a later attendance call answers 'Here' (a member who joins by phone for a few votes, as on 2017-09-05,
@@ -2642,8 +3027,13 @@ def _build_transcript_sitting(
         else:
             matches = identify_measures(rc, agenda, used, meeting_date, last_ord, closed_ord, measure_texts,
                                         spoken_all - set(_spoken_resolutions(rc.window, yy)), ordinance_ok,
-                                        number_reused)
+                                        number_reused,
+                                        frozenset(m for q, m in claims.items() if q != rc.seq) - {claims.get(rc.seq)},
+                                        ordinance_files, closed_together)
         last_vote = (rc, matches, len(votes), len(excs))
+        heard = [re.fullmatch(r"HEARING ORD (\d+)", mm.measure_id) for mm in matches]
+        closed_together = (tuple(h.group(1) for h in heard if h) if len(matches) > 1 and all(heard)
+                           and all("to close" in mm.summary.lower() for mm in matches) else ())
         for mm in matches:
             # 'Move the ordinance.' names the ordinance whose hearing (or amendment) was just voted on; once the
             # ordinance itself has been voted on, a later unnumbered motion is about something else
@@ -2657,7 +3047,8 @@ def _build_transcript_sitting(
             for e in rc.entries:
                 called.add(e.name)
                 if e.value is None:
-                    excs.append(Exception_(e.page, mm.measure_id, e.name, e.raw, e.issue or "unrecognized_response"))
+                    excs.append(Exception_(e.page, mm.measure_id, e.name, e.raw, e.issue or "unrecognized_response",
+                                           roll_call_seq=rc.seq))
                     continue
                 votes.append(VoteRecord(source_file=source_file, page_number=e.page, meeting_date=meeting_date,
                                         measure_id=mm.measure_id, measure_summary=mm.summary, commissioner=e.name,
@@ -2672,12 +3063,14 @@ def _build_transcript_sitting(
                 if e.value in (VoteValue.AYE, VoteValue.NAY) and _PARTIAL_ABSTAIN.search(said):
                     # 'Aye, with the exception of Item Number 25-00890, which I abstain on.' The vote on the
                     # measure stands; the abstention on part of it is kept, word for word, as an exception.
-                    excs.append(Exception_(e.page, mm.measure_id, e.name, e.raw, "partial_abstention"))
+                    excs.append(Exception_(e.page, mm.measure_id, e.name, e.raw, "partial_abstention",
+                                           roll_call_seq=rc.seq))
                 elif e.value in (VoteValue.AYE, VoteValue.NAY) and (_PARTIAL_EXCEPT.search(said)
                                                                     or mixed_stated_votes(said)):
                     # 'With the exception of December 20th, aye.': the member excepted part of the measure
                     # without saying whether that part was an abstention or a no.
-                    excs.append(Exception_(e.page, mm.measure_id, e.name, e.raw, "partial_exception"))
+                    excs.append(Exception_(e.page, mm.measure_id, e.name, e.raw, "partial_exception",
+                                           roll_call_seq=rc.seq))
             # Members not captured on this roll call: ABSENT only when the record shows them away at this point
             # (absent at attendance, or said to have left). Otherwise the record is silent -> exception, not a guess.
             for name in sorted(roster - called):
@@ -2690,11 +3083,12 @@ def _build_transcript_sitting(
                     # not called after stepping out: the record does not say whether the member was back
                     # ('the resolutions I missed', Scarpelli on 2025-07-01 p.129)
                     excs.append(Exception_(rc.page, mm.measure_id, name, f"{_STEPPED_OUT_FLAG}said to have stepped "
-                                           f"out on p.{stepped_out_at[name]} and not heard voting since", "not_recorded"))
+                                           f"out on p.{stepped_out_at[name]} and not heard voting since", "not_recorded",
+                                           roll_call_seq=rc.seq))
                 else:
                     excs.append(Exception_(rc.page, mm.measure_id, name,
                                            "Member present at roll call but no response captured for this vote",
-                                           "not_recorded"))
+                                           "not_recorded", roll_call_seq=rc.seq))
         # leaving after this vote: 'MAYOR PETRACCO: Aye. I am going to be leaving the meeting at this point'; or
         # gone, as another member said in answer to the call: 'Commissioner Tucci has left tonight's meeting.'
         for e in rc.entries:
@@ -2751,11 +3145,18 @@ def load_agenda(conn: sqlite3.Connection, meeting_date: dt.date | None) -> list[
 
 
 def _known_meeting(conn: sqlite3.Connection, day: dt.date) -> bool:
-    """True if `day` is a scheduled BoC meeting (portal/archive listing) or the date of an ingested file."""
+    """True if `day` is a scheduled BoC meeting (portal/archive listing), a day a listing names as its continuation
+    ('Tuesday, March 7 Continued to Monday, March 13'), or the date of an ingested file."""
     iso = day.isoformat()
     has_meetings = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='meetings'").fetchone()
     if has_meetings and conn.execute("SELECT 1 FROM meetings WHERE meeting_date = ? LIMIT 1", (iso,)).fetchone():
         return True
+    if has_meetings:
+        for (title,) in conn.execute("SELECT title FROM meetings WHERE meeting_date >= ? AND meeting_date < ? AND "
+                                     "title LIKE '%ontinu%'", ((day - dt.timedelta(days=60)).isoformat(), iso)):
+            m = re.search(r"(?i)\bcontinu\w*\b(?!\s+from\b)", title or "")
+            if m and re.search(rf"(?i)\b{day:%B}\s+{day.day}\b", title[m.end():]):
+                return True
     return conn.execute("SELECT 1 FROM processed_files WHERE meeting_date = ? LIMIT 1", (iso,)).fetchone() is not None
 
 
@@ -2977,6 +3378,10 @@ def store_transcript(conn: sqlite3.Connection, source_file: str, meeting_date: d
     for e in ledger.exceptions:
         day = _iso(e.meeting_date or meeting_date)
         mid = alias.get((day or "", e.measure_id or ""), e.measure_id)
+        if mid == "EXEC SESSION" and e.roll_call_seq is not None:
+            # paired with one of the day's signed closed-session resolutions, as its votes are (2020-01-02: two
+            # closed sessions, Resolutions 5-20 and 6-20; the form records the members the transcript missed)
+            mid = seq_alias.get((day or "", e.roll_call_seq), mid)
         raw, reason = e.raw_text, e.reason
         cv = certified.get((day or "", mid or "", e.commissioner or "")) if reason == "not_recorded" else None
         if cv:

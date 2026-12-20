@@ -396,6 +396,7 @@ def test_split_surname_in_speaker_label_is_rejoined():
     ("(No audible response)", None),
     ("Before I vote, I must praise some people. Is this the last one? No.", None),   # never a guessed NAY
     ("No, I'm sorry -- aye.", None),
+    ("Voting no.", "NAY"),       # Commissioner Rogers confirming his vote on Ordinance 3223, 2012-11-20 p.9
 ])
 def test_vote_response_classification(raw, expected):
     from boc_votes import classify_response
@@ -425,6 +426,37 @@ def test_spoken_ordinance_on_second_reading_is_still_an_ordinance_vote():
     rc = RollCall(seq=5, entries=[], window=window, window_page=10, page=10, attendance=False)
     (m,) = identify_measures(rc, [], set(), dt.date(2026, 10, 20))
     assert m.measure_id == "ORD 3626" and m.action == "adoption"
+
+
+def test_an_ordinance_introduction_closed_with_i_move_the_resolution_is_the_ordinance():
+    """2017-03-13 p.5: Mayor Scarpelli introduced Ordinance 3352 with the ordinance formula and closed with 'I move
+    the resolution.' The vote is the ordinance's introduction."""
+    import datetime as dt
+    from boc_votes import RollCall, identify_measures
+    window = ("Seeing none, we'll go to ordinance introductions. This is ordinance number 3352, an ordinance to amend "
+              "ordinance 412 of the Code of the Township of Nutley, entitled water and more specifically, Chapter 685, "
+              "Article I, regulations and rates. Public hearing to be held what date, Madam Clerk?\nMADAM CLERK: It "
+              "should be April 18th, 2017.\nMAYOR SCARPELLI: April 18th, 2017. I move that this ordinance be passed to "
+              "a second reading advertised in The Nutley Sun, together with the notice required by law, and that further"
+              " consideration of said ordinance for final passage by the Board of Commissioners to be held at a second "
+              "reading on April 18th, 2017. I move the resolution.\nCOMMISSIONER TUCCI: I'll second that.")
+    rc = RollCall(seq=3, entries=[], window=window, window_page=5, page=5, attendance=False)
+    (m,) = identify_measures(rc, [], set(), dt.date(2017, 3, 13))
+    assert m.measure_id == "ORD 3352" and m.action == "introduction"
+
+
+def test_an_abstention_after_remarks_with_no_one_in_them_is_read():
+    """2017-03-13 p.9: Commissioner Rogers on the PBA settlement (Resolution 69-17): 'No one knows the burden that you
+    carry ... I would have to abstain. As that, I abstain.' The signed form records his abstention."""
+    from boc_models import VoteValue
+    from boc_votes import classify_response
+    rogers = ("Before I cast my vote, I certainly second what your Commissioner said. No one knows the burden that you "
+              "carry unless they walk in your shoes and wore that uniform. I have been advised by counsel, who has done "
+              "extensive research on whether I can participate in this vote. I cannot. It would be a conflict of "
+              "interest. I must abide by what counsel has advised me, so I cannot vote. And therefore, counsel, I would "
+              "have to abstain. As that, I abstain.")
+    assert classify_response(rogers) == VoteValue.ABSTAIN
+    assert classify_response("Well, no. I abstain.") is None        # a 'no' that may be a vote: left for review
 
 
 def test_hearing_close_is_not_a_second_vote_on_the_ordinance():

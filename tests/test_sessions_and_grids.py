@@ -124,6 +124,70 @@ def test_form_adopted_at_a_continued_meeting_is_dated_by_it():
                                   "held March 25, 2013", D(2013, 3, 19)) is None
 
 
+def test_forms_of_a_meeting_continued_to_a_later_day_are_dated_by_that_day():
+    """2017-03-07, continued to Monday, March 13: the PBA settlement's header 'Date: March 13, 2017 / Continued from
+    March 7, 2017 Meeting' (No. 69-17), and the two-column header 'Date: March 13, 2017 Continued / Commissioner
+    Alphonse Petracco Meeting of March 7, 2017' (No. 72-17)."""
+    from boc_ingest import continued_sitting_date
+    from boc_votes import parse_certification_date
+    pba = ("Resolution Introduced by: Date: March 13, 2017 Commissioner Alphonse Petracco Continued from March 7, 2017 "
+           "Meeting Seconded by: Commissioner Mauro G. Tucci No. 69-17 SETTLEMENT AGREEMENT")
+    assert continued_sitting_date(pba, D(2017, 3, 7)) == D(2017, 3, 13)
+    closed = ("Resolution Introduced by: Date: March 13, 2017 Continued\nCommissioner Alphonse Petracco Meeting of March "
+              "7, 2017\nSeconded by: Commissioner Steven L. Rogers No. 72-17 ... adopted by the Board of Commissioners "
+              "at a regular meeting held March 13, 2017")
+    assert continued_sitting_date(closed, D(2017, 3, 7)) == D(2017, 3, 13)
+    # the scan reads the filled-in blank of the certification with its rule
+    assert parse_certification_date("adopted by the Board of Commissioners at a regular meeting held __ M_ar_c_h_1_3 "
+                                    ",~2_0_1_7 __") == D(2017, 3, 13)
+    # 'continued' in a form's body, no later day named: not moved
+    assert continued_sitting_date("the continued use of the field, as discussed at the meeting of March 7, 2017. "
+                                  "Date: March 7, 2017", D(2017, 3, 7)) is None
+
+
+def test_a_form_whose_header_is_a_page_before_its_vote_grid_is_dated_by_the_header():
+    """The PBA settlement (No. 69-17) runs onto a second page, where its Record of Vote is; its header on the first
+    page says it was adopted at the meeting continued to March 13. A first page that is another form's is not read
+    with it."""
+    from boc_ingest import redate_certified_resolutions
+    c = sqlite3.connect(":memory:")
+    c.executescript("""
+        CREATE TABLE processed_files (source_file TEXT PRIMARY KEY, meeting_date TEXT);
+        CREATE TABLE votes (source_file TEXT, page_number INTEGER, meeting_date TEXT, measure_id TEXT,
+                            commissioner TEXT, vote_basis TEXT);
+        CREATE TABLE pages (source_file TEXT, page_number INTEGER, text TEXT);
+        CREATE TABLE agenda_items (meeting_date TEXT, measure_id TEXT);
+        CREATE TABLE vote_exceptions (source_file TEXT, measure_id TEXT, reason TEXT);""")
+    head = ("BOARD OF COMMISSIONERS Resolution Introduced by: Date: March 13, 2017 Commissioner Alphonse Petracco "
+            "Continued from March 7, 2017 Meeting Seconded by: Commissioner Mauro G. Tucci No. {} SETTLEMENT AGREEMENT")
+    grid = ("IT IS HEREBY AGREED ... adopted by the Board of Commissioners at a regular meeting held __ M_ar_c_h_1_3 "
+            ",~2_0_1_7 __ Record of Vote Commissioner")
+    for src, first in (("r.pdf", "69-17"), ("s.pdf", "68-17")):
+        c.execute("INSERT INTO processed_files VALUES (?, '2017-03-07')", (src,))
+        c.execute("INSERT INTO votes VALUES (?, 2, '2017-03-07', 'RES 69-17', 'EVANS', 'certified_grid')", (src,))
+        c.executemany("INSERT INTO pages VALUES (?, ?, ?)", [(src, 1, head.format(first)), (src, 2, grid)])
+    redate_certified_resolutions(c)
+    assert dict(c.execute("SELECT source_file, meeting_date FROM votes")) == {"r.pdf": "2017-03-13",
+                                                                             "s.pdf": "2017-03-07"}
+
+
+def test_a_day_a_listing_names_as_its_continuation_is_a_known_meeting():
+    """'Tuesday, March 7 Continued to Monday, March 13' (the archive listing): a form certified 'at a regular meeting
+    held March 13, 2017' keeps that date; a day no listing names is still treated as a slip."""
+    from boc_votes import resolve_measure_date
+    c = sqlite3.connect(":memory:")
+    c.executescript("CREATE TABLE meetings (meeting_key TEXT, source TEXT, meeting_date TEXT, title TEXT, cancelled INT,"
+                    " location TEXT, doc_count INT); CREATE TABLE processed_files (source_file TEXT, meeting_date TEXT);")
+    c.executemany("INSERT INTO meetings VALUES (?, 'archive', ?, ?, 0, '', 1)",
+                  [("a:2017-03-07", "2017-03-07", "Tuesday, March 7 Continued to Monday, March 13"),
+                   ("p:2024-09-20", "2024-09-20", "Board of Commissioners Meeting (Continued from 9/17/24)")])
+    assert resolve_measure_date(c, D(2017, 3, 13), D(2017, 3, 7)) == (D(2017, 3, 13), None)
+    day, note = resolve_measure_date(c, D(2017, 3, 14), D(2017, 3, 7))
+    assert day == D(2017, 3, 7) and "not a known meeting date" in note
+    day, note = resolve_measure_date(c, D(2024, 9, 27), D(2024, 9, 20))     # 'Continued from' names an earlier day
+    assert day == D(2024, 9, 20) and note
+
+
 def test_title_names_a_later_day():
     assert title_session_date("Minutes - 9/20 M", D(2018, 9, 18)) == D(2018, 9, 20)
     assert title_session_date("BOC Minutes - 12-2-25", D(2025, 12, 2)) == D(2025, 12, 2)
@@ -144,6 +208,39 @@ def test_roll_call_across_a_page_header_and_continued_sitting_dates():
     assert by_day[D(2012, 1, 17)] == {"SCARPELLI", "PETRACCO", "EVANS", "TUCCI", "COCCHIOLA"}
     assert by_day[D(2012, 1, 20)] == {"SCARPELLI", "PETRACCO", "EVANS", "TUCCI", "COCCHIOLA"}
     assert not [e for e in led.exceptions if e.reason == "not_recorded"]
+
+
+def test_a_continued_sitting_matches_the_meetings_packet_less_what_was_voted_on_already():
+    """The meeting of March 7, 2017 continued on March 13: Resolution 69-17 (the PBA settlement), moved by its number,
+    is in the packet but not on the agenda (which misprinted it). A resolution voted on at the first sitting is not
+    offered to the second one again by its text."""
+    from boc_votes import AgendaItem, MeasureTexts
+    roll = ("MADAM CLERK: Commissioner Rogers?\nCOMMISSIONER ROGERS: Aye.\nMADAM CLERK: Commissioner Tucci?\n"
+            "COMMISSIONER TUCCI: Aye.\nMADAM CLERK: Commissioner Evans?\nCOMMISSIONER EVANS: Aye.\n"
+            "MADAM CLERK: Commissioner Petracco?\nCOMMISSIONER PETRACCO: Aye.\nMADAM CLERK: Mayor Scarpelli?\n"
+            "MAYOR SCARPELLI: Aye.\n")
+    attendance = roll.replace("Aye.", "Here.")
+    refund = ("the tax collector is hereby authorized to refund the overpayment of water charges in the amount of "
+              "thirty three dollars and ninety nine cents for the property at one hundred six brookdale avenue")
+    pages = [P(4, "NUTLEY BOARD OF COMMISSIONERS 3-7-2017\n" + attendance),
+             P(5, "NUTLEY BOARD OF COMMISSIONERS 3-7-2017\nCOMMISSIONER EVANS: Resolution 67-17. Be it resolved that "
+                  + refund + ". I move the resolution.\nCOMMISSIONER TUCCI: Second.\n" + roll),
+             P(9, "NUTLEY BOARD OF COMMISSIONERS 3-13-2017\n" + attendance),
+             P(10, "NUTLEY BOARD OF COMMISSIONERS 3-13-2017\nCOMMISSIONER PETRACCO: I would like to move resolution "
+                   "69-17, our settlement agreement with the PBA Local 33. I move the resolution.\nCOMMISSIONER "
+                   "TUCCI: Second.\n" + roll),
+             P(11, "NUTLEY BOARD OF COMMISSIONERS 3-13-2017\nCOMMISSIONER EVANS: Be it resolved that " + refund +
+                   ". I move it again.\nCOMMISSIONER TUCCI: Second.\n" + roll)]
+    agenda = [AgendaItem("RES 67-17", "resolution", "EVANS", "Water Charge Adjustment", 2),     # (no words of the text)
+              AgendaItem("RES 70-17", "resolution", "PETRACCO", "Settlement Agreement between the Township of Nutley and "
+                                                               "PBA Local 33", 2)]
+    texts = MeasureTexts({"RES 67-17": refund, "RES 69-17": "SETTLEMENT AGREEMENT BETWEEN THE TOWNSHIP OF NUTLEY AND "
+                          "PBA LOCAL 33 AND PBA LOCAL 33 (SUPERIORS) concerning the unfair practice charge"})
+    led = build_transcript_votes("m.pdf", pages, D(2017, 3, 7), agenda, measure_texts=texts)
+    got = {(v.meeting_date, v.page_number, v.measure_id) for v in led.votes if v.commissioner == "EVANS"}
+    assert (D(2017, 3, 7), 5, "RES 67-17") in got and (D(2017, 3, 13), 10, "RES 69-17") in got
+    assert not [m for d, pg, m in got if d == D(2017, 3, 13) and pg == 11 and m == "RES 67-17"]
+    assert texts.without({"RES 67-17"}).shingles.keys() == {"RES 69-17"}
 
 
 # --- typed minutes ----------------------------------------------------------------------------
@@ -493,6 +590,38 @@ def test_two_closed_sessions_pair_with_their_certified_resolutions():
     # one roll call whose votes agree with neither resolution: kept, not forced onto one
     store_transcript(conn, "m.pdf", D(2018, 2, 6), TranscriptLedger(call(23, nay="EVANS"), [], set(members)))
     assert conn.execute("SELECT COUNT(*), MIN(measure_id) FROM votes WHERE source_file = 'm.pdf'").fetchone() == (3, "EXEC SESSION")
+
+
+def test_a_member_the_transcript_missed_on_a_closed_session_vote_is_no_gap_when_the_signed_form_records_them():
+    """2020-01-02: two closed sessions on signed forms (Resolutions 5-20, 6-20). The transcript caught only Evans
+    and Petracco answering on going into executive session; the form records Tucci and Scarpelli too, so the
+    transcript's silence about them is not a 'no answer recorded' gap."""
+    from boc_db import SCHEMA
+    from boc_models import VoteRecord, VoteValue
+    from boc_ordinances import SCHEMA as ORD_SCHEMA
+    from boc_votes import Exception_, TranscriptLedger, store_transcript
+    conn = sqlite3.connect(":memory:")
+    conn.executescript(SCHEMA + ORD_SCHEMA)
+    members = ("TUCCI", "EVANS", "PETRACCO", "SCARPELLI")
+    for mid in ("RES 5-20", "RES 6-20"):
+        for who in members:
+            conn.execute("INSERT INTO votes (source_file, page_number, meeting_date, measure_id, measure_summary, "
+                         "commissioner, vote, action, roll_call_seq, measure_match, vote_basis) VALUES "
+                         "('r.pdf', 3, '2020-01-02', ?, 'move into closed executive session', ?, 'AYE', 'adoption', 0, "
+                         "'certified_record', 'certified_grid')", (mid, who))
+    heard = [VoteRecord(source_file="m.pdf", page_number=10, meeting_date=D(2020, 1, 2), measure_id="EXEC SESSION",
+                        measure_summary="", commissioner=who, vote=VoteValue.AYE, action="approval", roll_call_seq=2,
+                        measure_match="procedural") for who in ("EVANS", "PETRACCO")]
+    gaps = [Exception_(10, "EXEC SESSION", who, "Member present at roll call but no response captured for this vote",
+                       "not_recorded", roll_call_seq=2) for who in ("TUCCI", "SCARPELLI")]
+    store_transcript(conn, "m.pdf", D(2020, 1, 2), TranscriptLedger(heard, gaps, set(members)))
+    assert conn.execute("SELECT COUNT(*) FROM votes WHERE source_file = 'm.pdf'").fetchone()[0] == 0
+    assert conn.execute("SELECT COUNT(*) FROM vote_exceptions").fetchone()[0] == 0
+    # a roll call that no signed form covers keeps its gaps
+    store_transcript(conn, "m.pdf", D(2020, 1, 2), TranscriptLedger(heard, [Exception_(
+        10, "EXEC SESSION", "TUCCI", "Member present at roll call but no response captured for this vote",
+        "not_recorded", roll_call_seq=7)], set(members)))
+    assert conn.execute("SELECT measure_id, commissioner FROM vote_exceptions").fetchall() == [("EXEC SESSION", "TUCCI")]
 
 
 def _vote_form(left_border: bool, tilt: int = 0):

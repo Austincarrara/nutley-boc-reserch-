@@ -101,3 +101,118 @@ def test_forms_bound_into_minutes_are_read_from_heading_to_vote_grid() -> None:
     assert sorted(forms) == ["RES 16-15", "RES 20-15"]                  # not the 99-15 said in the transcript
     assert "youth soccer" in forms["RES 16-15"] and "February 11, 2015" in forms["RES 16-15"]   # its 2nd page
     assert "RENT CONTROL" not in forms["RES 16-15"]                     # the ordinance page after its grid
+
+
+# ---- a resolution's own text read at one roll call outranks its agenda description's words at another ----
+
+def _rc(seq: int, window: str):
+    from boc_votes import RollCall
+    return RollCall(seq=seq, entries=[], window=window, window_page=1, page=seq, attendance=False)
+
+
+GREEN_ACRES = ("RES 23-17", "Application of Loan for Green Acres Project/Field Turf for The Soccer Field at Father "
+                            "Glotzback Park Project/ Funding in the amount of $1,000,000.00")
+GREEN_ACRES_TEXT = ("WHEREAS the State of New Jersey Department of Environmental Protection Green Acres Program "
+                    "provides loans and grants to municipal and county governments and nonprofit organizations for "
+                    "assistance in the acquisition and development of lands for outdoor recreation and conservation "
+                    "purposes; the applicant agrees to comply with all applicable federal, state, and local laws, "
+                    "rules, and regulations in its performance of the project; and that this resolution shall take "
+                    "effect immediately")
+HEARING = ("This is the public hearing on the Township's application to the Green Acres program for the field turf "
+           "at the soccer field at Father Glotzback Park. Would anybody like to address the Board of Commissioners on "
+           "this project? Seeing none -- COMMISSIONER TUCCI: I move to close the public hearing. COMMISSIONER "
+           "PETRACCO: Second.")
+
+
+def test_a_reading_carrying_a_resolutions_text_claims_it_from_an_agenda_match_elsewhere() -> None:
+    """2017-01-17: the motion to close the Green Acres hearing (p.11) has the agenda description's words; the
+    resolution itself was read and moved at p.22. The hearing motion is not the resolution."""
+    import datetime as dt
+    from boc_votes import AgendaItem, identify_measures, text_claims
+    agenda = [AgendaItem(GREEN_ACRES[0], "resolution", "TUCCI", GREEN_ACRES[1], 2),
+              AgendaItem("RES 24-17", "resolution", "EVANS", "Enter Into An Agreement With The Borough Of North "
+                                                             "Arlington For Use Of Its Police Pistol Range", 2)]
+    mt = MeasureTexts({"RES 23-17": GREEN_ACRES_TEXT, "RES 24-17": "the borough of north arlington agrees to let "
+                       "the nutley police department use its police pistol range for firearms qualification"})
+    hearing, reading = _rc(9, HEARING), _rc(14, GREEN_ACRES_TEXT + ". I move the resolution. COMMISSIONER ROGERS: "
+                                                                 "Second.")
+    claims = text_claims([hearing, reading], agenda, mt, "17")
+    assert claims == {14: "RES 23-17"}
+    day = dt.date(2017, 1, 17)
+    # without the claim the hearing motion takes the resolution by its description's words (the old behaviour)
+    assert identify_measures(hearing, agenda, set(), day, measure_texts=mt)[0].measure_id == "RES 23-17"
+    got = identify_measures(hearing, agenda, set(), day, measure_texts=mt, text_elsewhere=frozenset({"RES 23-17"}))
+    assert got[0].measure_id == "PUBLIC HEARING"
+    assert identify_measures(reading, agenda, set(), day, measure_texts=mt)[0].measure_id == "RES 23-17"
+
+
+def test_an_amount_read_keeps_the_agenda_match_and_a_textless_rival_voids_a_claim() -> None:
+    """2011-03-01: the emergency appropriations reading names '$80,750 dollars', the agenda's '$80,750.00': it is
+    Resolution 54-11 whatever another reading's text says. And that other reading (the water utility's $10,000,
+    Resolution 55-11, whose text the packet lacks) claims nothing: its text match cannot tell 54-11 from 55-11."""
+    import datetime as dt
+    from boc_votes import AgendaItem, identify_measures, text_claims
+    agenda = [AgendaItem("RES 54-11", "resolution", "EVANS", "Emergency Temporary Appropriations/2011 Budget/"
+                                                             "$80,750.00", 3),
+              AgendaItem("RES 55-11", "resolution", "EVANS", "Emergency Temporary Appropriations/2011 Water "
+                                                             "Utility Budget/$10,000.00", 3)]
+    boiler = ("WHEREAS 40A:4-20 provides that where contracts, commitments or payments are to be made prior to the "
+              "final adoption of the 2011 budget, emergency appropriations may be lawfully made for the purpose of "
+              "meeting the demands; and such appropriations will be provided for in the 2011 budget as follows")
+    mt = MeasureTexts({"RES 54-11": boiler + " Parks and Public Property, Utilities, Fuel and Oil", "RES 55-11": ""})
+    general = _rc(15, "Department of Parks and Public Property, Utilities, Fuel and Oil: $15,750 dollars, for a total "
+                      "of $80,750 dollars, emergency appropriations for the 2011 budget. So moved. UNIDENTIFIED "
+                      "COMMISSIONER: Second.")
+    water = _rc(16, boiler.replace("2011 budget as follows", "2011 water utility budget as follows") + ". Water -- "
+                    "purchase of water meters: $10,000 dollars. So moved. UNIDENTIFIED COMMISSIONER: Second.")
+    assert mt.match(water.window, set())[0] == "RES 54-11"       # the text alone points at the wrong resolution
+    assert text_claims([general, water], agenda, mt, "11") == {}
+    day = dt.date(2011, 3, 1)
+    got = identify_measures(general, agenda, set(), day, measure_texts=mt, text_elsewhere=frozenset({"RES 54-11"}))
+    assert got[0].measure_id == "RES 54-11"
+    # without the amount read, a claim elsewhere would have taken it
+    vague = _rc(15, general.window.replace("$80,750 dollars", "the total"))
+    got = identify_measures(vague, agenda, set(), day, measure_texts=mt, text_elsewhere=frozenset({"RES 54-11"}))
+    assert got[0].measure_id != "RES 54-11"
+
+
+def test_a_number_read_out_that_the_agenda_misprints_is_taken_from_the_packet() -> None:
+    """2017-03-13 p.8: 'I would like to move resolution 69-17, our settlement agreement between the Township of Nutley
+    and the PBA Local 33 ...'. The agenda printed the settlement as 70-17 (twice); the packet's signed form is No.
+    69-17. A number in neither the agenda nor the packet is not taken."""
+    import datetime as dt
+    from boc_votes import AgendaItem, identify_measures
+    desc = "Settlement Agreement between the Township of Nutley and PBA Local 33 and PBA Local 33 (Superiors)"
+    agenda = [AgendaItem("RES 70-17", "resolution", "PETRACCO", desc, 2), AgendaItem("RES 70-17", "resolution",
+                                                                                     "PETRACCO", desc, 2)]
+    packet = MeasureTexts({"RES 69-17": "SETTLEMENT AGREEMENT BETWEEN THE TOWNSHIP OF NUTLEY AND PBA LOCAL 33 AND PBA "
+                                        "LOCAL 33 (SUPERIORS) WHEREAS, the PBA Local 33 and the SOA filed an Unfair "
+                                        "Practice Charge with the Public Employment Relations Commission"})
+    rc = _rc(4, "So with that being said, I would like to move resolution 69-17, our settlement agreement between the "
+                "Township of Nutley and the PBA Local 33 and the PBA Local 33 (Superior Officers) (indiscernible). I move "
+                "the resolution.\nCOMMISSIONER TUCCI: Second.")
+    day = dt.date(2017, 3, 13)
+    assert identify_measures(rc, agenda, set(), day, measure_texts=packet)[0].measure_id == "RES 69-17"
+    assert identify_measures(rc, agenda, set(), day, measure_texts=MeasureTexts({}))[0].measure_id != "RES 69-17"
+    # named for later, then a motion to continue the meeting (2017-03-07 p.51): not the resolution
+    later = _rc(22, "we will be continuing this meeting to March 13th at 7 o'clock in the commission chambers, at which "
+                    "time Ordinance No. 3352 and Resolution No. 69-17 will be considered at that time. MAYOR SCARPELLI: "
+                    "So could I have a motion to continue the meeting to March 13th at 7:00 p.m.?\nCOMMISSIONER ROGERS: "
+                    "Make a motion.\nCOMMISSIONER PETRACCO: Second.")
+    assert identify_measures(later, agenda, set(), dt.date(2017, 3, 7), measure_texts=packet)[0].measure_id != "RES 69-17"
+
+
+def test_a_number_said_in_error_does_not_outrank_the_text_read() -> None:
+    """2025-12-02 p.44: 'tonight we will move forward on Resolution Number 345-25, which I'll read', then the Northwest
+    Essex Community Healthcare Network agreement was read: its signed form is No. 349-25."""
+    import datetime as dt
+    from boc_votes import AgendaItem, identify_measures
+    agenda = [AgendaItem("ORD 3600", "ordinance_intro", "", "an ordinance", 1)]     # the agenda lists no resolutions
+    nwe = ("RESOLUTION FOR AN AGREEMENT MADE BETWEEN NORTHWEST ESSEX COMMUNITY HEALTHCARE NETWORK, A NON-PROFIT "
+           "CORPORATION (HEREINAFTER REFERRED TO AS THE AGENCY) AND THE TOWNSHIP OF NUTLEY for the provision of public "
+           "health nursing services to the residents of the municipality during the calendar year")
+    packet = MeasureTexts({"RES 349-25": nwe, "RES 345-25": "pursuant to N.J.S.A. 40:67-23.2 the township shall "
+                                                            "reimburse qualified private communities for snow removal"})
+    rc = _rc(28, "We're going to table Resolution Number 346-25 to the next meeting. And tonight we will move forward on "
+                 "Resolution Number 345-25, which I'll read, is a -- " + nwe + ". So move.\nCOMMISSIONER TUCCI: Second.")
+    assert identify_measures(rc, agenda, set(), dt.date(2025, 12, 2), measure_texts=packet)[0].measure_id == "RES 349-25"

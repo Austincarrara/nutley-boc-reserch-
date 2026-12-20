@@ -37,7 +37,8 @@ from boc_pdf import clean_page_text, extract_pages, is_transcript, sha256_file, 
 from boc_rag import build_chunks, index_chunks
 from boc_ordinances import parse_ordinance_headers, store_ordinance_headers
 from boc_payments import BillList, parse_bill_list, store_bill_list
-from boc_votes import (AgendaItem, CertifiedResult, MeasureTexts, shingle_hashes, build_transcript_votes, build_typed_minutes_votes,
+from boc_votes import (GRID_TRIGGER, AgendaItem, CertifiedResult, MeasureTexts, form_number, shingle_hashes,
+                       build_transcript_votes, build_typed_minutes_votes,
                        certified_attachment_start, known_measure_ids, merge_typed_sections,
                        resolve_grid_columns, title_session_date, typed_sections,
                        load_agenda, ordinance_adopted_date, page_measures,
@@ -314,11 +315,49 @@ def plausible_ordinances(conn: sqlite3.Connection, meeting_date: dt.date) -> Cal
     return ok
 
 
+def ordinance_file_items(conn: sqlite3.Connection, first: dt.date, last: dt.date) -> dict[str, list[AgendaItem]]:
+    """The ordinances whose own files name a meeting day from `first` to `last`, keyed by ISO date: introduced that
+    day, or up for public hearing and adoption that day (an adoption copy's hearing or adoption date, or the hearing
+    an introduction copy schedules). Each is an ordinance item of that day's list, its description the file's
+    title: 'ordinance_intro', 'ordinance_adopt', or 'ordinance' when the files name the day for both (Ordinance
+    3577's adoption copies name 2025-03-18 as its adoption and as its re-introduction).
+
+    Agendas parsed from the packets miss ordinances (the 2016-04-19 agenda lists none; on 2018-12-04 it has
+    Ordinances 3401-3403 but not 3407-3412, introduced that night), so an ordinance moved by its title alone would
+    otherwise go unidentified. Like an agenda line, a file's date is the plan for that meeting, not proof of a vote."""
+    if not conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'ordinance_headers'").fetchone():
+        return {}                  # no ordinance file ingested yet
+    lo, hi = first.isoformat(), last.isoformat()
+    kinds: dict[tuple[str, str], set[str]] = {}
+    about: dict[str, tuple[str, str, int]] = {}
+    for no, kind, by, intro, hearing, adopted, title, page in conn.execute(
+            "SELECT ord_no, file_kind, COALESCE(introduced_by, ''), introduced_on, public_hearing, adopted_on, title, "
+            "page_number FROM ordinance_headers ORDER BY file_kind = 'adopt', source_file"):
+        if not no.isdigit():
+            continue
+        if title:
+            about[no] = (title, by, page)
+        if intro and lo <= intro <= hi:
+            kinds.setdefault((intro, no), set()).add("ordinance_intro")
+        for day in {hearing, adopted} - {None, ""}:
+            if lo <= day <= hi:
+                kinds.setdefault((day, no), set()).add("ordinance_adopt")
+    out: dict[str, list[AgendaItem]] = {}
+    for (day, no), types in sorted(kinds.items()):
+        if no in about:
+            title, by, page = about[no]
+            out.setdefault(day, []).append(
+                AgendaItem(f"ORD {no}", types.pop() if len(types) == 1 else "ordinance", by, title, page))
+    return out
+
+
 def rebuild_minutes_votes(conn: sqlite3.Connection, meeting_date: dt.date) -> int:
     """Recompute minutes-derived votes for a date (after its agenda or certified records arrive):
     court-reporter transcripts (spoken responses) and typed minutes (the clerk's summaries)."""
     agenda = load_agenda(conn, meeting_date)
     texts = measure_texts(conn, meeting_date, agenda)
+    # the ordinances whose own files name this day or a day the meeting continued to (within 60 days)
+    ord_files = ordinance_file_items(conn, meeting_date, meeting_date + dt.timedelta(days=60))
     # resolutions a certified form or the typed minutes record as adopted at an earlier meeting: a later reading
     # that names one is referring to it
     adopted_before = frozenset(r[0] for r in conn.execute(
@@ -341,7 +380,8 @@ def rebuild_minutes_votes(conn: sqlite3.Connection, meeting_date: dt.date) -> in
                 (meeting_date.isoformat(), src)).fetchone()[0] > 0
             ledger = build_transcript_votes(src, pages, meeting_date, [] if reorg else agenda, title,
                                             None if reorg else texts, adopted_before,
-                                            plausible_ordinances(conn, meeting_date))
+                                            plausible_ordinances(conn, meeting_date),
+                                            ordinance_files=None if reorg else ord_files)
             # the clerk's typed minutes bound into the same file (workshop session, continued meeting)
             for k, sec in enumerate(typed_sections(pages), start=1):
                 typed = build_typed_minutes_votes(src, sec, title_session_date(title, meeting_date), agenda)
@@ -621,7 +661,10 @@ def redate_certified_ordinances(conn: sqlite3.Connection) -> int:
 
 _FORM_HEADER_DATE = re.compile(r"(?is)Introduced\s+by.{0,120}?Date\s*[:;]?\s*(January|February|March|April|May|June|"
                                r"July|August|September|October|November|December)\s+(\d{1,2})\s*,?\s*(\d{4})")
-_FORM_CONTINUED = re.compile(r"(?i)\b(?:continued|adjourned|reconvened)\s*meeting|\bcontinuation\s+of\b")
+# also 'Continued from March 7, 2017 Meeting' (RES 69-17) and the two-column header 'Date: March 13, 2017 Continued /
+# Commissioner Alphonse Petracco Meeting of March 7, 2017' (RES 72-17)
+_FORM_CONTINUED = re.compile(r"(?is)\b(?:continued|adjourned|reconvened)\s*meeting|\bcontinuation\s+of\b"
+                             r"|\bcontinued\s+from\b|\bcontinued\b.{0,60}?\bmeeting\s+of\b")
 _FORM_SITTING_DATE = re.compile(r"(?i)(?:\bDa[tl]e\W{0,3}|\bmeeting\s+held\W{0,3})(January|February|March|April|May|June|"
                                 r"July|August|September|October|November|December)\s+(\d{1,2})(?:st|nd|rd|th)?\b")
 
@@ -645,6 +688,29 @@ def continued_sitting_date(text: str, packet: dt.date) -> dt.date | None:
             if 0 < (d - packet).days <= 60:
                 later.add(d)
     return later.pop() if len(later) == 1 else None
+
+
+def _signed_form_text(conn: sqlite3.Connection, src: str, page: int, mid: str) -> str | None:
+    """A signed form's text from its first page to the page with its Record of Vote. A long resolution's header
+    ('Date: March 13, 2017 / Continued from March 7, 2017 Meeting ... No. 69-17', the PBA settlement) is on an
+    earlier page than its vote grid (the 2017-03-07 packet, pp.1-2)."""
+    def page_text(n: int) -> str | None:
+        row = conn.execute("SELECT text FROM pages WHERE source_file = ? AND page_number = ?", (src, n)).fetchone()
+        return row[0] if row else None
+
+    head = re.compile(r"(?i)Introduced\s+by|Seconded\s+by")
+    text = page_text(page)
+    if text is None or head.search(text[:900]):
+        return text
+    parts = [text]
+    for n in range(page - 1, max(0, page - 4), -1):
+        t = page_text(n)
+        if t is None or GRID_TRIGGER.search(t):     # another form's vote grid: this form starts after it
+            break
+        if head.search(t[:900]):
+            return "\n".join([t] + parts) if form_number(t, {mid.rsplit("-", 1)[-1]})[0] == mid else text
+        parts.insert(0, t)
+    return text
 
 
 def redate_certified_resolutions(conn: sqlite3.Connection) -> set[str]:
@@ -672,7 +738,8 @@ def redate_certified_resolutions(conn: sqlite3.Connection) -> set[str]:
         "JOIN processed_files f USING (source_file) WHERE v.vote_basis = 'certified_grid' "
         "AND v.measure_id LIKE 'RES %-%' AND f.meeting_date IS NOT NULL AND v.meeting_date IS NOT NULL").fetchall()
     for src, page, stored, mid, packet in rows:
-        text = conn.execute("SELECT text FROM pages WHERE source_file = ? AND page_number = ?", (src, page)).fetchone()
+        form = _signed_form_text(conn, src, page, mid)
+        text = (form,) if form is not None else None
         m = _FORM_HEADER_DATE.search(text[0][:600]) if text else None
         header = None
         if m:
