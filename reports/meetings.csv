@@ -77,18 +77,18 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2010-12-07,"Tuesday, December 7",False,True,True,False,False,140,False,agenda; minutes
 2010-12-21,"Tuesday, December 21",False,True,True,False,False,103,False,agenda; minutes
 2010-12-30,"Friday, December 30",False,True,True,False,False,75,False,agenda; minutes
-2011-01-04,"Tuesday, January 4",False,True,True,False,False,64,False,agenda; minutes
+2011-01-04,"Tuesday, January 4",False,True,True,False,False,60,False,agenda; minutes
 2011-01-18,"Tuesday, January 18",False,True,True,False,False,65,False,agenda; minutes
 2011-02-01,"Tuesday, February 1",False,True,True,False,False,82,False,agenda; minutes
 2011-02-15,"Tuesday, February 15",False,True,True,False,False,107,False,agenda; minutes
-2011-03-01,"Tuesday, March 1",False,True,True,False,False,115,False,agenda; minutes
+2011-03-01,"Tuesday, March 1",False,True,True,False,False,105,False,agenda; minutes
 2011-03-15,"Tuesday, March 15",False,True,True,False,False,130,False,agenda; minutes
 2011-04-07,"Thursday, April 7",False,True,True,False,False,155,False,agenda; minutes
 2011-04-19,"Tuesday, April 19",False,True,True,False,False,70,False,agenda; minutes
 2011-05-03,"Tuesday, May 3",False,True,True,False,False,100,False,agenda; minutes
 2011-05-17,"Tuesday, May 17",False,True,True,False,False,89,False,agenda; minutes
 2011-06-07,"Tuesday, June 7",False,True,True,False,False,128,False,agenda; minutes
-2011-06-21,"Tuesday, June 21",False,True,True,False,False,90,False,agenda; minutes
+2011-06-21,"Tuesday, June 21",False,True,True,False,False,80,False,agenda; minutes
 2011-07-05,"Tuesday, July 5",False,True,True,False,False,105,False,agenda; minutes
 2011-07-19,"Tuesday, July 19",False,True,True,False,False,40,False,agenda; minutes
 2011-08-02,"Tuesday, August 2",False,True,True,False,False,45,False,agenda; minutes
@@ -100,13 +100,13 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2011-11-01,"Thursday, November 1",False,True,True,False,False,100,False,agenda; minutes
 2011-11-15,"Tuesday, November 15",False,True,True,False,False,90,False,agenda; minutes
 2011-12-05,"Tuesday, December 5 - BOE Shared Services",False,True,False,False,False,0,False,minutes
-2011-12-06,"Tuesday, December 6",False,True,True,False,False,133,False,agenda; minutes
+2011-12-06,"Tuesday, December 6",False,True,True,False,False,128,False,agenda; minutes
 2011-12-20,"Tuesday, December 20",False,True,True,False,False,127,False,agenda; minutes
 2011-12-30,"Friday, December 30",False,True,True,False,False,50,False,agenda; minutes
 2012-01-03,"Tuesday, January 3",False,True,True,False,False,45,False,agenda; minutes
-2012-01-17,"Tuesday, January 17",False,True,True,False,False,120,False,agenda; minutes
+2012-01-17,"Tuesday, January 17",False,True,True,False,False,115,False,agenda; minutes
 2012-02-07,"Tuesday, February 7",False,True,True,False,False,174,False,agenda; minutes
-2012-02-21,"Tuesday, February 21",False,True,True,False,False,42,False,agenda; minutes
+2012-02-21,"Tuesday, February 21",False,True,True,False,False,39,False,agenda; minutes
 2012-03-06,"Tuesday, March 6",False,True,True,False,False,65,False,agenda; minutes
 2012-03-20,"Tuesday, March 20",False,True,True,False,False,63,False,agenda; minutes
 2012-03-29,"Thursday, March 29 - Budget Workshop",False,True,True,False,False,4,False,agenda; minutes
@@ -114,14 +114,14 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2012-04-17,"Tuesday, April 17",False,True,True,False,False,72,False,agenda; minutes
 2012-05-01,"Tuesday, May 1",False,True,True,False,False,100,False,agenda; minutes
 2012-05-15,"Tuesday, May 15",False,True,True,False,False,293,False,agenda; minutes
-2012-06-05,"Tuesday, June 5",False,True,True,False,False,124,False,agenda; minutes
+2012-06-05,"Tuesday, June 5",False,True,True,False,False,119,False,agenda; minutes
 2012-06-19,"Tuesday, June 19",False,True,True,False,False,120,False,agenda; minutes
 2012-06-26,"Tuesday, June 26 - Emergency",False,True,False,False,False,5,False,minutes
 2012-07-03,"Tuesday, July 3",False,True,True,False,False,67,False,agenda; minutes
 2012-07-17,"Tuesday, July 17",False,True,True,False,False,80,False,agenda; minutes
 2012-08-07,"Tuesday, August 7",False,True,True,False,False,115,False,agenda; minutes
 2012-08-21,"Tuesday, August 21",False,True,True,False,False,77,False,agenda; minutes
-2012-09-04,"Tuesday, September 4",False,True,True,False,False,112,False,agenda; minutes
+2012-09-04,"Tuesday, September 4",False,True,True,False,False,107,False,agenda; minutes
 2012-09-18,"Tuesday, September 18",False,True,True,False,False,125,False,agenda; minutes
 2012-10-02,"Tuesday, October 2",False,True,True,False,False,127,False,agenda; minutes
 2012-10-16,"Tuesday, October 16",False,True,True,False,False,62,False,agenda; minutes
@@ -131,18 +131,18 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2012-11-08,"Thursday, November 8",False,True,True,False,False,125,False,agenda; minutes
 2012-11-20,"Tuesday, November 20",False,True,True,False,False,51,False,agenda; minutes
 2012-12-04,"Tuesday, December 4",False,True,True,False,False,120,False,agenda; minutes
-2012-12-18,"Tuesday, December 18",False,True,True,False,False,127,False,agenda; minutes
+2012-12-18,"Tuesday, December 18",False,True,True,False,False,123,False,agenda; minutes
 2012-12-31,"Tuesday, December 31",False,True,True,False,False,29,False,agenda; minutes
 2013-01-03,"Tuesday, January 3",False,True,True,False,False,61,False,agenda; minutes
 2013-01-15,"Tuesday, January 15",False,True,True,False,False,114,False,agenda; minutes
-2013-02-05,"Tuesday, February 5",False,True,True,False,False,160,False,agenda; minutes
-2013-02-19,"Tuesday, February 19",False,True,True,False,False,114,False,agenda; minutes
-2013-03-05,"Tuesday, March 5",False,True,True,False,False,95,False,agenda; minutes
+2013-02-05,"Tuesday, February 5",False,True,True,False,False,150,False,agenda; minutes
+2013-02-19,"Tuesday, February 19",False,True,True,False,False,110,False,agenda; minutes
+2013-03-05,"Tuesday, March 5",False,True,True,False,False,90,False,agenda; minutes
 2013-03-19,"Tuesday, March 19",False,True,True,False,False,114,False,agenda; minutes
 2013-04-02,Tuesday April 2,False,True,True,False,False,65,False,agenda; minutes
 2013-04-25,"Thursday, April 25",False,True,True,False,False,129,False,agenda; minutes
 2013-05-07,"Tuesday, May 7",False,True,True,False,False,65,False,agenda; minutes
-2013-05-16,"Thursday, May 16",False,True,True,False,False,104,False,agenda; minutes
+2013-05-16,"Thursday, May 16",False,True,True,False,False,89,False,agenda; minutes
 2013-06-04,"Tuesday, June 4",False,True,True,False,False,85,False,agenda; minutes
 2013-06-18,"Tuesday, June 18",False,True,True,False,False,157,False,agenda; minutes
 2013-07-02,"Tuesday, July 2",False,True,True,False,False,94,False,agenda; minutes
@@ -159,60 +159,60 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2013-12-17,"Tuesday, December 17",False,True,True,False,False,122,False,agenda; minutes
 2013-12-31,"Tuesday, December 31 - CANCELLED",True,False,True,False,False,0,False,agenda
 2014-01-07,"Tuesday, January 7",False,True,True,False,False,40,False,agenda; minutes
-2014-01-24,"Tuesday, January 24",False,True,True,False,False,158,False,agenda; minutes
-2014-02-04,"Tuesday, February 4",False,True,True,False,False,95,False,agenda; minutes
+2014-01-24,"Tuesday, January 24",False,True,True,False,False,149,False,agenda; minutes
+2014-02-04,"Tuesday, February 4",False,True,True,False,False,90,False,agenda; minutes
 2014-02-18,"Tuesday, February 18",False,True,True,False,False,68,False,agenda; minutes
 2014-03-04,"Tuesday, March 4",False,True,True,False,False,115,False,agenda; minutes
 2014-03-14,"Friday, March 14 - Budget Workshop",False,True,True,False,False,5,False,agenda; minutes
 2014-03-18,"Tuesday, March 18",False,True,True,False,False,85,False,agenda; minutes
 2014-04-01,Tuesday April 1,False,True,True,False,False,83,False,agenda; minutes
 2014-04-15,"Tuesday, April 15",False,True,True,False,False,54,False,agenda; minutes
-2014-05-06,"Tuesday, May 6",False,True,True,False,False,163,False,agenda; minutes
-2014-05-20,"Tuesday, May 20",False,True,True,False,False,97,False,agenda; minutes
-2014-06-10,"Tuesday, June 10",False,True,True,False,False,114,False,agenda; minutes
-2014-06-17,"Tuesday, June 17",False,True,True,False,False,102,False,agenda; minutes
+2014-05-06,"Tuesday, May 6",False,True,True,False,False,148,False,agenda; minutes
+2014-05-20,"Tuesday, May 20",False,True,True,False,False,94,False,agenda; minutes
+2014-06-10,"Tuesday, June 10",False,True,True,False,False,109,False,agenda; minutes
+2014-06-17,"Tuesday, June 17",False,True,True,False,False,94,False,agenda; minutes
 2014-07-01,"Tuesday, July 1",False,True,True,False,False,102,False,agenda; minutes
-2014-07-15,"Tuesday, July 15",False,True,True,False,False,108,False,agenda; minutes
-2014-08-05,"Tuesday, August 5",False,True,True,False,False,143,False,agenda; minutes
+2014-07-15,"Tuesday, July 15",False,True,True,False,False,103,False,agenda; minutes
+2014-08-05,"Tuesday, August 5",False,True,True,False,False,138,False,agenda; minutes
 2014-08-19,"Tuesday, August 19",False,True,True,False,False,54,False,agenda; minutes
 2014-09-02,"Tuesday, September 2",False,True,True,False,False,91,False,agenda; minutes
 2014-09-16,"Tuesday, September 16",False,True,True,False,False,100,False,agenda; minutes
 2014-10-07,"Tuesday, October 7",False,True,True,False,False,176,False,agenda; minutes
-2014-10-21,"Tuesday, October 21",False,True,True,False,False,140,True,agenda; minutes
-2014-11-06,"Thursday, November 6",False,True,True,False,False,89,True,agenda; minutes
-2014-11-25,"Tuesday, November 25",False,True,True,False,False,159,False,agenda; minutes
-2014-12-02,"Tuesday, December 2",False,True,True,False,False,145,True,agenda; minutes
-2014-12-16,"Tuesday, December 16",False,True,True,False,False,214,True,agenda; minutes
-2014-12-31,"Wednesday, December 31",False,True,True,False,False,50,False,agenda; minutes
-2015-01-06,"Tuesday, January 6",False,True,True,False,False,59,True,agenda; minutes
-2015-01-20,"Tuesday, January 20",False,True,True,False,False,237,True,agenda; minutes
-2015-02-03,"Tuesday, February 3",False,True,True,False,False,177,True,agenda; minutes
-2015-02-17,"Tuesday, February 17",False,True,True,False,False,168,True,agenda; minutes
-2015-03-03,"Tuesday, March 3",False,True,True,False,False,120,True,agenda; minutes
+2014-10-21,"Tuesday, October 21",False,True,True,False,False,135,True,agenda; minutes
+2014-11-06,"Thursday, November 6",False,True,True,False,False,81,True,agenda; minutes
+2014-11-25,"Tuesday, November 25",False,True,True,False,False,134,False,agenda; minutes
+2014-12-02,"Tuesday, December 2",False,True,True,False,False,115,True,agenda; minutes
+2014-12-16,"Tuesday, December 16",False,True,True,False,False,185,True,agenda; minutes
+2014-12-31,"Wednesday, December 31",False,True,True,False,False,45,False,agenda; minutes
+2015-01-06,"Tuesday, January 6",False,True,True,False,False,54,True,agenda; minutes
+2015-01-20,"Tuesday, January 20",False,True,True,False,False,179,True,agenda; minutes
+2015-02-03,"Tuesday, February 3",False,True,True,False,False,127,True,agenda; minutes
+2015-02-17,"Tuesday, February 17",False,True,True,False,False,144,True,agenda; minutes
+2015-03-03,"Tuesday, March 3",False,True,True,False,False,85,True,agenda; minutes
 2015-03-13,"Friday, March 13 - Budget Workshop",False,False,True,False,False,0,False,agenda
-2015-03-17,"Tuesday, March 17",False,True,True,False,False,109,True,agenda; minutes
-2015-04-07,Tuesday April 7,False,True,True,False,False,198,True,agenda; minutes
-2015-04-21,"Tuesday, April 21",False,True,True,False,False,194,True,agenda; minutes
-2015-05-05,"Tuesday, May 5",False,True,True,False,False,108,True,agenda; minutes
-2015-05-19,"Tuesday, May 19",False,True,True,False,False,189,True,agenda; minutes
+2015-03-17,"Tuesday, March 17",False,True,True,False,False,93,True,agenda; minutes
+2015-04-07,Tuesday April 7,False,True,True,False,False,155,True,agenda; minutes
+2015-04-21,"Tuesday, April 21",False,True,True,False,False,154,True,agenda; minutes
+2015-05-05,"Tuesday, May 5",False,True,True,False,False,95,True,agenda; minutes
+2015-05-19,"Tuesday, May 19",False,True,True,False,False,160,True,agenda; minutes
 2015-06-02,"Tuesday, June 2",False,True,True,False,False,93,True,agenda; minutes
-2015-06-16,"Tuesday, June 16",False,True,True,False,False,214,True,agenda; minutes
-2015-07-07,"Tuesday, July 7",False,True,True,False,False,148,True,agenda; minutes
-2015-07-21,"Tuesday, July 21",False,True,True,False,False,100,True,agenda; minutes
-2015-08-04,"Tuesday, August 4",False,True,True,False,False,125,True,agenda; minutes
-2015-08-18,"Tuesday, August 18",False,True,True,False,False,140,True,agenda; minutes
-2015-09-01,"Tuesday, September 1",False,True,True,False,False,182,True,agenda; minutes
-2015-09-15,"Tuesday, September 15",False,True,True,False,False,179,True,agenda; minutes
+2015-06-16,"Tuesday, June 16",False,True,True,False,False,150,True,agenda; minutes
+2015-07-07,"Tuesday, July 7",False,True,True,False,False,134,True,agenda; minutes
+2015-07-21,"Tuesday, July 21",False,True,True,False,False,79,True,agenda; minutes
+2015-08-04,"Tuesday, August 4",False,True,True,False,False,105,True,agenda; minutes
+2015-08-18,"Tuesday, August 18",False,True,True,False,False,110,True,agenda; minutes
+2015-09-01,"Tuesday, September 1",False,True,True,False,False,134,True,agenda; minutes
+2015-09-15,"Tuesday, September 15",False,True,True,False,False,130,True,agenda; minutes
 2015-09-23,"Wendesday, September 23 - Special Meeting",False,True,True,False,False,25,False,agenda; minutes
-2015-10-06,"Tuesday, October 6",False,True,True,False,False,262,True,agenda; minutes
+2015-10-06,"Tuesday, October 6",False,True,True,False,False,199,True,agenda; minutes
 2015-10-16,"Friday, October 16 - Special Meeting",False,True,True,False,False,13,False,agenda; minutes
-2015-10-20,"Tuesday, October 20",False,True,True,False,False,130,True,agenda; minutes
+2015-10-20,"Tuesday, October 20",False,True,True,False,False,110,True,agenda; minutes
 2015-10-27,"Tuesday, October 27 - Special Meeting",False,True,True,False,False,20,True,agenda; minutes
-2015-11-05,"Thursday, November 5",False,True,True,False,False,133,True,agenda; minutes
+2015-11-05,"Thursday, November 5",False,True,True,False,False,107,True,agenda; minutes
 2015-11-23,"Monday, November 23",False,True,True,False,False,120,True,agenda; minutes
-2015-12-01,"Tuesday, December 1",False,True,True,False,False,180,True,agenda; minutes
-2015-12-15,"Tuesday, December 15",False,True,True,False,False,275,True,agenda; minutes
-2015-12-31,"Thursday, December 31",False,True,True,False,False,94,True,agenda; minutes
+2015-12-01,"Tuesday, December 1",False,True,True,False,False,150,True,agenda; minutes
+2015-12-15,"Tuesday, December 15",False,True,True,False,False,235,True,agenda; minutes
+2015-12-31,"Thursday, December 31",False,True,True,False,False,74,True,agenda; minutes
 2016-01-05,"Board of Commissioners Meeting,Tuesday, January 5",False,True,True,True,True,65,True,agenda; bill_list; minutes; ordinance; resolution
 2016-01-19,"Board of Commissioners Meeting,Tuesday, January 19",False,True,True,True,False,162,True,agenda; bill_list; minutes; proclamation; resolution
 2016-01-22,"Board of Commissioners - Emergency Meeting,Friday, January 22 - Emergency",False,False,True,False,False,0,False,agenda; attachment
@@ -515,5 +515,5 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2026-11-23,Board of Commissioners Special Meeting,False,False,False,False,True,0,False,ordinance
 2026-12-01,Board of Commissioners Meeting,False,False,True,False,True,0,False,agenda; bill_list; ordinance; proclamation; report
 2026-12-03,Board of Commissioners Special Meeting (via Zoom),False,False,False,False,False,0,False,
-2026-12-15,Board of Commissioners Meeting,False,False,False,False,False,0,False,
+2026-12-15,Board of Commissioners Meeting,False,False,True,False,False,0,False,agenda
 2026-12-31,Board of Commissioners Meeting,False,False,False,False,False,0,False,

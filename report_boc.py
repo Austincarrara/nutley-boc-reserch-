@@ -18,6 +18,7 @@ import argparse
 import collections
 import csv
 import datetime as dt
+import difflib
 import re
 import sqlite3
 from collections import Counter, defaultdict
@@ -258,7 +259,8 @@ def members(conn: sqlite3.Connection) -> str:
             f"WHERE commissioner = ? AND vote = 'NAY' AND {where} ORDER BY meeting_date", [key, *args]).fetchall()
         if nays:
             out.append("- Every NAY vote:")
-            out += [f"  - {d} {m}: {cell(label(conn, m, s), 140)} [{b}] ({cite(src, p)})" for d, m, s, b, src, p in nays]
+            out += [f"  - {d} {m}: {cell(label(conn, m, s), 140)} [{b}] ({cite(src, p)}){conflict_note(conn, key, d, m)}"
+                    for d, m, s, b, src, p in nays]
         abst = conn.execute(
             f"SELECT meeting_date, measure_id, measure_summary, vote_basis, source_file, page_number FROM votes "
             f"WHERE commissioner = ? AND vote = 'ABSTAIN' AND {where} ORDER BY meeting_date", [key, *args]).fetchall()
@@ -267,7 +269,7 @@ def members(conn: sqlite3.Connection) -> str:
             for d, m, s, b, src, p in abst:
                 words = abstain_words(conn, key, d, m, src, p, b)
                 out.append(f"  - {d} {m}: {cell(label(conn, m, s), 110)} [{b}] ({cite(src, p)})"
-                           + (f" — {words}" if words else ""))
+                           + (f" — {words}" if words else "") + conflict_note(conn, key, d, m))
         out.append("")
     return "\n".join(out)
 
@@ -400,8 +402,11 @@ _PERSON_SLOTS = (
     re.compile(r"(Plaintiff,?\s+)([A-Z][a-z]+(?:\s+[A-Z]\.)?\s+[A-Z][A-Za-z'-]+)"),
     re.compile(r"((?:agreement|matter)\s+with\s+)([A-Z][a-z]+\s+[A-Z][A-Za-z'-]+)(?=\s*/)"),
     re.compile(r"((?:in the matter(?: of)?|in reference to|pertaining to|regarding|concerning)\s+)"
-               r"([A-Z][a-z]+(?:\s+[A-Z][A-Za-z'-]+)?)(?=\s+vs?\.)"),
-    re.compile(r"(/\s*)([A-Z][a-z]+(?:\s+[A-Z][A-Za-z'-]+)?)(?=\s+vs?\.\s)"),
+               r"([A-Z][a-z]+(?:\s+[A-Z][A-Za-z'-]+)?)(?=\s+vs?\.?\s)"),
+    re.compile(r"(/\s*)([A-Z][a-z]+(?:\s+[A-Z][A-Za-z'-]+)?)(?=\s+vs?\.?\s)"),
+    # 'in the following matter, Malik Saqib vs. ...' (Dec 15, 2026 agenda: 'vs' with no full stop)
+    re.compile(r"((?:[Mm]atter|[Cc]ase|[Aa]ction)(?:\s+of)?,?\s+)([A-Z][a-z]+(?:\s+[A-Z]\.)?\s+[A-Z][A-Za-z'-]+)"
+               r"(?=\s+vs?\.?\s)"),
 )
 
 
@@ -1350,7 +1355,7 @@ def since_section(conn: sqlite3.Connection, since: str, today: str) -> str:
             "ORDER BY meeting_date, document_type, source_file", (since,))]))
     out.append("\n### Agenda items listed for those meetings\n")
     out.append(table(["Meeting date", "Item", "Type", "Agenda text", "Source"], [
-        (r[0], r[1], r[2], cell(r[3], 170), cite(r[4], r[5])) for r in conn.execute(
+        (r[0], r[1], r[2], cell(mask_people(r[3]), 170), cite(r[4], r[5])) for r in conn.execute(
             "SELECT meeting_date, measure_id, item_type, description, source_file, page_number FROM agenda_items "
             "WHERE meeting_date >= ? ORDER BY meeting_date, CAST(substr(measure_id, 5) AS INTEGER)", (since,))]))
     blank = conn.execute("SELECT meeting_date, source_file, COUNT(*) FROM vote_exceptions WHERE reason = 'grid_blank' "
@@ -1540,6 +1545,7 @@ def discrepancies(conn: sqlite3.Connection) -> str:
     out.append("\nA member asking, on the record, to be marked as voting yes (word for word from the transcript):\n")
     out.append(table(["Date", "Words", "The ledger for that member that day", "Source"], recorded_vote_requests(conn)))
     out.append(audit_vs_minutes(conn))
+    out.append(docket_parties(conn))
     return "\n".join(out)
 
 
@@ -1636,6 +1642,118 @@ def audit_vs_minutes(conn: sqlite3.Connection) -> str:
         "one of the year's office-holders, or dates a change to the election rather than the reorganization "
         "meeting. Both are quoted; neither is corrected.\n",
         table(["Year", "Office", "Board's records (from - to)", "Audit schedule says"], rows)])
+
+
+_DOCKET = re.compile(r"\b([A-Z]{3})\s*-?\s*L\s*-?\s*(\d{3,6})\s*-\s*(\d{2})\b")
+_VERSUS = re.compile(r"\s(?:vs?\.?|versus)\s")
+_CAPTION_OPENING = re.compile(r"(?i)\b(?:matter(?:\s+of)?|pertaining\s+to|in\s+reference\s+to|regarding|concerning|"
+                              r"entitled)\b[\s,:]*|/\s*")
+
+
+def caption_party(before: str) -> str | None:
+    """The party named first in the lawsuit caption that ends `before` (the text up to a docket number):
+    'in the following matter, PB Nutclif Master, LLC. v. Township of Nutley Zoning Board, Docket No.' gives
+    'PB Nutclif Master, LLC'. Without the caption's opening words in view (a caption carried over a page header),
+    the capitalised words just before 'v.'."""
+    flat = re.sub(r"\s+", " ", before)
+    cuts = list(_VERSUS.finditer(flat))
+    if not cuts:
+        return None
+    head = flat[:cuts[-1].start()]
+    opens = list(_CAPTION_OPENING.finditer(head))
+    if opens:
+        party = head[opens[-1].end():]
+    else:
+        words = head.split()
+        k = len(words)
+        while k > 0 and len(words) - k < 6 and re.match(r"[A-Z&]", words[k - 1]):
+            k -= 1
+        party = " ".join(words[k:])
+    party = party.strip(" ,.:;")
+    return party if 2 <= len(party) <= 80 else None
+
+
+def _party_labels(parties: list[str]) -> list[str]:
+    """One label per party named in a docket's captions: an organisation keeps its fullest name ('PB Nutclif' and
+    'PB Nutclif Master, LLC' are one), a private individual becomes '[private individual N]', numbered by first
+    appearance, with spellings that differ by a scanning slip ('Saqib' / 'Sagib') counted as one person."""
+    def key(p: str) -> str:
+        return re.sub(r"(?:llc|inc|corp|co|lp|llp|pc)$", "", re.sub(r"[^a-z]", "", p.lower()))
+
+    def is_org(p: str) -> bool:
+        return bool(_ORG_WORDS.search(p) or (re.search(r"\b[A-Z]{2,}\b", p) and re.search(r"[a-z]", p)))
+
+    orgs: list[str] = []      # fullest name of each organisation
+    people: list[str] = []
+    labels = []
+    for p in parties:
+        k = key(p)
+        if is_org(p):
+            for i, o in enumerate(orgs):
+                if key(o).startswith(k) or k.startswith(key(o)):
+                    orgs[i] = max(o, p, key=len)
+                    break
+            else:
+                orgs.append(p)
+            labels.append(("org", k))
+            continue
+        for i, q in enumerate(people, 1):
+            if difflib.SequenceMatcher(None, q, k).ratio() >= 0.8:
+                labels.append(("person", f"[private individual {i}]"))
+                break
+        else:
+            people.append(k)
+            labels.append(("person", f"[private individual {len(people)}]"))
+    out = []
+    for kind, v in labels:
+        if kind == "person":
+            out.append(v)
+        else:
+            out.append(next(o for o in orgs if key(o).startswith(v) or v.startswith(key(o))))
+    return out
+
+
+def docket_parties(conn: sqlite3.Connection) -> str:
+    """Section 8.7: a Superior Court docket number that the Township's records caption with different parties."""
+    found: dict[str, list[tuple[str, str, str, int]]] = defaultdict(list)
+    for src, md, page, text in conn.execute(
+            "SELECT p.source_file, f.meeting_date, p.page_number, p.text FROM pages p JOIN processed_files f USING "
+            "(source_file) WHERE f.document_type IN ('agenda', 'resolution', 'minutes') AND (p.text LIKE '%Docket%' "
+            "OR p.text LIKE '%-L-%' OR p.text LIKE '%-L0%') AND p.source_file NOT IN (SELECT source_file FROM "
+            "document_copies) ORDER BY f.meeting_date, p.source_file, p.page_number"):
+        for m in _DOCKET.finditer(text):
+            party = caption_party(text[max(0, m.start() - 220):m.start()])
+            if party:
+                found[f"{m.group(1)}-L-{int(m.group(2)):06d}-{m.group(3)}"].append((party, md or "", src, page))
+    rows = []
+    for docket, refs_all in sorted(found.items()):
+        parties: dict[str, list[tuple[str, str, int]]] = defaultdict(list)
+        for label, (_, md, src, page) in zip(_party_labels([r[0] for r in refs_all]), refs_all):
+            parties[label].append((md, src, page))
+        if len(parties) < 2:
+            continue
+        for label, refs in sorted(parties.items(), key=lambda kv: min(r[0] for r in kv[1])):
+            dates = sorted({r[0] for r in refs})
+            rows.append((docket, label, f"{dates[0]} to {dates[-1]}" if len(dates) > 1 else dates[0], len(refs),
+                         "; ".join(cite(src, pg) for _, src, pg in refs[:3]) + (" …" if len(refs) > 3 else "")))
+    if not rows:
+        return ""
+    return "\n".join([
+        "\n### 8.7 One court docket number, different parties named\n",
+        "Agendas, resolutions and minutes that cite the same Superior Court docket number but name a different "
+        "first party in its caption. One of the captions is likely a clerical error; the records do not say which. "
+        "Private individuals are numbered, not named (spelling variants of one name count as one person); the "
+        "cited pages have the full text.\n",
+        table(["Docket", "First party named", "Dates", "Pages", "Where (first three)"], rows)])
+
+
+def conflict_note(conn: sqlite3.Connection, member: str, day: str, measure: str) -> str:
+    """' — the records disagree: transcript=AYE certified=NAY (file p.N)' when the transcript and the signed form
+    record this member's vote on this measure differently (RES 46-13, 2013-02-05: the form marks Rogers 'No', the
+    transcript has 'COMMISSIONER ROGERS: Aye.'); the ledger keeps the signed form's mark."""
+    row = conn.execute("SELECT raw_text, source_file, page_number FROM vote_exceptions WHERE reason = 'source_conflict' "
+                       "AND commissioner = ? AND meeting_date = ? AND measure_id = ?", (member, day, measure)).fetchone()
+    return f" — the records disagree: {row[0]} ({cite(row[1], row[2])})" if row else ""
 
 
 def how_to_ask() -> str:

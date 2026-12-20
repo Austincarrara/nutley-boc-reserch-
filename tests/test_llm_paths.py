@@ -245,3 +245,76 @@ def test_a_page_cited_by_a_row_is_shown_with_what_the_row_records(monkeypatch) -
     pages = boc_agent.row_pages([{"sql": "q", "params": [], "error": None, "rows": rows}], have=[])
     header = boc_agent._evidence_block(pages, []).splitlines()[0]
     assert "measure=RES 167-25" in header and "transcript=ABSENT certified=AYE" in header
+
+
+def test_a_draft_must_name_every_measure_a_targeted_query_returned() -> None:
+    """Dec 16 and Dec 19, 2026: the model quoted 'mark me yes on the resolutions I missed' but named neither
+    resolution (RES 167-25, RES 168-25), and its own audit passed the draft."""
+    from boc_models import DraftAnswer
+    sql = boc_agent.must_name("SELECT meeting_date, measure_id AS measure FROM vote_exceptions  WHERE x = 1", "measure")
+    rows = [{"meeting_date": "2025-07-01", "measure": "RES 167-25"}, {"meeting_date": "2025-07-01", "measure": "RES 168-25"}]
+    targeted = {"sql": " ".join(sql.split()), "params": [], "error": None, "rows": rows}  # matched by its words
+    other = {"sql": "SELECT 'RES 999-25' AS measure", "params": [], "error": None,
+             "rows": [{"measure": "RES 999-25"}]}                                         # not registered: ignored
+    draft = DraftAnswer(answer="He asked the clerk to mark him yes on the resolutions he missed.")
+    assert boc_agent.uncovered(draft, [targeted, other]) == ["RES 167-25 (2025-07-01)", "RES 168-25 (2025-07-01)"]
+    named = DraftAnswer(answer="Resolution 167-25 and RES 168\u201125 (July 1, 2025).")      # a typographic hyphen
+    assert boc_agent.uncovered(named, [targeted]) == []
+    in_claim = DraftAnswer(answer="Yes.", claims=[Claim(statement="RES 167-25, RES 168-25", sql_evidence="SELECT 1")])
+    assert boc_agent.uncovered(in_claim, [targeted]) == []
+    near = DraftAnswer(answer="Resolutions 1167-25 and 167-251; also 168-25.")
+    assert boc_agent.uncovered(near, [targeted]) == ["RES 167-25 (2025-07-01)"]
+
+
+def test_the_page_before_a_roll_call_is_shown_when_the_measure_is_moved_there(monkeypatch) -> None:
+    pages = {126: "COMMISSIONER PETRACCO: Yes, this is\nResolution 167-25. ... I move the resolution.",
+             127: "MADAM CLERK: Commissioner Scarpelli.\nCOMMISSIONER PETRACCO: Thank you. He\nstepped out for a second.",
+             128: "I move the resolution.\nMADAM CLERK: Commissioner Scarpelli.\nCommissioner Petracco.",
+             40: "Resolution 12-25 ... MADAM CLERK: Commissioner Evans.\nCOMMISSIONER EVANS: Aye."}
+    monkeypatch.setattr(boc_agent, "get_page_text", lambda f, p: pages.get(p, ""))
+    rows = [{"meeting_date": "2025-07-01", "measure": "RES 167-25", "source_file": "m.pdf", "page_number": 127},
+            {"meeting_date": "2025-07-01", "measure": "RES 168-25", "source_file": "m.pdf", "page_number": 128},
+            {"meeting_date": "2025-01-07", "measure": "RES 12-25", "source_file": "m.pdf", "page_number": 40}]
+    out = boc_agent.row_pages([{"sql": "q", "params": [], "error": None, "rows": rows}], have=[])
+    assert [(d["page_number"], d["page_end"]) for d in out] == [(126, 127), (128, 128), (40, 40)]
+    assert out[0]["text"].startswith("[[p.126]]\nCOMMISSIONER PETRACCO: Yes, this is\nResolution 167-25.")
+    assert "[[p.127]]\nMADAM CLERK: Commissioner Scarpelli." in out[0]["text"]
+    assert "[[p.127]]" not in out[1]["text"]      # p.127 is already in the evidence: it is not shown twice
+
+
+@pytest.mark.skipif(not DB.exists(), reason="needs the knowledge base")
+def test_a_draft_that_leaves_out_the_missed_measures_is_retried_and_told_which(monkeypatch) -> None:
+    from boc_models import DraftAnswer
+    monkeypatch.setenv("GOOGLE_API_KEY", "dummy-key-for-test")
+    monkeypatch.setattr(boc_rag, "vector_store", lambda: None)
+    lessons: list[str] = []
+    monkeypatch.setattr(boc_agent, "save_lesson", lambda lesson, q, *a, **k: lessons.append(lesson))
+    prompts: list[str] = []
+    request = ("COMMISSIONER SCARPELLI: Aye.\nAnd, Madam Clerk, can you mark me yes on the\nresolutions I missed, "
+               "please? Thank you.")
+
+    def fake(model_cls, system, user):
+        if model_cls is boc_agent.RouteDecision:
+            return boc_agent.RouteDecision(route=Route.BOTH)
+        if model_cls is boc_agent.SqlPlan:
+            return boc_agent.SqlPlan(queries=[])
+        if model_cls is DraftAnswer:
+            prompts.append(user)
+            cite = boc_agent.Citation(source_file="2025-07-01_minutes_BOC_Minutes_-_7-1-25_07e255.pdf",
+                                      page_number=129, quote=request)
+            text = "Yes. On July 1, 2025 Commissioner Scarpelli asked to be marked yes on the resolutions he missed."
+            claims = [Claim(statement="the request", citations=[cite])]
+            if len(prompts) > 1:                     # the retry names them, citing the query written for this
+                text += " The signed forms record him voting yes on RES 167-25 and RES 168-25."
+                claims.append(Claim(statement="RES 167-25 and RES 168-25", sql_evidence=(
+                    "SELECT measure_id FROM vote_exceptions WHERE reason = 'source_conflict' AND "
+                    "meeting_date = '2025-07-01' AND commissioner = 'SCARPELLI'")))
+            return DraftAnswer(answer=text, claims=claims)
+        return boc_agent.AuditResult(passed=True)    # the model's own audit passed the first draft, as on GitHub
+
+    monkeypatch.setattr(boc_agent, "_structured", fake)
+    r = boc_agent.answer("Did a commissioner ask the clerk to mark him yes on resolutions he missed while out of the room?")
+    assert r.attempts == 2 and not r.citation_failures and "RES 167-25" in r.answer
+    assert "does not name RES 167-25 (2025-07-01)" in prompts[1] and "RES 168-25 (2025-07-01)" in prompts[1]
+    assert "[[p.126]]" in prompts[0] and "Resolution 167-25." in prompts[0]   # the page the measure is moved on
+    assert lessons and "name every one of them" in lessons[0]

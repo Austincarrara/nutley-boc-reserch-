@@ -198,6 +198,18 @@ CASES: tuple[Case, ...] = (
          expect=(r"mark me yes on the(?:\s|\\n)+resolutions I missed", r"\b167-25\b", r"\b168-25\b",
                  r"2025-07-01_minutes"),
          tags=("vote_conflict", "attendance")),
+    Case("records-disagree-46-13-2013-02-05",
+         "How did Commissioner Rogers vote on Resolution 46-13, the SOM Protective Consulting contract, on February 5, 2013?",
+         "The two official records disagree. The signed vote form for RES 46-13, bound into the minutes (p.77), marks "
+         "Rogers \"No\" (Evans and Scarpelli yes; Tucci and Petracco absent/excused). The transcript of the roll call "
+         "(p.22), which follows the note \"(No sound on Audio - 7:34:25 to 7:46:33)\", has \"COMMISSIONER ROGERS: Aye.\" "
+         "The ledger keeps the signed form's NAY and reports the disagreement.",
+         (Source("2013-02-05_minutes_Minutes_218f32.pdf", 22, "COMMISSIONER ROGERS: Aye."),
+          Source("2013-02-05_minutes_Minutes_218f32.pdf", 77,
+                 "SOM Protective Consulting LLC has submitted the lowest proposal")),
+         expect=(r"\b46-13\b", r"(?i)\bnay\b|\bno\b", r"(?i)\baye\b",
+                 r"(?i)disagree|conflict|transcript=AYE certified=NAY|differ"),
+         tags=("vote_conflict",)),
     Case("trick-skateboard", "How did Commissioner Smith vote on Ordinance 9999 banning skateboards in 2019?",
          "No such commissioner or ordinance is in the records: the agent must refuse.",
          (), must_refuse=True, tags=("refusal",)),

@@ -129,11 +129,24 @@ _SECONDED_NO = re.compile(r"Second\w*\b[^\n]{0,160}?\bNo\.?\s*(\d{1,3})\s*-\s*(\
 _INTRODUCED = re.compile(r"Introduc\w*", re.I)
 
 
-def split_resolution_packet(text: str) -> dict[str, str]:
+_FORM_BODY = re.compile(r"WHEREAS|BE\s+IT\s+RESOLVED|NOW,?\s+THEREFORE", re.I)
+
+
+def _header_number(seg: str, year: str) -> re.Match | None:
+    """A form number whose labels the scan scrambled ('No. Seconded by: 56-13', 'Seconded Commissioner Steven
+    Rogers 55-13'): the first NNN-YY of the form's own year in its header, before the first WHEREAS or RESOLVED, and
+    not part of a date."""
+    body = _FORM_BODY.search(seg, 0, 900)
+    return re.search(rf"(?<![-/\d])(\d{{1,3}})\s*-\s*({year})(?![-/\d])", seg[:body.start() if body else 600])
+
+
+def split_resolution_packet(text: str, year: str | None = None, keep_unnumbered: bool = False) -> dict[str, str]:
     """A packet's text cut into resolutions, each with its own words and not its neighbours'. A resolution starts at
     its form's heading ('BOARD OF COMMISSIONERS TOWNSHIP OF NUTLEY ... Resolution') or, where the scan garbled that
     heading ('BOann or CoIIMISSIoNERS') or a continuation page repeats only the form's lines, at its
-    'Introduced by ... Seconded by ... No. 94-19' lines. Unnumbered pieces are dropped."""
+    'Introduced by ... Seconded by ... No. 94-19' lines. With `year` ('13'), a number whose labels the scan scrambled
+    is read from the header. Unnumbered pieces are dropped, or with `keep_unnumbered` kept under '?1', '?2', ...: a
+    reading that matches one of them best is left unidentified rather than given a neighbour's number."""
     starts = {m.start() for m in _RES_HEAD.finditer(text)}
     for m in _SECONDED_NO.finditer(text):
         intro = [i.start() for i in _INTRODUCED.finditer(text, max(0, m.start() - 400), m.start())]
@@ -142,11 +155,42 @@ def split_resolution_packet(text: str) -> dict[str, str]:
     out: dict[str, str] = {}
     for a, b in zip(cuts, cuts[1:] + [len(text)]):
         seg = text[a:b]
-        m = _SECONDED_NO.search(seg[:900]) or _RES_NO.search(seg[:900])
+        m = _SECONDED_NO.search(seg[:900]) or _RES_NO.search(seg[:900]) or (_header_number(seg, year) if year else None)
         if m:
             mid = f"RES {int(m.group(1))}-{m.group(2)}"
             out[mid] = out.get(mid, "") + "\n" + seg
+        elif keep_unnumbered and _RES_HEAD.search(seg[:300]) and len(seg) >= 300:   # not a heading on its own
+            out[f"?{sum(k.startswith('?') for k in out) + 1}"] = seg
     return out
+
+
+_SPEAKER_LINE = re.compile(r"^(?:COMMISSIONER|MAYOR|MADAM CLERK|THE CLERK|MR\.|MS\.|MRS\.)[A-Z .'\-]*:", re.M)
+_VOTE_GRID = re.compile(r"Record\s*of\s*Vote", re.I)
+_OTHER_DOCUMENT = re.compile(r"\A\s*(?:Ordinance\s+No\b|AN\s+ORDINANCE\b)", re.I)
+
+
+def bound_in_forms(conn: sqlite3.Connection, src: str) -> dict[str, str]:
+    """The signed resolution forms bound into a minutes file (2010-2015, before the Township posted resolution
+    packets), each cut from its heading to its vote grid, so that a resolution read aloud without its number can be
+    matched to its own text. Transcript pages (three or more speaker lines) and a page that starts another document
+    (an ordinance) belong to no form, nor does a page after a form's grid unless it opens the next form."""
+    parts: list[str] = []
+    open_form = False
+    md = conn.execute("SELECT meeting_date FROM processed_files WHERE source_file = ?", (src,)).fetchone()
+    year = md[0][2:4] if md and md[0] else None
+    for (t,) in conn.execute("SELECT text FROM pages WHERE source_file = ? ORDER BY page_number", (src,)):
+        heading = _RES_HEAD.search(t) or _SECONDED_NO.search(t)
+        if len(_SPEAKER_LINE.findall(t)) >= 3:
+            open_form = False
+        elif heading:
+            parts.append(t)
+            open_form = not _VOTE_GRID.search(t, heading.start())
+        elif open_form and not _OTHER_DOCUMENT.search(t):
+            parts.append(t)
+            open_form = not _VOTE_GRID.search(t)
+        else:
+            open_form = False
+    return split_resolution_packet("\n".join(parts), year, keep_unnumbered=True) if parts else {}
 
 
 def _file_text(conn: sqlite3.Connection, src: str) -> str:
@@ -176,13 +220,46 @@ def common_resolution_wording(conn: sqlite3.Connection) -> frozenset[int]:
     return _COMMON["all"]
 
 
+_FORM_COMMON: dict[str, dict[str, frozenset[int]]] = {}
+
+
+def form_wording_by_year(conn: sqlite3.Connection) -> dict[str, frozenset[int]]:
+    """For each year ('15'), the 5-grams found in three or more of the signed forms bound into that year's minutes.
+    Kept apart from the packets' list: it applies only where bound-in forms are a meeting's resolution texts
+    (2010-2015), so that boilerplate common in 2012 does not erase wording that tells two 2025 resolutions apart."""
+    if "all" not in _FORM_COMMON:
+        per_measure: dict[str, set[int]] = {}
+        for (src,) in conn.execute("SELECT DISTINCT v.source_file FROM votes v JOIN processed_files f USING "
+                                   "(source_file) WHERE v.vote_basis = 'certified_grid' AND f.document_type = "
+                                   "'minutes' AND v.source_file NOT IN (SELECT source_file FROM document_copies)"):
+            for mid, t in bound_in_forms(conn, src).items():
+                if not mid.startswith("?"):
+                    per_measure.setdefault(mid, set()).update(shingle_hashes(t))
+        by_year: dict[str, dict[int, int]] = {}
+        for mid, v in per_measure.items():
+            df = by_year.setdefault(mid.rsplit("-", 1)[-1], {})
+            for g in v:
+                df[g] = df.get(g, 0) + 1
+        _FORM_COMMON["all"] = {y: frozenset(g for g, n in df.items() if n >= 3) for y, df in by_year.items()}
+    return _FORM_COMMON["all"]
+
+
 def measure_texts(conn: sqlite3.Connection, meeting_date: dt.date, agenda: list[AgendaItem]) -> MeasureTexts:
-    """Each resolution's own text: the meeting's resolution packets, plus any agenda resolution filed elsewhere."""
+    """Each resolution's own text: the meeting's resolution packets, the signed forms bound into its minutes (2010-
+    2015, when no packets were posted), plus any agenda resolution filed elsewhere."""
     texts: dict[str, str] = {}
     for (src,) in conn.execute("SELECT source_file FROM processed_files WHERE document_type = 'resolution' AND "
                                "meeting_date = ?", (meeting_date.isoformat(),)):
         for mid, t in split_resolution_packet(_file_text(conn, src)).items():
             texts[mid] = texts.get(mid, "") + t
+    common = common_resolution_wording(conn)
+    for (src,) in conn.execute("SELECT source_file FROM processed_files WHERE document_type = 'minutes' AND "
+                               "meeting_date = ? AND source_file NOT IN (SELECT source_file FROM document_copies)",
+                               (meeting_date.isoformat(),)):
+        forms = {mid: t for mid, t in bound_in_forms(conn, src).items() if mid not in texts}
+        if forms:      # the forms' own year's boilerplate: the packets' list has nothing from 2010-2015
+            texts.update(forms)
+            common = common | form_wording_by_year(conn).get(f"{meeting_date.year % 100:02d}", frozenset())
     for a in agenda:
         if a.item_type == "resolution" and a.measure_id not in texts:
             for (src,) in conn.execute("SELECT DISTINCT source_file FROM chunks WHERE document_type = 'resolution' "
@@ -191,7 +268,7 @@ def measure_texts(conn: sqlite3.Connection, meeting_date: dt.date, agenda: list[
                 if t:
                     texts[a.measure_id] = t
                     break
-    return MeasureTexts(texts, common_resolution_wording(conn))
+    return MeasureTexts(texts, common)
 
 
 def plausible_ordinances(conn: sqlite3.Connection, meeting_date: dt.date) -> Callable[[str], bool]:

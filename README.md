@@ -92,7 +92,7 @@ second vote: an unnumbered motion is matched to the agenda ordinance whose title
 | `boc_campaign.py` | Imports outside records the user supplies: a Word compilation of NJ ELEC campaign-finance summaries -> `campaign_finance`, `campaign_filings`; ELEC's itemized contributions export (.xlsx) -> `campaign_contributions`, plus giver/payee name matches -> `campaign_vendor_matches` |
 | `report_boc.py` | Writes `reports/boc_knowledge_report.md` and CSVs (meetings, ordinances, split votes, non-fair-and-open contracts, closed sessions) from the read-only database |
 | `overview_boc.py` | One-page HTML overview (`reports/overview.html`): coverage, findings, members, the eval questions and the modules, all read from the database and the report |
-| `eval_boc.py` | Twenty ground-truth questions (the spec's ten plus payments, abstentions, campaign finance, contributions, the annual audits, a redevelopment plan, a settlement and the tax levy); exits non-zero unless all pass |
+| `eval_boc.py` | Twenty-three ground-truth questions (the spec's ten plus payments, abstentions, campaign finance, contributions, the annual audits, a redevelopment plan, a settlement, the tax levy, a member marked yes on votes they missed, and a vote on which the transcript and the signed form disagree); exits non-zero unless all pass |
 
 All models are Pydantic v2 (`boc_models.py`); settings come from `boc_config.py` (env prefix `BOC_`).
 
@@ -140,7 +140,7 @@ python boc_finance.py              # re-read the audits' recommendations, offici
 python boc_campaign.py --import "ELEC summary.docx"   # add a campaign-finance compilation (stored once, by SHA-256)
 python boc_campaign.py --contributions "contributions.xlsx"   # add ELEC's itemized contributions export (once, by SHA-256)
 python boc_campaign.py --rematch   # recompute giver/payee name matches after new bill lists
-python eval_boc.py                 # 15 ground-truth questions; --json for a machine-readable report
+python eval_boc.py                 # 23 ground-truth questions; --json for a machine-readable report
 python report_boc.py               # knowledge report + CSVs in reports/ (--after 2026-11-05 for "what changed since")
 python overview_boc.py             # reports/overview.html, a one-page summary of the above
 python boc_dedupe.py               # mark re-posted copies and reconcile their votes (also run by --rederive)
@@ -186,13 +186,18 @@ Without GitHub, the equivalent cron line:
   otherwise; a quote found on a neighbouring page is re-cited to that page, and one that differs from
   the page only in letter case is replaced by the page's own text) or the SQL that produced it.
   Unverified claims are removed and the failure is logged. The model is shown the pages its SQL rows
-  cite (a roll call, a budget line) so it can quote them, and may quote nothing else.
+  cite (a roll call, a budget line) so it can quote them, and may quote nothing else; when a roll call's
+  measure was moved on the page before it ("this is Resolution 167-25 ... I move the resolution"), that
+  page is shown too.
 * **Routing**: the model chooses the tools, but a question the deterministic router sends to `BOTH`
   (it names a member, a measure number, money, an audit, a budget figure or a campaign) keeps both.
   An answer that uses the outside campaign record always says so.
 * **Self-audit**: after drafting, the answer is graded against the evidence. A failure writes one
   concise, reusable rule to `agent_lessons.json` (near-duplicates only bump a counter) and the
-  question is retried with `BOTH` tools. Lessons are fed into later prompts.
+  question is retried with `BOTH` tools. Lessons are fed into later prompts. Part of the audit is
+  deterministic: where a query is written to return exactly the items an answer must name (the
+  measures a member asked to be marked yes on), a draft that leaves one out fails, and the retry is
+  told which ones. The model's own audit had passed such a draft twice.
 * **No speculation**: the agent reports what the records show - votes, sponsors, contracts, amounts,
   recusals, statements on the record (attributed to the speaker) - and never asserts motives or
   that anyone broke the law.
@@ -208,6 +213,15 @@ own form lines, wording that three or more resolutions of the same year share (c
 boilerplate) is ignored, and the match must be at least three times stronger than any other
 resolution of that meeting and not one whose number is spoken at another roll call. Anything less
 certain stays `UNIDENTIFIED`. Further rules, each from a case found in the transcripts:
+
+* **Signed forms bound into the minutes (2010-2015).** Before 2016 the Township posted no resolution
+  packets: each meeting's signed forms are bound into its minutes after the transcript. Each form is
+  read from its heading to its vote grid (skipping transcript pages, and a number whose labels the scan
+  scrambled, "No. Seconded by: 56-13", is read from the header), and wording common to three or more
+  forms of that year is ignored. A form whose number cannot be read still takes part as an unnamed
+  candidate, so a reading that matches it best stays `UNIDENTIFIED` instead of taking a neighbour's
+  number. This tied 218 roll calls to their resolutions; each was previously counted twice, once on
+  the signed form and once as an unidentified transcript vote.
 
 * **Numbers said aloud.** "Ordinance Number 34-65", "the ordinance is 3229", "This is 3591, an
   ordinance" and "heard on 3339" are read as ordinance numbers. A number is kept only if that
@@ -257,16 +271,17 @@ certain stays `UNIDENTIFIED`. Further rules, each from a case found in the trans
 * Finance records (budgets, audits, statements) are discovered on the Township's finance pages, not the
   meetings portal, and are stored undated. The audits' "Officials in Office" schedules sometimes list
   only one of a year's office-holders (2016, 2020, 2024) or date a change to the election rather than the
-  reorganization meeting; report section 8.6 sets them against the Board's own records. Scanned audits
+  reorganization meeting; report section 8.6 sets them against the Board's own records. Section 8.7
+  lists court docket numbers whose captions name different parties in different records. Scanned audits
   keep their OCR errors verbatim ("05/08112" for 05/08/12).
 * Department reports (Public Safety, Code Enforcement, Shade Tree, 2018 - today) are mostly scans; their
   cover pages OCR poorly, the figures inside read better.
 * An "Adopt" ordinance file is not proof of adoption: 36 of them repeat the introduction file word
   for word. The report counts an ordinance as adopted only on a recorded adoption roll call.
 
-Coverage on 2026-12-13: 2,653 files (2,585 documents once 68 re-posted copies are counted once),
-51,726 document pages, 518 meeting dates (500 held, 443 with minutes online), 10,043 roll calls and
-48,445 member votes (21,237 from certified forms, 21,393 from transcripts, 5,815 from typed
+Coverage on 2026-12-20: 2,654 files (2,586 documents once 68 re-posted copies are counted once),
+51,732 document pages, 518 meeting dates (501 held, 443 with minutes online), 9,842 roll calls and
+47,445 member votes (21,237 from certified forms, 20,393 from transcripts, 5,815 from typed
 minutes), 505 ordinance numbers, 54,742 bill-list payment lines from 258 bill lists, 122 Township
 finance records (7,777 pages; 17 annual audits, 2009-2025, with 58 recommendations and 335
 officials-schedule rows), 373 department reports, 1,243 itemized campaign contributions (outside

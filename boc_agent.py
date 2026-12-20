@@ -278,6 +278,40 @@ _ABSENT_VOTE_WORDS = re.compile(r"(?i)\b(?:stepped\s+out|out\s+of\s+the\s+room|l
                                 r"(?:the\s+|a\s+)?(?:votes?|resolutions?|roll\s*calls?)|sources?\s+disagree|conflict\w*)\b")
 
 
+# Template queries whose rows ARE the answer: the self-audit fails a draft that leaves out a value of the named column
+# and the retry is told which ones. The model once answered the marked-yes question with the request's words but
+# without the two resolutions it covered (RES 167-25 and 168-25, 2025-07-01), and its own audit passed the draft.
+MUST_NAME: dict[str, str] = {}
+
+
+def must_name(sql: str, column: str) -> str:
+    """Register `sql` as a query whose every `column` value the answer must name; returns the SQL unchanged."""
+    MUST_NAME[" ".join(sql.split())] = column
+    return sql
+
+
+_HYPHENS = re.compile(r"[\u2010-\u2015\u2212]")
+
+
+def uncovered(draft: DraftAnswer, sql: list[dict]) -> list[str]:
+    """The values of a must-name column (with their meeting dates) that the draft's answer and claims never mention.
+    A measure counts as named by its number: 'RES 167-25' by '167-25', so 'Resolution 167-25' names it."""
+    said = _HYPHENS.sub("-", draft.answer + "\n" + "\n".join(c.statement for c in draft.claims))
+    missing: list[str] = []
+    for r in sql:
+        column = MUST_NAME.get(" ".join(r["sql"].split()))
+        for row in r["rows"] if column else []:
+            value = row.get(column)
+            if not isinstance(value, str) or not value.strip():
+                continue
+            key = re.sub(r"^(?:RES|ORD)\s+", "", value.strip())
+            if not re.search(rf"(?<![\w-]){re.escape(key)}(?![\w-])", said):
+                item = f"{value} ({row['meeting_date']})" if row.get("meeting_date") else value
+                if item not in missing:
+                    missing.append(item)
+    return missing
+
+
 def absent_vote_sql(q: str) -> list[tuple[str, tuple]]:
     """Votes the signed form records for a member the transcript shows out of the room, and the transcript passages
     where a member asks the clerk to mark a yes vote."""
@@ -287,11 +321,12 @@ def absent_vote_sql(q: str) -> list[tuple[str, tuple]]:
              "WHERE f.document_type = 'minutes' AND (lower(p.text) LIKE '%mark me yes%' OR lower(p.text) LIKE "
              "'%mark me down as yes%' OR lower(p.text) LIKE '%mark me as yes%')")
     return [# the measures a member missed at the meetings where they asked to be marked yes (RES 167-25 and 168-25,
-            # 2025-07-01): the answer names them
-            ("SELECT meeting_date, measure_id AS measure, commissioner, raw_text AS transcript_vs_signed_form, "
-             "'the transcript and the signed form disagree on this member''s vote, at a meeting whose minutes record "
-             "a request to be marked yes' AS what_this_row_is, source_file, page_number FROM vote_exceptions "
-             f"WHERE reason = 'source_conflict' AND meeting_date IN ({asked}) ORDER BY meeting_date, measure_id", ()),
+            # 2025-07-01): the answer must name them
+            (must_name("SELECT meeting_date, measure_id AS measure, commissioner, raw_text AS transcript_vs_signed_form, "
+                       "'the transcript and the signed form disagree on this member''s vote, at a meeting whose minutes "
+                       "record a request to be marked yes' AS what_this_row_is, source_file, page_number FROM "
+                       f"vote_exceptions WHERE reason = 'source_conflict' AND meeting_date IN ({asked}) "
+                       "ORDER BY meeting_date, measure_id", "measure"), ()),
             ("SELECT meeting_date, measure_id, commissioner, raw_text, source_file, page_number FROM vote_exceptions "
              "WHERE reason = 'source_conflict' ORDER BY meeting_date", ()),
             ("SELECT p.source_file, p.page_number, substr(p.text, max(1, instr(lower(p.text), 'mark me') - 220), 460) "
@@ -762,8 +797,10 @@ Rules:
   (b) sql_evidence: the exact SQL text that produced the supporting rows.
 - Never guess dates, ordinance or resolution numbers, names, amounts or vote totals.
 - If the evidence does not answer the question, set insufficient_evidence=true and say what is missing.
-- Votes: AYE/NAY/ABSTAIN/ABSENT only. Rows from vote_exceptions are NOT votes; mention them as
-  unclear or missing records. measure_match='certified_record' is the official signed record.
+- Votes: AYE/NAY/ABSTAIN/ABSENT only. Rows from vote_exceptions are NOT votes: report them as unclear,
+  missing or conflicting records, naming the measure, its meeting date and what each record shows (a
+  source_conflict row such as 'transcript=ABSENT certified=AYE' means the transcript and the signed form
+  disagree). measure_match='certified_record' is the official signed record.
 - Resolution numbers can repeat across dates; always state the meeting date with a measure.
 - Report what the records say; do not speculate about motives or wrongdoing. For questions about
   motives, incentives or "what is going on behind the scenes", answer only with documented facts: who
@@ -877,12 +914,23 @@ def row_pages(sql: list[dict], have: list[dict], limit: int = 4) -> list[dict[st
             text = get_page_text(src, page)
             if not text:
                 continue
+            measure = row.get("measure_id") or row.get("measure")
+            number = re.sub(r"^(?:RES|ORD)\s+", "", measure) if isinstance(measure, str) else ""
+            parts = [(page, text[:6000])]
+            # a roll call's measure is usually moved on the page before it ('this is Resolution 167-25 ... I move
+            # the resolution' on p.126, 'He stepped out for a second.' on p.127): show both, so it can be quoted
+            if re.fullmatch(r"\d+(?:-\d+)?", number or "") and number not in text and (src, page - 1) not in seen:
+                prev = get_page_text(src, page - 1)
+                if prev:
+                    seen.add((src, page - 1))
+                    parts.insert(0, (page - 1, prev[-4000:]))
             facts = {k: v for k, v in row.items() if k not in ("source_file", "page_number", "text", "words")
                      and v not in (None, "") and len(str(v)) <= 200}
-            out.append({"id": f"E{len(have) + len(out) + 1}", "source_file": src, "page_number": page,
+            out.append({"id": f"E{len(have) + len(out) + 1}", "source_file": src, "page_number": parts[0][0],
                         "page_end": page, "meeting_date": row.get("meeting_date"), "document_type": "page cited by "
-                        "an SQL row", "measure_id": row.get("measure_id") or row.get("measure"),
-                        "row": json.dumps(facts, default=str)[:600], "text": f"[[p.{page}]]\n{text[:6000]}",
+                        "an SQL row", "measure_id": measure,
+                        "row": json.dumps(facts, default=str)[:600],
+                        "text": "\n".join(f"[[p.{n}]]\n{t}" for n, t in parts),
                         "exact": False, "section": ""})
             if len(out) >= limit:
                 return out
@@ -1038,6 +1086,9 @@ def answer(question: str, force_route: Route | None = None) -> AgentResponse:
         claims, failures = verify_claims(draft.claims, sql_results)
         if draft.insufficient_evidence and not claims:
             failures = []  # a refusal makes no claims to verify
+        gaps = uncovered(draft, sql_results)
+        failures = failures + [f"the answer does not name {g}, which the query written for this question returned; "
+                               "name it with its date and cite that query" for g in gaps]
         deterministic = AuditResult(passed=not failures, problems=failures)
         audit = (_safe(llm_audit, deterministic, question, draft, docs, sql_results, failures) if use_llm
                  else deterministic)
@@ -1045,7 +1096,10 @@ def answer(question: str, force_route: Route | None = None) -> AgentResponse:
         if not ok:
             lesson = audit.lesson or (
                 "Copy quotes character-for-character from a single [[p.N]] page section and cite that page."
-                if any("quote" in f for f in failures) else None)
+                if any("quote" in f for f in failures) else
+                "When query rows list the measures that answer the question (such as each vote a member asked to be "
+                "marked yes on), name every one of them with its meeting date and cite the query."
+                if gaps else None)
             if lesson:
                 save_lesson(lesson, question)
         # "Misses context": a refusal from one tool is retried once with BOTH before it stands.

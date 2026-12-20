@@ -2080,6 +2080,8 @@ class MeasureTexts:
             return None
         if len(scored) > 1 and scored[1][0] * self.MARGIN > scored[0][0]:
             return None
+        if scored[0][1].startswith("?"):     # an unnumbered form's own text: the reading is that form's, number unknown
+            return None
         return scored[0][1], scored[0][0]
 
 
