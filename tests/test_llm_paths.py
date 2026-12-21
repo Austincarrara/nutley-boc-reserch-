@@ -151,6 +151,27 @@ def test_quote_restoring_a_letter_the_scan_dropped_shows_the_pages_own_text(monk
         assert not ok, wrong
 
 
+def test_a_quote_not_on_its_page_is_answered_with_what_the_page_prints(monkeypatch) -> None:
+    """2026-12-20 run: the model left 'of docks' out of Commissioner Scarpelli's words (2012-11-20 p.12) and was only
+    told the quote was not found, so its retry could not repair it. The failure now carries the page's closest
+    words; a vote grid's failure says to cite the ledger instead."""
+    from boc_models import Citation
+    page = ("MADAM CLERK: Commissioner Scarpelli?\nCOMMISSIONER SCARPELLI: Going to vote yes on the\nissue of docks and "
+            "I don't think the current table of\norganization is efficient.")
+    grid = "Record f Vote Commissioner Commissioner Commissioner Commissioner Mayor\nRogers Tucci Evans Scarpelli Petracco\nYes X X\nX\nNo\n"
+    monkeypatch.setattr(boc_agent, "get_page_text", lambda f, p: {12: page, 77: grid}.get(p, ""))
+    ok, note, _ = boc_agent.verify_citation(Citation(
+        source_file="m.pdf", page_number=12,
+        quote="COMMISSIONER SCARPELLI: Going to vote yes on the\nissue and I don't think the current table"))
+    assert not ok and "closest words on the page" in note and "issue of docks and I don't think" in note
+    ok, note, _ = boc_agent.verify_citation(Citation(source_file="m.pdf", page_number=77,
+                                                     quote="Record f Vote Commissioner Mayor Rogers No X X"))
+    assert not ok and "Record of Vote grid" in note and "vote ledger" in note
+    ok, note, _ = boc_agent.verify_citation(Citation(source_file="m.pdf", page_number=12,
+                                                     quote="the township engineer reported on the paving schedule"))
+    assert not ok and "closest words" not in note        # nothing alike on the page: no hint
+
+
 def test_answer_resting_on_the_outside_record_always_says_so() -> None:
     from boc_models import Citation
     outside = Claim(statement="gift", citations=[Citation(source_file="outside_All_Nutley_BoC_ELEC_Contributions.xlsx",

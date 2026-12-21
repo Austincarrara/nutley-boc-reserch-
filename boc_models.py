@@ -22,6 +22,9 @@ class DocumentType(str, Enum):
     FINANCIAL = "financial"
     LAW = "law"  # official statute section or constitutional paragraph (boc_statutes.py)
     OUTSIDE = "outside_record"  # supplied by the user from outside the Township (boc_campaign.py); not verified
+    # a news release the Township posted on nutleynj.org (boc_news.py): its own public statement, dated by its
+    # 'Published on' line; not a Board record and carries no votes
+    NEWS = "news"
     OTHER = "other"
 
 

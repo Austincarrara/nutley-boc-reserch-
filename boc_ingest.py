@@ -138,7 +138,53 @@ def _header_number(seg: str, year: str) -> re.Match | None:
     Rogers 55-13'): the first NNN-YY of the form's own year in its header, before the first WHEREAS or RESOLVED, and
     not part of a date."""
     body = _FORM_BODY.search(seg, 0, 900)
-    return re.search(rf"(?<![-/\d])(\d{{1,3}})\s*-\s*({year})(?![-/\d])", seg[:body.start() if body else 600])
+    head = seg[:body.start() if body else 600]
+    for m in re.finditer(rf"(?<![-/\d])(\d{{1,3}})\s*-\s*({year})(?![-/\d])", head):
+        # not the tail of a number the scan split ('No. 17 6-15' is 176-15, 2015-06-16; see _garbled_number), though
+        # a number may follow the date ('Date: August 16, 2011 166-11', 2011-08-16)
+        if not re.search(r"\bNo\s*\.?\s*\d{1,2}\s$", head[max(0, m.start() - 10):m.start()]):
+            return m
+    return None
+
+
+# A form number the scan garbled ('No. 160-l 5', 2015-05-19 p.64; 'No. 17 6-15', 2015-06-16), or printed only in the
+# stamp after the vote grid ('Resolution #160-15', p.66).
+_RES_NO_GARBLED = re.compile(r"\bNo\s*\.?\s*(\d{1,3})\s*-\s*([\dlI|]\s?[\dlI|])(?![0-9A-Za-z-])")
+_RES_NO_SPLIT = re.compile(r"\bNo\s*\.?\s*(\d{1,2})\s(\d{1,2})\s*-\s*(\d{2})(?![0-9A-Za-z-])")
+_RES_STAMP = re.compile(r"\bResolution\s*#\s*(\d{1,3})\s*-\s*(\d{2})\b")
+# A lettered form, added to the meeting's run after the numbers were set: 'No. 57A-14' (the zoning escrow refund to
+# Mr. Michael Russ, 2014-03-04 p.227; No. 57-14 is the DiGiacomo leave of absence), 'No. 256A-14' (2014-10-21 p.87),
+# 'No. 244A-l4' (2014-10-21 p.83). The vote ledger already reads these numbers from the forms' grids.
+_RES_NO_LETTER = re.compile(r"\bNo\s*\.?\s*(\d{1,3})\s?([A-H])\s*-\s*([\dlI|]{2})(?![0-9A-Za-z-])")
+
+
+def _lettered_number(seg: str, year: str | None) -> tuple[int, str] | None:
+    """The position and number of a lettered form's 'No. 57A-14' line in its header, if it has one."""
+    m = _RES_NO_LETTER.search(seg[:900])
+    if not m:
+        return None
+    yy = re.sub(r"[lI|]", "1", m.group(3))
+    if not yy.isdigit() or (year is not None and yy != year):
+        return None
+    return m.start(), f"RES {int(m.group(1))}{m.group(2)}-{yy}"
+
+
+def _garbled_number(seg: str, year: str | None) -> str | None:
+    """The number of a form whose 'No.' line the scan garbled, read with l/I/| as 1 in its header, else from the
+    one stamp of its own year after its vote grid."""
+    m = _RES_NO_GARBLED.search(seg[:900])
+    if m:
+        yy = re.sub(r"[lI|]", "1", m.group(2).replace(" ", ""))
+        if yy.isdigit() and (year is None or yy == year):
+            return f"RES {int(m.group(1))}-{yy}"
+    m = _RES_NO_SPLIT.search(seg[:900])
+    if m and len(m.group(1) + m.group(2)) <= 3 and (year is None or m.group(3) == year):
+        return f"RES {int(m.group(1) + m.group(2))}-{m.group(3)}"
+    stamps = {(int(n), yy) for n, yy in _RES_STAMP.findall(seg) if year is None or yy == year}
+    if len(stamps) == 1:
+        n, yy = stamps.pop()
+        return f"RES {n}-{yy}"
+    return None
 
 
 def split_resolution_packet(text: str, year: str | None = None, keep_unnumbered: bool = False) -> dict[str, str]:
@@ -157,8 +203,11 @@ def split_resolution_packet(text: str, year: str | None = None, keep_unnumbered:
     for a, b in zip(cuts, cuts[1:] + [len(text)]):
         seg = text[a:b]
         m = _SECONDED_NO.search(seg[:900]) or _RES_NO.search(seg[:900]) or (_header_number(seg, year) if year else None)
-        if m:
-            mid = f"RES {int(m.group(1))}-{m.group(2)}"
+        mid = f"RES {int(m.group(1))}-{m.group(2)}" if m else _garbled_number(seg, year)
+        lettered = _lettered_number(seg, year)
+        if lettered and (m is None or lettered[0] < m.start()):
+            mid = lettered[1]
+        if mid:
             out[mid] = out.get(mid, "") + "\n" + seg
         elif keep_unnumbered and _RES_HEAD.search(seg[:300]) and len(seg) >= 300:   # not a heading on its own
             out[f"?{sum(k.startswith('?') for k in out) + 1}"] = seg

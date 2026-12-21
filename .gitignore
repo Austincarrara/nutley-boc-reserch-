@@ -10,3 +10,5 @@ __pycache__/
 .pytest_cache/
 *.pyc
 .env
+# Financial disclosure PDFs print family members' names: only the masked rows (database) are kept in git.
+data/outside/fds/

@@ -115,6 +115,16 @@ _OFFICIAL_WORDS = re.compile(r"officials?(?:\s+in\s+office)?|\bmayor\b|chief\s+f
                              r"court\s+administrator", re.I)
 _CAMPAIGN_WORDS = re.compile(r"\bcampaign|\bELEC\b|contribut|\bdonors?\b|\bdonations?\b|fund-?rais|\braised?\b|"
                              r"war\s*chest|election\s+(?:spending|expenses|finance)|\bexpenditures?\b", re.I)
+# Financial disclosure statements (Local Government Ethics Law): an outside record the user downloaded from DCA's FDS
+# search (boc_disclosures.py). Filers other than commissioners are shown by position, never by name.
+_DISCLOSURE_WORDS = re.compile(r"\bdisclos|\bFDS\b|ethics\s+(?:law|form|filing)|sources?\s+of\s+income|income\s+sources?|"
+                               r"business\s+interests?|\bemploy(?:er|ed|ment)\b|outside\s+(?:job|income|work)|"
+                               r"\b(?:own|owns|owned)\s+(?:a\s+)?(?:business|company|firm|property|properties)|"
+                               r"\bday\s+job\b|\boccupation\b|\bwork\s+for\b", re.I)
+# Commissioner elections: the Essex County Clerk's results (boc_elections.py), an outside record.
+_ELECTION_WORDS = re.compile(r"\belect(?:ion|ions|ed)\b|re-?elect|\bcandidates?\b|\bballots?\b|\bran\s+(?:for|again)\b|"
+                             r"\b(?:won|lost|win|lose)\b|\bvoters?\b|\bturnout\b|\bvote\s+(?:count|totals?|share)\b|"
+                             r"votes\s+did\b.{0,40}\b(?:get|receive)|\b(?:got|received)\b.{0,20}\bvotes\b", re.I)
 # First words that do not identify a vendor ('TOWNSHIP OF BLOOMFIELD', 'COUNTY OF ESSEX', 'US BANK ...').
 _GENERIC_VENDOR_WORDS = frozenset(
     "TOWNSHIP COUNTY STATE TREASURER TREAS NEW JERSEY NORTH SOUTH EAST WEST THE BANK AMERICAN NATIONAL FIRST CITY "
@@ -211,6 +221,57 @@ def contribution_sql(q: str, names: list[str]) -> list[tuple[str, tuple]]:
                     "source_file, contribution_rows, 'same NAME only: identity not confirmed; legality not assessed' "
                     f"AS caution FROM campaign_vendor_matches WHERE individual = 0{who} ORDER BY paid DESC LIMIT 60",
                     tuple(n.upper() for n in names)))
+    return out
+
+
+def election_sql(q: str, names: list[str], years: list[str]) -> list[tuple[str, tuple]]:
+    """Commissioner election results (an outside record from the Essex County Clerk): every candidate's line for the
+    elections asked about (all of them when no year is named), and the named members' results across elections."""
+    prov = ("'Essex County Clerk election results (outside record, not a Township document); seated_after is from "
+            "the Board''s own records' AS provenance")
+    out: list[tuple[str, tuple]] = []
+    yf = (" WHERE substr(r.election_date,1,4) IN (%s)" % ",".join("?" * len(years))) if years else ""
+    out.append((f"SELECT r.election_date, c.election, r.place, r.candidate, r.votes, r.percent, r.member_key, "
+                f"r.seated_after, r.quote, c.reporting, c.total, c.status, c.source_url, c.last_updated, {prov} "
+                f"FROM election_results r JOIN election_contests c USING (election_date, contest){yf} "
+                "ORDER BY r.election_date, r.place", tuple(years)))
+    if names:
+        ph = ",".join("?" * len(names))
+        out.append((f"SELECT r.member_key, r.election_date, r.place, r.votes, r.percent, r.seated_after, c.status, "
+                    f"c.source_url, {prov} FROM election_results r JOIN election_contests c USING (election_date, "
+                    f"contest) WHERE r.member_key IN ({ph}) ORDER BY r.member_key, r.election_date",
+                    tuple(n.upper() for n in names)))
+    return out
+
+
+def disclosure_sql(q: str, names: list[str], years: list[str]) -> list[tuple[str, tuple]]:
+    """Financial Disclosure Statements (an outside record): what the named commissioners reported, section by
+    section, and the positions they listed; with no commissioner named, who filed which years. Other filers appear
+    only by the positions on their statements."""
+    prov = ("'Financial Disclosure Statement downloaded by the user from the DCA FDS search (outside record, not a "
+            "Township document)' AS provenance")
+    yf = (" AND s.year_of_service IN (%s)" % ",".join("?" * len(years))) if years else ""
+    out: list[tuple[str, tuple]] = []
+    if names:
+        ph = ",".join("?" * len(names))
+        params = (*[n.upper() for n in names], *[int(y) for y in years])
+        out.append((f"SELECT s.member_key, s.year_of_service, s.fds_id, i.section, i.whose, i.name, i.pct_own, "
+                    f"i.none_reported, s.file_name, i.page_number, {prov} FROM disclosure_items i JOIN "
+                    f"disclosure_statements s USING (fds_id) WHERE s.member_key IN ({ph}){yf} "
+                    "ORDER BY s.member_key, s.year_of_service DESC, i.section, i.line_no", params))
+        out.append((f"SELECT s.member_key, s.year_of_service, s.fds_id, s.filed_on, s.certified_on, p.agency, p.position, "
+                    f"s.file_name, s.page_start, {prov} FROM disclosure_positions p JOIN disclosure_statements s "
+                    f"USING (fds_id) WHERE s.member_key IN ({ph}){yf} ORDER BY s.member_key, s.year_of_service DESC, "
+                    "p.line_no", params))
+    else:
+        out.append((f"SELECT s.member_key, s.year_of_service, s.fds_id, s.filed_on, s.file_name, s.page_start, {prov} "
+                    "FROM disclosure_statements s WHERE s.member_key IS NOT NULL" + yf +
+                    " ORDER BY s.member_key, s.year_of_service", tuple(int(y) for y in years)))
+        out.append(("SELECT s.year_of_service, COUNT(DISTINCT s.fds_id) AS statements, "
+                    "GROUP_CONCAT(DISTINCT p.agency || ': ' || p.position) AS positions_listed, "
+                    "'other filers are shown by position only' AS note FROM disclosure_statements s JOIN "
+                    "disclosure_positions p USING (fds_id) WHERE s.member_key IS NULL" + yf +
+                    " GROUP BY s.year_of_service ORDER BY s.year_of_service", tuple(int(y) for y in years)))
     return out
 
 
@@ -344,7 +405,8 @@ def heuristic_route(question: str) -> Route:
         return Route.BOTH            # the meeting's agenda and roll calls (SQL) and what was said (documents)
     if (_CAMPAIGN_WORDS.search(question) or _MONEY_WORDS.search(question) or _PO_IN_Q.search(question)
             or _AUDIT_WORDS.search(question) or _OFFICIAL_WORDS.search(question)
-            or _LEVY_WORDS.search(question)):
+            or _LEVY_WORDS.search(question) or _DISCLOSURE_WORDS.search(question)
+            or _ELECTION_WORDS.search(question)):
         return Route.BOTH
     if _MEMBER_WORDS.search(question) or re.search(r"(?i)\b(?:resolution|res\.?|ordinance|ord\.?)\s*(?:no\.?|number|#)?\s*\d", question):
         return Route.BOTH
@@ -415,6 +477,9 @@ def template_sql(question: str) -> list[tuple[str, tuple]]:
                     "WHERE ord_no = ? ORDER BY file_kind DESC, source_file", (n,)))
         out.append((f"SELECT {cols} FROM votes WHERE measure_id = ? ORDER BY meeting_date, roll_call_seq, commissioner",
                     (f"HEARING ORD {n}",)))
+    for mid in res:   # a motion that rescinded the resolution, made without a resolution of its own
+        out.append((f"SELECT {cols} FROM votes WHERE measure_id = ? ORDER BY meeting_date, roll_call_seq, commissioner",
+                    (f"RESCIND {mid}",)))
     for mid in res + ords:
         out.append(("SELECT meeting_date, measure_id, action, vote, COUNT(*) AS n, group_concat(commissioner, ', ') AS members "
                     "FROM votes WHERE measure_id = ? GROUP BY meeting_date, action, vote ORDER BY meeting_date, vote", (mid,)))
@@ -504,6 +569,10 @@ def template_sql(question: str) -> list[tuple[str, tuple]]:
                     "'outside record supplied by the user; not a Township document and not verified against ELEC' "
                     f"AS provenance FROM campaign_finance{who} ORDER BY member_key, election_year DESC, election",
                     tuple(n.upper() for n in names)))
+    if _DISCLOSURE_WORDS.search(q):
+        out += disclosure_sql(q, names, years)
+    if _ELECTION_WORDS.search(q):
+        out += election_sql(q, names, years)
     if names and re.search(r"abstain|abstention|recus|exception|bill\s*list|\bbills?\b|\bitems?\b", q, re.I):
         # 'Aye, with the exception of Item Number 25-00890, which I abstain on.' -- the AYE is in votes; the
         # abstention on part of the measure is kept word for word in vote_exceptions
@@ -768,6 +837,34 @@ def _scan_slip_span(text: str, q: str) -> str | None:
     return None
 
 
+# A signed form's Record of Vote grid, which a quote cannot tie to members (its columns become runs of names and X's)
+_GRID_QUOTE = re.compile(r"(?i)\bRecord\s+o?f\s+Vote\b|\bAbsent\s*/\s*Excused\b|\bNot\s+Voting\b|(?:\bX\s+){2,}")
+
+
+def _closest_span(text: str | None, q: str) -> str | None:
+    """The page's own words closest to a quote that is not on it, for the model to copy when it retries: as many
+    words as the quote, give or take three, and at least 60% alike. The 2026-12-20 run quoted 2012-11-20 p.12 as
+    'Going to vote yes on the issue and I don't think the cur...'; the page reads 'Going to vote yes on the issue of
+    docks and I don't think the current ...'."""
+    qw = q.split()
+    if len(qw) < 4 or not text:
+        return None
+    words = text.split()
+    low = [w.lower() for w in words]
+    sm = difflib.SequenceMatcher(autojunk=False)
+    sm.set_seq2([w.lower() for w in qw])
+    best, best_r = None, 0.6
+    for size in range(max(4, len(qw) - 3), len(qw) + 4):
+        for i in range(max(1, len(words) - size + 1)):
+            sm.set_seq1(low[i:i + size])
+            if sm.real_quick_ratio() <= best_r or sm.quick_ratio() <= best_r:
+                continue
+            r = sm.ratio()
+            if r > best_r:
+                best, best_r = " ".join(words[i:i + size]), r
+    return best
+
+
 def verify_citation(c: Citation) -> tuple[bool, str, Citation]:
     """Quote must appear verbatim (whitespace/quote-mark normalised) on the cited page.
     If it is on a neighbouring page of the same file, the page number is corrected; if it differs from the page
@@ -789,7 +886,16 @@ def verify_citation(c: Citation) -> tuple[bool, str, Citation]:
         return True, "; ".join(notes), fixed
     if page is None:
         return False, f"no such page: {c.source_file} p.{c.page_number}", c
-    return False, f"quote not found verbatim on {c.source_file} p.{c.page_number}: {c.quote[:80]!r}", c
+    # Say what the page does print, so that a retry can copy it: the closest words on the cited page (or a page
+    # beside it), or, for a vote grid, where a member's vote is to be cited instead.
+    if _GRID_QUOTE.search(c.quote):
+        hint = ("; that is a signed form's Record of Vote grid, whose columns the page's text cannot tie to members: "
+                "do not quote it, cite the vote ledger (sql_evidence on votes or vote_exceptions) for each member's vote")
+    else:
+        near = next((x for d in (0, -1, 1) if (x := _closest_span(
+            normalize_for_match(page if d == 0 else get_page_text(c.source_file, c.page_number + d) or ""), q))), None)
+        hint = f"; the closest words on the page are {near[:300]!r}" if near else ""
+    return False, f"quote not found verbatim on {c.source_file} p.{c.page_number}: {c.quote[:80]!r}{hint}", c
 
 
 def verify_claims(claims: list[Claim], sql_results: list[dict] | None = None) -> tuple[list[Claim], list[str]]:
@@ -866,6 +972,9 @@ Rules:
   amount, use and cite the more precise one.
 - Rows or excerpts from an outside record (source_file starting 'outside_', the campaign_* tables) are data the
   user supplied, not Township documents: call them an outside record whenever you use them.
+- News releases (document_type 'news', source_file like '2025-03-06_news_20893.html') are statements the
+  Township posted on its website, dated by their 'Published on' line. Call them the Township's statement or
+  announcement; they are not Board actions, votes or minutes, and a vote or adoption still needs a Board record.
 - Law excerpts (document_type 'law', source_file like 'N.J.S.A. 10:4-12' or 'N.J. Const. ...') are the
   official text as of the version stated in law_sources. Quote them exactly. You may set what a statute
   says beside what the records show, but never conclude that anyone broke the law: that is for a court
@@ -1084,13 +1193,24 @@ def evidence_mode_answer(question: str, docs: list[dict], sql: list[dict]) -> Dr
 
 OUTSIDE_RECORD_NOTE = ("Source note: the campaign-finance figures above come from an outside record (ELEC data "
                        "supplied by the user), not a Township document, and were not checked against ELEC.")
+DISCLOSURE_NOTE = ("Source note: the financial disclosure entries above come from statements the user downloaded from "
+                   "the DCA Financial Disclosure search (an outside record), not from a Township document.")
+ELECTION_NOTE = ("Source note: the vote counts above are the Essex County Clerk's published election results (an outside "
+                 "record); the 2020 and 2024 counts were never marked final on the results site.")
+_ELECTION_SQL = re.compile(r"(?i)\belection_(?:results|contests)\b")
 _OUTSIDE_SQL = re.compile(r"(?i)\bcampaign_\w+")
+_DISCLOSURE_SQL = re.compile(r"(?i)\bdisclosure_\w+")
 
 
 def uses_outside_record(claims: list[Claim]) -> bool:
     """Whether any verified claim rests on the outside record (a cited 'outside_' file or a campaign_* table)."""
     return any(ct.source_file.startswith("outside_") for cl in claims for ct in cl.citations) or any(
         cl.sql_evidence and _OUTSIDE_SQL.search(cl.sql_evidence) for cl in claims)
+
+
+def uses_disclosures(claims: list[Claim]) -> bool:
+    """Whether any verified claim rests on the financial disclosure tables (disclosure_*)."""
+    return any(cl.sql_evidence and _DISCLOSURE_SQL.search(cl.sql_evidence) for cl in claims)
 
 
 def answer(question: str, force_route: Route | None = None) -> AgentResponse:
@@ -1152,6 +1272,11 @@ def answer(question: str, force_route: Route | None = None) -> AgentResponse:
             text = draft.answer
             if uses_outside_record(final_claims) and "outside record" not in text.lower():
                 text += "\n\n" + OUTSIDE_RECORD_NOTE
+            if uses_disclosures(final_claims) and "financial disclosure" not in text.lower():
+                text += "\n\n" + DISCLOSURE_NOTE
+            if any(cl.sql_evidence and _ELECTION_SQL.search(cl.sql_evidence) for cl in final_claims) and (
+                    "county clerk" not in text.lower()):
+                text += "\n\n" + ELECTION_NOTE
             return AgentResponse(question=question, route=route, answer=text, claims=final_claims,
                                  insufficient_evidence=draft.insufficient_evidence,
                                  sql_queries=[r["sql"] for r in sql_results], citation_failures=failures,

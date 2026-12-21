@@ -133,6 +133,24 @@ CASES: tuple[Case, ...] = (
                  "Antonelli, Kantor, Rivera (AKR)")),
          expect=(r"ANTONELLI KANTOR RIVERA", r"2023-10-19", r"2024-04-04", r"PETRACCO", r"(?i)outside record"),
          tags=("campaign_finance", "outside_record", "contributions")),
+    Case("election-2008-orechio", "How many votes did Carmen Orechio get in the 2008 Nutley commissioner election?",
+         "2,971 votes (11.08%), sixth of nine candidates for the five seats and 29 votes behind Joseph P. Scarpelli "
+         "(3,000) in fifth, according to the Essex County Clerk's results (an outside record); the Board's records do "
+         "not have Orechio on the Board after the May 13, 2008 election.",
+         (Source("outside_elections_2008-05-13_nutley_commissioner.txt", 1, "- Carmen A. ORECHIO 2,971 11.08%"),
+          Source("outside_elections_2008-05-13_nutley_commissioner.txt", 1, "- Joseph P. SCARPELLI 3,000 11.19%")),
+         expect=(r"2,?971", r"(?i)orechio", r"(?i)essex county clerk|outside record"),
+         tags=("elections", "outside_record")),
+    Case("budget-workshop-2025-03-05", "Did the Board of Commissioners hold a budget workshop on March 5, 2025?",
+         "The Township's Sunshine notice (posted February 24, 2025) says the Board \"will hold a Budget Workshop "
+         "Meeting on Wednesday, March 5, 2025 at 10:00AM\", and the June 3, 2025 agenda lists the \"March 5, 2025 "
+         "Budget Workshop\" minutes for the Board's approval; the workshop is not on the Township's meeting calendar "
+         "and its minutes are not posted.",
+         (Source("2025-02-24_news_20778.html", 1,
+                 "will hold a Budget Workshop Meeting on Wednesday, March 5, 2025 at 10:00AM"),
+          Source("2025-06-03_agenda_BOC_Agenda_-_6-3-25_7cf514.pdf", 1, "March 5, 2025 Budget Workshop")),
+         expect=(r"(?i)budget workshop", r"(?i)march 5,? 2025|2025-03-05", r"(?i)june 3,? 2025|2025-06-03"),
+         tags=("news", "minutes", "meetings")),
     Case("audit-2025-recommendations", "What did the auditor recommend in the Township's 2025 audit?",
          "Two recommendations (2025 audit, Summary of Recommendations, p.165): review older appropriated grant "
          "reserves and pursue the DOT receivables and DEP grants and loans; and that management continue to monitor "

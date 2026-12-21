@@ -237,6 +237,9 @@ _LEVY_PATTERNS = (
     re.compile(r"(?is)\(a\)\s*\$\s*" + _LEVY_NUM + r"\s*\(item\s*2\s*below\)\s*for\s+municipal\s+purposes"),
     re.compile(r"(?is)(?:RAISED\s+BY\s+TAXATION\s+FOR\s+MUNICIPAL\s+PURPOSE\w*|Local\s+Tax\s+for\s+Munici\w*\s+Pu\w*)"
                r".{0,60}?07[-\s]?[1l]90\s*\$?\s*" + _LEVY_NUM),
+    # the summary page: "(a) Local Tax for Municipal Purposes Including Reserve for Uncollected Taxes (Item 6(a),
+    # Sheet 11) 39,184,374.69"; a scan can garble everything but "Reserve for Uncollected Taxes ... Sheet 11"
+    re.compile(r"(?is)Reserve\s+for\s+Uncollected\s+Taxes.{0,30}?Sheet\s*[1lI]{1,2}\W{0,4}" + _LEVY_NUM),
 )
 _BUDGET_TITLE = re.compile(r"^((?:19|20)\d{2})\s+(?:(Adopted|Introduced|Certified)\s+)?Municipal\s+Budget(.*)$", re.I)
 
@@ -251,6 +254,36 @@ def budget_docs(conn: sqlite3.Connection) -> list[tuple[int, str, str, str]]:
         stage = "amended" if re.search(r"(?i)amend", m.group(3)) else (m.group(2) or "adopted").lower()
         out.append((int(m.group(1)), stage, title, src))
     return sorted(out)
+
+
+_UFB_TITLE = re.compile(r"^((?:19|20)\d{2})\s+(Adopted|Introduced)\s+User\s+Friendly\s+(?:Municipal\s+)?Budget\s*$", re.I)
+# The user-friendly budget's Anticipated Revenue Summary prints the current year's "Local Tax for Municipal
+# Purposes" twice on one row: under "Total Anticipated Revenue (Current Year)" and again in the General Budget
+# column. Where both budgets are online the figure equals the full budget's line 07-190 (2017, 2021, 2024-2026).
+_UFB_LEVY_ROW = re.compile(r"(?i)\bLocal\s+Tax\s+for\s+Municipal\s+Purposes\b([^\n]*)")
+_UFB_MONEY = re.compile(r"\$\s?(\d[\d.,\- ]*?[.,]\d\d)(?!\d)")  # a scan may print "$40.1 52-370.40"
+
+
+def ufb_docs(conn: sqlite3.Connection) -> list[tuple[int, str, str, str]]:
+    """(year, stage, title, source_file) for each adopted or introduced user-friendly budget."""
+    out = []
+    for title, src in conn.execute("SELECT title, source_file FROM processed_files WHERE document_type = 'financial'"):
+        m = _UFB_TITLE.match((title or "").strip())
+        if m:
+            out.append((int(m.group(1)), m.group(2).lower(), title, src))
+    return sorted(out)
+
+
+def levy_from_ufb(pages: list[tuple[int, str]]) -> tuple[float, int, str, int] | None:
+    """The current year's municipal tax from a user-friendly budget's revenue summary, accepted only where the
+    row's two current-year columns read the same: (amount, page, verbatim row, 2), or None."""
+    for pn, text in pages:
+        for m in _UFB_LEVY_ROW.finditer(text or ""):
+            vals = [int(re.sub(r"\D", "", v)) / 100 for v in _UFB_MONEY.findall(m.group(1))]
+            for a, b in zip(vals, vals[1:]):
+                if a == b and a >= 100_000:
+                    return a, pn, re.sub(r"\s+", " ", m.group(0)).strip(), 2
+    return None
 
 
 def levy_from_pages(pages: list[tuple[int, str]]) -> tuple[float, int, str, int] | None:
@@ -412,6 +445,23 @@ def rebuild_levy(conn: sqlite3.Connection) -> int:
             n += 1
         else:
             log.warning("no tax levy line read from %s", src)
+    # A year whose full budget is not online (or unreadable) takes the figure from that stage's user-friendly
+    # budget; its row keeps the user-friendly budget's title, so the report and agent say where it came from.
+    have = {(y, "adopted" if s != "introduced" else s) for y, s in conn.execute(
+        "SELECT budget_year, stage FROM budget_levy WHERE source_file IN (SELECT source_file FROM processed_files "
+        "WHERE title NOT LIKE '%User Friendly%')")}
+    for year, stage, title, src in ufb_docs(conn):
+        conn.execute("DELETE FROM budget_levy WHERE source_file = ?", (src,))
+        if (year, stage) in have:
+            continue
+        pages = [(int(p), t or "") for p, t in conn.execute(
+            "SELECT page_number, text FROM pages WHERE source_file = ? ORDER BY page_number", (src,))]
+        got = levy_from_ufb(pages)
+        if got:
+            conn.execute("INSERT INTO budget_levy VALUES (?,?,?,?,?,?,?,?)",
+                         (year, stage, title, got[0], src, got[1], got[2], got[3]))
+            have.add((year, stage))
+            n += 1
     return n
 
 

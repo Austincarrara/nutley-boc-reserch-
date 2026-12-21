@@ -1,0 +1,134 @@
+"""The agenda reader on the layouts the Township used from 2008 to 2019, with lines copied from the agendas."""
+from __future__ import annotations
+
+from boc_models import PageText
+from boc_votes import parse_agenda
+
+
+def _items(*pages: str) -> dict[str, tuple[str, str, str]]:
+    out = parse_agenda([PageText(page_number=i + 1, text=t, ocr=False) for i, t in enumerate(pages)])
+    return {a.measure_id: (a.item_type, a.sponsor, a.description) for a in out}
+
+
+def test_sponsor_first_ordinances_and_public_hearings_2008() -> None:
+    """2008-02-19: the sponsor before the number, a page header inside the list, and the ordinances up for adoption
+    under 'PUBLIC HEARINGS: (1)'."""
+    got = _items(
+        "BILLS:\nPage 2/Agenda February 19, 2008\nORDINANCE INTRODUCTIONS: (2)\n"
+        "COMMISSIONER THOMAS J. EVANS/ORDINANCE NO. 3055\n"
+        '"BOND ORDINANCE AMENDING BOND ORDINANCE #2869 PROVIDING\n'
+        "FORWATER DISTRIBUTION SYSTEM IMPROVEMENTS IN THE TOWNSHIP\n"
+        'OF NUTLEY, IN THE COUNTY OF ESSEX, NEW JERSEY." (Public Hearing March 18,\n2008)\n'
+        "Commissioner Orechio/Ordinance No. 3054\n"
+        '"AN ORDINANCE TO AMEND CHAPTER 240 OF THE CODE OF THE\n'
+        'TOWNSHIP OF NUTLEY, SECTION 240-44 ENTITLED POLITICAL SIGNS."\n(Public Hearing March 18, 2008)\n'
+        "PUBLIC HEARINGS: (1)\nAll Advertised in the Nutley Sun issue of Thursday January 24, 2008\n"
+        "COMMISSIONER THOMAS J. EVANS/ORDINANCE NO. 3053\n"
+        '"ORDINANCE PROVIDING FOR RECONSTRUCTION OF THE ROADWAY ON PASSAIC\n'
+        "AVENUE (SECTION 3), IN THE TOWNSHIP OF NUTLEY\"\nRESOLUTIONS: (1)\nCommissioner Evans (1)\n"
+        "No. 41-08/Authorize Refund Overpayment of Taxes/Various Properties\n")
+    assert got["ORD 3055"][:2] == ("ordinance_intro", "EVANS")
+    assert got["ORD 3054"][:2] == ("ordinance_intro", "ORECHIO")
+    assert "POLITICAL SIGNS" in got["ORD 3054"][2]
+    assert got["ORD 3053"][:2] == ("ordinance_adopt", "EVANS")
+    assert "Advertised" not in got["ORD 3053"][2] and "Agenda" not in got["ORD 3055"][2]
+    assert got["RES 41-08"][:2] == ("resolution", "EVANS")
+
+
+def test_ordinance_headings_without_a_colon_and_a_budget_hearing_among_them_2011() -> None:
+    """2011-06-07: 'ORDINANCE INTRODUCTIONS (4)' with no colon, a bond ordinance, and the budget's hearing printed
+    after the last ordinance up for adoption, which is not part of that ordinance's title."""
+    got = _items(
+        "BILLS:\nORDINANCE INTRODUCTIONS (4)\nCommissioner Evans/Bond Ordinance No. 3171\n"
+        '"BOND ORDINANCE PROVIDING FOR DONNA COURT ACQUISITION AND REMEDIATION\n'
+        'AND AUTHORIZING $190,000 BONDS OR NOTES OF THE TOWNSHIP FOR FINANCING PART OF THE COST THEREOF."\n'
+        "(Public Hearing July 5, 2011)\n"
+        "ORDINANCE PUBLIC HEARINGS (2)\nCommissioner Evans/Ordinance No. 3166\n"
+        '"AN ORDINANCE TO EXCEED THE MUNICIPAL BUDGET APPROPRIATION LIMITS AND TO\nESTABLISH A CAP BANK"\n'
+        'Budget Resolution No. 138-11\nPUBLIC HEARING "2011Municipal Budget"\n'
+        "RESOLUTIONS: (14)\nCommissioner Scarpelli (2)\n"
+        'No. 125-11/Award Contract/"2010 Reconstruction of Various Street"/A.J.M. Contractors, Inc.\n')
+    assert got["ORD 3171"][:2] == ("ordinance_intro", "EVANS")
+    assert "$190,000 BONDS" in got["ORD 3171"][2]
+    assert got["ORD 3166"][:2] == ("ordinance_adopt", "EVANS")
+    assert got["ORD 3166"][2].endswith('CAP BANK"')
+    assert "RES 138-11" not in got
+    assert got["RES 125-11"][:2] == ("resolution", "SCARPELLI")
+
+
+def test_two_sponsors_of_one_ordinance_2013() -> None:
+    got = _items("ORDINANCE INTRODUCTIONS: (3)\nMayor Petracco AND Commissioner Evans/Ordinance No. 3232\n"
+                 '"AN ORDINANCE TO AMEND ... SECTION 33 ENTITLED "LIMITS ESTABLISHED" TO ADD THE LOCATIONS SET FORTH\n'
+                 'THEREIN." (Franklin Avenue) (Public Hearing Tuesday, March 19, 2013)\n')
+    assert got["ORD 3232"][:2] == ("ordinance_intro", "PETRACCO, EVANS")
+
+
+def test_resolution_heading_with_its_count_before_the_colon_2015() -> None:
+    """2015-02-03: 'RESOLUTIONS (17):' and 'Commissioner Rogers (1):' (count, then colon), which the reader used to
+    skip, losing every resolution on most 2015 agendas."""
+    got = _items(
+        "ORDINANCE INTRODUCTIONS:\nORDINANCE PUBLIC HEARINGS:\nCommissioner Rogers/Ordinance No. 3303:\n"
+        '"AN ORDINANCE TO AMEND AN ORDINANCE TO FIX THE SALARIES OF CERTAIN\n'
+        'OFFICERS AND EMPLOYEES OF THE TOWNSHIP OF NUTLEY, COUNTY OF ESSEX,\nSTATE OF NEW JERSEY, EFFECTIVE JANUARY 1, 2015."\n'
+        "RESOLUTIONS (17):\nEP/RMC/15",
+        "Agenda - Tuesday, February 3, 2015\nCommissioner Rogers (1):\n"
+        "No. 46-15/Proclaim February 2015 as National Heart Health Month\nCommissioner Tucci (5):\n"
+        "No. 37-15/ Salute and Congratulate Grand Marshal Chuck O'Mara of the Nutley Irish American\nAssociation\n"
+        "MEETING OPEN TO THE PUBLIC:\n")
+    assert got["ORD 3303"][:2] == ("ordinance_adopt", "ROGERS")
+    assert got["RES 46-15"][:2] == ("resolution", "ROGERS")
+    assert got["RES 37-15"][:2] == ("resolution", "TUCCI")
+    assert got["RES 37-15"][2].endswith("Irish American Association")
+
+
+def test_second_reading_heading_and_a_not_adopted_note_2019() -> None:
+    got = _items(
+        "ORDINANCE INTRODUCTIONS: (2)\nCOMMISSIONER THOMAS J. EVANS/ ORDINANCE NO. 3416\n"
+        "ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A\n"
+        "FINANCIAL AGREEMENT WITH PB - 100 METRO URBAN RENEWAL, LLC AND GRANTING\nA TAX EXEMPTION (PUBLIC HEARING MARCH 5, 2019)\n"
+        "ORDINANCE(S) ON SECOND READING AND PUBLIC HEARING(S): (4)\n"
+        "COMMISSIONER THOMAS J. EVANS/ ORDINANCE NO. 3411 (NOT ADOPTED)\n"
+        "ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE EXECUTION OF A\n"
+        "FINANCIAL AGREEMENT WITH PB - 100 METRO URBAN RENEWAL, LLC AND GRANTING\nA TAX EXEMPTION (INTRODUCED DECEMBER 4, 2018)\n")
+    assert got["ORD 3416"][:2] == ("ordinance_intro", "EVANS")
+    assert got["ORD 3411"][:2] == ("ordinance_adopt", "EVANS")
+    assert got["ORD 3411"][2].startswith("(NOT ADOPTED) ORDINANCE OF THE TOWNSHIP")
+
+
+def test_the_current_layout_is_unchanged_2024() -> None:
+    got = _items("ORDINANCE INTRODUCTION(S): (3)\nORDINANCE NO. 3554/COMMISSIONERS THOMAS J. EVANS\n"
+                 "ORDINANCE PROVIDING FOR VARIOUS IMPROVEMENTS TO BE UNDERTAKEN IN\n"
+                 "AND BY THE TOWNSHIP OF NUTLEY (PUBLIC HEARING JULY 2,\n2024)\n")
+    assert got["ORD 3554"][:2] == ("ordinance_intro", "EVANS")
+    assert got["ORD 3554"][2].startswith("ORDINANCE PROVIDING FOR VARIOUS IMPROVEMENTS")
+
+
+def test_a_title_or_starred_note_on_the_ordinance_line_starts_a_new_item_2008_2014() -> None:
+    """2014-11-06 p.1 printed Ordinance 3300's title on the line with its number, and 2008-08-19 a starred note; each
+    must start its own item instead of running on into the ordinance before it."""
+    got = _items(
+        "ORDINANCE INTRODUCTIONS (3):\nCommissioner Evans/Ordinance No. 3299\n"
+        '"AN ORDINANCE TO AMEND AN ORDINANCE CODIFIED IN THE CODE OF THE TOWNSHIP OF NUTLEY, CHAPTER 228,\n'
+        'ENTITLED VEHICLES AND TRAFFIC." (PUBLIC HEARING DECEMBER 2, 2014)\n'
+        'Commissioner Evans/Ordinance No. 3300 "AN ORDINANCE TO AMEND AN ORDINANCE\n'
+        'CODIFIED IN THE CODE OF THE TOWNSHIP OF NUTLEY, CHAPTER 700, ENTITLED ZONING." (PUBLIC HEARING DECEMBER 2, 2014)\n'
+        "Mayor Cocchiola/ Ordinance No. 3070 *(PUBLIC HEARING WILL BE HELD AT THE NEXT\n"
+        'BOARD OF COMMISSIONERS MEETING) "AN ORDINANCE TO AMEND THE CODE."\n'
+        "Commissioner Evans/Ordinance No. 3071*(PUBLIC HEARING WILL BE HELD AT THE\nNEXT MEETING)\n")
+    assert "3300" not in got["ORD 3299"][2] and "ZONING" not in got["ORD 3299"][2]
+    assert got["ORD 3300"][:2] == ("ordinance_intro", "EVANS") and "CHAPTER 700, ENTITLED ZONING" in got["ORD 3300"][2]
+    assert got["ORD 3070"][:2] == ("ordinance_intro", "COCCHIOLA") and "3071" not in got["ORD 3070"][2]
+    assert got["ORD 3071"][:2] == ("ordinance_intro", "EVANS")
+
+
+def test_a_slash_scanned_as_I_after_the_number_2025() -> None:
+    """2025-07-01 p.2: 'ORDINANCE NO. 3594 I COMMISSIONER THOMAS J. EVANS' is an item, while notes that merely start
+    with an ordinance's number are not."""
+    got = _items(
+        "ORDINANCE INTRODUCTIONS:\nORDINANCE NO. 3594 I COMMISSIONER THOMAS J. EVANS\n"
+        "BOND ORDINANCE APPROPRIATING $1,897,000.00 AND AUTHORIZING\n"
+        "ORDINANCE NO. 3595 / COMMISSIONER THOMAS J. EVANS\nBOND ORDINANCE PROVIDING FOR THE ACQUISITION OF NEW\n"
+        "ORDINANCE PUBLIC HEARINGS:\nOrdinance No. 3275 was duly introduced by Mayor Petracco at the Board of\n")
+    assert got["ORD 3594"][:2] == ("ordinance_intro", "EVANS") and "$1,897,000.00" in got["ORD 3594"][2]
+    assert got["ORD 3595"][:2] == ("ordinance_intro", "EVANS")
+    assert "ORD 3275" not in got

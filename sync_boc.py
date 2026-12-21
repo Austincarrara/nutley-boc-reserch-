@@ -188,6 +188,15 @@ def sync(full: bool = False, refresh_days: int = 120, workers: int = 3, evaluate
     else:
         report["law"] = {"relevance": mark_relevance(conn)} if conn.execute(
             "SELECT 1 FROM sqlite_master WHERE name = 'law_sections'").fetchone() else "skipped"
+    if discover is None:                                  # the Township's news releases (boc_news.py), live runs only
+        try:
+            from boc_news import sync as sync_news
+            report["news"] = sync_news(conn)
+        except Exception as e:  # the news pages being down must not stop the sync
+            log.warning("news refresh failed: %s", e)
+            report["news"] = {"error": str(e)[:300]}
+    else:
+        report["news"] = "skipped (offline discovery)"
     from boc_members import sync_member_tables
     report["member_rows"] = sync_member_tables(conn)      # membership/office timelines (code-defined, quoted)
     from boc_finance import rebuild as rebuild_audits

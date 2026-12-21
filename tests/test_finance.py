@@ -141,3 +141,55 @@ def test_tax_split_read_from_old_and_new_statement_layouts():
                    "county_tax": (17612513.14, 2), "total_levy": (107713131.97, 3)}
     new = "   5c. Total 2024 Tax Levy                                       $     130,907,768.69\n"
     assert tax_split_from_pages([new])["total_levy"] == (130907768.69, 1)
+
+
+def test_levy_read_from_the_summary_page_even_when_the_scan_garbles_it():
+    """The budget's summary page: '(a) Local Tax for Municipal Purposes Including Reserve for Uncollected Taxes
+    (Item 6(a), Sheet 11) 40,152,370.40'; the 2018 introduced budget's scan keeps only part of the label."""
+    from boc_finance import levy_from_pages
+    garbled = ("Local Tax for Munic lncludi Reserve for Uncollected Taxes a , Sheet I { 40,152,370.40 "
+               "Addition to Local District School Ta")
+    assert levy_from_pages([(4, garbled)])[:2] == (40152370.40, 4)
+    clean = "Reserve for Uncollected Taxes {Item 6(a), Sheet 11) 37,356,357.00 {b) Addition to Local District School"
+    assert levy_from_pages([(4, clean)])[0] == 37356357.00
+    # the reserve line on the same page is not the levy
+    assert levy_from_pages([(4, "3. Reserve for Uncollected Taxes (Item M, Sheet 29)- Based on Estimated 96.27% "
+                                "Percent of Tax Collections 4,364,696.00")]) is None
+
+
+def test_levy_from_a_user_friendly_budget_needs_both_current_year_columns():
+    from boc_finance import levy_from_ufb
+    scan = ("07 Local Tax for Municipal Purposes -4.1901 ($1.753.864.83) $41.906.235.23 $40.1 52-370.40 "
+            "$40.152.370.40\n07 Minimum Librarv Tax 1.8501 $22.4ss.29")
+    amount, page, quote, reads = levy_from_ufb([(3, scan)])
+    assert (amount, page, reads) == (40152370.40, 3, 2) and quote.endswith("$40.152.370.40")
+    clean = ("07 Local Tax for Municipal Purposes -3.04% ($1,215,362.32) $39,923,737.01 $38,708,374.69 "
+             "$38,708,374.69 $0.00 $0.00")
+    assert levy_from_ufb([(3, clean)])[0] == 38708374.69
+    # the two current-year columns disagree (a misread digit): no figure
+    assert levy_from_ufb([(3, "Local Tax for Municipal Purposes -3.04% ($1,215,362.32) $39,923,737.01 "
+                              "$38,708,374.69 $38,708,874.69 $0.00 $0.00")]) is None
+
+
+def test_user_friendly_budget_only_fills_a_year_without_a_full_budget(tmp_path, monkeypatch) -> None:
+    import sqlite3
+    from types import SimpleNamespace
+
+    import boc_finance
+
+    monkeypatch.setattr(boc_finance, "get_settings", lambda: SimpleNamespace(pdf_dir=str(tmp_path)))
+    conn = sqlite3.connect(":memory:")
+    conn.executescript("CREATE TABLE processed_files (source_file TEXT, title TEXT, document_type TEXT);"
+                       "CREATE TABLE pages (source_file TEXT, page_number INTEGER, text TEXT, ocr INTEGER);")
+    conn.executemany("INSERT INTO processed_files VALUES (?, ?, 'financial')", [
+        ("b2017.pdf", "2017 Adopted Municipal Budget"), ("u2017.pdf", "2017 Adopted User Friendly Municipal Budget"),
+        ("u2018.pdf", "2018 Adopted User Friendly Budget")])
+    row = "Local Tax for Municipal Purposes -1% ($1.00) $1,000,000.00 {v} {v} $0.00"
+    conn.executemany("INSERT INTO pages VALUES (?, ?, ?, 0)", [
+        ("b2017.pdf", 19, "a) Local Tax for Municipal Purposes 07-190 38,708,374.69 37,687,738.87"),
+        ("u2017.pdf", 3, row.format(v="$39,436,279.69")), ("u2018.pdf", 3, row.format(v="$40,152,370.40"))])
+    boc_finance.init_schema(conn)
+    with conn:
+        assert boc_finance.rebuild_levy(conn) == 2
+    got = conn.execute("SELECT budget_year, stage, amount, source_file FROM budget_levy ORDER BY 1").fetchall()
+    assert got == [(2017, "adopted", 38708374.69, "b2017.pdf"), (2018, "adopted", 40152370.40, "u2018.pdf")]

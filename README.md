@@ -27,6 +27,9 @@ the records do not answer a question, the agent says so.
 | Each budget's levy cap sheet (the 2% increase, exclusions for health insurance, pensions, debt service and capital, the cap bank used, the maximum allowed and how far under it the levy came), 2020-2026; and each Annual Financial Statement's split of the whole property tax (total levy, school district tax, county taxes, the Township's own amount) | the budgets and Annual Financial Statements (`boc_finance.py`, read from the PDFs' layout) | `budget_levy_cap`, `tax_levy_split` |
 | Campaign-finance summaries per member and election (NJ ELEC totals and filing logs, 1992-2028) | **outside record**: a Word compilation the user supplied; ELEC itself refuses automated access | `campaign_finance`, `campaign_filings` (`document_type = 'outside_record'`; never mixed with Township records) |
 | Itemized campaign contributions to the five current members (giver, employer, date, amount) and givers whose name matches a bill-list payee | **outside record**: ELEC's contribution search, exported to .xlsx by the user | `campaign_contributions` (one spreadsheet row = one citable page), `campaign_vendor_matches` (name matches only) |
+| Financial Disclosure Statements filed under the Local Government Ethics Law by Nutley officials (2020-2026): positions held, sources of income over $2,000, fees, gifts, business interests and New Jersey real property | **outside record**: statements the user downloaded from the [DCA Financial Disclosure search](https://fds.dca.nj.gov/njdca_prod/fdssearch.aspx) (`boc_disclosures.py`; the PDFs themselves stay out of git in `data/outside/fds/`) | `disclosure_files`, `disclosure_statements`, `disclosure_positions`, `disclosure_items`. Spouse and dependent names, addresses and any income source that is a person's name are never stored (masked as `[spouse's name]`, `[private individual]`, ...) |
+| The Township's news releases, Dec 2015 to date: Sunshine notices of Board meetings, statements by the Mayor and commissioners (litigation, redevelopment, the budget), notices to residents | [nutleynj.org News](https://www.nutleynj.org/news/category/437/) (`boc_news.py`; each post is one document of type `news`, dated by its "Published on" line; posts are the Township's statements, not Board actions) | `township_news`, plus `processed_files`/`pages`/`chunks` |
+| Commissioner election results, 2008-2024: every candidate's votes, place, and whether the Board's own records have them on the Board afterwards | **outside record**: the [Essex County Clerk's results pages](https://www.essexclerk.com/Election/) (2008, 2012, 2016) and the results site the Clerk links to (2020, 2024; never marked final there) (`boc_elections.py`; the pages as read are kept in `data/outside/elections/`) | `election_contests`, `election_results` |
 | Meetings (incl. cancelled and special) and video links | portal + archive | `meetings`, `media_links` |
 | New Jersey statutes and constitution, with legislative history | NJ Legislature bulk files | `law_sections`, `law_history`, `law_changes` |
 | Every statute a Board document cites | Board documents | `law_citations` |
@@ -58,7 +61,10 @@ the records do not answer a question, the agent says so.
 
 Each vote carries the **date it was cast**. Court-reporter files often bundle a meeting with its
 continued sittings (e.g. the Dec 18, 2018 file also holds the Dec 20 continued meeting); sittings are
-split by dated page headers, recording notes and the clerk's own statements. A transcript roll call
+split by dated page headers, recording notes and the clerk's own statements. Typed minutes do the same
+("A continued meeting of the Board of Commissioners was held on Friday, June 4, 2010", with the clerk
+calling the roll again: that day's votes take that day's attendance, so Evans, absent on June 1 and present
+on June 4, 2010, is recorded as voting on June 4). A transcript roll call
 is not stored again when a certified grid exists for the same date and measure; a disagreement is
 logged as `source_conflict`. The motion to go into executive session is itself a numbered resolution:
 the transcript's roll call is matched to the day's certified closed-session resolution, and where the
@@ -78,9 +84,11 @@ agenda items or search chunks, and two readings of one certified form are reconc
 (a disagreement becomes a `source_conflict`). In transcripts, the motion to open or close an
 ordinance's public hearing ("Anybody like to be heard on Ordinance 3519? ... Move to close.") is
 recorded as `HEARING ORD 3519`, a motion to amend as `AMEND ORD 3414`, and only "Move the ordinance"
-is the vote on the ordinance. An ordinance already voted on at a sitting is not credited with a
+is the vote on the ordinance. A motion that rescinds a resolution without a number of its own ("rescind
+Resolution No. 357-16 ... So moved.", Dec 29, 2016) is `RESCIND RES 357-16`, so its AYEs are not counted as
+votes for No. 357-16. An ordinance already voted on at a sitting is not credited with a
 second vote: an unnumbered motion is matched to the agenda ordinance whose title was read, or left
-`UNIDENTIFIED` (its summary keeps what was read). A bare "I'll move it." right after a hearing is closed is the vote on that ordinance. When a member votes Aye on a list but abstains on one item ("Aye, with the exception of Item Number 25-00890, which I abstain on."), the AYE stays in `votes` and the member's words go to `vote_exceptions` as `partial_abstention`. A member who answers, is queried ("No?") and answers differently is recorded with the corrected answer, and both answers are kept as `vote_corrected` ("Aye. … No, no. All right. I'm mixed up guys, sorry.", Feb 19, 2019). When the Board takes a roll call again ("Revote. … call the roll again.", June 20, 2017), the revote is the vote and the first answers are kept as `superseded_by_revote`, so nothing is counted twice. Courtesies are not votes ("No worries. Thank you." is not a NAY).
+`UNIDENTIFIED` (its summary keeps what was read). A bare "I'll move it." right after a hearing is closed is the vote on that ordinance. When a member votes Aye on a list but abstains on one item ("Aye, with the exception of Item Number 25-00890, which I abstain on."), the AYE stays in `votes` and the member's words go to `vote_exceptions` as `partial_abstention`. A member who answers, is queried ("No?") and answers differently is recorded with the corrected answer, and both answers are kept as `vote_corrected` ("Aye. … No, no. All right. I'm mixed up guys, sorry.", Feb 19, 2019); so is one who takes back a finished answer in the same breath ("Aye. Oh, I'm sorry. I abstain.", Dec 1, 2020, an abstention as the signed form records). When the Board takes a roll call again ("Revote. … call the roll again.", June 20, 2017), the revote is the vote and the first answers are kept as `superseded_by_revote`, so nothing is counted twice. Courtesies are not votes ("No worries. Thank you." is not a NAY).
 
 ## Architecture
 
@@ -101,7 +109,10 @@ second vote: an unnumbered motion is matched to the agenda ordinance whose title
 | `boc_payments.py` | Bill lists -> `payments` (P.O., vendor, amount, department split) and `bill_lists` (does each list add up to its printed total?) |
 | `boc_finance.py` | Annual audits -> the auditor's Summary of Recommendations (`audit_recommendations`), the Corrective Action Plan on the prior year's (`audit_corrective_action`) and the Officials in Office schedule (`audit_officials`), verbatim with file and page; each municipal budget's tax levy for municipal purposes (`budget_levy`), its levy cap sheet (`budget_levy_cap`) and each Annual Financial Statement's split of the property tax (`tax_levy_split`) |
 | `boc_campaign.py` | Imports outside records the user supplies: a Word compilation of NJ ELEC campaign-finance summaries -> `campaign_finance`, `campaign_filings`; ELEC's itemized contributions export (.xlsx) -> `campaign_contributions`, plus giver/payee name matches -> `campaign_vendor_matches` |
-| `report_boc.py` | Writes `reports/boc_knowledge_report.md` and CSVs (meetings, ordinances, split votes, non-fair-and-open contracts, closed sessions) from the read-only database |
+| `boc_news.py` | Reads the Township's news releases: title, publication date, body and links of each post, stored once by the SHA-256 of its text (a re-posted text is a duplicate; an edited post replaces its copy); the weekly sync fetches new posts |
+| `boc_elections.py` | Reads Nutley's commissioner election results from the Essex County Clerk (outside record): each candidate's line as printed, the count's status, and whether `member_terms` has the candidate on the Board afterwards |
+| `boc_disclosures.py` | Imports Financial Disclosure Statements the user downloads from DCA (outside record): keeps statements with a Nutley position, stores each once by its FDS number, and masks every person's name on them |
+| `report_boc.py` | Writes `reports/boc_knowledge_report.md` and CSVs (meetings, ordinances, split votes, non-fair-and-open contracts, closed sessions, `member_payments.csv` for bill-list lines made out to Board members by name, `commissioner_disclosures.csv` and `disclosure_matches.csv` for the disclosure statements) from the read-only database |
 | `overview_boc.py` | One-page HTML overview (`reports/overview.html`): coverage, findings, members, the eval questions and the modules, all read from the database and the report |
 | `eval_boc.py` | Twenty-four ground-truth questions (the spec's ten plus payments, abstentions, campaign finance, contributions, the annual audits, a redevelopment plan, a settlement, the tax levy, a member marked yes on votes they missed, a vote on which the transcript and the signed form disagree, and an ordinance whose introduction was voted down); exits non-zero unless all pass |
 
@@ -151,6 +162,9 @@ python boc_finance.py              # re-read the audits' recommendations, offici
 python boc_campaign.py --import "ELEC summary.docx"   # add a campaign-finance compilation (stored once, by SHA-256)
 python boc_campaign.py --contributions "contributions.xlsx"   # add ELEC's itemized contributions export (once, by SHA-256)
 python boc_campaign.py --rematch   # recompute giver/payee name matches after new bill lists
+python boc_elections.py            # commissioner election results from the Essex County Clerk (saved pages are reused)
+python boc_news.py                 # the Township's news releases (first run: every listing page; --show lists Board-related posts)
+python boc_disclosures.py data/outside/fds/*.pdf   # add downloaded disclosure statements (each file once, by SHA-256; --dry to preview)
 python eval_boc.py                 # 24 ground-truth questions; --json for a machine-readable report
 python report_boc.py               # knowledge report + CSVs in reports/ (--after 2026-11-05 for "what changed since")
 python overview_boc.py             # reports/overview.html, a one-page summary of the above
@@ -164,7 +178,8 @@ me the history of Commissioner Kelly · What does N.J.S.A. 40A:2-17 require for 
 How much did the Township pay 777 Nutley, LLC in 2025? · Which bill items did Commissioner Tucci
 abstain on? · What campaign contributions did Commissioner Petracco report for 2024? · Did Thomas
 Greco Publishing contribute to any commissioner's campaign? · Which campaign contributors are also
-Township vendors?*
+Township vendors? · What business interests did Commissioner Tucci list on his financial disclosure
+statement? · How many votes did Carmen Orechio get in the 2008 commissioner election?*
 
 ## Schedule
 
@@ -311,7 +326,13 @@ certain stays `UNIDENTIFIED`. Further rules, each from a case found in the trans
 * The portal holds agendas and minutes from 2008, resolutions/ordinances/proclamations from 2016,
   reports from 2018, and meeting videos from Oct 2014. Nothing before 2008 is online.
 * Some held meetings have no minutes online (the `meetings` table lists every meeting; compare with
-  `processed_files`). Recent minutes are usually posted weeks after the meeting.
+  `processed_files`). Recent minutes are usually posted weeks after the meeting. Each agenda's MINUTES
+  heading lists the earlier minutes the Board is to approve; `report_boc.py` reads those lists (2008-2026)
+  and checks each against what is posted, so minutes that were written but never posted, and meetings
+  missing from the Township's calendar (budget workshops, continued meetings), are listed for an OPRA
+  request in report section 9 and `reports/minutes_listed.csv`. A continued sitting whose minutes are bound
+  into an earlier meeting's file counts as posted. The same section lists Board meetings announced by a
+  Sunshine notice on the Township's News page that are missing from the calendar, quoting each notice.
 * Resolution and ordinance PDFs are often posted **before certification** (blank vote grid,
   `grid_blank`); the weekly sync re-checks recent files and re-ingests a replaced file.
 * Votes are recorded only from what the documents show. `vote_exceptions` lists every response that
@@ -328,7 +349,17 @@ certain stays `UNIDENTIFIED`. Further rules, each from a case found in the trans
   Itemized contributions enter the same way (an ELEC export the user supplies). A giver is linked to
   a payee only by *name* (`campaign_vendor_matches`): the same name can be a different firm, an
   employee is not the employer, and the report names organisations only. Nothing in the data says
-  whether a law was broken. Officials' financial disclosure statements are not included.
+  whether a law was broken.
+* Election results come from the Essex County Clerk, whose site lists Nutley's commissioner elections from
+  2008; the 2004 and earlier results are not there. The 2020 (vote-by-mail) and 2024 counts are as last
+  posted on the results site, which never marked them final, so the certified totals may differ slightly.
+* Financial disclosure statements enter only as PDFs the user downloads (`boc_disclosures.py`); the
+  files supplied so far hold the commissioners' statements for 2020 and 2026 (Kelly 2021-2026; Tucci
+  2020 only). Report section 6.13 compares the organisations named on any Nutley statement with
+  bill-list payees and campaign givers *by name only*; filers other than commissioners appear by
+  position, never by name. Section 6.12 lists bill-list lines made out to Board members by name and
+  quotes the Township Code provision (§ 127-32, Medicare premium reimbursement) that the record ties
+  them to; the reason for each line is not printed on the bill lists.
 * Finance records (budgets, audits, statements) are discovered on the Township's finance pages, not the
   meetings portal, and are stored undated. The audits' "Officials in Office" schedules sometimes list
   only one of a year's office-holders (2016, 2020, 2024) or date a change to the election rather than the
@@ -340,10 +371,10 @@ certain stays `UNIDENTIFIED`. Further rules, each from a case found in the trans
 * An "Adopt" ordinance file is not proof of adoption: 36 of them repeat the introduction file word
   for word. The report counts an ordinance as adopted only on a recorded adoption roll call.
 
-Coverage on 2026-12-20: 2,654 files (2,586 documents once 68 re-posted copies are counted once),
-51,732 document pages, 518 meeting dates (501 held, 443 with minutes online), 9,865 roll calls and
-47,556 member votes (21,237 from certified forms, 20,504 from transcripts, 5,815 from typed
-minutes), 517 ordinance numbers, 54,742 bill-list payment lines from 258 bill lists, 122 Township
-finance records (7,777 pages; 17 annual audits, 2009-2025, with 58 recommendations and 335
-officials-schedule rows), 373 department reports, 1,243 itemized campaign contributions (outside
-record) and 55,955 NJ statute sections.
+Coverage on 2026-12-21: 3,237 files (3,169 documents once 68 re-posted copies are counted once, including
+576 Township news releases and 7 outside records such as the county's election results), 52,339 document
+pages, 518 meeting dates (501 held, 443 with minutes online), 9,709 roll calls and 46,768 member votes
+(21,237 from certified forms, 19,716 from transcripts, 5,815 from typed minutes), 541 ordinance numbers,
+54,742 bill-list payment lines from 258 bill lists, 124 Township finance records (7,803 pages; 17 annual
+audits, 2009-2025, with 58 recommendations and 335 officials-schedule rows), 373 department reports, 1,243
+itemized campaign contributions (outside record) and 55,955 NJ statute sections.
