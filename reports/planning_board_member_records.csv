@@ -1,0 +1,499 @@
+meeting_date,member_key,seat,kind,answer,note,subject,all_members_answers,designee_also_voted,source_file,page_number
+2016-01-06,SCARPELLI,Commissioner,attendance,PRESENT,,,PRESENT 10,0,2016-01-06_planning_board_Planning_Board_minutes_PB_Minutes_-_1-6-16_a857ed.pdf,1
+2016-01-20,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 1",0,2016-01-20_planning_board_Planning_Board_minutes_PB_Minutes_-_1-20-16_938f86.pdf,1
+2016-02-24,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 8, EXCUSED 3",0,2016-02-24_planning_board_Planning_Board_minutes_PB_Minutes_-_2-24-16_8afddf.pdf,1
+2016-03-02,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 8, EXCUSED 3",0,2016-03-02_planning_board_Planning_Board_minutes_PB_Minutes_-_3-2-16_6ed4c2.pdf,1
+2016-03-16,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 1",0,2016-03-16_planning_board_Planning_Board_minutes_PB_Minutes_-_3-16-16_570b31.pdf,1
+2016-04-06,SCARPELLI,Commissioner,attendance,EXCUSED,,,"EXCUSED 6, PRESENT 5",0,2016-04-06_planning_board_Planning_Board_minutes_PB_Minutes_-_4-6-16_ba75c6.pdf,1
+2016-04-20,SCARPELLI,Commissioner,attendance,EXCUSED,,,"PRESENT 6, EXCUSED 5",0,2016-04-20_planning_board_Planning_Board_minutes_PB_Minutes_-_4-20-16_f3ad50.pdf,1
+2016-05-18,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 2",0,2016-05-18_planning_board_Planning_Board_minutes_PB_Minutes_-_5-18-16_eb191f.pdf,1
+2016-06-01,SCARPELLI,Mayor,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 4",0,2016-06-01_planning_board_Planning_Board_minutes_PB_Minutes_-_6-1-16_e4c18e.pdf,1
+2016-06-15,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 2",0,2016-06-15_planning_board_Planning_Board_minutes_PB_Minutes_-_6-15-16_4b1fb4.pdf,1
+2016-06-15,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 2",0,2016-06-15_planning_board_Planning_Board_minutes_PB_Minutes_-_6-15-16_4b1fb4.pdf,1
+2016-07-06,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 2",0,2016-07-06_planning_board_Planning_Board_minutes_PB_Minutes_-_7-6-16_09f53f.pdf,1
+2016-07-06,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 2",0,2016-07-06_planning_board_Planning_Board_minutes_PB_Minutes_-_7-6-16_09f53f.pdf,1
+2016-07-13,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 8, EXCUSED 4",0,2016-07-13_planning_board_Planning_Board_minutes_PB_Minutes_-_7-13-16_220e04.pdf,1
+2016-07-13,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 8, EXCUSED 4",0,2016-07-13_planning_board_Planning_Board_minutes_PB_Minutes_-_7-13-16_220e04.pdf,1
+2016-08-03,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 3",0,2016-08-03_planning_board_Planning_Board_minutes_PB_Minutes_-_8-3-16_681559.pdf,1
+2016-08-03,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2016-08-03_planning_board_Planning_Board_minutes_PB_Minutes_-_8-3-16_681559.pdf,1
+2016-09-07,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2016-09-07_planning_board_Planning_Board_minutes_PB_Minutes_-_9-7-16_30d714.pdf,1
+2016-09-07,SCARPELLI,Mayor,attendance,EXCUSED,,,"PRESENT 12, EXCUSED 1",0,2016-09-07_planning_board_Planning_Board_minutes_PB_Minutes_-_9-7-16_30d714.pdf,1
+2016-09-21,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2016-09-21_planning_board_Planning_Board_minutes_PB_Minutes_-_9-21-16_fb81f7.pdf,1
+2016-09-21,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2016-09-21_planning_board_Planning_Board_minutes_PB_Minutes_-_9-21-16_fb81f7.pdf,1
+2016-10-05,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 8, EXCUSED 5",0,2016-10-05_planning_board_Planning_Board_minutes_PB_Minutes_-_10-5-16_0c3c32.pdf,1
+2016-10-05,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 8, EXCUSED 5",0,2016-10-05_planning_board_Planning_Board_minutes_PB_Minutes_-_10-5-16_0c3c32.pdf,1
+2016-10-19,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2016-10-19_planning_board_Planning_Board_minutes_PB_Minutes_-_10-19-16_97e809.pdf,1
+2016-10-19,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2016-10-19_planning_board_Planning_Board_minutes_PB_Minutes_-_10-19-16_97e809.pdf,1
+2016-11-02,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 8, EXCUSED 5",0,2016-11-02_planning_board_Planning_Board_minutes_PB_Minutes_-_11-2-16_c0beb7.pdf,1
+2016-11-02,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 8, EXCUSED 5",0,2016-11-02_planning_board_Planning_Board_minutes_PB_Minutes_-_11-2-16_c0beb7.pdf,1
+2016-12-07,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 4",0,2016-12-07_planning_board_Planning_Board_minutes_PB_Minutes_-_12-7-16_c55393.pdf,1
+2016-12-07,SCARPELLI,Mayor,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 4",0,2016-12-07_planning_board_Planning_Board_minutes_PB_Minutes_-_12-7-16_c55393.pdf,1
+2016-12-21,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 6",0,2016-12-21_planning_board_Planning_Board_minutes_PB_Minutes_-_12-21-16_bca4e3.pdf,1
+2016-12-21,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 7, EXCUSED 6",0,2016-12-21_planning_board_Planning_Board_minutes_PB_Minutes_-_12-21-16_bca4e3.pdf,1
+2017-01-04,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 6",0,2017-01-04_planning_board_Planning_Board_minutes_PB_Minutes_-_1-4-17_8787b6.pdf,1
+2017-01-04,SCARPELLI,Mayor,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 6",0,2017-01-04_planning_board_Planning_Board_minutes_PB_Minutes_-_1-4-17_8787b6.pdf,1
+2017-01-18,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 4",0,2017-01-18_planning_board_Planning_Board_minutes_PB_Minutes_-_1-18-17_d39359.pdf,1
+2017-01-18,SCARPELLI,Mayor,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 4",0,2017-01-18_planning_board_Planning_Board_minutes_PB_Minutes_-_1-18-17_d39359.pdf,1
+2017-02-01,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 6",0,2017-02-01_planning_board_Planning_Board_minutes_PB_Minutes_-_2-1-17_b9bfc6.pdf,1
+2017-02-01,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 7, EXCUSED 6",0,2017-02-01_planning_board_Planning_Board_minutes_PB_Minutes_-_2-1-17_b9bfc6.pdf,1
+2018-01-03,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 2",0,2018-01-03_planning_board_Planning_Board_minutes_PB_Minutes_-_1-3-18_830b00.pdf,1
+2018-01-03,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 2",0,2018-01-03_planning_board_Planning_Board_minutes_PB_Minutes_-_1-3-18_830b00.pdf,1
+2018-01-03,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 5, EXCUSED 2",0,2018-01-03_planning_board_Planning_Board_minutes_PB_Exec_Minutes_-_1-3-18_ce2cd1.pdf,1
+2018-01-03,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 5, EXCUSED 2",0,2018-01-03_planning_board_Planning_Board_minutes_PB_Exec_Minutes_-_1-3-18_ce2cd1.pdf,1
+2018-01-17,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 1",0,2018-01-17_planning_board_Planning_Board_minutes_PB_Minutes_-_1-17-18_3bc11f.pdf,1
+2018-01-17,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 1",0,2018-01-17_planning_board_Planning_Board_minutes_PB_Minutes_-_1-17-18_3bc11f.pdf,1
+2018-01-17,EVANS,Commissioner,vote,YES,,,YES 7,0,2018-01-17_planning_board_Planning_Board_minutes_PB_Minutes_-_1-17-18_3bc11f.pdf,4
+2018-01-17,SCARPELLI,Mayor,vote,YES,,,YES 7,0,2018-01-17_planning_board_Planning_Board_minutes_PB_Minutes_-_1-17-18_3bc11f.pdf,4
+2018-02-07,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2018-02-07_planning_board_Planning_Board_minutes_PB_Minutes_-_2-7-18_76db5b.pdf,1
+2018-02-07,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2018-02-07_planning_board_Planning_Board_minutes_PB_Minutes_-_2-7-18_76db5b.pdf,1
+2018-02-28,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2018-02-28_planning_board_Planning_Board_minutes_PB_Minutes_-_2-28-18_796b5e.pdf,1
+2018-02-28,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2018-02-28_planning_board_Planning_Board_minutes_PB_Minutes_-_2-28-18_796b5e.pdf,1
+2018-04-04,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2018-04-04_planning_board_Planning_Board_minutes_PB_Exec_Minutes_-_4-4-18_a8ef4b.pdf,1
+2018-04-04,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2018-04-04_planning_board_Planning_Board_minutes_PB_Exec_Minutes_-_4-4-18_a8ef4b.pdf,1
+2018-04-04,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2018-04-04_planning_board_Planning_Board_minutes_PB_Minutes_-_4-4-18_8a2652.pdf,1
+2018-04-04,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2018-04-04_planning_board_Planning_Board_minutes_PB_Minutes_-_4-4-18_8a2652.pdf,1
+2018-04-04,EVANS,Commissioner,vote,YES,,,YES 8,0,2018-04-04_planning_board_Planning_Board_minutes_PB_Minutes_-_4-4-18_8a2652.pdf,9
+2018-04-04,SCARPELLI,Mayor,vote,YES,,,YES 8,0,2018-04-04_planning_board_Planning_Board_minutes_PB_Minutes_-_4-4-18_8a2652.pdf,9
+2018-04-11,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 11, EXCUSED 2",0,2018-04-11_planning_board_Planning_Board_minutes_PB_Minutes_-_4-11-18_e6e920.pdf,1
+2018-04-11,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2018-04-11_planning_board_Planning_Board_minutes_PB_Minutes_-_4-11-18_e6e920.pdf,1
+2018-05-02,EVANS,Commissioner,attendance,PRESENT,,,PRESENT 13,0,2018-05-02_planning_board_Planning_Board_minutes_PB_Minutes_-_5-2-18_bcaf22.pdf,1
+2018-05-02,SCARPELLI,Mayor,attendance,PRESENT,,,PRESENT 13,0,2018-05-02_planning_board_Planning_Board_minutes_PB_Minutes_-_5-2-18_bcaf22.pdf,1
+2018-05-02,EVANS,Commissioner,vote,YES,,,YES 9,0,2018-05-02_planning_board_Planning_Board_minutes_PB_Minutes_-_5-2-18_bcaf22.pdf,8
+2018-05-02,SCARPELLI,Mayor,vote,YES,,,YES 9,0,2018-05-02_planning_board_Planning_Board_minutes_PB_Minutes_-_5-2-18_bcaf22.pdf,8
+2018-05-16,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 8, EXCUSED 6",0,2018-05-16_planning_board_Planning_Board_minutes_PB_Minutes_-_5-16-18_7d713e.pdf,1
+2018-05-16,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 8, EXCUSED 6",0,2018-05-16_planning_board_Planning_Board_minutes_PB_Minutes_-_5-16-18_7d713e.pdf,1
+2018-06-06,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 8, EXCUSED 5",0,2018-06-06_planning_board_Planning_Board_minutes_PB_Minutes_-_6-6-18_104f50.pdf,1
+2018-06-06,SCARPELLI,Mayor,attendance,EXCUSED,,,"PRESENT 8, EXCUSED 5",0,2018-06-06_planning_board_Planning_Board_minutes_PB_Minutes_-_6-6-18_104f50.pdf,1
+2018-06-20,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2018-06-20_planning_board_Planning_Board_minutes_PB_Minutes_-_6-20-18_7ddb19.pdf,1
+2018-06-20,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2018-06-20_planning_board_Planning_Board_minutes_PB_Minutes_-_6-20-18_7ddb19.pdf,1
+2018-07-11,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2018-07-11_planning_board_Planning_Board_minutes_PB_Minutes_-_7-11-18_035dd9.pdf,1
+2018-07-11,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2018-07-11_planning_board_Planning_Board_minutes_PB_Minutes_-_7-11-18_035dd9.pdf,1
+2018-08-01,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2018-08-01_planning_board_Planning_Board_minutes_PB_Minutes_-_8-1-18_2d47e6.pdf,1
+2018-08-01,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2018-08-01_planning_board_Planning_Board_minutes_PB_Minutes_-_8-1-18_2d47e6.pdf,1
+2018-08-01,EVANS,Commissioner,vote,YES,,,YES 8,0,2018-08-01_planning_board_Planning_Board_minutes_PB_Minutes_-_8-1-18_2d47e6.pdf,5
+2018-08-01,SCARPELLI,Mayor,vote,YES,,,YES 8,0,2018-08-01_planning_board_Planning_Board_minutes_PB_Minutes_-_8-1-18_2d47e6.pdf,5
+2018-08-29,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2018-08-29_planning_board_Planning_Board_minutes_PB_Minutes_-_8-29-18_1146a4.pdf,1
+2018-08-29,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2018-08-29_planning_board_Planning_Board_minutes_PB_Minutes_-_8-29-18_1146a4.pdf,1
+2018-09-05,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2018-09-05_planning_board_Planning_Board_minutes_PB_Minutes_-_9-5-18_cf5306.pdf,1
+2018-09-05,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2018-09-05_planning_board_Planning_Board_minutes_PB_Minutes_-_9-5-18_cf5306.pdf,1
+2018-09-05,EVANS,Commissioner,vote,YES,,Preliminary and Final Major Subdivision,YES 7,0,2018-09-05_planning_board_Planning_Board_minutes_PB_Minutes_-_9-5-18_cf5306.pdf,8
+2018-09-05,SCARPELLI,Mayor,vote,YES,,Preliminary and Final Major Subdivision,YES 7,0,2018-09-05_planning_board_Planning_Board_minutes_PB_Minutes_-_9-5-18_cf5306.pdf,8
+2018-09-05,EVANS,Commissioner,vote,YES,,,YES 7,0,2018-09-05_planning_board_Planning_Board_minutes_PB_Minutes_-_9-5-18_cf5306.pdf,9
+2018-09-05,SCARPELLI,Mayor,vote,YES,,,YES 7,0,2018-09-05_planning_board_Planning_Board_minutes_PB_Minutes_-_9-5-18_cf5306.pdf,9
+2018-09-19,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 10, EXCUSED 3",0,2018-09-19_planning_board_Planning_Board_minutes_PB_Minutes_-_9-19-18_6c69b1.pdf,1
+2018-09-19,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2018-09-19_planning_board_Planning_Board_minutes_PB_Minutes_-_9-19-18_6c69b1.pdf,1
+2018-10-03,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 4",0,2018-10-03_planning_board_Planning_Board_minutes_PB_Minutes_-_10-3-18_f03349.pdf,1
+2018-10-03,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2018-10-03_planning_board_Planning_Board_minutes_PB_Minutes_-_10-3-18_f03349.pdf,1
+2018-10-17,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 4",0,2018-10-17_planning_board_Planning_Board_minutes_PB_Minutes_-_10-17-18_bd54eb.pdf,1
+2018-10-17,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2018-10-17_planning_board_Planning_Board_minutes_PB_Minutes_-_10-17-18_bd54eb.pdf,1
+2018-10-17,SCARPELLI,Mayor,vote,YES,,,YES 8,0,2018-10-17_planning_board_Planning_Board_minutes_PB_Minutes_-_10-17-18_bd54eb.pdf,5
+2018-10-18,EVANS,Commissioner,attendance,EXCUSED,,,"EXCUSED 7, PRESENT 6",0,2018-10-18_planning_board_Planning_Board_minutes_PB_Minutes_-_10-18-18_68aad4.pdf,1
+2018-10-18,SCARPELLI,Mayor,attendance,PRESENT,,,"EXCUSED 7, PRESENT 6",0,2018-10-18_planning_board_Planning_Board_minutes_PB_Minutes_-_10-18-18_68aad4.pdf,1
+2018-11-14,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 10, EXCUSED 3",0,2018-11-14_planning_board_Planning_Board_minutes_PB_Minutes_-_11-14-18_899f81.pdf,1
+2018-11-14,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2018-11-14_planning_board_Planning_Board_minutes_PB_Minutes_-_11-14-18_899f81.pdf,1
+2018-12-05,EVANS,Commissioner,attendance,EXCUSED,,,"EXCUSED 7, PRESENT 6",0,2018-12-05_planning_board_Planning_Board_minutes_PB_Minutes_-_12-5-18_657556.pdf,1
+2018-12-05,SCARPELLI,Mayor,attendance,PRESENT,,,"EXCUSED 7, PRESENT 6",0,2018-12-05_planning_board_Planning_Board_minutes_PB_Minutes_-_12-5-18_657556.pdf,1
+2018-12-19,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 8, EXCUSED 5",0,2018-12-19_planning_board_Planning_Board_minutes_PB_Minutes_-_12-19-18_be6c8f.pdf,1
+2018-12-19,SCARPELLI,Mayor,attendance,EXCUSED,,,"PRESENT 8, EXCUSED 5",0,2018-12-19_planning_board_Planning_Board_minutes_PB_Minutes_-_12-19-18_be6c8f.pdf,1
+2019-01-09,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2019-01-09_planning_board_Planning_Board_minutes_PB_Minutes_-_1-9-19_1b101c.pdf,1
+2019-01-09,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2019-01-09_planning_board_Planning_Board_minutes_PB_Minutes_-_1-9-19_1b101c.pdf,1
+2019-01-09,EVANS,Commissioner,vote,ABSTAIN,,293Prospect Street Subdivision,"YES 7, ABSTAIN 3, ABSENT 2",0,2019-01-09_planning_board_Planning_Board_minutes_PB_Minutes_-_1-9-19_1b101c.pdf,2
+2019-01-09,SCARPELLI,Mayor,vote,ABSTAIN,,293Prospect Street Subdivision,"YES 7, ABSTAIN 3, ABSENT 2",0,2019-01-09_planning_board_Planning_Board_minutes_PB_Minutes_-_1-9-19_1b101c.pdf,2
+2019-01-09,EVANS,Commissioner,vote,YES,,237 Centre Street - Relief ofStipulation Scheduling,"YES 10, ABSENT 2",0,2019-01-09_planning_board_Planning_Board_minutes_PB_Minutes_-_1-9-19_1b101c.pdf,3
+2019-01-09,SCARPELLI,Mayor,vote,YES,,237 Centre Street - Relief ofStipulation Scheduling,"YES 10, ABSENT 2",0,2019-01-09_planning_board_Planning_Board_minutes_PB_Minutes_-_1-9-19_1b101c.pdf,3
+2019-01-23,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 8, EXCUSED 5",0,2019-01-23_planning_board_Planning_Board_minutes_PB_Minutes_-_1-23-19_052b67.pdf,1
+2019-01-23,SCARPELLI,Mayor,attendance,EXCUSED,,,"PRESENT 8, EXCUSED 5",0,2019-01-23_planning_board_Planning_Board_minutes_PB_Minutes_-_1-23-19_052b67.pdf,1
+2019-02-06,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 4",0,2019-02-06_planning_board_Planning_Board_minutes_PB_Minutes_-_2-6-19_2e212c.pdf,1
+2019-02-06,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2019-02-06_planning_board_Planning_Board_minutes_PB_Minutes_-_2-6-19_2e212c.pdf,1
+2019-02-06,SCARPELLI,Mayor,vote,YES,,Relief of Stipulation - Trash Area Location Application,YES 8,0,2019-02-06_planning_board_Planning_Board_minutes_PB_Minutes_-_2-6-19_2e212c.pdf,4
+2019-02-27,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 4",0,2019-02-27_planning_board_Planning_Board_minutes_PB_Minutes_-_2-27-19_936cc2.pdf,1
+2019-02-27,SCARPELLI,Mayor,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 4",0,2019-02-27_planning_board_Planning_Board_minutes_PB_Minutes_-_2-27-19_936cc2.pdf,1
+2019-03-20,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2019-03-20_planning_board_Planning_Board_minutes_PB_Minutes_-_3-20-19_27aa5d.pdf,1
+2019-03-20,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2019-03-20_planning_board_Planning_Board_minutes_PB_Minutes_-_3-20-19_27aa5d.pdf,1
+2019-04-03,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2019-04-03_planning_board_Planning_Board_minutes_PB_Minutes_-_4-3-19_b35100.pdf,1
+2019-04-03,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2019-04-03_planning_board_Planning_Board_minutes_PB_Minutes_-_4-3-19_b35100.pdf,1
+2019-04-24,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 7, EXCUSED 2",0,2019-04-24_planning_board_Planning_Board_minutes_PB_Minutes_-_4-24-19_718af0.pdf,1
+2019-04-24,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 7, EXCUSED 2",0,2019-04-24_planning_board_Planning_Board_minutes_PB_Minutes_-_4-24-19_718af0.pdf,1
+2019-05-15,EVANS,Commissioner,attendance,EXCUSED,,,"EXCUSED 8, PRESENT 5",0,2019-05-15_planning_board_Planning_Board_minutes_PB_Minutes_-_5-15-19_970b15.pdf,1
+2019-05-15,SCARPELLI,Mayor,attendance,PRESENT,,,"EXCUSED 8, PRESENT 5",0,2019-05-15_planning_board_Planning_Board_minutes_PB_Minutes_-_5-15-19_970b15.pdf,1
+2019-06-05,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 6",0,2019-06-05_planning_board_Planning_Board_minutes_PB_Minutes_-_6-5-19_429b36.pdf,1
+2019-06-05,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 7, EXCUSED 6",0,2019-06-05_planning_board_Planning_Board_minutes_PB_Minutes_-_6-5-19_429b36.pdf,1
+2019-06-05,SCARPELLI,Mayor,vote,YES,,,YES 6,0,2019-06-05_planning_board_Planning_Board_minutes_PB_Minutes_-_6-5-19_429b36.pdf,6
+2019-06-19,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 8, EXCUSED 5",0,2019-06-19_planning_board_Planning_Board_minutes_PB_Minutes_-_6-19-19_02533d.pdf,1
+2019-06-19,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 8, EXCUSED 5",0,2019-06-19_planning_board_Planning_Board_minutes_PB_Minutes_-_6-19-19_02533d.pdf,1
+2019-06-19,SCARPELLI,Mayor,vote,YES,,Resolution - Kingsland Street Urban Renewal/Seton Hall,"YES 6, ABSTAIN 1",0,2019-06-19_planning_board_Planning_Board_minutes_PB_Minutes_-_6-19-19_02533d.pdf,2
+2019-07-10,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 6",0,2019-07-10_planning_board_Planning_Board_minutes_PB_Minutes_-_7-10-19_27bed7.pdf,1
+2019-07-10,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 7, EXCUSED 6",0,2019-07-10_planning_board_Planning_Board_minutes_PB_Minutes_-_7-10-19_27bed7.pdf,1
+2019-08-07,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2019-08-07_planning_board_Planning_Board_minutes_PB_Minutes_-_8-7-19_bf8d82.pdf,1
+2019-08-07,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2019-08-07_planning_board_Planning_Board_minutes_PB_Minutes_-_8-7-19_bf8d82.pdf,1
+2019-08-14,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2019-08-14_planning_board_Planning_Board_minutes_PB_Minutes_-_8-14-19_1b8799.pdf,1
+2019-08-14,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2019-08-14_planning_board_Planning_Board_minutes_PB_Minutes_-_8-14-19_1b8799.pdf,1
+2019-08-14,EVANS,Commissioner,vote,YES,,,YES 8,0,2019-08-14_planning_board_Planning_Board_minutes_PB_Minutes_-_8-14-19_1b8799.pdf,7
+2019-08-14,SCARPELLI,Mayor,vote,YES,,,YES 8,0,2019-08-14_planning_board_Planning_Board_minutes_PB_Minutes_-_8-14-19_1b8799.pdf,7
+2019-09-18,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 4",0,2019-09-18_planning_board_Planning_Board_minutes_PB_Minutes_-_9-18-19_95adde.pdf,1
+2019-09-18,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2019-09-18_planning_board_Planning_Board_minutes_PB_Minutes_-_9-18-19_95adde.pdf,1
+2019-10-02,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 6",0,2019-10-02_planning_board_Planning_Board_minutes_PB_Minutes_-_10-2-19_8e2695.pdf,1
+2019-10-02,SCARPELLI,Mayor,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 6",0,2019-10-02_planning_board_Planning_Board_minutes_PB_Minutes_-_10-2-19_8e2695.pdf,1
+2019-10-16,EVANS,Commissioner,attendance,EXCUSED,,,"EXCUSED 7, PRESENT 6",0,2019-10-16_planning_board_Planning_Board_minutes_PB_Minutes_-_10-16-19_a57463.pdf,1
+2019-10-16,SCARPELLI,Mayor,attendance,PRESENT,,,"EXCUSED 7, PRESENT 6",0,2019-10-16_planning_board_Planning_Board_minutes_PB_Minutes_-_10-16-19_a57463.pdf,1
+2019-11-13,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 8, EXCUSED 5",0,2019-11-13_planning_board_Planning_Board_minutes_PB_Minutes_-_11-13-19_fd4b1a.pdf,1
+2019-11-13,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 8, EXCUSED 5",0,2019-11-13_planning_board_Planning_Board_minutes_PB_Minutes_-_11-13-19_fd4b1a.pdf,1
+2019-11-20,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 2",0,2019-11-20_planning_board_Planning_Board_minutes_PB_Minutes_-_11-20-19_4edb78.pdf,1
+2019-11-20,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 2",0,2019-11-20_planning_board_Planning_Board_minutes_PB_Minutes_-_11-20-19_4edb78.pdf,1
+2019-11-20,EVANS,Commissioner,vote,YES,,Hearing for 91 Margaret Avenue,YES 9,0,2019-11-20_planning_board_Planning_Board_minutes_PB_Minutes_-_11-20-19_4edb78.pdf,5
+2019-11-20,SCARPELLI,Mayor,vote,YES,,Hearing for 91 Margaret Avenue,YES 9,0,2019-11-20_planning_board_Planning_Board_minutes_PB_Minutes_-_11-20-19_4edb78.pdf,5
+2019-11-20,EVANS,Commissioner,vote,YES,,"Hearing for 7Hunt Place, Second Floor Addition","YES 8, RECUSED 1",0,2019-11-20_planning_board_Planning_Board_minutes_PB_Minutes_-_11-20-19_4edb78.pdf,10
+2019-11-20,SCARPELLI,Mayor,vote,YES,,"Hearing for 7Hunt Place, Second Floor Addition","YES 8, RECUSED 1",0,2019-11-20_planning_board_Planning_Board_minutes_PB_Minutes_-_11-20-19_4edb78.pdf,11
+2019-12-04,EVANS,Commissioner,attendance,EXCUSED,,,"PRESENT 8, EXCUSED 4",0,2019-12-04_planning_board_Planning_Board_minutes_PB_Minutes_-_12-4-19_b5ba5f.pdf,1
+2019-12-04,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 8, EXCUSED 4",0,2019-12-04_planning_board_Planning_Board_minutes_PB_Minutes_-_12-4-19_b5ba5f.pdf,1
+2019-12-18,EVANS,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2019-12-18_planning_board_Planning_Board_minutes_PB_Minutes_-_12-18-19_6817d7.pdf,1
+2019-12-18,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2019-12-18_planning_board_Planning_Board_minutes_PB_Minutes_-_12-18-19_6817d7.pdf,1
+2021-01-06,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2021-01-06_planning_board_Planning_Board_minutes_PB_Minutes_-_1-6-21_7e95a7.pdf,1
+2021-01-06,TUCCI,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2021-01-06_planning_board_Planning_Board_minutes_PB_Minutes_-_1-6-21_7e95a7.pdf,1
+2021-01-06,SCARPELLI,Commissioner,vote,YES,,,YES 9,0,2021-01-06_planning_board_Planning_Board_minutes_PB_Minutes_-_1-6-21_7e95a7.pdf,2
+2021-01-06,TUCCI,Mayor,vote,YES,,,YES 9,0,2021-01-06_planning_board_Planning_Board_minutes_PB_Minutes_-_1-6-21_7e95a7.pdf,2
+2021-01-20,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2021-01-20_planning_board_Planning_Board_minutes_PB_Minutes_-_1-20-21_d87f12.pdf,1
+2021-01-20,TUCCI,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2021-01-20_planning_board_Planning_Board_minutes_PB_Minutes_-_1-20-21_d87f12.pdf,1
+2021-01-20,SCARPELLI,Commissioner,vote,YES,,215-17 High Street Minor Subdivision Application,YES 9,0,2021-01-20_planning_board_Planning_Board_minutes_PB_Minutes_-_1-20-21_d87f12.pdf,2
+2021-01-20,TUCCI,Mayor,vote,YES,,215-17 High Street Minor Subdivision Application,YES 9,0,2021-01-20_planning_board_Planning_Board_minutes_PB_Minutes_-_1-20-21_d87f12.pdf,2
+2021-01-20,SCARPELLI,Commissioner,vote,YES,,Resolution for 215-17 High Street Subdivision,YES 9,0,2021-01-20_planning_board_Planning_Board_minutes_PB_Minutes_-_1-20-21_d87f12.pdf,2
+2021-01-20,TUCCI,Mayor,vote,YES,,Resolution for 215-17 High Street Subdivision,YES 9,0,2021-01-20_planning_board_Planning_Board_minutes_PB_Minutes_-_1-20-21_d87f12.pdf,2
+2021-02-03,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2021-02-03_planning_board_Planning_Board_minutes_PB_Minutes_-_2-3-21_59c6ec.pdf,1
+2021-02-03,TUCCI,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2021-02-03_planning_board_Planning_Board_minutes_PB_Minutes_-_2-3-21_59c6ec.pdf,1
+2021-02-03,SCARPELLI,Commissioner,vote,YES,,200 Metro Boulevard Signage Plan Application Hearing,YES 9,0,2021-02-03_planning_board_Planning_Board_minutes_PB_Minutes_-_2-3-21_59c6ec.pdf,3
+2021-02-03,TUCCI,Mayor,vote,YES,,200 Metro Boulevard Signage Plan Application Hearing,YES 9,0,2021-02-03_planning_board_Planning_Board_minutes_PB_Minutes_-_2-3-21_59c6ec.pdf,3
+2021-02-03,SCARPELLI,Commissioner,vote,YES,,,YES 9,0,2021-02-03_planning_board_Planning_Board_minutes_PB_Minutes_-_2-3-21_59c6ec.pdf,4
+2021-02-03,TUCCI,Mayor,vote,YES,,,YES 9,0,2021-02-03_planning_board_Planning_Board_minutes_PB_Minutes_-_2-3-21_59c6ec.pdf,4
+2021-02-24,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2021-02-24_planning_board_Planning_Board_minutes_PB_Minutes_-_2-24-21_4cbd37.pdf,1
+2021-02-24,TUCCI,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2021-02-24_planning_board_Planning_Board_minutes_PB_Minutes_-_2-24-21_4cbd37.pdf,1
+2021-02-24,SCARPELLI,Commissioner,vote,YES,,Redevelopment of Diamond Spring Restaurant/Beach Club,YES 8,0,2021-02-24_planning_board_Planning_Board_minutes_PB_Minutes_-_2-24-21_4cbd37.pdf,2
+2021-02-24,TUCCI,Mayor,vote,YES,,Redevelopment of Diamond Spring Restaurant/Beach Club,YES 8,0,2021-02-24_planning_board_Planning_Board_minutes_PB_Minutes_-_2-24-21_4cbd37.pdf,2
+2021-03-10,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2021-03-10_planning_board_Planning_Board_minutes_PB_Minutes_-_3-10-21_73ecc3.pdf,1
+2021-03-10,TUCCI,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2021-03-10_planning_board_Planning_Board_minutes_PB_Minutes_-_3-10-21_73ecc3.pdf,1
+2021-03-24,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2021-03-24_planning_board_Planning_Board_minutes_PB_Minutes_-_3-24-21_1b0c7a.pdf,1
+2021-03-24,TUCCI,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2021-03-24_planning_board_Planning_Board_minutes_PB_Minutes_-_3-24-21_1b0c7a.pdf,1
+2021-03-24,SCARPELLI,Commissioner,vote,YES,,Yantacaw Secure Vestibule Hearing,"YES 8, ABSTAIN 1",0,2021-03-24_planning_board_Planning_Board_minutes_PB_Minutes_-_3-24-21_1b0c7a.pdf,4
+2021-03-24,TUCCI,Mayor,vote,YES,,Yantacaw Secure Vestibule Hearing,"YES 8, ABSTAIN 1",0,2021-03-24_planning_board_Planning_Board_minutes_PB_Minutes_-_3-24-21_1b0c7a.pdf,4
+2021-03-24,SCARPELLI,Commissioner,vote,YES,,Diamond Spring Redevelopment Investigation Presentation,YES 9,0,2021-03-24_planning_board_Planning_Board_minutes_PB_Minutes_-_3-24-21_1b0c7a.pdf,8
+2021-03-24,TUCCI,Mayor,vote,YES,,Diamond Spring Redevelopment Investigation Presentation,YES 9,0,2021-03-24_planning_board_Planning_Board_minutes_PB_Minutes_-_3-24-21_1b0c7a.pdf,8
+2021-04-14,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2021-04-14_planning_board_Planning_Board_minutes_PB_Minutes_-_4-14-21_90c4f3.pdf,1
+2021-04-14,TUCCI,Mayor,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 4",0,2021-04-14_planning_board_Planning_Board_minutes_PB_Minutes_-_4-14-21_90c4f3.pdf,1
+2021-04-14,SCARPELLI,Commissioner,vote,YES,,45 Hillside Crescent Major Subdivision Hearing,"YES 7, ABSTAIN 1",0,2021-04-14_planning_board_Planning_Board_minutes_PB_Minutes_-_4-14-21_90c4f3.pdf,3
+2021-04-14,SCARPELLI,Commissioner,vote,YES,,"243 Kingsland Street, 241 Kingsland Street)",YES 8,0,2021-04-14_planning_board_Planning_Board_minutes_PB_Minutes_-_4-14-21_90c4f3.pdf,3
+2021-04-28,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 8, EXCUSED 5",0,2021-04-28_planning_board_Planning_Board_minutes_PB_Minutes_-_4-28-21_9ea489.pdf,1
+2021-04-28,TUCCI,Mayor,attendance,EXCUSED,,,"PRESENT 8, EXCUSED 5",0,2021-04-28_planning_board_Planning_Board_minutes_PB_Minutes_-_4-28-21_9ea489.pdf,1
+2021-04-28,SCARPELLI,Commissioner,vote,YES,,Historic Preservation Committee Designation Hearing,YES 7,0,2021-04-28_planning_board_Planning_Board_minutes_PB_Minutes_-_4-28-21_9ea489.pdf,5
+2021-05-19,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 8, EXCUSED 3",0,2021-05-19_planning_board_Planning_Board_minutes_PB_Minutes_-_5-19-21_2000a5.pdf,1
+2021-05-19,TUCCI,Mayor,attendance,PRESENT,,,"PRESENT 8, EXCUSED 3",0,2021-05-19_planning_board_Planning_Board_minutes_PB_Minutes_-_5-19-21_2000a5.pdf,1
+2021-06-02,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2021-06-02_planning_board_Planning_Board_minutes_PB_Minutes_-_6-2-21_1e843a.pdf,1
+2021-06-02,TUCCI,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2021-06-02_planning_board_Planning_Board_minutes_PB_Minutes_-_6-2-21_1e843a.pdf,1
+2021-06-16,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2021-06-16_planning_board_Planning_Board_minutes_PB_Minutes_-_6-16-21_a16a21.pdf,1
+2021-06-16,TUCCI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2021-06-16_planning_board_Planning_Board_minutes_PB_Minutes_-_6-16-21_a16a21.pdf,1
+2021-07-07,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2021-07-07_planning_board_Planning_Board_minutes_PB_Minutes_-_7-7-21_bc3872.pdf,1
+2021-07-07,TUCCI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2021-07-07_planning_board_Planning_Board_minutes_PB_Minutes_-_7-7-21_bc3872.pdf,1
+2021-08-04,SCARPELLI,Commissioner,attendance,EXCUSED,,,"PRESENT 8, EXCUSED 5",0,2021-08-04_planning_board_Planning_Board_minutes_PB_Minutes_-_8-4-21_e38246.pdf,1
+2021-08-04,TUCCI,Mayor,attendance,EXCUSED,,,"PRESENT 8, EXCUSED 5",0,2021-08-04_planning_board_Planning_Board_minutes_PB_Minutes_-_8-4-21_e38246.pdf,1
+2021-09-15,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2021-09-15_planning_board_Planning_Board_minutes_PB_Minutes_-_9-15-21_c8923d.pdf,1
+2021-09-15,TUCCI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2021-09-15_planning_board_Planning_Board_minutes_PB_Minutes_-_9-15-21_c8923d.pdf,1
+2021-09-15,TUCCI,Mayor,vote,YES,,200 Metro Boulevard Final Site Plan Approval Hearing,YES 7,0,2021-09-15_planning_board_Planning_Board_minutes_PB_Minutes_-_9-15-21_c8923d.pdf,2
+2021-09-15,SCARPELLI,Commissioner,vote,YES,,200 Metro Boulevard Final Site Plan Approval Hearing,YES 7,0,2021-09-15_planning_board_Planning_Board_minutes_PB_Minutes_-_9-15-21_c8923d.pdf,2
+2021-10-06,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 2",0,2021-10-06_planning_board_Planning_Board_minutes_PB_Minutes_-_10-6-21_4e7cef.pdf,1
+2021-10-06,TUCCI,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 2",0,2021-10-06_planning_board_Planning_Board_minutes_PB_Minutes_-_10-6-21_4e7cef.pdf,1
+2021-10-06,TUCCI,Mayor,vote,YES,,Resolution,"YES 6, ABSTAIN 2",0,2021-10-06_planning_board_Planning_Board_minutes_PB_Minutes_-_10-6-21_4e7cef.pdf,2
+2021-10-06,SCARPELLI,Commissioner,vote,YES,,Resolution,"YES 6, ABSTAIN 2",0,2021-10-06_planning_board_Planning_Board_minutes_PB_Minutes_-_10-6-21_4e7cef.pdf,2
+2021-10-20,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 1",0,2021-10-20_planning_board_Planning_Board_minutes_PB_Minutes_-_10-20-21_5caa1b.pdf,1
+2021-10-20,TUCCI,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 1",0,2021-10-20_planning_board_Planning_Board_minutes_PB_Minutes_-_10-20-21_5caa1b.pdf,1
+2021-11-17,SCARPELLI,Commissioner,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 5",0,2021-11-17_planning_board_Planning_Board_minutes_PB_Minutes_-_11-17-21_bf6e4f.pdf,1
+2021-11-17,TUCCI,Mayor,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 5",0,2021-11-17_planning_board_Planning_Board_minutes_PB_Minutes_-_11-17-21_bf6e4f.pdf,1
+2021-12-01,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2021-12-01_planning_board_Planning_Board_minutes_PB_Minutes_-_12-1-21_e3d281.pdf,1
+2021-12-01,TUCCI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2021-12-01_planning_board_Planning_Board_minutes_PB_Minutes_-_12-1-21_e3d281.pdf,1
+2021-12-15,SCARPELLI,Commissioner,attendance,PRESENT,,,"EXCUSED 6, PRESENT 6",0,2021-12-15_planning_board_Planning_Board_minutes_PB_Minutes_-_12-15-21_6bac15.pdf,1
+2021-12-15,TUCCI,Mayor,attendance,EXCUSED,,,"EXCUSED 6, PRESENT 6",0,2021-12-15_planning_board_Planning_Board_minutes_PB_Minutes_-_12-15-21_6bac15.pdf,1
+2022-01-19,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2022-01-19_planning_board_Planning_Board_minutes_PB_Minutes_-_1-19-22_cb6a00.pdf,1
+2022-01-19,TUCCI,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2022-01-19_planning_board_Planning_Board_minutes_PB_Minutes_-_1-19-22_cb6a00.pdf,1
+2022-01-19,SCARPELLI,Commissioner,vote,YES,,,YES 10,0,2022-01-19_planning_board_Planning_Board_minutes_PB_Minutes_-_1-19-22_cb6a00.pdf,2
+2022-01-19,TUCCI,Mayor,vote,YES,,,YES 10,0,2022-01-19_planning_board_Planning_Board_minutes_PB_Minutes_-_1-19-22_cb6a00.pdf,2
+2022-01-19,SCARPELLI,Commissioner,vote,YES,,,YES 10,0,2022-01-19_planning_board_Planning_Board_minutes_PB_Minutes_-_1-19-22_cb6a00.pdf,2
+2022-01-19,TUCCI,Mayor,vote,YES,,,YES 10,0,2022-01-19_planning_board_Planning_Board_minutes_PB_Minutes_-_1-19-22_cb6a00.pdf,2
+2022-02-02,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2022-02-02_planning_board_Planning_Board_minutes_PB_Minutes_-_2-2-22_4fe203.pdf,1
+2022-02-02,TUCCI,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2022-02-02_planning_board_Planning_Board_minutes_PB_Minutes_-_2-2-22_4fe203.pdf,1
+2022-02-16,SCARPELLI,Commissioner,attendance,PRESENT,,,PRESENT 5,0,2022-02-16_planning_board_Planning_Board_minutes_PB_Minutes_-_2-16-22_197768.pdf,1
+2022-02-16,TUCCI,Mayor,attendance,PRESENT,,,PRESENT 5,0,2022-02-16_planning_board_Planning_Board_minutes_PB_Minutes_-_2-16-22_197768.pdf,1
+2022-02-16,SCARPELLI,Commissioner,vote,YES,,150 and 200 Metro Boulevard,"YES 8, ABSTAIN 1",0,2022-02-16_planning_board_Planning_Board_minutes_PB_Minutes_-_2-16-22_197768.pdf,4
+2022-02-16,TUCCI,Mayor,vote,YES,,150 and 200 Metro Boulevard,"YES 8, ABSTAIN 1",0,2022-02-16_planning_board_Planning_Board_minutes_PB_Minutes_-_2-16-22_197768.pdf,4
+2022-03-02,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2022-03-02_planning_board_Planning_Board_minutes_PB_Minutes_-_3-2-22_adf308.pdf,1
+2022-03-02,TUCCI,Mayor,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 4",0,2022-03-02_planning_board_Planning_Board_minutes_PB_Minutes_-_3-2-22_adf308.pdf,1
+2022-03-16,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2022-03-16_planning_board_Planning_Board_minutes_PB_Minutes_-_3-16-22_58f4b7.pdf,1
+2022-03-16,TUCCI,Mayor,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 4",0,2022-03-16_planning_board_Planning_Board_minutes_PB_Minutes_-_3-16-22_58f4b7.pdf,1
+2022-04-06,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 8, EXCUSED 5",0,2022-04-06_planning_board_Planning_Board_minutes_PB_Minutes_-_4-6-22_3a19f2.pdf,1
+2022-04-06,TUCCI,Mayor,attendance,EXCUSED,,,"PRESENT 8, EXCUSED 5",0,2022-04-06_planning_board_Planning_Board_minutes_PB_Minutes_-_4-6-22_3a19f2.pdf,1
+2022-04-27,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2022-04-27_planning_board_Planning_Board_minutes_PB_Minutes_-_4-27-22_d7666d.pdf,1
+2022-04-27,TUCCI,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2022-04-27_planning_board_Planning_Board_minutes_PB_Minutes_-_4-27-22_d7666d.pdf,1
+2022-05-04,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2022-05-04_planning_board_Planning_Board_minutes_PB_Minutes_-_5-4-22_5e031b.pdf,1
+2022-05-04,TUCCI,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2022-05-04_planning_board_Planning_Board_minutes_PB_Minutes_-_5-4-22_5e031b.pdf,1
+2022-05-04,SCARPELLI,Commissioner,vote,YES,,"Eisai Corp, Signage Application",YES 8,0,2022-05-04_planning_board_Planning_Board_minutes_PB_Minutes_-_5-4-22_5e031b.pdf,4
+2022-05-04,TUCCI,Mayor,vote,YES,,"Eisai Corp, Signage Application",YES 8,0,2022-05-04_planning_board_Planning_Board_minutes_PB_Minutes_-_5-4-22_5e031b.pdf,4
+2022-05-04,TUCCI,Mayor,vote,YES,,285 Nutley Avenue,"YES 5, NO 1",0,2022-05-04_planning_board_Planning_Board_minutes_PB_Minutes_-_5-4-22_5e031b.pdf,7
+2022-05-04,SCARPELLI,Commissioner,vote,YES,,285 Nutley Avenue,"YES 5, NO 1",0,2022-05-04_planning_board_Planning_Board_minutes_PB_Minutes_-_5-4-22_5e031b.pdf,7
+2022-05-18,TUCCI,Commissioner,attendance,PRESENT,,,"PRESENT 8, EXCUSED 5",0,2022-05-18_planning_board_Planning_Board_minutes_PB_Minutes_-_5-18-22_9331e3.pdf,1
+2022-05-18,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 8, EXCUSED 5",0,2022-05-18_planning_board_Planning_Board_minutes_PB_Minutes_-_5-18-22_9331e3.pdf,1
+2022-05-18,TUCCI,Commissioner,vote,YES,,200 Highfreld Lane,YES 8,0,2022-05-18_planning_board_Planning_Board_minutes_PB_Minutes_-_5-18-22_9331e3.pdf,3
+2022-05-18,SCARPELLI,Mayor,vote,YES,,200 Highfreld Lane,YES 8,0,2022-05-18_planning_board_Planning_Board_minutes_PB_Minutes_-_5-18-22_9331e3.pdf,4
+2022-06-01,TUCCI,Commissioner,attendance,PRESENT,,,"PRESENT 7, EXCUSED 6",0,2022-06-01_planning_board_Planning_Board_minutes_PB_Minutes_-_6-1-22_957e6a.pdf,1
+2022-06-01,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 7, EXCUSED 6",0,2022-06-01_planning_board_Planning_Board_minutes_PB_Minutes_-_6-1-22_957e6a.pdf,1
+2022-06-01,TUCCI,Commissioner,vote,YES,,200 Highfield Lane,"YES 5, ABSTAIN 1",0,2022-06-01_planning_board_Planning_Board_minutes_PB_Minutes_-_6-1-22_957e6a.pdf,2
+2022-06-01,SCARPELLI,Mayor,vote,YES,,200 Highfield Lane,"YES 5, ABSTAIN 1",0,2022-06-01_planning_board_Planning_Board_minutes_PB_Minutes_-_6-1-22_957e6a.pdf,2
+2022-06-15,TUCCI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2022-06-15_planning_board_Planning_Board_minutes_PB_Minutes_-_6-15-22_eefcd4.pdf,1
+2022-06-15,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2022-06-15_planning_board_Planning_Board_minutes_PB_Minutes_-_6-15-22_eefcd4.pdf,1
+2022-06-15,TUCCI,Commissioner,vote,YES,,Hearing - Major Subdivision Application,"YES 8, ABSTAIN 1",0,2022-06-15_planning_board_Planning_Board_minutes_PB_Minutes_-_6-15-22_eefcd4.pdf,3
+2022-06-15,SCARPELLI,Mayor,vote,YES,,Hearing - Major Subdivision Application,"YES 8, ABSTAIN 1",0,2022-06-15_planning_board_Planning_Board_minutes_PB_Minutes_-_6-15-22_eefcd4.pdf,3
+2022-06-15,TUCCI,Commissioner,vote,YES,,111 ldeation Way (Modern Meadow),YES 9,0,2022-06-15_planning_board_Planning_Board_minutes_PB_Minutes_-_6-15-22_eefcd4.pdf,6
+2022-06-15,SCARPELLI,Mayor,vote,YES,,111 ldeation Way (Modern Meadow),YES 9,0,2022-06-15_planning_board_Planning_Board_minutes_PB_Minutes_-_6-15-22_eefcd4.pdf,6
+2022-07-06,TUCCI,Commissioner,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 4",0,2022-07-06_planning_board_Planning_Board_minutes_PB_Minutes_-_7-6-22_9c057b.pdf,1
+2022-07-06,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2022-07-06_planning_board_Planning_Board_minutes_PB_Minutes_-_7-6-22_9c057b.pdf,1
+2022-07-06,SCARPELLI,Mayor,vote,YES,,Modern Meadow Signage Application,YES 8,0,2022-07-06_planning_board_Planning_Board_minutes_PB_Minutes_-_7-6-22_9c057b.pdf,2
+2022-07-06,SCARPELLI,Mayor,vote,YES,,401 Passaic Avenue,YES 8,0,2022-07-06_planning_board_Planning_Board_minutes_PB_Minutes_-_7-6-22_9c057b.pdf,3
+2022-07-06,SCARPELLI,Mayor,vote,YES,,,YES 8,0,2022-07-06_planning_board_Planning_Board_minutes_PB_Minutes_-_7-6-22_9c057b.pdf,3
+2022-07-06,SCARPELLI,Mayor,vote,YES,,Hearing -- Historical Landmark Application,YES 8,0,2022-07-06_planning_board_Planning_Board_minutes_PB_Minutes_-_7-6-22_9c057b.pdf,4
+2022-07-06,SCARPELLI,Mayor,vote,YES,,,YES 8,0,2022-07-06_planning_board_Planning_Board_minutes_PB_Minutes_-_7-6-22_9c057b.pdf,4
+2022-07-06,SCARPELLI,Mayor,vote,YES,,111 Ideation Way (Modern Meadow),"YES 7, ABSTAIN 1",0,2022-07-06_planning_board_Planning_Board_minutes_PB_Minutes_-_7-6-22_9c057b.pdf,4
+2022-08-03,TUCCI,Commissioner,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 4",0,2022-08-03_planning_board_Planning_Board_minutes_PB_Minutes_-_8-3-22_b3574f.pdf,1
+2022-08-03,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2022-08-03_planning_board_Planning_Board_minutes_PB_Minutes_-_8-3-22_b3574f.pdf,1
+2022-08-03,SCARPELLI,Mayor,vote,YES,,,YES 7,0,2022-08-03_planning_board_Planning_Board_minutes_PB_Minutes_-_8-3-22_b3574f.pdf,5
+2022-09-07,TUCCI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2022-09-07_planning_board_Planning_Board_minutes_PB_Minutes_-_9-7-22_566f55.pdf,1
+2022-09-07,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2022-09-07_planning_board_Planning_Board_minutes_PB_Minutes_-_9-7-22_566f55.pdf,1
+2022-09-07,TUCCI,Commissioner,vote,YES,,Memorialization of Resolution,"YES 8, ABSTAIN 1",0,2022-09-07_planning_board_Planning_Board_minutes_PB_Minutes_-_9-7-22_566f55.pdf,2
+2022-09-07,SCARPELLI,Mayor,vote,YES,,Memorialization of Resolution,"YES 8, ABSTAIN 1",0,2022-09-07_planning_board_Planning_Board_minutes_PB_Minutes_-_9-7-22_566f55.pdf,2
+2022-09-21,TUCCI,Commissioner,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 4",0,2022-09-21_planning_board_Planning_Board_minutes_PB_Minutes_-_9-21-22_9a878b.pdf,1
+2022-09-21,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2022-09-21_planning_board_Planning_Board_minutes_PB_Minutes_-_9-21-22_9a878b.pdf,1
+2022-10-05,TUCCI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2022-10-05_planning_board_Planning_Board_minutes_PB_Minutes_-_10-5-22_db7790.pdf,1
+2022-10-05,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2022-10-05_planning_board_Planning_Board_minutes_PB_Minutes_-_10-5-22_db7790.pdf,1
+2022-10-05,TUCCI,Commissioner,vote,YES,,Ciccolini Redevelopment Plan Consistency Review Presentation,YES 9,0,2022-10-05_planning_board_Planning_Board_minutes_PB_Minutes_-_10-5-22_db7790.pdf,5
+2022-10-05,SCARPELLI,Mayor,vote,YES,,Ciccolini Redevelopment Plan Consistency Review Presentation,YES 9,0,2022-10-05_planning_board_Planning_Board_minutes_PB_Minutes_-_10-5-22_db7790.pdf,5
+2022-10-19,TUCCI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2022-10-19_planning_board_Planning_Board_minutes_PB_Minutes_-_10-19-22_0952a0.pdf,1
+2022-10-19,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2022-10-19_planning_board_Planning_Board_minutes_PB_Minutes_-_10-19-22_0952a0.pdf,1
+2022-10-19,TUCCI,Commissioner,vote,YES,,Ciccolini Franklin Avenue Redevelopment Plan,YES 9,0,2022-10-19_planning_board_Planning_Board_minutes_PB_Minutes_-_10-19-22_0952a0.pdf,2
+2022-10-19,SCARPELLI,Mayor,vote,YES,,Ciccolini Franklin Avenue Redevelopment Plan,YES 9,0,2022-10-19_planning_board_Planning_Board_minutes_PB_Minutes_-_10-19-22_0952a0.pdf,2
+2022-10-19,SCARPELLI,Mayor,vote,NO,,443 Harrison Street,"YES 4, NO 4",0,2022-10-19_planning_board_Planning_Board_minutes_PB_Minutes_-_10-19-22_0952a0.pdf,8
+2022-11-02,TUCCI,Commissioner,attendance,EXCUSED,,,"PRESENT 8, EXCUSED 5",0,2022-11-02_planning_board_Planning_Board_minutes_PB_Minutes_-_11-2-22_bd9991.pdf,1
+2022-11-02,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 8, EXCUSED 5",0,2022-11-02_planning_board_Planning_Board_minutes_PB_Minutes_-_11-2-22_bd9991.pdf,1
+2022-11-02,SCARPELLI,Mayor,vote,YES,as to Form,Resolution (Denied) 443 Harrison Street,YES 4,0,2022-11-02_planning_board_Planning_Board_minutes_PB_Minutes_-_11-2-22_bd9991.pdf,2
+2022-11-16,TUCCI,Commissioner,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 5",0,2022-11-16_planning_board_Planning_Board_minutes_PB_Minutes_-_11-16-22_0b9fde.pdf,1
+2022-11-16,SCARPELLI,Mayor,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 5",0,2022-11-16_planning_board_Planning_Board_minutes_PB_Minutes_-_11-16-22_0b9fde.pdf,1
+2022-12-07,TUCCI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 1",0,2022-12-07_planning_board_Planning_Board_minutes_PB_Minutes_-_12-7-22_4a660a.pdf,1
+2022-12-07,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 1",0,2022-12-07_planning_board_Planning_Board_minutes_PB_Minutes_-_12-7-22_4a660a.pdf,1
+2023-01-04,TUCCI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 2",0,2023-01-04_planning_board_Planning_Board_minutes_PB_Minutes_-_1-4-23_1ab1a8.pdf,1
+2023-01-04,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 2",0,2023-01-04_planning_board_Planning_Board_minutes_PB_Minutes_-_1-4-23_1ab1a8.pdf,1
+2023-01-04,TUCCI,Commissioner,vote,YES,,,YES 9,0,2023-01-04_planning_board_Planning_Board_minutes_PB_Minutes_-_1-4-23_1ab1a8.pdf,2
+2023-01-04,SCARPELLI,Mayor,vote,YES,,,YES 9,0,2023-01-04_planning_board_Planning_Board_minutes_PB_Minutes_-_1-4-23_1ab1a8.pdf,2
+2023-01-04,TUCCI,Commissioner,vote,YES,,,YES 9,0,2023-01-04_planning_board_Planning_Board_minutes_PB_Minutes_-_1-4-23_1ab1a8.pdf,2
+2023-01-04,SCARPELLI,Mayor,vote,YES,,,YES 9,0,2023-01-04_planning_board_Planning_Board_minutes_PB_Minutes_-_1-4-23_1ab1a8.pdf,2
+2023-01-18,TUCCI,Commissioner,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 3",0,2023-01-18_planning_board_Planning_Board_minutes_PB_Minutes_-_1-18-23_5a2cb8.pdf,1
+2023-01-18,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2023-01-18_planning_board_Planning_Board_minutes_PB_Minutes_-_1-18-23_5a2cb8.pdf,1
+2023-02-01,TUCCI,Commissioner,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 5",0,2023-02-01_planning_board_Planning_Board_minutes_PB_Minutes_-_2-1-23_7165ba.pdf,1
+2023-02-01,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 7, EXCUSED 5",0,2023-02-01_planning_board_Planning_Board_minutes_PB_Minutes_-_2-1-23_7165ba.pdf,1
+2023-02-15,TUCCI,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2023-02-15_planning_board_Planning_Board_minutes_PB_Minutes_-_2-15-23_0addb3.pdf,1
+2023-02-15,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2023-02-15_planning_board_Planning_Board_minutes_PB_Minutes_-_2-15-23_0addb3.pdf,1
+2023-03-15,TUCCI,Commissioner,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 3",0,2023-03-15_planning_board_Planning_Board_minutes_PB_Minutes_-_3-15-23_212cef.pdf,1
+2023-03-15,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2023-03-15_planning_board_Planning_Board_minutes_PB_Minutes_-_3-15-23_212cef.pdf,1
+2023-04-12,TUCCI,Commissioner,attendance,PRESENT,,,PRESENT 4,0,2023-04-12_planning_board_Planning_Board_minutes_PB_Minutes_-_4-12-23_9b3eb7.pdf,1
+2023-04-12,SCARPELLI,Mayor,attendance,PRESENT,,,PRESENT 4,0,2023-04-12_planning_board_Planning_Board_minutes_PB_Minutes_-_4-12-23_9b3eb7.pdf,1
+2023-05-17,TUCCI,Commissioner,attendance,EXCUSED,,,"PRESENT 8, EXCUSED 4",0,2023-05-17_planning_board_Planning_Board_minutes_PB_Minutes_-_5-17-23_51b1f9.pdf,1
+2023-05-17,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 8, EXCUSED 4",0,2023-05-17_planning_board_Planning_Board_minutes_PB_Minutes_-_5-17-23_51b1f9.pdf,1
+2023-06-07,TUCCI,Commissioner,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 5",0,2023-06-07_planning_board_Planning_Board_minutes_PB_Minutes_-_6-7-23_9cb247.pdf,1
+2023-06-07,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 7, EXCUSED 5",0,2023-06-07_planning_board_Planning_Board_minutes_PB_Minutes_-_6-7-23_9cb247.pdf,1
+2023-06-21,TUCCI,Commissioner,attendance,PRESENT,,,"PRESENT 8, EXCUSED 4",0,2023-06-21_planning_board_Planning_Board_minutes_PB_Minutes_-_6-21-23_86186d.pdf,1
+2023-06-21,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 8, EXCUSED 4",0,2023-06-21_planning_board_Planning_Board_minutes_PB_Minutes_-_6-21-23_86186d.pdf,1
+2023-07-05,TUCCI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 2",0,2023-07-05_planning_board_Planning_Board_minutes_PB_Minutes_-_7-5-23_adc3df.pdf,1
+2023-07-05,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 2",0,2023-07-05_planning_board_Planning_Board_minutes_PB_Minutes_-_7-5-23_adc3df.pdf,1
+2023-07-05,TUCCI,Commissioner,vote,YES,,Historic Preservation -- 24 Enclosure Street and 319 Prospect Street,YES 9,0,2023-07-05_planning_board_Planning_Board_minutes_PB_Minutes_-_7-5-23_adc3df.pdf,2
+2023-07-05,SCARPELLI,Mayor,vote,YES,,Historic Preservation -- 24 Enclosure Street and 319 Prospect Street,YES 9,0,2023-07-05_planning_board_Planning_Board_minutes_PB_Minutes_-_7-5-23_adc3df.pdf,2
+2023-08-02,TUCCI,Commissioner,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 3",0,2023-08-02_planning_board_Planning_Board_minutes_PB_Minutes_-_8-2-23_900579.pdf,1
+2023-08-02,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2023-08-02_planning_board_Planning_Board_minutes_PB_Minutes_-_8-2-23_900579.pdf,1
+2023-08-02,SCARPELLI,Mayor,vote,YES,,,"YES 6, NO 2",0,2023-08-02_planning_board_Planning_Board_minutes_PB_Minutes_-_8-2-23_900579.pdf,3
+2023-09-06,TUCCI,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2023-09-06_planning_board_Planning_Board_minutes_PB_Minutes_-_9-6-23_523572.pdf,1
+2023-09-06,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2023-09-06_planning_board_Planning_Board_minutes_PB_Minutes_-_9-6-23_523572.pdf,1
+2023-09-06,TUCCI,Commissioner,vote,YES,,Clover Street -- Continuation of Preliminary Major Subdivision,YES 8,0,2023-09-06_planning_board_Planning_Board_minutes_PB_Minutes_-_9-6-23_523572.pdf,4
+2023-09-06,SCARPELLI,Mayor,vote,YES,,Clover Street -- Continuation of Preliminary Major Subdivision,YES 8,0,2023-09-06_planning_board_Planning_Board_minutes_PB_Minutes_-_9-6-23_523572.pdf,4
+2023-09-20,TUCCI,Commissioner,attendance,PRESENT,,,"PRESENT 7, EXCUSED 5",0,2023-09-20_planning_board_Planning_Board_minutes_PB_Minutes_-_9-20-23_7047f5.pdf,1
+2023-09-20,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 7, EXCUSED 5",0,2023-09-20_planning_board_Planning_Board_minutes_PB_Minutes_-_9-20-23_7047f5.pdf,1
+2023-09-20,TUCCI,Commissioner,vote,YES,,Clover Street Major Subdivision Resolution,YES 6,0,2023-09-20_planning_board_Planning_Board_minutes_PB_Minutes_-_9-20-23_7047f5.pdf,2
+2023-09-20,SCARPELLI,Mayor,vote,YES,,Clover Street Major Subdivision Resolution,YES 6,0,2023-09-20_planning_board_Planning_Board_minutes_PB_Minutes_-_9-20-23_7047f5.pdf,2
+2023-09-20,TUCCI,Commissioner,vote,YES,,38 Joerg Avenue Minor Subdivision Resolution,YES 6,0,2023-09-20_planning_board_Planning_Board_minutes_PB_Minutes_-_9-20-23_7047f5.pdf,2
+2023-09-20,SCARPELLI,Mayor,vote,YES,,38 Joerg Avenue Minor Subdivision Resolution,YES 6,0,2023-09-20_planning_board_Planning_Board_minutes_PB_Minutes_-_9-20-23_7047f5.pdf,2
+2023-10-04,TUCCI,Commissioner,attendance,EXCUSED,,,"PRESENT 10, EXCUSED 2",0,2023-10-04_planning_board_Planning_Board_minutes_PB_Minutes_-_10-4-23_1121c1.pdf,1
+2023-10-04,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 2",0,2023-10-04_planning_board_Planning_Board_minutes_PB_Minutes_-_10-4-23_1121c1.pdf,1
+2023-10-18,TUCCI,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2023-10-18_planning_board_Planning_Board_minutes_PB_Minutes_-_10-18-23_620387.pdf,1
+2023-10-18,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2023-10-18_planning_board_Planning_Board_minutes_PB_Minutes_-_10-18-23_620387.pdf,1
+2023-11-01,TUCCI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 1",0,2023-11-01_planning_board_Planning_Board_minutes_PB_Minutes_-_11-1-23_0fa1e1.pdf,1
+2023-11-01,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 1",0,2023-11-01_planning_board_Planning_Board_minutes_PB_Minutes_-_11-1-23_0fa1e1.pdf,1
+2023-11-01,TUCCI,Commissioner,vote,YES,,Franklin Avenue Property (formerly Ciccolini),YES 10,0,2023-11-01_planning_board_Planning_Board_minutes_PB_Minutes_-_11-1-23_0fa1e1.pdf,3
+2023-11-01,SCARPELLI,Mayor,vote,YES,,Franklin Avenue Property (formerly Ciccolini),YES 10,0,2023-11-01_planning_board_Planning_Board_minutes_PB_Minutes_-_11-1-23_0fa1e1.pdf,3
+2023-11-01,TUCCI,Commissioner,vote,YES,,,YES 10,0,2023-11-01_planning_board_Planning_Board_minutes_PB_Minutes_-_11-1-23_0fa1e1.pdf,5
+2023-11-01,SCARPELLI,Mayor,vote,YES,,,YES 10,0,2023-11-01_planning_board_Planning_Board_minutes_PB_Minutes_-_11-1-23_0fa1e1.pdf,5
+2023-11-15,TUCCI,Commissioner,attendance,PRESENT,via Zoom,,"PRESENT 10, EXCUSED 2",0,2023-11-15_planning_board_Planning_Board_minutes_PB_Minutes_-_11-15-23_ef5180.pdf,1
+2023-11-15,SCARPELLI,Mayor,attendance,EXCUSED,,,"PRESENT 10, EXCUSED 2",0,2023-11-15_planning_board_Planning_Board_minutes_PB_Minutes_-_11-15-23_ef5180.pdf,1
+2023-12-06,TUCCI,Commissioner,attendance,EXCUSED,,,"PRESENT 11, EXCUSED 1",0,2023-12-06_planning_board_Planning_Board_minutes_PB_Minutes_-_12-6-23_d9f9f1.pdf,1
+2023-12-06,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 1",0,2023-12-06_planning_board_Planning_Board_minutes_PB_Minutes_-_12-6-23_d9f9f1.pdf,1
+2023-12-20,TUCCI,Commissioner,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 3",0,2023-12-20_planning_board_Planning_Board_minutes_PB_Minutes_-_12-20-23_684ba5.pdf,1
+2023-12-20,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2023-12-20_planning_board_Planning_Board_minutes_PB_Minutes_-_12-20-23_684ba5.pdf,1
+2024-01-03,TUCCI,Commissioner,attendance,PRESENT,left before hearing started,,PRESENT 12,0,2024-01-03_planning_board_Planning_Board_minutes_PB_Minutes_-_1-3-24_1bb16b.pdf,1
+2024-01-03,SCARPELLI,Mayor,attendance,PRESENT,,,PRESENT 12,0,2024-01-03_planning_board_Planning_Board_minutes_PB_Minutes_-_1-3-24_1bb16b.pdf,1
+2024-01-03,TUCCI,Commissioner,vote,YES,,,YES 10,0,2024-01-03_planning_board_Planning_Board_minutes_PB_Minutes_-_1-3-24_1bb16b.pdf,2
+2024-01-03,SCARPELLI,Mayor,vote,YES,,,YES 10,0,2024-01-03_planning_board_Planning_Board_minutes_PB_Minutes_-_1-3-24_1bb16b.pdf,2
+2024-01-17,TUCCI,Commissioner,attendance,PRESENT,,,PRESENT 12,0,2024-01-17_planning_board_Planning_Board_minutes_PB_Minutes_-_1-17-24_b081b8.pdf,1
+2024-01-17,SCARPELLI,Mayor,attendance,PRESENT,,,PRESENT 12,0,2024-01-17_planning_board_Planning_Board_minutes_PB_Minutes_-_1-17-24_b081b8.pdf,1
+2024-02-07,TUCCI,Commissioner,attendance,EXCUSED,,,"PRESENT 11, EXCUSED 1",0,2024-02-07_planning_board_Planning_Board_minutes_PB_Minutes_-_2-7-24_86ddc4.pdf,1
+2024-02-07,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 1",0,2024-02-07_planning_board_Planning_Board_minutes_PB_Minutes_-_2-7-24_86ddc4.pdf,1
+2024-02-21,TUCCI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 2",0,2024-02-21_planning_board_Planning_Board_minutes_PB_Minutes_-_2-21-24_344db0.pdf,1
+2024-02-21,SCARPELLI,Mayor,attendance,EXCUSED,,,"PRESENT 10, EXCUSED 2",0,2024-02-21_planning_board_Planning_Board_minutes_PB_Minutes_-_2-21-24_344db0.pdf,1
+2024-02-21,TUCCI,Commissioner,vote,YES,,91 Margaret Avenue Variance Application,YES 9,0,2024-02-21_planning_board_Planning_Board_minutes_PB_Minutes_-_2-21-24_344db0.pdf,2
+2024-02-21,TUCCI,Commissioner,vote,YES,,,YES 8,0,2024-02-21_planning_board_Planning_Board_minutes_PB_Minutes_-_2-21-24_344db0.pdf,2
+2024-03-06,TUCCI,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2024-03-06_planning_board_Planning_Board_minutes_PB_Minutes_-_3-6-24_17e00e.pdf,1
+2024-03-06,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2024-03-06_planning_board_Planning_Board_minutes_PB_Minutes_-_3-6-24_17e00e.pdf,1
+2024-03-20,TUCCI,Commissioner,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 3",0,2024-03-20_planning_board_Planning_Board_minutes_PB_Minutes_-_3-20-24_b5770f.pdf,1
+2024-03-20,SCARPELLI,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2024-03-20_planning_board_Planning_Board_minutes_PB_Minutes_-_3-20-24_b5770f.pdf,1
+2024-04-24,TUCCI,Commissioner,attendance,PRESENT,,,PRESENT 12,0,2024-04-24_planning_board_Planning_Board_minutes_PB_Minutes_-_4-24-24_17a5b1.pdf,1
+2024-04-24,SCARPELLI,Mayor,attendance,PRESENT,,,PRESENT 12,0,2024-04-24_planning_board_Planning_Board_minutes_PB_Minutes_-_4-24-24_17a5b1.pdf,1
+2024-05-01,TUCCI,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2024-05-01_planning_board_Planning_Board_minutes_PB_Minutes_-_5-1-24_923f63.pdf,1
+2024-05-01,SCARPELLI,Mayor,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 3",0,2024-05-01_planning_board_Planning_Board_minutes_PB_Minutes_-_5-1-24_923f63.pdf,1
+2024-05-01,TUCCI,Commissioner,vote,YES,,Section 4.5.7 of the Prism Redevelopment paragraph on Page 19,YES 8,0,2024-05-01_planning_board_Planning_Board_minutes_PB_Minutes_-_5-1-24_923f63.pdf,3
+2024-05-01,TUCCI,Commissioner,vote,YES,,129 Whitford Avenue,YES 7,0,2024-05-01_planning_board_Planning_Board_minutes_PB_Minutes_-_5-1-24_923f63.pdf,3
+2024-06-05,SCARPELLI,Commissioner,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 2",0,2024-06-05_planning_board_Planning_Board_minutes_PB_Minutes_-_6-5-24_7738e1.pdf,1
+2024-06-19,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 7, EXCUSED 5",0,2024-06-19_planning_board_Planning_Board_minutes_PB_Minutes_-_6-19-24_5158f7.pdf,1
+2024-06-19,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 7, EXCUSED 5",0,2024-06-19_planning_board_Planning_Board_minutes_PB_Minutes_-_6-19-24_5158f7.pdf,1
+2024-07-10,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 2",0,2024-07-10_planning_board_Planning_Board_minutes_PB_Minutes_-_7-10-24_1d33d4.pdf,1
+2024-07-10,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 2",0,2024-07-10_planning_board_Planning_Board_minutes_PB_Minutes_-_7-10-24_1d33d4.pdf,1
+2024-08-07,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 2",0,2024-08-07_planning_board_Planning_Board_minutes_PB_Minutes_-_8-7-24_c7662a.pdf,1
+2024-08-07,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 2",0,2024-08-07_planning_board_Planning_Board_minutes_PB_Minutes_-_8-7-24_c7662a.pdf,1
+2024-08-07,SCARPELLI,Commissioner,vote,YES,,Site Plan Approval - 382 Franklin Avenue,"YES 8, NO 1",0,2024-08-07_planning_board_Planning_Board_minutes_PB_Minutes_-_8-7-24_c7662a.pdf,4
+2024-08-07,KELLY,Mayor,vote,NO,,Site Plan Approval - 382 Franklin Avenue,"YES 8, NO 1",0,2024-08-07_planning_board_Planning_Board_minutes_PB_Minutes_-_8-7-24_c7662a.pdf,4
+2024-09-04,SCARPELLI,Commissioner,attendance,PRESENT,,,PRESENT 8,0,2024-09-04_planning_board_Planning_Board_minutes_PB_Minutes_-_9-4-24_b7445b.pdf,1
+2024-09-04,KELLY,Mayor,attendance,PRESENT,,,PRESENT 8,0,2024-09-04_planning_board_Planning_Board_minutes_PB_Minutes_-_9-4-24_b7445b.pdf,1
+2024-09-18,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 7, EXCUSED 5",0,2024-09-18_planning_board_Planning_Board_minutes_PB_Minutes_-_9-18-24_066bcc.pdf,1
+2024-09-18,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 5",0,2024-09-18_planning_board_Planning_Board_minutes_PB_Minutes_-_9-18-24_066bcc.pdf,1
+2024-09-18,SCARPELLI,Commissioner,vote,YES,,Final Site Plan and Major Subdivision Approval -- Clover Street,YES 6,0,2024-09-18_planning_board_Planning_Board_minutes_PB_Minutes_-_9-18-24_066bcc.pdf,2
+2024-09-18,SCARPELLI,Commissioner,vote,YES,,,YES 6,0,2024-09-18_planning_board_Planning_Board_minutes_PB_Minutes_-_9-18-24_066bcc.pdf,2
+2024-10-02,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2024-10-02_planning_board_Planning_Board_minutes_PB_Minutes_-_10-2-24_e4d41f.pdf,1
+2024-10-02,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2024-10-02_planning_board_Planning_Board_minutes_PB_Minutes_-_10-2-24_e4d41f.pdf,1
+2024-11-20,SCARPELLI,Commissioner,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 3",0,2024-11-20_planning_board_Planning_Board_minutes_PB_Minutes_-_11-20-24_63233f.pdf,1
+2024-11-20,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3",0,2024-11-20_planning_board_Planning_Board_minutes_PB_Minutes_-_11-20-24_63233f.pdf,1
+2024-12-04,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 2",0,2024-12-04_planning_board_Planning_Board_minutes_PB_Minutes_-_12-4-24_2ed3ce.pdf,1
+2024-12-04,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 2",0,2024-12-04_planning_board_Planning_Board_minutes_PB_Minutes_-_12-4-24_2ed3ce.pdf,1
+2024-12-04,SCARPELLI,Commissioner,vote,YES,,,YES 9,0,2024-12-04_planning_board_Planning_Board_minutes_PB_Minutes_-_12-4-24_2ed3ce.pdf,2
+2024-12-04,KELLY,Mayor,vote,YES,,,YES 9,0,2024-12-04_planning_board_Planning_Board_minutes_PB_Minutes_-_12-4-24_2ed3ce.pdf,2
+2024-12-18,SCARPELLI,Commissioner,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 4",0,2024-12-18_planning_board_Planning_Board_minutes_PB_Minutes_-_12-18-24_555391.pdf,1
+2024-12-18,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 4",0,2024-12-18_planning_board_Planning_Board_minutes_PB_Minutes_-_12-18-24_555391.pdf,1
+2025-01-08,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2025-01-08_planning_board_Planning_Board_minutes_PB_Minutes_-_1-8-25_20c6f7.pdf,1
+2025-01-08,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2025-01-08_planning_board_Planning_Board_minutes_PB_Minutes_-_1-8-25_20c6f7.pdf,1
+2025-01-22,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2025-01-22_planning_board_Planning_Board_minutes_PB_Minutes_-_1-22-25_656ff2.pdf,1
+2025-01-22,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 4",0,2025-01-22_planning_board_Planning_Board_minutes_PB_Minutes_-_1-22-25_656ff2.pdf,1
+2025-02-05,SCARPELLI,Commissioner,attendance,PRESENT,,,PRESENT 13,0,2025-02-05_planning_board_Planning_Board_minutes_PB_Minutes_-_2-5-25_999d9a.pdf,1
+2025-02-05,KELLY,Mayor,attendance,PRESENT,,,PRESENT 13,0,2025-02-05_planning_board_Planning_Board_minutes_PB_Minutes_-_2-5-25_999d9a.pdf,1
+2025-02-19,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2025-02-19_planning_board_Planning_Board_minutes_PB_Minutes_-_2-19-25_078c56.pdf,1
+2025-02-19,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2025-02-19_planning_board_Planning_Board_minutes_PB_Minutes_-_2-19-25_078c56.pdf,1
+2025-03-05,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2025-03-05_planning_board_Planning_Board_minutes_PB_Minutes_-_3-5-25_7d1c96.pdf,1
+2025-03-05,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2025-03-05_planning_board_Planning_Board_minutes_PB_Minutes_-_3-5-25_7d1c96.pdf,1
+2025-03-19,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2025-03-19_planning_board_Planning_Board_minutes_PB_Minutes_-_3-19-25_204205.pdf,1
+2025-03-19,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2025-03-19_planning_board_Planning_Board_minutes_PB_Minutes_-_3-19-25_204205.pdf,1
+2025-04-02,SCARPELLI,Commissioner,attendance,EXCUSED,,,"PRESENT 11, EXCUSED 2",0,2025-04-02_planning_board_Planning_Board_minutes_PB_Minutes_4-2-25_c95a10.pdf,1
+2025-04-02,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2025-04-02_planning_board_Planning_Board_minutes_PB_Minutes_4-2-25_c95a10.pdf,1
+2025-04-02,KELLY,Mayor,vote,YES,,,YES 10,1,2025-04-02_planning_board_Planning_Board_minutes_PB_Minutes_4-2-25_c95a10.pdf,4
+2025-04-30,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2025-04-30_planning_board_Planning_Board_minutes_PB_Minutes_-_4-30-25_f6fb87.pdf,1
+2025-04-30,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 4",0,2025-04-30_planning_board_Planning_Board_minutes_PB_Minutes_-_4-30-25_f6fb87.pdf,1
+2025-05-07,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2025-05-07_planning_board_Planning_Board_minutes_PB_Minutes_-_5-7-25_0878f5.pdf,1
+2025-05-07,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 11, EXCUSED 2",0,2025-05-07_planning_board_Planning_Board_minutes_PB_Minutes_-_5-7-25_0878f5.pdf,1
+2025-05-21,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2025-05-21_planning_board_Planning_Board_minutes_PB_Minutes_-_5-21-25_db789d.pdf,1
+2025-05-21,KELLY,Mayor,attendance,PRESENT,late,,"PRESENT 11, EXCUSED 2",0,2025-05-21_planning_board_Planning_Board_minutes_PB_Minutes_-_5-21-25_db789d.pdf,1
+2025-05-21,SCARPELLI,Commissioner,vote,NO,,85 Grant Avenue,"YES 7, EXCUSED 1, NO 1",0,2025-05-21_planning_board_Planning_Board_minutes_PB_Minutes_-_5-21-25_db789d.pdf,2
+2025-05-21,SCARPELLI,Commissioner,vote,YES,,415 Prospect/58 Mountainview,"YES 8, EXCUSED 1",0,2025-05-21_planning_board_Planning_Board_minutes_PB_Minutes_-_5-21-25_db789d.pdf,2
+2025-05-21,SCARPELLI,Commissioner,vote,YES,,10 St. Paul's Place,"YES 10, EXCUSED 2",0,2025-05-21_planning_board_Planning_Board_minutes_PB_Minutes_-_5-21-25_db789d.pdf,4
+2025-05-21,KELLY,Mayor,vote,YES,,10 St. Paul's Place,"YES 10, EXCUSED 2",0,2025-05-21_planning_board_Planning_Board_minutes_PB_Minutes_-_5-21-25_db789d.pdf,4
+2025-06-04,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2025-06-04_planning_board_Planning_Board_minutes_PB_Minutes_-_6-4-25_8cd8d7.pdf,1
+2025-06-04,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2025-06-04_planning_board_Planning_Board_minutes_PB_Minutes_-_6-4-25_8cd8d7.pdf,1
+2025-06-18,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2025-06-18_planning_board_Planning_Board_minutes_PB_Minutes_-_6-18-25_0cbf82.pdf,1
+2025-06-18,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2025-06-18_planning_board_Planning_Board_minutes_PB_Minutes_-_6-18-25_0cbf82.pdf,1
+2025-06-18,SCARPELLI,Commissioner,vote,YES,,Redevelopment Plans Consistency Review Presentation,YES 9,0,2025-06-18_planning_board_Planning_Board_minutes_PB_Minutes_-_6-18-25_0cbf82.pdf,3
+2025-06-18,KELLY,Mayor,vote,YES,,Redevelopment Plans Consistency Review Presentation,YES 9,1,2025-06-18_planning_board_Planning_Board_minutes_PB_Minutes_-_6-18-25_0cbf82.pdf,3
+2025-06-18,SCARPELLI,Commissioner,vote,YES,,,YES 9,0,2025-06-18_planning_board_Planning_Board_minutes_PB_Minutes_-_6-18-25_0cbf82.pdf,4
+2025-06-18,KELLY,Mayor,vote,YES,,,YES 9,1,2025-06-18_planning_board_Planning_Board_minutes_PB_Minutes_-_6-18-25_0cbf82.pdf,4
+2025-07-02,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 1",0,2025-07-02_planning_board_Planning_Board_minutes_PB_Minutes_-_7-2-25_e866e3.pdf,1
+2025-07-02,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 1",0,2025-07-02_planning_board_Planning_Board_minutes_PB_Minutes_-_7-2-25_e866e3.pdf,1
+2025-07-30,SCARPELLI,Commissioner,attendance,PRESENT,,,"EXCUSED 3, PRESENT 2",0,2025-07-30_planning_board_Planning_Board_minutes_PB_Minutes_-_7-30-25_82d5be.pdf,1
+2025-07-30,KELLY,Mayor,attendance,EXCUSED,,,"EXCUSED 3, PRESENT 2",0,2025-07-30_planning_board_Planning_Board_minutes_PB_Minutes_-_7-30-25_82d5be.pdf,1
+2025-07-30,SCARPELLI,Commissioner,vote,YES,,,YES 9,0,2025-07-30_planning_board_Planning_Board_minutes_PB_Minutes_-_7-30-25_82d5be.pdf,2
+2025-08-06,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2025-08-06_planning_board_Planning_Board_minutes_PB_Minutes_-_8-6-25_a6b5c6.pdf,1
+2025-08-06,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 10, EXCUSED 3",0,2025-08-06_planning_board_Planning_Board_minutes_PB_Minutes_-_8-6-25_a6b5c6.pdf,1
+2025-08-20,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2025-08-20_planning_board_Planning_Board_minutes_PB_Minutes_-_8-20-25_78ee32.pdf,1
+2025-08-20,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 10, EXCUSED 3",0,2025-08-20_planning_board_Planning_Board_minutes_PB_Minutes_-_8-20-25_78ee32.pdf,1
+2025-08-27,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf,1
+2025-08-27,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 10, EXCUSED 3",0,2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf,1
+2025-08-27,SCARPELLI,Commissioner,vote,YES,,777-789 Bloomfield Avenue,"YES 7, PRESENT 1, EXCUSED 1",0,2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf,3
+2025-08-27,KELLY,Mayor,vote,EXCUSED,,777-789 Bloomfield Avenue,"YES 7, PRESENT 1, EXCUSED 1",0,2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf,3
+2025-08-27,SCARPELLI,Commissioner,vote,YES,,Pre-Prepared Resolution,"YES 9, EXCUSED 1",0,2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf,3
+2025-08-27,KELLY,Mayor,vote,EXCUSED,,Pre-Prepared Resolution,"YES 9, EXCUSED 1",0,2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf,3
+2025-09-03,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2025-09-03_planning_board_Planning_Board_minutes_PB_Minutes_-_9-3-25_881246.pdf,1
+2025-09-03,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 4",0,2025-09-03_planning_board_Planning_Board_minutes_PB_Minutes_-_9-3-25_881246.pdf,1
+2025-09-17,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 3, EXCUSED 2",0,2025-09-17_planning_board_Planning_Board_minutes_PB_Minutes_-_9-17-25_dea448.pdf,1
+2025-09-17,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 3, EXCUSED 2",0,2025-09-17_planning_board_Planning_Board_minutes_PB_Minutes_-_9-17-25_dea448.pdf,1
+2025-10-15,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2025-10-15_planning_board_Planning_Board_minutes_PB_Minutes_-_10-15-25_97eb0c.pdf,1
+2025-10-15,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 9, EXCUSED 4",0,2025-10-15_planning_board_Planning_Board_minutes_PB_Minutes_-_10-15-25_97eb0c.pdf,1
+2025-10-29,SCARPELLI,Commissioner,vote,YES,,,YES 8,0,2025-10-29_planning_board_Planning_Board_minutes_PB_Minutes_-_10-29-25_04cb5c.pdf,4
+2025-11-06,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 7, EXCUSED 5",0,2025-11-06_planning_board_Planning_Board_minutes_PB_Minutes_-_11-6-25_746e46.pdf,1
+2025-11-06,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 5",0,2025-11-06_planning_board_Planning_Board_minutes_PB_Minutes_-_11-6-25_746e46.pdf,1
+2025-11-06,SCARPELLI,Commissioner,vote,YES,,,YES 7,0,2025-11-06_planning_board_Planning_Board_minutes_PB_Minutes_-_11-6-25_746e46.pdf,3
+2025-11-06,SCARPELLI,Commissioner,vote,YES,,,YES 7,0,2025-11-06_planning_board_Planning_Board_minutes_PB_Minutes_-_11-6-25_746e46.pdf,3
+2025-11-06,SCARPELLI,Commissioner,vote,YES,,,YES 7,0,2025-11-06_planning_board_Planning_Board_minutes_PB_Minutes_-_11-6-25_746e46.pdf,3
+2025-11-12,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2025-11-12_planning_board_Planning_Board_minutes_PB_Minutes_-_11-12-25_06e1db.pdf,1
+2025-11-12,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 10, EXCUSED 3",0,2025-11-12_planning_board_Planning_Board_minutes_PB_Minutes_-_11-12-25_06e1db.pdf,1
+2025-11-12,SCARPELLI,Commissioner,vote,YES,,Franklin Avenue Redevelopment and Rehabilitation Area Application,YES 7,0,2025-11-12_planning_board_Planning_Board_minutes_PB_Minutes_-_11-12-25_06e1db.pdf,4
+2025-12-03,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 3, EXCUSED 1",0,2025-12-03_planning_board_Planning_Board_minutes_PB_Minutes_-_12-3-25_6d003a.pdf,1
+2025-12-03,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 3, EXCUSED 1",0,2025-12-03_planning_board_Planning_Board_minutes_PB_Minutes_-_12-3-25_6d003a.pdf,1
+2025-12-03,SCARPELLI,Commissioner,vote,YES,,Franklin Avenue Redevelopment and Rehahilitation Area Application,"YES 7, ABSTAIN 2",0,2025-12-03_planning_board_Planning_Board_minutes_PB_Minutes_-_12-3-25_6d003a.pdf,2
+2025-12-03,SCARPELLI,Commissioner,vote,YES,,,YES 5,0,2025-12-03_planning_board_Planning_Board_minutes_PB_Minutes_-_12-3-25_6d003a.pdf,5
+2025-12-17,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 7, EXCUSED 2",0,2025-12-17_planning_board_Planning_Board_minutes_PB_Minutes_-_12-17-25_7065d0.pdf,1
+2026-01-07,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 6, EXCUSED 1",0,2026-01-07_planning_board_Planning_Board_minutes_PB_Minutes_1-7-26_c86196.pdf,1
+2026-01-07,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 6, EXCUSED 1",0,2026-01-07_planning_board_Planning_Board_minutes_PB_Minutes_1-7-26_c86196.pdf,1
+2026-01-07,SCARPELLI,Commissioner,vote,YES,,,YES 10,0,2026-01-07_planning_board_Planning_Board_minutes_PB_Minutes_1-7-26_c86196.pdf,2
+2026-01-21,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2026-01-21_planning_board_Planning_Board_minutes_PB_Minutes_-_1-21-26_7fc540.pdf,1
+2026-01-21,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 10, EXCUSED 3",0,2026-01-21_planning_board_Planning_Board_minutes_PB_Minutes_-_1-21-26_7fc540.pdf,1
+2026-02-04,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 4, EXCUSED 1",0,2026-02-04_planning_board_Planning_Board_minutes_PB_Minutes_-_2-4-26_24a5da.pdf,1
+2026-02-04,SCARPELLI,Commissioner,vote,YES,,300 Kingsland Street,YES 9,0,2026-02-04_planning_board_Planning_Board_minutes_PB_Minutes_-_2-4-26_24a5da.pdf,3
+2026-03-04,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2026-03-04_planning_board_Planning_Board_minutes_PB_Minutes_-_3-4-26_3a0cd6.pdf,1
+2026-03-04,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2026-03-04_planning_board_Planning_Board_minutes_PB_Minutes_-_3-4-26_3a0cd6.pdf,1
+2026-03-04,SCARPELLI,Commissioner,vote,YES,,Ordinance No. 2608 (the motion reads Ordinance 3608),YES 9,0,2026-03-04_planning_board_Planning_Board_minutes_PB_Minutes_-_3-4-26_3a0cd6.pdf,4
+2026-03-04,KELLY,Mayor,vote,YES,,Ordinance No. 2608 (the motion reads Ordinance 3608),YES 9,1,2026-03-04_planning_board_Planning_Board_minutes_PB_Minutes_-_3-4-26_3a0cd6.pdf,4
+2026-03-18,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 6, ABSENT 2",0,2026-03-18_planning_board_Planning_Board_minutes_PB_Minutes_-_3-18-26_89e17c.pdf,1
+2026-03-18,SCARPELLI,Commissioner,vote,YES,,,YES 8,0,2026-03-18_planning_board_Planning_Board_minutes_PB_Minutes_-_3-18-26_89e17c.pdf,3
+2026-03-18,KELLY,Mayor,vote,YES,,,YES 8,0,2026-03-18_planning_board_Planning_Board_minutes_PB_Minutes_-_3-18-26_89e17c.pdf,3
+2026-04-15,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 12, ABSENT 1",0,2026-04-15_planning_board_Planning_Board_minutes_PB_Minutes_-_4-15-26_45f654.pdf,1
+2026-04-15,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 12, ABSENT 1",0,2026-04-15_planning_board_Planning_Board_minutes_PB_Minutes_-_4-15-26_45f654.pdf,1
+2026-04-29,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 1",0,2026-04-29_planning_board_Planning_Board_minutes_PB_Minutes_-_4-29-26_4306e8.pdf,1
+2026-04-29,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 1",0,2026-04-29_planning_board_Planning_Board_minutes_PB_Minutes_-_4-29-26_4306e8.pdf,1
+2026-05-20,SCARPELLI,Commissioner,attendance,PRESENT,,,PRESENT 5,0,2026-05-20_planning_board_Planning_Board_minutes_PB_Minutes_-_5-20-26_ff67c0.pdf,1
+2026-05-20,SCARPELLI,Commissioner,vote,YES,,,YES 8,0,2026-05-20_planning_board_Planning_Board_minutes_PB_Minutes_-_5-20-26_ff67c0.pdf,3
+2026-06-03,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2026-06-03_planning_board_Planning_Board_minutes_PB_Minutes_-_6-3-26_f6d042.pdf,1
+2026-06-03,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2026-06-03_planning_board_Planning_Board_minutes_PB_Minutes_-_6-3-26_f6d042.pdf,1
+2026-06-03,SCARPELLI,Commissioner,vote,YES,,,YES 6,0,2026-06-03_planning_board_Planning_Board_minutes_PB_Minutes_-_6-3-26_f6d042.pdf,2
+2026-06-17,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3, RECUSED 1",0,2026-06-17_planning_board_Planning_Board_minutes_PB_Minutes_-_6-17-26_c8e7f1.pdf,1
+2026-06-17,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3, RECUSED 1",0,2026-06-17_planning_board_Planning_Board_minutes_PB_Minutes_-_6-17-26_c8e7f1.pdf,1
+2026-07-01,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2026-07-01_planning_board_Planning_Board_minutes_PB_Minutes_-_7-1-26_09fdb2.pdf,1
+2026-07-01,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2026-07-01_planning_board_Planning_Board_minutes_PB_Minutes_-_7-1-26_09fdb2.pdf,1
+2026-07-01,SCARPELLI,Commissioner,vote,YES,,,YES 9,0,2026-07-01_planning_board_Planning_Board_minutes_PB_Minutes_-_7-1-26_09fdb2.pdf,3
+2026-07-01,KELLY,Mayor,vote,YES,,,YES 9,0,2026-07-01_planning_board_Planning_Board_minutes_PB_Minutes_-_7-1-26_09fdb2.pdf,3
+2026-08-05,SCARPELLI,Commissioner,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 1",0,2026-08-05_planning_board_Planning_Board_minutes_PB_Minutes_-_8-5-26_a71b45.pdf,1
+2026-09-02,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 11, RECUSED 1, EXCUSED 1",0,2026-09-02_planning_board_Planning_Board_minutes_PB_Minutes_-_9-2-26_54092c.pdf,1
+2026-09-02,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 11, RECUSED 1, EXCUSED 1",0,2026-09-02_planning_board_Planning_Board_minutes_PB_Minutes_-_9-2-26_54092c.pdf,1
+2026-09-16,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2026-09-16_planning_board_Planning_Board_minutes_PB_Minutes_-_9-16-26_44e752.pdf,1
+2026-09-16,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2026-09-16_planning_board_Planning_Board_minutes_PB_Minutes_-_9-16-26_44e752.pdf,1
+2026-10-07,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2026-10-07_planning_board_Planning_Board_minutes_PB_Minutes_-_10-7-26_e1d40d.pdf,1
+2026-10-07,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2026-10-07_planning_board_Planning_Board_minutes_PB_Minutes_-_10-7-26_e1d40d.pdf,1
+2026-10-07,SCARPELLI,Commissioner,vote,YES,,,YES 8,0,2026-10-07_planning_board_Planning_Board_minutes_PB_Minutes_-_10-7-26_e1d40d.pdf,2
+2026-10-21,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2026-10-21_planning_board_Planning_Board_minutes_PB_Minutes_-_10-21-26_9b89b8.pdf,1
+2026-10-21,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2026-10-21_planning_board_Planning_Board_minutes_PB_Minutes_-_10-21-26_9b89b8.pdf,1
+2026-11-04,SCARPELLI,Commissioner,attendance,EXCUSED,,,"PRESENT 8, EXCUSED 5",0,2026-11-04_planning_board_Planning_Board_minutes_PB_Minutes_-_11-4-26_4c59e5.pdf,1
+2026-11-04,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 8, EXCUSED 5",0,2026-11-04_planning_board_Planning_Board_minutes_PB_Minutes_-_11-4-26_4c59e5.pdf,1
+2026-11-18,SCARPELLI,Commissioner,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 3",0,2026-11-18_planning_board_Planning_Board_minutes_PB_Minutes_-_11-18-26_49ec13.pdf,1
+2026-11-18,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 7, EXCUSED 3",0,2026-11-18_planning_board_Planning_Board_minutes_PB_Minutes_-_11-18-26_49ec13.pdf,1
+2026-12-02,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2026-12-02_planning_board_Planning_Board_minutes_PB_Minutes_-_12-2-26_592778.pdf,1
+2026-12-02,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 11, EXCUSED 2",0,2026-12-02_planning_board_Planning_Board_minutes_PB_Minutes_-_12-2-26_592778.pdf,1

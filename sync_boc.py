@@ -197,6 +197,16 @@ def sync(full: bool = False, refresh_days: int = 120, workers: int = 3, evaluate
             report["news"] = {"error": str(e)[:300]}
     else:
         report["news"] = "skipped (offline discovery)"
+    if discover is None:                                  # the Planning Board's records (boc_planning.py), live runs only
+        try:
+            from boc_planning import sync as sync_planning
+            this_year = dt.date.today().year
+            report["planning_board"] = sync_planning(conn, [this_year - 1, this_year])
+        except Exception as e:  # the Planning Board calendar being down must not stop the sync
+            log.warning("planning board refresh failed: %s", e)
+            report["planning_board"] = {"error": str(e)[:300]}
+    else:
+        report["planning_board"] = "skipped (offline discovery)"
     from boc_members import sync_member_tables
     report["member_rows"] = sync_member_tables(conn)      # membership/office timelines (code-defined, quoted)
     from boc_finance import rebuild as rebuild_audits

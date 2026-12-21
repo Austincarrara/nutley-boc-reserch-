@@ -1,6 +1,6 @@
 # Nutley Board of Commissioners: knowledge report
 
-Built 2026-12-21T17:58 from `data/boc.sqlite3`. Every figure is a count from the database; every row names its file and page; every quotation is verbatim. Where the record is silent the report says so. Full lists are in the CSV files beside this report.
+Built 2026-12-21T18:43 from `data/boc.sqlite3`. Every figure is a count from the database; every row names its file and page; every quotation is verbatim. Where the record is silent the report says so. Full lists are in the CSV files beside this report.
 
 Contents: 1 What the database holds · 2 The commissioners · 3 Mayors and directors · 4 How the Board votes · 5 Ordinances · 6 Money, contracts and interests · 7 Changes after 2026-11-05 · 8 Inconsistencies in the Township's documents · 9 Records not online (OPRA) · 10 NJ law (verbatim) · 11 Asking the agent
 
@@ -16,6 +16,7 @@ Contents: 1 What the database holds · 2 The commissioners · 3 Mayors and direc
 | news | 576 | 576 | 0 |  |  | 0 |
 | ordinance | 527 | 1732 | 23 | 2016-01-05 | 2026-12-01 | 43 |
 | outside_record | 7 | 1257 | 0 |  |  | 0 |
+| planning_board | 434 | 2140 | 906 | 2016-01-06 | 2026-12-16 | 1 |
 | proclamation | 69 | 100 | 5 | 2016-01-19 | 2026-12-01 | 4 |
 | report | 371 | 2383 | 1284 | 2018-02-06 | 2026-12-01 | 2 |
 | resolution | 273 | 5070 | 2352 | 2016-01-05 | 2026-11-05 | 16 |
@@ -1892,6 +1893,145 @@ The Township's News pages list **576** posts, published 2015-12-03 to 2026-11-27
 | 2026-11-10 | Nutley Unveils Newly Renovated Commission Chambers at Town Hall | `2026-11-10_news_23494.html` |
 
 
+### 6.15 The Mayor and a commissioner on the Planning Board
+
+N.J.S.A. 40:55D-23 (UPDATED THROUGH P.L.2026, c.90, and J.R.2) sets the classes of Planning Board members:
+
+> … Class I--the mayor or the mayor's designee in the absence of the mayor …
+
+> … Class III--a member of the governing body to be appointed by it. …
+
+> … The terms of the members composing Class II and Class III shall be for one year or terminate at the completion of their respective terms of office, whichever occurs first …
+
+The Planning Board's calendar on the Township's meetings portal lists **222** meetings from 2016-01-06 to 2026-12-16 (33 cancelled; none listed in 2020). Its posted files are stored once each: **435** files, 2,145 pages (906 read by OCR): 186 minutes, 184 agenda, 62 attachment, 2 resolutions, 1 staff report. 27 plan sets and drawings are listed but not read. Only the Mayor's and the commissioner's lines are read from its minutes; the other members are private citizens and are not named in this report. These are Planning Board votes, never counted as Board of Commissioners votes.
+
+**Appointments in the record.**
+
+- The Board of Commissioners, Aug 5, 2008: "Commissioner Joseph P. Scarpelli, will be appointed to serve as a Class Ill member of the Planning Board of the Township of Nutley for a period of four (4) years through May 2012" (`2008-08-05_minutes_Minutes_6ed209.pdf` p.9). No later Board resolution naming a Class III member was found in the Board's online agendas, minutes or resolutions.
+
+- The Planning Board's minutes, 2016-06-15: "Designation of Board Members by Mayor Scarpelli Commissioner Thomas Evans has been designated as a Class III member" (`2016-06-15_planning_board_Planning_Board_minutes_PB_Minutes_-_6-15-16_4b1fb4.pdf` p.1).
+
+- The Planning Board's minutes, 2016-07-06: "Official Oath of Office and Oath of Allegiance was recited and executed by Commissioner Thomas Evans as a Planning Board Member/Class III" (`2016-07-06_planning_board_Planning_Board_minutes_PB_Minutes_-_7-6-16_09f53f.pdf` p.1).
+
+- The Planning Board's minutes, 2018-01-17: "Commissioner Thomas J. Evans was sworn in as a Member of the Board, Class III" (`2018-01-17_planning_board_Planning_Board_minutes_PB_Minutes_-_1-17-18_3bc11f.pdf` p.1).
+
+- The Planning Board's minutes, 2021-01-06: "Commissioner Joseph Scarpelli (officer) took their Oaths of Office with respect to the reorganization of the Board for 2021" (`2021-01-06_planning_board_Planning_Board_minutes_PB_Minutes_-_1-6-21_7e95a7.pdf` p.2).
+
+
+**Who sat for the Board, by year** (the Planning Board's roll calls; minutes files per year in brackets):
+
+| Year | Member | Seat on the roll call | Roll calls | Present | Excused or absent |
+|---|---|---|---|---|---|
+| 2016 [20] | Scarpelli | Mayor | 13 | 10 | 3 |
+| 2016 [20] | Evans | Commissioner | 11 | 6 | 5 |
+| 2016 [20] | Scarpelli | Commissioner | 7 | 5 | 2 |
+| 2017 [3] | Scarpelli | Mayor | 3 | 1 | 2 |
+| 2017 [3] | Evans | Commissioner | 3 | 0 | 3 |
+| 2018 [23] | Scarpelli | Mayor | 23 | 21 | 2 |
+| 2018 [23] | Evans | Commissioner | 23 | 11 | 12 |
+| 2019 [20] | Scarpelli | Mayor | 20 | 17 | 3 |
+| 2019 [20] | Evans | Commissioner | 20 | 8 | 12 |
+| 2021 [19] | Tucci | Mayor | 19 | 14 | 5 |
+| 2021 [19] | Scarpelli | Commissioner | 19 | 17 | 2 |
+| 2022 [20] | Scarpelli | Mayor | 12 | 11 | 1 |
+| 2022 [20] | Tucci | Mayor | 8 | 5 | 3 |
+| 2022 [20] | Scarpelli | Commissioner | 8 | 8 | 0 |
+| 2022 [20] | Tucci | Commissioner | 12 | 7 | 5 |
+| 2023 [19] | Scarpelli | Mayor | 19 | 18 | 1 |
+| 2023 [19] | Tucci | Commissioner | 19 | 10 | 9 |
+| 2024 [18] | Kelly | Mayor | 9 | 7 | 2 |
+| 2024 [18] | Scarpelli | Mayor | 8 | 6 | 2 |
+| 2024 [18] | Scarpelli | Commissioner | 10 | 7 | 3 |
+| 2024 [18] | Tucci | Commissioner | 8 | 6 | 2 |
+| 2025 [25] | Kelly | Mayor | 23 | 10 | 13 |
+| 2025 [25] | Scarpelli | Commissioner | 24 | 23 | 1 |
+| 2026 [19] | Kelly | Mayor | 16 | 10 | 6 |
+| 2026 [19] | Scarpelli | Commissioner | 18 | 15 | 3 |
+
+
+Every "Mayor" on these roll calls is the member the Board's own records show as Mayor on that date: 240 of 240 lines agree.
+
+
+**Their votes recorded by name.** Many Planning Board minutes give a vote only as "unanimously passed"; the table counts the votes the minutes list member by member.
+
+| Member | Seat | Yes | No | Abstained | Listed but not voting | First | Last |
+|---|---|---|---|---|---|---|---|
+| Evans | Commissioner | 10 | 0 | 1 | 0 | 2018-01-17 | 2019-11-20 |
+| Scarpelli | Mayor | 39 | 1 | 1 | 0 | 2018-01-17 | 2024-01-03 |
+| Scarpelli | Commissioner | 44 | 1 | 0 | 0 | 2021-01-06 | 2026-10-07 |
+| Tucci | Mayor | 15 | 0 | 0 | 0 | 2021-01-06 | 2022-05-04 |
+| Tucci | Commissioner | 20 | 0 | 0 | 0 | 2022-05-18 | 2024-05-01 |
+| Kelly | Mayor | 8 | 1 | 0 | 2 | 2024-08-07 | 2026-07-01 |
+
+
+Votes on which the Mayor or the commissioner did not vote yes:
+
+| Date | Member | Seat | Answer | Item (heading in the minutes) | All members' answers | Source |
+|---|---|---|---|---|---|---|
+| 2019-01-09 | Evans | Commissioner | ABSTAIN | 293Prospect Street Subdivision | YES 7, ABSTAIN 3, ABSENT 2 | `2019-01-09_planning_board_Planning_Board_minutes_PB_Minutes_-_1-9-19_1b101c.pdf` p.2 |
+| 2019-01-09 | Scarpelli | Mayor | ABSTAIN | 293Prospect Street Subdivision | YES 7, ABSTAIN 3, ABSENT 2 | `2019-01-09_planning_board_Planning_Board_minutes_PB_Minutes_-_1-9-19_1b101c.pdf` p.2 |
+| 2022-10-19 | Scarpelli | Mayor | NO | 443 Harrison Street | YES 4, NO 4 | `2022-10-19_planning_board_Planning_Board_minutes_PB_Minutes_-_10-19-22_0952a0.pdf` p.8 |
+| 2024-08-07 | Kelly | Mayor | NO | Site Plan Approval - 382 Franklin Avenue | YES 8, NO 1 | `2024-08-07_planning_board_Planning_Board_minutes_PB_Minutes_-_8-7-24_c7662a.pdf` p.4 |
+| 2025-05-21 | Scarpelli | Commissioner | NO | 85 Grant Avenue | YES 7, EXCUSED 1, NO 1 | `2025-05-21_planning_board_Planning_Board_minutes_PB_Minutes_-_5-21-25_db789d.pdf` p.2 |
+| 2025-08-27 | Kelly | Mayor | EXCUSED | 777-789 Bloomfield Avenue | YES 7, PRESENT 1, EXCUSED 1 | `2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf` p.3 |
+| 2025-08-27 | Kelly | Mayor | EXCUSED | Pre-Prepared Resolution | YES 9, EXCUSED 1 | `2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf` p.3 |
+
+
+On 2019-01-09 the minutes introduce that roll call with "Upon a vote of the Board there was an unanimous approval of the subdivisionapplication" (`2019-01-09_planning_board_Planning_Board_minutes_PB_Minutes_-_1-9-19_1b101c.pdf` p.2), while the roll call itself lists abstentions and absences.
+
+
+**The Mayor and the Mayor's designee on the same vote.** On 4 votes the minutes list the Mayor and the member that meeting's roll call names as the "Mayor's Designee" as both voting. N.J.S.A. 40:55D-23 describes Class I as "the mayor or the mayor's designee in the absence of the mayor". The minutes do not say which seat each held on those votes.
+
+| Date | Mayor's answer | Item (heading in the minutes) | All members' answers | Source |
+|---|---|---|---|---|
+| 2025-04-02 | YES | (no heading) | YES 10 | `2025-04-02_planning_board_Planning_Board_minutes_PB_Minutes_4-2-25_c95a10.pdf` p.4 |
+| 2025-06-18 | YES | Redevelopment Plans Consistency Review Presentation | YES 9 | `2025-06-18_planning_board_Planning_Board_minutes_PB_Minutes_-_6-18-25_0cbf82.pdf` p.3 |
+| 2025-06-18 | YES | (no heading) | YES 9 | `2025-06-18_planning_board_Planning_Board_minutes_PB_Minutes_-_6-18-25_0cbf82.pdf` p.4 |
+| 2026-03-04 | YES | Ordinance No. 2608 (the motion reads Ordinance 3608) | YES 9 | `2026-03-04_planning_board_Planning_Board_minutes_PB_Minutes_-_3-4-26_3a0cd6.pdf` p.4 |
+
+
+**Redevelopment: the two boards in sequence.** N.J.S.A. 40A:12A-6 requires the governing body, by resolution, to authorize the Planning Board's preliminary investigation of an area; the Planning Board holds the hearing and recommends; the governing body decides. The Mayor and the commissioner vote at both stages. The Board's referrals on its agendas, with its own recorded votes:
+
+| Date | Measure | Agenda text | Board vote | Source |
+|---|---|---|---|---|
+| 2014-03-18 | RES 67-14 | Authorize the Planning Board to conduct a Preliminary Investigation of Certain Properties within the Township for Potential Redevelopment | AYE 5 | `2014-03-18_agenda_Agenda_9fd5e4.pdf` p.2 |
+| 2019-03-19 | RES 83-19 | Resolution of the Board of Commissioners authorizing the Planning Board of the Township of Nutley to conduct a preliminary investigation of certain p… | AYE 5 | `2019-03-19_agenda_Agenda_37d8ee.pdf` p.3 |
+| 2020-10-06 | RES 221-20 | A Resolution of the Board of Commissioners authorizing the Planning Board of the Township of Nutley to conduct a Preliminary Investigation of certain… | AYE 5 | `2020-10-06_agenda_Agenda_9e0493.pdf` p.4 |
+| 2020-10-06 | RES 222-20 | A Resolution of the Board of Commissioners authorizing the Planning Board of the Township of Nutley to conduct a Preliminary Investigation of certain… | AYE 5 | `2020-10-06_agenda_Agenda_9e0493.pdf` p.4 |
+| 2020-10-06 | RES 223-20 | A Resolution of the Board of Commissioners of the Township of Nutley directing the Township Clerk to refer and submit a form of resolution to the Tow… | AYE 5 | `2020-10-06_agenda_Agenda_9e0493.pdf` p.4 |
+| 2021-04-06 | RES 83-21 | A Resolution of the Board of Commissioners authorizing and directing the Planning Board of the Township of Nutley to conduct a preliminary investigat… | AYE 5 | `2021-04-06_agenda_BOC_Agenda_-_4-6-21_39f694.pdf` p.5 |
+| 2023-09-19 | RES 217-23 | Resolution of the Board of Commissioners authorizing the Planning Board of the Township of Nutley to conduct a preliminary investigation of certain p… | AYE 5 | `2023-09-19_agenda_BOC_Agenda_-_9-19-23_44d448.pdf` p.3 |
+| 2025-10-07 | RES 272-25 | Resolution of the Board of Commissioners authorizing the Planning Board of the Township of Nutley to conduct a preliminary investigation of certain p… | AYE 5 | `2025-10-07_agenda_BOC_Agenda_-_10-7-25_d42c81.pdf` p.5 |
+| 2025-11-05 | RES 303-25 | Authorizing the Planning Board of the Township of Nutley to conduct a preliminary investigation of certain property within the Township for potential… | AYE 4, ABSENT 1 | `2025-11-05_agenda_BOC_Agenda_-_11-5-25_3f3d1c.pdf` p.3 |
+
+
+The Planning Board's recorded votes on redevelopment matters (investigations, need determinations, plan consistency reviews):
+
+| Date | The Board's members' answers | Motion (from the minutes) | Source |
+|---|---|---|---|
+| 2018-08-01 | Evans (Commissioner) Yes; Scarpelli (Mayor) Yes | [name] also made a motion to approve the Nutley Phase IIA Redevelopment Plan with no changes or recommendations, seconded by Mayor Scarpelli. Board Roll Call | `2018-08-01_planning_board_Planning_Board_minutes_PB_Minutes_-_8-1-18_2d47e6.pdf` p.5 |
+| 2021-02-24 | Scarpelli (Commissioner) Yes; Tucci (Mayor) Yes | Mayor Tucci made a motion to approve the Resolution. | `2021-02-24_planning_board_Planning_Board_minutes_PB_Minutes_-_2-24-21_4cbd37.pdf` p.2 |
+| 2021-03-24 | Scarpelli (Commissioner) Yes; Tucci (Mayor) Yes | In addition as stated on page 1 of the report, first paragraph, the purpose of the DMR report was to evaluate these properties as an \\| area in need of redevelopment with condemnation which [name] rec… | `2021-03-24_planning_board_Planning_Board_minutes_PB_Minutes_-_3-24-21_1b0c7a.pdf` p.8 |
+| 2022-08-03 | Scarpelli (Mayor) Yes | A motion was passed to approve the application with recommendation to increase the number of bicycle parking spaces and the removing proposed childcare facilities: | `2022-08-03_planning_board_Planning_Board_minutes_PB_Minutes_-_8-3-22_b3574f.pdf` p.5 |
+| 2022-10-05 | Scarpelli (Mayor) Yes; Tucci (Commissioner) Yes | A motion was passed to accept the Redevelopment Plan as being consistent with the Master Plan, with the following changes: recommendation to remove the public school use and recommendation to increas… | `2022-10-05_planning_board_Planning_Board_minutes_PB_Minutes_-_10-5-22_db7790.pdf` p.5 |
+| 2022-10-19 | Scarpelli (Mayor) Yes; Tucci (Commissioner) Yes | An Invoice for Lisa Zitola for $150.00 for her attendance at the September 7" meeting was approved by the Board. \\| Memorialization of Resolution: \\| Ciccolini Franklin Avenue Redevelopment Plan Lots 2… | `2022-10-19_planning_board_Planning_Board_minutes_PB_Minutes_-_10-19-22_0952a0.pdf` p.2 |
+| 2023-11-01 | Scarpelli (Mayor) Yes; Tucci (Commissioner) Yes | A motion was made and unanimously passed to designate the properties in need of redevelopment in connection with N.J.S.A. 40A:12A-5 (d) and/or N.J.S.A. 40A:12A-3. | `2023-11-01_planning_board_Planning_Board_minutes_PB_Minutes_-_11-1-23_0fa1e1.pdf` p.3 |
+| 2024-05-01 | Tucci (Commissioner) Yes | A motion was made and unanimously passed to accept the Amendment to the Housing Element and Fair Share Plan with the addition of the proposed language: | `2024-05-01_planning_board_Planning_Board_minutes_PB_Minutes_-_5-1-24_923f63.pdf` p.3 |
+| 2025-06-18 | Kelly (Mayor) Yes; Scarpelli (Commissioner) Yes | A motion was made and passed to accept that the Roche Southside Kingsland Street Redevelopment Plan (Block 2000, Lots 1, 4, 5 and Block 2101, Lot 1) is deemed consistent with the Town's Master Plan. | `2025-06-18_planning_board_Planning_Board_minutes_PB_Minutes_-_6-18-25_0cbf82.pdf` p.3 |
+| 2025-06-18 | Kelly (Mayor) Yes; Scarpelli (Commissioner) Yes | A motion was made and passed to accept that the Roche Innovation Center Redevelopment Plan (Block 101, Lot 2, Block 200, Lots 1, 2, 3, 4, 5, 6, and 24, as well as Windsor Place right-of-way) is deeme… | `2025-06-18_planning_board_Planning_Board_minutes_PB_Minutes_-_6-18-25_0cbf82.pdf` p.4 |
+| 2025-11-06 | Scarpelli (Commissioner) Yes | A motion was made to approve the Innovation Center application subject to the conditions discussed at the October 29, 2025 meeting, and consistent with the draft resolution prepared: | `2025-11-06_planning_board_Planning_Board_minutes_PB_Minutes_-_11-6-25_746e46.pdf` p.3 |
+| 2025-11-12 | Scarpelli (Commissioner) Yes | A motion was made to approve the Franklin Avenue project of Block 3100, Lots 28, 29, 30, 32, 33, 34, 35, and 37, including 537 Franklin Avenue and 517, 521, and 525 Franklin Avenue, with deviations a… | `2025-11-12_planning_board_Planning_Board_minutes_PB_Minutes_-_11-12-25_06e1db.pdf` p.4 |
+| 2025-12-03 | Scarpelli (Commissioner) Yes | A motion u,as made to memorialize the Franklin Avenue RedevelopmenURehabilitation Area Application, with deviations and conditions as set forth on the record: | `2025-12-03_planning_board_Planning_Board_minutes_PB_Minutes_-_12-3-25_6d003a.pdf` p.2 |
+| 2026-02-04 | Scarpelli (Commissioner) Yes | A motion was made and passed that the property (Lot 9, Block 102 known as 300 Kingsland Street) be designated as an area in need of redevelopment, non-condemnation and is consistent with the Master P… | `2026-02-04_planning_board_Planning_Board_minutes_PB_Minutes_-_2-4-26_24a5da.pdf` p.3 |
+| 2026-07-01 | Kelly (Mayor) Yes; Scarpelli (Commissioner) Yes | A motion was nrade and passed that the Roche Town Home Redevelopment Plan for Block 102. Lot 9 is determined to be consistent with the Tou,nship's Master Plan and recommended that the Commissioners a… | `2026-07-01_planning_board_Planning_Board_minutes_PB_Minutes_-_7-1-26_09fdb2.pdf` p.3 |
+
+
+**777-789 Bloomfield Avenue (special meeting, Aug 27, 2025).** The Planning Board heard the owners' subdivision and variance application: "All came to a unanimous decision to dissolve the condominium association so the property could legally be sold to the township" (`2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf` p.2). On the vote, Commissioner Scarpelli: yes; Mayor Kelly: excused (`2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf` p.3). Afterwards: "Commissioner Scarpelli, on behalf of the Nutley Board of Commissioners, expressed their deep appreciation to all sitting board members for their time and efforts over the summer to address and complete the process in a timely and professional manner" (`2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf` p.3). The minutes name the owners' representative and four owners; they are private individuals, not named in this report (the cited page has the names), and the minutes state no relationship to a Board member. The Board's bill lists show 10 payments to 777 NUTLEY, LLC totalling $5,336,116.00 (2025-05-06 to 2026-12-01; section 6.6).
+
+
+Every line above is in `reports/planning_board_member_records.csv` (names other than the Mayor's and commissioners' removed).
+
+
 ## 7. What changed after the 2026-11-05 meeting
 
 | Date | Meeting | Cancelled | Documents online | Votes in the ledger |
@@ -2083,7 +2223,7 @@ Votes in the ledger dated on or after 2026-11-05: **0**. Vote forms posted with 
 
 ## 8. Inconsistencies found in the Township's own documents
 
-### 8.1 Files posted more than once under different names: 68
+### 8.1 Files posted more than once under different names: 69
 
 Each is counted once (the `document_copies` table). Rules: `identical_text` = the same words; `same_packet_ocr` = the portal and archive scans of one packet.
 
@@ -2155,6 +2295,7 @@ Each is counted once (the `document_copies` table). Rules: `identical_text` = th
 | `2025-05-06_ordinance_BOC_Ord_3583_-_Adopt_f3587f.pdf` | `2025-04-01_ordinance_BOC_Ord_3583_-_Intro_47b420.pdf` | identical_text |
 | `2025-05-06_ordinance_BOC_Ord_3584_-_Intro_6427ca.pdf` | `2025-04-15_ordinance_EVANS_ORD_INTRO_3584_REGULATING_LIQUOR_LICENSE_FEES_1700ff.pdf` | identical_text |
 | `2026-03-03_report_Public_Safety_-_October_2025_549a30.pdf` | `2025-12-02_report_Public_Safety_-_October_2025_942ec1.pdf` | identical_text |
+| `2026-09-16_planning_board_Planning_Board_attachment_536-544_Washington_Avenue_-_2026-08-26_Traffic_Comment_59809e.pdf` | `2026-09-02_planning_board_Planning_Board_attachment_536-544_Washinton_Avenue_-_8-26-26_Traffic_Comment_Res_b60cb0.pdf` | identical_text |
 | `2026-12-03_ordinance_BOC_Ord_3630_-_Adopt_1a6520.pdf` | `2026-11-23_ordinance_BOC_Ord_3630_-_Intro_376cb6.pdf` | identical_text |
 | `2026-12-03_ordinance_BOC_Ord_3631_-_Adopt_ea3120.pdf` | `2026-11-23_ordinance_BOC_Ord_3631_-_Intro_ce35be.pdf` | identical_text |
 

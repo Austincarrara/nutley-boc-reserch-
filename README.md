@@ -30,6 +30,7 @@ the records do not answer a question, the agent says so.
 | Financial Disclosure Statements filed under the Local Government Ethics Law by Nutley officials (2020-2026): positions held, sources of income over $2,000, fees, gifts, business interests and New Jersey real property | **outside record**: statements the user downloaded from the [DCA Financial Disclosure search](https://fds.dca.nj.gov/njdca_prod/fdssearch.aspx) (`boc_disclosures.py`; the PDFs themselves stay out of git in `data/outside/fds/`) | `disclosure_files`, `disclosure_statements`, `disclosure_positions`, `disclosure_items`. Spouse and dependent names, addresses and any income source that is a person's name are never stored (masked as `[spouse's name]`, `[private individual]`, ...) |
 | The Township's news releases, Dec 2015 to date: Sunshine notices of Board meetings, statements by the Mayor and commissioners (litigation, redevelopment, the budget), notices to residents | [nutleynj.org News](https://www.nutleynj.org/news/category/437/) (`boc_news.py`; each post is one document of type `news`, dated by its "Published on" line; posts are the Township's statements, not Board actions) | `township_news`, plus `processed_files`/`pages`/`chunks` |
 | Commissioner election results, 2008-2024: every candidate's votes, place, and whether the Board's own records have them on the Board afterwards | **outside record**: the [Essex County Clerk's results pages](https://www.essexclerk.com/Election/) (2008, 2012, 2016) and the results site the Clerk links to (2020, 2024; never marked final there) (`boc_elections.py`; the pages as read are kept in `data/outside/elections/`) | `election_contests`, `election_results` |
+| The Planning Board's calendar, agendas, minutes, resolutions and hearing papers, 2016 to date (none listed for 2020), and the Mayor's and the commissioner's attendance and votes there: the Mayor sits as its Class I member and one commissioner as its Class III member (N.J.S.A. 40:55D-23) | the Township's meetings portal, Planning Board calendar (`boc_planning.py`; documents of type `planning_board`, dated by the Planning Board meeting; plan sets and drawings listed but not read) | `pb_meetings`, `pb_member_records` (only the Mayor's and commissioners' lines; never part of `votes`) |
 | Meetings (incl. cancelled and special) and video links | portal + archive | `meetings`, `media_links` |
 | New Jersey statutes and constitution, with legislative history | NJ Legislature bulk files | `law_sections`, `law_history`, `law_changes` |
 | Every statute a Board document cites | Board documents | `law_citations` |
@@ -94,7 +95,7 @@ second vote: an unnumbered motion is matched to the agenda ordinance whose title
 
 | Module | Role |
 |---|---|
-| `sync_boc.py` | Weekly sync: discover new documents, download (SHA-256 dedup), re-check recently replaced files, ingest, refresh NJ law, embed, run the eval |
+| `sync_boc.py` | Weekly sync: discover new documents, download (SHA-256 dedup), re-check recently replaced files, ingest, refresh NJ law, the Township news and the Planning Board records, embed, run the eval |
 | `boc_scrape.py` | Portal and archive discovery, polite downloading, `remote_documents` / `meetings` / `media_links` |
 | `boc_pdf.py` | Text extraction (pdfplumber) with OCR fallback (Tesseract) for scanned pages |
 | `boc_ingest.py` | Orchestrates one document: classify, extract, chunk, read votes, store; `--rederive` recomputes everything derived from stored text |
@@ -112,9 +113,10 @@ second vote: an unnumbered motion is matched to the agenda ordinance whose title
 | `boc_news.py` | Reads the Township's news releases: title, publication date, body and links of each post, stored once by the SHA-256 of its text (a re-posted text is a duplicate; an edited post replaces its copy); the weekly sync fetches new posts |
 | `boc_elections.py` | Reads Nutley's commissioner election results from the Essex County Clerk (outside record): each candidate's line as printed, the count's status, and whether `member_terms` has the candidate on the Board afterwards |
 | `boc_disclosures.py` | Imports Financial Disclosure Statements the user downloads from DCA (outside record): keeps statements with a Nutley position, stores each once by its FDS number, and masks every person's name on them |
+| `boc_planning.py` | Reads the Planning Board's calendar (2016 to date) into `pb_meetings` and its files into the document store (SHA-256, OCR); reads the Mayor's and the commissioner's lines from its minutes' roll calls and votes into `pb_member_records`, with the heading and motion above each vote and every member's answers counted; flags a vote on which the member the roll call names as the Mayor's designee voted with the Mayor; the weekly sync refreshes the last two years |
 | `report_boc.py` | Writes `reports/boc_knowledge_report.md` and CSVs (meetings, ordinances, split votes, non-fair-and-open contracts, closed sessions, `member_payments.csv` for bill-list lines made out to Board members by name, `commissioner_disclosures.csv` and `disclosure_matches.csv` for the disclosure statements) from the read-only database |
 | `overview_boc.py` | One-page HTML overview (`reports/overview.html`): coverage, findings, members, the eval questions and the modules, all read from the database and the report |
-| `eval_boc.py` | Twenty-four ground-truth questions (the spec's ten plus payments, abstentions, campaign finance, contributions, the annual audits, a redevelopment plan, a settlement, the tax levy, a member marked yes on votes they missed, a vote on which the transcript and the signed form disagree, and an ordinance whose introduction was voted down); exits non-zero unless all pass |
+| `eval_boc.py` | Twenty-seven ground-truth questions (the spec's ten plus payments, abstentions, campaign finance, contributions, the annual audits, a redevelopment plan, a settlement, the tax levy, a member marked yes on votes they missed, a vote on which the transcript and the signed form disagree, an ordinance whose introduction was voted down, an election result, a budget workshop known only from a notice and an agenda, and a Planning Board vote); exits non-zero unless all pass |
 
 All models are Pydantic v2 (`boc_models.py`); settings come from `boc_config.py` (env prefix `BOC_`).
 
@@ -165,7 +167,8 @@ python boc_campaign.py --rematch   # recompute giver/payee name matches after ne
 python boc_elections.py            # commissioner election results from the Essex County Clerk (saved pages are reused)
 python boc_news.py                 # the Township's news releases (first run: every listing page; --show lists Board-related posts)
 python boc_disclosures.py data/outside/fds/*.pdf   # add downloaded disclosure statements (each file once, by SHA-256; --dry to preview)
-python eval_boc.py                 # 24 ground-truth questions; --json for a machine-readable report
+python boc_planning.py              # the Planning Board's records (first run: every year since 2016; --members-only re-reads the roll calls)
+python eval_boc.py                 # 27 ground-truth questions; --json for a machine-readable report
 python report_boc.py               # knowledge report + CSVs in reports/ (--after 2026-11-05 for "what changed since")
 python overview_boc.py             # reports/overview.html, a one-page summary of the above
 python boc_dedupe.py               # mark re-posted copies and reconcile their votes (also run by --rederive)
@@ -368,12 +371,14 @@ certain stays `UNIDENTIFIED`. Further rules, each from a case found in the trans
   keep their OCR errors verbatim ("05/08112" for 05/08/12).
 * Department reports (Public Safety, Code Enforcement, Shade Tree, 2018 - today) are mostly scans; their
   cover pages OCR poorly, the figures inside read better.
+* Planning Board records come from its own calendar (2016 on; the portal lists no Planning Board meetings in 2020). Only roll calls printed member by member are read; many votes are minuted only as "unanimously passed" and carry no names. The Mayor's and the commissioner's lines are kept (`pb_member_records`); the other members are private citizens and the report shows them as [name]. Planning Board votes are never counted as Board of Commissioners votes. Report section 6.15 has the seats, the attendance, the votes, the Board's redevelopment referrals to the Planning Board, and the four 2025-2026 votes on which the minutes list both the Mayor and the Mayor's designee as voting.
 * An "Adopt" ordinance file is not proof of adoption: 36 of them repeat the introduction file word
   for word. The report counts an ordinance as adopted only on a recorded adoption roll call.
 
-Coverage on 2026-12-21: 3,237 files (3,169 documents once 68 re-posted copies are counted once, including
-576 Township news releases and 7 outside records such as the county's election results), 52,339 document
-pages, 518 meeting dates (501 held, 443 with minutes online), 9,709 roll calls and 46,768 member votes
+Coverage on 2026-12-21: 3,672 files (3,603 documents once 69 re-posted copies are counted once, including
+576 Township news releases, 435 Planning Board files from 2016-2026 with 498 lines for the Mayor and the
+commissioner, and 7 outside records such as the county's election results), 54,484 document pages, 518 Board
+meeting dates (501 held, 443 with minutes online), 9,709 roll calls and 46,768 member votes
 (21,237 from certified forms, 19,716 from transcripts, 5,815 from typed minutes), 541 ordinance numbers,
 54,742 bill-list payment lines from 258 bill lists, 124 Township finance records (7,803 pages; 17 annual
 audits, 2009-2025, with 58 recommendations and 335 officials-schedule rows), 373 department reports, 1,243

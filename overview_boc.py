@@ -176,6 +176,15 @@ def page(today: str, tests: str, evals: str) -> str:
                       f"tax was ${split['school_tax']:,.2f}, the county's ${split['county_tax']:,.2f}, and the Township's "
                       f"own amount (with the library tax) ${split['municipal_and_library']:,.2f} "
                       f"({split['municipal_and_library'] / split['total_levy']:.1%}).")
+    pb = conn.execute("SELECT COUNT(*), SUM(title LIKE 'Planning Board minutes:%') FROM processed_files "
+                      "WHERE document_type = 'planning_board'").fetchone()
+    pbv = conn.execute("SELECT COUNT(*), SUM(answer = 'NO'), SUM(answer = 'ABSTAIN'), SUM(designee_also_voted), "
+                       "MIN(meeting_date), MAX(meeting_date), SUM(answer = 'YES'), "
+                       "SUM(answer NOT IN ('YES', 'NO', 'ABSTAIN')), "
+                       "MIN(CASE WHEN designee_also_voted THEN meeting_date END), "
+                       "MAX(CASE WHEN designee_also_voted THEN meeting_date END) "
+                       "FROM pb_member_records WHERE kind = 'vote'").fetchone() \
+        if conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'pb_member_records'").fetchone() else None
     tiles = [
         (_num(s["meetings"]), "meeting dates listed", f"{_num(s['held'])} held · {_num(s['with_minutes'])} with minutes"),
         (_num(s["docs"]), "documents", f"{_num(s['pages'])} pages · {_num(s['files'] - s['docs'])} re-posted copies"),
@@ -185,6 +194,7 @@ def page(today: str, tests: str, evals: str) -> str:
         (_num(s["contributions"]), "campaign contributions", "ELEC export you supplied"),
         (_num(finance_docs[0]), "budgets, audits, statements", f"{_num(finance_docs[1] or 0)} pages, 2008–2026"),
         (_num(s["statutes"]), "NJ statute sections", "verbatim, with history"),
+        (_num(pb[0] or 0), "Planning Board files", f"{_num(pb[1] or 0)} sets of minutes, 2016–2026"),
         (f"{s['unanimous'] / s['roll_calls']:.1%}", "roll calls unanimous", f"{s['nays']} with a NAY · {s['abstains']} with an abstention"),
     ]
     findings = [
@@ -217,6 +227,12 @@ def page(today: str, tests: str, evals: str) -> str:
             if pcl and pcl_found else "")
          + "The audits' officials schedules also name each commissioner's department every year (section 3.1).")
         if audits and audits[0] else "",
+        (f"<b>The Mayor and a commissioner also sit on the Planning Board</b> (N.J.S.A. 40:55D-23, Class I and "
+         f"Class III). Its minutes list them on {pbv[0]} votes by name ({pbv[4][:4]}–{pbv[5][:4]}): {pbv[6]} yes, "
+         f"{pbv[1]} no, {pbv[2]} abstained" + (f", {pbv[7]} listed but not voting (excused)" if pbv[7] else "") + "."
+         + (f" On {pbv[3]} votes ({pbv[8][:4]}–{pbv[9][:4]}) the minutes list both the Mayor and the member named as "
+            "the Mayor's designee as voting; the law describes that seat as \"the mayor or the mayor's designee in the "
+            "absence of the mayor\"" if pbv[3] else "") + " (section 6.15).") if pbv and pbv[0] else "",
         "<b>Campaign money (outside record).</b> " + "; ".join(f"{k.title()} ${a:,.2f} ({n} gifts)" for k, n, a in gifts)
         + f". {twp[0]} gifts (${twp[1] or 0:,.2f}) came from people who gave the Township as their employer.",
     ]

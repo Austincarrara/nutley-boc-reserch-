@@ -151,6 +151,17 @@ CASES: tuple[Case, ...] = (
           Source("2025-06-03_agenda_BOC_Agenda_-_6-3-25_7cf514.pdf", 1, "March 5, 2025 Budget Workshop")),
          expect=(r"(?i)budget workshop", r"(?i)march 5,? 2025|2025-03-05", r"(?i)june 3,? 2025|2025-06-03"),
          tags=("news", "minutes", "meetings")),
+    Case("planning-board-777-bloomfield-2025-08-27",
+         "How did the Mayor and the commissioner on the Planning Board vote on 777-789 Bloomfield Avenue at the "
+         "Planning Board's August 27, 2025 special meeting?",
+         "The Planning Board's minutes record the vote on 777-789 Bloomfield Avenue as \"Commissioner Scarpelli - "
+         "yes\" and \"Mayor Kelly - excused\" (p.3). It is a Planning Board vote, not a Board of Commissioners vote.",
+         (Source("2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf", 3,
+                 "Commissioner Scarpelli - yes"),
+          Source("2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf", 3,
+                 "Mayor Kelly - excused")),
+         expect=(r"(?i)scarpelli", r"(?i)kelly", r"(?i)excused", r"(?i)planning board", r"777"),
+         tags=("planning_board", "votes")),
     Case("audit-2025-recommendations", "What did the auditor recommend in the Township's 2025 audit?",
          "Two recommendations (2025 audit, Summary of Recommendations, p.165): review older appropriated grant "
          "reserves and pursue the DOT receivables and DEP grants and loans; and that management continue to monitor "

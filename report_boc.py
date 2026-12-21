@@ -179,7 +179,8 @@ def coverage(conn: sqlite3.Connection, today: str) -> str:
         "SELECT reason, basis, COUNT(*) FROM vote_exceptions GROUP BY 1, 2 ORDER BY 3 DESC")))
     law = conn.execute("SELECT COUNT(*), COUNT(DISTINCT title_no) FROM law_sections").fetchone()
     ver = conn.execute("SELECT group_concat(DISTINCT version) FROM law_sources").fetchone()[0]
-    cites = conn.execute("SELECT COUNT(*) FROM law_citations").fetchone()[0]
+    cites = conn.execute("SELECT COUNT(*) FROM law_citations WHERE source_file NOT IN (SELECT source_file FROM "
+                         "processed_files WHERE document_type = 'planning_board')").fetchone()[0]
     media = conn.execute("SELECT COUNT(*), MIN(meeting_date), MAX(meeting_date) FROM media_links").fetchone()
     out.append(f"\nNew Jersey statutes stored: **{law[0]:,}** sections from **{law[1]}** titles ({cell(ver)}). "
                f"Statute citations found in Board documents: **{cites:,}**. Audio/video links: **{media[0]}** "
@@ -191,7 +192,7 @@ def meeting_rows(conn: sqlite3.Connection, today: str) -> list[dict]:
     cp = copies(conn)
     docs: dict[str, set[str]] = defaultdict(set)
     for src, md, dtype in conn.execute("SELECT source_file, meeting_date, document_type FROM processed_files "
-                                       "WHERE meeting_date IS NOT NULL"):
+                                       "WHERE meeting_date IS NOT NULL AND document_type <> 'planning_board'"):
         if src not in cp:
             docs[md].add(dtype)
     votes = dict(conn.execute("SELECT meeting_date, COUNT(*) FROM votes GROUP BY 1"))
@@ -1138,6 +1139,210 @@ def news_section(conn: sqlite3.Connection) -> str:
     return "\n".join(out)
 
 
+_PB_NAME = re.compile(r"\b(?:Mr|Ms|Mrs|Miss|Dr)\.?\s*[A-Z][\w'’-]+(?:\s+[A-Z][\w'’-]+)?")
+
+
+def _pb_mask(text: str | None) -> str:
+    """Planning Board text with its private members, witnesses and applicants' names taken out ('Mr. Arcuti' ->
+    '[name]'); the Mayor and commissioners keep their names."""
+    return _PB_NAME.sub("[name]", text or "")
+
+
+_PB_SUBJECT_OK = re.compile(r"(?i)^(?:\d|hearing|resolution|site\s+plan|application|redevelopment|ordinance|master\s+plan|"
+                            r"historic|signage|subdivision|memorialization|section|amendment|preliminary|final|major|"
+                            r"minor|relief|consistency|clover|franklin|kingsland|metro|innovation|roche|yantacaw|"
+                            r"diamond|ciccolini|eisai|modern|housing|pre-prepared)")
+
+
+_PB_ORD_NO = re.compile(r"(?i)\bOrdinance\s+(?:No\.?\s*)?(\d{4})\b")
+
+
+def _pb_subject(sub: str | None, motion: str | None = None) -> str:
+    """A vote's heading for the reports: a property, an application or a plan; a heading that may be a private
+    person's name or address ('<name>, 5 Duncan Place') is withheld (the database keeps the minutes' words). When
+    the heading's ordinance number is not the one the motion names (2026-03-04: heading "Ordinance No. 2608",
+    motion "approve Ordinance 3608"), the motion's number is shown beside it."""
+    if not sub or not _PB_SUBJECT_OK.match(sub) or re.match(r"^[A-Z][a-z]+\s+[A-Z][a-z]+\b[^,]{0,20},\s*\d", sub):
+        return ""
+    out = _pb_mask(sub)
+    named, said = set(_PB_ORD_NO.findall(sub)), set(_PB_ORD_NO.findall(motion or ""))
+    if named and said and not named & said:
+        out += f" (the motion reads Ordinance {', '.join(sorted(said))})"
+    return out
+
+
+def _pb_quote(conn: sqlite3.Connection, day: str, rx: str, kind: str = "Planning Board minutes:%") -> tuple[str, str] | None:
+    """The first passage matching ``rx`` in that day's Planning Board file of this kind: (quote, citation)."""
+    for src, pg, text in conn.execute(
+            "SELECT p.source_file, p.page_number, p.text FROM pages p JOIN processed_files f USING (source_file) "
+            "WHERE f.document_type = 'planning_board' AND f.meeting_date = ? AND f.title LIKE ? "
+            "ORDER BY p.source_file, p.page_number", (day, kind)):
+        m = re.search(rx, flat(text), re.S)
+        if m:
+            return m.group(0), cite(src, pg)
+    return None
+
+
+def planning_board_section(conn: sqlite3.Connection) -> str:
+    """6.15: the Mayor's and a commissioner's seats on the Planning Board, from the Planning Board's own records."""
+    out = ["\n### 6.15 The Mayor and a commissioner on the Planning Board\n"]
+    if not _has(conn, "pb_member_records"):
+        return "\n".join(out + ["The Planning Board's records have not been imported (`python boc_planning.py`).\n"])
+    law = conn.execute("SELECT text, version FROM law_sections WHERE section = '40:55D-23'").fetchone()
+    if law:
+        out.append(f"N.J.S.A. 40:55D-23 ({cell(law[1])}) sets the classes of Planning Board members:\n")
+        for spec in (r"Class I--the mayor or the mayor's designee in the absence of the mayor", r"Class III--a member of "
+                     r"the governing body to be appointed by it\.", r"The terms of the members composing Class II and "
+                     r"Class III shall be for one year or terminate at the completion of their respective terms of "
+                     r"office, whichever occurs first"):
+            out.append(f"> {_excerpt(law[0], spec)}\n")
+    n_meet, n_canc, d0, d1 = conn.execute("SELECT COUNT(*), SUM(cancelled), MIN(meeting_date), MAX(meeting_date) "
+                                          "FROM pb_meetings").fetchone()
+    years_on = {r[0] for r in conn.execute("SELECT DISTINCT substr(meeting_date, 1, 4) FROM pb_meetings")}
+    gaps = [str(y) for y in range(int(d0[:4]), int(d1[:4]) + 1) if str(y) not in years_on]
+    files = conn.execute("SELECT COUNT(*), SUM(page_count), SUM(ocr_pages) FROM processed_files "
+                         "WHERE document_type = 'planning_board'").fetchone()
+    kinds = conn.execute("SELECT substr(title, 16, instr(title, ':') - 16), COUNT(*) FROM processed_files "
+                         "WHERE document_type = 'planning_board' GROUP BY 1 ORDER BY 2 DESC").fetchall()
+    skipped = conn.execute("SELECT COUNT(*) FROM remote_documents WHERE source = 'portal_pb' AND status = 'skipped'"
+                           ).fetchone()[0]
+    out.append(f"The Planning Board's calendar on the Township's meetings portal lists **{n_meet}** meetings from "
+               f"{d0} to {d1} ({n_canc or 0} cancelled; none listed in {', '.join(gaps) or 'no year'}). Its posted "
+               f"files are stored once each: **{files[0]}** files, {files[1]:,} pages ({files[2]:,} read by OCR): "
+               + ", ".join(f"{n} {k}" for k, n in kinds) + f". {skipped} plan sets and drawings are listed but not "
+               "read. Only the Mayor's and the commissioner's lines are read from its minutes; the other members are "
+               "private citizens and are not named in this report. These are Planning Board votes, never counted as "
+               "Board of Commissioners votes.\n")
+    # how each seat was filled, in the records
+    out.append("**Appointments in the record.**\n")
+    ap = conn.execute("SELECT p.source_file, p.page_number, p.text FROM pages p JOIN processed_files f USING "
+                      "(source_file) WHERE f.document_type = 'minutes' AND f.meeting_date = '2008-08-05' AND "
+                      "p.text LIKE '%Planning Board%'").fetchall()
+    for src, pg, text in ap:
+        m = re.search(r"Commissioner Joseph P\. Scarpelli, will be appointed to serve as a Class \S+ member of the "
+                      r"Planning Board.{0,120}?through May 2012", flat(text))
+        if m:
+            out.append(f"- The Board of Commissioners, Aug 5, 2008: \"{m.group(0)}\" ({cite(src, pg)}). No later "
+                       "Board resolution naming a Class III member was found in the Board's online agendas, minutes "
+                       "or resolutions.\n")
+            break
+    for day, rx in (("2016-06-15", r"Designation of Board Members by Mayor Scarpelli.{0,160}?Class III member"),
+                    ("2016-07-06", r"Official Oath of Office and Oath of Allegiance was recited and executed by "
+                                   r"Commissioner Thomas Evans as a Planning Board Member/Class III"),
+                    ("2018-01-17", r"Commissioner Thomas J\.?\s*Evans was sworn in as a Member of the Board, Class III"),
+                    ("2021-01-06", r"Commissioner Joseph Scarpelli \(officer\) took their Oaths of Office.{0,80}?2021")):
+        q = _pb_quote(conn, day, rx)
+        if q:
+            out.append(f"- The Planning Board's minutes, {day}: \"{_pb_mask(q[0])}\" ({q[1]}).\n")
+    # who sat, year by year
+    seats = conn.execute(
+        "SELECT substr(meeting_date, 1, 4), member_key, seat, COUNT(DISTINCT source_file), SUM(answer = 'PRESENT'), "
+        "SUM(answer IN ('EXCUSED', 'ABSENT')) FROM pb_member_records WHERE kind = 'attendance' GROUP BY 1, 2, 3 "
+        "ORDER BY 1, 3 DESC, 2").fetchall()
+    mins = dict(conn.execute("SELECT substr(meeting_date, 1, 4), COUNT(*) FROM processed_files WHERE document_type = "
+                             "'planning_board' AND title LIKE 'Planning Board minutes:%' GROUP BY 1"))
+    out.append("\n**Who sat for the Board, by year** (the Planning Board's roll calls; minutes files per year in "
+               "brackets):\n")
+    out.append(table(["Year", "Member", "Seat on the roll call", "Roll calls", "Present", "Excused or absent"],
+                     [(f"{y} [{mins.get(y, 0)}]", k.title(), s, n, p, e) for y, k, s, n, p, e in seats]))
+    offices = conn.execute("SELECT member_key, start_date, COALESCE(end_date, '9999') FROM member_offices "
+                           "WHERE office = 'Mayor'").fetchall()
+    mayor_rows = conn.execute("SELECT meeting_date, member_key, source_file, page_number FROM pb_member_records "
+                              "WHERE seat = 'Mayor'").fetchall()
+    bad = [(d, k, src, pg) for d, k, src, pg in mayor_rows
+           if not any(mk == k and a <= d < b for mk, a, b in offices)]
+    out.append(f"\nEvery \"Mayor\" on these roll calls is the member the Board's own records show as Mayor on that "
+               f"date: {len(mayor_rows) - len(bad)} of {len(mayor_rows)} lines agree" +
+               (": the exceptions are " + "; ".join(f"{d} {k} ({cite(s, p)})" for d, k, s, p in bad) if bad else "")
+               + ".\n")
+    # their votes
+    votes = conn.execute("SELECT member_key, seat, SUM(answer = 'YES'), SUM(answer = 'NO'), SUM(answer = 'ABSTAIN'), "
+                         "SUM(answer NOT IN ('YES', 'NO', 'ABSTAIN')), MIN(meeting_date), MAX(meeting_date) "
+                         "FROM pb_member_records WHERE kind = 'vote' GROUP BY 1, 2 ORDER BY 7").fetchall()
+    out.append("\n**Their votes recorded by name.** Many Planning Board minutes give a vote only as \"unanimously "
+               "passed\"; the table counts the votes the minutes list member by member.\n")
+    out.append(table(["Member", "Seat", "Yes", "No", "Abstained", "Listed but not voting", "First", "Last"],
+                     [(k.title(), s, y, n, a, o, d0_, d1_) for k, s, y, n, a, o, d0_, d1_ in votes]))
+    odd = conn.execute("SELECT meeting_date, member_key, seat, answer, subject, motion, block_tally, source_file, "
+                       "page_number FROM pb_member_records WHERE kind = 'vote' AND answer <> 'YES' "
+                       "ORDER BY meeting_date").fetchall()
+    out.append("\nVotes on which the Mayor or the commissioner did not vote yes:\n")
+    out.append(table(["Date", "Member", "Seat", "Answer", "Item (heading in the minutes)", "All members' answers",
+                      "Source"], [(d, k.title(), s, a, cell(_pb_subject(sub, mo), 110) or "(no heading)", t,
+                                   cite(src, pg)) for d, k, s, a, sub, mo, t, src, pg in odd]))
+    q = _pb_quote(conn, "2019-01-09", r"Upon a vote of the Board there was an unanimous approval of the\s*subdivision\s*application")
+    if q:
+        out.append(f"\nOn 2019-01-09 the minutes introduce that roll call with \"{q[0]}\" ({q[1]}), while the roll "
+                   "call itself lists abstentions and absences.\n")
+    both = conn.execute("SELECT meeting_date, answer, subject, motion, block_tally, source_file, page_number FROM "
+                        "pb_member_records WHERE designee_also_voted = 1 ORDER BY meeting_date").fetchall()
+    if both:
+        out.append(f"\n**The Mayor and the Mayor's designee on the same vote.** On {len(both)} votes the minutes list "
+                   "the Mayor and the member that meeting's roll call names as the \"Mayor's Designee\" as both "
+                   "voting. N.J.S.A. 40:55D-23 describes Class I as \"the mayor or the mayor's designee in the absence "
+                   "of the mayor\". The minutes do not say which seat each held on those votes.\n")
+        out.append(table(["Date", "Mayor's answer", "Item (heading in the minutes)", "All members' answers", "Source"],
+                         [(d, a, cell(_pb_subject(sub, mo), 110) or "(no heading)", t, cite(src, pg))
+                          for d, a, sub, mo, t, src, pg in both]))
+    # redevelopment: the Board refers, the Planning Board reports, the Board adopts
+    refs = conn.execute("SELECT meeting_date, measure_id, description, source_file, page_number FROM agenda_items "
+                        "WHERE description LIKE '%Planning Board%' AND (description LIKE '%investigation%' OR "
+                        "description LIKE '%refer%') ORDER BY meeting_date").fetchall()
+    if refs:
+        out.append("\n**Redevelopment: the two boards in sequence.** N.J.S.A. 40A:12A-6 requires the governing body, "
+                   "by resolution, to authorize the Planning Board's preliminary investigation of an area; the "
+                   "Planning Board holds the hearing and recommends; the governing body decides. The Mayor and the "
+                   "commissioner vote at both stages. The Board's referrals on its agendas, with its own recorded "
+                   "votes:\n")
+        rows = []
+        for d, mid, desc, src, pg in refs:
+            tally = conn.execute("SELECT group_concat(v || ' ' || n, ', ') FROM (SELECT vote AS v, COUNT(*) AS n FROM "
+                                 "votes WHERE measure_id = ? AND meeting_date = ? GROUP BY vote ORDER BY n DESC)",
+                                 (mid, d)).fetchone()[0]
+            rows.append((d, mid, cell(desc, 150), tally or "no roll call in the ledger", cite(src, pg)))
+        out.append(table(["Date", "Measure", "Agenda text", "Board vote", "Source"], rows))
+    redev = conn.execute(
+        "SELECT meeting_date, block_seq, source_file, group_concat(member_key || ' (' || seat || ') ' || answer, '; '), "
+        "MIN(subject), MIN(motion), MIN(page_number) FROM pb_member_records WHERE kind = 'vote' AND "
+        "(motion LIKE '%redevelop%' OR subject LIKE '%redevelop%' OR motion LIKE '%in need of%' OR motion LIKE "
+        "'%consistent%') GROUP BY source_file, block_seq ORDER BY meeting_date").fetchall()
+    if redev:
+        out.append("\nThe Planning Board's recorded votes on redevelopment matters (investigations, need "
+                   "determinations, plan consistency reviews):\n")
+        out.append(table(["Date", "The Board's members' answers", "Motion (from the minutes)", "Source"],
+                         [(d, who.title(), cell(_pb_mask(mo or sub), 200), cite(src, pg))
+                          for d, _, src, who, sub, mo, pg in redev]))
+    # the Township's purchase of 777-789 Bloomfield Avenue
+    q1 = _pb_quote(conn, "2025-08-27", r"All came to a unanimous decision to dissolve the condominium association\s*so "
+                                       r"the property could legally be sold to the township")
+    q2 = _pb_quote(conn, "2025-08-27", r"Commissioner Scarpelli, on behalf of the Nutley Board of Commissioners, "
+                                       r"expressed.{0,200}?professional manner")
+    bv = conn.execute("SELECT member_key, seat, answer, source_file, page_number FROM pb_member_records WHERE "
+                      "meeting_date = '2025-08-27' AND kind = 'vote' AND subject LIKE '777%'").fetchall()
+    if q1 and bv:
+        pay = conn.execute("SELECT COUNT(*), SUM(amount), MIN(meeting_date), MAX(meeting_date) FROM payments "
+                           "WHERE vendor LIKE '777 NUTLEY%'").fetchone()
+        out.append("\n**777-789 Bloomfield Avenue (special meeting, Aug 27, 2025).** The Planning Board heard the "
+                   f"owners' subdivision and variance application: \"{q1[0]}\" ({q1[1]}). On the vote, "
+                   + "; ".join(f"{s} {k.title()}: {a.lower()}" for k, s, a, _, _ in bv) +
+                   f" ({cite(bv[0][3], bv[0][4])})." + (f" Afterwards: \"{q2[0]}\" ({q2[1]})." if q2 else "") +
+                   " The minutes name the owners' representative and four owners; they are private individuals, not "
+                   "named in this report (the cited page has the names), and the minutes state no relationship to "
+                   "a Board member." + (f" The Board's bill lists show {pay[0]} payments to 777 NUTLEY, LLC totalling "
+                   f"${pay[1]:,.2f} ({pay[2]} to {pay[3]}; section 6.6)." if pay and pay[0] else "") + "\n")
+    write_csv("planning_board_member_records.csv",
+              ["meeting_date", "member_key", "seat", "kind", "answer", "note", "subject", "all_members_answers",
+               "designee_also_voted", "source_file", "page_number"],
+              [(d, k, s, kd, a, n, _pb_subject(sub, mo), t, dv, src, pg)
+               for d, k, s, kd, a, n, sub, mo, t, dv, src, pg in
+               conn.execute("SELECT meeting_date, member_key, seat, kind, answer, note, subject, motion, block_tally, "
+                            "designee_also_voted, source_file, page_number FROM pb_member_records "
+                            "ORDER BY meeting_date, block_seq")])
+    out.append("\nEvery line above is in `reports/planning_board_member_records.csv` (names other than the Mayor's "
+               "and commissioners' removed).\n")
+    return "\n".join(out)
+
+
 def disclosures_section(conn: sqlite3.Connection) -> str:
     """6.13: the Financial Disclosure Statements the user downloaded: the commissioners' own, and every disclosed
     organisation that is also a Township payee or a campaign donor's organisation or employer (name matches)."""
@@ -1547,7 +1752,9 @@ def money(conn: sqlite3.Connection) -> str:
     seen_s: set = set()
     for src, pg, md, text in conn.execute(
             "SELECT p.source_file, p.page_number, f.meeting_date, p.text FROM pages p JOIN processed_files f "
-            "USING (source_file) WHERE p.text LIKE '%session%' AND (p.text LIKE '%closed%' OR p.text LIKE '%executive%')"):
+            "USING (source_file) WHERE p.text LIKE '%session%' AND (p.text LIKE '%closed%' OR p.text LIKE '%executive%') "
+            # the Board's own closed sessions only: the Planning Board's minutes record its executive sessions too
+            "AND f.document_type <> 'planning_board'"):
         if src in cp:
             continue
         for m in _CLOSED.finditer(flat(text)):
@@ -1582,6 +1789,7 @@ def money(conn: sqlite3.Connection) -> str:
     out.append(member_payments_section(conn))
     out.append(disclosures_section(conn))
     out.append(news_section(conn))
+    out.append(planning_board_section(conn))
     return "\n".join(out)
 
 
@@ -1926,7 +2134,7 @@ def since_section(conn: sqlite3.Connection, since: str, today: str) -> str:
     out.append(table(["Meeting date", "Type", "File", "Pages"], [
         (r[0], r[1], f"`{r[2]}`" + (" (repeats another file)" if r[2] in cp else ""), r[3]) for r in conn.execute(
             "SELECT meeting_date, document_type, source_file, page_count FROM processed_files WHERE meeting_date >= ? "
-            "ORDER BY meeting_date, document_type, source_file", (since,))]))
+            "AND document_type <> 'planning_board' ORDER BY meeting_date, document_type, source_file", (since,))]))
     out.append("\n### Agenda items listed for those meetings\n")
     out.append(table(["Meeting date", "Item", "Type", "Agenda text", "Source"], [
         (r[0], r[1], r[2], cell(mask_people(r[3]), 170), cite(r[4], r[5])) for r in conn.execute(
@@ -2120,7 +2328,8 @@ def law(conn: sqlite3.Connection) -> str:
             out.append(f"**N.J.S.A. {sec}. {cell(r[0])}** ({cell(r[2])})\n\n> {_excerpt(r[1], spec)}\n")
     out.append("### Statutes the Board's own documents cite most\n")
     out.append(table(["Citation", "Times cited", "First", "Last"], conn.execute(
-        "SELECT normalized, COUNT(*), MIN(meeting_date), MAX(meeting_date) FROM law_citations GROUP BY 1 "
+        "SELECT normalized, COUNT(*), MIN(meeting_date), MAX(meeting_date) FROM law_citations WHERE source_file NOT "
+        "IN (SELECT source_file FROM processed_files WHERE document_type = 'planning_board') GROUP BY 1 "
         "ORDER BY 2 DESC LIMIT 30")))
     return "\n".join(out)
 

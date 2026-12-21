@@ -25,6 +25,10 @@ class DocumentType(str, Enum):
     # a news release the Township posted on nutleynj.org (boc_news.py): its own public statement, dated by its
     # 'Published on' line; not a Board record and carries no votes
     NEWS = "news"
+    # the Planning Board's own agendas, minutes, resolutions and hearing papers (boc_planning.py), dated by the
+    # Planning Board meeting: the Mayor and one commissioner sit on that board, but its votes are not the Board of
+    # Commissioners' and never enter the vote ledger
+    PLANNING_BOARD = "planning_board"
     OTHER = "other"
 
 

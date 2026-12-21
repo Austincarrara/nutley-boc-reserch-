@@ -121,6 +121,10 @@ _DISCLOSURE_WORDS = re.compile(r"\bdisclos|\bFDS\b|ethics\s+(?:law|form|filing)|
                                r"business\s+interests?|\bemploy(?:er|ed|ment)\b|outside\s+(?:job|income|work)|"
                                r"\b(?:own|owns|owned)\s+(?:a\s+)?(?:business|company|firm|property|properties)|"
                                r"\bday\s+job\b|\boccupation\b|\bwork\s+for\b", re.I)
+# The Planning Board, where the Mayor (Class I) and a commissioner (Class III) sit (boc_planning.py).
+_PLANNING_WORDS = re.compile(r"planning\s+board|\bclass\s+(?:i{1,3}|iv|[1-4])\b|\bmayor'?s\s+designee|site\s+plans?\b|"
+                             r"\bsubdivisions?\b|\bvariances?\b|area\s+in\s+need|in\s+need\s+of\s+redevelopment|"
+                             r"redevelopment\s+(?:investigation|study|area|plan)|master\s+plan|consisten\w+\s+with", re.I)
 # Commissioner elections: the Essex County Clerk's results (boc_elections.py), an outside record.
 _ELECTION_WORDS = re.compile(r"\belect(?:ion|ions|ed)\b|re-?elect|\bcandidates?\b|\bballots?\b|\bran\s+(?:for|again)\b|"
                              r"\b(?:won|lost|win|lose)\b|\bvoters?\b|\bturnout\b|\bvote\s+(?:count|totals?|share)\b|"
@@ -241,6 +245,50 @@ def election_sql(q: str, names: list[str], years: list[str]) -> list[tuple[str, 
                     f"c.source_url, {prov} FROM election_results r JOIN election_contests c USING (election_date, "
                     f"contest) WHERE r.member_key IN ({ph}) ORDER BY r.member_key, r.election_date",
                     tuple(n.upper() for n in names)))
+    return out
+
+
+def planning_sql(q: str, names: list[str], years: list[str]) -> list[tuple[str, tuple]]:
+    """The Planning Board's own records: the named members' attendance and recorded votes there (all of them when
+    none is named), their votes other than yes, the Board's referrals of redevelopment investigations, and the
+    Planning Board items whose heading or motion uses a distinctive word of the question ('777', 'Franklin')."""
+    prov = ("'Planning Board minutes (the Mayor and one commissioner sit on the Planning Board, N.J.S.A. 40:55D-23); "
+            "not a Board of Commissioners vote' AS provenance")
+    w, params = ["1 = 1"], []
+    if names:
+        w.append("member_key IN (%s)" % ",".join("?" * len(names)))
+        params += [n.upper() for n in names]
+    if years:
+        w.append("substr(meeting_date, 1, 4) IN (%s)" % ",".join("?" * len(years)))
+        params += years
+    where = " AND ".join(w)
+    cols = ("meeting_date, member_key, seat, kind, answer, note, subject, substr(motion, 1, 300) AS motion, "
+            f"block_tally AS all_members_answers, designee_also_voted, source_file, page_number, {prov}")
+    out = [(f"SELECT member_key, seat, substr(meeting_date, 1, 4) AS year, SUM(kind = 'attendance' AND answer = "
+            f"'PRESENT') AS present, SUM(kind = 'attendance' AND answer <> 'PRESENT') AS excused_or_absent, "
+            f"SUM(kind = 'vote' AND answer = 'YES') AS voted_yes, SUM(kind = 'vote' AND answer = 'NO') AS voted_no, "
+            f"SUM(kind = 'vote' AND answer = 'ABSTAIN') AS abstained, {prov} FROM pb_member_records WHERE {where} "
+            "GROUP BY 1, 2, 3 ORDER BY 3, 1", tuple(params)),
+           (f"SELECT {cols} FROM pb_member_records WHERE {where} AND kind = 'vote' AND (answer <> 'YES' OR "
+            "designee_also_voted = 1) ORDER BY meeting_date", tuple(params))]
+    terms = [t for t in re.findall(r"\b(\d{2,4}(?:-\d{1,4})?|[A-Z][a-z]{3,})\b", q)
+             if t.lower() not in {"planning", "board", "mayor", "commissioner", "class", "which", "what", "when",
+                                  "where", "there", "their", "nutley", "township", "vote", "votes", "voted", "does",
+                                  "have", "were", "with", "avenue", "street", "place", "road", "lane", "drive",
+                                  "boulevard", "terrace", "meeting", "meetings"} and not re.fullmatch(r"(?:19|20)\d\d", t)
+             and t.upper() not in {n.upper() for n in names}][:3]
+    for t in terms:
+        out.append((f"SELECT {cols} FROM pb_member_records WHERE kind = 'vote' AND (subject LIKE ? OR motion LIKE ?) "
+                    "ORDER BY meeting_date LIMIT 40", (f"%{t}%", f"%{t}%")))
+    if not terms:
+        out.append((f"SELECT {cols} FROM pb_member_records WHERE {where} AND kind = 'vote' ORDER BY meeting_date "
+                    "DESC LIMIT 60", tuple(params)))
+    out.append(("SELECT meeting_date, measure_id, description, source_file, page_number FROM agenda_items WHERE "
+                "description LIKE '%Planning Board%' AND (description LIKE '%investigation%' OR description LIKE "
+                "'%refer%') ORDER BY meeting_date", ()))
+    out.append(("SELECT meeting_date, title, cancelled, doc_count FROM pb_meetings" +
+                (" WHERE substr(meeting_date, 1, 4) IN (%s)" % ",".join("?" * len(years)) if years else "") +
+                " ORDER BY meeting_date", tuple(years)))
     return out
 
 
@@ -406,7 +454,7 @@ def heuristic_route(question: str) -> Route:
     if (_CAMPAIGN_WORDS.search(question) or _MONEY_WORDS.search(question) or _PO_IN_Q.search(question)
             or _AUDIT_WORDS.search(question) or _OFFICIAL_WORDS.search(question)
             or _LEVY_WORDS.search(question) or _DISCLOSURE_WORDS.search(question)
-            or _ELECTION_WORDS.search(question)):
+            or _ELECTION_WORDS.search(question) or _PLANNING_WORDS.search(question)):
         return Route.BOTH
     if _MEMBER_WORDS.search(question) or re.search(r"(?i)\b(?:resolution|res\.?|ordinance|ord\.?)\s*(?:no\.?|number|#)?\s*\d", question):
         return Route.BOTH
@@ -573,6 +621,8 @@ def template_sql(question: str) -> list[tuple[str, tuple]]:
         out += disclosure_sql(q, names, years)
     if _ELECTION_WORDS.search(q):
         out += election_sql(q, names, years)
+    if _PLANNING_WORDS.search(q):
+        out += planning_sql(q, names, years)
     if names and re.search(r"abstain|abstention|recus|exception|bill\s*list|\bbills?\b|\bitems?\b", q, re.I):
         # 'Aye, with the exception of Item Number 25-00890, which I abstain on.' -- the AYE is in votes; the
         # abstention on part of the measure is kept word for word in vote_exceptions
@@ -975,6 +1025,10 @@ Rules:
 - News releases (document_type 'news', source_file like '2025-03-06_news_20893.html') are statements the
   Township posted on its website, dated by their 'Published on' line. Call them the Township's statement or
   announcement; they are not Board actions, votes or minutes, and a vote or adoption still needs a Board record.
+- Planning Board records (document_type 'planning_board', source_file like '2024-01-03_planning_board_PB_Minutes_...')
+  are the Planning Board's own agendas, minutes, resolutions and hearing papers, dated by its meeting. The Mayor and
+  one commissioner sit on that board, so its minutes show their attendance and votes there; say "at the Planning
+  Board" and never count those votes as Board of Commissioners votes.
 - Law excerpts (document_type 'law', source_file like 'N.J.S.A. 10:4-12' or 'N.J. Const. ...') are the
   official text as of the version stated in law_sources. Quote them exactly. You may set what a statute
   says beside what the records show, but never conclude that anyone broke the law: that is for a court

@@ -830,7 +830,7 @@ def redate_certified_resolutions(conn: sqlite3.Connection) -> set[str]:
 # so a parser fix also reaches the cached database. Text extraction itself (boc_pdf.py) needs the PDFs, which the
 # sync does not keep: re-reading them is a local --refresh-text run.
 DERIVE_SOURCES = ("boc_dedupe.py", "boc_ingest.py", "boc_law.py", "boc_members.py", "boc_models.py",
-                  "boc_ordinances.py", "boc_rag.py", "boc_votes.py")
+                  "boc_ordinances.py", "boc_planning.py", "boc_rag.py", "boc_votes.py")
 
 
 def derive_fingerprint() -> str:
@@ -903,6 +903,9 @@ def rederive(conn: sqlite3.Connection | None = None, chunks: bool = False) -> di
         stats["transcript_votes"] += rebuild_minutes_votes(conn, dt.date.fromisoformat(md))
         stats["minutes_dates"] += 1
         conn.commit()
+    # the Mayor's and commissioner's lines in the Planning Board's minutes (their own table, never the vote ledger)
+    from boc_planning import build_member_records
+    stats["planning_board_member_records"] = build_member_records(conn)
     if chunks:   # everything derivable from page text is now current with the code
         stored_fingerprint(conn)
         conn.execute("INSERT OR REPLACE INTO kb_meta (key, value) VALUES ('derive_fingerprint', ?)",
