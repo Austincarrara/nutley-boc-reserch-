@@ -83,11 +83,12 @@ def test_an_unnumbered_form_is_kept_as_a_blocker_and_never_given_a_number() -> N
 
 def test_forms_bound_into_minutes_are_read_from_heading_to_vote_grid() -> None:
     import sqlite3
+    from boc_db import SCHEMA
     from boc_ingest import bound_in_forms
     db = sqlite3.connect(":memory:")
-    db.execute("CREATE TABLE processed_files (source_file TEXT, meeting_date TEXT)")
-    db.execute("CREATE TABLE pages (source_file TEXT, page_number INTEGER, text TEXT)")
-    db.execute("INSERT INTO processed_files VALUES ('m.pdf', '2015-01-20')")
+    db.executescript(SCHEMA)
+    db.execute("INSERT INTO processed_files (sha256, source_file, meeting_date, document_type, page_count, ingested_at) VALUES "
+               "('x', 'm.pdf', '2015-01-20', 'minutes', 5, '')")
     pages = ["MADAM CLERK: Commissioner Evans.\nCOMMISSIONER EVANS: Aye.\nMAYOR PETRACCO: Aye.\n"
              "BOARD OF COMMISSIONERS TOWNSHIP OF NUTLEY ... Seconded by: Commissioner Evans No. 99-15",   # transcript
              "BOARD OF COMMISSIONERS TOWNSHIP OF NUTLEY, NEW JERSEY Resolution\nIntroduced by: Commissioner Tucci\n"
@@ -96,7 +97,7 @@ def test_forms_bound_into_minutes_are_read_from_heading_to_vote_grid() -> None:
              "Ordinance No. 3302\nAN ORDINANCE TO AMEND CHAPTER 532 RENT CONTROL",           # after the grid
              "BOARD OF COMMISSIONERS TOWNSHIP OF NUTLEY, NEW JERSEY Resolution\nIntroduced by: Commissioner Evans\n"
              "Seconded by: Commissioner Tucci No. 20-15\nWHEREAS, duplicate tax sale certificates. Record of Vote"]
-    db.executemany("INSERT INTO pages VALUES ('m.pdf', ?, ?)", list(enumerate(pages, start=1)))
+    db.executemany("INSERT INTO pages VALUES ('m.pdf', ?, ?, 0)", list(enumerate(pages, start=1)))
     forms = bound_in_forms(db, "m.pdf")
     assert sorted(forms) == ["RES 16-15", "RES 20-15"]                  # not the 99-15 said in the transcript
     assert "youth soccer" in forms["RES 16-15"] and "February 11, 2015" in forms["RES 16-15"]   # its 2nd page

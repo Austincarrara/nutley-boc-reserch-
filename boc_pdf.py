@@ -109,8 +109,37 @@ def squeezed_chars(chars: list[dict], min_advance: float = 0.6) -> set[tuple]:
     return text_layer_fixes(chars, min_advance)[0]
 
 
+def second_column_at(words: list[dict]) -> float | None:
+    """Where the second column starts on a sheet that prints transcript pages side by side, each with its own column
+    of line numbers 1-25 ('Page 2 Page 4' over 'P R O C E E D I N G S 1 An Ordinance to Amend ...', the 2016-01-05
+    minutes, four pages to a sheet); None for an ordinary page. Read straight across, such a sheet mixes the pages
+    line by line."""
+    columns: dict[int, list[tuple[float, int, float]]] = {}
+    for w in words:
+        if w["text"].isdigit() and len(w["text"]) <= 2 and 1 <= int(w["text"]) <= 25:
+            key = next((k for k in columns if abs(k - w["x1"]) <= 3), round(w["x1"]))
+            columns.setdefault(key, []).append((w["top"], int(w["text"]), w["x0"]))
+    numbered = []
+    for key, got in columns.items():
+        nums = [n for _, n, _ in sorted(got)]
+        # (four pages to a sheet: the numbers start again halfway down each column)
+        if len(set(nums)) >= 10 and all(b > a or b == 1 for a, b in zip(nums, nums[1:])):
+            numbered.append((key, min(x for _, _, x in got)))
+    numbered.sort()
+    if len(numbered) == 2 and numbered[1][0] - numbered[0][0] > 150:
+        return numbered[1][1] - 1
+    return None
+
+
 def page_text(page) -> tuple[str, int]:
-    """Text of one pdfplumber page with the text layer repaired (``text_layer_fixes``); returns (text, repairs)."""
+    """Text of one pdfplumber page with the text layer repaired (``text_layer_fixes``); returns (text, repairs).
+    A sheet with two transcript pages side by side is read one page after the other."""
+    split = second_column_at(page.extract_words())
+    if split is not None:
+        halves = [page.crop((page.bbox[0], page.bbox[1], split, page.bbox[3])),
+                  page.crop((split, page.bbox[1], page.bbox[2], page.bbox[3]))]
+        got = [page_text(h) for h in halves]
+        return "\n".join(t for t, _ in got), sum(n for _, n in got)
     drop, move = text_layer_fixes(page.chars)
     if not drop and not move:
         return page.extract_text() or "", 0

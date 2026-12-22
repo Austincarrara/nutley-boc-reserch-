@@ -37,9 +37,10 @@ from boc_pdf import clean_page_text, extract_pages, is_transcript, sha256_file, 
 from boc_rag import build_chunks, index_chunks
 from boc_ordinances import parse_minutes_ordinance_headers, parse_ordinance_headers, store_ordinance_headers
 from boc_payments import BillList, parse_bill_list, store_bill_list
-from boc_votes import (GRID_TRIGGER, AgendaItem, CertifiedResult, MeasureTexts, form_number, shingle_hashes,
+from boc_votes import (GRID_TRIGGER, AgendaItem, CertifiedResult, MeasureTexts, attachment_measures,
+                       form_number, shingle_hashes,
                        build_transcript_votes, build_typed_minutes_votes,
-                       certified_attachment_start, known_measure_ids, merge_typed_sections,
+                       certified_attachment_start, filed_page_kind, known_measure_ids, merge_typed_sections,
                        resolve_grid_columns, title_session_date, typed_sections,
                        load_agenda, ordinance_adopted_date, page_measures,
                        parse_agenda, parse_certified_document, parse_minutes_attachments, store_agenda,
@@ -64,6 +65,39 @@ class Analysis:
     seconds: float = 0.0
 
 
+_MINUTES_HEADING = re.compile(r"(?i)\bmeeting\s+minutes\b|\btranscript\s+of\s+proceedings\b")
+_AGENDA_HEADING = re.compile(r"(?i)^\W*agenda\b")
+_HEADING_DATE = re.compile(r"(?i)\b(January|February|March|April|May|June|July|August|September|October|November|December)"
+                           r"\s*(\d{1,2}),?\s*((?:19|20)\d\d)\b")
+
+
+def own_identity(meta: DocumentMeta, pages: list[PageText], transcript: bool) -> DocumentMeta:
+    """What an agenda or minutes file says it is, when the Township's link says otherwise. The links for August 20,
+    2013 are swapped ('Agenda' serves the 104-page transcript, 'Minutes' the two-page agenda), and the 'Agenda' of
+    February 16, 2010 is the minutes of February 2, 2010. The file name keeps the link's label."""
+    if meta.document_type not in (DocumentType.AGENDA, DocumentType.MINUTES) or not pages:
+        return meta
+    head = re.sub(r"\s+", " ", pages[0].text)[:400]
+    minutes_heading = _MINUTES_HEADING.search(head)
+    if meta.document_type == DocumentType.AGENDA and (minutes_heading or transcript):
+        own = DocumentType.MINUTES
+    elif (meta.document_type == DocumentType.MINUTES and not transcript and not minutes_heading and len(pages) <= 12
+          and _AGENDA_HEADING.match(head)):
+        own = DocumentType.AGENDA
+    else:
+        return meta
+    day = meta.meeting_date
+    m = _HEADING_DATE.search(head)
+    if m:
+        try:
+            day = dt.datetime.strptime(f"{m[1][:3].title()} {m[2]} {m[3]}", "%b %d %Y").date()
+        except ValueError:
+            pass
+    log.warning("%s: posted as %s of %s, but it is the %s of %s", meta.source_file, meta.document_type.value,
+                meta.meeting_date, own.value, day)
+    return meta.model_copy(update={"document_type": own, "meeting_date": day})
+
+
 def _known_near(day: dt.date) -> dict[dt.date, set[str]] | None:
     """Measures the meetings around ``day`` are known to have taken up (read-only; None without a database)."""
     db = Path(get_settings().sqlite_path)
@@ -81,6 +115,7 @@ def analyze(path: Path, meta: DocumentMeta) -> Analysis:
     t0 = time.time()
     raw = extract_pages(path)
     transcript = is_transcript(raw)
+    meta = own_identity(meta, raw, transcript)
     texts = [clean_page_text(p.text, transcript) for p in raw]
     if meta.document_type == DocumentType.MINUTES:
         texts = strip_running_lines(texts)  # court-reporter running headers/footers
@@ -224,23 +259,49 @@ def bound_in_forms(conn: sqlite3.Connection, src: str) -> dict[str, str]:
     packets), each cut from its heading to its vote grid, so that a resolution read aloud without its number can be
     matched to its own text. Transcript pages (three or more speaker lines) and a page that starts another document
     (an ordinance) belong to no form, nor does a page after a form's grid unless it opens the next form."""
-    parts: list[str] = []
+    forms: list[tuple[int, list[str]]] = []              # (page the form starts on, its pages' text)
     open_form = False
     md = conn.execute("SELECT meeting_date FROM processed_files WHERE source_file = ?", (src,)).fetchone()
     year = md[0][2:4] if md and md[0] else None
-    for (t,) in conn.execute("SELECT text FROM pages WHERE source_file = ? ORDER BY page_number", (src,)):
+    pages = _pages_from_db(conn, src)
+    kinds = {p.page_number: filed_page_kind(p) for p in pages}
+    for p in pages:
+        t = p.text
         heading = _RES_HEAD.search(t) or _SECONDED_NO.search(t)
-        if len(_SPEAKER_LINE.findall(t)) >= 3:
+        if len(_SPEAKER_LINE.findall(t)) >= 3 or kinds[p.page_number] == "other":
             open_form = False
-        elif heading:
-            parts.append(t)
-            open_form = not _VOTE_GRID.search(t, heading.start())
+        elif heading or kinds[p.page_number] == "form":
+            forms.append((p.page_number, [t]))
+            open_form = not _VOTE_GRID.search(t, heading.start() if heading else 0)
         elif open_form and not _OTHER_DOCUMENT.search(t):
-            parts.append(t)
+            forms[-1][1].append(t)
             open_form = not _VOTE_GRID.search(t)
         else:
             open_form = False
-    return split_resolution_packet("\n".join(parts), year, keep_unnumbered=True) if parts else {}
+    if not forms:
+        return {}
+    # a number the scan garbled, settled by the forms filed around it (attachment_measures)
+    settled: dict[int, str] = {}
+    start = certified_attachment_start(pages)
+    if start is not None and md and md[0]:
+        day = dt.date.fromisoformat(md[0])
+        key = (id(conn), day.year)
+        if key not in _NAMED:
+            _NAMED[key] = known_measure_ids(conn, day.year, votes=False)
+        settled, _, _ = attachment_measures(pages[start:], day.year, day, _NAMED[key])
+    out: dict[str, str] = {}
+    for first, texts in forms:
+        got = split_resolution_packet("\n".join(texts), year, keep_unnumbered=True)
+        if len(got) <= 1 and kinds[first] == "form" and first in settled:
+            got = {settled[first]: "\n".join(texts)}
+        for mid, seg in got.items():
+            if mid.startswith("?"):
+                mid = f"?{sum(k.startswith('?') for k in out) + 1}"
+            out[mid] = out.get(mid, "") + "\n" + seg
+    return out
+
+
+_NAMED: dict[tuple[int, int], dict[dt.date, set[str]]] = {}     # known_measure_ids by connection and year
 
 
 def _file_text(conn: sqlite3.Connection, src: str) -> str:
@@ -427,8 +488,9 @@ def rebuild_minutes_votes(conn: sqlite3.Connection, meeting_date: dt.date) -> in
                 "SELECT COUNT(*) FROM processed_files WHERE meeting_date = ? AND document_type = 'minutes' AND "
                 "source_file <> ? AND source_file NOT IN (SELECT source_file FROM document_copies)",
                 (meeting_date.isoformat(), src)).fetchone()[0] > 0
+            own = bound_in_forms(conn, src) if reorg else {}        # ... or the signed forms filed with its minutes
             ledger = build_transcript_votes(src, pages, meeting_date, [] if reorg else agenda, title,
-                                            None if reorg else texts, adopted_before,
+                                            (MeasureTexts(own) if own else None) if reorg else texts, adopted_before,
                                             plausible_ordinances(conn, meeting_date),
                                             ordinance_files=None if reorg else ord_files)
             # the clerk's typed minutes bound into the same file (workshop session, continued meeting)
@@ -981,6 +1043,32 @@ def ingest_file(path: Path, meta: DocumentMeta, conn: sqlite3.Connection | None 
     return persist(conn, analyze(path, meta), source_url)
 
 
+def reread(files: list[str], conn: sqlite3.Connection | None = None) -> dict[str, dict[str, int]]:
+    """Read ingested files again from their PDFs with the current code (text, OCR, grids, type) and replace
+    everything derived from them. For an extraction fix; parser fixes only need ``--rederive``."""
+    conn = conn or connect()
+    out = {}
+    for src in files:
+        row = conn.execute("SELECT meeting_date, document_type, title, source_url FROM processed_files WHERE "
+                           "source_file = ?", (src,)).fetchone()
+        path = Path(get_settings().pdf_dir) / src
+        if row is None or not path.exists():
+            raise FileNotFoundError(f"{src}: not ingested, or its PDF is not in {get_settings().pdf_dir}")
+        label = src.split("_")[1]          # the link's own label, which the file name keeps
+        dtype = label if label in {t.value for t in DocumentType} else row[1]
+        a = analyze(path, DocumentMeta(source_file=src, meeting_date=_date(row[0]), document_type=DocumentType(dtype),
+                                       title=row[2] or ""))
+        # what the file gave under its old type or date
+        conn.execute("DELETE FROM agenda_items WHERE source_file = ?", (src,))
+        conn.execute("DELETE FROM votes WHERE source_file = ?", (src,))
+        conn.execute("DELETE FROM vote_exceptions WHERE source_file = ?", (src,))
+        out[src] = persist(conn, a, row[3])
+        if row[0] and _date(row[0]) != a.doc.meta.meeting_date:
+            rebuild_minutes_votes(conn, _date(row[0]))
+            conn.commit()
+    return out
+
+
 # ---------------------------------------------------------------------------
 # Bulk
 # ---------------------------------------------------------------------------
@@ -1059,6 +1147,8 @@ if __name__ == "__main__":
     ap.add_argument("--regrid", nargs="*", metavar="SOURCE_FILE",
                     help="read the vote grids of these ingested files again (none named: every file whose grid "
                          "reading looks incomplete); then run --rederive --chunks")
+    ap.add_argument("--reread", nargs="+", metavar="SOURCE_FILE",
+                    help="read these ingested files again from their PDFs (after an extraction fix)")
     ap.add_argument("--date", type=dt.date.fromisoformat)
     ap.add_argument("--type", default="other", choices=[t.value for t in DocumentType])
     ap.add_argument("--title", default="")
@@ -1069,6 +1159,8 @@ if __name__ == "__main__":
         print(refresh_text(workers=args.workers, typed_minutes_only=args.typed_minutes_only))
     elif args.minutes_grids:
         print(minutes_grids(workers=args.workers))
+    elif args.reread:
+        print(reread(args.reread))
     elif args.regrid is not None:
         print(regrid(files=args.regrid or None, workers=args.workers))
     elif args.rederive:

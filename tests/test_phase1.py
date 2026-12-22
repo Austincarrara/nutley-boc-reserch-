@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import datetime as dt
 import os
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -41,14 +42,16 @@ def db(tmp_path_factory):
     import boc_rag
     boc_rag._VS = None
     from boc_db import connect
-    from boc_ingest import ingest_file
+    from boc_ingest import _worker_init, analyze, persist
     from boc_models import DocumentMeta, DocumentType
     conn = connect()
-    stats = {}
-    for name, dtype, date, title in SAMPLES:
-        meta = DocumentMeta(source_file=name, meeting_date=dt.date.fromisoformat(date),
-                            document_type=DocumentType(dtype), title=title)
-        stats[name] = ingest_file(FIX / name, meta, conn)
+    metas = {name: DocumentMeta(source_file=name, meeting_date=dt.date.fromisoformat(date),
+                                document_type=DocumentType(dtype), title=title)
+             for name, dtype, date, title in SAMPLES}
+    # read in parallel and stored in order, as ingest_all does (one after another the OCR takes three minutes)
+    with ProcessPoolExecutor(max_workers=4, initializer=_worker_init) as pool:
+        read = {name: pool.submit(analyze, FIX / name, meta) for name, meta in metas.items()}
+        stats = {name: persist(conn, read[name].result()) for name in metas}
     return conn, stats
 
 

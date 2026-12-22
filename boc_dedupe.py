@@ -55,7 +55,7 @@ CREATE TABLE IF NOT EXISTS document_copies (
 
 _WORD = re.compile(r"[a-z0-9]+")
 _MIN_CHARS = 200            # shorter texts (blank scans, cover sheets) are never called copies
-_OCR_TYPES = ("resolution", "agenda", "proclamation")
+_OCR_TYPES = ("resolution", "agenda", "proclamation", "minutes")
 
 
 def _words(conn: sqlite3.Connection, src: str) -> list[str]:
@@ -85,8 +85,10 @@ def find_copies(conn: sqlite3.Connection) -> list[tuple[str, str, float, str]]:
     chars = {k: sum(map(len, w)) for k, w in words.items()}
 
     def keep_order(src: str) -> tuple:
-        # earliest posting first; then the copy with more readable text; then a stable name order
-        return (meta[src][1] or "9999", -chars[src], src)
+        # earliest posting first; then a file posted as what it is (the Feb 2, 2010 minutes are also behind the
+        # "Agenda" link of Feb 16, 2010); then the copy with more readable text; then a stable name order
+        _, md, dtype, _ = meta[src]
+        return (md or "9999", not src.startswith(f"{md}_{dtype}"), -chars[src], src)
 
     found: dict[str, tuple[str, float, str]] = {}
     by_hash: dict[str, list[str]] = defaultdict(list)

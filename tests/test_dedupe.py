@@ -106,3 +106,16 @@ def test_two_readings_of_one_certified_form_become_one_and_disagreement_is_not_g
     # running it again changes nothing and does not repeat the exception
     boc_dedupe.dedupe_certified_votes(conn)
     assert conn.execute("SELECT COUNT(*) FROM vote_exceptions").fetchone()[0] == 1
+
+
+def test_minutes_also_posted_behind_another_meetings_agenda_link_are_one_copy():
+    """The 'Agenda' link of February 16, 2010 serves the February 2, 2010 minutes, scanned a second time; the file posted
+    as what it is stays, and its votes are counted once."""
+    conn = _db()
+    body = [f"MEETING MINUTES February 2, 2010 page {i}. " + PACKET.format(n=20 + i, x="as certified by the clerk")
+            for i in range(1, 5)]
+    rescanned = [t.replace("approved in an amount", "approved in an arnount", 1) for t in body]
+    _file(conn, "2010-02-16_agenda_Agenda_16ac14.pdf", "2010-02-02", "minutes", rescanned)
+    _file(conn, "2010-02-02_minutes_Minutes_3f7305.pdf", "2010-02-02", "minutes", body)
+    copies = boc_dedupe.find_copies(conn)
+    assert [(c[0], c[1]) for c in copies] == [("2010-02-16_agenda_Agenda_16ac14.pdf", "2010-02-02_minutes_Minutes_3f7305.pdf")]
