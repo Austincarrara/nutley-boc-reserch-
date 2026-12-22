@@ -342,7 +342,7 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2020-04-07,Tuesday April 7 - Teleconference 7:00 PM,False,True,True,True,False,45,True,agenda; bill_list; minutes; report; resolution
 2020-04-21,"Tuesday, April 21 - Teleconference 7:00 PM",False,True,True,True,False,44,True,agenda; bill_list; minutes; proclamation; report; resolution
 2020-05-05,"Tuesday, May 5 - Virtual 7:00 PM Zoom Mtg Info",False,True,True,True,True,25,True,agenda; bill_list; minutes; ordinance; proclamation; report; resolution
-2020-05-19,"Tuesday, May 19 - Virtual 7:00 PM Zoom Mtg Info",False,True,True,True,False,145,True,agenda; bill_list; minutes; report; resolution
+2020-05-19,"Tuesday, May 19 - Virtual 7:00 PM Zoom Mtg Info",False,True,True,True,False,140,True,agenda; bill_list; minutes; report; resolution
 2020-06-04,"Thursday, June 4 - Virtual 7:00 PM Zoom Mtg Info Continued Meeting - June 11 3:00 PM Zoom Mtg Info",False,True,True,True,True,130,True,agenda; bill_list; minutes; ordinance; proclamation; report; resolution
 2020-06-16,"Tuesday, June 16 - Virtual 7:00 PM Zoom Mtg Info",False,True,True,True,True,64,True,agenda; bill_list; minutes; ordinance; report; resolution
 2020-07-09,"Thursday, July 9 - Virtual 7:00 PM Zoom Mtg Info",False,True,True,True,True,105,True,agenda; bill_list; minutes; ordinance; report; resolution
@@ -393,7 +393,7 @@ date,title,cancelled,minutes,agenda,resolution,ordinance,votes,media,documents
 2022-04-05,Board of Commissioners Meeting,False,True,True,True,True,105,True,agenda; bill_list; minutes; ordinance; resolution
 2022-04-19,Board of Commissioners Meeting,False,True,True,True,True,115,True,agenda; bill_list; minutes; ordinance; report; resolution
 2022-05-03,Board of Commissioners Meeting,False,True,True,True,True,105,True,agenda; bill_list; minutes; ordinance; proclamation; report; resolution
-2022-05-17,Board of Commissioners Meeting,False,True,True,True,False,85,True,agenda; bill_list; minutes; proclamation; report; resolution
+2022-05-17,Board of Commissioners Meeting,False,True,True,True,False,80,True,agenda; bill_list; minutes; proclamation; report; resolution
 2022-06-07,Board of Commissioners Meeting,False,True,True,True,True,153,True,agenda; bill_list; minutes; ordinance; proclamation; report; resolution
 2022-06-21,Board of Commissioners Meeting,False,True,True,True,False,70,True,agenda; bill_list; minutes; proclamation; report; resolution
 2022-07-05,Board of Commissioners Meeting,False,True,True,True,True,114,True,agenda; bill_list; minutes; ordinance; resolution

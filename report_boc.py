@@ -27,7 +27,7 @@ from typing import Iterable, Sequence
 
 from boc_db import readonly_conn
 from boc_members import TERMS, roster_on
-from boc_models import NOT_BOARD_SQL, OTHER_BODY_SQL
+from boc_models import NOT_BOARD_SQL, OTHER_BODY_SQL, PageText
 from boc_votes import ordinance_adopted_date
 
 OUT_DIR = Path(__file__).with_name("reports")
@@ -2008,6 +2008,8 @@ def ordinance_rows(conn: sqlite3.Connection) -> list[dict]:
         by = next((h[4] for h in hs if h[4]), "")
         adopt_heads = [h for h in hs if h[3] == "adopt"]
         explicit = sorted({d.isoformat() for h in adopt_heads if (d := ordinance_adopted_date(h[9] or ""))})
+        # the ordinance printed inside the minutes with its own ADOPTED line ('ADOPTED NOVEMBER9,2010', 2010-2015)
+        minutes_adopted = sorted({h[7] for h in hs if h[3] == "minutes" and h[7]})
         posted = sorted({h[7] for h in adopt_heads if h[7]})
         adopt_votes = [v for v in votes.get(no, []) if v[2] == "adoption"]
         intro_votes = [v for v in votes.get(no, []) if v[2] == "introduction"]
@@ -2028,6 +2030,8 @@ def ordinance_rows(conn: sqlite3.Connection) -> list[dict]:
             status = "adoption roll call only partly captured; the outcome is not stated in the ledger"
         elif explicit:
             status = "adopt copy states the adoption date; no roll call online"
+        elif minutes_adopted:
+            status = "its copy printed in the minutes states the adoption date; no roll call online"
         elif posted:
             status = "posted as an adoption copy; no roll call online"
         elif intro_votes and len(intro_down) == len(intro_votes):
@@ -2041,12 +2045,30 @@ def ordinance_rows(conn: sqlite3.Connection) -> list[dict]:
             "ord_no": no, "title": flat(title), "bond": bond, "introduced_by": flat(by), "introduced_on": "; ".join(intro),
             "intro_vote": "; ".join(f"{v[1]} AYE {v[6]} NAY {v[7]} ABST {v[8]} ABS {v[9]} [{v[3]}] {v[4]} p.{v[5]}"
                                     for v in intro_votes),
-            "hearing_scheduled": "; ".join(sorted({h[6] for h in hs if h[6] and h[3] == 'intro'})),
-            "adopted_explicit": "; ".join(explicit), "adopt_copy_date": "; ".join(posted),
+            # an introduction copy, or the ordinance as printed in the minutes of the meeting that introduced it
+            "hearing_scheduled": "; ".join(sorted({h[6] for h in hs if h[6] and (
+                h[3] == 'intro' or (h[3] == 'minutes' and h[1][:10] == (h[5] or '')))})),
+            "adopted_explicit": "; ".join(sorted(set(explicit) | set(minutes_adopted))),
+            "adopt_copy_date": "; ".join(posted),
             "adoption_vote": "; ".join(f"{v[1]} AYE {v[6]} NAY {v[7]} ABST {v[8]} ABS {v[9]} [{v[3]}] {v[4]} p.{v[5]}"
                                        for v in adopt_votes),
             "status": status, "adopt_copy_repeats_intro": "; ".join(same),
             "files": "; ".join(f"{h[1]} p.{h[2]}" for h in hs)})
+    return out
+
+
+def pulled_minutes_ordinances(conn: sqlite3.Connection) -> list[tuple[str, str, int, str]]:
+    """(ord_no, source_file, page, words) for each ordinance header the minutes print under 'PULLED' or 'NOT
+    INTRODUCED' (2012-2013), each file once."""
+    from boc_ordinances import pulled_ordinances
+    copies_ = {r[0] for r in conn.execute("SELECT source_file FROM document_copies")} if copies(conn) else set()
+    out = []
+    for src, pg, text in conn.execute(
+            "SELECT p.source_file, p.page_number, p.text FROM pages p JOIN processed_files f USING (source_file) "
+            "WHERE f.document_type = 'minutes' AND (p.text LIKE '%PULLED%' OR p.text LIKE '%NOT INTRODUCED%' "
+            "OR p.text LIKE '%Pulled%' OR p.text LIKE '%Not Introduced%') ORDER BY p.source_file, p.page_number"):
+        if src not in copies_:
+            out += [(no, src, page, words) for no, page, words in pulled_ordinances([PageText(page_number=pg, text=text)])]
     return out
 
 
@@ -2063,7 +2085,36 @@ def ordinances(conn: sqlite3.Connection, since: str) -> str:
            f"**{sum(1 for r in rows if r['adopt_copy_repeats_intro'])}** adoption copies repeat the introduction "
            "copy word for word, so the copy alone does not show that the ordinance passed; a roll call does. "
            "Bond ordinances need 4 of 5 votes (N.J.S.A. 40A:2-17(b), section 10); others need a majority.\n",
-           f"\n### Ordinances introduced or scheduled on or after {since}\n"]
+           ]
+    printed = sorted({r[0] for r in conn.execute("SELECT ord_no FROM ordinance_headers WHERE file_kind = 'minutes'")})
+    if printed:
+        out.append(f"\nFor 2010–2015, before the Township posted ordinance files, **{len(printed)}** ordinances "
+                   "(Nos. " + f"{printed[0]}–{printed[-1]}" + ") take their sponsor, dates and title from the full "
+                   "text printed in the minutes (`ordinance_headers.file_kind = 'minutes'`). A hearing date printed "
+                   "there is the one scheduled, unless the copy also says ADOPTED.\n")
+    pulled = pulled_minutes_ordinances(conn)
+    if pulled:
+        out.append("\n### Ordinances the minutes print as pulled or not introduced\n")
+        out.append("The clerk printed each in full with its planned dates, marked as not introduced that night; "
+                   "those dates are not entered as an introduction. Where the minutes also record a roll call on the "
+                   "introduction that night, the last column gives it: *not introduced* then means the motion "
+                   "failed.\n")
+
+        def night_tally(no: str, src: str) -> str:
+            md = conn.execute("SELECT meeting_date FROM processed_files WHERE source_file = ?", (src,)).fetchone()
+            got = conn.execute("SELECT commissioner, vote, MIN(page_number) FROM votes WHERE measure_id = ? AND "
+                               "meeting_date = ? AND action = 'introduction' GROUP BY commissioner",
+                               (f"ORD {no}", md[0] if md else "")).fetchall()
+            if not got:
+                return "none recorded"
+            ayes = sorted(c.title() for c, v, _ in got if v == "AYE")
+            nays = sorted(c.title() for c, v, _ in got if v == "NAY")
+            return (f"{len(ayes)}–{len(nays)} (aye: {', '.join(ayes) or 'none'}; nay: {', '.join(nays) or 'none'}), "
+                    f"p.{min(p for _, _, p in got)}")
+        out.append(table(["No.", "Words printed", "Source", "Roll call on the introduction that night"],
+                         [(no, f"\"{cell(words, 160)}\"", cite(src, pg), night_tally(no, src))
+                          for no, src, pg, words in pulled]))
+    out.append(f"\n### Ordinances introduced or scheduled on or after {since}\n")
     recent = [r for r in rows if max(r["introduced_on"].split("; ") + [r["adopt_copy_date"] or ""]) >= since]
     out.append(table(["No.", "Title", "Introduced", "By", "Hearing (intro copy)", "Adoption evidence", "Status"],
                      [(r["ord_no"], cell(r["title"], 110), r["introduced_on"], cell(r["introduced_by"], 40),
@@ -3056,7 +3107,8 @@ def discrepancies(conn: sqlite3.Connection) -> str:
     out.append(table(["Posted file", "Repeats", "Rule"], [(f"`{a}`", f"`{b}`", r) for a, b, r in cp]))
     out.append("\n### 8.2 File name and document disagree on the ordinance number\n")
     rows = []
-    for no, src, page in conn.execute("SELECT ord_no, source_file, page_number FROM ordinance_headers"):
+    for no, src, page in conn.execute("SELECT ord_no, source_file, page_number FROM ordinance_headers "
+                                      "WHERE file_kind != 'minutes'"):
         m = re.search(r"(?i)ord(?:inance)?[_ -]*(?:intro[_ -]*)?(\d{4})", src.split("_", 2)[-1])
         if m and m.group(1) != no and not conn.execute(
                 "SELECT 1 FROM ordinance_headers WHERE source_file = ? AND ord_no = ?", (src, m.group(1))).fetchone():

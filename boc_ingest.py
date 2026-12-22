@@ -35,7 +35,7 @@ from boc_members import ALL_KEYS, grid_roster, sync_member_tables
 from boc_models import Chunk, DocumentMeta, DocumentType, ExtractedDocument, PageText
 from boc_pdf import clean_page_text, extract_pages, is_transcript, sha256_file, strip_running_lines
 from boc_rag import build_chunks, index_chunks
-from boc_ordinances import parse_ordinance_headers, store_ordinance_headers
+from boc_ordinances import parse_minutes_ordinance_headers, parse_ordinance_headers, store_ordinance_headers
 from boc_payments import BillList, parse_bill_list, store_bill_list
 from boc_votes import (GRID_TRIGGER, AgendaItem, CertifiedResult, MeasureTexts, form_number, shingle_hashes,
                        build_transcript_votes, build_typed_minutes_votes,
@@ -888,6 +888,9 @@ def rederive(conn: sqlite3.Connection | None = None, chunks: bool = False) -> di
         if dtype == "ordinance":
             stats["ordinance_headers"] = stats.get("ordinance_headers", 0) + store_ordinance_headers(
                 conn, parse_ordinance_headers(src, pages, title or src), src)
+        elif dtype == "minutes":      # ordinances printed in full inside the minutes (2010-2015)
+            stats["minutes_ordinance_headers"] = stats.get("minutes_ordinance_headers", 0) + store_ordinance_headers(
+                conn, parse_minutes_ordinance_headers(src, pages), src)
         store_citations(conn, src, md, extract_citations(pages), page_measure)
         stats["citation_files"] += 1
         if chunks:
@@ -945,6 +948,8 @@ def persist(conn: sqlite3.Connection, a: Analysis, source_url: str | None = None
         stats["payments"] = store_bill_list(conn, src, mdate, a.bill_list)
     if m.document_type == DocumentType.ORDINANCE:
         stats["ordinance_headers"] = store_ordinance_headers(conn, parse_ordinance_headers(src, doc.pages, m.title or src), src)
+    elif m.document_type == DocumentType.MINUTES:
+        stats["ordinance_headers"] = store_ordinance_headers(conn, parse_minutes_ordinance_headers(src, doc.pages), src)
     stats["citations"] = store_citations(conn, src, mdate.isoformat() if mdate else None, a.citations, a.page_measure)
     index_chunks(conn, src, a.chunks)
     stats["chunks"] = len(a.chunks)

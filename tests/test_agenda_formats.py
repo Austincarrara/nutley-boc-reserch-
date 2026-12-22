@@ -37,7 +37,8 @@ def test_sponsor_first_ordinances_and_public_hearings_2008() -> None:
 
 def test_ordinance_headings_without_a_colon_and_a_budget_hearing_among_them_2011() -> None:
     """2011-06-07: 'ORDINANCE INTRODUCTIONS (4)' with no colon, a bond ordinance, and the budget's hearing printed
-    after the last ordinance up for adoption, which is not part of that ordinance's title."""
+    after the last ordinance up for adoption, which is not part of that ordinance's title but a resolution of its
+    own."""
     got = _items(
         "BILLS:\nORDINANCE INTRODUCTIONS (4)\nCommissioner Evans/Bond Ordinance No. 3171\n"
         '"BOND ORDINANCE PROVIDING FOR DONNA COURT ACQUISITION AND REMEDIATION\n'
@@ -52,8 +53,60 @@ def test_ordinance_headings_without_a_colon_and_a_budget_hearing_among_them_2011
     assert "$190,000 BONDS" in got["ORD 3171"][2]
     assert got["ORD 3166"][:2] == ("ordinance_adopt", "EVANS")
     assert got["ORD 3166"][2].endswith('CAP BANK"')
-    assert "RES 138-11" not in got
+    assert got["RES 138-11"] == ("resolution", "", 'PUBLIC HEARING "2011Municipal Budget"')
     assert got["RES 125-11"][:2] == ("resolution", "SCARPELLI")
+
+
+def test_resolutions_printed_with_their_label_outside_the_resolutions_list() -> None:
+    """Budget resolutions under the hearings and a reorganization's resolutions, each printed as 'Resolution No.',
+    with the sponsor first, or with the number ending the line (2020-05-19, 2021-08-17, 2022-05-03, 2023-06-20,
+    2025-04-01, 2026-08-04 layouts)."""
+    got = _items(
+        "RESOLUTIONS:\nAppointments of Newly Elected Members of the Governing Body\n"
+        "Resolution No. 91-20 / John V. Kelly, III / Introduction by Commissioner Evans\n"
+        "Resolution No. 92-20 / Thomas J. Evans / Introduction by Commissioner Kelly\n"
+        "Department Assignments\nDepartment of Public Affairs / Commissioner John V. Kelly, III\n"
+        "Resolution No. 96-20 / Introduction by Commissioner Evans\n"
+        "ORDINANCE(S) ON SECOND READING AND PUBLIC HEARING(S): (2)\n"
+        "COMMISSIONER THOMAS J. EVANS / MUNICIPAL BUDGET\n(INTRODUCED ON APRIL 4, 2023)\n"
+        "Resolution No. 127-23 to adopt amendment to the 2023 Introduced Municipal\n"
+        "Budget (Introduced June 6, 2023)\n"
+        "\u2756 Public Hearing on the amended 2023 Municipal Budget\n"
+        "Resolution No. 141-23 Final Adoption of the 2023 Municipal Budget as amended\n"
+        "\u2756 Public Hearing and Adoption for the Amendment to 2021 Municipal Budget,\nResolution No. 186-21\n"
+        "\u2756 Final Adoption of the 2021 Municipal Budget, Resolution No. 204-21\n"
+        "2025 MUNICIPAL BUDGET INTRODUCTION\nRESOLUTION NO. 95-25 / COMMISSIONER THOMAS J. EVANS\n"
+        "COMMISSIONER THOMAS J. EVANS / RESOLUTION NO 100-22\n2022 MUNICIPAL BUDGET PUBLIC HEARING (INTRODUCED APRIL 5, 2022)\n"
+        "RESOLUTIONS: (5)\nMayor John V. Kelly, III: (5)\n"
+        "No. 188-26 / Resolution of the Township of Nutley acknowledging the assignment of\n"
+        "certain rights and obligations relating to municipal consent previously granted to\n"
+        "telecommunications providers and confirming that all terms and conditions of\n"
+        "Resolution No. 286-12 remain in full force and effect\n")
+    assert got["RES 91-20"] == ("resolution", "EVANS",
+                                "Appointments of Newly Elected Members of the Governing Body / John V. Kelly, III")
+    assert got["RES 92-20"] == ("resolution", "KELLY",
+                                "Appointments of Newly Elected Members of the Governing Body / Thomas J. Evans")
+    assert got["RES 96-20"] == ("resolution", "EVANS", "Department of Public Affairs / Commissioner John V. Kelly, III")
+    assert got["RES 127-23"] == ("resolution", "EVANS",
+                                 "to adopt amendment to the 2023 Introduced Municipal Budget (Introduced June 6, 2023)")
+    assert got["RES 141-23"][2] == "Final Adoption of the 2023 Municipal Budget as amended"
+    assert got["RES 186-21"][2] == "Public Hearing and Adoption for the Amendment to 2021 Municipal Budget"
+    assert got["RES 204-21"][2] == "Final Adoption of the 2021 Municipal Budget"
+    assert got["RES 95-25"] == ("resolution", "EVANS", "2025 MUNICIPAL BUDGET INTRODUCTION")
+    assert got["RES 100-22"] == ("resolution", "EVANS", "2022 MUNICIPAL BUDGET PUBLIC HEARING (INTRODUCED APRIL 5, 2022)")
+    # a resolution named inside another one's words is no item of its own
+    assert "RES 286-12" not in got
+    assert got["RES 188-26"][2].endswith("Resolution No. 286-12 remain in full force and effect")
+
+
+def test_labelled_resolution_words_come_from_below_when_the_line_above_is_the_roll_call() -> None:
+    """2010-07-06: the resolution follows the roll call, so its words are the line below and its sponsors the ones
+    it names, not the roll call's last member."""
+    got = _items("ROLL CALL:\nCommissioner Scarpelli\nCommissioner Petracco\nCommissioner Evans\nCommissioner Tucci\n"
+                 "Mayor Cocchiola\nResolution No. 180-10 Introduction by Mayor Cocchiola & Commissioner Tucci\n"
+                 '"Congratulating The Nutley High School Varsity Softball Team"\nMINUTES:\nNone.\n')
+    assert got["RES 180-10"] == ("resolution", "COCCHIOLA, TUCCI",
+                                 '"Congratulating The Nutley High School Varsity Softball Team"')
 
 
 def test_two_sponsors_of_one_ordinance_2013() -> None:

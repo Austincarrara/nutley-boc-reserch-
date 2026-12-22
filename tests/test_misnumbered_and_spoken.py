@@ -456,3 +456,74 @@ def test_an_answer_corrected_in_the_same_breath_is_the_last_answer() -> None:
             "schedule . Retract that --")
     assert same_turn_correction(said) is None and classify_response(said) == VoteValue.AYE
     assert same_turn_correction("No, I'm sorry -- aye.") is None and classify_response("No, I'm sorry -- aye.") is None
+
+
+# ---- reorganizations and budget nights: what the motion's own words say was moved ----
+
+REORG_2020 = [_res("RES 90-20", "RESOLUTION: APPOINTMENT OF THE MAYOR OF THE TOWNSHIP OF NUTLEY", "SCARPELLI"),
+              _res("RES 100-20", "Department of Parks and Public Property / Commissioner Mauro G. Tucci", "SCARPELLI"),
+              _res("RES 101-20", "Office of the Mayor / Mayor Mauro G. Tucci", "SCARPELLI")]
+
+
+def test_the_mayors_appointment_is_the_appointment_item_not_the_office_of_the_mayor_2020() -> None:
+    """2020-05-19 p.8: '... that Mauro G. Tucci be appointed as Mayor ...' is Resolution 90-20, the agenda's
+    'APPOINTMENT OF THE MAYOR' (its bullet glyph had hidden it), not 'Office of the Mayor / Mayor Mauro G. Tucci'
+    (101-20), whose only words besides the Mayor's name are 'Office'; 101-20 was read by number at p.28."""
+    reading = _rc(2, "COMMISSIONER SCARPELLI: It is my honor to read this resolution. Be it resolved by the Board of "
+                     "Commissioners of the Township of Nutley, County of Essex, State of New Jersey, that Mauro G. "
+                     "Tucci be appointed as Mayor of the Township of Nutley serving for two out of the four-year "
+                     "term, from May 19th, 2020, to May 17th, 2022. I proudly move this resolution. COMMISSIONER "
+                     "EVANS: Second.")
+    assert [m.measure_id for m in identify_measures(reading, REORG_2020, set(), dt.date(2020, 5, 19))] == ["RES 90-20"]
+    walsh = _rc(13, "MADAM CLERK: Resolution 101-20, introduction by Commissioner Scarpelli? COMMISSIONER SCARPELLI: "
+                    "Whereas, the so-called Commission Government Act, or as it's sometimes known as the Walsh Act ... "
+                    "So moved. COMMISSIONER EVANS: Second.")
+    assert [m.measure_id for m in identify_measures(walsh, REORG_2020, {"RES 90-20"}, dt.date(2020, 5, 19))] == [
+        "RES 101-20"]
+    scored = _agenda_scores(_tokens("the office of the Mayor, Mauro Tucci"), "", REORG_2020)
+    assert next(s for s, a in scored if a.measure_id == "RES 101-20") <= 0.5    # one word is weak evidence
+
+
+BUDGET_2020 = [_res("RES 202-20", "to Amend the 2020 Introduced Municipal Budget for Transitional State Aid"),
+               _res("RES 203-20", "to Adopt the 2020 Municipal Budget as amended (Resolution No. 84-20 introduced "
+                                  "May 5, 2020 & Public Hearing June 4, 2020)", ""),
+               _res("RES 204-20", "Authorize the Transfer of Funds / 2020 Budget Appropriation Reserves")]
+
+
+def test_the_budget_step_moved_names_the_budget_resolution_2020() -> None:
+    """2020-09-15: the amendment (p.21) and the adoption (p.23) share the budget's words; what the motion says was
+    moved -- amending or adopting -- tells them apart. A motion to close the hearing between them is neither."""
+    # (the minutes' own words, 2020-09-15 p.13 and p.15)
+    close = _rc(7, "COMMISSIONER EVANS: ... it hasn't affected our operating budgets for the year. ... So with that, I "
+                   "move for the public hearing. MAYOR TUCCI: Okay. Does anyone -- would anyone like to be heard on the "
+                   "budget amendment only? THE CLERK: There's no one on. MAYOR TUCCI: There's no one? COMMISSIONER "
+                   "EVANS: Move to close the public hearing. COMMISSIONER KELLY: Second.")
+    amend = _rc(8, "COMMISSIONER EVANS: Move to adopt the budget amendment. COMMISSIONER PETRACCO: Second.")
+    adopt = _rc(9, "COMMISSIONER EVANS: ... we are moving to adopt the budget tonight. So be it resolved by the Board "
+                   "of Commissioners of the Township of Nutley in the County of Essex that the budget herein before "
+                   "set forth is hereby adopted and shall constitute an appropriation for the purposes stated of the "
+                   "sums therein ... So move. COMMISSIONER PETRACCO: Second.")
+    day = dt.date(2020, 9, 15)
+    assert [m.measure_id for m in identify_measures(amend, BUDGET_2020, set(), day)] == ["RES 202-20"]
+    assert [m.measure_id for m in identify_measures(adopt, BUDGET_2020, {"RES 202-20"}, day)] == ["RES 203-20"]
+    assert not identify_measures(close, BUDGET_2020, set(), day)[0].measure_id.startswith("RES 20")
+
+
+def test_bulleted_and_end_labelled_budget_resolutions_are_agenda_items_2024_2025() -> None:
+    """2024-06-18 p.3 and 2025-06-17 p.3 print the budget's resolutions behind a symbol-font bullet (U+F076, which
+    starts 1,521 agenda lines) and wrap them over lines that end in 'THE 2024'; the capital budget's amendment is
+    no step of the municipal budget."""
+    pages = [PageText(page_number=3, text=(
+        "2024 MUNICIPAL BUDGET\nCOMMISSIONER THOMAS J. EVANS\n\uf076 RESOLUTION NO. 161-24/ AUTHORIZE THE MUNICIPAL "
+        "BUDGET TO BE\nREAD BY TITLE ONLY\n\uf076 2024 MUNICIPAL BUDGET PUBLIC HEARING\n\uf076 RESOLUTION NO. 168-24/ "
+        "AUTHORIZE AN AMENDMENT TO THE 2024\nINTRODUCED MUNICIPAL BUDGET (PUBLIC HEARING ON THE\nAMENDMENT AND BUDGET "
+        "ADOPTION SCHEDULED FOR WEDNESDAY,\nJUNE 26, 2024 AT 9:30 AM)\n\uf076 2024 MUNICIPAL BUDGET PRESENTATION\n"
+        "RESOLUTIONS: (12)\nCommissioner Thomas J. Evans: (4)\nNo. 165-24/ Establishment of a Claimant Certification "
+        "policy for invoice payments\n"), ocr=False)]
+    got = {a.measure_id: a.description for a in parse_agenda(pages)}
+    assert got["RES 161-24"] == "AUTHORIZE THE MUNICIPAL BUDGET TO BE READ BY TITLE ONLY"
+    assert got["RES 168-24"].startswith("AUTHORIZE AN AMENDMENT TO THE 2024 INTRODUCED MUNICIPAL BUDGET (PUBLIC")
+    assert got["RES 165-24"].startswith("Establishment of a Claimant Certification")
+    from boc_votes import _budget_item_step
+    assert _budget_item_step("2025 Capital Budget Amendment") == ""
+    assert _budget_item_step("Final Adoption of the 2025 Municipal Budget as amended") == "adoption"

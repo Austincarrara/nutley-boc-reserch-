@@ -1090,7 +1090,9 @@ Rules:
 - Explain WHY a vote happened (or failed) only from the record: the discussion before the roll call,
   the measure's own WHEREAS clauses, and the statute it cites. Quote them.
 - Offices and membership come from member_offices / member_terms (each row quotes the appointing
-  record). Ordinance dates come from ordinance_headers (an 'intro' copy shows only SCHEDULED dates).
+  record). Ordinance dates come from ordinance_headers (an 'intro' copy shows only SCHEDULED dates; a
+  'minutes' row is the ordinance as printed inside a meeting's minutes, 2010-2015: its hearing date is the one
+  printed there, scheduled unless the row has adopted_on).
 - If the minutes of a meeting are not online, say so rather than inferring what happened there.
 - Quote only from the document excerpts ([E...] blocks). An SQL row's source_file and page_number are not text:
   support a claim about a row with sql_evidence, or quote that page if it is given as an excerpt.

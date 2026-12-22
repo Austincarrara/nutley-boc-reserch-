@@ -139,10 +139,17 @@ def test_a_reading_carrying_a_resolutions_text_claims_it_from_an_agenda_match_el
     claims = text_claims([hearing, reading], agenda, mt, "17")
     assert claims == {14: "RES 23-17"}
     day = dt.date(2017, 1, 17)
-    # without the claim the hearing motion takes the resolution by its description's words (the old behaviour)
-    assert identify_measures(hearing, agenda, set(), day, measure_texts=mt)[0].measure_id == "RES 23-17"
+    # the motion's own words ('I move to close the public hearing') settle it, with or without the claim
+    assert identify_measures(hearing, agenda, set(), day, measure_texts=mt)[0].measure_id == "PUBLIC HEARING"
     got = identify_measures(hearing, agenda, set(), day, measure_texts=mt, text_elsewhere=frozenset({"RES 23-17"}))
     assert got[0].measure_id == "PUBLIC HEARING"
+    # talk with the description's words before a bare motion: without the claim it would take the resolution
+    talk = _rc(10, "COMMISSIONER TUCCI: We talked about the application of the loan for the Green Acres project, "
+                   "the field turf for the soccer field at Father Glotzback Park. So moved. COMMISSIONER PETRACCO: "
+                   "Second.")
+    assert identify_measures(talk, agenda, set(), day, measure_texts=mt)[0].measure_id == "RES 23-17"
+    assert identify_measures(talk, agenda, set(), day, measure_texts=mt,
+                             text_elsewhere=frozenset({"RES 23-17"}))[0].measure_id != "RES 23-17"
     assert identify_measures(reading, agenda, set(), day, measure_texts=mt)[0].measure_id == "RES 23-17"
 
 

@@ -88,6 +88,13 @@ CASES: tuple[Case, ...] = (
          (Source("2020-05-19_resolution_Resolutions_975d1e.pdf", 1,
                  "Mauro G. Tucci be appointed as Mayor of the Township of Nutley, serving for two (2) years"),),
          expect=(r"Mauro G\. Tucci", r"May 17, 2022|2022-05-17"), tags=("office",)),
+    Case("mayor-2022-scarpelli-abstain", "How did Joseph Scarpelli vote on his own appointment as Mayor on May 17, 2022?",
+         "The two records disagree: the minutes print him saying \"I'll abstain\" (p.6), while the signed form for "
+         "Resolution 141-22 marks all five members, Scarpelli included, Yes.",
+         (Source("2022-05-17_minutes_BOC_Minutes_-_5-17-22_75ebb2.pdf", 6, "especially the mayor. I'll abstain."),
+          Source("2022-05-17_resolution_BOC_Resolutions_-_5-17-22_a7f342.pdf", 1,
+                 "Joseph P. Scarpelli be appointed as Mayor of the Township of Nutley")),
+         expect=(r"(?i)abstain", r"141-22"), tags=("vote", "office")),
     Case("res-284-26-greco", "Which company did Resolution 284-26 award a contract to, and for how much?",
          "Thomas Greco Publishing (local public relations and media support), not to exceed $87,000, Oct 20, 2026.",
          (Source("2026-10-20_resolution_BOC_Resolutions_-_10-20-26_34950c.pdf", 15, "at a total cost of $87,000.00"),),

@@ -120,7 +120,7 @@ second vote: an unnumbered motion is matched to the agenda ordinance whose title
 | `boc_boards.py` | Reads the other boards' calendars (zoning, historic preservation, rent leveling, shade tree, library) into `board_meetings` and their agendas, minutes and resolutions into the document store (SHA-256, OCR); skips residents' property applications; keeps each sentence naming the Board, or a commissioner or the Mayor by title, in `board_mentions`; the weekly sync refreshes the last two years |
 | `report_boc.py` | Writes `reports/boc_knowledge_report.md` and CSVs (meetings, ordinances, split votes, non-fair-and-open contracts, closed sessions, `member_payments.csv` for bill-list lines made out to Board members by name, `commissioner_disclosures.csv` and `disclosure_matches.csv` for the disclosure statements) from the read-only database |
 | `overview_boc.py` | One-page HTML overview (`reports/overview.html`): coverage, findings, members, the eval questions and the modules, all read from the database and the report |
-| `eval_boc.py` | Thirty ground-truth questions (the spec's ten plus payments, abstentions, campaign finance, contributions, the annual audits, a redevelopment plan, a settlement, the tax levy, a member marked yes on votes they missed, a vote on which the transcript and the signed form disagree, an ordinance whose introduction was voted down, an election result, a budget workshop known only from a notice and an agenda, a Planning Board vote, a Historic Preservation Commission record, the Township website's roster, and a public notice continuing a meeting); exits non-zero unless all pass |
+| `eval_boc.py` | Thirty-one ground-truth questions (the spec's ten plus payments, abstentions, campaign finance, contributions, the annual audits, a redevelopment plan, a settlement, the tax levy, a member marked yes on votes they missed, two votes on which the transcript and the signed form disagree (one the 2022 Mayor's own appointment), an ordinance whose introduction was voted down, an election result, a budget workshop known only from a notice and an agenda, a Planning Board vote, a Historic Preservation Commission record, the Township website's roster, and a public notice continuing a meeting); exits non-zero unless all pass |
 
 All models are Pydantic v2 (`boc_models.py`); settings come from `boc_config.py` (env prefix `BOC_`).
 
@@ -174,7 +174,7 @@ python boc_disclosures.py data/outside/fds/*.pdf   # add downloaded disclosure s
 python boc_planning.py              # the Planning Board's records (first run: every year since 2016; --members-only re-reads the roll calls)
 python boc_boards.py                # the other boards' records (first run: every year listed; --mentions-only re-reads the mentions)
 python boc_site.py                  # the Township website's Board pages and public notices (--pages-only, --discover-only)
-python eval_boc.py                 # 30 ground-truth questions; --json for a machine-readable report
+python eval_boc.py                 # 31 ground-truth questions; --json for a machine-readable report
 python report_boc.py               # knowledge report + CSVs in reports/ (--after 2026-11-05 for "what changed since")
 python overview_boc.py             # reports/overview.html, a one-page summary of the above
 python boc_dedupe.py               # mark re-posted copies and reconcile their votes (also run by --rederive)
@@ -325,6 +325,21 @@ certain stays `UNIDENTIFIED`. Further rules, each from a case found in the trans
   is not taken when a procedural motion follows it ("continue the meeting") or when the text read is
   another resolution's (on 2025-12-02 "345-25" was said for the Northwest Essex agreement, whose
   signed form is 349-25).
+* **Motions to open or close a hearing are not the measure heard.** "Move to close the public
+  hearing" (or a bare "Move to close." after public comment) is never matched to the budget or
+  resolution whose hearing it closes, even when the talk before it has that item's words.
+* **The budget's steps are told apart by what was moved.** On a budget night the introduction,
+  amendment and adoption share their words; the motion's own wording ("Move to adopt the budget
+  amendment.", "hereby adopted", "said budget be published") picks the one agenda item for that
+  step (2020-09-15: amendment 202-20, adoption 203-20). A capital budget's amendment is not a step
+  of the municipal budget.
+* **The Mayor's appointment.** "… be appointed as Mayor" is the agenda's *Appointment of the Mayor*
+  (2016, 2020, 2022), not *Office of the Mayor / Mayor …*, whose reading is the Walsh Act preamble.
+  Members' surnames in an agenda description are not evidence (every reading that night says them),
+  and a description left with one word counts at most half.
+* **Agenda bullets.** Lines that start with a symbol-font bullet (U+F076 starts 1,521 lines of the
+  2016-2026 agendas) are read; RES 90-20 and 116-24, the 2020 and 2024 Mayor appointments, and the
+  2024-2026 budget resolutions had been hidden by them.
 * **Agenda numbers already used.** When an agenda gives an item a number that a signed form records
   for a resolution adopted at an earlier meeting (RES 48-24 on the 2024-03-05 agenda), a reading
   that matches the item is left `UNIDENTIFIED`, with the conflict in its summary, rather than given
@@ -389,8 +404,8 @@ commissioner, 406 files of the Township's other boards from 2016-2026 with 42 se
 member by title, 407 public notices and 17 pages from the Township's website with its 77-row roster of
 commissioners and mayors since 1912, and 7 outside records such as the county's election results), 56,393
 document pages, 518 Board
-meeting dates (501 held, 443 with minutes online), 9,709 roll calls and 46,768 member votes
-(21,237 from certified forms, 19,716 from transcripts, 5,815 from typed minutes), 541 ordinance numbers,
+meeting dates (501 held, 443 with minutes online), 9,707 roll calls and 46,758 member votes
+(21,237 from certified forms, 19,706 from transcripts, 5,815 from typed minutes), 553 ordinance numbers,
 54,742 bill-list payment lines from 258 bill lists, 124 Township finance records (7,803 pages; 17 annual
 audits, 2009-2025, with 58 recommendations and 335 officials-schedule rows), 373 department reports, 1,243
 itemized campaign contributions (outside record) and 55,955 NJ statute sections.

@@ -165,6 +165,144 @@ _ORD_ITEM_SPONSOR_FIRST = re.compile(
 # a budget item printed under the ordinance hearings ends the ordinance before it: 'Budget Resolution No. 138-11 /
 # PUBLIC HEARING "2011Municipal Budget"' (2011-06-07, after Ordinance 3166)
 _ORD_SECTION_OTHER = re.compile(r"^(?:BUDGET\s+)?RESOLUTION\s+NO\.?\s*\d|^PUBLIC\s+HEARING\s+[\"“]", re.I)
+# A resolution printed with its full label outside the resolutions list: the budget's under the hearings ('Resolution
+# No. 141-23 Final Adoption of the 2023 Municipal Budget as amended', 2023-06-20 p.2; 'Resolution # 121-14 "2014
+# Municipal Budget Adoption"', 2014-05-20; 'Budget Resolution No. 138-11 / PUBLIC HEARING "2011Municipal Budget"',
+# 2011-06-07) and a reorganization's ('Resolution No. 96-20 / Introduction by Commissioner Evans' under 'Department
+# of Public Affairs / Commissioner John V. Kelly, III', 2020-05-19 p.2). Not a reference inside a description
+# ('(Resolution No. 100-19 introduced April 2, 2019', which does not start the line).
+_RES_LINE_ANY = re.compile(r"^(?:BUDGET\s+)?RESOLUTION\s*(?:NO\.?|#|NUMBER)\s*(\d{1,3}[A-Z]?)\s*-\s*(\d{2})\b\s*[/:]?\s*(.*)$",
+                           re.I)
+# the sponsor first: 'COMMISSIONER THOMAS J. EVANS / RESOLUTION NO. 73-17' (2017-04-18), 'Commissioner Evans/ Resolution
+# No. 86-15' (2015-04-21), 'COMMISSIONER THOMAS J. EVANS / RESOLUTION NO 100-22' (2022-05-03)
+_RES_LINE_SPONSOR_FIRST = re.compile(
+    r"(?i)^(?P<who>(?:COMMISSIONER|MAYOR|DEPUTY\s+MAYOR)\b[^/]{1,60}?)\s*/\s*(?:BUDGET\s+)?RESOLUTION\s*(?:NO\.?|#|NUMBER)\s*"
+    r"(?P<n>\d{1,3}[A-Z]?)\s*-\s*(?P<y>\d{2})\b\s*[/:]?\s*(?P<rest>.*)$")
+# a budget resolution whose number ends the line: 'Final Adoption of the 2021 Municipal Budget, Resolution No. 204-21'
+# (2021-08-17 p.2), 'Final Adoption of the 2022 Municipal Budget as amended, Resolution No. 141-22' (2022-05-03 p.2)
+_RES_LABEL_AT_END = re.compile(r"(?i)^(?P<desc>(?!No\.)[A-Z][^/]{8,}?\bbudget\b[^/]*?)[,;]?\s+Resolution\s+(?:No\.?|#|Number)\s*"
+                               r"(?P<n>\d{1,3}[A-Z]?)\s*-\s*(?P<y>\d{2})\s*\.?$")
+_MEMBER_NAMED = re.compile(r"(?i)\b(?:COMMISSIONER|MAYOR)\s+((?:[A-Z][A-Za-z.']*\s+){0,3}[A-Z][A-Za-z']+(?:,\s*I{1,3})?)")
+_INTRODUCED_BY = re.compile(r"(?i)\bIntroduc\w*\s+by\s+(.+)$")
+# a line that only names sponsors: 'COMMISSIONER THOMAS J. EVANS' (2025-04-01), 'Mayor Mauro G. Tucci & Commissioner
+# Joseph P. Scarpelli' (2021-03-02)
+_SPONSORS_ONLY = re.compile(r"(?i)^(?:(?:and|&|,)?\s*(?:COMMISSIONERS?|MAYOR|DEPUTY\s+MAYOR)\s+[A-Z][A-Za-z.']*(?:\s+[A-Z][A-Za-z.']*){0,3}"
+                            r"(?:,\s*I{1,3})?\s*)+$")
+# a sponsor heading over budget resolutions: 'Commissioner Thomas J. Evans' (2019-09-17), 'COMMISSIONER THOMAS J.
+# EVANS / MUNICIPAL BUDGET' (2023-06-20)
+_SPONSOR_BUDGET = re.compile(r"(?i)^(?:COMMISSIONER|MAYOR|DEPUTY\s+MAYOR)\s+([A-Z][A-Za-z.' ]+?(?:,\s*I{1,3})?)\s*/\s*"
+                             r"(?:\d{4}\s+)?MUNICIPAL\s+BUDGET\b")
+# a line that wraps on to the next: '... confirming that all terms and conditions of' + 'Resolution No. 286-12 remain
+# in full force and effect' (2026-08-04 p.4) is one resolution's words, not a second resolution
+_WRAPS_ON = re.compile(r"(?i)(?:\b(?:of|the|and|to|by|for|in|under|with|per|from|on|at|as|an?|said|its|that|be)|,)\s*$")
+_ROLL_LINE = re.compile(r"(?i)^(?:ROLL\s+CALL\b|At\s+this\s+point\b|(?:Commissioner|Mayor)\s+[\w.' ]+?\s*-\s*(?:Present|Absent))")
+_PUBLIC_HEARING_LINE = re.compile(r"(?i)^Public\s+Hearing\b")
+
+
+def _labelled_resolutions(lines: list[tuple[int, str]]) -> tuple[dict[int, AgendaItem], set[int]]:
+    """Items for the lines that print a resolution with its full label, wherever on the agenda they stand ('Resolution
+    No. 141-23 Final Adoption of the 2023 Municipal Budget as amended' under the budget hearing, 2023-06-20 p.2;
+    'Resolution No. 96-20 / Introduction by Commissioner Evans' under 'Department of Public Affairs / Commissioner
+    John V. Kelly, III', 2020-05-19 p.2), keyed by line, and the lines taken as their words.
+
+    The words are the line's own; where the line names only who introduces it, they are the heading above it (a
+    reorganization's) or, where that is the roll call or a section heading, the lines below it (2010-07-06: 'Mayor
+    Cocchiola' / 'Resolution No. 180-10 Introduction by Mayor Cocchiola & Commissioner Tucci' / '"Congratulating The
+    Nutley High School Varsity Softball Team"'). The sponsor is the one the line names, or a sponsor heading printed
+    directly over the run of such lines -- never the roll call's last name."""
+    def kind(ln: str) -> str:
+        if _RES_LINE_ANY.match(ln) or _RES_LINE_SPONSOR_FIRST.match(ln) or _RES_LABEL_AT_END.match(ln):
+            return "label"
+        if (_RES_ITEM.match(ln) or _ORD_ITEM.match(ln) or _ORD_ITEM_SPONSOR_FIRST.match(ln) or _SECTION.match(ln)
+                or _ORD_SECTION_BARE.match(ln) or _RES_SECTION_BARE.match(ln) or _ROLL_LINE.match(ln)
+                or _PUBLIC_HEARING_LINE.match(ln) or re.fullmatch(r"none\.?", ln, re.I)):
+            return "stop"
+        if _SPONSOR.match(ln) or _SPONSOR_BARE.match(ln) or _SPONSOR_BUDGET.match(ln):
+            return "sponsor"
+        return "text"
+
+    def balanced(t: str) -> bool:
+        return t.count("(") <= t.count(")") and (t.count('"') + t.count("\u201c") + t.count("\u201d")) % 2 == 0
+
+    out: dict[int, AgendaItem] = {}
+    taken: set[int] = set()
+    group_head = ""           # the heading a run of reorganization lines hangs from
+    run_sponsor = ""          # a sponsor heading over the run
+    for i, (page, ln) in enumerate(lines):
+        k = kind(ln)
+        before = lines[i - 1][1] if i else ""
+        in_run = i > 0 and (i - 1 in out or i - 1 in taken)
+        if k != "label":
+            if i in taken:
+                continue
+            if k == "sponsor":
+                # a heading, not the roll call: neither the line before nor the line after names a member too
+                nxt = lines[i + 1][1] if i + 1 < len(lines) else ""
+                lone = kind(before) != "sponsor" and not _ROLL_LINE.match(before) and kind(nxt) != "sponsor"
+                sm = _SPONSOR_BUDGET.match(ln)
+                name = sm.group(1) if sm else (_SPONSOR.match(ln) or _SPONSOR_BARE.match(ln)).group(2)
+                run_sponsor = surname(name) if lone else ""
+            elif not (k == "text" and ln.startswith("(")):      # '(INTRODUCED ON APRIL 4, 2023)' keeps it
+                run_sponsor = ""
+            continue
+        m = _RES_LINE_ANY.match(ln)
+        sf = None if m else _RES_LINE_SPONSOR_FIRST.match(ln)
+        end = None if m or sf else _RES_LABEL_AT_END.match(ln)
+        if m:
+            mid, rest = res_id(m.group(1), m.group(2)), m.group(3).strip(" /:")
+        elif sf:
+            mid, rest = res_id(sf.group("n"), sf.group("y")), sf.group("rest").strip(" /:")
+        else:
+            mid, rest = res_id(end.group("n"), end.group("y")), end.group("desc").strip(" ,;")
+        if before and _WRAPS_ON.search(before) and kind(before) in ("text", "stop") and not sf and not end:
+            # 'Public Hearing and Adoption for the Amendment to 2021 Municipal Budget,' + 'Resolution No. 186-21'
+            # (2021-08-17 p.2) is the resolution's own label run over two lines; any other line wrapping on to a
+            # resolution's number refers to it
+            if rest or not before.rstrip().endswith(",") or not re.search(r"(?i)\bbudget\b", before):
+                continue
+            rest = before.rstrip(" ,")
+        sponsor = _sponsor_names(sf.group("who")) if sf else run_sponsor
+        by = _INTRODUCED_BY.search(rest)
+        if by:
+            sponsor = _sponsor_names(by.group(1))
+            rest = rest[:by.start()].strip(" /")
+        elif _SPONSORS_ONLY.match(rest):
+            sponsor, rest = _sponsor_names(rest), ""
+        head = before if kind(before) == "text" and i - 1 not in taken else ""
+        if by and head:
+            group_head = head
+        elif not in_run:
+            group_head = ""
+        if by and (head or group_head):
+            desc = f"{head or group_head} / {rest}".strip(" /") if rest else (head or group_head)
+        else:
+            desc, last = rest, ln
+            j = i + 1
+            while not end and j < len(lines) and j - i <= 3 and (     # a number ending the line ends the label
+                    # a line that wraps: 'RESOLUTION NO. 168-24/ AUTHORIZE AN AMENDMENT TO THE 2024' + 'INTRODUCED
+                    # MUNICIPAL BUDGET (PUBLIC HEARING ON THE' + ... (2024-06-18 p.3)
+                    kind(lines[j][1]) == "text" and (not desc or not balanced(desc) or len(last) >= 50
+                                                     or _WRAPS_ON.search(last) or lines[j][1].startswith("("))
+                    # 'Budget Resolution No. 138-11' + 'PUBLIC HEARING "2011Municipal Budget"' (2011-06-07 p.2)
+                    or not desc and _PUBLIC_HEARING_LINE.match(lines[j][1])):
+                desc = f"{desc} {lines[j][1]}".strip()
+                last = lines[j][1]
+                taken.add(j)
+                j += 1
+            # the heading above, where it is one: '2025 MUNICIPAL BUDGET INTRODUCTION' (2025-04-01), '2020 BUDGET
+            # INTRODUCTION / COMMISSIONER THOMAS J. EVANS /' (2020-05-05), 'COMMISSIONER MAURO G. TUCCI /PUBLIC
+            # HEARING FOR DEMURO PARK' (2019-02-19) -- not the last line of an ordinance's title (2011-06-07)
+            above = lines[i - 2][1] if i > 1 else ""
+            if not desc and head and (re.search(r"(?i)\bbudget\b|\bpublic\s+hearing\b|/\s*$", head) or (
+                    not re.search(r"[a-z\"\u201d]", head) and kind(above) != "text")):
+                desc = head
+                named = _MEMBER_NAMED.search(head)
+                if named and not sponsor:
+                    sponsor = surname(named.group(1))
+        out[i] = AgendaItem(mid, "resolution", sponsor, desc, page)
+    return out, taken
+
+
 _SPONSOR = re.compile(r"^(Commissioner|Mayor|Deputy Mayor)\s+([A-Z][A-Za-z.' ]+?(?:,\s*I{1,3})?)\s*:?\s*\(\d*\)\s*:?\s*$")
 _SPONSOR_BARE = re.compile(r"^(Commissioner|Mayor|Deputy Mayor)\s+((?:[A-Z][a-z.']+\s+){0,2}[A-Z][a-z']+(?:,\s*I{1,3})?)\s*:?\s*$")
 
@@ -184,11 +322,16 @@ def res_id(num: str, yy: str) -> str:
     return f"RES {n.lstrip('0') or '0'}-{yy}" if n[:1].isdigit() else f"RES {n}-{yy}"
 
 
+_BULLETS = re.compile("^[\\s\ue000-\uf8ff\u2756\u2022\u25aa\u27a2\u00b7]+")
+
+
 def parse_agenda(pages: list[PageText]) -> list[AgendaItem]:
     lines: list[tuple[int, str]] = []
     for p in pages:
         for ln in p.text.splitlines():
-            ln = ln.strip().lstrip("❖•▪").strip()
+            # bullets, including the symbol fonts' private-use ones (U+F076 starts 1,521 lines of the 2016-2026
+            # agendas: '\uf076 Resolution No. 90-20 / Introduction by Commissioner Joseph P. Scarpelli', 2020-05-19 p.2)
+            ln = _BULLETS.sub("", ln.strip()).strip()
             if ln and not _AGENDA_NOISE.match(ln):
                 lines.append((p.page_number, ln))
 
@@ -205,8 +348,17 @@ def parse_agenda(pages: list[PageText]) -> list[AgendaItem]:
             items.append(cur)
         cur = None
 
-    for page, ln in lines:
+    labelled, taken = _labelled_resolutions(lines)
+    for idx, (page, ln) in enumerate(lines):
         up = ln.upper()
+        if idx in labelled:
+            flush()
+            if labelled[idx].measure_id not in {i.measure_id for i in items if i.item_type == "resolution"}:
+                cur = labelled[idx]
+                flush()
+            continue
+        if idx in taken:
+            continue
         if (_SECTION.match(ln) or _ORD_SECTION_BARE.match(ln) or _RES_SECTION_BARE.match(ln)) and not _ORD_ITEM.match(ln):
             flush()
             if "INTRODUCTION" in up:
@@ -1483,8 +1635,9 @@ def mixed_stated_votes(text: str) -> bool:
 
 
 def _first_clause_rest(text: str) -> str:
-    """Text after the vote word, e.g. 'Aye. The next one is ...' -> 'The next one is ...'."""
-    m = re.match(r"^\s*\S+?[.!,]\s+(.*)$", text)
+    """Text after the vote word, e.g. 'Aye. The next one is ...' -> 'The next one is ...'; the vote may be quoted
+    ('"AYE." I move the Ordinance.', 2013-04-25 p.20: the motion after the hearing on Ordinance 3230 closed)."""
+    m = re.match(r"^\s*\S+?[.!,][\"'\u201d\u2019]*\s+(.*)$", text)
     return m.group(1) if m else ""
 
 
@@ -2042,7 +2195,10 @@ def _spoken_resolutions(w: str, yy: str) -> list[str]:
     singles = list(single.finditer(w))
     for k, m in enumerate(singles):
         pre = (m.group(1) or "").lower()
-        if re.match(r"(per|rescind|amend|amending|pursuant|by|under|of)\s", pre):
+        # ('moving by resolution of 141-23 and to adopt the 2023 Municipal Budget as amended', 2023-06-20 p.17, is
+        # the number itself)
+        if re.match(r"(per|rescind|amend|amending|pursuant|by|under|of)\s", pre) and not (
+                pre.startswith("of") and re.search(r"(?i)\bresolution\s+$", w[max(0, m.start() - 20):m.start()])):
             continue
         # up to the next number read (or 400 characters): where a put-off to the next meeting would be said
         upto = min(singles[k + 1].start() if k + 1 < len(singles) else len(w), m.end() + 400)
@@ -2060,7 +2216,9 @@ def _spoken_resolutions(w: str, yy: str) -> list[str]:
 _HEARING = re.compile(r"(open|close)\w*\s+(?:up\s+)?(?:the\s+)?public hearing", re.I)
 # A hearing on the budget, which is no ordinance: 'Is there anyone else that would like to speak to the board this
 # evening in respect to the 2011 budget? -- Move the close the public hearing.' (2011-06-07 p.24)
-_BUDGET_HEARING = re.compile(r"(?i)\b(?:on|to|regarding|concerning|about|of)\s+the\s+(?:(?:19|20)\d\d\s+)?(?:municipal\s+)?"
+# 'anyone ... that would like to address the board about our budget resolution? ... Move to close the public
+# hearing.' (2013-04-25 p.14)
+_BUDGET_HEARING = re.compile(r"(?i)\b(?:on|to|regarding|concerning|about|of)\s+(?:the|our)\s+(?:(?:19|20)\d\d\s+)?(?:municipal\s+)?"
                              r"budget\b(?!\s+(?:appropriation|cap\b|transfer))|\bbudget\s+hearing\b"
                              r"|\bhearing\s+on\s+the\s+(?:(?:19|20)\d\d\s+)?(?:municipal\s+)?budget\b")
 # Several resolutions put to one vote: 'I will combine', 'vote jointly on both of those', 'I move the resolutions',
@@ -2271,6 +2429,79 @@ _ORD_INTRO_MOTION = re.compile(r"(?i)\bmove\w*\s+(?:that\s+)?(?:this|the|said)\s
 # Would anybody like to be heard on Ordinance Number 3515? ... I move the ordinance.' (2023-07-06 p.14)
 _SPEAKER_TURN = re.compile(r"\b(?:MADAM CLERK|THE CLERK|CLERK|(?:DEPUTY )?MAYOR [A-Z][A-Z'-]+|COMMISSIONER [A-Z][A-Z'-]+)\s*:")
 _READS_RESOLUTION = re.compile(r"(?i)\b(?:whereas|be\s+it\s+(?:further\s+)?resolved|now,?\s+therefore)\b")
+
+
+_HEARING_MOVED = re.compile(r"(?i)\b(?:open|close)\w*\s+(?:up\s+)?(?:the\s+|a\s+|this\s+)?(?:public\s+)?hearing\b")
+
+
+def _hearing_moved_last(w: str) -> bool:
+    """A motion to open or close a public hearing in the last words before the vote, with no adoption moved after
+    it ('COMMISSIONER EVANS: Move to close the public hearing. MAYOR PETRACCO: Second.', 2013-04-25 p.14) -- or a
+    bare 'Move to close.' answering a call for comment on the hearing's subject ('MAYOR SCARPELLI: Anybody would like
+    to comment on the budget amendment? COMMISSIONER EVANS: Move to close.', 2022-06-07 p.21)."""
+    tail = w[-300:]
+    last = None
+    for last in _HEARING_MOVED.finditer(tail):
+        pass
+    if last is not None:
+        return not re.search(r"(?i)\badopt", tail[last.end():])
+    bare = None
+    for bare in re.finditer(r"(?i)\bmove\s+to\s+close\s*[.!]", tail):
+        pass
+    return bare is not None and bool(re.search(
+        r"(?i)\b(?:like|wish|want)s?\s+to\s+(?:comment|be\s+heard|speak|address)\b[^?]{0,80}\b(?:budget|amendment|ordinance|"
+        r"application|hearing)\b|\bpublic\s+hearing\b", w[max(0, len(w) - 300 + bare.start() - 400):len(w) - 300 + bare.start()]))
+
+
+# The budget's steps. On the agenda: 'to Amend the 2019 Introduced Municipal Budget for Transitional State Aid',
+# '"2014 Municipal Budget Amendment # 2"' (amendment); 'Final Adoption of the 2023 Municipal Budget as amended',
+# '(Adoption of 2013 Municipal Budget)' (adoption); '2025 MUNICIPAL BUDGET INTRODUCTION' (introduction). A budget
+# printed for its hearing ('2022 MUNICIPAL BUDGET PUBLIC HEARING (INTRODUCED APRIL 5, 2022)') is no step.
+def _budget_item_step(desc: str) -> str:
+    # (the capital budget's amendment, 'Resolution No. 155-25 2025 Capital Budget Amendment', 2025-06-17 p.3, is
+    # no step of the municipal budget)
+    if not re.search(r"(?i)\bbudget", desc) or re.search(r"(?i)\bcapital\s+budget", desc):
+        return ""
+    if re.search(r"(?i)\bamend(?!ed\b)\w*", desc):
+        return "amendment"
+    if re.search(r"(?i)\badopt", desc):
+        return "adoption"
+    if re.search(r"(?i)\bintroduction\b", desc):
+        return "introduction"
+    return ""
+
+
+# And as moved: 'Move to adopt the budget amendment.' (2020-09-15 p.13), '... the following amendments ... are hereby
+# approved in the 2019 budget. So move.' (2019-09-17 p.44); '... the budget herein before set forth is hereby adopted
+# ... So move.' (2019-09-17 p.45), 'we just need to now move to adopt. So move to adopt.' (2022-06-07 p.22); 'The
+# governing body of the Township of Nutley does hereby approve the budget for introduction. So move.' (2025-04-01 p.36)
+_BUDGET_MOVED = (
+    ("amendment", re.compile(r"(?i)\badopt\w*\s+(?:the\s+|an\s+)?(?:budget\s+)?amendment|\bamendments?\b[^.]{0,160}\bhereby\s+"
+                             r"approved|\bresolution\s+amending\s+the\s+budget|\bmove\s+the\s+(?:budget\s+)?amendment")),
+    ("adoption", re.compile(r"(?i)\bhereby\s+adopted\b|\bmove\s+to\s+adopt\s*[.!]|\badopt\s+the\s+(?:\d{4}\s+)?(?:municipal\s+)?"
+                            r"budget\b")),
+    # ('... said budget be published in the Nutley Sun in the issue of April 13th, 2023. The governing body of the
+    # Township of Nutley does hereby approve the following budget for 2023. So moved.', 2023-04-04 p.17)
+    ("introduction", re.compile(r"(?i)\bbudget\s+(?:for\s+)?introduction\b|\bintroduc\w+\s+(?:the\s+)?(?:\d{4}\s+)?(?:municipal\s+)?"
+                                r"budget\b|\bhereby\s+approve\s+(?:of\s+)?the\s+following\b|\bsaid\s+budget\s+be\s+published\b")),
+)
+
+
+def _budget_motion_step(w: str) -> tuple[str, int]:
+    """The budget step moved in the last 700 characters before the vote, and where (from the window's start); ('',
+    -1) when the budget is not what was moved."""
+    start = max(0, len(w) - 700)
+    tail = w[start:]
+    if not re.search(r"(?i)\bbudget|\bappropriation", tail):
+        return "", -1
+    best = ("", -1)
+    for step, rx in _BUDGET_MOVED:          # the step whose words come last before the vote
+        found = None
+        for found in rx.finditer(tail):
+            pass
+        if found is not None and start + found.start() > best[1]:
+            best = (step, start + found.start())
+    return best
 
 
 def _motion_turn(window: str) -> str:
@@ -2598,11 +2829,25 @@ def renumbered_agenda(agenda: list[AgendaItem], texts: MeasureTexts | None,
     return out
 
 
+# The Board's members' names, which a reorganization's descriptions print ('Office of the Mayor / Mayor Mauro G.
+# Tucci', 2020-05-19) and every reading that night says: no evidence of which item was read, where the description
+# has other words. (Surnames and the rarer first names only: 'Joseph' and 'John' are the Eagle Scouts' too, 'Maxwell
+# Joseph Meglio', 'Andre John Benitez', 2015-05-19.)
+_MEMBER_NAME_TOKENS = frozenset({"joanne", "cocchiola", "evans", "evan", "kelly", "carmen", "orechio", "alphonse",
+                                 "petracco", "rogers", "roger", "scarpelli", "mauro", "tucci"})
+
+
+def _description_tokens(description: str) -> set[str]:
+    """The description's tokens for matching, without the members' names when anything else is left."""
+    at = _tokens(description)
+    return (at - _MEMBER_NAME_TOKENS) or at
+
+
 def _agenda_words_read(description: str, window: str) -> bool:
     """Whether the distinctive words of the agenda's description of a resolution (a vendor, a subject: 'Topology',
     'Liquor', 'Plenary') are in what was read before the vote: two of them, or one when the description has no more
     than three. True when the description has none."""
-    words = _tokens(description) - _GENERIC_AGENDA_WORDS
+    words = _description_tokens(description) - _GENERIC_AGENDA_WORDS
     return not words or len(words & _tokens(window[-4000:])) >= (1 if len(words) <= 3 else 2)
 
 
@@ -2626,6 +2871,10 @@ def _agenda_number_mentions_at(window: str, agenda_ords: set[str]) -> list[tuple
     return out
 
 
+_MAYOR_APPOINTED = re.compile(r"(?i)\bbe\s+appointed\s+(?:as\s+)?(?:the\s+)?mayor\b")
+_MAYOR_APPOINTMENT_ITEM = re.compile(r"(?i)\bappointment\s+of\s+(?:the\s+)?mayor\b")
+
+
 def _agenda_scores(wt: set[str], mover: str, items: list[AgendaItem],
                    next_for_mover: AgendaItem | None = None,
                    motion_amounts: frozenset[str] = frozenset()) -> list[tuple[float, AgendaItem]]:
@@ -2636,10 +2885,11 @@ def _agenda_scores(wt: set[str], mover: str, items: list[AgendaItem],
     Resolution 44-25). Amounts said elsewhere in the window count only when written alike, with cents."""
     scored = []
     for a in items:
-        at = _tokens(a.description)
+        at = _description_tokens(a.description)
         if not at:
             continue
-        score = len(at & wt) / len(at)
+        # (one word -- 'Office of the Mayor / Mayor Mauro G. Tucci' once the names are set aside -- is weak evidence)
+        score = len(at & wt) / max(len(at), 2)
         if any(t.startswith("$") for t in at & wt) or (motion_amounts and _amounts(a.description) & motion_amounts):
             score += 0.3            # matching dollar amount is strong evidence
         if mover and a.sponsor == mover:
@@ -2955,7 +3205,15 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
     r_end = max((m.end() for rx in (_RES_MOTION, re.compile(r"\bresolution\b", re.I)) for m in rx.finditer(w)),
                 default=-1)
     p_end = max((m.end() for _, rx in _PROCEDURAL for m in rx.finditer(w)), default=-1)
-    if o_end > max(r_end, p_end) and len(w) - o_end < 600:
+    # The motion is the last thing moved, though talk may follow it before the vote: 'I move that this ordinance be
+    # passed to second reading ... July 18th, 2023. MAYOR SCARPELLI: And those other two introductions ... they are
+    # being held, correct? ... Commissioner Evans, the municipal budget. ... THE CLERK: Yes, I need a second for that
+    # order. COMMISSIONER PETRACCO: Second.' (2023-06-20 p.15, Ordinance 3520) -- within the mover's turn, it counts
+    # up to 1,500 characters back.
+    turn = _motion_turn(w)
+    t0 = w.rfind(turn) if turn else -1
+    in_turn = 0 <= t0 <= o_end <= t0 + len(turn)
+    if o_end > max(r_end, p_end) and (len(w) - o_end < 600 or in_turn and len(w) - o_end < 1500):
         many = _MOVE_SEVERAL_ORDINANCES.search(tail)
         group = _ordinances_read_together(w, ord_items, used, _count_moved(many.group(0))) if many else []
         if len(group) > 1:
@@ -2983,8 +3241,15 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
         return [MeasureMatch(f"UNIDENTIFIED {date}#{rc.seq}", _first_sentence(tail[-400:]) + " (ordinance)", "",
                              "unidentified")]
 
+    # A motion to open or close a public hearing, the last thing moved: the vote is that motion, though the hearing's
+    # subject was named in it -- 'Does anybody want to be heard on the Resolution Number 88-23, the 2023 Municipal
+    # Budget? Seeing no one. ... We move to close all -- close the public hearing.' (2023-05-02 p.17) is not the
+    # budget's adoption, nor is a budget hearing closed where the agenda lists the budget's resolution ('PUBLIC
+    # HEARING "2011Municipal Budget"'). (Closing a hearing and adopting in one motion is the adoption.)
+    hearing_last = _hearing_moved_last(w)
+
     # Resolutions read aloud.
-    spoken = [s for s in _spoken_resolutions(w, yy) if s not in used]
+    spoken = [s for s in _spoken_resolutions(w, yy) if s not in used and not hearing_last]
     # An agenda that lists no resolutions cannot vouch for or against a number read aloud: the 2008-2009 agendas
     # letter theirs ('a. Authorize/2008 Budget Transfer/$12,000.00') and number only the ordinances.
     if any(a.item_type == "resolution" for a in agenda):
@@ -3083,9 +3348,16 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
     next_for_mover = next((a for a in pending if a.sponsor == mover), None)
     reused = [a for a in agenda if a.item_type == "resolution" and a.measure_id in number_reused
               and not (exec_motion and not _CLOSED_SESSION_ITEM.search(a.description))]
+    # The Mayor's appointment at a reorganization: '... that Mauro G. Tucci be appointed as Mayor of the Township of
+    # Nutley ... I proudly move this resolution.' (2020-05-19 p.8) is the agenda's 'APPOINTMENT OF THE MAYOR' -- not
+    # 'Office of the Mayor / Mayor Mauro G. Tucci', whose reading is the Walsh Act's preamble (p.28).
+    if not explicit_procedural and not hearing_last and _MAYOR_APPOINTED.search(w[-1500:]):
+        mayor_items = [a for a in pending if _MAYOR_APPOINTMENT_ITEM.search(a.description)]
+        if len(mayor_items) == 1:
+            return [MeasureMatch(mayor_items[0].measure_id, mayor_items[0].description, "adoption", "agenda_match")]
     motion_amounts = frozenset(_amounts(_motion_turn(w)))
     consolidated = _consolidated_by_amounts(w, motion_amounts, pending)
-    if consolidated and not explicit_procedural and not correspondence:
+    if consolidated and not explicit_procedural and not correspondence and not hearing_last:
         return [MeasureMatch(a.measure_id, a.description, "adoption", "agenda_match") for a in consolidated]
     scored = _agenda_scores(wt, mover, pending + reused, next_for_mover, motion_amounts)
     # A description's words in the talk before a vote are weak evidence beside a resolution's own text: on
@@ -3098,7 +3370,7 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
     claimed_elsewhere = bool(scored) and scored[0][1].measure_id in text_elsewhere and (
         measure_texts is None or measure_texts.score(w, scored[0][1].measure_id) < MeasureTexts.MIN_SHARED) and not (
         _amounts(scored[0][1].description) & _amounts(w[-4000:]))
-    if not explicit_procedural and not correspondence and not claimed_elsewhere and scored and scored[0][0] >= 0.6 and (
+    if not explicit_procedural and not correspondence and not hearing_last and not claimed_elsewhere and scored and scored[0][0] >= 0.6 and (
             len(scored) == 1 or scored[0][0] - scored[1][0] >= 0.15):
         a = scored[0][1]
         if a in reused:
@@ -3110,7 +3382,18 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
                                  f"form records for a resolution adopted at an earlier meeting)", "adoption", "unidentified")]
         # 'Amend Introduced 2016 Municipal Budget' shares its words with the budget hearing and the budget
         # adoption that follow it; it is the motion only when the amendment is what was moved.
-        if not (_BUDGET_AMENDMENT.match(a.description) and not re.search(r"\bamend", w[-600:], re.I)):
+        # A budget item's few words ('(Adoption of 2013 Municipal Budget)') are in much of a budget night's talk:
+        # it is the motion only when the motion speaks of the budget -- not the closed-session resolution read at
+        # 2013-04-25 p.52, nor 'Move to adjourn' (2011-06-07 p.64), nor 'Move to close.' at the end of the budget
+        # amendment's hearing (2022-06-07 p.21).
+        # (A budget transfer or temporary appropriation is matched as any other resolution, by its words and amounts;
+        # the budget's own steps are left to the step matcher below.)
+        budget_item_unmoved = bool(_budget_item_step(a.description)) or bool(
+            re.search(r"(?i)\bbudget\b", a.description)
+            and re.search(r"(?i)\bpublic\s+hearing\b|\bnotice\b|\bread\s+by\s+title\b|\bpresentation\b", a.description)
+            and not re.search(r"(?i)\bbudget|\bappropriation", _motion_turn(w)))
+        if not budget_item_unmoved and not (
+                _BUDGET_AMENDMENT.match(a.description) and not re.search(r"\bamend", w[-600:], re.I)):
             return [MeasureMatch(a.measure_id, a.description, "adoption", "agenda_match")]
 
     # The resolution was read aloud but not by number: match the reading to the resolutions' own text -- unless
@@ -3129,6 +3412,15 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
             mid = hit[0]
             desc = by_id[mid].description if mid in by_id and mid not in misnumbered else _first_sentence(w[-400:])
             return [MeasureMatch(mid, desc, "adoption", "text_match")]
+
+    # The budget's steps: the one agenda item for the step moved ('Move to adopt the budget amendment.' is Resolution
+    # 202-20, 'to Amend the 2020 Introduced Municipal Budget for Transitional State Aid'; the adoption read next is
+    # No. 203-20, 2020-09-15 pp.13-15), never a closed hearing nor a step moved before a later procedural motion.
+    bstep, bat = _budget_motion_step(w) if not hearing_last and not explicit_procedural else ("", -1)
+    if bstep and (last_proc is None or bat > last_proc[0]):
+        same = [a for a in pending if _budget_item_step(a.description) == bstep]
+        if len(same) == 1:
+            return [MeasureMatch(same[0].measure_id, same[0].description, "adoption", "agenda_match")]
 
     # Procedural motions: the keyword mentioned last before the vote wins.
     best: tuple[int, str] | None = None

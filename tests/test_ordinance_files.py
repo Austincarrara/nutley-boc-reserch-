@@ -348,3 +348,94 @@ def test_a_roll_call_interrupted_by_long_explanations_and_an_argument_keeps_ever
     assert {(v.measure_id, v.action) for v in led.votes} == {("ORD 3223", "introduction")}
     assert {v.commissioner: v.vote.value for v in led.votes} == {
         "ROGERS": "NAY", "EVANS": "NAY", "SCARPELLI": "AYE", "TUCCI": "NAY", "PETRACCO": "AYE"}
+
+
+def test_ordinance_headers_printed_inside_minutes_are_read_in_each_layout():
+    """2010-2015 minutes print each ordinance in full, its header in several layouts: labels with or without
+    colons, on one line or several, with an ADOPTED line in an adoption copy; a list of ordinances for hearing
+    (the title before any label) has no header and is skipped."""
+    from boc_ordinances import parse_minutes_ordinance_headers
+    pages = [
+        PageText(page_number=1, text=(
+            "ORDINANCE # 3289\nINTRODUCED BY: MAYOR ALPHONSE PETRACCO\nINTRODUCED ON: JUNE 17, 2014\n"
+            "PUBLIC HEARING: JULY 15, 2014\nORDINANCE NO. 3289\nAN ORDINANCE TO AMEND AN ORDINANCE ENTITLED \"AN "
+            "ORDINANCE TO FIX THE SALARIES OF CERTAIN OFFICERS\"\nBE IT ORDAINED BY THE BOARD OF COMMISSIONERS")),
+        PageText(page_number=2, text=(
+            "Ordinance No. 3238, Introduced by Mayor Alphonse Petracco, Introduced on May 7, 2013\n"
+            "Public Hearing & Adoption: Tuesday, June 4, 2013\n(\nOrdinance No. 3238 '\nI\n\"AN ORDINANCE TO AMEND "
+            "AN ORDINANCE ENTITLED \"AN ORDINANCE TO FIX THE SALARIES\"\nBE IT ORDAINED BY THE BOARD")),
+        PageText(page_number=3, text=(
+            "ORDINANCE No. 3148\nINTRODUCED BY COMMISSIONER EV ANS\nINTRODUCED OCTOBER 5, 2010\nADVERTISED IN THE "
+            "NUTLEY SUN ISSUE OF THURSDAY, OCTOBER 14, 2010\nPUBLIC HEARING TUESDAY, NOVEMBER 9, 2010 (PREVIOUSLY "
+            "SCHEDULED FOR THURSDAY, NOVEMBER 4, 2010)\nADOPTED NOVEMBER9,2010\nORDINANCE NO. 3148\nAN ORDINANCE To "
+            "AMEND AN ORDINANCE CODIFIED IN THE CODE OF THE TOWNSHIP OF NUTLEY, CHAPTER 228\nBE IT ENACTED by the "
+            "Board")),
+        PageText(page_number=4, text=(
+            "Ordinance No. 3157\nIntroduced by Mayor Joanne Cocchiola\nIntroduced on Tuesday, December 7, 2010\n"
+            "Public Hearing Tuesday, January 4, 201 1\nOrdinance No. 3157\nAN ORDINANCE TO AMEND CHAPTER 532 OF THE "
+            "CODE OF THE TOWNSHIP OF NUTLEY, ENTITLED RENT CONTROL\nSection 532-14 of the Code of the Township")),
+        PageText(page_number=5, text=(
+            "ORDINANCE NO. 3325\n\"AN ORDINANCE OF THE TOWNSHIP OF NUTLEY AUTHORIZING THE ACQUISITION OF LAND\" "
+            "(INTRODUCED ON OCTOBER 20, 2015)\nBOARD OF COMMISSIONERS/ORDINANCE NO. 3327")),
+    ]
+    got = {h.ord_no: h for h in parse_minutes_ordinance_headers("2014-06-17_minutes_x.pdf", pages)}
+    assert set(got) == {"3289", "3238", "3148", "3157"}
+    assert all(h.file_kind == "minutes" for h in got.values())
+    h = got["3289"]
+    assert (h.introduced_by, h.introduced_on, h.public_hearing, h.adopted_on) == (
+        "MAYOR ALPHONSE PETRACCO", dt.date(2014, 6, 17), dt.date(2014, 7, 15), None)
+    assert h.title.startswith("AN ORDINANCE TO AMEND AN ORDINANCE ENTITLED")
+    h = got["3238"]
+    assert (h.introduced_by, h.introduced_on, h.public_hearing) == (
+        "Mayor Alphonse Petracco", dt.date(2013, 5, 7), dt.date(2013, 6, 4))
+    h = got["3148"]
+    assert (h.introduced_on, h.public_hearing, h.adopted_on) == (
+        dt.date(2010, 10, 5), dt.date(2010, 11, 9), dt.date(2010, 11, 9))
+    h = got["3157"]
+    assert (h.introduced_on, h.public_hearing) == (dt.date(2010, 12, 7), dt.date(2011, 1, 4))
+    assert h.title.endswith("ENTITLED RENT CONTROL")
+
+
+def test_minutes_headers_skip_pulled_ordinances_wrapped_lines_and_transcript_sentences():
+    """A header printed under 'PULLED NOT INTRODUCED' (2013-05-07 p.45: No. 3239 was not introduced that night)
+    records no dates; 'Ordinance No. 3105) (Public Hearing December 15, 2009)' is the wrapped end of an agenda
+    line; a transcript sentence naming an ordinance gives no introduction date; when a hearing was tabled and
+    rescheduled the last hearing printed is kept (No. 3230, 2013-04-25 p.168)."""
+    from boc_ordinances import parse_minutes_ordinance_headers
+    pages = [
+        PageText(page_number=45, text=(
+            "PULLED NOT INTRODUCED AT THIS (\nMEETING TUESDAY, MAY 7, 2013)\nOrdinance No. 3239\nIntroduced by "
+            "Commissioner Joseph P. Scarpelli\nIntroduced on Tuesday, May 7, 2013\nPublic Hearing Tuesday, June 4, "
+            "2013\nOrdinance No. 3239\nAN ORDINANCE TO AMEND CHAPTER 700 OF THE CODE OF THE TOWNSHIP OF NUTLEY")),
+        PageText(page_number=2, text=(
+            "Commissioner Petracco/Ordinance No. 3125 \"AN ORDINANCE TO FIX THE SALARIES\" (amending\n"
+            "Ordinance No. 3105) (Public Hearing December 15, 2009)\nCommissioner Petracco made a motion")),
+        PageText(page_number=52, text=(
+            "ORDINANCE NO. 3368. Tonight, ladies and\ngentlemen, we have a public hearing, the first one was\n"
+            "introduced by myself on September 5th, 2017.\nAN ORDINANCE TO AMEND THE CODE OF THE TOWNSHIP")),
+        PageText(page_number=168, text=(
+            "Ordinance No. 3230\nIntroduced by Mayor Alphonse Petracco\nIntroduced on February 19, 2013\n"
+            "Initial Public Hearing: March 19, 2013 (Tabled)\nNew Public Hearing & Adoption: Thursday April 25, 2013\n"
+            "Ordinance No. 3230\nAN ORDINANCE TO AMEND AN ORDINANCE ENTITLED \"AN ORDINANCE TO FIX THE SALARIES\"")),
+    ]
+    got = {h.ord_no: h for h in parse_minutes_ordinance_headers("2013-04-25_minutes_x.pdf", pages)}
+    assert set(got) == {"3230"}
+    assert (got["3230"].introduced_on, got["3230"].public_hearing) == (dt.date(2013, 2, 19), dt.date(2013, 4, 25))
+
+
+def test_title_reading_handles_ocr_without_spaces_and_an_unlisted_verb():
+    from boc_ordinances import parse_minutes_ordinance_headers, parse_ordinance_headers
+    page = PageText(page_number=44, text=(
+        "Ordinance No. 3275\nIntroducedbyMayorPetracco\nIntroduced onJanuary7,2014\nPublic HearingFebruary 18,2014\n"
+        "\"ANORDINANCE ToAMEND ANORDINANCE CODIFIED INTHE CODE OFTHE TOWNSHIP\nOFNUTLEY, ENTITLED \"POLICE "
+        "DEPARTMENT\"\nBE IT ORDAINED"))
+    h = parse_minutes_ordinance_headers("2014-02-18_minutes_x.pdf", [page])[0]
+    assert (h.introduced_on, h.public_hearing) == (dt.date(2014, 1, 7), dt.date(2014, 2, 18))
+    assert h.title.startswith("ANORDINANCE ToAMEND")
+    page = PageText(page_number=1, text=(
+        "ORDINANCE NO. 3449\nINTRODUCED BY: COMMISSIONER ALPHONSE PETRACCO\nINTRODUCED ON: JULY 21, 2020\n"
+        "PUBLISHED: JULY 30, 2020\nPUBLIC HEARING: AUGUST 18, 2020\nPUBLISHED: AUGUST 27, 2020\nORDINANCE NO. 3449\n"
+        "ORDINANCE DISSOLVING THE NUTLEY VOLUNTEER EMERGENCY RESCUE SQUAD\nWHEREAS, the Township may adopt an "
+        "ordinance to that effect; and"))
+    h = parse_ordinance_headers("2020-07-21_ordinance_Ord_3449_Intro.pdf", [page])[0]
+    assert h.title == "ORDINANCE DISSOLVING THE NUTLEY VOLUNTEER EMERGENCY RESCUE SQUAD"
