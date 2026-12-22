@@ -95,12 +95,14 @@ def drawing(title: str) -> bool:
         r"(?i)review|report|study|letter|memo|comments?|response|\blists?\b|summary|witness", title)
 
 
-def parse_listing(items: list[dict]) -> tuple[list[tuple], list[tuple]]:
-    """One year's portal listing: (meeting rows, document rows) for ``pb_meetings`` and ``remote_documents``."""
+def parse_listing(items: list[dict], *, body: str = "Planning Board", key_prefix: str = "pb", source: str = SOURCE,
+                  doc_type: str = DocumentType.PLANNING_BOARD.value) -> tuple[list[tuple], list[tuple]]:
+    """One year's portal listing: (meeting rows, document rows) for ``pb_meetings`` and ``remote_documents``. The
+    other boards' calendars (``boc_boards``) are read the same way, under their own name, key and source."""
     meetings, docs = [], []
     for m in items:
         day = dt.date.fromisoformat(m["start_date_short"])
-        mid, title = str(m["id"]), (m.get("title") or "Planning Board Meeting").strip()
+        mid, title = str(m["id"]), (m.get("title") or f"{body} Meeting").strip()
         n = audio = 0
         for key, val in m.items():
             if not key.endswith("_links") or key in ("calendar_links", "add_to_calendar_links"):
@@ -112,11 +114,12 @@ def parse_listing(items: list[dict]) -> tuple[list[tuple], list[tuple]]:
                         audio += 1
                         continue
                     kind = KINDS.get(key, key.removesuffix("_links").replace("_", " "))
-                    docs.append((url, SOURCE, day.isoformat(), f"pb:{mid}", title, DocumentType.PLANNING_BOARD.value,
-                                 f"Planning Board {kind}: {name}", "skipped" if kind == "attachment" and drawing(name)
+                    docs.append((url, source, day.isoformat(), f"{key_prefix}:{mid}", title, doc_type,
+                                 f"{body} {kind}: {name}", "skipped" if kind == "attachment" and drawing(name)
                                  else "pending"))
                     n += 1
-        meetings.append((f"pb:{mid}", day.isoformat(), title, int(bool(re.search(r"(?i)cancel", title))), n, audio))
+        meetings.append((f"{key_prefix}:{mid}", day.isoformat(), title, int(bool(re.search(r"(?i)cancel", title))), n,
+                         audio))
     return meetings, docs
 
 

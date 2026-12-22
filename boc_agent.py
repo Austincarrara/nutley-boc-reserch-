@@ -125,6 +125,22 @@ _DISCLOSURE_WORDS = re.compile(r"\bdisclos|\bFDS\b|ethics\s+(?:law|form|filing)|
 _PLANNING_WORDS = re.compile(r"planning\s+board|\bclass\s+(?:i{1,3}|iv|[1-4])\b|\bmayor'?s\s+designee|site\s+plans?\b|"
                              r"\bsubdivisions?\b|\bvariances?\b|area\s+in\s+need|in\s+need\s+of\s+redevelopment|"
                              r"redevelopment\s+(?:investigation|study|area|plan)|master\s+plan|consisten\w+\s+with", re.I)
+# The Township's other boards (boc_boards.py): the zoning board, historic preservation, rent leveling, shade tree and
+# library boards' calendars and posted records, and the sentences in them naming the Board or one of its members.
+_BOARDS_WORDS = re.compile(r"zoning\s+board|board\s+of\s+adjustment|\bZBA\b|historic\s+preservation|\bHPC\b|"
+                           r"\blandmarks?\b|rent\s+level(?:l?ing)?|rent\s+control|shade\s+tree|library\s+(?:board|"
+                           r"trustees?)|other\s+boards?|\bboards\s+and\s+commissions\b", re.I)
+# The Township's Public Notices pages (boc_site.py): contract awards, change orders, Sunshine and bid notices.
+_NOTICE_WORDS = re.compile(r"public\s+notices?|notices?\s+of\s+(?:award|contract|adoption|pending)|contracts?\s+"
+                           r"(?:award\w*|extended)|award(?:ed)?\s+(?:of\s+)?contracts?|change\s+orders?|sunshine\s+"
+                           r"notice|legal\s+(?:ad|notice)|\bRF[PQ]s?\b|request\s+for\s+(?:proposals|qualifications)|"
+                           r"bid\s+(?:notice|tally|results?|advertisement)|affidavits?\s+of\s+publication|"
+                           r"meeting\s+schedule|annual\s+notice", re.I)
+# Service long before the online records: the Township website's roster and list of mayors since 1912.
+_ROSTER_WORDS = re.compile(r"since\s+19\d\d|19[1-9]\d|200[0-7]|\bformer\s+(?:mayor|commissioner)s?|\broster\b|"
+                           r"\bpast\s+(?:mayor|commissioner)s?|\bfirst\s+(?:mayor|commissioner|elected)|"
+                           r"how\s+long|\bwho\s+(?:has\s+)?(?:served|was\s+mayor)|\blist\s+of\s+(?:mayors|commissioners)",
+                           re.I)
 # Commissioner elections: the Essex County Clerk's results (boc_elections.py), an outside record.
 _ELECTION_WORDS = re.compile(r"\belect(?:ion|ions|ed)\b|re-?elect|\bcandidates?\b|\bballots?\b|\bran\s+(?:for|again)\b|"
                              r"\b(?:won|lost|win|lose)\b|\bvoters?\b|\bturnout\b|\bvote\s+(?:count|totals?|share)\b|"
@@ -292,6 +308,52 @@ def planning_sql(q: str, names: list[str], years: list[str]) -> list[tuple[str, 
     return out
 
 
+def roster_sql(names: list[str], years: list[str]) -> list[tuple[str, tuple]]:
+    """The Township website's roster of commissioners and list of mayors since 1912, years exactly as printed:
+    the named members' rows (matched by full name when stored), or everyone serving in the years asked."""
+    prov = ("'the Township website''s own published list (' || source_file || '), not a Board record; years as "
+            "printed' AS provenance")
+    cols = f"list, name, years, first_year, last_year, open_ended, member_key, source_file, {prov}"
+    if names:
+        return [(f"SELECT {cols} FROM township_roster WHERE member_key IN (%s) ORDER BY list, position"
+                 % ",".join("?" * len(names)), tuple(n.upper() for n in names))]
+    if years:
+        lo, hi = int(min(years)), int(max(years))
+        return [(f"SELECT {cols} FROM township_roster WHERE first_year <= ? AND (last_year >= ? OR open_ended = 1) "
+                 "ORDER BY list, first_year", (hi, lo))]
+    return [(f"SELECT {cols} FROM township_roster WHERE member_key IS NOT NULL ORDER BY list, position", ())]
+
+
+def notices_sql(q: str, years: list[str]) -> list[tuple[str, tuple]]:
+    """Files from the Township's Public Notices pages (contract awards, change orders, Sunshine notices, bid
+    notices, adopted-ordinance notices), listed by title; their text comes through document search."""
+    prov = "'a notice the Township posted on its Public Notices page' AS provenance"
+    yf = (" AND (" + " OR ".join(["title LIKE ?"] * len(years)) + ")") if years else ""
+    return [(f"SELECT title, source_file, page_count, {prov} FROM processed_files WHERE document_type = "
+             f"'public_notice'{yf} ORDER BY title LIMIT 120", tuple(f"%{y}%" for y in years))]
+
+
+def boards_sql(q: str, names: list[str], years: list[str]) -> list[tuple[str, tuple]]:
+    """The Township's other boards (zoning, historic preservation, rent leveling, shade tree, library): their meetings
+    by year, the sentences in their records that name the Board of Commissioners or one of its members by title
+    (the named members' only, when the question names some), and their posted files for the years asked."""
+    prov = ("'records of ' || board || ', not the Board of Commissioners (no member of the zoning board may hold an "
+            "elective office, N.J.S.A. 40:55D-69)' AS provenance")
+    yf = (" AND substr(meeting_date, 1, 4) IN (%s)" % ",".join("?" * len(years))) if years else ""
+    out = [("SELECT board, substr(meeting_date, 1, 4) AS year, COUNT(*) AS meetings_listed, SUM(cancelled) AS "
+            f"cancelled, SUM(doc_count) AS files_listed, {prov} FROM board_meetings WHERE 1 = 1{yf} GROUP BY 1, 2 "
+            "ORDER BY 1, 2", tuple(years))]
+    # the named members' mentions; with no member named, every mention of a member or of the Board itself
+    which = ("kind = 'member' AND member_key IN (%s)" % ",".join("?" * len(names))) if names else "1 = 1"
+    out.append((f"SELECT meeting_date, board, kind, member_key, title_used, quote, source_file, page_number, {prov} "
+                f"FROM board_mentions WHERE {which}{yf} ORDER BY meeting_date LIMIT 80",
+                tuple(n.upper() for n in names) + tuple(years)))
+    out.append(("SELECT meeting_date, title, source_file, page_count, 'a file the board posted (not a Board of "
+                "Commissioners record)' AS provenance FROM processed_files WHERE document_type = 'other_board'"
+                + yf + " ORDER BY meeting_date DESC LIMIT 60", tuple(years)))
+    return out
+
+
 def disclosure_sql(q: str, names: list[str], years: list[str]) -> list[tuple[str, tuple]]:
     """Financial Disclosure Statements (an outside record): what the named commissioners reported, section by
     section, and the positions they listed; with no commissioner named, who filed which years. Other filers appear
@@ -377,6 +439,14 @@ def meeting_sql(q: str) -> list[tuple[str, tuple]]:
                     "GROUP BY measure_id, action, vote ORDER BY measure_id", (d,)))
         out.append(("SELECT document_type, title, source_file, page_count FROM processed_files WHERE meeting_date = ? "
                     "ORDER BY document_type, source_file", (d,)))
+        # notices that name the date in words: a Sunshine notice that the meeting was moved or continued ('the April
+        # 7, 2026, 7:00 p.m. regular meeting ... has been continued to April 20, 2026 at 6:30 p.m.')
+        day = dt.date.fromisoformat(d)
+        words = f"{day:%B} {day.day}, {day.year}"
+        out.append(("SELECT f.document_type, f.title, p.source_file, p.page_number, substr(p.text, max(1, instr(p.text, "
+                    "?) - 250), 700) AS passage FROM pages p JOIN processed_files f USING (source_file) WHERE "
+                    "f.document_type IN ('public_notice', 'news') AND p.text LIKE ? AND f.title NOT LIKE '%Schedule%' "
+                    "ORDER BY f.document_type DESC, p.source_file LIMIT 12", (words, f"%{words}%")))
     return out
 
 
@@ -454,7 +524,9 @@ def heuristic_route(question: str) -> Route:
     if (_CAMPAIGN_WORDS.search(question) or _MONEY_WORDS.search(question) or _PO_IN_Q.search(question)
             or _AUDIT_WORDS.search(question) or _OFFICIAL_WORDS.search(question)
             or _LEVY_WORDS.search(question) or _DISCLOSURE_WORDS.search(question)
-            or _ELECTION_WORDS.search(question) or _PLANNING_WORDS.search(question)):
+            or _ELECTION_WORDS.search(question) or _PLANNING_WORDS.search(question)
+            or _BOARDS_WORDS.search(question) or _NOTICE_WORDS.search(question)
+            or _ROSTER_WORDS.search(question)):
         return Route.BOTH
     if _MEMBER_WORDS.search(question) or re.search(r"(?i)\b(?:resolution|res\.?|ordinance|ord\.?)\s*(?:no\.?|number|#)?\s*\d", question):
         return Route.BOTH
@@ -485,7 +557,8 @@ from about into many much there their have has any all vote voted votes board co
 nutley meeting meetings record records tell show give list mayor deputy resolution resolutions ordinance ordinances
 january february march april may june july august september october november december monday tuesday wednesday
 thursday friday saturday sunday essex county jersey state public affairs safety works revenue finance parks
-property department director clerk minutes agenda agendas contract contracts""".split())
+property department director clerk minutes agenda agendas contract contracts according website roster biography
+page pages notice notices list serving served carmen peter joanne mauro thomas joseph alphonse steven john""".split())
 
 
 _MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
@@ -585,6 +658,7 @@ def template_sql(question: str) -> list[tuple[str, tuple]]:
         out.append(("SELECT member_key, person, said_on, speaker, quote, source_file, page_number FROM member_history"
                     + (" WHERE member_key IN (%s)" % ",".join("?" * len(names)) if names else "")
                     + " ORDER BY member_key, said_on", tuple(n.upper() for n in names)))
+        out += roster_sql(names, years)
     for n in names if profile else []:
         # a member's whole voting record at a glance: how often each value, first and last vote, dissents
         out.append(("SELECT commissioner, vote, COUNT(*) AS n, MIN(meeting_date) AS first_date, "
@@ -623,6 +697,12 @@ def template_sql(question: str) -> list[tuple[str, tuple]]:
         out += election_sql(q, names, years)
     if _PLANNING_WORDS.search(q):
         out += planning_sql(q, names, years)
+    if _BOARDS_WORDS.search(q):
+        out += boards_sql(q, names, years)
+    if _NOTICE_WORDS.search(q):
+        out += notices_sql(q, years)
+    if not profile and _ROSTER_WORDS.search(q):
+        out += roster_sql(names, years)
     if names and re.search(r"abstain|abstention|recus|exception|bill\s*list|\bbills?\b|\bitems?\b", q, re.I):
         # 'Aye, with the exception of Item Number 25-00890, which I abstain on.' -- the AYE is in votes; the
         # abstention on part of the measure is kept word for word in vote_exceptions
@@ -1029,6 +1109,19 @@ Rules:
   are the Planning Board's own agendas, minutes, resolutions and hearing papers, dated by its meeting. The Mayor and
   one commissioner sit on that board, so its minutes show their attendance and votes there; say "at the Planning
   Board" and never count those votes as Board of Commissioners votes.
+- Other boards' records (document_type 'other_board'; the title names the board: Zoning Board of Adjustment,
+  Historic Preservation Commission, Rent Leveling Board, Shade Tree Commission) are those boards' own agendas, minutes
+  and resolutions. They are not the Board of Commissioners: name the board, and never present their decisions as
+  the Board of Commissioners'. Residents' property applications are not stored.
+- Township website pages (document_type 'township_page', source_file like 'undated_township_page_...html') are
+  what the Township publishes about itself: the roster of commissioners and the list of mayors since 1912 (also
+  in the township_roster table, years exactly as printed), each commissioner's biography, the form of government.
+  Call them the Township's website; a biography is the Township's own description of its official, not a Board
+  record, and where it differs from the minutes, give both.
+- Public notices (document_type 'public_notice', titles beginning with the page they were posted on, such as
+  '2022 Public Notices: ...') are files the Township posted: notices of contracts awarded and change orders,
+  bid notices and results, Sunshine notices of meetings, annual meeting schedules, notices of adopted
+  ordinances, affidavits of publication. They are undated here: take each date from the notice's own text.
 - Law excerpts (document_type 'law', source_file like 'N.J.S.A. 10:4-12' or 'N.J. Const. ...') are the
   official text as of the version stated in law_sources. Quote them exactly. You may set what a statute
   says beside what the records show, but never conclude that anyone broke the law: that is for a court

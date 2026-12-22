@@ -29,7 +29,28 @@ class DocumentType(str, Enum):
     # Planning Board meeting: the Mayor and one commissioner sit on that board, but its votes are not the Board of
     # Commissioners' and never enter the vote ledger
     PLANNING_BOARD = "planning_board"
+    # the Township's other boards' agendas, minutes and hearing papers (boc_boards.py): the Zoning Board of
+    # Adjustment, the Historic Preservation Commission, the Rent Leveling Board and the Shade Tree Commission. The
+    # file's title names the board. They are not the Board of Commissioners and never feed its counts or votes
+    OTHER_BOARD = "other_board"
+    # a page of the Township's own website (boc_site.py): the Board's roster and the mayors since 1912, each
+    # commissioner's biography, the form of government; the Township's own statements, stored as text, undated
+    TOWNSHIP_PAGE = "township_page"
+    # a file posted on the Township's Public Notices or Bids pages (boc_site.py): annual meeting schedules, notices
+    # of adopted ordinances, bid notices and results; dated only where the notice itself says so
+    PUBLIC_NOTICE = "public_notice"
     OTHER = "other"
+
+
+# Document types that are another public body's records, not the Board of Commissioners': kept out of the Board's
+# meeting list, closed-session list, statute-citation counts and vote ledger
+OTHER_BODY_TYPES: tuple[str, ...] = (DocumentType.PLANNING_BOARD.value, DocumentType.OTHER_BOARD.value)
+OTHER_BODY_SQL = "(" + ", ".join(f"'{t}'" for t in OTHER_BODY_TYPES) + ")"
+# Not the Board's own meeting records: the other bodies' records, and the Township website's pages and notices (a
+# notice of an award repeats the resolution it announces, so counting both would count one citation twice)
+NOT_BOARD_TYPES: tuple[str, ...] = OTHER_BODY_TYPES + (DocumentType.PUBLIC_NOTICE.value,
+                                                      DocumentType.TOWNSHIP_PAGE.value)
+NOT_BOARD_SQL = "(" + ", ".join(f"'{t}'" for t in NOT_BOARD_TYPES) + ")"
 
 
 class VoteValue(str, Enum):

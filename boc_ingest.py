@@ -829,8 +829,8 @@ def redate_certified_resolutions(conn: sqlite3.Connection) -> set[str]:
 # chunks). rederive(chunks=True) records its fingerprint; the weekly sync re-derives when the fingerprint differs,
 # so a parser fix also reaches the cached database. Text extraction itself (boc_pdf.py) needs the PDFs, which the
 # sync does not keep: re-reading them is a local --refresh-text run.
-DERIVE_SOURCES = ("boc_dedupe.py", "boc_ingest.py", "boc_law.py", "boc_members.py", "boc_models.py",
-                  "boc_ordinances.py", "boc_planning.py", "boc_rag.py", "boc_votes.py")
+DERIVE_SOURCES = ("boc_boards.py", "boc_dedupe.py", "boc_ingest.py", "boc_law.py", "boc_members.py", "boc_models.py",
+                  "boc_ordinances.py", "boc_planning.py", "boc_rag.py", "boc_site.py", "boc_votes.py")
 
 
 def derive_fingerprint() -> str:
@@ -906,6 +906,12 @@ def rederive(conn: sqlite3.Connection | None = None, chunks: bool = False) -> di
     # the Mayor's and commissioner's lines in the Planning Board's minutes (their own table, never the vote ledger)
     from boc_planning import build_member_records
     stats["planning_board_member_records"] = build_member_records(conn)
+    # sentences in the other boards' records naming the Board or one of its members (their own table)
+    from boc_boards import build_mentions
+    stats["other_board_mentions"] = build_mentions(conn)
+    # the Township website's roster of commissioners and list of mayors since 1912 (their own table)
+    from boc_site import rebuild_roster
+    stats["township_roster"] = rebuild_roster(conn)
     if chunks:   # everything derivable from page text is now current with the code
         stored_fingerprint(conn)
         conn.execute("INSERT OR REPLACE INTO kb_meta (key, value) VALUES ('derive_fingerprint', ?)",

@@ -162,6 +162,31 @@ CASES: tuple[Case, ...] = (
                  "Mayor Kelly - excused")),
          expect=(r"(?i)scarpelli", r"(?i)kelly", r"(?i)excused", r"(?i)planning board", r"777"),
          tags=("planning_board", "votes")),
+    Case("hpc-un-monument-2021-12-16",
+         "What did the Historic Preservation Commission's minutes of December 16, 2021 say Mayor Tucci decided about "
+         "landmarking the UN Monument?",
+         "The Historic Preservation Commission's minutes record: \"Mayor Tucci has given the green light to landmark "
+         "the UN Monument, but not the garden\" (p.2). It is that board's record, not a Board of Commissioners "
+         "vote.",
+         (Source("2021-12-16_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_12-16-21_1d5246.pdf",
+                 2, "Mayor Tucci has given the green light to landmark the UN Monument, but not the garden"),),
+         expect=(r"(?i)tucci", r"(?i)green light", r"(?i)un monument", r"(?i)garden", r"(?i)historic preservation"),
+         tags=("other_boards",)),
+    Case("roster-evans-2003",
+         "According to the Township website's roster of commissioners, when did Thomas J. Evans start serving?",
+         "The Township website's roster of commissioners since 1912 prints Thomas J. Evans's years as \"2003-\". It "
+         "is the Township's own published list, not a Board record; the online Board record starts in 2008.",
+         (Source("undated_township_page_board-of-commissioners-1912-to-present.html", 1, "Thomas J. Evans | 2003-"),),
+         expect=(r"(?i)evans", r"2003", r"(?i)township website"),
+         tags=("township_site",)),
+    Case("continued-meeting-2026-04-07",
+         "To what date and time was the Board of Commissioners' April 7, 2026 meeting continued?",
+         "To April 20, 2026 at 6:30 p.m. The Township's public notice says the April 7, 2026 regular meeting \"has been "
+         "continued to April 20, 2026 at 6:30 p.m.\" (p.1).",
+         (Source("undated_public_notice_Public_Notices_Continuation_of_April_7_2026_Board_of_Commissioners_Meeting_"
+                 "april_3de570.pdf", 1, "has been continued to April 20, 2026 at 6:30 p.m."),),
+         expect=(r"April 20, 2026", r"6:30", r"(?i)continued"),
+         tags=("township_site", "meetings")),
     Case("audit-2025-recommendations", "What did the auditor recommend in the Township's 2025 audit?",
          "Two recommendations (2025 audit, Summary of Recommendations, p.165): review older appropriated grant "
          "reserves and pursue the DOT receivables and DEP grants and loans; and that management continue to monitor "

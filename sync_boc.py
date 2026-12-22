@@ -207,6 +207,25 @@ def sync(full: bool = False, refresh_days: int = 120, workers: int = 3, evaluate
             report["planning_board"] = {"error": str(e)[:300]}
     else:
         report["planning_board"] = "skipped (offline discovery)"
+    if discover is None:                                  # the other boards' records (boc_boards.py), live runs only
+        try:
+            from boc_boards import sync as sync_boards
+            this_year = dt.date.today().year
+            report["other_boards"] = sync_boards(conn, [this_year - 1, this_year])
+        except Exception as e:  # a board's calendar being down must not stop the sync
+            log.warning("other boards refresh failed: %s", e)
+            report["other_boards"] = {"error": str(e)[:300]}
+    else:
+        report["other_boards"] = "skipped (offline discovery)"
+    if discover is None:                                  # the Township website's pages and notices (boc_site.py)
+        try:
+            from boc_site import sync as sync_site
+            report["township_site"] = sync_site(conn)
+        except Exception as e:  # the website being down must not stop the sync
+            log.warning("township site refresh failed: %s", e)
+            report["township_site"] = {"error": str(e)[:300]}
+    else:
+        report["township_site"] = "skipped (offline discovery)"
     from boc_members import sync_member_tables
     report["member_rows"] = sync_member_tables(conn)      # membership/office timelines (code-defined, quoted)
     from boc_finance import rebuild as rebuild_audits

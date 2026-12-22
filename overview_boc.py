@@ -21,7 +21,8 @@ from pathlib import Path
 
 from boc_db import readonly_conn
 from eval_boc import CASES
-from report_boc import _seated_by_person, meeting_rows
+from report_boc import (_BIO_ORGS, _BIO_PERSON, _org_measures, _seated_by_person, board_schedules, meeting_rows,
+                        meeting_notices, term_window)
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "reports" / "overview.html"
@@ -185,6 +186,51 @@ def page(today: str, tests: str, evals: str) -> str:
                        "MAX(CASE WHEN designee_also_voted THEN meeting_date END) "
                        "FROM pb_member_records WHERE kind = 'vote'").fetchone() \
         if conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'pb_member_records'").fetchone() else None
+    has_ob = conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'board_mentions'").fetchone()
+    ob = conn.execute("SELECT COUNT(*), MIN(meeting_date), MAX(meeting_date) FROM processed_files WHERE "
+                      "document_type = 'other_board'").fetchone() if has_ob else None
+    obm = conn.execute("SELECT board, COUNT(*) FROM board_mentions GROUP BY 1 ORDER BY 2 DESC").fetchall() \
+        if has_ob else []
+    zb_min = conn.execute("SELECT COUNT(*) FROM processed_files WHERE document_type = 'other_board' AND title LIKE "
+                          "'Zoning Board of Adjustment minutes:%'").fetchone()[0] if has_ob else 0
+    # the Township website: its roster since 1912, the biographies and the public notices
+    site = conn.execute("SELECT COUNT(*) FROM processed_files WHERE document_type = 'public_notice'").fetchone()[0]
+    has_roster = conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'township_roster'").fetchone()
+    roster_n = conn.execute("SELECT COUNT(*), SUM(member_key IS NOT NULL) FROM township_roster WHERE list = "
+                            "'commissioners'").fetchone() if has_roster else (0, 0)
+    nwe = None
+    for key, src, org, _bio, likes, payee, name_rx in _BIO_ORGS:
+        if key == "TUCCI" and org.startswith("Northwest Essex") and conn.execute(
+                "SELECT 1 FROM processed_files WHERE source_file = ?", (src,)).fetchone():
+            start, end = term_window(key, _BIO_PERSON[key])
+            got = [m for m in _org_measures(conn, likes, name_rx)
+                   if (not start or m[0] >= start) and (not end or m[0] < end)]
+            tally: dict[str, int] = defaultdict(int)
+            for md, mid, *_ in got:
+                v = conn.execute("SELECT vote FROM votes WHERE measure_id = ? AND meeting_date = ? AND commissioner "
+                                 "= ? ORDER BY vote_basis = 'certified_grid' DESC", (mid, md, key)).fetchone()
+                tally[v[0] if v else "none"] += 1
+            pay = conn.execute("SELECT COUNT(*), SUM(amount), MIN(meeting_date), MAX(meeting_date) FROM payments "
+                               "WHERE vendor LIKE ?", (payee,)).fetchone()
+            nwe = (len(got), tally, pay, min(m[0] for m in got)[:4] if got else "", max(m[0] for m in got)[:4]
+                   if got else "")
+    today = dt.date.today().isoformat()
+    cal = {m["date"]: m for m in meeting_rows(conn, today)}
+    notices = meeting_notices(conn)
+    moved, bare_extra, sched_years = [], [], []
+    for sc in board_schedules(conn):
+        past = [d for d in sc["dates"] if d <= today]
+        if past:
+            sched_years.append(sc["year"])
+        for d in past:
+            if d not in cal:
+                near = [c for c in sorted(cal) if abs((dt.date.fromisoformat(c) - dt.date.fromisoformat(d)).days) <= 3
+                        and c not in sc["dates"] and not cal[c]["cancelled"]]
+                moved.extend((d, c, bool(notices.get(c))) for c in near)
+        for d in sorted(cal):
+            if d.startswith(sc["year"]) and d <= today and d not in sc["dates"] and not cal[d]["cancelled"] \
+                    and not cal[d]["docs"]:
+                bare_extra.append(d)
     tiles = [
         (_num(s["meetings"]), "meeting dates listed", f"{_num(s['held'])} held · {_num(s['with_minutes'])} with minutes"),
         (_num(s["docs"]), "documents", f"{_num(s['pages'])} pages · {_num(s['files'] - s['docs'])} re-posted copies"),
@@ -195,6 +241,8 @@ def page(today: str, tests: str, evals: str) -> str:
         (_num(finance_docs[0]), "budgets, audits, statements", f"{_num(finance_docs[1] or 0)} pages, 2008–2026"),
         (_num(s["statutes"]), "NJ statute sections", "verbatim, with history"),
         (_num(pb[0] or 0), "Planning Board files", f"{_num(pb[1] or 0)} sets of minutes, 2016–2026"),
+        (_num(ob[0] if ob else 0), "other boards' files", "zoning, historic preservation, rent leveling, shade tree"),
+        (_num(site), "public notices", "ordinances, contracts, meeting notices"),
         (f"{s['unanimous'] / s['roll_calls']:.1%}", "roll calls unanimous", f"{s['nays']} with a NAY · {s['abstains']} with an abstention"),
     ]
     findings = [
@@ -233,6 +281,29 @@ def page(today: str, tests: str, evals: str) -> str:
          + (f" On {pbv[3]} votes ({pbv[8][:4]}–{pbv[9][:4]}) the minutes list both the Mayor and the member named as "
             "the Mayor's designee as voting; the law describes that seat as \"the mayor or the mayor's designee in the "
             "absence of the mayor\"" if pbv[3] else "") + " (section 6.15).") if pbv and pbv[0] else "",
+        (f"<b>The Township's other boards.</b> The zoning, historic preservation, rent leveling and shade tree "
+         f"boards' records ({_num(ob[0])} files, {ob[1][:4]}–{ob[2][:4]}) name the Board or one of its members by "
+         f"title {sum(n for _, n in obm)} times: " + ", ".join(f"{E(b)} {n}" for b, n in obm) +
+         (f". The zoning board's {zb_min} minutes files name neither" if zb_min and "Zoning Board of Adjustment"
+          not in dict(obm) else "") + " (section 6.16).") if ob and ob[0] and obm else "",
+        (f"<b>The Township website's roster of commissioners since 1912</b> ({roster_n[0]} names) agrees with the "
+         f"record for all {roster_n[1]} members in it, except that it dates Tucci's 2012 term as Mayor from "
+         "February where the record has January 31. A biography there says Peter C. Scarpelli \"had over 39 years "
+         "of service\"; the roster prints 1983-2008, and the 2008 minutes say \"almost 25 years\" (sections 3.2 "
+         "and 8.8).") if roster_n and roster_n[0] else "",
+        (f"<b>Northwest Essex Community Healthcare Network.</b> Tucci's website biography says he \"previously "
+         f"served as the CEO\" of it. Of the {nwe[0]} Board measures naming it during his time on the Board "
+         f"({nwe[3]}–{nwe[4]}), he abstained on {nwe[1].get('ABSTAIN', 0)}, voted aye on {nwe[1].get('AYE', 0)} and "
+         f"was absent for {nwe[1].get('ABSENT', 0)}; {nwe[1].get('none', 0)} have no vote online. The Township paid "
+         f"it ${nwe[2][1] or 0:,.2f} on {nwe[2][0]} bill-list lines ({(nwe[2][2] or '')[:4]}–"
+         f"{(nwe[2][3] or '')[:4]}). The minutes give no reason for the abstentions beyond \"I abstain.\" "
+         "(section 6.17).") if nwe and nwe[0] else "",
+        (f"<b>The Board's published meeting schedules</b> ({', '.join(sched_years)}): every date listed was held or "
+         "cancelled, except "
+         + "; ".join(f"{d}, held on {c} instead" + ("" if n else " (no notice of the change among the files "
+                                                          "collected)") for d, c, n in moved)
+         + (f". Continued or special sittings with nothing posted: {', '.join(bare_extra)}" if bare_extra else "")
+         + " (section 9.1).") if sched_years else "",
         "<b>Campaign money (outside record).</b> " + "; ".join(f"{k.title()} ${a:,.2f} ({n} gifts)" for k, n, a in gifts)
         + f". {twp[0]} gifts (${twp[1] or 0:,.2f}) came from people who gave the Township as their employer.",
     ]

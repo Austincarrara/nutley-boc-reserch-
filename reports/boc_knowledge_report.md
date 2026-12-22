@@ -1,6 +1,6 @@
 # Nutley Board of Commissioners: knowledge report
 
-Built 2026-12-21T18:43 from `data/boc.sqlite3`. Every figure is a count from the database; every row names its file and page; every quotation is verbatim. Where the record is silent the report says so. Full lists are in the CSV files beside this report.
+Built 2026-12-22T03:26 from `data/boc.sqlite3`. Every figure is a count from the database; every row names its file and page; every quotation is verbatim. Where the record is silent the report says so. Full lists are in the CSV files beside this report.
 
 Contents: 1 What the database holds · 2 The commissioners · 3 Mayors and directors · 4 How the Board votes · 5 Ordinances · 6 Money, contracts and interests · 7 Changes after 2026-11-05 · 8 Inconsistencies in the Township's documents · 9 Records not online (OPRA) · 10 NJ law (verbatim) · 11 Asking the agent
 
@@ -15,14 +15,17 @@ Contents: 1 What the database holds · 2 The commissioners · 3 Mayors and direc
 | minutes | 457 | 29314 | 81 | 2008-01-02 | 2026-10-20 | 0 |
 | news | 576 | 576 | 0 |  |  | 0 |
 | ordinance | 527 | 1732 | 23 | 2016-01-05 | 2026-12-01 | 43 |
+| other_board | 406 | 1293 | 385 | 2016-01-25 | 2026-12-14 | 1 |
 | outside_record | 7 | 1257 | 0 |  |  | 0 |
 | planning_board | 434 | 2140 | 906 | 2016-01-06 | 2026-12-16 | 1 |
 | proclamation | 69 | 100 | 5 | 2016-01-19 | 2026-12-01 | 4 |
+| public_notice | 407 | 576 | 52 |  |  | 0 |
 | report | 371 | 2383 | 1284 | 2018-02-06 | 2026-12-01 | 2 |
 | resolution | 273 | 5070 | 2352 | 2016-01-05 | 2026-11-05 | 16 |
+| township_page | 17 | 17 | 0 |  |  | 0 |
 
 
-Meeting dates listed by the Township (portal and archive): **518**; cancelled: **16**; held up to 2026-12-21: **501**; held with minutes online: **443**; held with no minutes online: **58** (section 9).
+Meeting dates listed by the Township (portal and archive): **518**; cancelled: **16**; held up to 2026-12-22: **501**; held with minutes online: **443**; held with no minutes online: **58** (section 9).
 
 | Year | Listed | Cancelled | Held | Minutes online | Agenda online | Votes recorded | Audio/video link | Upcoming |
 |---|---|---|---|---|---|---|---|---|
@@ -866,6 +869,107 @@ The Township's appointed officers in the same schedules (clerk, chief financial 
 | 2025 | Stephanie Santana | Chief Financial Officer | `undated_financial_2025_Audit_14b4b2.pdf` p.87 |
 | 2025 | Alan Genitempo | Magistrate | `undated_financial_2025_Audit_14b4b2.pdf` p.87 |
 | 2025 | Jonathan Bruno | Township Attorney | `undated_financial_2025_Audit_14b4b2.pdf` p.87 |
+
+### 3.2 The Township website's roster since 1912 and its list of mayors
+
+The Township's website publishes a roster of the Board of Commissioners and a list of the Township's mayors, each "1912 to Present" (`undated_township_page_board-of-commissioners-1912-to-present.html` p.1, `undated_township_page_township-of-nutley-mayors.html` p.1). They are the Township's own lists, not Board records. Their years are copied as printed, including periods printed with no end year ("2000-"). The roster prints years for 15 of its 47 names. A member is matched by full name only. The roster also lists earlier commissioners who share a member's surname (Carl A. Orechio, 1956-1968; Frank A. Cocchiola, 1972-2000; John V. Kelly, 1988-1996; George A. Rogers, no years printed). The lists do not say whether any of them are related, and this report does not either.
+
+| Member | Roster (as printed) | Mayor (as printed) | The online record | Set side by side |
+|---|---|---|---|---|
+| Carmen A. Orechio | 1968-2008 | 1992 - 1996; 1980 - 1984; 1972 - 1976 | before the online records (2008) to 2008-05-20 | agrees |
+| Joanne Cocchiola | 2000-January 2012 | 2004 - January 2012 | before the online records (2008) to 2012-01-31; Mayor 2008-01-02 to 2008-05-20; 2008-05-20 to 2012-01-31 | agrees |
+| Mauro G. Tucci | 2000- | 2020 - May 2022; February - May 2012 | before the online records (2008) to present; Mayor 2012-01-31 to 2012-05-15; 2020-05-19 to 2022-05-17 | agrees |
+| Thomas J. Evans | 2003- |  | before the online records (2008) to present | agrees |
+| Peter C. Scarpelli | 1983-2008 | 2000 - 2004 | before the online records (2008) to 2008-05-20 | agrees |
+| Joseph P. Scarpelli | 2008- | May 2022 - 2024; 2016 - 2020 | 2008-05-20 to present; Mayor 2016-05-17 to 2020-05-19; 2022-05-17 to 2024-05-21 | agrees |
+| Alphonse Petracco | 2008- | 2012 - 2016 | 2008-05-20 to present; Mayor 2012-05-15 to 2016-05-17 | agrees |
+| Steven L. Rogers | 2012-2020 |  | 2012-05-15 to 2020-05-19 | agrees |
+| John V. Kelly, III | 2020- | 2024 - | 2020-05-19 to present; Mayor 2024-05-21 to present | agrees |
+
+
+- The website prints Mauro G. Tucci's period as Mayor as "February - May 2012"; the record dates it from 2012-01-31 (`2012-01-17_minutes_Minutes_5f3800.pdf` p.13).
+
+The roster's years start before the online record for these members: Carmen A. Orechio "1968-2008"; Peter C. Scarpelli "1983-2008"; Joanne Cocchiola "2000-January 2012"; Mauro G. Tucci "2000-"; Thomas J. Evans "2003-". The record itself starts in 2008, so those first years cannot be checked against it.
+
+
+The whole roster, row by row as printed (names only where the page prints no years):
+
+| Name | Years served (as printed) |
+|---|---|
+| Abram Blum |  |
+| Carl A. Orechio | 1956-1968 |
+| Henry T. Lefferts |  |
+| Henry L. Gundersdorff |  |
+| Arthur R. Carr |  |
+| William L. Callanan |  |
+| Emil Diebitsch |  |
+| Carmen A. Orechio | 1968-2008 |
+| Ambrose S. Wildey |  |
+| Henry G. Ludwig |  |
+| Ernest P. Cook |  |
+| Frank A. Cocchiola | 1972-2000 |
+| Albert E. Howe |  |
+| Jerry J. Amiano |  |
+| Rudolph G. Schaaf |  |
+| Ernest R. Piro |  |
+| Francis T. Stager |  |
+| Peter C. Scarpelli | 1983-2008 |
+| Harry O'Coughlan |  |
+| John V. Kelly | 1988-1996 |
+| G.R.B. Symonds |  |
+| Walter A. Smith | 1988-1996 |
+| Raleigh S. Rife |  |
+| Garry J. Furnari | 1996-2003 |
+| Charles A. Sherwood |  |
+| Sam P. Battaglia | 1996-2000 |
+| Walter F. Reinheimer |  |
+| Joanne Cocchiola | 2000-January 2012 |
+| Frederick H. Young |  |
+| Mauro G. Tucci | 2000- |
+| A. Theodore DeMuro |  |
+| Thomas J. Evans | 2003- |
+| George A. Rogers |  |
+| Joseph P. Scarpelli | 2008- |
+| Edgar H. Bostock |  |
+| Alphonse Petracco | 2008- |
+| Joseph Blum |  |
+| Steven L. Rogers | 2012-2020 |
+| Chester A. Shannon |  |
+| John V. Kelly, III | 2020- |
+| Ralph B. Olsen |  |
+| William J. Jernick |  |
+| Charles Young |  |
+| John H. Lucy |  |
+| Harry W. Chenoweth |  |
+| Robert B Anderson |  |
+| Edgar W. Wright |  |
+
+
+The list of mayors, as printed:
+
+| Name | Years as Mayor (as printed) |
+|---|---|
+| John V. Kelly, III | 2024 - |
+| Dr. Joseph P. Scarpelli | May 2022 - 2024; 2016 - 2020 |
+| Mauro G. Tucci | 2020 - May 2022; February - May 2012 |
+| Alphonse Petracco | 2012 - 2016 |
+| Joanne Cocchiola | 2004 - January 2012 |
+| Peter C. Scarpelli | 2000 - 2004 |
+| Gary J. Furnari | 1996 - 2000 |
+| Carmen A. Orechio | 1992 - 1996; 1980 - 1984; 1972 - 1976 |
+| John V. Kelly | 1988 - 1992 |
+| Harry W. Chenoweth | 1984 - 1988; 1976 - 1980; 1968 - 1972; 1964 - 1968; 1960 - 1964; 1956 - 1960; 1952 - 1956 |
+| William J. Jernick | 1948 - 1952; 1944 - 1948 |
+| Charles A. Sherwood | 1940 - 1944 |
+| Frederick H. Young | 1936 - 1940 |
+| William F. Reinheimer | 1932 - 1936 |
+| Ernest P. Cook | 1928 - 1932; 1920 - 1924 |
+| Francis T. Stager | 1924 - 1928 |
+| Emil Diebitsch | 1916 - 1920 |
+| Abram Blum | 1912 - 1916 |
+
+
+Both lists are in `reports/township_roster.csv`.
 
 
 ## 4. How the Board votes
@@ -2032,6 +2136,129 @@ The Planning Board's recorded votes on redevelopment matters (investigations, ne
 Every line above is in `reports/planning_board_member_records.csv` (names other than the Mayor's and commissioners' removed).
 
 
+### 6.16 The Township's other boards
+
+The law keeps elected officials off the zoning board, has the Mayor appoint the historic preservation and shade tree commissions, and makes the Mayor a member of the library board:
+
+- N.J.S.A. 40:55D-69 (zoning board of adjustment; UPDATED THROUGH P.L.2026, c.90, and J.R.2): "No member may hold any elective office or position under the municipality."
+- N.J.S.A. 40:55D-107 (historic preservation commission; UPDATED THROUGH P.L.2026, c.90, and J.R.2): "The mayor or, if so specified by ordinance, the chairman of the planning board shall appoint all members of the commission"
+- N.J.S.A. 40:64-1 (shade tree commission; UPDATED THROUGH P.L.2026, c.90, and J.R.2): "The members and alternate members shall be appointed by the mayor or other chief executive officer of the municipality"
+- N.J.S.A. 40:54-9 (library board of trustees (the Mayor is a member); UPDATED THROUGH P.L.2026, c.90, and J.R.2): "one of whom shall be the mayor or other chief executive officer of the municipality"
+
+What the Township's meetings portal lists for each board, and what is stored (each file once; residents' and businesses' property applications are listed but not fetched: they are private papers and say nothing of the Board):
+
+| Board | Years listed | Meetings | Cancelled | Files listed | Files stored | Pages | Applications not fetched |
+|---|---|---|---|---|---|---|---|
+| Zoning Board of Adjustment | 2016-2026 | 139 | 1 | 645 | 264 | 1,065 (372 OCR) | 379 |
+| Historic Preservation Commission | 2021-2026 | 72 | 10 | 95 | 88 | 191 (10 OCR) | 7 |
+| Rent Leveling Board | 2021-2026 | 57 | 2 | 50 | 50 | 54 (0 OCR) | 0 |
+| Library Board of Trustees | 2021-2026 | 45 | 0 | 0 | 0 | 0 (0 OCR) | 0 |
+| Shade Tree Commission | 2021-2026 | 32 | 0 | 5 | 5 | 6 (3 OCR) | 0 |
+
+
+The Library Board of Trustees' 45 listed meetings carry no files on the portal, so the Mayor's seat there (N.J.S.A. 40:54-9) cannot be read from the Township's records.
+
+
+**Where the Board and its members appear in these records.** 42 sentences name the Board of Commissioners, or a commissioner or the Mayor by title (Historic Preservation Commission: 38, Shade Tree Commission: 2, Rent Leveling Board: 2). A surname without a title is not counted, because these boards' members and the residents before them share some of the members' surnames. The Zoning Board of Adjustment's 119 minutes files (727 pages) name neither the Board nor any of its members. Other people named in these sentences are shown as [name].
+
+| Date | Board | Named (title as printed) | What the record says | Source |
+|---|---|---|---|---|
+| 2021-01-12 | Shade Tree Commission | Tucci (Mayor) | ' -- Old Business: [name] highlighted the December Monthly Shade Tree Reports. _ [name] went over key points in the letter he had written to Mayor Tucci. . | `2021-01-12_other_board_Shade_Tree_Commission_minutes_STC_Minutes_-_1-12-21_89e8a8.pdf` p.1 |
+| 2021-01-21 | Historic Preservation Commission | Tucci (Mayor) | For the four (4) abovementioned properties, once all the applications are complete, [name] will coordinate signing by Mayor Tucci. | `2021-01-21_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_1-21-21_bb9039.pdf` p.3 |
+| 2021-02-18 | Historic Preservation Commission | Tucci (Mayor) | For items (b) through (e), applications will be presented to Mayor Tucci for signatures during the week of February 22, 2021. | `2021-02-18_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_2-18-21_631285.pdf` p.2 |
+| 2021-02-18 | Historic Preservation Commission | Tucci (Mayor); Kelly (Commissioner) | It was brought to the attention of the Committee that planning for some sort of QR-code based historical marker system is being developed by Mayor Tucci and Commissioner Kelly. | `2021-02-18_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_2-18-21_631285.pdf` p.2 |
+| 2021-03-18 | Historic Preservation Commission | Kelly (Commissioner) | [name] reports that Commissioner Kelly responded regarding the proposed landmark project as reported by a member of the public. | `2021-03-18_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_3-18-21_19b951.pdf` p.1 |
+| 2021-03-18 | Historic Preservation Commission | Tucci (Mayor) | [name] reports that Mayor Tucci was provided notice of this meeting per ordinance in his capacity of properties' owner, informing him of the committee's review of the applications. | `2021-03-18_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_3-18-21_19b951.pdf` p.2 |
+| 2021-06-17 | Historic Preservation Commission | Evans (Commissioner) | Budget - [name] will prepare and present a budget to Comm. Evans | `2021-06-17_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_6-17-21_040b3b.pdf` p.2 |
+| 2021-09-16 | Historic Preservation Commission | Evans (Commissioner) | Communications and bills Commissioner Evans stated that due to Hurricane Ida, our budget request cannot be considered until November. | `2021-09-16_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_9-16-21_9a351a.pdf` p.1 |
+| 2021-10-21 | Historic Preservation Commission | Scarpelli (Commissioner) | There is concern from residents that the Township will build a sidewalk per a letter to residents from Commissioner Scarpelli dated August 3, 2021. | `2021-10-21_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_10-21-21_90d0f7.pdf` p.2 |
+| 2021-11-18 | Historic Preservation Commission | Scarpelli (Commissioner) | [name] is still working on the letter to Commissioner Scarpelli. | `2021-11-18_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_11-18-21_58622c.pdf` p.2 |
+| 2021-11-18 | Historic Preservation Commission | Tucci (Mayor) | [name] is waiting on a response from Mayor Tucci and Superintendent Glazer regarding the school murals and the UN monument in Kingsland Park. | `2021-11-18_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_11-18-21_58622c.pdf` p.2 |
+| 2021-12-16 | Historic Preservation Commission | Scarpelli (Commissioner) | [name] spoke to Comm. Scarpelli about the roadwork. | `2021-12-16_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_12-16-21_1d5246.pdf` p.2 |
+| 2021-12-16 | Historic Preservation Commission | Scarpelli (Commissioner) | Comm. Scarpelli is fine with any suggestions. | `2021-12-16_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_12-16-21_1d5246.pdf` p.2 |
+| 2021-12-16 | Historic Preservation Commission | Tucci (Mayor) | Mayor Tucci has given the green light to landmark the UN Monument, but not the garden. | `2021-12-16_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_12-16-21_1d5246.pdf` p.2 |
+| 2022-01-20 | Historic Preservation Commission | Scarpelli (Commissioner) | [name] communicated with Commissioner Scarpelli about our goals i.e. markers, the Township website, a budget, etc. | `2022-01-20_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_1-20-22_87f84e.pdf` p.1 |
+| 2022-02-17 | Historic Preservation Commission | Tucci (Mayor) | [name] will send to Mayor Tucci for approval, the Committee was satisfied as to its completeness. | `2022-02-17_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_2-17-22_e587e1.pdf` p.2 |
+| 2022-04-21 | Historic Preservation Commission | Tucci (Mayor) | UN Garden (Kingsland Park) - [name] - application is submitted and signed by Mayor Tucci. | `2022-04-21_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_4-21-22_c226ab.pdf` p.1 |
+| 2022-12-15 | Historic Preservation Commission | the Board (Board of Commissioners) | It was suggested that we approach the Board of Commissioners for a budget again in the near future. | `2022-12-15_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_12-15-22_de6eab.pdf` p.2 |
+| 2023-04-20 | Historic Preservation Commission | the Board (Board of Commissioners) | The hope is that the critical issues can be brought to the Board of Commissioners' attention. | `2023-04-20_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_4-20-23_f1b05e.pdf` p.2 |
+| 2023-06-15 | Historic Preservation Commission | Tucci (Commissioner) | NHPC web pages - [name] to reach out to Commissioner Tucci about adding web pages for the NHPC. | `2023-06-15_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_6-15-23_2e141b.pdf` p.2 |
+| 2023-07-20 | Historic Preservation Commission | Tucci (Commissioner) | NHPC Page on Township Site - Comm. Tucci agreed with adding additional content during a discussion after the aforementioned July 5 Planning Board Meeting. | `2023-07-20_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_7-20-23_359be6.pdf` p.2 |
+| 2024-02-15 | Historic Preservation Commission | Tucci (Commissioner) | [name] will approach Commissioner Tucci regarding a marker for Town Hall | `2024-02-15_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_2-15-24_c2a530.pdf` p.2 |
+| 2024-08-15 | Historic Preservation Commission | Kelly (Mayor) | …[name] was re-appointed by Mayor Kelly and sworn in on the day of this meeting, August 15, 2024. | `2024-08-15_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_8-15-24_3f5e33.pdf` p.1 |
+| 2024-08-15 | Historic Preservation Commission | Kelly (Mayor) | Communications and bills [name] sent the recommended revisions to the Ordinance from NJHT to Mayor Kelly. | `2024-08-15_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_8-15-24_3f5e33.pdf` p.1 |
+| 2024-09-19 | Historic Preservation Commission | Tucci (Commissioner) | [name] also advised that he emailed Commissioner Tucci inquiring about an historical marker for Town Hall. | `2024-09-19_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_9-19-24_ef51df.pdf` p.1 |
+| 2024-11-21 | Historic Preservation Commission | Tucci (Commissioner) | [name] has been in contact with Commissioner Tucci about installing a historic marker at Town Hall. | `2024-11-21_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_11-21-24_0ae307.pdf` p.1 |
+| 2025-01-16 | Historic Preservation Commission | the Board (Commissioners) | [name] suggested we write a letter to the Commissioners. | `2025-01-16_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_1-16-25_da54e6.pdf` p.2 |
+| 2025-01-16 | Historic Preservation Commission | Kelly (Mayor) | [name] contacted Mayor Kelly and Township Attorney Bruno w/ ordinance suggestions that were given by NJSHPO, and invited them to a future meeting. | `2025-01-16_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_1-16-25_da54e6.pdf` p.2 |
+| 2025-01-16 | Historic Preservation Commission | Tucci (Commissioner) | [name] had not heard from Commissioner Tucci about the content of the sign. | `2025-01-16_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_1-16-25_da54e6.pdf` p.2 |
+| 2025-02-20 | Historic Preservation Commission | the Board (Commissioners) | Commissioners have accepted the verbiage, design, and configuration (one- sided, 16" x 24", mounted on the building). | `2025-02-20_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_2-20-25_748b8b.pdf` p.1 |
+| 2025-03-13 | Rent Leveling Board | the Board (Commissioners) | [name] reported that the Commissioners are looking to amend the sewage code but did not know any of the details. | `2025-03-13_other_board_Rent_Leveling_Board_minutes_RLB_Minutes_-_3-13-25_960eca.pdf` p.1 |
+| 2025-03-20 | Historic Preservation Commission | Tucci (Commissioner) | [name] is waiting for a response from Commissioner Tucci regarding placement of the marker. | `2025-03-20_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_3-20-25_9bc701.pdf` p.1 |
+| 2025-04-10 | Rent Leveling Board | the Board (Commissioners) | The Board deferred discussion on the matter of sewage use being billed to the landlord at the commercial rate until after the Commissioners pass an Ordinance modifying the current billing process | `2025-04-10_other_board_Rent_Leveling_Board_minutes_RLB_Minutes_-_4-10-25_0a477e.pdf` p.2 |
+| 2025-05-15 | Historic Preservation Commission | Petracco (Commissioners); Tucci (Commissioners) | [name] sent an email to Commissioners Petracco and Tucci to set up an in-person meeting to further discuss the driveway issue. | `2025-05-15_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_5-15-25_b67d02.pdf` p.2 |
+| 2025-08-21 | Historic Preservation Commission | Kelly (Mayor); Tucci (Commissioner) | Approved by Mayor Kelly and Commissioner Tucci | `2025-08-21_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_8-21-25_f39bcd.pdf` p.1 |
+| 2026-01-15 | Historic Preservation Commission | Tucci (Commissioner) | [name] will speak with Commissioner Tucci about getting an architectural evaluation | `2026-01-15_other_board_Historic_Preservation_Commission_minutes_HPC_Meeting_Minutes_-_1-15-26_8b56a5.pdf` p.2 |
+| 2026-02-19 | Historic Preservation Commission | Tucci (Commissioner) | [name] met with [name] and Commissioner Tucci on Friday 2/15. | `2026-02-19_other_board_Historic_Preservation_Commission_minutes_HPC_Meeting_Minutes_-_2-19-26_6c1dfb.pdf` p.1 |
+| 2026-04-28 | Shade Tree Commission | Tucci (Commissioner) | Township of Nutley Commissioner Mauro G. Tucci Department of Parks and Recreation 44 Park Avenue Nutley, NJ 07110 Shade Tree Committee Meeting Tuesday, June 9th, 2026 AGENDA Monthly Shade Tree Reports: | `2026-04-28_other_board_Shade_Tree_Commission_agenda_Shade_Tree_Agenda_-_6-9-26_3c4873.pdf` p.1 |
+| 2026-08-20 | Historic Preservation Commission | the Board (Board of Commissioners) | Request a proclamation from state representation and a corresponding one from the Board of Commissioners time to the March 5, 2027 anniversary date. | `2026-08-20_other_board_Historic_Preservation_Commission_minutes_HPC_Meeting_Minutes_-_8-20-26_70789c.pdf` p.2 |
+
+
+The "properties' owner" in the 2021-03-18 minutes is the Township: the same page lists "To recommend four township-owned properties be designated as historic landmarks" (`2021-03-18_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_3-18-21_19b951.pdf` p.2).
+
+
+The Rent Leveling Board's minutes of 2025-03-13, 2025-04-10 refer to the Commissioners amending the sewer billing. The Board's own records for those months: Ordinance 3581, "AN ORDINANCE TO AMEND CHAPTER 585 OF THE CODE OF THE TOWNHISP OF NUTLEY, ENTITLED "SEWER" AND, MORE SPECIFICALLY, AMENDING ARTICLE VII" (`2025-05-06_ordinance_BOC_Ord_3581_-_Adopt_c69de0.pdf` p.1), on the Board's agendas 2025-03-18 (intro), 2025-04-01 (intro), 2025-05-06 (adopt); recorded votes 2025-04-01 introduction: 5 AYE; 2025-05-06 adoption: 5 AYE. The minutes do not name an ordinance; the two are set side by side, not matched.
+
+
+Every sentence is in `reports/other_board_mentions.csv` (other people's names removed). The boards' own agendas, minutes and resolutions are searchable through the agent, labelled with the board's name.
+
+
+### 6.17 What the Township's website says about its members, set beside the record
+
+Each commissioner has a biography on the Township's website. These are the Township's own published descriptions of its officials, not Board records, and they give no dates for the roles they mention. They name organisations the members led or served. Below, each one is set beside the Board's measures that name the organisation, the member's recorded vote on each, and the bill-list payments made to it. Only measures from the member's time on the Board are counted. Because the biographies give no dates, the record cannot show whether a vote fell while the member held the role.
+
+The Local Government Ethics Law says: "d. No local government officer or employee shall act in his official capacity in any matter where he, a member of his immediate family, or a business organization in which he has an interest, has a direct or indirect financial or personal involvement that might reasonably be expected to impair his objectivity or independence of judgment;" (N.J.S.A. 40A:9-22.5), and it defines interest this way: "d. "Interest" means the ownership or control of more than 10% of the profits, assets or stock of a business organization but shall not include the control of assets in a nonprofit entity or labor union;" (N.J.S.A. 40A:9-22.3). Whether any vote below involved a conflict is for the Local Finance Board to decide, not this report. The record shows only how each member voted.
+
+| Member | Organisation | The biography says | Board measures naming it | The member's recorded votes on them | Bill-list payments to it |
+|---|---|---|---|---|---|
+| Tucci | Northwest Essex Community Healthcare Network | "" (`undated_township_page_commissioner-mauro-g-tucci.html` p.1) | 18 (2008–2026) | ABSTAIN 13, ABSENT 2, no vote online 2, AYE 1 | 8, $160,000.00 (2018–2025) |
+| Tucci | Nutley Family Service Bureau | "In the past he has also served on the Nutley Shade Tree Commission and as co-chair of the Nutley Family Service Bureau Charity Ball." (`undated_township_page_commissioner-mauro-g-tucci.html` p.1) | 14 (2018–2026) | AYE 10, ABSENT 2, no vote online 2 | 37, $477,973.84 (2016–2026) |
+| Tucci | Essex County Utilities Authority | "When he served as the Chair of the Essex County Utilities Authority, Mauro saved several million dollars for Essex County residents by renegotiating waste disp…" (`undated_township_page_commissioner-mauro-g-tucci.html` p.1) | 0 | - | 29, $2,159,688.23 (2016–2026) |
+| Scarpelli | Nutley Family Service Bureau | "He has served on the Board of Directors of the Nutley Family Service Bureau, Scarpelli Civic Association and the Montclair/Glen Ridge/Nutley chapter of the Ame…" (`undated_township_page_commissioner-dr-joseph-p-scarpelli.html` p.1) | 14 (2018–2026), from the member's first meeting (2008-05-20) | AYE 12, no vote online 2 | 37, $477,973.84 (2016–2026) |
+| Scarpelli | American Red Cross (Montclair/Glen Ridge/Nutley chapter) | "He has served on the Board of Directors of the Nutley Family Service Bureau, Scarpelli Civic Association and the Montclair/Glen Ridge/Nutley chapter of the Ame…" (`undated_township_page_commissioner-dr-joseph-p-scarpelli.html` p.1) | 5 (2009–2012), from the member's first meeting (2008-05-20) | AYE 5 | 1, $2,160.00 (2017–2017) |
+| Scarpelli | Essex County College | "Continuing in this tradition, Dr. Scarpelli has served on the Essex County College Board of Trustees, the Nutley Board of Education, and the Essex County Board…" (`undated_township_page_commissioner-dr-joseph-p-scarpelli.html` p.1) | 0, from the member's first meeting (2008-05-20) | - | 8, $6,675.71 (2016–2022) |
+| Kelly | Nutley Family Service Bureau | "John served on the board of Nutley Family Service Bureau, Nutley-Belleville Columbus Day Parade Committee, St. Patrick's Day Parade Committee, and John V. Kell…" (`undated_township_page_Mayor-John-V-Kelly-III.html` p.1) | 8 (2020–2026), from the member's first meeting (2020-05-19) | AYE 5, no vote online 2, ABSENT 1 | 37, $477,973.84 (2016–2026) |
+| Kelly | Nutley-Belleville Columbus Day Parade Committee | "John served on the board of Nutley Family Service Bureau, Nutley-Belleville Columbus Day Parade Committee, St. Patrick's Day Parade Committee, and John V. Kell…" (`undated_township_page_Mayor-John-V-Kelly-III.html` p.1) | 63 (2021–2026), from the member's first meeting (2020-05-19) | AYE 42, no vote online 21 | none in the lists |
+| Kelly | St. Patrick's Day Parade Committee | "John served on the board of Nutley Family Service Bureau, Nutley-Belleville Columbus Day Parade Committee, St. Patrick's Day Parade Committee, and John V. Kell…" (`undated_township_page_Mayor-John-V-Kelly-III.html` p.1) | 20 (2022–2025), from the member's first meeting (2020-05-19) | AYE 11, no vote online 9 | none in the lists |
+| Kelly | John V. Kelly Memorial Foundation | "John served on the board of Nutley Family Service Bureau, Nutley-Belleville Columbus Day Parade Committee, St. Patrick's Day Parade Committee, and John V. Kell…" (`undated_township_page_Mayor-John-V-Kelly-III.html` p.1) | 0, from the member's first meeting (2020-05-19) | - | none in the lists |
+| Evans | Nutley Free Public Library | "He previously served as a member of the Board of Trustees for the Nutley Free Public Library and is a former advisory board member of the Center for Leadership…" (`undated_township_page_commissioner-thomas-j-evans.html` p.1) | 14 (2019–2023) | AYE 12, ABSENT 2 | 43, $17,657,549.06 (2016–2026) |
+
+
+The Township's payments to the Nutley Free Public Library are set by law: "there shall annually be raised by taxation a sum equal to one-third of a mill" for the library (N.J.S.A. 40:54-8, a.), so they are not a choice the Board makes each year.
+
+
+Each recorded abstention or NAY on those measures, with the member's own words where the minutes print them:
+
+| Member | Organisation | Date | Measure | Vote | Words on the record | Source |
+|---|---|---|---|---|---|---|
+| Tucci | Northwest Essex Community Healthcare Network | 2012-02-21 | RES 57-12 | ABSTAIN |  | `2012-02-21_minutes_Minutes_a0efdd.pdf` p.39 |
+| Tucci | Northwest Essex Community Healthcare Network | 2012-12-18 | RES 329-12 | ABSTAIN |  | `2012-12-18_minutes_Minutes_8fccfb.pdf` p.91 |
+| Tucci | Northwest Essex Community Healthcare Network | 2013-12-17 | RES 301-13 | ABSTAIN |  | `2013-12-17_minutes_Minutes_b60062.pdf` p.115 |
+| Tucci | Northwest Essex Community Healthcare Network | 2014-12-02 | RES 302-14 | ABSTAIN |  | `2014-12-02_minutes_Minutes_7f27d9.pdf` p.48 |
+| Tucci | Northwest Essex Community Healthcare Network | 2016-11-21 | RES 279-16 | ABSTAIN |  | `2016-11-21_resolution_Resolutions_fafba4.pdf` p.2 |
+| Tucci | Northwest Essex Community Healthcare Network | 2017-07-05 | RES 149-17 | ABSTAIN |  | `2017-07-05_resolution_Resolutions_10d3c3.pdf` p.2 |
+| Tucci | Northwest Essex Community Healthcare Network | 2017-12-05 | RES 271-17 | ABSTAIN |  | `2017-12-05_resolution_Resolutions_e26660.pdf` p.15 |
+| Tucci | Northwest Essex Community Healthcare Network | 2018-12-04 | RES 289-18 | ABSTAIN |  | `2018-12-04_resolution_Resolutions_9a7611.pdf` p.23 |
+| Tucci | Northwest Essex Community Healthcare Network | 2019-11-07 | RES 257-19 | ABSTAIN |  | `2019-11-07_resolution_Resolutions_535108.pdf` p.1 |
+| Tucci | Northwest Essex Community Healthcare Network | 2020-12-01 | RES 290-20 | ABSTAIN |  | `2020-12-01_resolution_Resolutions_7bc362.pdf` p.16 |
+| Tucci | Northwest Essex Community Healthcare Network | 2021-11-04 | RES 295-21 | ABSTAIN |  | `2021-11-04_resolution_BOC_Resolutions_-_11-4-21_2c2d16.pdf` p.27 |
+| Tucci | Northwest Essex Community Healthcare Network | 2023-10-17 | RES 239-23 | ABSTAIN | "I abstain." (`2023-10-17_minutes_BOC_Minutes_-_10-17-23_deef14.pdf` p.22) | `2023-10-17_minutes_BOC_Minutes_-_10-17-23_deef14.pdf` p.22 |
+| Tucci | Northwest Essex Community Healthcare Network | 2024-11-21 | RES 336-24 | ABSTAIN |  | `2024-11-21_resolution_BOC_Resolutions_-_11-21-24_5e7d21.pdf` p.16 |
+
+
+Every measure is in `reports/member_bio_organizations.csv`. Recorded votes of the Board's other members on the same measures are in the vote ledger.
+
+
 ## 7. What changed after the 2026-11-05 meeting
 
 | Date | Meeting | Cancelled | Documents online | Votes in the ledger |
@@ -2223,7 +2450,7 @@ Votes in the ledger dated on or after 2026-11-05: **0**. Vote forms posted with 
 
 ## 8. Inconsistencies found in the Township's own documents
 
-### 8.1 Files posted more than once under different names: 69
+### 8.1 Files posted more than once under different names: 70
 
 Each is counted once (the `document_copies` table). Rules: `identical_text` = the same words; `same_packet_ocr` = the portal and archive scans of one packet.
 
@@ -2294,6 +2521,7 @@ Each is counted once (the `document_copies` table). Rules: `identical_text` = th
 | `2025-05-06_ordinance_BOC_Ord_3582_-_Adopt_98e494.pdf` | `2025-04-01_ordinance_BOC_Ord_3582_-_Intro_347125.pdf` | identical_text |
 | `2025-05-06_ordinance_BOC_Ord_3583_-_Adopt_f3587f.pdf` | `2025-04-01_ordinance_BOC_Ord_3583_-_Intro_47b420.pdf` | identical_text |
 | `2025-05-06_ordinance_BOC_Ord_3584_-_Intro_6427ca.pdf` | `2025-04-15_ordinance_EVANS_ORD_INTRO_3584_REGULATING_LIQUOR_LICENSE_FEES_1700ff.pdf` | identical_text |
+| `2026-02-09_other_board_Zoning_Board_of_Adjustment_resolutions_ZBA_Resolutions_-_2-9-26_2edc6e.pdf` | `2026-01-12_other_board_Zoning_Board_of_Adjustment_resolutions_ZBA_Resolutions_-_1-12-26_9b55a8.pdf` | identical_text |
 | `2026-03-03_report_Public_Safety_-_October_2025_549a30.pdf` | `2025-12-02_report_Public_Safety_-_October_2025_942ec1.pdf` | identical_text |
 | `2026-09-16_planning_board_Planning_Board_attachment_536-544_Washington_Avenue_-_2026-08-26_Traffic_Comment_59809e.pdf` | `2026-09-02_planning_board_Planning_Board_attachment_536-544_Washinton_Avenue_-_8-26-26_Traffic_Comment_Res_b60cb0.pdf` | identical_text |
 | `2026-12-03_ordinance_BOC_Ord_3630_-_Adopt_1a6520.pdf` | `2026-11-23_ordinance_BOC_Ord_3630_-_Intro_376cb6.pdf` | identical_text |
@@ -2404,6 +2632,16 @@ Agendas, resolutions and minutes that cite the same Superior Court docket number
 |---|---|---|---|---|
 | ESX-L-002816-23 | [private individual 1] | 2023-08-15 to 2026-12-15 | 12 | `2023-08-15_agenda_BOC_Agenda_-_8-15-23_7f15a2.pdf` p.3; `2023-08-15_minutes_BOC_Minutes_-_8-15-23_7facaf.pdf` p.22; `2023-08-15_resolution_BOC_Resolutions_-_8-15-23_65a22c.pdf` p.2 … |
 | ESX-L-002816-23 | PB Nutclif Master, LLC | 2025-01-07 | 3 | `2025-01-07_agenda_BOC_Agenda_-_1-7-25_6a8833.pdf` p.4; `2025-01-07_minutes_BOC_Meeting_Minutes_-_1-7-25_414b6d.pdf` p.50; `2025-01-07_resolution_BOC_Resolutions_-_1-7-25_33e1f6.pdf` p.12 |
+
+
+### 8.8 The Township's website and its own records give different years of service
+
+| Person | A biography on the website says | The website's roster prints | The minutes say |
+|---|---|---|---|
+| Peter C. Scarpelli | "Peter C. Scarpelli, a former Mayor of Nutley, had over 39 years of service" (`undated_township_page_commissioner-dr-joseph-p-scarpelli.html` p.1) | "1983-2008" (`undated_township_page_board-of-commissioners-1912-to-present.html` p.1) | "Commissioner and former Mayor Pete Scarpelli, with almost 25 years of service" (`2008-05-20_minutes_Minutes_19e5f3.pdf` p.2) |
+
+
+The roster prints one period per person, so it would not show any earlier service by the same person.
 
 
 ## 9. Records not online (what an OPRA request would need to ask for)
@@ -2525,6 +2763,62 @@ Agendas, resolutions and minutes that cite the same Superior Court docket number
 - Executive (closed) session minutes are not posted; the Board approves them separately (for example 2026-02-03 minutes p.4).
 
 Under N.J.S.A. 47:1A-1.1 the custodian of a municipality's records is the municipal clerk; under 47:1A-5 the custodian must answer "as soon as possible, but not later than seven business days after receiving the request"; under 10:4-14 minutes must be "promptly available to the public" (full text in section 10).
+
+
+### 9.1 The Board's published meeting schedules against its meeting calendar
+
+Each year the Township publishes the Board's schedule of regular meetings as a public notice. The Open Public Meetings Act requires "a schedule of the regular meetings of the public body to be held during the succeeding year. Such schedule shall contain the location of each meeting to the extent it is known, and the time and date of each meeting. In the event that such schedule is thereafter revised, the public body, within 7 days following such revision, shall post, mail and submit such revision in the manner described above." (N.J.S.A. 10:4-18). Schedules for 2023, 2024, 2026, 2027 are among the notices collected from the Township's website. Each date they list is set against the Township's meeting calendar, and each calendar meeting they leave out is listed with any notice of it on record. A notice not among the files collected may still have been published elsewhere, for example in a newspaper.
+
+| Year | Schedule | Dates read from it | Held, with records online | On the calendar, nothing online | Cancelled on the calendar | Not on the calendar | Still to come | Calendar meetings the schedule does not list |
+|---|---|---|---|---|---|---|---|---|
+| 2023 | `undated_public_notice_2022_Public_Notices_2023_Board_of_Commissioners_Meeting_Schedule_2023_BOC_Public_038887.pdf` p.1 | 25 | 23 | 0 | 1 | 1 | 0 | 1 |
+| 2024 | `undated_public_notice_2024_Public_Notices_2024_Board_of_Commissioners_Public_Meeting_Schedule_2024_BOC_f515ec.pdf` p.1 | 25 | 23 | 0 | 1 | 1 | 0 | 2 |
+| 2026 | `undated_public_notice_Public_Notices_2026_Board_of_Commissioners_Meeting_Schedule_2026_BOC_Public_Meet_5dcaa8.pdf` p.1 | 25 | 22 | 0 | 2 | 0 | 1 | 6 |
+| 2027 | `undated_public_notice_Public_Notices_2027_Board_of_Commissioners_Meeting_Schedule_2027_BOARD_OF_COMMIS_78a86a.pdf` p.1 | 22 | 0 | 0 | 0 | 0 | 22 | 0 |
+
+
+Each difference:
+
+| Date | In the schedule | The calendar | Notice of the meeting held instead, or of the meeting not listed |
+|---|---|---|---|
+|  | the notice says "Friday, December 30, 2023" | that date is a Saturday | `undated_public_notice_2022_Public_Notices_2023_Board_of_Commissioners_Meeting_Schedule_2023_BOC_Public_038887.pdf` p.1 |
+|  | the notice says "Wednesday, December 31, 2026" | that date is a Thursday | `undated_public_notice_Public_Notices_2026_Board_of_Commissioners_Meeting_Schedule_2026_BOC_Public_Meet_5dcaa8.pdf` p.1 |
+|  | no date can be read near these first or third Tuesdays: 2027-04-20, 2027-10-19, 2027-12-21 | the notice's text layer prints some lines over each other | `undated_public_notice_Public_Notices_2027_Board_of_Commissioners_Meeting_Schedule_2027_BOARD_OF_COMMIS_78a86a.pdf` p.1 |
+| 2023-03-21 | listed as "March 21, 20223" (the year as printed) | read as 2023-03-21 |  |
+| 2023-07-05 | listed | no meeting on the calendar that day; the calendar has a meeting on 2023-07-06 (Board of Commissioners Meeting) | 2023-07-06: `2023-06-09_news_17385.html` p.1 |
+| 2024-09-20 | not listed | Board of Commissioners Meeting (Continued from 9/17/24); posted: nothing | none among the files collected |
+| 2024-11-19 | listed | no meeting on the calendar that day; the calendar has a meeting on 2024-11-21 (Board of Commissioners Meeting) | 2024-11-21: none among the files collected |
+| 2026-02-18 | not listed | Joint Meeting of the Planning Board, Zoning Board of Adjustment, Boar…; posted: agenda, minutes | `undated_public_notice_Public_Notices_Joint_Meeting_of_the_Planning_Board_Zoning_Board_of_Adjustment_Bo_6bae92.pdf` p.1 |
+| 2026-03-05 | not listed | Board of Commissioners Meeting (continued from March 3, 2026) ** Zoom…; posted: nothing | `undated_public_notice_Public_Notices_Continuation_of_March_3_2026_Board_of_Commissioners_Meeting_2026._5fba6e.pdf` p.1 |
+| 2026-03-10 | not listed | Board of Commissioners Budget Workshop Meeting; posted: agenda | `undated_public_notice_Public_Notices_Board_of_Commissioners_Budget_Workshop_Meeting_-_March_10_2026_20_c406a2.pdf` p.1 |
+| 2026-04-20 | not listed | Board of Commissioners Meeting (Continued Meeting of 4/7); posted: nothing | `undated_public_notice_Public_Notices_Continuation_of_April_7_2026_Board_of_Commissioners_Meeting_april_3de570.pdf` p.1 |
+| 2026-11-23 | not listed | Board of Commissioners Special Meeting; posted: ordinance | `2026-11-20_news_23542.html` p.1 |
+| 2026-12-03 | not listed | Board of Commissioners Special Meeting (via Zoom); posted: nothing | `2026-11-23_news_23555.html` p.1 |
+
+
+
+### 9.2 The Township's public notices
+
+The Township's website posts its legal notices on its Public Notices pages, one per year from 2016, and its redevelopment plans on its Roche page. **407** of these files are on record (3 more were copies of a file already on record and 1 could not be downloaded). The site gives them no dates; where a date is needed it comes from the notice's own text.
+
+| Kind | Files |
+|---|---|
+| Ordinances (introduction and adoption) | 152 |
+| Contract awards, extensions and agreements | 124 |
+| Other boards' meeting schedules and notices | 33 |
+| Change orders | 32 |
+| Planning or Zoning Board decisions (notices of action) | 22 |
+| Other | 16 |
+| Board of Commissioners meeting schedules and Sunshine notices | 12 |
+| Bids, RFQs and auctions | 7 |
+| Budget and audit | 4 |
+| Elections | 4 |
+| Redevelopment plans | 1 |
+
+
+The ordinance notices name **100** ordinance numbers; every one is in the ordinance ledger.
+
+The notices of contract awards, change orders and bids name **116** resolutions; 116 have a vote or an agenda line on record.
 
 
 ## 10. New Jersey law that governs the Board (verbatim)
