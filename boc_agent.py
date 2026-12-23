@@ -136,6 +136,26 @@ _NOTICE_WORDS = re.compile(r"public\s+notices?|notices?\s+of\s+(?:award|contract
                            r"notice|legal\s+(?:ad|notice)|\bRF[PQ]s?\b|request\s+for\s+(?:proposals|qualifications)|"
                            r"bid\s+(?:notice|tally|results?|advertisement)|affidavits?\s+of\s+publication|"
                            r"meeting\s+schedule|annual\s+notice", re.I)
+# What a contract came to cost, and who else wanted it: change orders, the budgets' yearly lists of the ones over 20
+# percent, bids that were rejected or drew one bidder (boc_contracts.py).
+_CHANGE_ORDER_WORDS = re.compile(
+    r"\bchange\s+orders?\b|\b(?:20|twenty)\s*(?:%|per\s?cent)|"
+    r"\bcontracts?\b[^?]{0,70}\b(?:rais(?:ed?|ing)|increas\w*|exceed\w*|overr[ua]n\w*|grew|grow\w*|went\s+(?:up|over))\b|"
+    r"\b(?:rais(?:ed?|ing)|increas\w*|exceed\w*|overr[ua]n\w*)\b[^?]{0,70}\bcontracts?\b", re.I)
+_BID_WORDS = re.compile(r"\b(?:bids?|bidders?|bidding|rebid\w*|proposals?)\b", re.I)
+# Conflicts of interest: the Local Finance Board's published advisory opinions (boc_rules.py), by the Board's own topics.
+_CONFLICT_WORDS = re.compile(
+    r"conflicts?\s+of\s+interest|\bethic\w*|\brecus\w*|\badvisory\s+opinions?|\blocal\s+finance\s+board\b|"
+    r"\b(?:his|her|their|own|a|commissioner'?s|member'?s|mayor'?s|official'?s)\s+(?:own\s+)?(?:brother|sister|son|daughter|"
+    r"wife|husband|spouse|child(?:ren)?|cousin|relatives?|famil(?:y|ies)|business|company|firm)\b", re.I)
+_OPINION_TOPICS = (
+    (re.compile(r"(?i)\b(?:brother|sister|son|daughter|wife|husband|spouse|child|children|cousin|relatives?|famil(?:y|ies|ial)|"
+                r"kin|parents?|mother|father)\b"), "FAMILIAL RELATIONSHIPS"),
+    (re.compile(r"(?i)\b(?:bids?|contracts?|sells?|vendors?|business|company|firm|owns?|property|purchas\w*|buy\w*)\b"),
+     "SELF-INTEREST/PURCHASES/CONTRACTS"),
+    (re.compile(r"(?i)\b(?:lawsuits?|suing|sued|clients?|redevelopment|propert(?:y|ies)|plan)\b"), "LEGAL OR BUSINESS CONFLICTS"),
+    (re.compile(r"(?i)\b(?:jobs?|employ\w*|positions?|offices?|works?|serves?|fire(?:fighter|man)?|police)\b"),
+     "INCOMPATIBILITY OF OFFICE/OUTSIDE EMPLOYMENT"))
 # Service long before the online records: the Township website's roster and list of mayors since 1912.
 _ROSTER_WORDS = re.compile(r"since\s+19\d\d|19[1-9]\d|200[0-7]|\bformer\s+(?:mayor|commissioner)s?|\broster\b|"
                            r"\bpast\s+(?:mayor|commissioner)s?|\bfirst\s+(?:mayor|commissioner|elected)|"
@@ -526,7 +546,8 @@ def heuristic_route(question: str) -> Route:
             or _LEVY_WORDS.search(question) or _DISCLOSURE_WORDS.search(question)
             or _ELECTION_WORDS.search(question) or _PLANNING_WORDS.search(question)
             or _BOARDS_WORDS.search(question) or _NOTICE_WORDS.search(question)
-            or _ROSTER_WORDS.search(question)):
+            or _CHANGE_ORDER_WORDS.search(question) or _BID_WORDS.search(question)
+            or _CONFLICT_WORDS.search(question) or _ROSTER_WORDS.search(question)):
         return Route.BOTH
     if _MEMBER_WORDS.search(question) or re.search(r"(?i)\b(?:resolution|res\.?|ordinance|ord\.?)\s*(?:no\.?|number|#)?\s*\d", question):
         return Route.BOTH
@@ -609,12 +630,14 @@ def template_sql(question: str) -> list[tuple[str, tuple]]:
                     "FROM vote_exceptions WHERE measure_id = ?", (mid,)))
         out.append(("SELECT meeting_date, measure_id, item_type, sponsor, description, source_file, page_number "
                     "FROM agenda_items WHERE measure_id = ? ORDER BY meeting_date", (mid,)))
-    for t, c, n in _CITE_IN_Q.findall(q):  # a statute named by number: its text, history, and Board uses
-        sec = f"{t}:{c}-{n}"
-        out.append(("SELECT citation, heading, history_note, version FROM law_sections WHERE section = ?", (sec,)))
-        out.append(("SELECT text FROM law_history WHERE first_section = ?", (sec,)))
+    law = cited_law(q)   # a statute or State rule named by number: its heading, history, and where the Board cites it
+    if law:
+        ph = ",".join("?" * len(law))
+        out.append((f"SELECT citation, heading, history_note, version FROM law_sections WHERE citation IN ({ph})", tuple(law)))
+        for t, c, n in _CITE_IN_Q.findall(q):
+            out.append(("SELECT text FROM law_history WHERE first_section = ?", (f"{t}:{c}-{n}",)))
         out.append(("SELECT meeting_date, measure_id, source_file, page_number, citation, substr(quote,1,200) AS quote "
-                    "FROM law_citations WHERE normalized = ? ORDER BY meeting_date LIMIT 50", (f"N.J.S.A. {sec}",)))
+                    f"FROM law_citations WHERE normalized IN ({ph}) ORDER BY meeting_date LIMIT 50", tuple(law)))
     # a distinctive word ('Sirchie', 'Greco', 'LaRoche') names the measure when no number is given
     terms = [w for w in re.findall(r"\b[A-Z][a-zA-Z]{3,}\b", q)
              if w.upper() not in {n.upper() for n in names} and w.lower() not in _COMMON_CAPS][:2]
@@ -716,11 +739,79 @@ def template_sql(question: str) -> list[tuple[str, tuple]]:
                     "ON p.meeting_date = e.meeting_date AND p.po_number IS NOT NULL AND instr(e.raw_text, p.po_number) > 0 "
                     "WHERE e.reason IN ('partial_abstention', 'partial_exception') AND e.commissioner IN (%s) ORDER BY e.meeting_date"
                     % ",".join("?" * len(names)), tuple(n.upper() for n in names)))
+    out += contract_sql(q, years, res)
+    out += opinion_sql(q)
     out += audit_sql(q, names, years)
     out += levy_sql(q, years)
     out += meeting_sql(q)
     out += absent_vote_sql(q)
     return out
+
+
+@functools.lru_cache(maxsize=1)
+def _contract_firms() -> tuple[tuple[str, tuple[str, ...]], ...]:
+    """(name as stored, its distinctive words) for the firms in the change-order and bidding tables."""
+    out = []
+    for sql in ("SELECT DISTINCT contractor AS n FROM change_orders", "SELECT DISTINCT firm AS n FROM bid_actions WHERE firm IS NOT NULL"):
+        try:
+            rows = run_readonly_select(sql, max_rows=10_000)
+        except Exception:  # tables not built yet
+            continue
+        out += [(r["n"], tuple(t for t in re.findall(r"[A-Z0-9]+", r["n"].upper())
+                               if len(t) >= 4 and t not in _GENERIC_VENDOR_WORDS)) for r in rows]
+    return tuple(dict.fromkeys(out))
+
+
+def contract_sql(q: str, years: list[str], measures: list[str]) -> list[tuple[str, tuple]]:
+    """Change orders and bidding (boc_contracts.py): the rows for the resolutions, firms or years a question names."""
+    out: list[tuple[str, tuple]] = []
+    cols = ("meeting_date, measure_id, contractor, purpose, CASE professional WHEN 1 THEN 'professional or consulting services "
+            "(exempt from the 20 percent limit)' ELSE 'other' END AS kind_of_contract, change_amount, award_measure, "
+            "original_amount, earlier_orders, new_total, percent_of_original, list_year AS on_yearly_list_for, approval, note, "
+            "quote, source_file, page_number")
+    bids = ("meeting_date, measure_id, kind, what, subject, firm, amount, reason, quote, said, said_file, said_page, "
+            "approval, source_file, page_number")
+    if measures:
+        ph = ",".join("?" * len(measures))
+        out.append((f"SELECT {cols} FROM change_orders WHERE measure_id IN ({ph}) OR award_measure IN ({ph}) "
+                    "ORDER BY meeting_date", (*measures, *measures)))
+        out.append((f"SELECT {bids} FROM bid_actions WHERE measure_id IN ({ph})", tuple(measures)))
+    asked_orders, asked_bids = bool(_CHANGE_ORDER_WORDS.search(q)), bool(_BID_WORDS.search(q))
+    if measures or not (asked_orders or asked_bids):
+        return out
+    words = set(re.findall(r"[A-Z0-9]+", q.upper()))
+    firms = [n for n, toks in _contract_firms() if toks and (toks[0] in words or len(set(toks) & words) >= 2)][:30]
+    yf = " AND substr(meeting_date,1,4) IN (%s)" % ",".join("?" * len(years)) if years else ""
+    if asked_orders:
+        ff = " AND contractor IN (%s)" % ",".join("?" * len(firms)) if firms else ""
+        over = bool(re.search(r"(?i)\b(?:20|twenty)\s*(?:%|per)|\bmost\b|largest|biggest|highest|exceed|\bover\b", q))
+        order = "percent_of_original DESC" if over and not firms else "meeting_date, measure_id"
+        only = " AND percent_of_original > 20 AND replaced_by IS NULL" if over and not firms else ""
+        out.append((f"SELECT {cols} FROM change_orders WHERE 1=1{ff}{yf}{only} ORDER BY {order} LIMIT 150",
+                    (*firms, *years)))
+        if over or re.search(r"(?i)\blists?\b|\breport\w*|\bstate\b|\bbudget", q):
+            ys = tuple(int(y) for y in years)
+            lf = " WHERE list_year IN (%s)" % ",".join("?" * len(ys)) if ys else ""
+            out.append((f"SELECT list_year, state, box, rows_listed, source_file, page_number FROM change_order_list_pages{lf} "
+                        "ORDER BY list_year, source_file", ys))
+            out.append(("SELECT list_year, contractor, project, measure_id, change_amount, original_amount, adjusted_total, "
+                        f"percent_printed, source_file, page_number FROM change_order_lists{lf} ORDER BY list_year, row_no "
+                        "LIMIT 150", ys))
+    if asked_bids:
+        ff = " AND firm IN (%s)" % ",".join("?" * len(firms)) if firms else ""
+        out.append((f"SELECT {bids} FROM bid_actions WHERE 1=1{ff}{yf} ORDER BY meeting_date LIMIT 100", (*firms, *years)))
+    return out
+
+
+def opinion_sql(q: str) -> list[tuple[str, tuple]]:
+    """The Local Finance Board's published ethics opinions on the kind of conflict a question describes."""
+    if not (_CONFLICT_WORDS.search(q) or _OPINION_IN_Q.search(q)):
+        return []
+    topics = [t for pat, t in _OPINION_TOPICS if pat.search(q)]
+    tf = " AND title_name IN (%s)" % ",".join("?" * len(topics)) if topics else ""
+    return [("SELECT citation, title_name AS topic, heading AS question_presented, history_note AS boards_opinion, version, "
+             "'the State board''s answer to another official''s question, names removed; it is not about Nutley' AS caution "
+             f"FROM law_sections WHERE corpus = 'LFB'{tf} ORDER BY title_name, section", tuple(topics))]
 
 
 def levy_sql(q: str, years: list[str]) -> list[tuple[str, tuple]]:
@@ -815,13 +906,36 @@ def run_sql(queries: list[tuple[str, tuple]]) -> list[dict[str, Any]]:
 
 # Questions about what the law requires/permits also retrieve official statute text.
 _LEGAL = re.compile(
-    r"\b(laws?|statut\w*|legal\w*|N\.?\s?J\.?\s?S\.?\s?A|constitution\w*|requir\w*|allow\w*|permit\w*|"
+    r"\b(laws?|statut\w*|legal\w*|N\.?\s?J\.?\s?S\.?\s?A|N\.?\s?J\.?\s?A\.?\s?C|administrative\s+code|change\s+orders?|constitution\w*|requir\w*|allow\w*|permit\w*|"
     r"authori[sz]\w*|prohibit\w*|open public meetings|OPMA|sunshine|OPRA|public records|pay[- ]to[- ]play|"
     r"ethics|conflicts? of interest|recus\w*|bid(?:s|ding)?|procure\w*|quorum|recall|referendum|initiative|"
     r"commission form|walsh act|executive session|closed session|second reading|public hearing|budget law|"
     r"bond law|redevelopment|land use|abatement|PILOT|tax exemption|fair and open|non-fair)\b", re.I)
-_CITE_IN_Q = re.compile(r"\b(\d{1,2}[A-Z]{0,2}):(\d+[A-Z]{0,3})-(\d+(?:\.\d+)*[a-z]?)\b")
+_CITE_IN_Q = re.compile(r"\b(\d{1,2}[A-Z]{0,2}):(\d+[A-Z]{0,3})-(\d+(?:A(?=\.))?(?:\.\d+)*[a-z]?)\b")
+_OPINION_IN_Q = re.compile(r"(?i)\bopinion\s*(?:no\.?|number|#)?\s*(?:LFB-?)?\s*(\d{2}-\d{3})\b")
 _TIER = {"cited": 0, "core": 1, "chapter_cited": 2, "general": 3}
+
+
+def cited_law(question: str) -> list[str]:
+    """The citations a question names. 'N.J.A.C. 5:30-11.3' is a State rule and 'N.J.S.A. 40:49-2' a statute; a bare
+    number may be either, so both are looked up. A rule's subchapter ('5:30-11') stands for all its sections."""
+    out: list[str] = []
+    for m in _CITE_IN_Q.finditer(question):
+        before = re.sub(r"[\s.]", "", question[max(0, m.start() - 14):m.start()]).upper()
+        named = f"{m.group(1)}:{m.group(2)}-{m.group(3)}"
+        if not before.endswith("NJAC"):
+            out.append(f"N.J.S.A. {named}")
+        if not before.endswith("NJSA"):
+            out.append(f"N.J.A.C. {named}")
+            if "." not in m.group(3):
+                try:
+                    out += [r["citation"] for r in run_readonly_select(
+                        "SELECT citation FROM law_sections WHERE corpus = 'NJAC' AND section LIKE ? ORDER BY rowid",
+                        (named + ".%",))]
+                except Exception:
+                    pass
+    out += [f"Local Finance Board Advisory Opinion {n}" for n in _OPINION_IN_Q.findall(question)]
+    return list(dict.fromkeys(out))
 
 
 def _doc(c: Chunk) -> dict[str, Any]:
@@ -870,7 +984,7 @@ def gather_docs(question: str, k: int | None = None) -> list[dict[str, Any]]:
     if campaign:
         board = hybrid_search(question, k=4, where={"document_type": "outside_record"}) + board
     law: list[Chunk] = []
-    named = [f"N.J.S.A. {t}:{c}-{n}" for t, c, n in _CITE_IN_Q.findall(question)]
+    named = cited_law(question)
     exact = _law_chunks_for(named)
     law += exact
     exact_ids = {c.chunk_id for c in exact}
@@ -884,7 +998,8 @@ def gather_docs(question: str, k: int | None = None) -> list[dict[str, Any]]:
             try:
                 rows = run_readonly_select(
                     "SELECT DISTINCT normalized FROM law_citations WHERE source_file = ? AND page_number BETWEEN ? AND ? "
-                    "AND normalized LIKE 'N.J.S.A. %'", (c.source_file, c.page_number, c.page_end))
+                    "AND (normalized LIKE 'N.J.S.A. %' OR normalized LIKE 'N.J.A.C. 5:3%')",
+                    (c.source_file, c.page_number, c.page_end))
             except Exception:
                 rows = []
             cited += [r["normalized"] for r in rows if r["normalized"] not in cited]
@@ -1124,8 +1239,18 @@ Rules:
   '2022 Public Notices: ...') are files the Township posted: notices of contracts awarded and change orders,
   bid notices and results, Sunshine notices of meetings, annual meeting schedules, notices of adopted
   ordinances, affidavits of publication. They are undated here: take each date from the notice's own text.
-- Law excerpts (document_type 'law', source_file like 'N.J.S.A. 10:4-12' or 'N.J. Const. ...') are the
-  official text as of the version stated in law_sources. Quote them exactly. You may set what a statute
+- Change orders (change_orders, change_order_lists) and bids (bid_actions): give the amounts, the original price and the
+  running percentage with the resolution's number and date. The State's 20 percent limit does not cover professional and
+  consultant contracts (N.J.A.C. 5:30-11.6(d)), and an order over it is allowed after the steps in 5:30-11.9: never call an
+  order over 20 percent unlawful, and say which kind of contract it is. An order missing from a budget's yearly list is a
+  difference between two records, not proof of anything. The one-bidder rows are a minimum: resolutions seldom say how
+  many bids came in.
+- Local Finance Board advisory opinions (source_file 'Local Finance Board Advisory Opinion 07-009') are the State
+  board's answers to other officials' questions, published without names. They show how the board read the Local
+  Government Ethics Law on those facts. They are not about Nutley or its commissioners: say so whenever you use one,
+  and never apply one to a commissioner as a finding.
+- Law excerpts (document_type 'law', source_file like 'N.J.S.A. 10:4-12', 'N.J.A.C. 5:30-11.3' (a State rule) or
+  'N.J. Const. ...') are the official text as of the version stated with them. Quote them exactly. You may set what a statute
   says beside what the records show, but never conclude that anyone broke the law: that is for a court
   or the agency that enforces it. If the records do not show whether a requirement was met, say so.
 Lessons learned from earlier mistakes:

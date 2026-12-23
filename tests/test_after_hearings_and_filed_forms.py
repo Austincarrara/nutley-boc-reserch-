@@ -10,10 +10,10 @@ import pytest
 
 from boc_db import SCHEMA
 from boc_ingest import bound_in_forms, own_identity
-from boc_models import DocumentMeta, DocumentType, PageText
+from boc_models import DocumentMeta, DocumentType, PageText, VoteValue
 from boc_pdf import second_column_at
-from boc_votes import (AgendaItem, MeasureTexts, _hearing_verbs, _tm_roll_calls, attachment_measures,
-                       build_transcript_votes, filed_page_kind, parse_agenda, parse_transcript_rollcalls, to_turns)
+from boc_votes import (AgendaItem, MeasureTexts, _hearing_verbs, _noted_vote, _spoken_resolutions, _tidy_note, _tm_roll_calls,
+                       attachment_measures, build_transcript_votes, filed_page_kind, parse_agenda, parse_transcript_rollcalls, to_turns)
 
 D = dt.date
 
@@ -259,6 +259,12 @@ def test_what_a_filed_page_starts():
                   "ORIGINAL'\n2011 MUNICIPAL DATA SHEET\n(MUST ACCOMPANY 2011 BUDGET)\nMUNICIPALITY: Township of Nutley"):
         assert filed_page_kind(P(1, other)) == "other"
     assert filed_page_kind(P(1, "WHEREAS, the Township has the funds; and\nWHEREAS, the CFO certifies them")) == ""
+    # labels that lost letters to the scan: 6-15 (2015-01-06 p.30) was taken for a page of 5-15, 59-13 (2013-02-19 p.79)
+    for garbled in ("BOARD OF COMMISSIONERS\nTOWN H1P OF N TL Y EW JER EY\nResolution\nlnrroduced by: Commissioner Mauro a "
+                    "Tucci read for Commission ThomasJ. Evans Date: January 6, 2015\neconded by: Mayor Alphonse Petracco o. 6-15",
+                    "BOARD OF COMMISSIONERS\nTOWNSHIP OF NUTLEY, NEW JERSEY\nResolution\ntraduced by: Mayor Alphonse Petracco "
+                    "Dale: - -\n0econded by: Commissioner Joseph P. Scarpelli No. 59-13"):
+        assert filed_page_kind(P(1, garbled)) == "form"
     got, _, _ = attachment_measures([P(205, turned), P(206, "WHEREAS, more of the same resolution"),
                                      P(207, "Ordinance No. 3191\nIntroduced by Commissioner Petracco")], 2012, D(2012, 2, 7))
     assert got == {205: "RES 28-12", 206: "RES 28-12"}      # the ordinance is not a page of 28-12
@@ -319,3 +325,77 @@ def test_a_sheet_with_two_transcript_pages_side_by_side():
     assert second_column_at(sheet) == pytest.approx(329)
     assert second_column_at(numbers(40)) is None                     # one numbered page
     assert second_column_at([{"text": "7", "x0": 40, "x1": 46, "top": 10.0}]) is None
+
+
+def test_a_resolution_put_off_as_it_is_named_is_not_what_the_vote_is_on():
+    # 2021-08-03 p.15: the tax refund (181-21) was voted, not the change order the speaker had just tabled
+    said = ("I have three resolutions for this evening. The first one, 80 -- 180-21, which is a change order for CME "
+            "Associates, I'm going to table that for this evening and revisit it at our next meeting. Next resolution. Be "
+            "it resolved by the Board of Commissioners that the Treasurer be authorized to refund overpayments of tax "
+            "charges in the amount of $996.10 for Block 2900, Lot 17. So move.")
+    assert _spoken_resolutions(said, "21") == []
+    # 2014-11-06 p.10 and 2025-12-02 p.34
+    assert _spoken_resolutions("Resolution number 260-14 is not on the agenda for this evening. It's been pulled for the "
+                                  "future meeting. Shall I continue?", "14") == []
+    assert _spoken_resolutions("Then for Mayor Kelly, Resolutions Number 245-25 and 346-25, we'll hold those. We're "
+                                  "going to need a short executive.", "25") == []
+    # a number read and voted keeps its label, whatever is held afterwards
+    assert _spoken_resolutions("Resolution 12-21, authorizing a tax refund. So moved. I'll hold it to three minutes.", "21") \
+        == ["RES 12-21"]
+
+
+# ---- roll calls broken off, split names, notes beside the marks -----------------------------------------------------
+
+def test_a_roll_call_broken_off_by_a_remark_is_one_vote():
+    """2025-10-07 p.23-24: 'Oh, I'm sorry. I didn't finish the --'."""
+    text = ("COMMISSIONER EVANS: I move the resolution.\nCOMMISSIONER SCARPELLI: Second.\n"
+            "MADAM CLERK: Commissioner Evans?\nCOMMISSIONER EVANS: Aye.\n"
+            "MADAM CLERK: Commissioner Tucci?\nCOMMISSIONER TUCCI: Yes. I want to thank Deputy Mayor Evans.\n"
+            "COMMISSIONER PETRACCO: Our pleasure. Okay. Whereas, Italian American --\n"
+            "MADAM CLERK: Oh, I'm sorry. I didn't finish the --\nCOMMISSIONER PETRACCO: I'm so sorry.\n"
+            "MADAM CLERK: Commissioner Scarpelli?\nCOMMISSIONER SCARPELLI: Aye.\n"
+            "MADAM CLERK: Commissioner Petracco?\nCOMMISSIONER PETRACCO: Aye.\n"
+            "MADAM CLERK: Mayor Kelly?\nMAYOR KELLY: Aye.\n")
+    calls = parse_transcript_rollcalls([P(1, text)])
+    assert [[e.name.upper() for e in rc.entries] for rc in calls] == [["EVANS", "TUCCI", "SCARPELLI", "PETRACCO", "KELLY"]]
+    # a new motion in between: two votes
+    two = text.replace("MADAM CLERK: Oh, I'm sorry. I didn't finish the --\n", "COMMISSIONER PETRACCO: I move the resolution.\n")
+    assert len(parse_transcript_rollcalls([P(1, two)])) == 2
+
+
+def test_a_member_who_broke_off_the_roll_call_votes_in_between():
+    """2014-07-15 p.90-91: 'let's have it on the record and make sure we know that. Aye.'"""
+    text = ("COMMISSIONER SCARPELLI: Move the ordinance.\nCOMMISSIONER TUCCI: Second.\n"
+            "MADAM CLERK: Commissioner Rogers?\nCOMMISSIONER ROGERS: Aye.\n"
+            "MADAM CLERK: Commissioner Tucci?\nCOMMISSIONER TUCCI: Aye.\n"
+            "MADAM CLERK: Commissioner Evans?\nCOMMISSIONER EVANS: With the proviso that we revisit this.\n"
+            "UNIDENTIFIED SPEAKER: That is, in fact, a condition, correct.\n"
+            "MADAM CLERK: Commissioner Evans, for the record, that is an aye?\nCOMMISSIONER EVANS: Yes.\n"
+            "MADAM CLERK: Commissioner Scarpelli?\nCOMMISSIONER SCARPELLI: Aye.\n"
+            "MADAM CLERK: Mayor Petracco?\nMAYOR PETRACCO: Aye.\n")
+    assert dict(votes_of(text)) == dict.fromkeys(("ROGERS", "TUCCI", "EVANS", "SCARPELLI", "PETRACCO"), "AYE")
+    assert len(parse_transcript_rollcalls([P(1, text)])) == 1
+
+
+def test_names_the_scan_split_are_joined():
+    """2010-01-26 p.51: 'COMMISSIONER TUC CI', 'MAYOR COCC HIOLA'."""
+    text = ("UNIDENTIFIED SPEAKER: Move the ordinance.\nUNIDENTIFIED SPEAKER: Second.\n"
+            "MADAM CLERK: Commissioner Evans?\nCOMMISSIONER EVANS: Aye.\n"
+            "MADAM CLERK: Commissioner Tuc ci?\nCOMMISSIONER TUC CI: Aye.\n"
+            "MADAM CLERK: Mayor Cocc hiola?\nMAYOR COCC HIOLA: Aye.\n")
+    assert dict(votes_of(text)) == dict.fromkeys(("EVANS", "TUCCI", "COCCHIOLA"), "AYE")
+
+
+@pytest.mark.parametrize(("read", "note"), [
+    ("XX Via Phone", "Via Phone"), ("»¢ Via Video Conference", "Via Video Conference"), ("a via Zoom", "via Zoom"),
+    ("(Exited the meeting@@ 7:59PM)", "(Exited the meeting @ 7:59PM)"), ("Abst ained", "ABSTAINED"),
+    ("X (Due to Conflict)", "(Due to Conflict)"), ("Excused from 8:45PM to 8:52PM", "Excused from 8:45PM to 8:52PM")])
+def test_notes_are_kept_without_the_mark(read, note):
+    assert _tidy_note(read) == note
+
+
+def test_a_note_says_what_the_mark_means():
+    """Cocchiola, 2010-12-30 p.62 (typed in the Absent/Excused row); Tucci, 2017-08-15 p.3 (in the Not Voting row)."""
+    assert _noted_vote(VoteValue.ABSENT, "ABSTAINED DUE TO CONFLIECT") == VoteValue.ABSTAIN
+    assert _noted_vote(VoteValue.ABSTAIN, "Stepped Away") == VoteValue.ABSENT
+    assert _noted_vote(VoteValue.AYE, "Via Phone") == VoteValue.AYE

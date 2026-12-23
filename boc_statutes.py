@@ -54,17 +54,17 @@ MEMBERS = {"STATUTES": "STATUTES.TXT", "NJCONST": "NJCONST.TXT", "LCTOC": "LCTOC
 
 STATUTE_SCHEMA = """
 CREATE TABLE IF NOT EXISTS law_sources (
-    bundle      TEXT PRIMARY KEY,      -- STATUTES | NJCONST | LCTOC
+    bundle      TEXT PRIMARY KEY,      -- STATUTES | NJCONST | LCTOC | NJAC | LFB_OPINIONS
     url         TEXT NOT NULL,
-    sha256      TEXT NOT NULL,         -- of the downloaded zip
+    sha256      TEXT NOT NULL,         -- of the downloaded zip (NJAC: of all the rule files together)
     version     TEXT,                  -- e.g. 'UPDATED THROUGH P.L.2026, c.90, and J.R.2'
     units       INTEGER NOT NULL,      -- sections / paragraphs / history entries parsed
     fetched_at  TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS law_sections (
     citation      TEXT PRIMARY KEY,    -- 'N.J.S.A. 10:4-12' | 'N.J. Const. art. VIII, sec. I, para. 3'
-    corpus        TEXT NOT NULL,       -- NJSA | NJCONST
-    title_no      TEXT,                -- '10' (statutes) or 'VIII' (constitution article)
+    corpus        TEXT NOT NULL,       -- NJSA | NJCONST | NJAC (State rules) | LFB (ethics opinions): boc_rules.py
+    title_no      TEXT,                -- '10' (statutes, rules) or 'VIII' (constitution article)
     title_name    TEXT,
     chapter       TEXT,                -- '10:4' (statutes) or 'VIII.I' (article.section)
     section       TEXT,                -- '10:4-12' or paragraph number
@@ -135,6 +135,12 @@ CORE_CHAPTERS: dict[str, str] = {
     "34:13A": "public employer-employee relations",
 }
 
+# Subchapters of the State's rules (N.J.A.C.) that bear on what the Board votes on: budgets, certified funds, audits,
+# payments, change orders, unused leave, contracts and bidding, purchasing agents, ethics, remote meetings.
+CORE_RULES = ("5:30-3", "5:30-4", "5:30-5", "5:30-6", "5:30-8", "5:30-9A", "5:30-11", "5:30-15", "5:32-4", "5:34-1",
+              "5:34-2", "5:34-3", "5:34-4", "5:34-5", "5:34-6", "5:34-7", "5:34-8", "5:34-9", "5:35-1", "5:35-2",
+              "5:39-1")
+
 _TITLE = re.compile(r"^TITLE\s+(\d+[A-Z]{0,2})\.?\s+(.+?)\s*$")
 _HDR = re.compile(r"^(\d+[A-Z]{0,2}):(\d+[A-Z]{0,3})-(\d+(?:\.\d+)*[a-z]?)\.?(?=\s|$)\s*(.*?)\s*$")
 _HIST = re.compile(r"^\s*(?:L\.\s*\d{4}|Amended|amended|Repealed|repealed|Source[:.]?|R\.\s*S\.\s*\d|"
@@ -159,6 +165,7 @@ class LawUnit:
     heading: str
     text: str
     history_note: str = ""
+    version: str = ""                  # when a unit is not of the same date as the rest of its corpus
 
     @property
     def sha(self) -> str:
@@ -429,7 +436,7 @@ def _write_unit(conn: sqlite3.Connection, u: LawUnit, version: str, now: str, ma
         " heading=excluded.heading, text=excluded.text, history_note=excluded.history_note,"
         " text_sha256=excluded.text_sha256, version=excluded.version, updated_at=excluded.updated_at",
         (u.citation, u.corpus, u.title_no, u.title_name, u.chapter, u.section, u.heading, u.text,
-         u.history_note, u.sha, version, now))
+         u.history_note, u.sha, u.version or version, now))
 
 
 def store_units(conn: sqlite3.Connection, corpus: str, version: str, units: list[LawUnit],
@@ -513,6 +520,12 @@ def mark_relevance(conn: sqlite3.Connection) -> dict[str, int]:
                         AND chapter IN (SELECT DISTINCT substr(title_key, 9) FROM law_citations
                                         WHERE title_key LIKE 'N.J.S.A. %')""")
         conn.execute("""UPDATE law_sections SET relevance = 'cited' WHERE corpus = 'NJSA'
+                        AND citation IN (SELECT DISTINCT normalized FROM law_citations)""")
+    conn.executemany("UPDATE law_sections SET relevance = 'core' WHERE corpus = 'NJAC' AND section LIKE ?",
+                     [(sub + ".%",) for sub in CORE_RULES])
+    conn.execute("UPDATE law_sections SET relevance = 'core' WHERE corpus = 'LFB'")
+    if has_cites:
+        conn.execute("""UPDATE law_sections SET relevance = 'cited' WHERE corpus = 'NJAC'
                         AND citation IN (SELECT DISTINCT normalized FROM law_citations)""")
     # The constitution's local-government and finance articles are always relevant.
     conn.execute("UPDATE law_sections SET relevance = 'core' WHERE corpus = 'NJCONST' "

@@ -128,6 +128,8 @@ votes(source_file TEXT, page_number INT, meeting_date TEXT 'YYYY-MM-DD', measure
   --   'text_match' (the reading matched the resolution's own text in the packet), 'ordinance_file_match' (the
   --   title read matched an ordinance the agenda does not list, whose own file names that day for its
   --   introduction or adoption), 'after_hearing' (a bare motion right after the ordinance's hearing closed),
+  --   'only_one_left' (the one ordinance on the agenda not voted on otherwise, for the one unnamed hearing and
+  --   vote), 'read_by_hand' (tied to its measure by reading the page: reference/roll_call_labels.csv says why),
   --   'minutes_record' (number printed in typed minutes), 'procedural', or 'unidentified'.
   -- Each roll call is recorded once: a transcript roll call is not stored when a certified record exists
   --   for the same meeting_date + measure_id (a disagreement is logged as a source_conflict exception).
@@ -147,7 +149,10 @@ vote_exceptions(source_file TEXT, page_number INT, meeting_date TEXT, measure_id
   --   'vote_corrected' (the member answered, was queried or caught the slip, and answered differently; the
   --   corrected answer is in votes and raw_text quotes both answers), 'superseded_by_revote' (the Board took the
   --   roll call again; the first answers, quoted here, no longer stand and the revote is in votes),
-  --   'source_conflict' (transcript vs certified grid disagree; raw_text shows both), 'grid_unreadable',
+  --   'source_conflict' (transcript vs certified grid disagree; raw_text shows both), 'clerk_note' (what the
+  --   clerk typed beside the member's mark on the signed form: 'ABSTAINED DUE TO CONFLICT', 'Via Phone',
+  --   'Exited at 7:50 PM', 'Stepped Away'; quote it when asked why a member abstained or was absent),
+  --   'superseded_by_revote' (an answer given before the vote was stopped and taken again), 'grid_unreadable',
   --   'grid_blank' (certified form posted with no marks), 'grid_unassigned' (grid whose number could not be
   --   read), 'grid_number_unconfirmed', 'grid_column_ambiguous', 'grid_column_blank',
   --   'grid_column_unidentified', 'grid_conflict' (two copies of a form disagree),
@@ -191,10 +196,13 @@ media_links(url TEXT, source TEXT, meeting_date TEXT, meeting_id TEXT, kind TEXT
 law_citations(source_file TEXT, page_number INT, meeting_date TEXT, measure_id TEXT, citation TEXT,
       normalized TEXT, title_key TEXT, quote TEXT)
   -- every statute a Board document cites; normalized like 'N.J.S.A. 40A:11-5', title_key 'N.J.S.A. 40A:11'.
-law_sections(citation TEXT, corpus TEXT 'NJSA'|'NJCONST', title_no TEXT, title_name TEXT, chapter TEXT,
+law_sections(citation TEXT, corpus TEXT 'NJSA'|'NJCONST'|'NJAC'|'LFB', title_no TEXT, title_name TEXT, chapter TEXT,
       section TEXT, heading TEXT, text TEXT, history_note TEXT, relevance TEXT, version TEXT)
-  -- official statute sections ('N.J.S.A. 10:4-12', section '10:4-12', chapter '10:4') and constitution
-  --   paragraphs. relevance: 'cited' (a Board document cites it), 'core', 'chapter_cited', 'general'.
+  -- official statute sections ('N.J.S.A. 10:4-12', section '10:4-12', chapter '10:4'), constitution paragraphs, the
+  --   State's rules for municipalities (corpus 'NJAC': 'N.J.A.C. 5:30-11.3', section '5:30-11.3') and the Local
+  --   Finance Board's published ethics opinions (corpus 'LFB': 'Local Finance Board Advisory Opinion 07-009'; heading
+  --   is the question put to it, history_note its answer, title_name the topic; names removed, not about Nutley).
+  --   relevance: 'cited' (a Board document cites it), 'core', 'chapter_cited', 'general'.
 law_history(first_section TEXT, last_section TEXT, origin TEXT, text TEXT)
   -- Legislative Counsel's table: the session laws that enacted/amended/repealed each section.
 law_changes(citation TEXT, change TEXT 'added'|'amended'|'removed', old_text TEXT, new_text TEXT,
@@ -214,6 +222,25 @@ payments(source_file TEXT, page_number INT, line_no INT, meeting_date TEXT, po_n
 bill_lists(source_file TEXT, meeting_date TEXT, list_date TEXT, line_count INT, parsed_total REAL,
       stated_total REAL, status TEXT 'reconciled'|'unreconciled'|'no_stated_total', regular_payroll REAL,
       overtime_payroll REAL, total_payroll REAL, grand_total REAL, ocr INT, total_note TEXT)
+  -- one row per bill list; stated_total is the list's own 'BILL LIST DEPARTMENT TOTALS' figure (bills only);
+  --   grand_total adds payroll.
+change_orders(measure_id TEXT, meeting_date TEXT, contractor TEXT, contractor_family TEXT, purpose TEXT, professional INT,
+      order_no TEXT, change_amount REAL, award_measure TEXT, original_amount REAL, earlier_orders REAL, new_total REAL,
+      percent_this_order REAL, percent_of_original REAL, list_year INT, list_original REAL, after_term TEXT,
+      replaced_by TEXT, approval TEXT, note TEXT, quote TEXT, source_file TEXT, page_number INT)
+  -- one row per resolution that changed a contract's price. percent_of_original is the RUNNING total of all change
+  --   orders on that contract in percent of its original price (NULL when a figure is not online). professional = 1:
+  --   law, engineering, planning or other consulting, which the State's 20 percent limit does not cover. list_year:
+  --   the yearly list in the Township's budget that has it (NULL: on none). Leave out rows with replaced_by set.
+change_order_lists(list_year INT, contractor TEXT, project TEXT, order_no TEXT, measure_id TEXT, change_amount REAL,
+      original_amount REAL, earlier_orders REAL, adjusted_total REAL, percent_printed REAL, source_file TEXT, page_number INT)
+change_order_list_pages(list_year INT, rows_listed INT, state TEXT 'lists change orders'|'blank'|'says: See attached File',
+      box TEXT 'ticked'|'not ticked', source_file TEXT, page_number INT)
+  -- the "Annual List of Change Orders" form each budget carries for the year before; the box says there were none.
+bid_actions(measure_id TEXT, meeting_date TEXT, kind TEXT 'one bidder'|'one bidder, rejected'|'rejected'|'re-advertised'|
+      'time to award expired', what TEXT, subject TEXT, firm TEXT, amount REAL, reason TEXT, quote TEXT, source_file TEXT,
+      page_number INT, said TEXT, said_file TEXT, said_page INT, approval TEXT)
+  -- bids or proposals the Board rejected, and awards whose papers say only one came in (a minimum: few say how many).
 campaign_finance(member_key TEXT, person TEXT, elec_name TEXT, election_year INT, election TEXT, jurisdiction TEXT,
       office TEXT, party TEXT, elec_eid TEXT, total_contributions REAL, total_expenses REAL, filings INT,
       first_filing TEXT, last_filing TEXT, source_file TEXT, page_number INT, quote TEXT)
@@ -235,8 +262,6 @@ campaign_vendor_matches(match_basis TEXT, name_key TEXT, contributor_names TEXT,
   --   document the USER supplied (document_type 'outside_record'). Not a Township record and not checked against
   --   ELEC: say "according to the ELEC summary the user supplied" whenever you use it. Totals are ELEC's online
   --   summary figures; $0.00 often means a paper filing, not no money. There are no individual donors here.
-  -- one row per bill list; stated_total is the list's own 'BILL LIST DEPARTMENT TOTALS' figure (bills only);
-  --   grand_total adds payroll.
 """.strip()
 
 

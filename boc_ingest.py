@@ -37,14 +37,15 @@ from boc_pdf import clean_page_text, extract_pages, is_transcript, sha256_file, 
 from boc_rag import build_chunks, index_chunks
 from boc_ordinances import parse_minutes_ordinance_headers, parse_ordinance_headers, store_ordinance_headers
 from boc_payments import BillList, parse_bill_list, store_bill_list
-from boc_votes import (GRID_TRIGGER, AgendaItem, CertifiedResult, MeasureTexts, attachment_measures,
-                       form_number, shingle_hashes,
-                       build_transcript_votes, build_typed_minutes_votes,
-                       certified_attachment_start, filed_page_kind, known_measure_ids, merge_typed_sections,
-                       resolve_grid_columns, title_session_date, typed_sections,
-                       load_agenda, ordinance_adopted_date, page_measures,
-                       parse_agenda, parse_certified_document, parse_minutes_attachments, store_agenda,
-                       store_certified, store_transcript)
+from boc_votes import (_GENERIC_AGENDA_WORDS, GRID_TRIGGER, TYPED_RES_NUMBER, AgendaItem, CertifiedResult, KnownMeasures,
+                       MeasureTexts, _resolution_title, _tokens, attachment_measures, build_transcript_votes,
+                       build_typed_minutes_votes, certified_attachment_start, continued_sitting_date, filed_page_kind,
+                       form_number, is_form_start, known_measure_ids, load_agenda, merge_typed_sections,
+                       minutes_body_pages,
+                       misnumbered_agenda, ordinance_adopted_date, page_measures, parse_agenda,
+                       parse_certified_document, parse_minutes_attachments, printed_first, renumbered_agenda, res_id,
+                       resolve_grid_columns, shingle_hashes, store_agenda, store_certified, store_transcript,
+                       title_session_date, typed_sections)
 
 log = logging.getLogger(__name__)
 
@@ -98,14 +99,21 @@ def own_identity(meta: DocumentMeta, pages: list[PageText], transcript: bool) ->
     return meta.model_copy(update={"document_type": own, "meeting_date": day})
 
 
-def _known_near(day: dt.date) -> dict[dt.date, set[str]] | None:
+def _meetings_filed_with(known: KnownMeasures, day: dt.date) -> KnownMeasures:
+    """The meetings whose signed forms a file of ``day`` can hold: those just around it, and those of the two years
+    before, whose change orders the clerk filed again as backup to the budget's yearly list (Resolution 287-10 of
+    December 21, 2010 with the minutes of May 3, 2011; 308-10 of December 30, 2010 with those of May 15, 2012)."""
+    return known.between(day - dt.timedelta(days=800), day + dt.timedelta(days=70))
+
+
+def _known_near(day: dt.date) -> KnownMeasures | None:
     """Measures the meetings around ``day`` are known to have taken up (read-only; None without a database)."""
     db = Path(get_settings().sqlite_path)
     if not db.exists():
         return None
     ro = sqlite3.connect(f"file:{db}?mode=ro", uri=True, timeout=60)
     try:
-        return {k: v for k, v in known_measure_ids(ro, day.year).items() if abs((k - day).days) <= 70}
+        return _meetings_filed_with(known_measure_ids(ro, day.year, back=2), day)
     finally:
         ro.close()
 
@@ -249,16 +257,86 @@ def split_resolution_packet(text: str, year: str | None = None, keep_unnumbered:
     return out
 
 
+def _named_that_year(conn: sqlite3.Connection, year: int) -> KnownMeasures:
+    """known_measure_ids without the transcript votes (which are what these texts help to work out), once a year."""
+    key = (id(conn), year)
+    if key not in _NAMED:
+        _NAMED[key] = known_measure_ids(conn, year, votes=False)
+    return _NAMED[key]
+
+
+def packet_resolutions(conn: sqlite3.Connection, src: str) -> dict[str, tuple[int, str]]:
+    """Each resolution of a posted packet: the page its form starts on and its own words, numbered as the vote ledger
+    numbers the form (page_measures). The packet's text alone can mislead: where the scan spoilt a form's number
+    ('No. 282-2]', 2021-11-04 p.1; 'Now 89-22', 2022-07-05 p.1) the first number after it is one the body cites (No.
+    59-21, the contract being amended) or a raffle licence's. A form whose number is not settled is left out."""
+    md = conn.execute("SELECT meeting_date FROM processed_files WHERE source_file = ?", (src,)).fetchone()
+    day = dt.date.fromisoformat(md[0]) if md and md[0] else None
+    pages = _pages_from_db(conn, src)
+    if day is None:
+        text = "\n".join(p.text for p in pages)
+        return {mid: (_page_of(pages, text.find(t.strip("\n")[:300])), t)
+                for mid, t in split_resolution_packet(text).items()}
+    settled, _ = page_measures(pages, DocumentType.RESOLUTION, day.year, known=_named_that_year(conn, day.year),
+                               packet_date=day)
+    forms: list[tuple[int, list[PageText]]] = []
+    for p in pages:
+        if is_form_start(p.text) or not forms:
+            forms.append((p.page_number, [p]))
+        else:
+            forms[-1][1].append(p)
+    out: dict[str, tuple[int, str]] = {}
+    for first, own in forms:
+        text = "\n".join(p.text for p in own)
+        parts = split_resolution_packet(text, f"{day.year % 100:02d}", keep_unnumbered=True)
+        mid = settled.get(first)
+        if len(parts) <= 1:            # one form: its settled number, else one printed in its heading
+            got = next(iter(parts), None)
+            if mid is None and got and not got.startswith("?") and _in_heading(text, got):
+                mid = got
+            parts = {mid: "\n" + text} if mid else {}
+        elif mid and mid not in parts:  # more forms on its pages (two to a page): the first is the settled one
+            parts = {(mid if k == 0 else got): t for k, (got, t) in enumerate(parts.items())}
+        for got, t in parts.items():
+            if got.startswith("?"):
+                continue
+            page = _page_of(own, text.find(t.strip("\n")[:300]))
+            out[got] = (out[got][0], out[got][1] + t) if got in out else (page, t)
+    return out
+
+
+def _page_of(pages: list[PageText], at: int) -> int:
+    """The page an offset into the pages' joined text falls on (the first page when the text was not found)."""
+    for p in pages:
+        if at <= len(p.text):
+            return p.page_number
+        at -= len(p.text) + 1
+    return pages[-1].page_number
+
+
+def _in_heading(text: str, mid: str) -> bool:
+    """Whether a form prints this number above its first WHEREAS or RESOLVED, not only in its words."""
+    body = _FORM_BODY.search(text)
+    num, yy = mid.split()[-1].split("-")
+    return bool(re.search(rf"(?<!\d)0*{num}\s*-\s*{yy}(?!\d)", text[:body.start() if body else 900]))
+
+
 _SPEAKER_LINE = re.compile(r"^(?:COMMISSIONER|MAYOR|MADAM CLERK|THE CLERK|MR\.|MS\.|MRS\.)[A-Z .'\-]*:", re.M)
 _VOTE_GRID = re.compile(r"Record\s*of\s*Vote", re.I)
 _OTHER_DOCUMENT = re.compile(r"\A\s*(?:Ordinance\s+No\b|AN\s+ORDINANCE\b)", re.I)
 
 
 def bound_in_forms(conn: sqlite3.Connection, src: str) -> dict[str, str]:
+    """The words of each signed resolution form bound into a minutes file (filed_forms, without the pages)."""
+    return {mid: t for mid, (_, t) in filed_forms(conn, src).items()}
+
+
+def filed_forms(conn: sqlite3.Connection, src: str) -> dict[str, tuple[int, str]]:
     """The signed resolution forms bound into a minutes file (2010-2015, before the Township posted resolution
     packets), each cut from its heading to its vote grid, so that a resolution read aloud without its number can be
-    matched to its own text. Transcript pages (three or more speaker lines) and a page that starts another document
-    (an ordinance) belong to no form, nor does a page after a form's grid unless it opens the next form."""
+    matched to its own text: the page it starts on and its words. Transcript pages (three or more speaker lines) and
+    a page that starts another document (an ordinance) belong to no form, nor does a page after a form's grid unless
+    it opens the next form."""
     forms: list[tuple[int, list[str]]] = []              # (page the form starts on, its pages' text)
     open_form = False
     md = conn.execute("SELECT meeting_date FROM processed_files WHERE source_file = ?", (src,)).fetchone()
@@ -285,28 +363,48 @@ def bound_in_forms(conn: sqlite3.Connection, src: str) -> dict[str, str]:
     start = certified_attachment_start(pages)
     if start is not None and md and md[0]:
         day = dt.date.fromisoformat(md[0])
-        key = (id(conn), day.year)
-        if key not in _NAMED:
-            _NAMED[key] = known_measure_ids(conn, day.year, votes=False)
-        settled, _, _ = attachment_measures(pages[start:], day.year, day, _NAMED[key])
-    out: dict[str, str] = {}
+        settled, _, _ = attachment_measures(pages[start:], day.year, day, _named_that_year(conn, day.year))
+    out: dict[str, tuple[int, str]] = {}
     for first, texts in forms:
-        got = split_resolution_packet("\n".join(texts), year, keep_unnumbered=True)
+        text = "\n".join(texts)
+        got = split_resolution_packet(text, year, keep_unnumbered=True)
         if len(got) <= 1 and kinds[first] == "form" and first in settled:
-            got = {settled[first]: "\n".join(texts)}
+            got = {settled[first]: text}
+        own = [PageText(page_number=first + k, text=t) for k, t in enumerate(texts)]    # a form's pages follow on
         for mid, seg in got.items():
             if mid.startswith("?"):
                 mid = f"?{sum(k.startswith('?') for k in out) + 1}"
-            out[mid] = out.get(mid, "") + "\n" + seg
+            page, before = out.get(mid) or (_page_of(own, text.find(seg.strip("\n")[:300])), "")
+            out[mid] = (page, before + "\n" + seg)
     return out
 
 
-_NAMED: dict[tuple[int, int], dict[dt.date, set[str]]] = {}     # known_measure_ids by connection and year
+def typed_resolutions(conn: sqlite3.Connection, src: str) -> dict[str, tuple[int, str]]:
+    """The resolutions printed in full in the clerk's typed minutes (2008-2009 and later continued sittings): the
+    page each starts on and its words, from its number to 'Introduced by Commissioner ...'."""
+    md = conn.execute("SELECT meeting_date FROM processed_files WHERE source_file = ?", (src,)).fetchone()
+    if not md or not md[0]:
+        return {}
+    pages = minutes_body_pages(_pages_from_db(conn, src))
+    text = "\n".join(p.text for p in pages)
+    heads = []
+    for line in re.finditer(r"(?m)^", text):
+        m = TYPED_RES_NUMBER.match(text, line.start())
+        if m and (m.group(1) or m.group(4) == md[0][2:4]):       # a bare '136-08' must carry the meeting's year
+            heads.append((m.start(), res_id(m.group(1) or m.group(3), m.group(2) or m.group(4))))
+    out: dict[str, tuple[int, str]] = {}
+    for (start, mid), end in zip(heads, [h[0] for h in heads[1:]] + [len(text)]):
+        seg = text[start:min(end, start + 6000)]
+        close = _TYPED_CLOSE.search(seg)
+        if close and re.search(r"(?i)WHEREAS|RESOLVED", seg[:close.start()]):
+            out.setdefault(mid, (_page_of(pages, start), seg[:close.start()]))
+    return out
 
 
-def _file_text(conn: sqlite3.Connection, src: str) -> str:
-    return "\n".join(t for (t,) in conn.execute("SELECT text FROM pages WHERE source_file = ? ORDER BY page_number",
-                                               (src,)))
+_TYPED_CLOSE = re.compile(r"(?i)\bIntroduced\s+by\s+(?:Commissioner|Mayor|Deputy)")
+
+
+_NAMED: dict[tuple[int, int], KnownMeasures] = {}     # known_measure_ids by connection and year
 
 
 _COMMON: dict[str, frozenset[int]] = {}
@@ -318,7 +416,7 @@ def common_resolution_wording(conn: sqlite3.Connection) -> frozenset[int]:
     if "all" not in _COMMON:
         per_measure: dict[str, set[int]] = {}
         for (src,) in conn.execute("SELECT source_file FROM processed_files WHERE document_type = 'resolution'"):
-            for mid, t in split_resolution_packet(_file_text(conn, src)).items():
+            for mid, (_, t) in packet_resolutions(conn, src).items():
                 per_measure.setdefault(mid, set()).update(shingle_hashes(t))
         # Counted within each year: a proclamation re-adopted every year (Organ Donor Month, Bike to Work Day) keeps
         # its own wording, while contract boilerplate that three resolutions of one year share is dropped.
@@ -355,13 +453,41 @@ def form_wording_by_year(conn: sqlite3.Connection) -> dict[str, frozenset[int]]:
     return _FORM_COMMON["all"]
 
 
-def measure_texts(conn: sqlite3.Connection, meeting_date: dt.date, agenda: list[AgendaItem]) -> MeasureTexts:
+def reorganization_agenda(conn: sqlite3.Connection, meeting_date: dt.date) -> list[AgendaItem]:
+    """The items of the day's own agenda for a reorganization meeting, where one is online beside the regular
+    session's: 'Reorganization Meeting / May 17, 2016 / 12:00 PM' (Resolutions 124-16 to 143-16) and 'PUBLIC MEETING /
+    TUESDAY, MAY 17, 2016 / 7:00 P.M.' (Resolutions 144-16 to 152-16)."""
+    ids = {r[0] for r in conn.execute(
+        "SELECT a.measure_id FROM agenda_items a JOIN pages g ON g.source_file = a.source_file AND g.page_number = 1 "
+        "WHERE a.meeting_date = ? AND g.text LIKE '%reorganization%meeting%'", (meeting_date.isoformat(),))}
+    return [a for a in load_agenda(conn, meeting_date) if a.measure_id in ids]
+
+
+def reorganization_inputs(conn: sqlite3.Connection, src: str, pages: list[PageText], meeting_date: dt.date,
+                          ) -> tuple[list[AgendaItem], MeasureTexts | None] | None:
+    """What identifies the measures of a reorganization meeting held on the same day as a regular session, or None if
+    this file is not the minutes of one. The day's agenda belongs to the regular session, so only the reorganization's
+    own agenda (2016-05-17), the signed forms filed with its minutes (2012-05-15) and numbers read aloud count."""
+    if not pages or "REORGANIZATION MEETING" not in pages[0].text.upper() or not conn.execute(
+            "SELECT COUNT(*) FROM processed_files WHERE meeting_date = ? AND document_type = 'minutes' AND "
+            "source_file <> ? AND source_file NOT IN (SELECT source_file FROM document_copies)",
+            (meeting_date.isoformat(), src)).fetchone()[0]:
+        return None
+    items = reorganization_agenda(conn, meeting_date)
+    if items:
+        return items, measure_texts(conn, meeting_date, items, frozenset(a.measure_id for a in items))
+    own = bound_in_forms(conn, src)
+    return [], MeasureTexts(own) if own else None
+
+
+def measure_texts(conn: sqlite3.Connection, meeting_date: dt.date, agenda: list[AgendaItem],
+                  only: frozenset[str] | None = None) -> MeasureTexts:
     """Each resolution's own text: the meeting's resolution packets, the signed forms bound into its minutes (2010-
-    2015, when no packets were posted), plus any agenda resolution filed elsewhere."""
+    2015, when no packets were posted), plus any agenda resolution filed elsewhere. ``only``: just these measures."""
     texts: dict[str, str] = {}
     for (src,) in conn.execute("SELECT source_file FROM processed_files WHERE document_type = 'resolution' AND "
                                "meeting_date = ?", (meeting_date.isoformat(),)):
-        for mid, t in split_resolution_packet(_file_text(conn, src)).items():
+        for mid, (_, t) in packet_resolutions(conn, src).items():
             texts[mid] = texts.get(mid, "") + t
     common = common_resolution_wording(conn)
     for (src,) in conn.execute("SELECT source_file FROM processed_files WHERE document_type = 'minutes' AND "
@@ -375,11 +501,11 @@ def measure_texts(conn: sqlite3.Connection, meeting_date: dt.date, agenda: list[
         if a.item_type == "resolution" and a.measure_id not in texts:
             for (src,) in conn.execute("SELECT DISTINCT source_file FROM chunks WHERE document_type = 'resolution' "
                                        "AND measure_id = ? LIMIT 2", (a.measure_id,)):
-                t = split_resolution_packet(_file_text(conn, src)).get(a.measure_id)
-                if t:
-                    texts[a.measure_id] = t
+                own = packet_resolutions(conn, src).get(a.measure_id)
+                if own:
+                    texts[a.measure_id] = own[1]
                     break
-    return MeasureTexts(texts, common)
+    return MeasureTexts({m: t for m, t in texts.items() if only is None or m in only}, common)
 
 
 def plausible_ordinances(conn: sqlite3.Connection, meeting_date: dt.date) -> Callable[[str], bool]:
@@ -461,11 +587,78 @@ def ordinance_file_items(conn: sqlite3.Connection, first: dt.date, last: dt.date
     return out
 
 
+def describe_signed_forms(conn: sqlite3.Connection, meeting_date: dt.date, agenda: list[AgendaItem],
+                          texts: MeasureTexts) -> int:
+    """Describe each signed form's votes by the agenda's line for its number, the clearest short description there is,
+    unless the form's own words show that the agenda gave the number to something else.
+
+    The March 7, 2017 agenda gave the PBA settlement No. 70-17, the number of the signed form that closed the meeting to
+    the public; the January 15, 2019 agenda swapped Nos. 11-19 and 12-19; the October 21, 2014 agenda printed No.
+    256-14 for two items; and on June 15, 2021 No. 140-21, the rescue squad's dissolution on the agenda, went to the
+    closed session instead. Such a form takes the other line printed with its number, or the line printed under
+    another number, whichever its words bear out; else what the form itself resolves. Returns how many forms were
+    described anew."""
+    rows = conn.execute("SELECT DISTINCT measure_id, source_file, measure_summary FROM votes WHERE meeting_date = ? AND "
+                        "vote_basis = 'certified_grid'", (meeting_date.isoformat(),)).fetchall()
+    if not rows:
+        return 0
+    mis = misnumbered_agenda(agenda, texts)
+    lines = {a.measure_id: a.description for a in agenda if a.description}
+    moved = {to: lines[was] for was, to in renumbered_agenda(agenda, texts, mis).items()}
+    first = printed_first(conn, meeting_date)
+    for mid, line in first.items():
+        # Of two items printed with one number, the one that is not on its form can be another form's: 'Award of Fair
+        # and Open Contract to Turnout Uniforms ... $60,500.00', printed No. 34-21 like the prosecutor's appointment
+        # (2021-02-16), is the signed form No. 32-21
+        form = texts.words.get(mid, set())
+        spare = min((line, lines.get(mid, "")), key=lambda x: _share_read(x, form))
+        item = AgendaItem(measure_id=mid, item_type="resolution", sponsor="", description=spare, page_number=0)
+        for to in renumbered_agenda([item], texts, frozenset({mid})).values():
+            moved.setdefault(to, spare)
+    n = 0
+    for mid, src, stored in rows:
+        summary, form = "" if mid in mis else lines.get(mid, ""), texts.words.get(mid, set())
+        if first.get(mid) and _share_read(first[mid], form) > _share_read(summary, form):
+            summary = first[mid]
+        if summary and _another_matter(summary, texts.text.get(mid, "")):
+            summary = ""
+        if not summary and _share_read(moved.get(mid, ""), form) >= 0.5:
+            summary = moved[mid]
+        if not summary and mid.startswith("ORD "):
+            title = conn.execute("SELECT title FROM ordinance_headers WHERE ord_no = ? AND title <> '' LIMIT 1",
+                                 (mid[4:],)).fetchone()
+            summary = title[0] if title else ""
+        if not summary and mid in texts.text:
+            summary = _resolution_title(texts.text[mid])
+        if summary and summary != stored:
+            conn.execute("UPDATE votes SET measure_summary = ? WHERE source_file = ? AND measure_id = ? AND "
+                         "meeting_date = ? AND vote_basis = 'certified_grid'", (summary, src, mid, meeting_date.isoformat()))
+            n += 1
+    return n
+
+
+def _share_read(line: str, form: set[str]) -> float:
+    """The share of an agenda line's particular words that are among a signed form's."""
+    words = _tokens(line) - _GENERIC_AGENDA_WORDS
+    return len(words & form) / len(words) if words else 0.0
+
+
+def _another_matter(line: str, form: str) -> bool:
+    """Whether a signed form is plainly about something other than an agenda line: a form of 25 or more content words
+    with fewer than a quarter of the line's, and with neither a dollar amount nor another resolution's number in common
+    ('Rescind Resolution No. 289-16 / Petty Cash Account' is No. 315-16, whose form does not say petty cash)."""
+    words, own = _tokens(line) - _GENERIC_AGENDA_WORDS, _tokens(form)
+    if len(own) < 25 or len(words) < 3 or len(words & own) * 4 >= len(words):
+        return False
+    return not {w for w in words & own if w.startswith("$") or re.fullmatch(r"\d+-\d\d", w)}
+
+
 def rebuild_minutes_votes(conn: sqlite3.Connection, meeting_date: dt.date) -> int:
     """Recompute minutes-derived votes for a date (after its agenda or certified records arrive):
     court-reporter transcripts (spoken responses) and typed minutes (the clerk's summaries)."""
     agenda = load_agenda(conn, meeting_date)
     texts = measure_texts(conn, meeting_date, agenda)
+    describe_signed_forms(conn, meeting_date, agenda, texts)
     # the ordinances whose own files name this day or a day the meeting continued to (within 60 days)
     ord_files = ordinance_file_items(conn, meeting_date, meeting_date + dt.timedelta(days=60))
     # resolutions a certified form or the typed minutes record as adopted at an earlier meeting: a later reading
@@ -481,18 +674,11 @@ def rebuild_minutes_votes(conn: sqlite3.Connection, meeting_date: dt.date) -> in
             "ORDER BY doc_format = 'text'", (meeting_date.isoformat(),)).fetchall():
         pages = _pages_from_db(conn, src)
         if fmt == "transcript":
-            # A noon reorganization meeting held on the same day as a regular session (2016-05-17) has no
-            # agenda of its own online; the day's agenda belongs to the regular session, so only numbers
-            # read aloud identify its measures.
-            reorg = bool(pages) and "REORGANIZATION MEETING" in pages[0].text.upper() and conn.execute(
-                "SELECT COUNT(*) FROM processed_files WHERE meeting_date = ? AND document_type = 'minutes' AND "
-                "source_file <> ? AND source_file NOT IN (SELECT source_file FROM document_copies)",
-                (meeting_date.isoformat(), src)).fetchone()[0] > 0
-            own = bound_in_forms(conn, src) if reorg else {}        # ... or the signed forms filed with its minutes
-            ledger = build_transcript_votes(src, pages, meeting_date, [] if reorg else agenda, title,
-                                            (MeasureTexts(own) if own else None) if reorg else texts, adopted_before,
+            reorg = reorganization_inputs(conn, src, pages, meeting_date)
+            items, own_texts = reorg if reorg is not None else (agenda, texts)
+            ledger = build_transcript_votes(src, pages, meeting_date, items, title, own_texts, adopted_before,
                                             plausible_ordinances(conn, meeting_date),
-                                            ordinance_files=None if reorg else ord_files)
+                                            ordinance_files=None if reorg is not None else ord_files)
             # the clerk's typed minutes bound into the same file (workshop session, continued meeting)
             for k, sec in enumerate(typed_sections(pages), start=1):
                 typed = build_typed_minutes_votes(src, sec, title_session_date(title, meeting_date), agenda)
@@ -593,7 +779,7 @@ def minutes_grids(conn: sqlite3.Connection | None = None, workers: int = 3) -> d
                         "ORDER BY meeting_date").fetchall()
     stats = {"files": 0, "with_attachments": 0, "certified_votes": 0, "exceptions": 0, "missing_pdf": 0}
     jobs = []
-    known_by_year: dict[int, dict[dt.date, set[str]]] = {}
+    known_by_year: dict[int, KnownMeasures] = {}
     for src, md in rows:
         path = pdf_dir / src
         if not path.exists():
@@ -606,9 +792,8 @@ def minutes_grids(conn: sqlite3.Connection | None = None, workers: int = 3) -> d
         known = None
         if d:
             if d.year not in known_by_year:
-                known_by_year[d.year] = known_measure_ids(conn, d.year)
-            yr = known_by_year[d.year]
-            known = {k: v for k, v in yr.items() if abs((k - d).days) <= 70}
+                known_by_year[d.year] = known_measure_ids(conn, d.year, back=2)
+            known = _meetings_filed_with(known_by_year[d.year], d)
         jobs.append((str(path), src, md, pages, known))
     dates: set[dt.date] = set()
     with ProcessPoolExecutor(max_workers=workers, initializer=_worker_init, max_tasks_per_child=20) as pool:
@@ -666,7 +851,7 @@ def regrid(conn: sqlite3.Connection | None = None, files: list[str] | None = Non
     files = files if files is not None else regrid_candidates(conn)
     stats = {"files": 0, "missing_pdf": 0, "certified_votes_before": 0, "certified_votes": 0, "exceptions": 0}
     jobs, info = [], {}
-    known_by_year: dict[int, dict[dt.date, set[str]]] = {}
+    known_by_year: dict[int, KnownMeasures] = {}
     for src in files:
         row = conn.execute("SELECT document_type, meeting_date, title FROM processed_files WHERE source_file = ?",
                            (src,)).fetchone()
@@ -682,8 +867,8 @@ def regrid(conn: sqlite3.Connection | None = None, files: list[str] | None = Non
         known = None
         if dtype in ("minutes", "resolution") and d:
             if d.year not in known_by_year:
-                known_by_year[d.year] = known_measure_ids(conn, d.year)
-            known = {k: v for k, v in known_by_year[d.year].items() if abs((k - d).days) <= 70}
+                known_by_year[d.year] = known_measure_ids(conn, d.year, back=2)
+            known = _meetings_filed_with(known_by_year[d.year], d)
         info[src] = (dtype, d, title or "")
         jobs.append((str(pdf_dir / src), src, dtype, md, _pages_from_db(conn, src), known))
     with ProcessPoolExecutor(max_workers=workers, initializer=_worker_init, max_tasks_per_child=20) as pool:
@@ -772,33 +957,6 @@ def redate_certified_ordinances(conn: sqlite3.Connection) -> int:
 
 _FORM_HEADER_DATE = re.compile(r"(?is)Introduced\s+by.{0,120}?Date\s*[:;]?\s*(January|February|March|April|May|June|"
                                r"July|August|September|October|November|December)\s+(\d{1,2})\s*,?\s*(\d{4})")
-# also 'Continued from March 7, 2017 Meeting' (RES 69-17) and the two-column header 'Date: March 13, 2017 Continued /
-# Commissioner Alphonse Petracco Meeting of March 7, 2017' (RES 72-17)
-_FORM_CONTINUED = re.compile(r"(?is)\b(?:continued|adjourned|reconvened)\s*meeting|\bcontinuation\s+of\b"
-                             r"|\bcontinued\s+from\b|\bcontinued\b.{0,60}?\bmeeting\s+of\b")
-_FORM_SITTING_DATE = re.compile(r"(?i)(?:\bDa[tl]e\W{0,3}|\bmeeting\s+held\W{0,3})(January|February|March|April|May|June|"
-                                r"July|August|September|October|November|December)\s+(\d{1,2})(?:st|nd|rd|th)?\b")
-
-
-def continued_sitting_date(text: str, packet: dt.date) -> dt.date | None:
-    """The later day a signed form says it was adopted, when that was a continued meeting of its packet's meeting:
-    'Date: January 7, 2011 ... (Continued meeting of January 4, 2011)', or the certification '... adopted ... at a
-    regular meeting held December 9, 2011 (Continued Meeting of December 6, 2011)'. The year is taken from the
-    packet, because scans garble it ('20 I J', '201 l'); only days 1-60 after the packet count, and every such
-    date on the form must agree."""
-    if not _FORM_CONTINUED.search(text):
-        return None
-    later: set[dt.date] = set()
-    for m in _FORM_SITTING_DATE.finditer(text):
-        month = dt.datetime.strptime(m.group(1).title(), "%B").month
-        for year in (packet.year, packet.year + 1):
-            try:
-                d = dt.date(year, month, int(m.group(2)))
-            except ValueError:
-                continue
-            if 0 < (d - packet).days <= 60:
-                later.add(d)
-    return later.pop() if len(later) == 1 else None
 
 
 def _signed_form_text(conn: sqlite3.Connection, src: str, page: int, mid: str) -> str | None:
@@ -892,7 +1050,8 @@ def redate_certified_resolutions(conn: sqlite3.Connection) -> set[str]:
 # so a parser fix also reaches the cached database. Text extraction itself (boc_pdf.py) needs the PDFs, which the
 # sync does not keep: re-reading them is a local --refresh-text run.
 DERIVE_SOURCES = ("boc_boards.py", "boc_dedupe.py", "boc_ingest.py", "boc_law.py", "boc_members.py", "boc_models.py",
-                  "boc_ordinances.py", "boc_planning.py", "boc_rag.py", "boc_site.py", "boc_votes.py")
+                  "boc_ordinances.py", "boc_planning.py", "boc_rag.py", "boc_site.py", "boc_votes.py",
+                  "reference/roll_call_labels.csv")
 
 
 def derive_fingerprint() -> str:
@@ -926,7 +1085,7 @@ def rederive(conn: sqlite3.Connection | None = None, chunks: bool = False) -> di
     copies = boc_dedupe.copy_files(conn)
     rows = conn.execute("SELECT source_file, meeting_date, document_type, title, sha256 FROM processed_files "
                         "WHERE document_type != 'law' ORDER BY meeting_date").fetchall()
-    known_by_year: dict[int, dict[dt.date, set[str]]] = {}
+    known_by_year: dict[int, KnownMeasures] = {}
     for src, md, dtype, title, sha in rows:
         pages = _pages_from_db(conn, src)
         mdate = _date(md)
@@ -963,8 +1122,10 @@ def rederive(conn: sqlite3.Connection | None = None, chunks: bool = False) -> di
         conn.commit()
     stats["resolution_dates_redated"] = len(redate_certified_resolutions(conn))   # after the agendas, before the
     conn.commit()                                                                  # minutes votes that defer to them
-    for (md,) in conn.execute("SELECT DISTINCT meeting_date FROM processed_files WHERE document_type = 'minutes' "
-                              "AND meeting_date IS NOT NULL").fetchall():
+    # every date with minutes or signed forms (a form's votes are dated by its certification: 2018-12-20's ordinances)
+    for (md,) in conn.execute("SELECT meeting_date FROM processed_files WHERE document_type IN ('minutes', 'resolution') "
+                              "AND meeting_date IS NOT NULL UNION SELECT meeting_date FROM votes WHERE "
+                              "vote_basis = 'certified_grid' AND meeting_date IS NOT NULL ORDER BY 1").fetchall():
         stats["transcript_votes"] += rebuild_minutes_votes(conn, dt.date.fromisoformat(md))
         stats["minutes_dates"] += 1
         conn.commit()

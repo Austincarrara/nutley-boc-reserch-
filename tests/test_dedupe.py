@@ -119,3 +119,20 @@ def test_minutes_also_posted_behind_another_meetings_agenda_link_are_one_copy():
     _file(conn, "2010-02-02_minutes_Minutes_3f7305.pdf", "2010-02-02", "minutes", body)
     copies = boc_dedupe.find_copies(conn)
     assert [(c[0], c[1]) for c in copies] == [("2010-02-16_agenda_Agenda_16ac14.pdf", "2010-02-02_minutes_Minutes_3f7305.pdf")]
+
+
+def test_roll_calls_read_from_a_second_copy_of_the_minutes_are_not_counted_twice():
+    # the Feb 2, 2010 minutes are also behind the "Agenda" link of Feb 16, 2010; votes stored from the second file
+    # before it was known to be a copy must go, and the kept file's stay
+    conn = _db()
+    text = " ".join(f"No. {n}-10 Introduced by Commissioner Tucci, seconded by Commissioner Evans. All ayes on a roll "
+                    f"call vote. Resolution number {n} concerns item {n * 7} of the calendar." for n in range(30, 60))
+    _file(conn, "2010-02-02_minutes_Minutes_3f.pdf", "2010-02-02", "minutes", [text])
+    _file(conn, "2010-02-16_agenda_Agenda_16.pdf", "2010-02-16", "minutes", [text])
+    for src in ("2010-02-02_minutes_Minutes_3f.pdf", "2010-02-16_agenda_Agenda_16.pdf"):
+        conn.execute("INSERT INTO votes (source_file, page_number, meeting_date, measure_id, measure_summary, commissioner,"
+                     " vote, action, roll_call_seq, measure_match, vote_basis) VALUES (?,1,'2010-02-02','RES 33-10','',"
+                     "'TUCCI','AYE','adoption',1,'minutes_record','minutes_summary')", (src,))
+    stats = boc_dedupe.mark_copies(conn, boc_dedupe.find_copies(conn))
+    assert stats["minutes_votes_removed"] == 1
+    assert conn.execute("SELECT source_file FROM votes").fetchall() == [("2010-02-02_minutes_Minutes_3f.pdf",)]

@@ -185,6 +185,12 @@ def sync(full: bool = False, refresh_days: int = 120, workers: int = 3, evaluate
         except Exception as e:  # the Legislature's server being down must not stop the sync
             log.warning("law refresh failed: %s", e)
             report["law"] = {"error": str(e)[:300], "relevance": mark_relevance(conn)}
+        try:                                              # the State's rules and ethics opinions (boc_rules.py)
+            from boc_rules import sync as sync_rules
+            report["state_rules"] = sync_rules(conn)
+        except Exception as e:  # the Division's site being down must not stop the sync
+            log.warning("state rules refresh failed: %s", e)
+            report["state_rules"] = {"error": str(e)[:300]}
     else:
         report["law"] = {"relevance": mark_relevance(conn)} if conn.execute(
             "SELECT 1 FROM sqlite_master WHERE name = 'law_sections'").fetchone() else "skipped"

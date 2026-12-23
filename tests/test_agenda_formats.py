@@ -185,3 +185,85 @@ def test_a_slash_scanned_as_I_after_the_number_2025() -> None:
     assert got["ORD 3594"][:2] == ("ordinance_intro", "EVANS") and "$1,897,000.00" in got["ORD 3594"][2]
     assert got["ORD 3595"][:2] == ("ordinance_intro", "EVANS")
     assert "ORD 3275" not in got
+
+
+def test_headings_with_a_bracket_the_scan_bent_2014_2025() -> None:
+    """'RESOLUTIONS: (23}' hid all of the December 2, 2025 items, 'RESOLUTIONS: {111' all of April 1, 2014's, and
+    'ORDINANCE PUBLIC HEARINGS: {1)' the ordinance under it."""
+    got = _items(
+        "ORDINANCE(S) ON SECOND READING AND PUBLIC HEARING(S):\nNone.\nRESOLUTIONS: (23}\nCommissioner Thomas J. Evans: (5)\n"
+        "No. 339-25/ Resolution to rescind Resolution No. 315-25/Overpayment of utility\ncharges\n"
+        "Commissioner Mauro G. Tucci: (3}\nNo. 335-25/ Authorize and approve 2025 Budget Transfer in the amount of\n$90,000.00\n")
+    assert got["RES 339-25"] == ("resolution", "EVANS", "Resolution to rescind Resolution No. 315-25/Overpayment of utility charges")
+    assert got["RES 335-25"][1:] == ("TUCCI", "Authorize and approve 2025 Budget Transfer in the amount of $90,000.00")
+    got = _items(
+        "ORDINANCE PUBLIC HEARINGS: {1)\nCommissioner Rogers/Ordinance No. 3279\n"
+        '"AN ORDINANCE TO AMEND AN ORDINANCE CODIFIED IN THE CODE OF THE\nTOWNSHIP OF NUTLEY, CHAPTER 29".\n'
+        "RESOLUTIONS: {111\nCommissioner Rogers (3)\nNo. 75-14/Nutley Walks to School Program\n"
+        "Commissioner Tucci (21\nNo. ;81-14/Broadcasting of Commission Meetings\n")
+    assert got["ORD 3279"][:2] == ("ordinance_adopt", "ROGERS")
+    assert got["RES 75-14"][1:] == ("ROGERS", "Nutley Walks to School Program")
+    assert got["RES 81-14"][0] == "resolution"
+
+
+def test_item_numbers_the_scan_smudged() -> None:
+    got = _items(
+        "RESOLUTIONS: (9)\nCommissioner Tucci (1)\n"
+        ",o. 118-I 4/Honor & Congratulate Members & Coaches/Girls Seventh Grade Basketball\nTeam , ~. : ~~~\n"
+        "Commissioner Evans (6)\nNo.. 27.2 -14/Authorize Issue of Duplicate Tax Sale Certificates/US Bank\n"
+        "No. 58/14/Authorize Award of Contract/Reliance Graphics, Inc.\n"
+        "No.. 2.4 4A-14/Amendment To Resolution 244-14/Award of Contract to AJM Contractors\n")
+    assert got["RES 118-14"][1:] == ("TUCCI", "Honor & Congratulate Members & Coaches/Girls Seventh Grade Basketball Team")
+    assert got["RES 272-14"][2].startswith("Authorize Issue of Duplicate Tax Sale")
+    assert got["RES 58-14"][2] == "Authorize Award of Contract/Reliance Graphics, Inc."
+    assert got["RES 244A-14"][2].startswith("Amendment To Resolution 244-14")
+
+
+def test_sponsor_headings_the_scan_broke() -> None:
+    """A heading that was not read left its resolutions under the sponsor before it."""
+    got = _items(
+        "RESOLUTIONS: (12)\nCommissioner Rogers :(1)\nNo. 42-16 / National Heart Health Month\n"
+        "Commissioner Tu cci: (2) ~ ~\nNo. 45-16/Award of Contract for Tree Removal Services\n"
+        "Commissioner Evans :( 3)\nNo. 39-16 / Authorize Firm as Counsel Concerning Affordable Housing\n"
+        "Com.i sioner Scarpelli (5):\nNo. 37-16 / Authorize Advertisement for Sealed Bids\n")
+    assert {k: v[1] for k, v in got.items()} == {"RES 42-16": "ROGERS", "RES 45-16": "TUCCI", "RES 39-16": "EVANS",
+                                                 "RES 37-16": "SCARPELLI"}
+
+
+def test_items_listed_outside_the_resolutions_section() -> None:
+    """2016-05-17: the budget's adoption with the public hearings; 2026-06-04: three items under '2026 MUNICIPAL BUDGET';
+    2015-09-23: a special meeting's own heading; 2026-04-07: an item after a note on the line before it."""
+    got = _items("ORDINANCE PUBLIC HEARINGS: (1)\nCommissioner Evans/Ordinance No. 3337\n"
+                 '"AN ORDINANCE TO EXCEED THE MUNICIPAL BUDGET APPROPRIATION LIMITS AND TO ESTABLISH A CAP BANK"\n'
+                 "2016 Municipal Budget\nPublic Hearing: No. 100-16 / Budget Adoption (INTRODUCED APRIL 19, 2016)\n"
+                 "RESOLUTIONS: (9)\nCommissioner Tucci:(1)\nNo. 152-16/ Monsignor Owens Park Development Project\n")
+    assert got["RES 100-16"] == ("resolution", "", "Budget Adoption (INTRODUCED APRIL 19, 2016)")
+    assert got["RES 152-16"][1] == "TUCCI" and "Budget Adoption" not in got["ORD 3337"][2]
+    got = _items("COMMUNICATIONS: (5)\n2026 MUNICIPAL BUDGET\nCOMMISSIONER THOMAS J. EVANS\n"
+                 "No. 142-26 / Final Adoption of the 2026 Municipal Budget as amended\nORDINANCE INTRODUCTIONS: (0)\nRESOLUTIONS: (1)\n"
+                 "Commissioner Thomas J. Evans: (1)\nNo. 137-26 / Refund overpayment of tax charges\n(TABLED) No. 140-26 / Change Order No. 4\n")
+    assert got["RES 142-26"][2] == "Final Adoption of the 2026 Municipal Budget as amended"
+    assert got["RES 137-26"][1] == "EVANS" and got["RES 140-26"][1:] == ("EVANS", "Change Order No. 4")
+    got = _items("BOARD OF COMMISSIONERS RESOLUTIONS:\nNo. 277-15/Amend Municipal Shared Services Defense Agreement\n")
+    assert got == {"RES 277-15": ("resolution", "", "Amend Municipal Shared Services Defense Agreement")}
+
+
+def test_items_without_their_no_and_the_end_of_the_list() -> None:
+    """2018-02-20 p.3 leaves 'No.' off three items; what follows the list is not part of its last item."""
+    got = _items("RESOLUTIONS: (9)\nCommissioner Evans: (1)\nNo.50-18 / Refund Permit Fee to Holy Family Catholic Church\n"
+                 "Mayor Scarpelli: (3)\n49-18 / Special Ruling to Permit Renewal of Inactive License\n"
+                 "56-18 / Authorize Transfer of 2017 Appropriation Reserves / Water\n"
+                 "MEETING OPEN TO THE PUBLIC (5 MINUTES):\nADJOURNMENT:\n")
+    assert got["RES 49-18"][1:] == ("SCARPELLI", "Special Ruling to Permit Renewal of Inactive License")
+    assert got["RES 56-18"][2] == "Authorize Transfer of 2017 Appropriation Reserves / Water"
+    # an amount or another number at the start of a line is not an item
+    assert _items("RESOLUTIONS: (1)\nMayor Tucci (1)\nNo. 60-12/Authorize Refund Overpayment Water Charges/License\n21-12/$40.00\n") == {
+        "RES 60-12": ("resolution", "TUCCI", "Authorize Refund Overpayment Water Charges/License 21-12/$40.00")}
+
+
+def test_an_item_with_a_placeholder_for_its_number_is_left_out() -> None:
+    """'No. 000-25 / ... TABLED' (2025-12-02 p.4), 'No. 00-23' (2023-10-17 p.3, adopted as No. 253-23)."""
+    got = _items("RESOLUTIONS: (3)\nMayor John V. Kelly, III: (3)\nNo. 349-25 / Authorize an agreement with Northwest Essex\n"
+                 "No. 000-25 / Authorize the payment of $50,000 pursuant to an agreement TABLED\n"
+                 "No. 347-25/ Person-to-person transfer of Plenary Retail Consumption License\n")
+    assert set(got) == {"RES 349-25", "RES 347-25"}

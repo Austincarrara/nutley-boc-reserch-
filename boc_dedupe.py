@@ -142,7 +142,14 @@ def mark_copies(conn: sqlite3.Connection, copies: list[tuple[str, str, float, st
     conn.execute("DELETE FROM document_copies")
     conn.executemany("INSERT INTO document_copies (source_file, same_as, similarity, rule) VALUES (?,?,?,?)",
                      copies)
+    minutes = {r[0] for r in conn.execute("SELECT source_file FROM processed_files WHERE document_type = 'minutes'")}
+    has_votes = conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'votes'").fetchone() is not None
+    stats["minutes_votes_removed"] = 0
     for src, *_ in copies:
+        if has_votes and src in minutes:   # roll calls read from the second copy of the same minutes (Feb 2, 2010)
+            stats["minutes_votes_removed"] += conn.execute(
+                "DELETE FROM votes WHERE source_file = ? AND vote_basis <> 'certified_grid'", (src,)).rowcount
+            conn.execute("DELETE FROM vote_exceptions WHERE source_file = ?", (src,))
         ids = delete_chunks(conn, src)
         conn.executemany("INSERT OR IGNORE INTO chunk_tombstones (chunk_id) VALUES (?)", [(i,) for i in ids])
         stats["chunks_removed"] += len(ids)
