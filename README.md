@@ -93,6 +93,12 @@ votes for No. 357-16. An ordinance already voted on at a sitting is not credited
 second vote: an unnumbered motion is matched to the agenda ordinance whose title was read, or left
 `UNIDENTIFIED` (its summary keeps what was read). A bare "I'll move it." right after a hearing is closed is the vote on that ordinance. When a member votes Aye on a list but abstains on one item ("Aye, with the exception of Item Number 25-00890, which I abstain on."), the AYE stays in `votes` and the member's words go to `vote_exceptions` as `partial_abstention`. A member who answers, is queried ("No?") and answers differently is recorded with the corrected answer, and both answers are kept as `vote_corrected` ("Aye. … No, no. All right. I'm mixed up guys, sorry.", Feb 19, 2019); so is one who takes back a finished answer in the same breath ("Aye. Oh, I'm sorry. I abstain.", Dec 1, 2020, an abstention as the signed form records). When the Board takes a roll call again ("Revote. … call the roll again.", June 20, 2017), the revote is the vote and the first answers are kept as `superseded_by_revote`, so nothing is counted twice. Courtesies are not votes ("No worries. Thank you." is not a NAY).
 
+**What the clerk typed beside a mark** ("ABSTAINED DUE TO CONFLICT", "Stepped Away", "Exited at 7:50 PM", "Via Phone") is
+kept as an exception with reason `clerk_note`, and decides what a mark means where the two differ: an abstention typed in
+the Absent/Excused row is `ABSTAIN` (Cocchiola, RES 308-10 and 218-11), "Stepped Away" in the Not Voting row is `ABSENT`
+(Tucci, RES 170-17 to 173-17). A roll call broken off by a remark and resumed is one vote; one stopped and taken again keeps
+only the second, with the first answers as `superseded_by_revote`.
+
 ## Architecture
 
 | Module | Role |
@@ -118,6 +124,10 @@ second vote: an unnumbered motion is matched to the agenda ordinance whose title
 | `boc_planning.py` | Reads the Planning Board's calendar (2016 to date) into `pb_meetings` and its files into the document store (SHA-256, OCR); reads the Mayor's and the commissioner's lines from its minutes' roll calls and votes into `pb_member_records`, with the heading and motion above each vote and every member's answers counted; flags a vote on which the member the roll call names as the Mayor's designee voted with the Mayor; the weekly sync refreshes the last two years |
 | `boc_site.py` | Reads the Township website's pages about the Board (the roster since 1912, the list of mayors, the biographies, the boards' pages) into `township_pages`, keeping a page found at two addresses once (SHA-256 of its text); reads the roster and the mayors list row by row into `township_roster`; registers every file on the Public Notices and Roche pages (blank forms and outside links left out) and downloads and reads them like any other document |
 | `boc_boards.py` | Reads the other boards' calendars (zoning, historic preservation, rent leveling, shade tree, library) into `board_meetings` and their agendas, minutes and resolutions into the document store (SHA-256, OCR); skips residents' property applications; keeps each sentence naming the Board, or a commissioner or the Mayor by title, in `board_mentions`; the weekly sync refreshes the last two years |
+| `boc_contracts.py` | Change orders since 2008 (contractor, amount, original price, running percentage, the reason the resolution gives), the yearly lists of change orders over 20 percent bound into the budgets, and what became of each bid opening (rejected, one bidder) -> `change_orders`, `change_order_lists`, `change_order_list_pages`, `bid_actions`. Hand-read rows are in `reference/`, each with its file, page and quote |
+| `boc_rules.py` | The State's rules for municipalities (N.J.A.C. Title 5, as posted by the Division of Local Government Services) and the Local Finance Board's ethics opinions -> `law_sections` (corpus `NJAC`, `LFB`). The opinions concern other towns' officials, names removed: they show how the law has been read, never a finding about a Nutley commissioner |
+| `reference/roll_call_labels.csv` | Votes whose words do not say what was voted on, tied to their measure by reading the page; each row says why. A row that no longer fits exactly one roll call is skipped with a warning |
+| `boc_notices.py`, `report_contracts.py` | **Not finished.** `boc_notices.py` is used only for the ordinance statuses in the report; `report_contracts.py` is not used yet: the Clerk's legal notices (ordinance votes, contract awards) and the report's sections on change orders and bidding |
 | `report_boc.py` | Writes `reports/boc_knowledge_report.md` and CSVs (meetings, ordinances, split votes, non-fair-and-open contracts, closed sessions, `member_payments.csv` for bill-list lines made out to Board members by name, `commissioner_disclosures.csv` and `disclosure_matches.csv` for the disclosure statements) from the read-only database |
 | `overview_boc.py` | One-page HTML overview (`reports/overview.html`): coverage, findings, members, the eval questions and the modules, all read from the database and the report |
 | `eval_boc.py` | Thirty-one ground-truth questions (the spec's ten plus payments, abstentions, campaign finance, contributions, the annual audits, a redevelopment plan, a settlement, the tax levy, a member marked yes on votes they missed, two votes on which the transcript and the signed form disagree (one the 2022 Mayor's own appointment), an ordinance whose introduction was voted down, an election result, a budget workshop known only from a notice and an agenda, a Planning Board vote, a Historic Preservation Commission record, the Township website's roster, and a public notice continuing a meeting); exits non-zero unless all pass |
@@ -135,7 +145,7 @@ export GOOGLE_API_KEY=...                                   # optional, see belo
 
 **The knowledge base.** A fresh clone has no database: the 3 GB of meeting PDFs and the statute files
 are not in git (they are public, and `python sync_boc.py --full` downloads and reads them again). The
-database built from them ships compressed in `seed/` (three parts, about 137 MB). Restore it with
+database built from them ships compressed in `seed/` (four parts; see `seed/SHA256SUMS`). Restore it with
 
 ```bash
 mkdir -p data && cat seed/boc.sqlite3.xz.part-* | xz -d > data/boc.sqlite3
@@ -398,14 +408,15 @@ certain stays `UNIDENTIFIED`. Further rules, each from a case found in the trans
 * An "Adopt" ordinance file is not proof of adoption: 36 of them repeat the introduction file word
   for word. The report counts an ordinance as adopted only on a recorded adoption roll call.
 
-Coverage on 2026-12-22: 4,503 files (4,433 documents once 70 re-posted copies are counted once, including
+Coverage on 2026-12-23: 4,503 files (4,432 documents once 71 re-posted copies are counted once, including
 576 Township news releases, 435 Planning Board files from 2016-2026 with 498 lines for the Mayor and the
 commissioner, 406 files of the Township's other boards from 2016-2026 with 42 sentences naming the Board or a
 member by title, 407 public notices and 17 pages from the Township's website with its 77-row roster of
 commissioners and mayors since 1912, and 7 outside records such as the county's election results), 56,393
 document pages, 518 Board
-meeting dates (501 held, 443 with minutes online), 9,707 roll calls and 46,758 member votes
-(21,237 from certified forms, 19,706 from transcripts, 5,815 from typed minutes), 553 ordinance numbers,
+meeting dates (501 held, 443 with minutes online), 9,559 roll calls and 46,626 member votes
+(23,031 from certified forms, 17,893 from transcripts, 5,702 from typed minutes), 553 ordinance numbers,
 54,742 bill-list payment lines from 258 bill lists, 124 Township finance records (7,803 pages; 17 annual
 audits, 2009-2025, with 58 recommendations and 335 officials-schedule rows), 373 department reports, 1,243
-itemized campaign contributions (outside record) and 55,955 NJ statute sections.
+itemized campaign contributions (outside record), 55,955 NJ statute sections, 388 sections of the State's rules for
+municipalities and 52 ethics opinions. 585 spoken roll calls still have no identified measure (842 on 2026-12-22).

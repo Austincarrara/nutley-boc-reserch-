@@ -236,6 +236,12 @@ def sync(full: bool = False, refresh_days: int = 120, workers: int = 3, evaluate
     report["member_rows"] = sync_member_tables(conn)      # membership/office timelines (code-defined, quoted)
     from boc_finance import rebuild as rebuild_audits
     report["audits"] = rebuild_audits(conn)               # auditor's recommendations + officials in office
+    try:                                                  # change orders, yearly lists over 20 percent, bid outcomes
+        from boc_contracts import rebuild as rebuild_contracts
+        report["contracts"] = rebuild_contracts(conn)
+    except Exception as e:  # a page no longer reading like its hand-read reference row must not stop the sync
+        log.warning("change-order tables not rebuilt: %s", e)
+        report["contracts"] = {"error": str(e)[:300]}
     conn.commit()
     # Re-chunking a file deletes and re-inserts its keyword-index rows; merging the index's segments keeps it
     # (and the cached database) from growing with every run: one full re-derive tripled it, 60 MB -> 190 MB.

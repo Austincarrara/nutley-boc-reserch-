@@ -65,7 +65,7 @@ def stats(conn: sqlite3.Connection, today: str) -> dict:
         "votes": conn.execute("SELECT COUNT(*) FROM votes").fetchone()[0], "roll_calls": rc, "unanimous": unan,
         "by_basis": dict(conn.execute("SELECT vote_basis, COUNT(*) FROM votes GROUP BY 1")),
         "payments": pay[0], "bill_lists": pay[1], "pay_first": pay[2], "pay_last": pay[3],
-        "statutes": conn.execute("SELECT COUNT(*) FROM law_sections").fetchone()[0],
+        "statutes": conn.execute("SELECT COUNT(*) FROM law_sections WHERE corpus IN ('NJSA', 'NJCONST')").fetchone()[0],
         "contributions": conn.execute("SELECT COUNT(*) FROM campaign_contributions").fetchone()[0],
         "elections": conn.execute("SELECT COUNT(*) FROM campaign_finance").fetchone()[0],
         "nays": conn.execute("SELECT COUNT(*) FROM (SELECT 1 FROM votes GROUP BY source_file, roll_call_seq, "

@@ -177,13 +177,20 @@ def coverage(conn: sqlite3.Connection, today: str) -> str:
                "verbatim roll call; `minutes_summary` = the clerk's typed minutes. When sources disagree, the "
                "vote is not entered; it is listed as an exception.\n")
     out.append(table(["Unresolved item (not entered as a vote)", "Source", "Count"], conn.execute(
-        "SELECT reason, basis, COUNT(*) FROM vote_exceptions GROUP BY 1, 2 ORDER BY 3 DESC")))
-    law = conn.execute("SELECT COUNT(*), COUNT(DISTINCT title_no) FROM law_sections").fetchone()
-    ver = conn.execute("SELECT group_concat(DISTINCT version) FROM law_sources").fetchone()[0]
+        "SELECT reason, basis, COUNT(*) FROM vote_exceptions WHERE reason <> 'clerk_note' GROUP BY 1, 2 ORDER BY 3 DESC")))
+    notes = conn.execute("SELECT COUNT(*), COUNT(DISTINCT source_file) FROM vote_exceptions WHERE reason = 'clerk_note'").fetchone()
+    if notes[0]:
+        out.append(f"\nBeside **{notes[0]:,}** marks on the signed forms the clerk also typed a note, such as \"Via Phone\", \"Exited "
+                   "at 7:50 PM\" or \"Abstained\". The note is kept with the vote (`vote_exceptions`, reason `clerk_note`).\n")
+    law = conn.execute("SELECT SUM(corpus IN ('NJSA', 'NJCONST')), COUNT(DISTINCT CASE WHEN corpus = 'NJSA' THEN title_no END), "
+                       "SUM(corpus = 'NJAC'), SUM(corpus = 'LFB') FROM law_sections").fetchone()
+    ver = conn.execute("SELECT group_concat(version, '; ') FROM law_sources WHERE bundle IN ('STATUTES', 'NJCONST')").fetchone()[0]
     cites = conn.execute("SELECT COUNT(*) FROM law_citations WHERE source_file NOT IN (SELECT source_file FROM "
                          f"processed_files WHERE document_type IN {NOT_BOARD_SQL})").fetchone()[0]
     media = conn.execute("SELECT COUNT(*), MIN(meeting_date), MAX(meeting_date) FROM media_links").fetchone()
-    out.append(f"\nNew Jersey statutes stored: **{law[0]:,}** sections from **{law[1]}** titles ({cell(ver)}). "
+    out.append(f"\nNew Jersey statutes stored: **{law[0]:,}** sections, the State Constitution's included, from **{law[1]}** "
+               f"titles ({cell(ver)}); State rules for municipalities (N.J.A.C.): **{law[2] or 0:,}** sections; Local Finance "
+               f"Board ethics opinions: **{law[3] or 0:,}**. "
                f"Statute citations found in Board documents: **{cites:,}**. Audio/video links: **{media[0]}** "
                f"({media[1]} to {media[2]}).\n")
     return "\n".join(out)
@@ -1988,6 +1995,32 @@ _BOND = re.compile(r"\bBOND\s+ORDINANCE\b|AUTHORIZ\w*\s+(?:THE\s+)?ISSUANCE\s+OF
                    r"(?:(?:GENERAL\s+IMPROVEMENT|WATER|SEWER|UTILITY|SCHOOL|REFUNDING)\s+)?(?:BONDS|NOTES)\b", re.I)
 
 
+
+def adoption_notices(conn: sqlite3.Connection) -> dict[str, tuple[str, str]]:
+    """What the Clerk's posted notices of final adoption say, by ordinance number: (meeting date, words for the status).
+    The notices (2021 on) print each member's vote; a few are copies of the ordinance with a Record of Vote table."""
+    from boc_models import PageText
+    from boc_notices import parse_ordinance_notice
+
+    titles: dict[str, str] = {}
+    for no, title in conn.execute("SELECT ord_no, title FROM ordinance_headers WHERE title <> '' ORDER BY file_kind = 'adopt' DESC"):
+        titles.setdefault(no, title)
+    out: dict[str, tuple[str, str]] = {}
+    for src, name in conn.execute("SELECT source_file, title FROM processed_files WHERE document_type = 'public_notice' "
+                                  "ORDER BY source_file").fetchall():
+        pages = [PageText(page_number=n, text=t, ocr=bool(o)) for n, t, o in conn.execute(
+            "SELECT page_number, text, ocr FROM pages WHERE source_file = ? ORDER BY page_number", (src,))]
+        for notice in parse_ordinance_notice(src, pages, name or "", titles):
+            if notice.step != "adoption" or not notice.meeting_date:
+                continue
+            day, tally = notice.meeting_date.isoformat(), collections.Counter(v.value for v in notice.votes.values())
+            said = ", ".join(f"{k} {tally[k]}" for k in ("AYE", "NAY", "ABSTAIN", "ABSENT") if tally[k])
+            where = cite(src, notice.vote_page or notice.page_number)
+            out[notice.ord_no] = (day, f"adopted on {day} by the Clerk's notice ({said}): {where}" if said else
+                                  f"posted by the Clerk as an adoption notice, hearing {day} (its vote table is not read here): {where}")
+    return out
+
+
 def ordinance_rows(conn: sqlite3.Connection) -> list[dict]:
     cp = dict(conn.execute("SELECT source_file, same_as FROM document_copies")) if copies(conn) else {}
     heads: dict[str, list] = defaultdict(list)
@@ -2001,6 +2034,7 @@ def ordinance_rows(conn: sqlite3.Connection) -> list[dict]:
                           "roll_call_seq"):
         votes[r[0][4:]].append(r)
     out = []
+    by_notice = adoption_notices(conn)
     for no in sorted(set(heads) | set(votes), key=lambda x: int(re.sub(r"\D", "", x) or 0)):
         hs = sorted(heads.get(no, []), key=lambda h: (h[5] or "", h[1]))
         title = next((h[8] for h in hs if h[8]), "")
@@ -2038,6 +2072,8 @@ def ordinance_rows(conn: sqlite3.Connection) -> list[dict]:
             status = "introduction voted down on its recorded roll call (see tally)"
         else:
             status = "introduction only in the online record"
+        if not adopt_votes and no in by_notice:
+            status = by_notice[no][1]
         same = [f"{h[1]} repeats {cp[h[1]]}" for h in adopt_heads if h[1] in cp]
         if same and status.startswith("posted as an adoption copy") and len(same) == len(adopt_heads):
             status = "posted as an adoption copy that repeats the introduction file; no roll call online"
@@ -2081,7 +2117,9 @@ def ordinances(conn: sqlite3.Connection, since: str) -> str:
            f"Ordinance numbers in the record: **{len(rows)}** (all of them, with titles, dates, sponsors, roll calls "
            f"and files, are in `reports/ordinances.csv`). Bond ordinances: **{sum(r['bond'] for r in rows)}**.\n",
            table(["Status in the online record", "Ordinances"], st.most_common()),
-           "\nAn *adoption copy* is the file the Township posts under the adoption meeting. "
+           "\nWhere no roll call is online but the Clerk posted a notice of final adoption (2021 on), the status gives the notice's "
+           "own tally; those votes are not in the ledger. "
+           "An *adoption copy* is the file the Township posts under the adoption meeting. "
            f"**{sum(1 for r in rows if r['adopt_copy_repeats_intro'])}** adoption copies repeat the introduction "
            "copy word for word, so the copy alone does not show that the ordinance passed; a roll call does. "
            "Bond ordinances need 4 of 5 votes (N.J.S.A. 40A:2-17(b), section 10); others need a majority.\n",
@@ -2155,7 +2193,7 @@ def money(conn: sqlite3.Connection) -> str:
            "This section lists documented facts that bear on incentives: the members' own pay, contracts "
            "awarded without public bidding, tax agreements with developers, and what the Board discusses in "
            "closed session. The documents do not state motives, and none of these items is, by itself, "
-           "evidence of wrongdoing. Campaign contributions are filed with NJ ELEC and are not in this database.\n",
+           "evidence of wrongdoing. Campaign contributions come from the ELEC files the user supplied, not from Township records (6.8).\n",
            "### 6.1 The commissioners' own pay (salary ordinances)\n",
            "N.J.S.A. 40:73-6: \"The salary or compensation of all officers and employees of the municipality shall "
            "be fixed by the board of commissioners\". The salary ordinances list the members' own posts:\n"]
@@ -3407,7 +3445,7 @@ def how_to_ask() -> str:
         "python boc_agent.py \"When was Ordinance 3407 adopted, and by what vote?\"",
         "python boc_agent.py \"Who was Mayor on 2014-06-01?\"",
         "python boc_agent.py \"List every NAY vote by Commissioner Evans\"",
-        "python eval_boc.py            # the 10 ground-truth checks",
+        "python eval_boc.py            # the ground-truth checks",
         "python report_boc.py          # rebuild this report",
         "```",
         "Every answer cites file and page with a verbatim quote, or shows the read-only SQL and its rows. "
