@@ -577,7 +577,9 @@ def test_certified_resolution_dates_follow_the_forms_own_evidence():
         CREATE TABLE votes (source_file TEXT, page_number INTEGER, meeting_date TEXT, measure_id TEXT,
                             commissioner TEXT, vote_basis TEXT);
         CREATE TABLE pages (source_file TEXT, page_number INTEGER, text TEXT);
+        CREATE TABLE vote_exceptions (source_file TEXT, meeting_date TEXT, measure_id TEXT, reason TEXT, basis TEXT);
         CREATE TABLE agenda_items (meeting_date TEXT, measure_id TEXT);""")
+    c.execute("INSERT INTO vote_exceptions VALUES ('r3-17-20.pdf', '2020-01-14', 'RES 71-20', 'clerk_note', 'certified_grid')")
     head = "BOARD OF COMMISSIONERS Resolution Introduced by: Mayor John V. Kelly, III Date: {} Seconded by: X No. {}"
     cases = [  # (file, packet, page, stored, measure, header date or None, agenda dates, expected)
         ("r2-4-25.pdf", "2025-02-04", 6, "2025-02-04", "RES 7-25", "January 7, 2025", ["2025-01-07"], "2025-01-07"),
@@ -595,6 +597,7 @@ def test_certified_resolution_dates_follow_the_forms_own_evidence():
         c.execute("INSERT INTO pages VALUES (?, ?, ?)", (src, page, head.format(hdr, mid) if hdr else "WHEREAS, ..."))
         c.executemany("INSERT INTO agenda_items VALUES (?, ?)", [(d, mid) for d in agenda])
     touched = redate_certified_resolutions(c)
+    assert c.execute("SELECT meeting_date FROM vote_exceptions").fetchone() == ("2020-03-17",)      # 'Via Telephone'
     got = {(src, mid): d for src, mid, d in c.execute("SELECT source_file, measure_id, meeting_date FROM votes")}
     assert got == {(src, mid): want for src, _, _, _, mid, _, _, want in cases}
     assert touched == {"2025-02-04", "2025-01-07", "2020-01-14", "2020-03-17", "2013-10-01", "2014-03-04",
@@ -1043,7 +1046,7 @@ def test_revote_replaces_the_first_roll_call():
     assert {x.measure_id for x in led.exceptions} == {"RES 140-17"}   # the first roll call was on the same measure
     reasons = sorted((x.commissioner, x.reason) for x in led.exceptions)
     assert reasons.count(("SCARPELLI", "superseded_by_revote")) == 1          # no duplicate notes
-    assert ("SCARPELLI", "partial_exception") in reasons and ("ROGERS", "partial_exception") in reasons
+    assert ("SCARPELLI", "partial_nay") in reasons and ("ROGERS", "partial_nay") in reasons
 
 
 def test_vote_stated_at_the_end_of_the_members_next_turn():

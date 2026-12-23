@@ -36,7 +36,7 @@ from boc_models import Chunk, DocumentMeta, DocumentType, ExtractedDocument, Pag
 from boc_pdf import clean_page_text, extract_pages, is_transcript, sha256_file, strip_running_lines
 from boc_rag import build_chunks, index_chunks
 from boc_ordinances import parse_minutes_ordinance_headers, parse_ordinance_headers, store_ordinance_headers
-from boc_payments import BillList, parse_bill_list, store_bill_list
+from boc_payments import BillList, apply_corrections, parse_bill_list, store_bill_list
 from boc_votes import (_GENERIC_AGENDA_WORDS, GRID_TRIGGER, TYPED_RES_NUMBER, AgendaItem, CertifiedResult, KnownMeasures,
                        MeasureTexts, _resolution_title, _tokens, attachment_measures, build_transcript_votes,
                        build_typed_minutes_votes, certified_attachment_start, continued_sitting_date, filed_page_kind,
@@ -44,7 +44,8 @@ from boc_votes import (_GENERIC_AGENDA_WORDS, GRID_TRIGGER, TYPED_RES_NUMBER, Ag
                        minutes_body_pages,
                        misnumbered_agenda, ordinance_adopted_date, page_measures, parse_agenda,
                        parse_certified_document, parse_minutes_attachments, printed_first, renumbered_agenda, res_id,
-                       resolve_grid_columns, shingle_hashes, store_agenda, store_certified, store_transcript,
+                       resolve_grid_columns, shingle_hashes, store_agenda, store_bound_agenda, store_certified,
+                       store_transcript,
                        title_session_date, typed_sections)
 
 log = logging.getLogger(__name__)
@@ -161,8 +162,21 @@ def _date(s: str | None) -> dt.date | None:
 
 
 def _pages_from_db(conn: sqlite3.Connection, source_file: str) -> list[PageText]:
+    """A file's stored pages, without those that are another meeting's transcript again (``repeated_pages``)."""
+    not_its_own = boc_dedupe.pages_repeated(conn, source_file)
     return [PageText(page_number=r[0], text=r[1], ocr=bool(r[2])) for r in conn.execute(
-        "SELECT page_number, text, ocr FROM pages WHERE source_file = ? ORDER BY page_number", (source_file,))]
+        "SELECT page_number, text, ocr FROM pages WHERE source_file = ? ORDER BY page_number", (source_file,))
+        if r[0] not in not_its_own]
+
+
+def reindex_file(conn: sqlite3.Connection, src: str) -> str:
+    """Rebuild one minutes file's search chunks and law citations from its own pages; returns its meeting date."""
+    md, title, sha = conn.execute("SELECT meeting_date, title, sha256 FROM processed_files WHERE source_file = ?", (src,)).fetchone()
+    pages = _pages_from_db(conn, src)
+    meta = DocumentMeta(source_file=src, meeting_date=_date(md), document_type=DocumentType.MINUTES, title=title or "")
+    store_citations(conn, src, md, extract_citations(pages), {})
+    index_chunks(conn, src, build_chunks(ExtractedDocument(meta=meta, sha256=sha, pages=pages), {}))
+    return md
 
 
 _RES_HEAD = re.compile(r"BOARD\s+OF\s+COMMISSIONERS\s+TOWNSHIP\s+OF\s+NUTLEY", re.I)
@@ -322,7 +336,9 @@ def _in_heading(text: str, mid: str) -> bool:
 
 
 _SPEAKER_LINE = re.compile(r"^(?:COMMISSIONER|MAYOR|MADAM CLERK|THE CLERK|MR\.|MS\.|MRS\.)[A-Z .'\-]*:", re.M)
-_VOTE_GRID = re.compile(r"Record\s*of\s*Vote", re.I)
+# the vote table that closes a form, or its label lost to the scan: 'Record f Vote' (2011-12-06 p.122, after which the
+# Mayor's farewell statement was taken for the resolution's words), 'Not Voting', 'Absent/Excused'
+_VOTE_GRID = re.compile(r"Record\s*(?:of|o|f|0f)?\s*Vote|\bNot\s+Voting\b|\bAbsent\s*/\s*Excused\b", re.I)
 _OTHER_DOCUMENT = re.compile(r"\A\s*(?:Ordinance\s+No\b|AN\s+ORDINANCE\b)", re.I)
 
 
@@ -587,6 +603,12 @@ def ordinance_file_items(conn: sqlite3.Connection, first: dt.date, last: dt.date
     return out
 
 
+# A reorganization resolution says whom it appoints; the agenda's line may not ('RESOLUTION: APPOINTMENT OF THE MAYOR OF THE
+# TOWNSHIP OF NUTLEY', No. 90-20) or may name the sponsor instead ('Appointment of the Mayor/ Commissioner Mauro G. Tucci' is
+# No. 141-22, by which Commissioner Scarpelli became Mayor)
+_APPOINTS = re.compile(r"(?i)\bbe\s+appointed\s+(?:as\s+)?(?:the\s+)?(?:Deputy\s+)?(?:Mayor|Director)\s+of\b")
+
+
 def describe_signed_forms(conn: sqlite3.Connection, meeting_date: dt.date, agenda: list[AgendaItem],
                           texts: MeasureTexts) -> int:
     """Describe each signed form's votes by the agenda's line for its number, the clearest short description there is,
@@ -620,7 +642,9 @@ def describe_signed_forms(conn: sqlite3.Connection, meeting_date: dt.date, agend
         summary, form = "" if mid in mis else lines.get(mid, ""), texts.words.get(mid, set())
         if first.get(mid) and _share_read(first[mid], form) > _share_read(summary, form):
             summary = first[mid]
-        if summary and _another_matter(summary, texts.text.get(mid, "")):
+        own = texts.text.get(mid, "")
+        if summary and (_another_matter(summary, own) or _APPOINTS.search(own[:2500]) or _BUDGET_TRANSFER.search(summary)
+                        and _INSERTS_ITEM.search(own) and not _TRANSFERS.search(own)):
             summary = ""
         if not summary and _share_read(moved.get(mid, ""), form) >= 0.5:
             summary = moved[mid]
@@ -635,6 +659,13 @@ def describe_signed_forms(conn: sqlite3.Connection, meeting_date: dt.date, agend
                          "meeting_date = ? AND vote_basis = 'certified_grid'", (summary, src, mid, meeting_date.isoformat()))
             n += 1
     return n
+
+
+# '2020 Budget Transfer / Department of Public Safety / Total: $6,000.00' (RES 294-20) is the agenda's line for a grant put
+# into the budget (N.J.S.A. 40A:4-87); a transfer moves money already in it (40A:4-58, 40A:4-59)
+_BUDGET_TRANSFER = re.compile(r"(?i)\bbudget\s+transfer")
+_INSERTS_ITEM = re.compile(r"(?i)40A:?\s*4\s*-\s*87|\binsertion\s+of\s+an?y?\s+(?:special\s+)?item\b")
+_TRANSFERS = re.compile(r"(?i)40A:?\s*4\s*-\s*5[89]\b")
 
 
 def _share_read(line: str, form: set[str]) -> float:
@@ -838,7 +869,7 @@ def regrid_candidates(conn: sqlite3.Connection) -> list[str]:
         "GROUP BY source_file, roll_call_seq, measure_id HAVING COUNT(*) < 5 "
         "UNION SELECT source_file FROM vote_exceptions WHERE basis = 'certified_grid' AND reason IN "
         "('grid_unreadable', 'grid_unassigned', 'grid_column_unidentified', 'grid_column_blank', "
-        "'grid_column_ambiguous')").fetchall()
+        "'grid_column_missing', 'grid_column_ambiguous')").fetchall()
     return sorted(r[0] for r in rows)
 
 
@@ -1037,6 +1068,9 @@ def redate_certified_resolutions(conn: sqlite3.Connection) -> set[str]:
                 "UPDATE votes SET meeting_date = ? WHERE source_file = ? AND measure_id = ? "
                 "AND vote_basis = 'certified_grid' AND meeting_date = ?", (target, src, mid, stored)).rowcount:
             touched |= {stored, target}
+            # (what was noted on the form goes with its votes: RES 71-20's 'Via Telephone' is of March 17, 2020)
+            conn.execute("UPDATE vote_exceptions SET meeting_date = ? WHERE source_file = ? AND measure_id = ? "
+                         "AND basis = 'certified_grid' AND meeting_date = ?", (target, src, mid, stored))
         if sitting and (target or stored) == sitting.isoformat():
             # the date certified is that continued sitting, so the note that it 'is not a known meeting date' no
             # longer holds (RES 261-11, certified 'December 9, 2011', the meeting of December 6 continued)
@@ -1050,8 +1084,9 @@ def redate_certified_resolutions(conn: sqlite3.Connection) -> set[str]:
 # so a parser fix also reaches the cached database. Text extraction itself (boc_pdf.py) needs the PDFs, which the
 # sync does not keep: re-reading them is a local --refresh-text run.
 DERIVE_SOURCES = ("boc_boards.py", "boc_dedupe.py", "boc_ingest.py", "boc_law.py", "boc_members.py", "boc_models.py",
-                  "boc_ordinances.py", "boc_planning.py", "boc_rag.py", "boc_site.py", "boc_votes.py",
-                  "reference/roll_call_labels.csv")
+                  "boc_notices.py", "boc_ordinances.py", "boc_planning.py", "boc_rag.py", "boc_site.py", "boc_votes.py",
+                  "boc_words.py", "reference/bill_list_corrections.csv", "reference/roll_call_labels.csv",
+                  "reference/signed_forms_read_by_eye.csv")
 
 
 def derive_fingerprint() -> str:
@@ -1077,6 +1112,8 @@ def rederive(conn: sqlite3.Connection | None = None, chunks: bool = False) -> di
     Run after a parser fix. Certified grid votes are image-derived and are left as they are."""
     conn = conn or connect()
     stats = {"agendas": 0, "citation_files": 0, "minutes_dates": 0, "transcript_votes": 0, "chunk_files": 0}
+    from boc_notices import clear_votes, rebuild as rebuild_notices
+    clear_votes(conn)                                        # added again below, once the other votes are in place
     stats["ordinance_votes_redated"] = redate_certified_ordinances(conn)
     stats["member_rows"] = sync_member_tables(conn)
     # re-posted copies (portal + archive, "Adopt" = "Intro" again): count and search each document once
@@ -1120,6 +1157,11 @@ def rederive(conn: sqlite3.Connection | None = None, chunks: bool = False) -> di
             index_chunks(conn, src, build_chunks(doc, page_measure))
             stats["chunk_files"] += 1
         conn.commit()
+    # the final agendas filed with the minutes (2014-2016): what the posted agendas, all stored by now, do not list
+    for src, md, dtype, *_ in rows:
+        if dtype == "minutes" and src not in copies:
+            stats["bound_agenda_items"] = stats.get("bound_agenda_items", 0) + store_bound_agenda(conn, src, _date(md), _pages_from_db(conn, src))
+    conn.commit()
     stats["resolution_dates_redated"] = len(redate_certified_resolutions(conn))   # after the agendas, before the
     conn.commit()                                                                  # minutes votes that defer to them
     # every date with minutes or signed forms (a form's votes are dated by its certification: 2018-12-20's ordinances)
@@ -1129,6 +1171,12 @@ def rederive(conn: sqlite3.Connection | None = None, chunks: bool = False) -> di
         stats["transcript_votes"] += rebuild_minutes_votes(conn, dt.date.fromisoformat(md))
         stats["minutes_dates"] += 1
         conn.commit()
+    # the Clerk's legal notices: ordinances introduced and adopted, contracts awarded, and the roll calls only they print
+    stats.update({f"notices_{k}": v for k, v in rebuild_notices(conn).items()})
+    stats.update({f"bill_lines_{k}": v for k, v in apply_corrections(conn).items()})
+    # what was said and written at each abstention and each vote against
+    from boc_words import rebuild as rebuild_words
+    stats.update({f"words_{k}": v for k, v in rebuild_words(conn).items()})
     # the Mayor's and commissioner's lines in the Planning Board's minutes (their own table, never the vote ledger)
     from boc_planning import build_member_records
     stats["planning_board_member_records"] = build_member_records(conn)
@@ -1155,9 +1203,14 @@ def persist(conn: sqlite3.Connection, a: Analysis, source_url: str | None = None
     conn.executemany("INSERT INTO pages VALUES (?,?,?,?)",
                      [(src, p.page_number, p.text, int(p.ocr)) for p in doc.pages])
     affected_dates: set[dt.date] = set()
+    if m.document_type == DocumentType.MINUTES:
+        stats["agenda_items"] = store_bound_agenda(conn, src, mdate, doc.pages)
     if m.document_type == DocumentType.AGENDA:
         store_agenda(conn, src, mdate, a.agenda)
         stats["agenda_items"] = len(a.agenda)
+        for (minutes,) in conn.execute("SELECT source_file FROM processed_files WHERE document_type = 'minutes' AND meeting_date = ? "
+                                       "AND source_file NOT IN (SELECT source_file FROM document_copies)", (mdate.isoformat() if mdate else None,)).fetchall():
+            store_bound_agenda(conn, minutes, mdate, _pages_from_db(conn, minutes))      # against the agenda just stored
         if mdate:
             affected_dates.add(mdate)
     elif a.certified is not None:
@@ -1223,6 +1276,7 @@ def reread(files: list[str], conn: sqlite3.Connection | None = None) -> dict[str
         conn.execute("DELETE FROM agenda_items WHERE source_file = ?", (src,))
         conn.execute("DELETE FROM votes WHERE source_file = ?", (src,))
         conn.execute("DELETE FROM vote_exceptions WHERE source_file = ?", (src,))
+        conn.execute("DELETE FROM spoken_votes WHERE source_file = ?", (src,))
         out[src] = persist(conn, a, row[3])
         if row[0] and _date(row[0]) != a.doc.meta.meeting_date:
             rebuild_minutes_votes(conn, _date(row[0]))

@@ -232,6 +232,10 @@ def sync(full: bool = False, refresh_days: int = 120, workers: int = 3, evaluate
             report["township_site"] = {"error": str(e)[:300]}
     else:
         report["township_site"] = "skipped (offline discovery)"
+    from boc_notices import rebuild as rebuild_notices
+    report["legal_notices"] = rebuild_notices(conn)       # after the notices and the minutes are in: votes only they print
+    from boc_words import rebuild as rebuild_words
+    report["vote_words"] = rebuild_words(conn)            # the words at each abstention and each vote against
     from boc_members import sync_member_tables
     report["member_rows"] = sync_member_tables(conn)      # membership/office timelines (code-defined, quoted)
     from boc_finance import rebuild as rebuild_audits
@@ -242,6 +246,12 @@ def sync(full: bool = False, refresh_days: int = 120, workers: int = 3, evaluate
     except Exception as e:  # a page no longer reading like its hand-read reference row must not stop the sync
         log.warning("change-order tables not rebuilt: %s", e)
         report["contracts"] = {"error": str(e)[:300]}
+    try:                                                  # sales of property, services and licences; business owners
+        from boc_business import rebuild as rebuild_business
+        report["business"] = rebuild_business(conn)
+    except Exception as e:
+        log.warning("sales and owners not rebuilt: %s", e)
+        report["business"] = {"error": str(e)[:300]}
     conn.commit()
     # Re-chunking a file deletes and re-inserts its keyword-index rows; merging the index's segments keeps it
     # (and the cached database) from growing with every run: one full re-derive tripled it, 60 MB -> 190 MB.

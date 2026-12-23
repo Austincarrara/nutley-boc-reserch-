@@ -33,6 +33,7 @@ from pydantic import BaseModel, Field
 
 from boc_config import get_settings
 from boc_db import SCHEMA_FOR_PROMPT, ReadOnlyViolation, get_page_text, run_readonly_select
+from boc_members import ALL_KEYS
 from boc_models import (AgentResponse, AuditResult, Chunk, Citation, Claim, DraftAnswer, Route)
 from boc_pdf import normalize_for_match
 from boc_rag import hybrid_search
@@ -135,9 +136,15 @@ _NOTICE_WORDS = re.compile(r"public\s+notices?|notices?\s+of\s+(?:award|contract
                            r"(?:award\w*|extended)|award(?:ed)?\s+(?:of\s+)?contracts?|change\s+orders?|sunshine\s+"
                            r"notice|legal\s+(?:ad|notice)|\bRF[PQ]s?\b|request\s+for\s+(?:proposals|qualifications)|"
                            r"bid\s+(?:notice|tally|results?|advertisement)|affidavits?\s+of\s+publication|"
-                           r"meeting\s+schedule|annual\s+notice", re.I)
+                           r"meeting\s+schedule|annual\s+notice|\badvertis(?:ed?|ing|es)\b|\bnotices?\s+(?:say|state|print|show)s?\b", re.I)
 # What a contract came to cost, and who else wanted it: change orders, the budgets' yearly lists of the ones over 20
 # percent, bids that were rejected or drew one bidder (boc_contracts.py).
+# who sells to whom, and who owns the businesses ('Who owns 777 Nutley LLC?', 'What did the Township buy from Ciccolini?')
+_BUSINESS_WORDS = re.compile(r"(?i)\b(?:owns?|owned|owners?|ownership|(?:who|people|person|investors?)\s+(?:is|are|was|were)?\s*behind|"
+                             r"sells?|sold|selling|sellers?|buys?|bought|buying|buyers?|deeds?|landlords?|leas(?:e|es|ed|ing)|vendors?|"
+                             r"suppliers?|compan(?:y|ies)|business(?:es)?|LLC|liquor|investors?)\b")
+_PROPERTY_WORDS = re.compile(r"(?i)\b(?:propert(?:y|ies)|land|buildings?|lots?|real\s+estate|deeds?|leas(?:e|es|ed)|acqui\w+|vehicles?|surplus)\b")
+_LICENCE_WORDS = re.compile(r"(?i)\bliquor|\b(?:consumption|pocket)\s+licen[cs]e")
 _CHANGE_ORDER_WORDS = re.compile(
     r"\bchange\s+orders?\b|\b(?:20|twenty)\s*(?:%|per\s?cent)|"
     r"\bcontracts?\b[^?]{0,70}\b(?:rais(?:ed?|ing)|increas\w*|exceed\w*|overr[ua]n\w*|grew|grow\w*|went\s+(?:up|over))\b|"
@@ -344,13 +351,38 @@ def roster_sql(names: list[str], years: list[str]) -> list[tuple[str, tuple]]:
     return [(f"SELECT {cols} FROM township_roster WHERE member_key IS NOT NULL ORDER BY list, position", ())]
 
 
+# capitalised words of a question about notices that are not a firm's name
+_NOTICE_PLAIN = re.compile(r"(?i)clerk\w*|legal|public|notices?|contracts?|awards?|awarded|change|orders?|ordinances?|resolutions?|"
+                           r"adopt\w*|introduc\w*|posted|advertis\w*|show|list|give|tell|since|after|between|during|special|regular|"
+                           r"commissioners|website|newspaper|essex|jersey|sun")
+_CONTRACT_NOTICE_COLS = ("measure_id, meeting_date, kind, process, awarded_to, work, term, amount_words, amount, original_measure, "
+                         "order_no, posted_in, posted_on, note, source_file, page_number")
+
+
 def notices_sql(q: str, years: list[str]) -> list[tuple[str, tuple]]:
-    """Files from the Township's Public Notices pages (contract awards, change orders, Sunshine notices, bid
-    notices, adopted-ordinance notices), listed by title; their text comes through document search."""
+    """The Clerk's legal notices: the contracts and change orders advertised (of the firm or the years a question
+    names), the ordinances advertised as adopted or introduced, and the other files on the Public Notices pages
+    (Sunshine notices, bid notices), listed by title; their text comes through document search."""
     prov = "'a notice the Township posted on its Public Notices page' AS provenance"
     yf = (" AND (" + " OR ".join(["title LIKE ?"] * len(years)) + ")") if years else ""
-    return [(f"SELECT title, source_file, page_count, {prov} FROM processed_files WHERE document_type = "
-             f"'public_notice'{yf} ORDER BY title LIMIT 120", tuple(f"%{y}%" for y in years))]
+    df = " AND substr(meeting_date, 1, 4) IN (%s)" % ",".join("?" * len(years)) if years else ""
+    out: list[tuple[str, tuple]] = []
+    firms = [w for w in re.findall(r"\b[A-Z][A-Za-z'&]{3,}\b", q) if w.lower() not in _COMMON_CAPS
+             and w.upper() not in ALL_KEYS and w.lower() not in _MONTHS and not _NOTICE_PLAIN.fullmatch(w)][:2]
+    if firms:
+        out.append((f"SELECT {_CONTRACT_NOTICE_COLS} FROM contract_notices WHERE ("
+                    + " OR ".join(["awarded_to LIKE ?"] * len(firms)) + f"){df} ORDER BY meeting_date LIMIT 80",
+                    (*(f"%{w}%" for w in firms), *years)))
+    elif re.search(r"(?i)contract|change\s+order|award|extension|extended|agreement", q):
+        out.append((f"SELECT {_CONTRACT_NOTICE_COLS} FROM contract_notices WHERE 1 = 1{df} ORDER BY meeting_date DESC, "
+                    "source_file, page_number LIMIT 120", tuple(years)))
+    if re.search(r"(?i)ordinance|adopt|introduc", q):
+        out.append(("SELECT ord_no, step, meeting_date, hearing_date, substr(title, 1, 160) AS title, votes AS roll_call_printed, "
+                    f"posted_in, posted_on, note, source_file, page_number FROM ordinance_notices WHERE bound = 0{df} "
+                    "ORDER BY meeting_date DESC, ord_no LIMIT 120", tuple(years)))
+    out.append((f"SELECT title, source_file, page_count, {prov} FROM processed_files WHERE document_type = "
+                f"'public_notice'{yf} ORDER BY title LIMIT 120", tuple(f"%{y}%" for y in years)))
+    return out
 
 
 def boards_sql(q: str, names: list[str], years: list[str]) -> list[tuple[str, tuple]]:
@@ -434,6 +466,81 @@ def payment_sql(q: str, years: list[str]) -> list[tuple[str, tuple]]:
     return out
 
 
+# words of a question that begin with a capital but name no business
+_BUSINESS_PLAIN = re.compile(r"(?i)llc|l\.?l\.?c\.?|inc|corp|company|the|a|an|and|of|in|on|at|for|to|by|from|board|boc|commissioners?|mayor|"
+                             r"township|town|nutley|jersey|new|essex|county|avenue|ave|street|road|clerk|ordinance|resolution|liquor|"
+                             r"license|licence|llcs?|list|show|tell|name|give|many|much|any|all|have|has|had|been|property|properties")
+
+
+def business_terms(q: str) -> list[str]:
+    """The names in a question that could be a business, an owner or an address: runs of capitalised words and house
+    numbers without the ordinary words around them ('Who owns 777 Nutley, LLC ...' -> '777 Nutley'; 'Did Diamond
+    Spring ...' -> 'Diamond Spring')."""
+    out: list[str] = []
+    for run in re.findall(r"(?:\b\d{2,5}\s+)?\b[A-Z][\w&'.-]*(?:\s+(?:&\s+)?[A-Z][\w&'.-]*)*", q):
+        words = [w.strip(".,'") for w in run.split()]
+        def plain(w: str) -> bool:
+            return bool(_BUSINESS_PLAIN.fullmatch(w)) or w.lower() in _COMMON_CAPS or w.lower() in _MONTHS
+        while words and plain(words[0]):
+            words.pop(0)
+        number = bool(words) and words[0].isdigit()       # '777 Nutley' and '800 Bloomfield Avenue' keep the next word
+        while len(words) > (2 if number else 0) and plain(words[-1]):
+            words.pop()
+        words = [w for w in words if w]
+        if words and not (len(words) == 1 and (words[0].isdigit() or len(words[0]) < 3)) and not (
+                len(words) == 1 and words[0].upper() in ALL_KEYS):
+            out.append(" ".join(words[:4]))
+    return list(dict.fromkeys(out))[:3]
+
+
+_OUTSIDE_SALE = ("CASE source_kind WHEN 'county_register' THEN 'a deed in the Essex County Register (outside record)' WHEN "
+                 "'state_sales_file' THEN 'the State''s list of deeds, SR-1A (outside record)' WHEN 'company_statement' THEN "
+                 "'the company''s own website (outside record)' WHEN 'press' THEN 'a news article (outside record)' WHEN 'trade_directory' THEN 'a trade directory (outside record)' "
+                 "WHEN 'other_government' THEN 'another public body''s website (outside record)' ELSE "
+                 "'a Township document' END AS provenance")
+
+
+def business_sql(q: str, years: list[str]) -> list[tuple[str, tuple]]:
+    """Who sold what to whom and who owns the businesses (boc_business.py): the rows for the companies, people or
+    addresses a question names; with none named, the property sales, the licence transfers or the largest sellers."""
+    deal = ("deal, event_date, kind, seller, seller_signed_by, buyer, property, price, measures, note, source, page_number, "
+            + _OUTSIDE_SALE)
+    own = "business, name, role, percent, as_of, note, source, url, page_number, deal, " + _OUTSIDE_SALE
+    lic = ("meeting_date, measure_id, seller, seller_trade_name, buyer, buyer_trade_name, premises, effective, note, source_file, "
+           "page_number")
+    tot = "vendor, kind, sells, payments, paid, first_payment, last_payment, measure_id, source_file, page_number, note"
+    out: list[tuple[str, tuple]] = []
+
+    def like(columns: str, term: str) -> tuple[str, tuple]:
+        cols = columns.split()
+        return "(" + " OR ".join(f"{c} LIKE ?" for c in cols) + ")", (f"%{term}%",) * len(cols)
+    for t in business_terms(q):
+        w, p = like("business name note", t)
+        out.append((f"SELECT {own} FROM business_owners WHERE {w} OR deal IN (SELECT deal FROM business_owners WHERE deal <> '' "
+                    f"AND {w}) ORDER BY {w} DESC, rowid LIMIT 40", p * 3))
+        w, p = like("deal seller seller_signed_by buyer property", t)
+        out.append((f"SELECT {deal} FROM property_deals WHERE {w} ORDER BY event_date LIMIT 40", p))
+        w, p = like("vendor note", t)
+        out.append((f"SELECT {tot} FROM vendor_totals WHERE {w} ORDER BY paid DESC LIMIT 20", p))
+        w, p = like("seller seller_trade_name buyer buyer_trade_name premises", t)
+        out.append((f"SELECT {lic} FROM licence_transfers WHERE {w} ORDER BY meeting_date LIMIT 40", p))
+        w, p = like("deal quote", t)
+        out.append(("SELECT deal, said_on, speaker, about, quote, source_file, page_number FROM deal_quotes WHERE deal IN (SELECT "
+                    f"deal FROM deal_quotes WHERE {w}) ORDER BY said_on LIMIT 30", p))
+    if out:
+        return out
+    if _LICENCE_WORDS.search(q):
+        yf = " WHERE substr(meeting_date, 1, 4) IN (%s)" % ",".join("?" * len(years)) if years else ""
+        return [(f"SELECT {lic} FROM licence_transfers{yf} ORDER BY meeting_date", tuple(years))]
+    if _PROPERTY_WORDS.search(q):
+        yf = " WHERE substr(event_date, 1, 4) IN (%s)" % ",".join("?" * len(years)) if years else ""
+        return [(f"SELECT {deal} FROM property_deals{yf} ORDER BY event_date", tuple(years))]
+    return [("SELECT v.vendor, v.sells, v.paid, v.payments, v.first_payment, v.last_payment, (SELECT GROUP_CONCAT(b.name || ' (' || "
+             "b.role || ')', '; ') FROM business_owners b WHERE b.business = v.vendor AND b.name <> '') AS owner_or_officer, "
+             "v.measure_id, v.source_file, v.page_number, v.note FROM vendor_totals v WHERE v.kind = 'seller' ORDER BY v.paid DESC "
+             "LIMIT 40", ())]
+
+
 # What a meeting named by its date took up ('What ordinances were introduced at the November 5, 2026 meeting?')
 _MEETING_WORDS = re.compile(r"(?i)\b(?:meeting|agenda|introduc\w*|adopt\w*|pass(?:ed)?|approv\w*|happen\w*|"
                             r"discuss\w*|took\s+up|consider\w*|voted\s+on|on\s+the\s+table)\b")
@@ -467,6 +574,10 @@ def meeting_sql(q: str) -> list[tuple[str, tuple]]:
                     "?) - 250), 700) AS passage FROM pages p JOIN processed_files f USING (source_file) WHERE "
                     "f.document_type IN ('public_notice', 'news') AND p.text LIKE ? AND f.title NOT LIKE '%Schedule%' "
                     "ORDER BY f.document_type DESC, p.source_file LIMIT 12", (words, f"%{words}%")))
+        out.append(("SELECT r.source_file, MIN(r.page_number) AS first_page, MAX(r.page_number) AS last_page, r.same_as, "
+                    "'these pages of the posted transcript are an earlier meeting''s transcript again: nothing on them was "
+                    "said or voted at this meeting' AS what_this_row_is FROM repeated_pages r JOIN processed_files f USING "
+                    "(source_file) WHERE f.meeting_date = ? GROUP BY r.source_file, r.same_as", (d,)))
     return out
 
 
@@ -597,6 +708,45 @@ def _dates_in(q: str) -> list[str]:
     return out
 
 
+_WHY_WORDS = re.compile(r"(?i)\bwhy\b|\breasons?\b|abst[ae]|recus|conflict|\bnays?\b|\bvot\w*\s+(?:no|against)\b|\bno\s+votes?\b|"
+                        r"oppos|\bagainst\b")
+
+
+def words_sql(q: str, names: list[str], measures: list[str], value: str | None, years: list[str],
+              terms: list[str]) -> list[tuple[str, tuple]]:
+    """What members said (or the clerk typed) at an abstention or a vote against, and votes against one item of a list."""
+    if not _WHY_WORDS.search(q):
+        return []
+    cols = ("SELECT meeting_date, measure_id, commissioner, vote, kind, speaker, words, reason, source_file, page_number "
+            "FROM vote_words WHERE ")
+    where, params = [], []
+    if measures:
+        where.append("measure_id IN (%s)" % ",".join("?" * len(measures)))
+        params += measures
+    if names:
+        where.append("commissioner IN (%s)" % ",".join("?" * len(names)))
+        params += [n.upper() for n in names]
+    if value in ("NAY", "ABSTAIN") and not measures:
+        where.append("vote = ?")
+        params.append(value)
+    if years and not measures:
+        where.append("substr(meeting_date, 1, 4) IN (%s)" % ",".join("?" * len(years)))
+        params += years
+    out = [(cols + (" AND ".join(where) or "reason = 1") + " ORDER BY reason DESC, meeting_date, page_number LIMIT 60", tuple(params))]
+    for t in [] if measures else terms:           # 'Why did Petracco abstain on the Searle contract?'
+        out.append((cols + "(words LIKE ? OR measure_id || meeting_date IN (SELECT measure_id || meeting_date FROM votes WHERE "
+                    "measure_summary LIKE ?))" + (" AND commissioner IN (%s)" % ",".join("?" * len(names)) if names else "")
+                    + " ORDER BY meeting_date, page_number LIMIT 40", (f"%{t}%", f"%{t}%", *[n.upper() for n in names])))
+    if measures:      # the spoken answers where the ledger's vote is the signed form's
+        out.append(("SELECT meeting_date, measure_id, commissioner, vote, source_file, page_number FROM spoken_votes WHERE measure_id "
+                    "IN (%s) ORDER BY meeting_date, page_number" % ",".join("?" * len(measures)), tuple(measures)))
+    if value == "NAY" and not measures:
+        w2 = ["reason = 'partial_nay'"] + (["commissioner IN (%s)" % ",".join("?" * len(names))] if names else [])
+        out.append(("SELECT meeting_date, measure_id, commissioner, raw_text AS voted_no_on_one_item, source_file, page_number FROM "
+                    f"vote_exceptions WHERE {' AND '.join(w2)} ORDER BY meeting_date, page_number", tuple(n.upper() for n in names)))
+    return out
+
+
 def template_sql(question: str) -> list[tuple[str, tuple]]:
     """Deterministic SQL for common vote questions (used without an LLM, and as a cross-check)."""
     q = question
@@ -619,9 +769,13 @@ def template_sql(question: str) -> list[tuple[str, tuple]]:
                     "WHERE ord_no = ? ORDER BY file_kind DESC, source_file", (n,)))
         out.append((f"SELECT {cols} FROM votes WHERE measure_id = ? ORDER BY meeting_date, roll_call_seq, commissioner",
                     (f"HEARING ORD {n}",)))
+        out.append(("SELECT ord_no, step, meeting_date, hearing_date, words, votes AS roll_call_printed, posted_in, posted_on, "
+                    "note, source_file, page_number FROM ordinance_notices WHERE ord_no = ? ORDER BY meeting_date, step", (n,)))
     for mid in res:   # a motion that rescinded the resolution, made without a resolution of its own
         out.append((f"SELECT {cols} FROM votes WHERE measure_id = ? ORDER BY meeting_date, roll_call_seq, commissioner",
                     (f"RESCIND {mid}",)))
+        out.append((f"SELECT {_CONTRACT_NOTICE_COLS} FROM contract_notices WHERE measure_id = ? OR original_measure = ? "
+                    "ORDER BY meeting_date", (mid, mid)))
     for mid in res + ords:
         out.append(("SELECT meeting_date, measure_id, action, vote, COUNT(*) AS n, group_concat(commissioner, ', ') AS members "
                     "FROM votes WHERE measure_id = ? GROUP BY meeting_date, action, vote ORDER BY meeting_date, vote", (mid,)))
@@ -649,6 +803,7 @@ def template_sql(question: str) -> list[tuple[str, tuple]]:
                 p2 += [n.upper() for n in names]
             out.append((f"SELECT {cols} FROM votes WHERE {' AND '.join(w2)} ORDER BY meeting_date, roll_call_seq LIMIT 60",
                         tuple(p2)))
+    out += words_sql(q, names, res + ords, value, years, terms)
     profile = not (res or ords) and (bool(_MEMBER_WORDS.search(q)) or bool(names and not value and not terms))
     if profile:
         # who held which office, and when; each row carries the appointing quote
@@ -724,20 +879,25 @@ def template_sql(question: str) -> list[tuple[str, tuple]]:
         out += boards_sql(q, names, years)
     if _NOTICE_WORDS.search(q):
         out += notices_sql(q, years)
+    if _BUSINESS_WORDS.search(q) and not (res or ords):
+        out += business_sql(q, years)
     if not profile and _ROSTER_WORDS.search(q):
         out += roster_sql(names, years)
-    if names and re.search(r"abstain|abstention|recus|exception|bill\s*list|\bbills?\b|\bitems?\b", q, re.I):
+    if names and re.search(r"abstain|abstention|recus|exception|bill\s*list|\bbills?\b|\bitems?\b|\bnays?\b|"
+                           r"vot\w*\s+(?:no|against)\b|\bno\s+votes?\b|oppos", q, re.I):
         # 'Aye, with the exception of Item Number 25-00890, which I abstain on.' -- the AYE is in votes; the
         # abstention on part of the measure is kept word for word in vote_exceptions
         out.append(("SELECT meeting_date, measure_id, commissioner, raw_text, source_file, page_number "
-                    "FROM vote_exceptions WHERE reason IN ('partial_abstention', 'partial_exception') AND commissioner IN (%s) "
+                    "FROM vote_exceptions WHERE reason IN ('partial_abstention', 'partial_exception', 'partial_nay') AND commissioner IN (%s) "
                     "ORDER BY meeting_date" % ",".join("?" * len(names)), tuple(n.upper() for n in names)))
         # ... and the item itself: the P.O. number the member named, looked up on that meeting's bill list
         out.append(("SELECT e.meeting_date, e.commissioner, p.po_number, p.vendor, p.amount, e.raw_text, "
                     "e.source_file AS minutes_file, e.page_number AS minutes_page, p.source_file AS bill_list_file, "
                     "p.page_number AS bill_list_page FROM vote_exceptions e JOIN payments p "
-                    "ON p.meeting_date = e.meeting_date AND p.po_number IS NOT NULL AND instr(e.raw_text, p.po_number) > 0 "
-                    "WHERE e.reason IN ('partial_abstention', 'partial_exception') AND e.commissioner IN (%s) ORDER BY e.meeting_date"
+                    "ON p.meeting_date = e.meeting_date AND p.po_number IS NOT NULL AND instr(REPLACE(e.raw_text, '-', ''), "
+                    "REPLACE(p.po_number, '-', '')) > 0 "
+                    "WHERE e.reason IN ('partial_abstention', 'partial_exception', 'partial_nay') AND e.commissioner IN (%s) "
+                    "ORDER BY e.meeting_date"
                     % ",".join("?" * len(names)), tuple(n.upper() for n in names)))
     out += contract_sql(q, years, res)
     out += opinion_sql(q)
@@ -1193,6 +1353,8 @@ Rules:
 - A signed vote form's grid ('Record of Vote ... Yes X X') is printed in columns that the page's text cannot tie
   to members: support how a member voted on a signed form with the ledger query (sql_evidence on votes or
   vote_exceptions), never with a quote from the grid.
+- A vote with measure_match='printed_in_notice' (vote_basis='legal_notice') is the roll call the Clerk's published notice
+  of adoption prints; the meeting's minutes are not online. Say that it comes from the notice.
 - Resolution numbers can repeat across dates; always state the meeting date with a measure.
 - Report what the records say; do not speculate about motives or wrongdoing. For questions about
   motives, incentives or "what is going on behind the scenes", answer only with documented facts: who
@@ -1245,6 +1407,11 @@ Rules:
   order over 20 percent unlawful, and say which kind of contract it is. An order missing from a budget's yearly list is a
   difference between two records, not proof of anything. The one-bidder rows are a minimum: resolutions seldom say how
   many bids came in.
+- Sales and owners (property_deals, business_owners, licence_transfers, vendor_totals, deal_quotes): say who sold what to
+  whom, for how much and when, and where it is recorded (the provenance column: a deed in the County Register, the
+  State's list of deeds, a company's website, or a Township document). Name a person only in the business role the row
+  gives, with the percentage when there is one; an officer or founder is not necessarily an owner. A shared name, owner
+  or address is not proof of a family tie, a profit or a conflict of interest: give the rows side by side and stop there.
 - Local Finance Board advisory opinions (source_file 'Local Finance Board Advisory Opinion 07-009') are the State
   board's answers to other officials' questions, published without names. They show how the board read the Local
   Government Ethics Law on those facts. They are not about Nutley or its commissioners: say so whenever you use one,

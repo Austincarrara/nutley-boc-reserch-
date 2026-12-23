@@ -16,11 +16,12 @@ import datetime as dt
 import html
 import re
 import sqlite3
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from boc_db import readonly_conn
 from eval_boc import CASES
+from report_business import item_vote
 from report_boc import (_BIO_ORGS, _BIO_PERSON, _org_measures, _seated_by_person, board_schedules, meeting_rows,
                         meeting_notices, term_window)
 
@@ -129,11 +130,8 @@ def page(today: str, tests: str, evals: str) -> str:
     ords = _report_number(report, r"Ordinance numbers in the record: \*\*(\d[\d,]*)\*\*")
     pay777 = conn.execute("SELECT COUNT(*), SUM(amount) FROM payments WHERE meeting_date LIKE '2025%' AND "
                           "REPLACE(UPPER(vendor), ' ', '') LIKE '777NUTLEY%'").fetchone()
-    abst777 = conn.execute(
-        "SELECT COUNT(DISTINCT e.meeting_date || p.po_number) FROM vote_exceptions e JOIN payments p ON "
-        "p.meeting_date = e.meeting_date AND p.po_number IS NOT NULL AND instr(e.raw_text, p.po_number) > 0 "
-        "WHERE e.reason = 'partial_abstention' AND e.commissioner = 'TUCCI' AND "
-        "REPLACE(UPPER(p.vendor), ' ', '') LIKE '777NUTLEY%' AND e.meeting_date LIKE '2025%'").fetchone()[0]
+    votes777 = Counter(item_vote(conn, "TUCCI", md, po or "")[0].split(",")[0] for md, po in conn.execute(
+        "SELECT meeting_date, po_number FROM payments WHERE vendor_key GLOB '777NUTLEY*' AND meeting_date LIKE '2025%'"))
     after = conn.execute("SELECT COUNT(*) FROM votes WHERE meeting_date >= '2026-11-05'").fetchone()[0]
     gifts = conn.execute("SELECT member_key, COUNT(*), SUM(amount) FROM campaign_contributions GROUP BY 1 "
                          "ORDER BY 3 DESC").fetchall()
@@ -252,8 +250,11 @@ def page(today: str, tests: str, evals: str) -> str:
         "each with its vote in <code>non_fair_and_open_contracts.csv</code> (section 6.2).",
         f"<b>{closed} meeting dates include a closed session</b>; every stated topic is in "
         "<code>closed_sessions.csv</code> (section 6.5).",
-        f"<b>777 Nutley, LLC</b> was paid ${pay777[1] or 0:,.2f} on {pay777[0]} bill-list lines in 2025; "
-        f"Commissioner Tucci abstained on {abst777} of those items, giving no reason in the minutes (section 6.6).",
+        f"<b>The Township's largest purchase was 777 Bloomfield Avenue, $9,800,000.</b> It paid 777 Nutley, LLC "
+        f"${pay777[1] or 0:,.2f} of that on {pay777[0]} bill-list lines in 2025. Commissioner Tucci, who told the public that a "
+        f"brother belongs to the group that bought it, abstained on {votes777['abstained on this item']} of those items, was "
+        f"absent for {votes777['absent']}, and voted aye on the whole list for {votes777['aye on the whole list']}; no minutes "
+        f"are online for the other {votes777['no minutes online']} (<code>who_sells_to_whom.md</code>, section 2.1).",
         (f"<b>PB Nutclif Master, LLC (the former Roche site)</b> was paid ${nut[1]:,.2f} on {nut[0]} bill-list lines "
          f"({nut[2][:4]}–{nut[3][:4]}), including a ${nut_po['20-01690']:,.2f} property-tax refund in 2020 (RES 130-20) "
          f"and ${nut_po['25-01885']:,.2f} under a June 2025 settlement (RES 144-25), after the Essex County "
@@ -361,7 +362,8 @@ page and verbatim quote behind each one.</div>
 <h2>What is in the knowledge base</h2>
 <div class=tiles>{"".join(f'<div class=tile><div class=v>{E(v)}</div><div class=l>{E(l)}</div><div class=s>{E(x)}</div></div>' for v, l, x in tiles)}</div>
 <p class=dim>Votes by source: {_num(basis.get('certified_grid', 0))} from signed vote forms, {_num(basis.get('transcript', 0))}
-read from verbatim minutes, {_num(basis.get('minutes_summary', 0))} from typed minutes. {s['cancelled']} listed meetings
+read from verbatim minutes, {_num(basis.get('minutes_summary', 0))} from typed minutes, {_num(basis.get('legal_notice', 0))} from
+the Clerk's published adoption notices (where nothing else is online). {s['cancelled']} listed meetings
 were cancelled. Campaign data ({s['elections']} election summaries and the itemized contributions) are outside records
 you supplied, kept apart from Township documents.</p>
 

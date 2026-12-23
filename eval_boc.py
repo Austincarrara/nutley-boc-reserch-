@@ -113,6 +113,21 @@ CASES: tuple[Case, ...] = (
          (Source("2025-01-21_bill_list_BOC_Bill_List_-_1-21-25_ff1fee.pdf", 1, "25-00211 777NUTLEY,LLC 2,500,000.00"),
           Source("2025-09-02_bill_list_BOC_Bill_List_-_9-2-25_d94322.pdf", 1, "25-00890 777 NUTLEY,LLC 762,366.00")),
          expect=(r"9,?030,?000",), tags=("payment",)),
+    Case("owners-777-nutley", "Who owns 777 Nutley, LLC, and what did the Township pay for the property?",
+         "Four owners with 25% each on the August 2025 Planning Board application: Robert Grogan, Gerard Tucci, Charles "
+         "Gambino and John Canella. The price was $9,800,000 (deed of December 1, 2025; Ordinance 3574 appropriated it).",
+         (Source("2025-08-27_planning_board_Planning_Board_attachment_777-789_Bloomfield_Avenue_5ad221.pdf", 2,
+                 "Name Robert Grogan"),
+          Source("2025-08-27_planning_board_Planning_Board_attachment_777-789_Bloomfield_Avenue_5ad221.pdf", 2,
+                 "Name Charles Gambino"),
+          Source("2024-12-03_ordinance_BOC_Ord_3574_Intro_6f1803.pdf", 1, "APPROPRIATING $9,800,000 THEREFOR")),
+         expect=(r"Grogan", r"Gambino", r"Canella", r"9,?800,?000"), tags=("ownership",)),
+    Case("seller-537-franklin-2016", "Who sold 537 Franklin Avenue to the Township, and for how much?",
+         "8 CB Realty, LLC, for $3,425,000 (deed of October 19, 2016, signed by Robert V. Ciccolini, Managing Member).",
+         (Source("2015-12-15_minutes_Minutes_394e43.pdf", 120,
+                 "from the owner, 8 CB REALTY, LLC. for the purchase price of Three Million, Four Hundred Twenty-Five "
+                 "Thousand United States Dollars (US$3,425,000.00)"),),
+         expect=(r"(?i)8 CB Realty", r"3,?425,?000"), tags=("ownership",)),
     Case("bills-2025-12-16-tucci", "Did Commissioner Tucci abstain on any bill list item on December 16, 2025?",
          "Yes. He voted aye on the bills 'with the exception of Item Number 25-00278' and abstained on that item, "
          "which the bill list shows as Inglesino Taylor, $58,589.55.",

@@ -97,3 +97,17 @@ def test_the_agendas_line_stands_when_the_form_bears_it_out() -> None:
 ])
 def test_what_a_form_says_it_is_about(text: str, title: str) -> None:
     assert _resolution_title(text) == title
+
+
+def test_a_grant_put_into_the_budget_is_not_a_budget_transfer() -> None:
+    """RES 294-20 (2020-12-01): the agenda's line says 'Budget Transfer'; the form inserts a $6,000 grant."""
+    form = HEAD.format(who="Commissioner Alphonse Petracco", day="December 1, 2020", no="294-20") + (
+        "WHEREAS, N.J.S.A. 40A: 4-87 provides that the Director of the Division of Local Government Services may approve the insertion of "
+        "any special item in the budget of any county or municipality when such item shall have been made available by law; SECTION 1: NOW, "
+        "THEREFORE, BE IT RESOLVED, that the Board of Commissioners hereby requests the Director to approve the insertion of an item of "
+        "revenue in the budget of the year 2020 in the sum of $6,000.00 for the Drive Sober or Get Pulled Over 2020 grant.")
+    agenda = "RESOLUTIONS: (1)\nCommissioner Alphonse Petracco: (1)\nNo. 294-20 / 2020 Budget Transfer / Department of Public Safety / Total: $6,000.00\n"
+    got = _described(_db("2020-12-01", agenda, {"RES 294-20": form}), "2020-12-01", {"RES 294-20": form})["RES 294-20"]
+    assert "Transfer" not in got and "insertion" in got.lower()
+    moved = form.replace("40A: 4-87", "40A:4-58").replace("insertion of", "transfer of")
+    assert "Budget Transfer" in _described(_db("2020-12-01", agenda, {"RES 294-20": moved}), "2020-12-01", {"RES 294-20": moved})["RES 294-20"]
