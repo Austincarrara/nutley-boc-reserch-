@@ -4,12 +4,12 @@
 Usage: python3 research/build_research.py [path/to/boc.sqlite3]
 
 Opens the database read-only. The main quotations, votes and totals used in FINDINGS.md,
-ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md and
-DONORS_AND_CERTIFICATIONS.md are listed below; the script exits with status 1 if any of
-them no longer matches. It does not rebuild eight hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
+ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTIFICATIONS.md
+and PURCHASING_AND_GRANTS.md are listed below; the script exits with status 1 if any of
+them no longer matches. It does not rebuild ten hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
-fema_ida_projects.csv (from FEMA), oversight_rulings.csv and transit_union_gifts.csv (from
-IRS filings). It does recheck the Township
+fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
+IRS filings), rescue_plan_projects.csv (from Treasury) and rescue_plan_reclassified.csv (checked below). It does recheck the Township
 page and words given in the second and third. It cannot recheck outside websites.
 """
 import csv, datetime as dt, os, re, sqlite3, sys
@@ -90,29 +90,67 @@ save('storm_ida_orders.csv', ['po_number', 'vendor', 'payments', 'total', 'first
 check('five storm orders', round(sum(r[3] for r in rows[:5]), 2), 2155113.00)
 check('ten storm orders', round(sum(r[3] for r in rows), 2), 2584588.69)
 
-# ---------- 2 large orders with no public mention of the vendor ----------
-RX = [('MOBILE TECHTRONICS', 'techtronics'), ('ABSOLUTE FIRE', 'absolute fire'), ('LOMBARDY', 'lombardy'), ('WATCHGUARD', 'watch ?guard'),
-      ('PEIRCE', 'peirce'), ('NIELSEN FORD', 'nielsen ford|nielsen of morris'), ('DITSCHMAN', 'ditschman|flemington ford'), ('STRYKER', 'stryker'),
-      ('PHILIP M. CASCIANO', 'casciano|pmc assoc'), ('CAMPBELL FREIGHT', 'campbell freight|freightliner'), ('CHRISTMAS SPECTAC', 'christmas spect'),
-      ('MOTOROLA', 'motorola'), ("FRANK'S TRUCK", r"frank.s truck"), ('PELLEGRINO', 'pellegrino'), ('TURN-OUT FIRE', 'turn-?out fire'), ('LAWMEN', 'lawmen')]
-docs = [(s[:10], flat(t).lower()) for s, t in q("""select source_file,text from pages where source_file>='2015' and source_file<'2027'
-        and (source_file like '%_resolution%' or source_file like '%_agenda%' or source_file like '%_minutes%') and source_file not like '%board%'""")]
-# bid limit in force at the end of the order's year (40,000 before July 2020 is not confirmed in the record)
+# ---------- 2 large orders with no formal mention of the vendor ----------
+# Every order numbered 2017 or later and above the bid limit is put in one of four groups: not a
+# purchase, storm order (finding 2), vendor named in a formal record, or vendor not named. The first
+# version of this test used a hand-picked vendor list and missed the largest case.
+NOT_PURCHASE = re.compile(r"NJ ?SHBP|LIBRARY|ESSEX C(TY|NTY|OUNTY)|COUNTY OF ESSEX|JIF|JOINT INS|JNT\. INS|JERSEY DIST|VALLEY (WATER|SEWER)|RETIR|"
+    r"SCHOOL|BOARD OF ED|PAYROLL|UNEMPLOY|TAX|LIEN|CUST |CUST/|TRUST|BANK|CEDE|FNA|FUNDPALITY|TOWNSHIP|DEPT|777 ?NUTLEY|TRYSTONE|EFFECT LAKE|GREYMORR|"
+    r"BALA PART|CLEMENTE|888 MAPLE|PAM INV|DAXUAN|ISAAC MORAD|MEERKAT|HWCS|INCOME ONE|PHOENIX FUND|NUTCLIF|P\.S\.E|FLOOD IN|CREDIT UNION|FAMILY SERV|"
+    r"CHRISTIANA|HOFFMANN-LA|WSFS|DSHC|HONEYBADGER|TALLY DUNKY|CAMBRIDGE H|DELTA DENTAL|MUSEUM|T/N |PSE", re.I)
+SKIP_PO = {'18-00019': 'two different payees share the number', '19-03577': 'the Board approved this fire truck in public (RES 261-19) without naming the dealer'}
+ALIAS = [('GABRIELLI', 'gabrielli'), ('GEN-EL', r'gen-? ?el\b'), ("O'TOOLE", r'o.?toole'), ('TILCON', 'tilcon'), ('VERMEER', 'vermeer'),
+    (r'D\.L\.S', r'd\.? ?l\.? ?s\.? contracting'), (r'A\.J\.M', r'a\.? ?j\.? ?m\.? contractors'), ('D & L', r'd ?& ?l paving'),
+    ('EMERGENCY VEH', r'(new jersey|nj|n\.j\.) emergency vehicle'), ('ALL AMERICAN FORD', 'all american ford'), ('IPS GROUP', r'\bips\b'), ('BOBCAT', 'bobcat'),
+    ('LAWMEN', 'lawmen'), ('CIOCCA', 'ciocca'), ('MALL CHEV', 'mall chev'), ('PELLEGR', 'pellegrino'), ('NIELSEN', 'nielsen (ford|of|dodge)'), ('PEIRCE', 'peirce'),
+    ('STRYKER', 'stryker'), ('CAMPBELL FR', 'freightliner'), ('CHRISTMAS', 'christmas spect'), ('LOMBARDY', 'lombardy'), ('TONY SAN', 'tony sanchez'),
+    ('PREMIER GR', 'premier group'), ('BASSO', 'basso'), ('CIFELLI', 'cifelli'), ('INGLESINO|ING LES', 'inglesino'), ('ROTONDI', 'rotondi'), ('GACCIONE', 'gaccione'),
+    ('SCARIN', 'scarinci'), ('SANZARI', 'sanzari'), ('TOPOLOG', 'topology'), ('GINGERELLI', 'gingerelli'), ('PEN ?NON', 'pennoni'), ('MERCURY', 'mercury'),
+    ('CHEVROLET NATL', 'national auto fleet'), ('SAFE-T', r'safe-t\b'), ('HEN ?D', 'hendricks'), ('PIRO', 'piro'), ('MASON', r'w\.? ?b\.? ?mason'),
+    ('TIMMERMAN', 'timmerman'), ('CASCIANO', 'casciano|pmc assoc'), ('CDW', 'cdw'), ('SHI INT', 'shi int'), ('DITSCHMAN', 'ditschman|flemington ford'),
+    ('TURN-OUT', 'turn-?out fire'), ("FRANK'S TR", r"frank.s truck"), ('MOTOROLA', 'motorola'), ('BEYER', 'beyer (ford|fleet|bro)'), ('BADGER', 'badger met'),
+    ('WINNER', 'winner ford'), ('KOCH', 'koch 33'), ('OCEAN COMP', 'ocean comp'), ('POLLARD', 'pollard'), ('WATCHGUARD', 'watch ?guard')]
+GENERIC = set('the inc llc corp company and ltd llp group services service incorporated enterprises assoc associates corporation new jersey'.split())
+
+def name_pattern(vendor):
+    for a, b in ALIAS:
+        if re.search(a, vendor, re.I): return b
+    w = [x for x in re.findall(r'[a-z0-9]+', vendor.lower().replace("'", '')) if len(x) > 2 and x not in GENERIC]
+    return r'\b' + r'[^a-z0-9]{1,4}(?:and |of |& )?'.join(w[:2]) if w else re.escape(vendor.lower())
+
+own = "source_file>='2015' and source_file<'2027' and source_file not like '%planning%' and source_file not like '%zoning%' and source_file not like '%other_board%'"
+formal = [(s[:10], flat(t).lower()) for s, t in q(f"""select source_file,text from pages where {own}
+        and (source_file like '%_resolution%' or source_file like '%_agenda%' or source_file like '%_ordinance%' or source_file like '%_public_notice%')""")]
+spoken = [(s[:10], flat(t).lower()) for s, t in q(f"select source_file,text from pages where {own} and source_file like '%_minutes%'")]
+memo = {}
+def said(pat, where, docs):
+    if (pat, where) not in memo:
+        r = re.compile(pat); memo[pat, where] = [d for d, t in docs if r.search(t)]
+    return memo[pat, where]
+# State maximum in force at the end of the order's year. Nutley's own limit may have been lower: see bid_limits.csv
 limit = lambda d: 40000 if d < '2020-07' else 44000 if d < '2025-07' else 53000
-rows = []
-for v, rx in RX:
-    r = re.compile(rx)
-    hits = [d for d, t in docs if r.search(t)]
-    for po, n, tot, a, b, name in q("""select po_number,count(*),round(sum(amount),2),min(meeting_date),max(meeting_date),min(vendor) from payments
-            where upper(vendor) like ? and po_number glob '[0-9][0-9]-[0-9][0-9][0-9][0-9][0-9]' group by 1""", f'{v}%'):
-        y = 2000 + int(po[:2])
-        if tot >= limit(f'{y}-12') and not [d for d in hits if f'{y-2}' <= d[:4] <= f'{y+2}']:
-            s = q('select source_file,page_number from payments where po_number=? order by meeting_date limit 1', po)[0]
-            rows.append((name, po, tot, a, b, *s))
+DEPT = ['Public Affairs', 'Revenue and Finance', 'Public Safety', 'Public Works', 'Parks and Public Property', 'Water']
+rows, under = [], []
+for po, name, tot, a, b in q("""select po_number,min(vendor),round(sum(amount),2),min(meeting_date),max(meeting_date) from payments
+        where po_number glob '[0-9][0-9]-[0-9][0-9][0-9][0-9][0-9]' and po_number>='17-' group by 1 having sum(amount)>=30000"""):
+    if NOT_PURCHASE.search(name) or po in SKIP_PO or po in IDA: continue
+    y, pat = 2000 + int(po[:2]), name_pattern(name)
+    since = f'{y-1}-01'
+    if [d for d in said(pat, 'formal', formal) if since <= d <= b]: continue
+    if tot < limit(f'{y}-12'):
+        if '2017-11-08' <= a <= '2025-10-07' and po < '25-03': under.append(tot)
+        continue
+    d = q("""select coalesce(sum(public_affairs),0),coalesce(sum(revenue_finance),0),coalesce(sum(public_safety),0),coalesce(sum(public_works),0),
+        coalesce(sum(parks_property),0),coalesce(sum(water_sewer_utility),0) from payments where po_number=?""", po)[0]
+    s = q('select source_file,page_number from payments where po_number=? order by meeting_date limit 1', po)[0]
+    m = sorted({x for x in said(pat, 'spoken', spoken) if since <= x <= b})
+    rows.append((name, po, tot, DEPT[d.index(max(d))] if sum(d) else '', a, b, '; '.join(m), *s))
 rows.sort(key=lambda r: -r[2])
-save('large_orders_vendor_not_named.csv', ['vendor', 'po_number', 'total', 'first_paid', 'last_paid', 'source', 'page'], rows)
+save('large_orders_vendor_not_named.csv', ['vendor', 'po_number', 'total', 'department', 'first_paid', 'last_paid', 'said_aloud_in_minutes', 'source', 'page'], rows)
 BIG = (len(rows), round(sum(r[2] for r in rows), 2))
-check('large orders', BIG, (24, 2302455.37))
+UNDER = (len(under), round(sum(under), 2))
+OCEAN = [r for r in rows if 'OCEAN' in r[0]]
+ROWS56 = rows
 dec = [r for r in rows if r[1] in ('24-04118', '24-04121', '24-04120', '24-04298', '24-04306', '24-04308', '24-04309')]
 DEC = (len(dec), round(sum(r[2] for r in dec), 2))
 check('December 2024 safety orders', DEC, (7, 727911.82))
@@ -606,6 +644,134 @@ check('emergency roofs', [r[2] for r in rows if 'Gabriele' in r[3]], ['TUCCI', '
 check('riverbank votes', dict(q("select commissioner,vote from votes where measure_id='RES 326-22'")), {'KELLY': 'AYE', 'TUCCI': 'AYE', 'SCARPELLI': 'AYE', 'EVANS': 'ABSENT', 'PETRACCO': 'ABSENT'})
 check('Sanzari payments', q("select meeting_date,po_number,amount from payments where upper(vendor) like '%SANZARI%' order by 1"), [('2021-11-30', '21-02820', 206131.0), ('2025-03-04', '25-00214', 560000.0)])
 
+# ---------- PURCHASING_AND_GRANTS.md ----------
+check('large orders, vendor not named', BIG, (56, 4861625.08))
+check('Ocean orders in that list', (len(OCEAN), round(sum(r[2] for r in OCEAN), 2)), (11, 1009838.85))
+check('Ocean total', q("select count(*),round(sum(amount),2),min(meeting_date),max(meeting_date) from payments where upper(vendor) like '%OCEAN COMP%'")[0], (182, 1928060.18, '2016-01-19', '2026-12-01'))
+check('Ocean first formal mention', min(d for d in said('ocean comp', 'formal', formal) if d >= '2016'), '2026-07-21')
+check('no Ocean gifts', q("select count(*) from campaign_contributions where upper(contributor||' '||coalesce(employer,'')) like '%OCEAN COMP%'")[0][0], 0)
+check('SHI payment', q("select meeting_date,amount from payments where po_number='26-02423'"), [('2026-10-06', 36883.08)])
+check('sound system not yet paid', q("select count(*) from payments where amount between 147000 and 149000 and meeting_date>='2026-08-18'")[0][0], 0)
+check('Bartlett consulting', paid("po_number='25-01440'"), 14935.0)
+check('no gifts from Basso', q("select count(*) from campaign_contributions where upper(contributor||' '||coalesce(employer,'')) like '%BASSO%'")[0][0], 0)
+five = {'EVANS', 'TUCCI', 'SCARPELLI', 'PETRACCO', 'KELLY'}
+def aye(m): return {c for c, x in q('select commissioner,vote from votes where measure_id=?', m) if x == 'AYE'}
+for m, n in (('RES 237-17', 3), ('RES 262-25', 5), ('RES 213-26', 3), ('RES 181-26', 5), ('RES 163-16', 5), ('RES 247-19', 4), ('RES 261-24', 5),
+             ('ORD 3567', 5), ('ORD 3487', 5), ('RES 339-24', 5), ('RES 21-26', 5), ('RES 247-25', 5), ('RES 275-26', 5)):
+    check(m + ' ayes', len(aye(m)), n)
+check('RES 213-26 ayes', aye('RES 213-26'), {'EVANS', 'SCARPELLI', 'KELLY'})
+
+AUDIT25 = 'undated_financial_2025_Audit_14b4b2.pdf'
+R25 = '2025-10-07_resolution_BOC_Resolutions_-_10-7-25_93619a.pdf'
+rows = [('2017-11-08', 30000, 'RES 237-17', 'Nutley vote', '2017-11-08_resolution_Resolutions_02e42c.pdf', 3, '$30,000'),
+        ('2025-10-07', 53000, 'RES 262-25', 'Nutley vote', R25, 5, '$53,000')]
+for *_, src, n, words in rows: quote(src, n, words)
+save('bid_limits.csv', ['date', 'limit', 'measure', 'kind', 'source', 'page'],
+     [r[:6] for r in rows] + [('2015-07-01', 40000, '', 'State maximum', 'nj.gov contracting_thresholds.pdf', ''), ('2020-07-01', 44000, '', 'State maximum', 'nj.gov Local Finance Notice 2020-14', ''),
+                              ('2025-07-01', 53000, '', 'State maximum', 'nj.gov Local Finance Notice 2025-08', '')])
+
+rows = []
+for src, n, t in q("""select source_file,page_number,text from pages where source_file>='2015-12' and source_file<'2026' and source_file like '%_resolution%' order by 1,2"""):
+    t = flat(t)
+    if re.search(r'from any approved New Jersey State Contract Vendor', t):
+        m = re.search(r'No\.? ?(\d{1,3}-\d\d)', t)
+        rows.append((src[:10], 'RES ' + m.group(1) if m else 'number unreadable', 'no vendor named', src, n))
+quote('2015-12-01_minutes_Minutes_413703.pdf', 64, 'REFERENCED STATE CONTRACT VENDORS')
+check('blanket State contract votes', [r[1] for r in rows], ['RES 295-17', 'number unreadable', 'RES 296-19', 'RES 274-20', 'RES 326-21', 'RES 297-22', 'RES 249-23', 'RES 286-24'])
+save('state_contract_resolutions.csv', ['date', 'measure', 'vendors', 'source', 'page'],
+     [('2015-12-01', 'RES 343-15', 'vendors and State contract numbers listed', '2015-12-01_minutes_Minutes_413703.pdf', 64)] + rows
+     + [('2025-10-07', 'RES 261-25', 'purchasing programs listed; no vendor named', R25, 4)])
+
+rows = [('2016-06-08', 'RES 163-16', 'garbage', 'contract taken over from Future Sanitation without bidding', '', 'to 2019-10-31', '2016-06-08_resolution_Resolutions_cc499a.pdf', 11, 'breached the contract by not providing the required performance bond'),
+        ('2018-01-16', 'RES 18-18', 'recycling', 'bid; the only other bid named was rejected (RES 17-18)', 169450, '1 year, 2 options', '2018-01-16_resolution_Resolutions_97b528.pdf', 22, 'F. Basso Jr. Rubbish Removal'),
+        ('2019-10-15', 'RES 247-19', 'garbage', 'bid', 4692000, '5 years', '2019-10-15_resolution_Resolutions_efda56.pdf', 7, '$4,692,000.00'),
+        ('2021-01-19', 'RES 17-21', 'recycling', 'bid', 250100, '1 year, 2 options', '2021-01-19_resolution_BOC_Resolutions_-_1-19-21_2d545d.pdf', 7, '$250,100.00'),
+        ('2024-01-16', 'RES 11-24', 'recycling', 'bid', 345000, '2 years, 2 options', '', 6, '$345,000.00'),
+        ('2024-09-17', 'RES 261-24', 'garbage', 'bid', 8219500, '5 years', '2024-09-17_resolution_BOC_Resolutions_-_9-17-24_e8b047.pdf', 23, '8,219,500.00'),
+        ('2026-12-01', 'RES 360-26', 'recycling', 'not stated on the agenda', 345000, 'not stated', '2026-12-01_agenda_BOC_Agenda_-_12-1-26_d69b2f.pdf', 5, '$345,000.00')]
+rows = [r if r[6] else (*r[:6], q("select distinct source_file from pages where source_file like '2024-01-16_resolution%'")[0][0], *r[7:]) for r in rows]
+for *_, src, n, words in rows: quote(src, n, words)
+save('garbage_contracts.csv', ['date', 'measure', 'service', 'how', 'amount', 'term', 'source', 'page'], [r[:8] for r in rows])
+BASSO = q("select substr(meeting_date,1,4),round(sum(amount),2) from payments where upper(vendor) like '%BASSO%' group by 1")
+check('Basso by year', dict(BASSO), {'2016': 543579.51, '2017': 1071750.0, '2018': 1252708.3, '2019': 1236529.13, '2020': 1124649.96, '2021': 1206537.43,
+      '2022': 1206699.92, '2023': 1165516.6, '2024': 1283533.98, '2025': 2038288.92, '2026': 1816649.26})
+check('Basso total', round(sum(a for _, a in BASSO), 2), 13946443.01)
+
+rows = []
+for y in range(2013, 2026):
+    src = q('select distinct source_file from pages where source_file like ?', f'undated_financial_{y}_Audit%')[0][0]
+    n = 36 if y in (2017, 2018, 2024) else 37 if y == 2019 else 38 if y in (2020, 2021, 2022) else 35
+    want = '1,222,847' if y == 2013 else '547,012.20' if y == 2025 else '1,069,012'
+    quote(src, n, want); rows.append((y, {'1,222,847': 1222847.55, '547,012.20': 547012.20}.get(want, 1069012.20), src, n))
+save('flood_grant_trail.csv', ['year_end', 'repetitive_flood_grant_shown_as_owed', 'source', 'page'], rows)
+check('90 percent of the pond cost', round(580000 * .9, 2), 522000.0)
+for src, n, words in [
+    (AUDIT25, 110, 'Federal Repetitive Flood Claims Grants 522,000.00'), (AUDIT25, 163, 'transition in personnel in December of 2025'),
+    ('2024-11-07_ordinance_BOC_Ord_3567_Adopt_08a044.pdf', 1, '$580,000 received or expected to be received by the Township from the Federal Emergency Management Agency'),
+    ('2024-11-21_resolution_BOC_Resolutions_-_11-21-24_5e7d21.pdf', 20, 'which will be reimbursed by FEMA at 90%'),
+    ('2024-11-21_resolution_BOC_Resolutions_-_11-21-24_5e7d21.pdf', 20, 'has provided a quote in the amount of $580,000.00'),
+    ('2017-11-08_resolution_Resolutions_02e42c.pdf', 3, 'desires to take advantage of their ability to increase the bid threshold'),
+    ('2026-08-18_resolution_BOC_Resolutions_-_8-18-26_4be41e.pdf', 3, 'has submitted a proposal for the related equipment, and installation services in the total amount of $147,974.38'),
+    ('2026-07-21_resolution_BOC_Resolutions_-_7-21-26_8bf58b.pdf', 15, 'in the total amount of $36,883.08'),
+    ('2026-07-21_resolution_BOC_Resolutions_-_7-21-26_8bf58b.pdf', 4, 'Ocean Computer Group'),
+    ('2022-03-01_minutes_BOC_Minutes_-_3-1-22_c65085.pdf', 12, 'four new servers for our core network'),
+    ('2022-03-01_minutes_BOC_Minutes_-_3-1-22_c65085.pdf', 12, 'an $80,000 discount by purchasing it now'),
+    ('2018-01-16_resolution_Resolutions_97b528.pdf', 21, 'does not conform to the requirements of the bid specifications and is therefore non-compliant'),
+    ('2019-10-15_resolution_Resolutions_efda56.pdf', 14, 'reimbursed a yearly amount of $12,500.00'),
+    ('2025-05-06_resolution_BOC_Resolutions_-_5-6-25_d61XX.pdf', 6, 'Year 1 - $39,900'),
+    ('2025-09-16_resolution_BOC_Resolutions_-_9-16-25_54d426.pdf', 4, 'due to a recent retirement of the Township of Nutley Qualified Purchasing Agent, a vacancy exists'),
+    ('2026-02-03_resolution_BOC_Resolutions_-_2-3-26_b0d079.pdf', 1, 'commencing on February 2, 2026'),
+    ('2019-03-05_resolution_Resolutions_5548c9.pdf', 2, 'below the Township bid threshold')]:
+    if 'XX' in src: src = q('select distinct source_file from pages where source_file like ?', '2025-05-06_resolution%')[0][0]
+    quote(src, n, words)
+# no "confirming order" or "retroactive approval" before the new purchasing agent started
+early = sorted({d for d, t in formal if re.search(r'confirming order|retroactive approval', t)})
+check('first confirming order', early[0], '2025-10-07')
+
+# rescue-plan money and the chambers
+R31 = '2025-12-31_resolution_BOC_Resolutions_-_12-31-25_48eb3d.pdf'
+R303 = '2026-03-03_resolution_BOC_Resolutions_-_3-3-26_82acd2.pdf'
+AUDIT24 = q("select distinct source_file from pages where source_file like 'undated_financial_2024_Audit%'")[0][0]
+for src, n, words in [
+    ('2024-07-02_ordinance_BOC_Ord_3554_Adopt_309e12.pdf', 1, 'the improvement of the chairs and windows in chambers ($502,479.68)'),
+    ('2024-04-02_resolution_BOC_Resolutions_-_4-2-24_63399e.pdf', 5, 'Zuccaro, Inc.'),
+    ('2024-11-07_resolution_BOC_Resolutions_-_11-7-24_307a8a.pdf', 11, 'account # G-04-185-402 in the amount of $38,000.00'),
+    (AUDIT24, 165, 'The American Rescue Plan funding must be obligated by December 31, 2024'),
+    (R31, 4, 'received and opened on Wednesday, December 17, 2025'), (R31, 4, 'from Capital Improvements Ordinance No. 3605, in the amount of $299,520.32'),
+    (R31, 4, 'from the American Rescue Plan Grant in the amount of $502,479.68'), (R31, 4, 'has certified that sufficient funds are available'),
+    (R303, 9, 'several payments were recorded incorrectly'), (R303, 9, '$176,320.28'), (R303, 22, 'subject to the adoption of Capital Ordinance No. 3609'),
+    ('2026-11-10_news_23494.html', 1, 'funded through federal American Rescue Plan allocations'),
+    ('2026-11-20_news_23542.html', 1, 'Ordinance No. 3534 (ARPA Grant Ordinance)'), ('2026-11-23_news_23555.html', 1, 'Ordinance No. 3534 (ARPA Grant Ordinance)'),
+    ('2026-12-03_ordinance_BOC_Ord_3631_-_Adopt_ea3120.pdf', 1, 'to the extent of $108,700, from the proceeds of a grant'),
+    ('2026-12-03_ordinance_BOC_Ord_3630_-_Adopt_1a6520.pdf', 1, 'to the extent of $2,484,945.68'),
+    ('2026-06-16_ordinance_BOC_Ord_3618_-_Intro_bf93c7.pdf', 1, 'servers, network equipment, cybersecurity enhancements, computers, laptops, software, related equipment'),
+    ('2026-08-18_resolution_BOC_Resolutions_-_8-18-26_4be41e.pdf', 3, 'C-04-55-365-401'), ('2026-10-06_resolution', 8, 'C-04-55-366-401'),
+    (AUDIT25, 157, '$1,779,596.42'), (AUDIT25, 157, 'did not disclose any audit findings')]:
+    if not src.endswith(('.pdf', '.html')): src = q('select distinct source_file from pages where source_file like ?', src + '%')[0][0]
+    quote(src, n, words)
+check('ORD 3534 is a parking ordinance', all('HANDICAPPED PARKING' in flat(t).upper() for t, in q("select description from agenda_items where measure_id='ORD 3534'")), True)
+check('RES 389-25 votes', dict(q("select commissioner,vote from votes where measure_id='RES 389-25'")), {'EVANS': 'AYE', 'TUCCI': 'AYE', 'SCARPELLI': 'AYE', 'PETRACCO': 'AYE', 'KELLY': 'ABSENT'})
+check('Kelly on ORD 3605', q("select meeting_date,vote from votes where measure_id='ORD 3605' and commissioner='KELLY' order by 1"), [('2026-01-20', 'ABSTAIN'), ('2026-02-03', 'ABSTAIN')])
+check('no recorded vote on RES 47-26', q("select count(*) from votes where measure_id='RES 47-26'")[0][0], 0)
+GAR, ARCH, PLAZA = paid("po_number='26-00590'"), paid("po_number='24-04314'"), paid("po_number='24-02000'")
+check('builder, architect and plaza paid', (GAR, ARCH, PLAZA), (765003.78, 36005.0, 544958.4))
+check('chambers total', round(GAR + ARCH + 147974.38 + 36883.08, 2), 985866.24)
+check('generator paid', paid("po_number='24-04261'"), 1015300.0)
+check('sewer mapping paid', paid("po_number='24-03029'"), 17915.07)
+check('sewer project paid', paid("po_number='24-04263'"), 831110.0)
+with open(os.path.join(HERE, 'data', 'rescue_plan_reclassified.csv'), newline='') as f: rows = list(csv.DictReader(f))
+check('reclassified total', round(sum(float(r['amount']) for r in rows), 2), 176320.28)
+check('reclassified before April 2025', round(sum(float(r['amount']) for r in rows if r['payment_date'] < '2025-04'), 2), 146629.35)
+check('reclassified, paid in 2024', round(sum(float(r['amount']) for r in rows if r['payment_date'] < '2025'), 2), 31460.95)
+for r in rows:
+    quote(R303, 9, f"{float(r['amount']):,.2f}")
+    if r['match'] == 'exact': check('match ' + r['order'], q('select count(*) from payments where po_number=? and meeting_date=? and amount=?', r['order'], r['payment_date'], float(r['amount']))[0][0], 1)
+check('Zuccaro payment', q("select amount from payments where po_number='24-02000' and meeting_date='2025-03-18'"), [(265168.4,)])
+with open(os.path.join(HERE, 'data', 'rescue_plan_projects.csv'), newline='') as f: rows = list(csv.DictReader(f))
+for y in ('2025', '2026'): check('Treasury obligations ' + y, round(sum(float(r[f'obligated_reported_march_{y}']) for r in rows), 2), 2976145.68)
+check('orders by department', dict(sorted({r[3]: sum(1 for x in ROWS56 if x[3] == r[3]) for r in ROWS56}.items())), {'Parks and Public Property': 21, 'Public Safety': 22, 'Public Works': 10, 'Revenue and Finance': 1, 'Water': 2})
+check('orders under the State maximum', UNDER, (65, 2319712.97))
+
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))
 check('votes since 2019-02-20', v, {'ABSENT': 1447, 'ABSTAIN': 49, 'AYE': 16468, 'NAY': 1})
@@ -615,6 +781,7 @@ check('Iacullo firm paid', paid("upper(vendor) like '%IACULLO%'"), 54152.53)
 check('Iacullo firm gift to Petracco', q("select sum(amount) from campaign_contributions where member_key='PETRACCO' and contribution_date='2024-04-04' and upper(contributor) like 'IACULLO%'")[0][0], 200.0)
 check('PO 25-00278', paid("po_number='25-00278'"), 182792.04)
 check('Gaccione on it', paid("po_number='25-00278' and upper(vendor) like '%GACCIONE%'"), 7396.0)
+print('orders from $30,000 to the State maximum, vendor not named', UNDER)
 print('large orders', BIG, '| December 2024 safety orders', DEC, '| staff gifts', STAFF, by)
 print('Inglesino paid', paid("upper(vendor) like '%INGLES%'"), '2025:', paid("upper(vendor) like '%INGLES%' and meeting_date like '2025%'"))
 if bad:

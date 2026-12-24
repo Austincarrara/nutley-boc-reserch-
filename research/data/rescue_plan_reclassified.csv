@@ -1,0 +1,8 @@
+payment_date,check_number,amount,moved_from,moved_to,vendor_with_same_date_and_amount,order,match
+2024-08-06,151420,13395.75,C-04-55-185-402,5-01-508-203,,,none found
+2024-10-15,152029,17850.00,C-04-55-185-402,5-01-508-203,Manor Construction Services,24-02374,exact
+2024-11-21,152343,215.20,C-04-55-185-402,5-01-508-203,Joseph Ricciardi Paints,24-03632,exact
+2025-03-18,153399,115168.40,C-04-55-185-402,5-01-508-203,Zuccaro (Municipal Plaza),24-02000,"part of a $265,168.40 payment"
+2025-04-01,153463,24675.00,C-04-55-185-402,5-01-508-203,Manor Construction Services,24-04141,exact
+2025-04-15,153589,615.93,C-04-55-185-402,5-01-508-203,,,none found
+2025-08-05,154642,4400.00,C-04-55-185-402,5-01-508-203,MGA Iron Works,25-01159,exact

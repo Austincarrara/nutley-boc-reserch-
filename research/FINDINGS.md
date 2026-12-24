@@ -1,6 +1,6 @@
 # Nutley Board of Commissioners: new findings
 
-Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md). Family, job and business links found outside the Township record are in [CONNECTIONS.md](CONNECTIONS.md). Gift limits, emergency work and outside rulings are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md). Large donors, gift certifications and a list of emergency contracts are in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md).
+Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md). Family, job and business links found outside the Township record are in [CONNECTIONS.md](CONNECTIONS.md). Gift limits, emergency work and outside rulings are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md). Large donors, gift certifications and a list of emergency contracts are in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md). Rescue-plan money, large orders and staff changes are in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md).
 
 ## Short version
 
@@ -14,7 +14,7 @@ Researched December 24, 2026, from the database restored from `seed/`. "Not foun
 | 6 | Tucci abstained on one Inglesino item and voted yes on two others the same night | $285,477 across the three | On the record | A stated reason for the abstention |
 | 7 | Towing contracts extended four times in 2026, each time after they had lapsed | no price stated | On the record | The new bid papers and the reason for the delay |
 | 8 | Police and fire vehicles bought as an "emergency" 27 months after the storm cited. The signed notice gives August 31, 2021 as the date of the emergency | $156,579 | On the record; the notice is on file | Whether the State or a co-op contract covered the same vehicles |
-| 9 | Large orders to vendors never named in public | $2,302,455 | Weak alone | State or co-op contract number for each |
+| 9 | Large orders to vendors no vote or notice named (corrected: 56 orders, not 24) | $4,861,625 | Weak alone | State or co-op contract number for each |
 | 10 | Overtime up 71% from 2019 to 2025; regular pay up 20% | $1,649,617 in 2025 | On the record | Overtime by department and reason |
 
 ### Added in the second review
@@ -57,7 +57,7 @@ Details and sources for these are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_
 
 ### Added in the fifth review
 
-Details and sources for these are in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md). R is now the strongest lead in all five reviews.
+Details and sources for these are in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md). R is still the strongest lead on gifts.
 
 | | Finding | Amount | How strong |
 |---|---|---:|---|
@@ -67,6 +67,19 @@ Details and sources for these are in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_C
 | U | A 2022 riverbank "emergency" shows no payment to the contractor | $100,000 cap | Strong question |
 | V | ShopRite gave to all five commissioners, who later approved its liquor license transfer | $15,600 in gifts | Weak alone |
 | W | An April 2024 "emergency" for accounting help came three months after the finance chief left, and names no one to be paid | $25,000 cap | On the record |
+
+### Added in the seventh review
+
+Details and sources for these are in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md). X is the one to look at first. The sixth review only rechecked earlier findings.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| X | The Board hired the builder for its own chambers with federal rescue money a year after the deadline to commit it, and counted on money it had already reported as mostly spent | $502,479.68 | Strong lead |
+| Y | A sound system for the chambers was bought on "a proposal", with no bid, State contract or co-op named | $147,974.38 | Strong question |
+| Z | Nutley's own bid limit may have stayed at $30,000 for eight years while large orders went unnamed | 65 more orders, $2,319,713 | Open question |
+| AA | One firm has held garbage and recycling since 2016; the 2024 garbage price rose 75% | $13,946,443 paid | On the record |
+| BB | Money for a pond seems to have been credited to a much older flood grant | $522,000 | Likely bookkeeping error |
+| CC | The first "confirming orders" came three weeks after a new purchasing agent was hired | | Timing only |
 
 ## 1. Gifts during a no-bid contract
 
@@ -110,6 +123,7 @@ The Board defines a confirming order as "a purchase made without the issuance of
 
 - The 2025 audit says "there were two instances where public contracts law was not properly followed" (p.163). It doesn't name them. Another page of the same audit says of violations, "None were noted" (p.161).
 - **Against.** The three 2026 orders cite the exemption for proprietary goods. For Badger, the resolutions say the order "is being sought", so the goods may not have arrived yet.
+- **Timing.** The first of these came three weeks after a new purchasing agent was hired on September 16, 2025. I found no "confirming order" in any earlier agenda or resolution, so older cases may have gone unreported ([finding CC](PURCHASING_AND_GRANTS.md#cc-staff-changes-in-purchasing-and-finance)).
 - **Why it matters.** The second Badger order came six months after the first, for the same product, after the audit had recommended "adherence to public contracts law".
 
 ## 4. Legal contracts that grew
@@ -163,8 +177,8 @@ RES 346-23 bought four vehicles from Koch 33 Ford for $156,579 without bids. It 
 
 ## 9. Large orders to vendors never named
 
-- 24 orders above the bid limit, worth $2,302,455.37, went to vendors I found on no agenda, resolution or minutes page within about two years (`data/large_orders_vendor_not_named.csv`).
-- Seven of them ($727,911.82) are Public Safety orders from the end of 2024, led by Mobile Techtronics at $234,302.00 and $170,622.49.
+- **Corrected.** 56 orders above the State's maximum bid limit, worth $4,861,625.08, went to vendors named in no agenda, resolution, ordinance or notice from a year before the order to the last payment (`data/large_orders_vendor_not_named.csv`). I first reported 24 orders worth $2,302,455.37, from a hand-picked vendor list that missed the largest case, Ocean Computer Group. The full test is in [finding Z](PURCHASING_AND_GRANTS.md#z-large-orders-no-vote-named).
+- Seven of the first 24 ($727,911.82) are Public Safety orders from the end of 2024, led by Mobile Techtronics at $234,302.00 and $170,622.49.
 - **Likely innocent reason.** Each year the Board lets the Purchasing Agent buy from "any approved New Jersey State Contract Vendor" without naming one. That makes the purchases possible, but the public can't see them.
 - **Pairs to check.** Two Nielsen Ford orders of $46,482.50 were paid on the same day, and there are two Frank's Truck Center orders of $48,479.86. Each is under the $53,000 limit alone and over it as a pair.
 
@@ -186,14 +200,14 @@ These are covered elsewhere, so I didn't repeat them: 777 Bloomfield Avenue (`re
 
 ## Records to request
 
-Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), six in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md#records-to-request), and six in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md#records-to-request).
+Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), six in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md#records-to-request), six in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md#records-to-request), and nine in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md#records-to-request).
 
 1. Iacullo, Martino & Reinitz: the certification for RES 323-23, the signed contract and the ownership disclosure.
 2. Storm Ida: written emergency notices, contracts, quotes and vouchers for the ten orders in `data/storm_ida_orders.csv`.
 3. Confirming orders: invoices, delivery dates and the first request for each. Also ask which two purchases the 2025 audit meant.
 4. Inglesino and O'Toole Scrivo: 2024 and 2025 invoices with the dates received.
 5. Thomas Greco Publishing: monthly reports and work product since November 2021.
-6. The State or co-op contract number for each of the 24 large orders.
+6. The State or co-op contract number for each of the 56 large orders.
 7. The voucher behind the $7,396.00 payment.
 8. Overtime by department and reason, 2019 to 2025.
 
@@ -203,4 +217,4 @@ Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), 
 - No minutes are on file for 15 meetings in 2025 and 2026 that had bill lists: March 18, August 19 and September 2, 2025; and March 3, April 7, April 21, May 5, May 19, June 4, July 21, August 4, August 18, September 1, November 5 and December 1, 2026. What members said that night is unknown.
 - ELEC data comes from the export on file and may be incomplete.
 - Two web searches found no news of a lawsuit or investigation involving the Board. That is not a full news search.
-- The bid limit used for orders before July 2020 ($40,000) isn't confirmed in the record.
+- The large-order test uses the State's maximum bid limits. Nutley's own limit may have been $30,000 from November 2017 to fall 2025, which would add 65 orders.

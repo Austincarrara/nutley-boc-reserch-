@@ -118,7 +118,8 @@ RES 85-24 (April 2, 2024) says the finance chief "abruptly departed his position
 | Rosemary Costa | to February 28, 2022 |
 | John Ditinyak | March 1, 2022 to January 2, 2024 |
 | Heather McNamara | January 23 to April 5, 2024 |
-| Stephanie Santana | from April 5, 2024 |
+| Stephanie Santana | from April 5, 2024; last signs January 20, 2026 |
+| Deyanira Bartlett | from February 2, 2026 (RES 21-26) |
 
 - **Timing.** "His" fits Ditinyak, who had been gone three months. The Board had already hired a replacement on December 19, 2023, through Phoenix Consulting Group at $150 an hour (RES 348-23). That contract states no cap. Phoenix has been paid $46,000.50 on it.
 - **Who was paid.** The resolution names no one. One individual who appears nowhere else on the bill lists got five round payments from the finance department, $15,560 in all, from February to May 2024 (orders 24-00528, 24-00711, 24-00985, 24-01030 and 24-01270). The first two came before the resolution. The lists don't say what they were for, so this is only a possible match. `[LEAD-UNVERIFIED]`
