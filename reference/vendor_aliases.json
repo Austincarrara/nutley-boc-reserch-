@@ -1,0 +1,1469 @@
+{
+ "purpose": "Exact lookup table that joins vendor names on Township bill lists to names on school board Appendix C bill lists. No similarity scoring is used anywhere.",
+ "normalise": {
+  "steps": [
+   "uppercase",
+   "& becomes AND",
+   "cut at \"(\" and at DBA",
+   "delete apostrophes and full stops",
+   "turn every other non-alphanumeric character into a space",
+   "drop the words in drop_words",
+   "collapse spaces"
+  ],
+  "drop_words": [
+   "INC",
+   "INCORPORATED",
+   "LLC",
+   "L L C",
+   "LLP",
+   "L L P",
+   "LP",
+   "PC",
+   "P C",
+   "PA",
+   "P A",
+   "CORP",
+   "CORPORATION",
+   "CO",
+   "COMPANY",
+   "LTD",
+   "THE",
+   "AND"
+  ]
+ },
+ "rule": "A normalised name joins only if it is listed here letter for letter. report_shared_vendors.py stops if a school payment's name is not in this table.",
+ "match_tiers": {
+  "exact": "same normalised name",
+  "spelling": "typing, truncation, plural or abbreviation",
+  "documented": "a cited public record ties the names",
+  "affiliate": "different companies of one corporate parent",
+  "probable": "trade name match with no local document; treat as unproven"
+ },
+ "vendors": [
+  {
+   "id": "pseg",
+   "name": "Public Service Electric & Gas (PSE&G)",
+   "service": "Utilities",
+   "tier": "spelling",
+   "boe_keys": [
+    "PUBLIC SERVICE ELECTRIC GAS"
+   ],
+   "township_keys": [
+    "PSE G",
+    "PUBLIC SERVICE ELECTRIC GA"
+   ],
+   "basis": "PSE&G is the abbreviation of Public Service Electric & Gas",
+   "printed_on_school_lists": [
+    "PUBLIC SERVICE ELECTRIC & GAS CO."
+   ],
+   "printed_on_township_lists": [
+    "PSE&G CO",
+    "PUBLIC SERVICE ELECTRIC AND GA"
+   ]
+  },
+  {
+   "id": "suburban_jif",
+   "name": "Suburban Metro JIF (formerly Suburban Essex JIF)",
+   "service": "Insurance pool",
+   "tier": "documented",
+   "boe_keys": [
+    "SUBURBAN METRO JOINT INSURANCE FUND",
+    "SUBURBAN ESSEX JOINT INSURANCE FUND"
+   ],
+   "township_keys": [
+    "SUBURBAN METRO JIF"
+   ],
+   "basis": "Township 2025 audit p.75: \"Suburban Metro Joint Insurance Fund, formerly the Suburban Essex Joint Insurance Fund\"",
+   "printed_on_school_lists": [
+    "SUBURBAN ESSEX JOINT INSURANCE FUND",
+    "SUBURBAN METRO JOINT INSURANCE FUND"
+   ],
+   "printed_on_township_lists": [
+    "SUBURBAN METRO JIF"
+   ]
+  },
+  {
+   "id": "delta_dental",
+   "name": "Delta Dental of New Jersey",
+   "service": "Employee insurance",
+   "tier": "spelling",
+   "boe_keys": [
+    "DELTA DENTAL OF NEW JERSEY"
+   ],
+   "township_keys": [
+    "DELTA DENTAL PLAN OF NJ"
+   ],
+   "basis": "Same insurer; payee printed as 'Plan of NJ' on Township lists. RES 228-24 names Delta Dental of New Jersey, Inc.",
+   "printed_on_school_lists": [
+    "DELTA DENTAL OF NEW JERSEY, INC."
+   ],
+   "printed_on_township_lists": [
+    "DELTA DENTAL PLAN OF NJ"
+   ]
+  },
+  {
+   "id": "cdw",
+   "name": "CDW Government",
+   "service": "IT",
+   "tier": "exact",
+   "boe_keys": [
+    "CDW GOVERNMENT"
+   ],
+   "township_keys": [
+    "CDW GOVERNMENT"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "CDW GOVERNMENT, INC."
+   ],
+   "printed_on_township_lists": [
+    "CDW GOVERNMENT LLC"
+   ]
+  },
+  {
+   "id": "nisivoccia",
+   "name": "Nisivoccia LLP",
+   "service": "Auditing",
+   "tier": "exact",
+   "boe_keys": [
+    "NISIVOCCIA"
+   ],
+   "township_keys": [
+    "NISIVOCCIA"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "NISIVOCCIA, LLP"
+   ],
+   "printed_on_township_lists": [
+    "NISIVOCCIA, LLP"
+   ]
+  },
+  {
+   "id": "inglesino",
+   "name": "Inglesino firm (Inglesino, Wyciskala, Taylor & Driscoll; now Inglesino Taylor)",
+   "service": "Legal",
+   "tier": "documented",
+   "boe_keys": [
+    "INGLESINO WYCISKALA TAYLOR DRISCOLL"
+   ],
+   "township_keys": [
+    "INGLESINO TAYLOR"
+   ],
+   "basis": "Renamed firm; grouped as one in reference/vendor_groups.csv",
+   "printed_on_school_lists": [
+    "INGLESINO, WYCISKALA, TAYLOR & DRISCOLL LLC"
+   ],
+   "printed_on_township_lists": [
+    "INGLESINO TAYLOR"
+   ]
+  },
+  {
+   "id": "interstate_equip",
+   "name": "Interstate Equipment Repair",
+   "service": "Facilities",
+   "tier": "spelling",
+   "boe_keys": [
+    "INTERSTATE EQUIPMENT REPAIR"
+   ],
+   "township_keys": [
+    "INTERSTATE EQUIPMENT REPAIRINC"
+   ],
+   "basis": "Missing space before 'Inc.' on Township lists",
+   "printed_on_school_lists": [
+    "INTERSTATE EQUIPMENT REPAIR, INC"
+   ],
+   "printed_on_township_lists": [
+    "INTERSTATE EQUIPMENT REPAIRINC"
+   ]
+  },
+  {
+   "id": "advanced_mech",
+   "name": "Advanced Mechanical Corp.",
+   "service": "Facilities",
+   "tier": "exact",
+   "boe_keys": [
+    "ADVANCED MECHANICAL"
+   ],
+   "township_keys": [
+    "ADVANCED MECHANICAL"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "ADVANCED MECHANICAL CORP."
+   ],
+   "printed_on_township_lists": [
+    "ADVANCED MECHANICAL CORP"
+   ]
+  },
+  {
+   "id": "foley",
+   "name": "Foley, Inc.",
+   "service": "Equipment",
+   "tier": "exact",
+   "boe_keys": [
+    "FOLEY"
+   ],
+   "township_keys": [
+    "FOLEY"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "FOLEY INC."
+   ],
+   "printed_on_township_lists": [
+    "FOLEY INCORPORATED"
+   ]
+  },
+  {
+   "id": "amazon",
+   "name": "Amazon (Capital Services / .com Services)",
+   "service": "Supplies",
+   "tier": "affiliate",
+   "boe_keys": [
+    "AMAZON CAPITAL SERVICES"
+   ],
+   "township_keys": [
+    "AMAZON COM SERVICES",
+    "AMAZONCOM SERVICES"
+   ],
+   "basis": "Two companies of one parent. The Board pays Amazon Capital Services, the Township pays Amazon.com Services",
+   "printed_on_school_lists": [
+    "AMAZON CAPITAL SERVICES, INC.",
+    "AMAZON CAPITAL SERVICES, INC. ( REPLACED WITH CHECK",
+    "AMAZON CAPITAL SERVICES, INC. ( REPLACED WITH CHECK #400016)"
+   ],
+   "printed_on_township_lists": [
+    "AMAZON COM SERVICES INC",
+    "AMAZON.COM SERVICES,INC"
+   ]
+  },
+  {
+   "id": "staples",
+   "name": "Staples / Staples Contract & Commercial",
+   "service": "Supplies",
+   "tier": "affiliate",
+   "boe_keys": [
+    "STAPLES CONTRACT COMMERCIAL"
+   ],
+   "township_keys": [
+    "STAPLES"
+   ],
+   "basis": "Two companies of one parent",
+   "printed_on_school_lists": [
+    "STAPLES CONTRACT & COMMERCIAL LLC"
+   ],
+   "printed_on_township_lists": [
+    "STAPLES",
+    "STAPLES INC"
+   ]
+  },
+  {
+   "id": "franks",
+   "name": "Frank's Truck Center / Frank's GMC Truck Center",
+   "service": "Vehicles",
+   "tier": "probable",
+   "boe_keys": [
+    "FRANKS GMC TRUCK CENTER"
+   ],
+   "township_keys": [
+    "FRANKS TRUCK CENTER"
+   ],
+   "basis": "Names differ only by 'GMC'; no document ties them",
+   "printed_on_school_lists": [
+    "FRANK'S GMC TRUCK CENTER"
+   ],
+   "printed_on_township_lists": [
+    "FRANK'S TRUCK CENTER, INC"
+   ]
+  },
+  {
+   "id": "family_service",
+   "name": "Nutley Family Service Bureau",
+   "service": "Social services",
+   "tier": "exact",
+   "boe_keys": [
+    "NUTLEY FAMILY SERVICE BUREAU"
+   ],
+   "township_keys": [
+    "NUTLEY FAMILY SERVICE BUREAU"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "NUTLEY FAMILY SERVICE BUREAU, INC."
+   ],
+   "printed_on_township_lists": [
+    "NUTLEY FAMILY SERVICE BUREAU"
+   ]
+  },
+  {
+   "id": "nw_essex",
+   "name": "Northwest Essex Community Healthcare Network",
+   "service": "Social services",
+   "tier": "spelling",
+   "boe_keys": [
+    "NORTHWEST ESSEX COMMUNITY HEALTHCARE NETWORK"
+   ],
+   "township_keys": [
+    "NORTHWEST ESSEX COMMUNITY"
+   ],
+   "basis": "Truncated on Township lists; RES 331-26 prints the full name",
+   "printed_on_school_lists": [
+    "NORTHWEST ESSEX COMMUNITY HEALTHCARE NETWORK INC"
+   ],
+   "printed_on_township_lists": [
+    "NORTHWEST ESSEX COMMUNITY"
+   ]
+  },
+  {
+   "id": "vcs",
+   "name": "Visual Computer Solutions",
+   "service": "IT / off-duty staffing",
+   "tier": "exact",
+   "boe_keys": [
+    "VISUAL COMPUTER SOLUTIONS"
+   ],
+   "township_keys": [
+    "VISUAL COMPUTER SOLUTIONS"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "VISUAL COMPUTER SOLUTIONS, INC"
+   ],
+   "printed_on_township_lists": [
+    "VISUAL COMPUTER SOLUTIONS, INC"
+   ]
+  },
+  {
+   "id": "all_clear",
+   "name": "Essex County All Clear, LLC / All Clear Plumbing",
+   "service": "Facilities",
+   "tier": "documented",
+   "boe_keys": [
+    "ESSEX COUNTY ALL CLEAR"
+   ],
+   "township_keys": [
+    "ALL CLEAR PLUMBING"
+   ],
+   "basis": "RES 57-25 awards plumbing to Essex County All Clear LLC; the payments follow under All Clear Plumbing",
+   "printed_on_school_lists": [
+    "ESSEX COUNTY ALL CLEAR LLC"
+   ],
+   "printed_on_township_lists": [
+    "ALL CLEAR PLUMBING"
+   ]
+  },
+  {
+   "id": "wbe_fence",
+   "name": "WBE Fence",
+   "service": "Construction (fencing)",
+   "tier": "exact",
+   "boe_keys": [
+    "WBE FENCE"
+   ],
+   "township_keys": [
+    "WBE FENCE"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "WBE FENCE CO., INC."
+   ],
+   "printed_on_township_lists": [
+    "WBE FENCE COMPANY INC"
+   ]
+  },
+  {
+   "id": "lightpath",
+   "name": "Cablevision Lightpath",
+   "service": "IT",
+   "tier": "exact",
+   "boe_keys": [
+    "CABLEVISION LIGHTPATH"
+   ],
+   "township_keys": [
+    "CABLEVISION LIGHTPATH"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "CABLEVISION LIGHTPATH, INC",
+    "CABLEVISION LIGHTPATH, INC."
+   ],
+   "printed_on_township_lists": [
+    "CABLEVISION LIGHTPATH, INC"
+   ]
+  },
+  {
+   "id": "morton",
+   "name": "Morton Salt",
+   "service": "Supplies",
+   "tier": "exact",
+   "boe_keys": [
+    "MORTON SALT"
+   ],
+   "township_keys": [
+    "MORTON SALT"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "MORTON SALT, INC."
+   ],
+   "printed_on_township_lists": [
+    "MORTON SALT, INC"
+   ]
+  },
+  {
+   "id": "wbmason",
+   "name": "W.B. Mason",
+   "service": "Supplies",
+   "tier": "spelling",
+   "boe_keys": [
+    "WB MASON"
+   ],
+   "township_keys": [
+    "WBMASON"
+   ],
+   "basis": "Spacing",
+   "printed_on_school_lists": [
+    "W.B. MASON CO., INC."
+   ],
+   "printed_on_township_lists": [
+    "W.B.MASON COMPANY INC"
+   ]
+  },
+  {
+   "id": "custom_bandag",
+   "name": "Custom Bandag",
+   "service": "Vehicles",
+   "tier": "exact",
+   "boe_keys": [
+    "CUSTOM BANDAG"
+   ],
+   "township_keys": [
+    "CUSTOM BANDAG"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "CUSTOM BANDAG INC."
+   ],
+   "printed_on_township_lists": [
+    "CUSTOM BANDAG INC"
+   ]
+  },
+  {
+   "id": "shoprite",
+   "name": "Nutley Park ShopRite",
+   "service": "Supplies",
+   "tier": "documented",
+   "boe_keys": [
+    "NUTLEY SHOP RITE"
+   ],
+   "township_keys": [
+    "NUTLEY PARK SHOP RITE"
+   ],
+   "basis": "Grouped as one in reference/vendor_groups.csv (Nutley Park ShopRite, Inc.)",
+   "printed_on_school_lists": [
+    "NUTLEY SHOP-RITE, INC.",
+    "NUTLEY SHOP-RITE, INC. ( NEVER RECEIVED)"
+   ],
+   "printed_on_township_lists": [
+    "NUTLEY PARK SHOP-RITE INC"
+   ]
+  },
+  {
+   "id": "franklin_central",
+   "name": "Franklin Central Communications",
+   "service": "Facilities",
+   "tier": "spelling",
+   "boe_keys": [
+    "FRANKLIN CENTRAL COMMUNICATIONS"
+   ],
+   "township_keys": [
+    "FRANKLIN CENTRAL COMMUNICATION"
+   ],
+   "basis": "Final 's' missing on Township lists",
+   "printed_on_school_lists": [
+    "FRANKLIN CENTRAL COMMUNICATIONS"
+   ],
+   "printed_on_township_lists": [
+    "FRANKLIN CENTRAL COMMUNICATION"
+   ]
+  },
+  {
+   "id": "viola",
+   "name": "Viola Bros.",
+   "service": "Construction (materials)",
+   "tier": "exact",
+   "boe_keys": [
+    "VIOLA BROTHERS"
+   ],
+   "township_keys": [
+    "VIOLA BROTHERS"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "VIOLA BROTHERS INC"
+   ],
+   "printed_on_township_lists": [
+    "VIOLA BROTHERS INC",
+    "VIOLA BROTHERS, INC"
+   ]
+  },
+  {
+   "id": "bsn",
+   "name": "BSN Sports",
+   "service": "Recreation",
+   "tier": "spelling",
+   "boe_keys": [
+    "BSN SPORTS",
+    "PASSONS SPORTS BSN SPORTS VARSITY BRAND"
+   ],
+   "township_keys": [
+    "BSN SPORTS"
+   ],
+   "basis": "The longer Board payee prints 'BSN Sports' inside its name",
+   "printed_on_school_lists": [
+    "BSN SPORTS",
+    "PASSONS SPORTS /BSN SPORTS/VARSITY BRAND"
+   ],
+   "printed_on_township_lists": [
+    "BSN SPORTS,INC"
+   ]
+  },
+  {
+   "id": "vzw",
+   "name": "Verizon Wireless",
+   "service": "Utilities",
+   "tier": "exact",
+   "boe_keys": [
+    "VERIZON WIRELESS"
+   ],
+   "township_keys": [
+    "VERIZON WIRELESS"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "VERIZON WIRELESS"
+   ],
+   "printed_on_township_lists": [
+    "VERIZON WIRELESS"
+   ]
+  },
+  {
+   "id": "home_depot",
+   "name": "Home Depot",
+   "service": "Supplies",
+   "tier": "exact",
+   "boe_keys": [
+    "HOME DEPOT CREDIT SERVICES"
+   ],
+   "township_keys": [
+    "HOME DEPOT CREDIT SERVICES"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "HOME DEPOT CREDIT SERVICES"
+   ],
+   "printed_on_township_lists": [
+    "HOME DEPOT CREDIT SERVICES"
+   ]
+  },
+  {
+   "id": "grainger",
+   "name": "Grainger",
+   "service": "Supplies",
+   "tier": "spelling",
+   "boe_keys": [
+    "GRAINGER",
+    "WW GRAINGER"
+   ],
+   "township_keys": [
+    "GRAINGER"
+   ],
+   "basis": "W.W. Grainger is the full name",
+   "printed_on_school_lists": [
+    "GRAINGER INC.",
+    "W.W. GRAINGER, INC."
+   ],
+   "printed_on_township_lists": [
+    "GRAINGER, INC"
+   ]
+  },
+  {
+   "id": "tonys",
+   "name": "Tony's Auto Body",
+   "service": "Vehicles",
+   "tier": "exact",
+   "boe_keys": [
+    "TONYS AUTO BODY"
+   ],
+   "township_keys": [
+    "TONYS AUTO BODY"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "TONY'S AUTO BODY"
+   ],
+   "printed_on_township_lists": [
+    "TONY'S AUTO BODY INC"
+   ]
+  },
+  {
+   "id": "bobcat",
+   "name": "Bobcat of North Jersey",
+   "service": "Equipment",
+   "tier": "spelling",
+   "boe_keys": [
+    "NORTH JERSEY BOBCAT"
+   ],
+   "township_keys": [
+    "BOBCAT OF NORTH JERSEY"
+   ],
+   "basis": "Word order",
+   "printed_on_school_lists": [
+    "NORTH JERSEY BOBCAT INC."
+   ],
+   "printed_on_township_lists": [
+    "BOBCAT OF NORTH JERSEY"
+   ]
+  },
+  {
+   "id": "riddell",
+   "name": "Riddell / All American Sports",
+   "service": "Recreation",
+   "tier": "probable",
+   "boe_keys": [
+    "RIDDELL ALL AMERICAN"
+   ],
+   "township_keys": [
+    "ALL AMERICAN SPORTS"
+   ],
+   "basis": "All American Sports Corp. trades as Riddell; no local document says so",
+   "printed_on_school_lists": [
+    "RIDDELL / ALL AMERICAN"
+   ],
+   "printed_on_township_lists": [
+    "ALL AMERICAN SPORTS CORP"
+   ]
+  },
+  {
+   "id": "relentless",
+   "name": "Relentless Athletics",
+   "service": "Recreation",
+   "tier": "exact",
+   "boe_keys": [
+    "RELENTLESS ATHLETICS"
+   ],
+   "township_keys": [
+    "RELENTLESS ATHLETICS"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "RELENTLESS ATHLETICS, LLC"
+   ],
+   "printed_on_township_lists": [
+    "RELENTLESS ATHLETICS"
+   ]
+  },
+  {
+   "id": "bell_ridge",
+   "name": "Bell Ridge Plumbing Supply",
+   "service": "Facilities",
+   "tier": "spelling",
+   "boe_keys": [
+    "BELL RIDGE PLUMBING SUPPLY"
+   ],
+   "township_keys": [
+    "BELL RIDGE PLUMBING SUPPLIES"
+   ],
+   "basis": "Supply / Supplies",
+   "printed_on_school_lists": [
+    "BELL-RIDGE PLUMBING SUPPLY CORPORATION"
+   ],
+   "printed_on_township_lists": [
+    "BELL-RIDGE PLUMBING SUPPLIES"
+   ]
+  },
+  {
+   "id": "ricciardi",
+   "name": "Joseph Ricciardi Paints",
+   "service": "Facilities",
+   "tier": "probable",
+   "boe_keys": [
+    "JOSEPH RICCIARDI"
+   ],
+   "township_keys": [
+    "JOSEPH RICCIARDI PAINTS"
+   ],
+   "basis": "Same name; Board purchase orders describe paint supplies",
+   "printed_on_school_lists": [
+    "JOSEPH RICCIARDI INC."
+   ],
+   "printed_on_township_lists": [
+    "JOSEPH RICCIARDI PAINTS"
+   ]
+  },
+  {
+   "id": "dujets",
+   "name": "Dujets Tree Experts",
+   "service": "Facilities",
+   "tier": "probable",
+   "boe_keys": [
+    "DUJETS TREE EXPERTS"
+   ],
+   "township_keys": [
+    "DUJETS"
+   ],
+   "basis": "Township payee is 'Dujets Corporation'; RES 292-22 names Dujets Tree Experts, Inc.",
+   "printed_on_school_lists": [
+    "DUJETS TREE EXPERTS, INC."
+   ],
+   "printed_on_township_lists": [
+    "DUJETS CORPORATION"
+   ]
+  },
+  {
+   "id": "mgl",
+   "name": "MGL Printing Solutions / MGL Forms-Systems",
+   "service": "Supplies",
+   "tier": "probable",
+   "boe_keys": [
+    "MGL PRINTING SOLUTIONS"
+   ],
+   "township_keys": [
+    "MGL FORMS SYSTEMS"
+   ],
+   "basis": "Same trade name and trade; no document found",
+   "printed_on_school_lists": [
+    "MGL PRINTING SOLUTIONS"
+   ],
+   "printed_on_township_lists": [
+    "MGL FORMS-SYSTEMS LLC"
+   ]
+  },
+  {
+   "id": "agl",
+   "name": "AGL Welding",
+   "service": "Supplies",
+   "tier": "exact",
+   "boe_keys": [
+    "AGL WELDING SUPPLY"
+   ],
+   "township_keys": [
+    "AGL WELDING SUPPLY"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "AGL WELDING SUPPLY CO. INC."
+   ],
+   "printed_on_township_lists": [
+    "AGL WELDING SUPPLY CO INC",
+    "AGL WELDING SUPPLY CO.,INC"
+   ]
+  },
+  {
+   "id": "dnt",
+   "name": "DNT Electric",
+   "service": "Facilities",
+   "tier": "exact",
+   "boe_keys": [
+    "DNT ELECTRIC"
+   ],
+   "township_keys": [
+    "DNT ELECTRIC"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "DNT ELECTRIC, LLC"
+   ],
+   "printed_on_township_lists": [
+    "DNT ELECTRIC LLC"
+   ]
+  },
+  {
+   "id": "optimum",
+   "name": "Optimum",
+   "service": "Utilities",
+   "tier": "exact",
+   "boe_keys": [
+    "OPTIMUM"
+   ],
+   "township_keys": [
+    "OPTIMUM"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "OPTIMUM"
+   ],
+   "printed_on_township_lists": [
+    "OPTIMUM"
+   ]
+  },
+  {
+   "id": "bh",
+   "name": "B&H Photo Video / B&H Foto & Electronics",
+   "service": "IT",
+   "tier": "probable",
+   "boe_keys": [
+    "B H PHOTO VIDEO"
+   ],
+   "township_keys": [
+    "B H FOTO ELECTRONICS"
+   ],
+   "basis": "B&H Foto & Electronics Corp. trades as B&H Photo Video; known generally, no local document says so",
+   "printed_on_school_lists": [
+    "B & H PHOTO - VIDEO, INC."
+   ],
+   "printed_on_township_lists": [
+    "B&H FOTO & ELECTRONICS CORP"
+   ]
+  },
+  {
+   "id": "contemporary",
+   "name": "Contemporary Glass",
+   "service": "Facilities",
+   "tier": "spelling",
+   "boe_keys": [
+    "CONTEMPORARY GLASS"
+   ],
+   "township_keys": [
+    "CONTEMPORARY GLASS SERVICE"
+   ],
+   "basis": "'Service' dropped",
+   "printed_on_school_lists": [
+    "CONTEMPORARY GLASS, INC."
+   ],
+   "printed_on_township_lists": [
+    "CONTEMPORARY GLASS SERVICE INC"
+   ]
+  },
+  {
+   "id": "van_dines",
+   "name": "Van Dine's Motors",
+   "service": "Vehicles",
+   "tier": "spelling",
+   "boe_keys": [
+    "VAN DINES MOTORS"
+   ],
+   "township_keys": [
+    "VAN DINES"
+   ],
+   "basis": "'Motors' dropped",
+   "printed_on_school_lists": [
+    "VAN DINE'S MOTORS, INC."
+   ],
+   "printed_on_township_lists": [
+    "VAN DINES INC"
+   ]
+  },
+  {
+   "id": "griffith",
+   "name": "Griffith Shade",
+   "service": "Facilities",
+   "tier": "exact",
+   "boe_keys": [
+    "GRIFFITH SHADE"
+   ],
+   "township_keys": [
+    "GRIFFITH SHADE"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "GRIFFITH SHADE COMPANY, INC."
+   ],
+   "printed_on_township_lists": [
+    "GRIFFITH SHADE COMPANY INC"
+   ]
+  },
+  {
+   "id": "quadient",
+   "name": "Quadient",
+   "service": "Supplies",
+   "tier": "affiliate",
+   "boe_keys": [
+    "QUADIENT",
+    "QUADIENT FINANCE USA",
+    "QUADIENT LEASING USA"
+   ],
+   "township_keys": [
+    "QUADIENT"
+   ],
+   "basis": "Finance and leasing arms of one postage-meter company",
+   "printed_on_school_lists": [
+    "QUADIENT FINANCE USA, INC.",
+    "QUADIENT INC",
+    "QUADIENT LEASING USA INC."
+   ],
+   "printed_on_township_lists": [
+    "QUADIENT, INC"
+   ]
+  },
+  {
+   "id": "colaneri",
+   "name": "Colaneri Brothers",
+   "service": "Facilities",
+   "tier": "spelling",
+   "boe_keys": [
+    "COLANERI BROS"
+   ],
+   "township_keys": [
+    "COLANERI BROTHERS"
+   ],
+   "basis": "Bros / Brothers",
+   "printed_on_school_lists": [
+    "COLANERI BROS",
+    "COLANERI BROS."
+   ],
+   "printed_on_township_lists": [
+    "COLANERI BROTHERS LLC"
+   ]
+  },
+  {
+   "id": "artistic",
+   "name": "Artistic Fence",
+   "service": "Construction (fencing)",
+   "tier": "exact",
+   "boe_keys": [
+    "ARTISTIC FENCE"
+   ],
+   "township_keys": [
+    "ARTISTIC FENCE"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "ARTISTIC FENCE COMPANY"
+   ],
+   "printed_on_township_lists": [
+    "ARTISTIC FENCE COMPANY"
+   ]
+  },
+  {
+   "id": "sign_explosion",
+   "name": "Sign Explosion",
+   "service": "Supplies",
+   "tier": "exact",
+   "boe_keys": [
+    "SIGN EXPLOSION"
+   ],
+   "township_keys": [
+    "SIGN EXPLOSION"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "SIGN EXPLOSION LLC"
+   ],
+   "printed_on_township_lists": [
+    "SIGN EXPLOSION LLC"
+   ]
+  },
+  {
+   "id": "hodges",
+   "name": "Hodges Party Rentals",
+   "service": "Recreation",
+   "tier": "spelling",
+   "boe_keys": [
+    "HODGES PARTY RENTALS"
+   ],
+   "township_keys": [
+    "HODGES PARTY RENTAL"
+   ],
+   "basis": "Rental / Rentals",
+   "printed_on_school_lists": [
+    "HODGES PARTY RENTALS"
+   ],
+   "printed_on_township_lists": [
+    "HODGES PARTY RENTAL"
+   ]
+  },
+  {
+   "id": "feldman",
+   "name": "Feldman Brothers Electrical Supply",
+   "service": "Facilities",
+   "tier": "spelling",
+   "boe_keys": [
+    "FELDMAN BROTHERS ELECTRICAL SUPPLY"
+   ],
+   "township_keys": [
+    "FELDMAN BROS ELECTRIC SUPPLY"
+   ],
+   "basis": "Brothers / Bros",
+   "printed_on_school_lists": [
+    "FELDMAN BROTHERS ELECTRICAL SUPPLY CO.",
+    "FELDMAN BROTHERS ELECTRICAL SUPPLY CO. ( DUPLICATE PAYMENT)"
+   ],
+   "printed_on_township_lists": [
+    "FELDMAN BROS ELECTRIC SUPPLY"
+   ]
+  },
+  {
+   "id": "lawson",
+   "name": "Lawson Products",
+   "service": "Supplies",
+   "tier": "exact",
+   "boe_keys": [
+    "LAWSON PRODUCTS"
+   ],
+   "township_keys": [
+    "LAWSON PRODUCTS"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "LAWSON PRODUCTS, INC."
+   ],
+   "printed_on_township_lists": [
+    "LAWSON PRODUCTS, INC"
+   ]
+  },
+  {
+   "id": "gates",
+   "name": "Gates Flag",
+   "service": "Supplies",
+   "tier": "exact",
+   "boe_keys": [
+    "GATES FLAG BANNER"
+   ],
+   "township_keys": [
+    "GATES FLAG BANNER"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "GATES FLAG & BANNER CO., INC."
+   ],
+   "printed_on_township_lists": [
+    "GATES FLAG & BANNER CO"
+   ]
+  },
+  {
+   "id": "ezpass",
+   "name": "E-ZPass",
+   "service": "Vehicles",
+   "tier": "spelling",
+   "boe_keys": [
+    "E Z PASS"
+   ],
+   "township_keys": [
+    "E ZPASS"
+   ],
+   "basis": "Hyphen placement",
+   "printed_on_school_lists": [
+    "E-Z PASS"
+   ],
+   "printed_on_township_lists": [
+    "E-ZPASS"
+   ]
+  },
+  {
+   "id": "sign_post",
+   "name": "The Sign Post",
+   "service": "Supplies",
+   "tier": "spelling",
+   "boe_keys": [
+    "SIGN POST"
+   ],
+   "township_keys": [
+    "SIGN POST NJ"
+   ],
+   "basis": "'NJ' added",
+   "printed_on_school_lists": [
+    "SIGN POST"
+   ],
+   "printed_on_township_lists": [
+    "SIGN POST NJ LLC"
+   ]
+  },
+  {
+   "id": "grant_supplies",
+   "name": "Grant Supplies (Belleville)",
+   "service": "Facilities",
+   "tier": "spelling",
+   "boe_keys": [
+    "GRANT SUPPLIES BEL NJ"
+   ],
+   "township_keys": [
+    "GRANT SUPPLIES BELLEVILLE"
+   ],
+   "basis": "'Bel NJ' = Belleville",
+   "printed_on_school_lists": [
+    "GRANT SUPPLIES - BEL, NJ"
+   ],
+   "printed_on_township_lists": [
+    "GRANT SUPPLIES, BELLEVILLE INC",
+    "GRANT SUPPLIES,BELLEVILLE INC"
+   ]
+  },
+  {
+   "id": "major_league",
+   "name": "Major League Auto Spa",
+   "service": "Vehicles",
+   "tier": "spelling",
+   "boe_keys": [
+    "MAJOR LEAGUE AUTO SPA LUBE"
+   ],
+   "township_keys": [
+    "MAJOR LEAGUE AUTO SPA"
+   ],
+   "basis": "'& Lube' dropped",
+   "printed_on_school_lists": [
+    "MAJOR LEAGUE AUTO SPA AND LUBE"
+   ],
+   "printed_on_township_lists": [
+    "MAJOR LEAGUE AUTO SPA"
+   ]
+  },
+  {
+   "id": "florist",
+   "name": "A Personal Touch Florist",
+   "service": "Supplies",
+   "tier": "spelling",
+   "boe_keys": [
+    "PERSONAL TOUCH FLORIST"
+   ],
+   "township_keys": [
+    "A PERSONAL TOUCH FLORIST"
+   ],
+   "basis": "Leading 'A'",
+   "printed_on_school_lists": [
+    "PERSONAL TOUCH FLORIST"
+   ],
+   "printed_on_township_lists": [
+    "A PERSONAL TOUCH FLORIST"
+   ]
+  },
+  {
+   "id": "oakley",
+   "name": "Oakley Kitchen & Cocktails",
+   "service": "Food",
+   "tier": "spelling",
+   "boe_keys": [
+    "OAKLEY KITCHEN"
+   ],
+   "township_keys": [
+    "OAKLEY KITCHEN COCKTAILS"
+   ],
+   "basis": "Shortened",
+   "printed_on_school_lists": [
+    "THE OAKLEY KITCHEN"
+   ],
+   "printed_on_township_lists": [
+    "THE OAKLEY KITCHEN & COCKTAILS"
+   ]
+  },
+  {
+   "id": "oriental",
+   "name": "Oriental Trading / OTC Brands",
+   "service": "Supplies",
+   "tier": "probable",
+   "boe_keys": [
+    "OTC BRANDS"
+   ],
+   "township_keys": [
+    "ORIENTAL TRADING"
+   ],
+   "basis": "OTC Brands, Inc. trades as Oriental Trading; known generally, no local document says so",
+   "printed_on_school_lists": [
+    "OTC BRANDS, INC."
+   ],
+   "printed_on_township_lists": [
+    "ORIENTAL TRADING COMPANY, INC"
+   ]
+  },
+  {
+   "id": "sweetwater",
+   "name": "Sweetwater Sound",
+   "service": "Supplies",
+   "tier": "probable",
+   "boe_keys": [
+    "SWEETWATER MUSIC INSTRUMENTS"
+   ],
+   "township_keys": [
+    "SWEETWATER SOUND"
+   ],
+   "basis": "Same trade name and trade; no local document ties them",
+   "printed_on_school_lists": [
+    "SWEETWATER MUSIC INSTRUMENTS"
+   ],
+   "printed_on_township_lists": [
+    "SWEETWATER SOUND LLC"
+   ]
+  },
+  {
+   "id": "twin",
+   "name": "Twin Towing",
+   "service": "Vehicles",
+   "tier": "exact",
+   "boe_keys": [
+    "TWIN TOWING"
+   ],
+   "township_keys": [
+    "TWIN TOWING"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "TWIN TOWING"
+   ],
+   "printed_on_township_lists": [
+    "TWIN TOWING, INC"
+   ]
+  },
+  {
+   "id": "storr",
+   "name": "Storr Tractor",
+   "service": "Equipment",
+   "tier": "exact",
+   "boe_keys": [
+    "STORR TRACTOR"
+   ],
+   "township_keys": [
+    "STORR TRACTOR"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "STORR TRACTOR COMPANY"
+   ],
+   "printed_on_township_lists": [
+    "STORR TRACTOR COMPANY"
+   ]
+  },
+  {
+   "id": "ss",
+   "name": "S&S Worldwide",
+   "service": "Supplies",
+   "tier": "exact",
+   "boe_keys": [
+    "S S WORLDWIDE"
+   ],
+   "township_keys": [
+    "S S WORLDWIDE"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "S & S WORLDWIDE, INC."
+   ],
+   "printed_on_township_lists": [
+    "S&S WORLDWIDE INC"
+   ]
+  },
+  {
+   "id": "cj",
+   "name": "C&J Trophies",
+   "service": "Supplies",
+   "tier": "exact",
+   "boe_keys": [
+    "C J TROPHIES PROMOTIONS"
+   ],
+   "township_keys": [
+    "C J TROPHIES PROMOTIONS"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "C & J TROPHIES & PROMOTIONS"
+   ],
+   "printed_on_township_lists": [
+    "C&J TROPHIES & PROMOTIONS"
+   ]
+  },
+  {
+   "id": "motorcycle",
+   "name": "Motorcycle Mall",
+   "service": "Vehicles",
+   "tier": "exact",
+   "boe_keys": [
+    "MOTORCYCLE MALL"
+   ],
+   "township_keys": [
+    "MOTORCYCLE MALL"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "MOTORCYCLE MALL"
+   ],
+   "printed_on_township_lists": [
+    "MOTORCYCLE MALL"
+   ]
+  },
+  {
+   "id": "manny",
+   "name": "J.W. Manny",
+   "service": "Facilities",
+   "tier": "exact",
+   "boe_keys": [
+    "JW MANNY"
+   ],
+   "township_keys": [
+    "JW MANNY"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "J.W. MANNY, INC"
+   ],
+   "printed_on_township_lists": [
+    "J.W. MANNY, INC"
+   ]
+  },
+  {
+   "id": "swank",
+   "name": "Swank Motion Pictures",
+   "service": "Recreation",
+   "tier": "exact",
+   "boe_keys": [
+    "SWANK MOTION PICTURES"
+   ],
+   "township_keys": [
+    "SWANK MOTION PICTURES"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "SWANK MOTION PICTURES, INC. / DBA SWANT DIGITAL CAMPUS"
+   ],
+   "printed_on_township_lists": [
+    "SWANK MOTION PICTURES INC"
+   ]
+  },
+  {
+   "id": "franklin_floors",
+   "name": "Franklin Floors",
+   "service": "Facilities",
+   "tier": "exact",
+   "boe_keys": [
+    "FRANKLIN FLOORS"
+   ],
+   "township_keys": [
+    "FRANKLIN FLOORS"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "FRANKLIN FLOORS INC"
+   ],
+   "printed_on_township_lists": [
+    "FRANKLIN FLOORS, INC"
+   ]
+  },
+  {
+   "id": "luna",
+   "name": "Luna Wood Fired Tavern",
+   "service": "Food",
+   "tier": "exact",
+   "boe_keys": [
+    "LUNA WOOD FIRE TAVERN"
+   ],
+   "township_keys": [
+    "LUNA WOOD FIRE TAVERN"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "LUNA WOOD FIRE TAVERN"
+   ],
+   "printed_on_township_lists": [
+    "LUNA WOOD FIRE TAVERN"
+   ]
+  },
+  {
+   "id": "key_glass",
+   "name": "Nutley Key & Glass",
+   "service": "Facilities",
+   "tier": "exact",
+   "boe_keys": [
+    "NUTLEY KEY GLASS"
+   ],
+   "township_keys": [
+    "NUTLEY KEY GLASS"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "NUTLEY KEY & GLASS"
+   ],
+   "printed_on_township_lists": [
+    "NUTLEY KEY AND GLASS INC"
+   ]
+  },
+  {
+   "id": "sun",
+   "name": "The Nutley Sun",
+   "service": "Supplies",
+   "tier": "exact",
+   "boe_keys": [
+    "NUTLEY SUN"
+   ],
+   "township_keys": [
+    "NUTLEY SUN"
+   ],
+   "basis": "Same name once punctuation and company suffixes are dropped",
+   "printed_on_school_lists": [
+    "NUTLEY SUN"
+   ],
+   "printed_on_township_lists": [
+    "NUTLEY SUN"
+   ]
+  }
+ ],
+ "kept_apart": [
+  {
+   "a": "Computer Solutions",
+   "b": "Visual Computer Solutions",
+   "why": "Different companies: school accounting software, and staff-scheduling software"
+  },
+  {
+   "a": "Interstate All Battery Center",
+   "b": "Interstate Battery of Passaic",
+   "why": "Different dealers; no document ties them"
+  },
+  {
+   "a": "Servpro of N/W Manhattan",
+   "b": "Servpro of Nutley/Bloomfield",
+   "why": "Separate franchises"
+  },
+  {
+   "a": "Canon Financial Services",
+   "b": "Canon U.S.A. / Canon Solutions America",
+   "why": "Lender and seller; no contract links the two bodies' deals"
+  },
+  {
+   "a": "Lombardy Door Sales",
+   "b": "Lombardy Overhead Doors",
+   "why": "Possibly one business; not proven"
+  },
+  {
+   "a": "Regal Stamp & Sign",
+   "b": "Regal Stamp & Seal",
+   "why": "Possibly one business; not proven"
+  },
+  {
+   "a": "Bullet Hole",
+   "b": "Bullet Head",
+   "why": "Different or misprinted; not proven"
+  },
+  {
+   "a": "Sign Explosion",
+   "b": "The Sign Post",
+   "why": "Different businesses"
+  },
+  {
+   "a": "Phoenix Center (a school)",
+   "b": "Phoenix Advisors / Phoenix Funding",
+   "why": "Unrelated"
+  },
+  {
+   "a": "Ameris",
+   "b": "U.S. Bank",
+   "why": "Different lenders"
+  },
+  {
+   "a": "C. Walter Searle Agency / World Insurance",
+   "b": "people named Searle",
+   "why": "Family name only"
+  },
+  {
+   "a": "Verizon and Verizon Connect",
+   "b": "Verizon Wireless",
+   "why": "Separate companies and accounts; only Verizon Wireless is on both lists"
+  }
+ ],
+ "not_vendors": {
+  "why": "Government bodies and pass-through payments on both sides, left out of the ranking",
+  "keys": [
+   "NJ MOTOR VEHICLE COMMISSION",
+   "TOWNSHIP OF NUTLEY",
+   "NUTLEY BOARD OF EDUCATION"
+  ]
+ },
+ "checked": "Every name on the 25 posted Appendix C lists (Jan 27, 2025 to Dec 14, 2026) was compared with every Township payee since Jan 1, 2025. Five other names match letter for letter: the three in not_vendors, and two private individuals who are not named here."
+}

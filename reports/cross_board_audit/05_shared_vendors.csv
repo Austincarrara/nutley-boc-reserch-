@@ -1,0 +1,71 @@
+rank,vendor,service,combined,school_board,school_checks,township,township_payments,school_award,township_award,name_match
+1,Suburban Metro JIF (formerly Suburban Essex JIF),Insurance pool,6132447.74,2520183.74,8,3612264.00,7,"Insurance pool membership, not bid","Insurance pool membership, not bid",documented
+2,Public Service Electric & Gas (PSE&G),Utilities,4440783.00,2848281.66,22,1592501.34,433,None found,None found,spelling
+3,Delta Dental of New Jersey,Employee insurance,1229070.16,580903.02,16,648167.14,94,"Approved, method not stated","Non-fair-and-open, not bid",spelling
+4,"Inglesino firm (Inglesino, Wyciskala, Taylor & Driscoll; now Inglesino Taylor)",Legal,709430.63,36677.43,3,672753.20,46,"Approved, method not stated","Professional services, not bid",documented
+5,Nisivoccia LLP,Auditing,551182.00,176650.00,6,374532.00,8,"Professional services, not bid","Professional services, not bid",exact
+6,CDW Government,IT,517553.70,267793.44,14,249760.26,69,"Approved, method not stated","Cooperative contract, no own bid",exact
+7,Amazon (Capital Services / .com Services),Supplies,375068.43,233205.79,43,141862.64,477,"Cooperative contract, no own bid",None found,affiliate
+8,Interstate Equipment Repair,Facilities,359591.40,342557.91,26,17033.49,6,None found,None found,spelling
+9,Advanced Mechanical Corp.,Facilities,296827.36,41157.97,10,255669.39,21,None found,Competitively bid,exact
+10,Frank's Truck Center / Frank's GMC Truck Center,Vehicles,254030.27,1734.57,2,252295.70,19,None found,None found,probable
+11,"Foley, Inc.",Equipment,238302.50,7461.55,2,230840.95,25,None found,"Cooperative contract, no own bid",exact
+12,Nutley Family Service Bureau,Social services,196450.00,96450.00,12,100000.00,4,"Direct agreement, not bid","Direct agreement, not bid",exact
+13,Northwest Essex Community Healthcare Network,Social services,127331.37,107331.37,8,20000.00,1,"Approved, method not stated","Direct agreement, not bid",spelling
+14,"Essex County All Clear, LLC / All Clear Plumbing",Facilities,112535.00,24525.00,6,88010.00,8,"Approved, method not stated",Competitively bid,documented
+15,Visual Computer Solutions,IT / off-duty staffing,112178.82,93741.84,20,18436.98,14,None found,"Non-fair-and-open, not bid",exact
+16,Staples / Staples Contract & Commercial,Supplies,110851.22,34768.23,21,76082.99,198,None found,None found,affiliate
+17,WBE Fence,Construction (fencing),109284.00,76896.00,1,32388.00,4,"Emergency, no bid",None found,exact
+18,Cablevision Lightpath,IT,99104.77,95828.02,46,3276.75,1,"Approved, method not stated",None found,exact
+19,Morton Salt,Supplies,90307.92,3699.97,1,86607.95,11,None found,None found,exact
+20,W.B. Mason,Supplies,84062.20,38120.90,17,45941.30,291,None found,None found,spelling
+21,Custom Bandag,Vehicles,82237.19,22649.54,13,59587.65,45,None found,None found,exact
+22,Nutley Park ShopRite,Supplies,74546.84,32966.62,23,41580.22,139,None found,None found,documented
+23,Franklin Central Communications,Facilities,70739.79,60226.29,17,10513.50,25,"Approved, method not stated",None found,spelling
+24,E-ZPass,Vehicles,63300.00,61000.00,7,2300.00,4,None found,None found,spelling
+25,Viola Bros.,Construction (materials),62951.89,1828.61,14,61123.28,65,None found,None found,exact
+26,BSN Sports,Recreation,57789.50,2681.27,5,55108.23,22,None found,Competitively bid,spelling
+27,Tony's Auto Body,Vehicles,49833.33,6207.77,1,43625.56,12,None found,None found,exact
+28,Home Depot,Supplies,49684.31,17092.59,19,32591.72,80,None found,None found,exact
+29,Verizon Wireless,Utilities,49434.29,49334.29,25,100.00,1,"Approved, method not stated",None found,exact
+30,Grainger,Supplies,49417.79,39785.24,32,9632.55,27,None found,None found,spelling
+31,Bobcat of North Jersey,Equipment,48740.52,1017.47,3,47723.05,45,None found,None found,spelling
+32,Riddell / All American Sports,Recreation,47074.13,7419.90,2,39654.23,8,None found,None found,probable
+33,Quadient,Supplies,46857.39,27031.12,29,19826.27,8,"Approved, method not stated",None found,affiliate
+34,Relentless Athletics,Recreation,44097.48,748.50,3,43348.98,30,None found,Competitively bid,exact
+35,Bell Ridge Plumbing Supply,Facilities,42081.88,26651.34,23,15430.54,40,None found,None found,spelling
+36,Joseph Ricciardi Paints,Facilities,37065.48,14989.97,8,22075.51,74,None found,None found,probable
+37,Dujets Tree Experts,Facilities,33012.74,22500.00,2,10512.74,19,None found,None found,probable
+38,MGL Printing Solutions / MGL Forms-Systems,Supplies,31516.20,4111.00,6,27405.20,15,None found,None found,probable
+39,AGL Welding,Supplies,31231.63,3240.29,26,27991.34,70,"Approved, method not stated",None found,exact
+40,DNT Electric,Facilities,29625.00,13500.00,1,16125.00,8,None found,Competitively bid,exact
+41,Optimum,Utilities,24390.42,4329.75,16,20060.67,186,"Approved, method not stated",None found,exact
+42,B&H Photo Video / B&H Foto & Electronics,IT,22443.46,20367.54,9,2075.92,1,None found,None found,probable
+43,Griffith Shade,Facilities,21026.00,15053.00,7,5973.00,4,None found,None found,exact
+44,Van Dine's Motors,Vehicles,20684.81,1991.51,3,18693.30,14,None found,None found,spelling
+45,Contemporary Glass,Facilities,20656.95,7082.70,12,13574.25,35,None found,None found,spelling
+46,Colaneri Brothers,Facilities,20239.03,18955.15,11,1283.88,8,None found,None found,spelling
+47,Artistic Fence,Construction (fencing),19350.30,3468.36,5,15881.94,13,None found,None found,exact
+48,Sign Explosion,Supplies,19209.50,3902.00,5,15307.50,11,None found,None found,exact
+49,Hodges Party Rentals,Recreation,17063.25,8843.25,2,8220.00,4,None found,None found,spelling
+50,Major League Auto Spa,Vehicles,9563.50,474.00,7,9089.50,51,None found,None found,spelling
+51,Lawson Products,Supplies,9096.63,1804.92,2,7291.71,9,None found,None found,exact
+52,Feldman Brothers Electrical Supply,Facilities,8551.69,8441.63,9,110.06,1,None found,None found,spelling
+53,Gates Flag,Supplies,7535.12,3558.98,3,3976.14,2,None found,None found,exact
+54,The Sign Post,Supplies,6168.75,3228.75,2,2940.00,4,None found,None found,spelling
+55,Grant Supplies (Belleville),Facilities,6139.80,1618.13,12,4521.67,38,None found,None found,spelling
+56,Sweetwater Sound,Supplies,5428.60,3034.60,2,2394.00,1,None found,None found,probable
+57,Storr Tractor,Equipment,4566.44,1469.72,3,3096.72,9,None found,None found,exact
+58,Twin Towing,Vehicles,4496.84,4025.04,5,471.80,2,None found,None found,exact
+59,S&S Worldwide,Supplies,4362.62,409.65,6,3952.97,4,None found,None found,exact
+60,C&J Trophies,Supplies,3630.25,2396.25,5,1234.00,2,None found,None found,exact
+61,Motorcycle Mall,Vehicles,3020.29,298.99,1,2721.30,4,None found,None found,exact
+62,Oriental Trading / OTC Brands,Supplies,2736.83,165.84,2,2570.99,7,None found,None found,probable
+63,J.W. Manny,Facilities,2551.75,1504.75,2,1047.00,2,None found,None found,exact
+64,Swank Motion Pictures,Recreation,2307.00,1932.00,1,375.00,1,"Approved, method not stated",None found,exact
+65,Oakley Kitchen & Cocktails,Food,2200.00,250.00,1,1950.00,2,None found,None found,spelling
+66,Franklin Floors,Facilities,1621.00,85.00,1,1536.00,2,None found,None found,exact
+67,Luna Wood Fired Tavern,Food,1270.00,1110.00,1,160.00,1,None found,None found,exact
+68,A Personal Touch Florist,Supplies,898.00,450.00,2,448.00,6,None found,None found,spelling
+69,Nutley Key & Glass,Facilities,320.00,35.00,1,285.00,2,None found,None found,exact
+70,The Nutley Sun,Supplies,46.50,24.55,2,21.95,1,None found,None found,exact
