@@ -1818,8 +1818,8 @@ def disclosures_section(conn: sqlite3.Connection) -> str:
                f"40A:9-22.1 et seq., the Local Government Ethics Law.\" The user downloaded **{files[0]}** files from "
                f"the Division of Local Government Services' public search ({files[1]} statements); **{n}** statements "
                f"list a Nutley position ({filers} filers, years of service {y0}–{y1}) and are kept, each once. Each is "
-               f"cited by its FDS number, the user's file and its page. Not stored: spouses' and dependents' names, "
-               f"and any income source that is a person's name (shown as [private individual]); DLGS's public copy "
+               f"cited by its FDS number, the user's file and its page. Not printed here: spouses' and dependents' "
+               f"names, and any income source that is a person's name (shown as [private individual]); DLGS's public copy "
                f"already withholds addresses under Daniel's Law. Only the statements in the user's files are here, "
                f"so a year missing below was not among them.\n")
     # the commissioners' own statements
@@ -1827,7 +1827,7 @@ def disclosures_section(conn: sqlite3.Connection) -> str:
     for key, yr, fid, filed, fname, p0, p1 in conn.execute(
             "SELECT member_key, year_of_service, fds_id, filed_on, file_name, page_start, page_end FROM "
             "disclosure_statements WHERE member_key IS NOT NULL ORDER BY member_key, year_of_service"):
-        items = conn.execute("SELECT section, name, whose FROM disclosure_items WHERE fds_id = ? AND none_reported = 0 "
+        items = conn.execute("SELECT section, public_name, whose FROM disclosure_items WHERE fds_id = ? AND none_reported = 0 "
                              "ORDER BY section, line_no", (fid,)).fetchall()
         def col(sec: str) -> str:
             got = [f"{nm} ({wh})" if wh else nm for s_, nm, wh in items if s_ == sec]
@@ -1843,8 +1843,8 @@ def disclosures_section(conn: sqlite3.Connection) -> str:
     out.append(table(["Member", "Year", "FDS no.", "Filed", "Positions listed", "A. Income sources",
                       "D. Business interests", "E. Property", "File"], rows))
     job = conn.execute("SELECT s.member_key, s.year_of_service, s.fds_id, s.file_name, i.page_number, "
-                       "GROUP_CONCAT(i.name, '|') FROM disclosure_items i JOIN disclosure_statements s USING (fds_id) "
-                       "WHERE s.member_key IS NOT NULL AND i.section = 'A' AND i.name IN ('Job', 'Landlord', 'Rental') "
+                       "GROUP_CONCAT(i.public_name, '|') FROM disclosure_items i JOIN disclosure_statements s USING (fds_id) "
+                       "WHERE s.member_key IS NOT NULL AND i.section = 'A' AND i.public_name IN ('Job', 'Landlord', 'Rental') "
                        "GROUP BY s.fds_id ORDER BY s.member_key, s.year_of_service").fetchall()
     if job:
         by_member: dict[str, list[str]] = {}
@@ -1893,9 +1893,9 @@ def disclosures_section(conn: sqlite3.Connection) -> str:
 
     matches, seen_items = [], set()
     for name, sec, whose, fid, yr, key, pg, fname in conn.execute(
-            "SELECT i.name, i.section, i.whose, s.fds_id, s.year_of_service, s.member_key, i.page_number, s.file_name "
+            "SELECT i.public_name, i.section, i.whose, s.fds_id, s.year_of_service, s.member_key, i.page_number, s.file_name "
             "FROM disclosure_items i JOIN disclosure_statements s USING (fds_id) WHERE i.section IN ('A','B','C','D') "
-            "AND i.none_reported = 0 AND i.name NOT LIKE '[%' ORDER BY s.year_of_service, s.fds_id, i.section, i.line_no"):
+            "AND i.none_reported = 0 AND i.public_name NOT LIKE '[%' ORDER BY s.year_of_service, s.fds_id, i.section, i.line_no"):
         if _PUBLIC_BODY.search(name):
             continue
         keys = org_keys(name)

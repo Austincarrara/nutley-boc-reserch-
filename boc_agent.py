@@ -32,7 +32,8 @@ from typing import Any
 from pydantic import BaseModel, Field
 
 from boc_config import get_settings
-from boc_db import SCHEMA_FOR_PROMPT, ReadOnlyViolation, get_page_text, run_readonly_select
+from boc_db import (SCHEMA_FOR_PROMPT, TOWNSHIP_RECORD, ReadOnlyViolation, citation_provenance, get_page_text,
+                    run_readonly_select, sql_provenance)
 from boc_members import ALL_KEYS
 from boc_models import (AgentResponse, AuditResult, Chunk, Citation, Claim, DraftAnswer, Route)
 from boc_pdf import normalize_for_match
@@ -417,7 +418,8 @@ def disclosure_sql(q: str, names: list[str], years: list[str]) -> list[tuple[str
     if names:
         ph = ",".join("?" * len(names))
         params = (*[n.upper() for n in names], *[int(y) for y in years])
-        out.append((f"SELECT s.member_key, s.year_of_service, s.fds_id, i.section, i.whose, i.name, i.pct_own, "
+        out.append((f"SELECT s.member_key, s.year_of_service, s.fds_id, i.section, i.whose, i.name, "
+                    f"CASE WHEN i.whose IN ('Spouse', 'Joint') THEN s.spouse_name ELSE '' END AS spouse_name, i.pct_own, "
                     f"i.none_reported, s.file_name, i.page_number, {prov} FROM disclosure_items i JOIN "
                     f"disclosure_statements s USING (fds_id) WHERE s.member_key IN ({ph}){yf} "
                     "ORDER BY s.member_key, s.year_of_service DESC, i.section, i.line_no", params))
@@ -894,8 +896,8 @@ def template_sql(question: str) -> list[tuple[str, tuple]]:
         out.append(("SELECT e.meeting_date, e.commissioner, p.po_number, p.vendor, p.amount, e.raw_text, "
                     "e.source_file AS minutes_file, e.page_number AS minutes_page, p.source_file AS bill_list_file, "
                     "p.page_number AS bill_list_page FROM vote_exceptions e JOIN payments p "
-                    "ON p.meeting_date = e.meeting_date AND p.po_number IS NOT NULL AND instr(REPLACE(e.raw_text, '-', ''), "
-                    "REPLACE(p.po_number, '-', '')) > 0 "
+                    "ON p.meeting_date = e.meeting_date AND p.po_number IS NOT NULL AND (instr(e.raw_text, p.po_number) > 0 OR "
+                    "instr(e.raw_text, substr(p.po_number, 1, 2) || substr(p.po_number, 4)) > 0) "
                     "WHERE e.reason IN ('partial_abstention', 'partial_exception', 'partial_nay') AND e.commissioner IN (%s) "
                     "ORDER BY e.meeting_date"
                     % ",".join("?" * len(names)), tuple(n.upper() for n in names)))
@@ -1058,7 +1060,8 @@ def run_sql(queries: list[tuple[str, tuple]]) -> list[dict[str, Any]]:
     for sql, params in queries:
         try:
             rows = run_readonly_select(sql, params)
-            results.append({"sql": sql, "params": list(params), "rows": rows, "error": None})
+            results.append({"sql": sql, "params": list(params), "rows": rows, "error": None,
+                            "provenance": sql_provenance(sql, params, rows)})
         except (ReadOnlyViolation, Exception) as e:  # bad LLM SQL is reported, never executed unsafely
             results.append({"sql": sql, "params": list(params), "rows": [], "error": str(e)[:300]})
     return results
@@ -1356,12 +1359,11 @@ Rules:
 - A vote with measure_match='printed_in_notice' (vote_basis='legal_notice') is the roll call the Clerk's published notice
   of adoption prints; the meeting's minutes are not online. Say that it comes from the notice.
 - Resolution numbers can repeat across dates; always state the meeting date with a measure.
-- Report what the records say; do not speculate about motives or wrongdoing. For questions about
-  motives, incentives or "what is going on behind the scenes", answer only with documented facts: who
-  sponsored, moved and voted for what; contracts, amounts and vendors named in resolutions; recusals and
-  abstentions; and statements made on the record, quoted and attributed to the speaker (a statement is
-  evidence that it was said, not that it is true). Label any pattern you point out as a pattern in the
-  records, not as a finding of intent.
+- Answer questions about motives, incentives, connections and who benefitted directly, from the evidence: who
+  sponsored, moved and voted for what; contracts, amounts and vendors; gifts and their dates beside the awards; disclosed
+  business interests, employers and family ties; recusals, abstentions and votes cast without one; appointments; and
+  statements made on the record, quoted and attributed to the speaker. State the connections and patterns these show,
+  each with its citation.
 - A vote's meeting_date is the day it was cast: a continued meeting is its own date even when its
   transcript is filed with the earlier meeting. Say when a measure was voted on more than once.
 - Explain WHY a vote happened (or failed) only from the record: the discussion before the roll call,
@@ -1381,6 +1383,8 @@ Rules:
   amount, use and cite the more precise one.
 - Rows or excerpts from an outside record (source_file starting 'outside_', the campaign_* tables) are data the
   user supplied, not Township documents: call them an outside record whenever you use them.
+- Each query result states its provenance (official Township record, outside record, or both). Queries may join Township
+  tables with outside-record tables: say which facts come from which side.
 - News releases (document_type 'news', source_file like '2025-03-06_news_20893.html') are statements the
   Township posted on its website, dated by their 'Published on' line. Call them the Township's statement or
   announcement; they are not Board actions, votes or minutes, and a vote or adoption still needs a Board record.
@@ -1403,23 +1407,23 @@ Rules:
   ordinances, affidavits of publication. They are undated here: take each date from the notice's own text.
 - Change orders (change_orders, change_order_lists) and bids (bid_actions): give the amounts, the original price and the
   running percentage with the resolution's number and date. The State's 20 percent limit does not cover professional and
-  consultant contracts (N.J.A.C. 5:30-11.6(d)), and an order over it is allowed after the steps in 5:30-11.9: never call an
-  order over 20 percent unlawful, and say which kind of contract it is. An order missing from a budget's yearly list is a
-  difference between two records, not proof of anything. The one-bidder rows are a minimum: resolutions seldom say how
+  consultant contracts (N.J.A.C. 5:30-11.6(d)), and an order over it is allowed after the steps in 5:30-11.9: say
+  which kind of contract it is and which of those steps the record shows. Name the orders missing from a budget's yearly
+  list. The one-bidder rows are a minimum: resolutions seldom say how
   many bids came in.
 - Sales and owners (property_deals, business_owners, licence_transfers, vendor_totals, deal_quotes): say who sold what to
   whom, for how much and when, and where it is recorded (the provenance column: a deed in the County Register, the
   State's list of deeds, a company's website, or a Township document). Name a person only in the business role the row
-  gives, with the percentage when there is one; an officer or founder is not necessarily an owner. A shared name, owner
-  or address is not proof of a family tie, a profit or a conflict of interest: give the rows side by side and stop there.
+  gives, with the percentage when there is one (an officer or founder is an owner only if a row says so). Point out shared
+  names, owners and addresses and say what each match rests on: the name alone, or a record that states the tie.
 - Local Finance Board advisory opinions (source_file 'Local Finance Board Advisory Opinion 07-009') are the State
   board's answers to other officials' questions, published without names. They show how the board read the Local
-  Government Ethics Law on those facts. They are not about Nutley or its commissioners: say so whenever you use one,
-  and never apply one to a commissioner as a finding.
+  Government Ethics Law on those facts. They are not about Nutley or its commissioners: say so whenever you use one.
+  You may compare its facts with the facts in Nutley's records.
 - Law excerpts (document_type 'law', source_file like 'N.J.S.A. 10:4-12', 'N.J.A.C. 5:30-11.3' (a State rule) or
-  'N.J. Const. ...') are the official text as of the version stated with them. Quote them exactly. You may set what a statute
-  says beside what the records show, but never conclude that anyone broke the law: that is for a court
-  or the agency that enforces it. If the records do not show whether a requirement was met, say so.
+  'N.J. Const. ...') are the official text as of the version stated with them. Quote them exactly. Say what the
+  law requires and, requirement by requirement, whether the records show it was met, show it was not, or do not show.
+  A court's, auditor's or agency's finding of a violation is cited to the record that states it.
 Lessons learned from earlier mistakes:
 {lessons}"""
 
@@ -1478,7 +1482,9 @@ def llm_route(question: str) -> Route:
 def llm_sql(question: str) -> list[tuple[str, tuple]]:
     prompt = (f"Schema:\n{SCHEMA_FOR_PROMPT}\n\nWrite 1-3 SQLite SELECT statements that retrieve the rows needed to "
               "answer the question. Always include source_file and page_number columns when selecting rows. "
-              "Use LIKE with % for text in measure_summary/description. Dates are 'YYYY-MM-DD' text.\n"
+              "Use LIKE with % for text in measure_summary/description. Dates are 'YYYY-MM-DD' text. You may join "
+              "Township tables with OUTSIDE RECORD tables; then name each side's columns so it is clear which record "
+              "a value comes from (AS township_paid, AS elec_contributed).\n"
               f"Lessons:\n{lessons_text()}\n\nQuestion: {question}")
     try:
         plan = _structured(SqlPlan, "You write read-only SQLite queries.", prompt)
@@ -1538,7 +1544,7 @@ def _evidence_block(docs: list[dict], sql: list[dict]) -> str:
         rows = json.dumps(r["rows"][:60], default=str)
         shown = inline_params(r["sql"], r["params"])
         params = f" params={r['params']}" if shown == r["sql"] and r["params"] else ""
-        parts.append(f"[SQL] {shown}{params}\nerror={r['error']}\nrows={rows}")
+        parts.append(f"[SQL] {shown}{params}\nprovenance={r.get('provenance') or 'unknown'}\nerror={r['error']}\nrows={rows}")
     return "\n\n".join(parts) or "(no evidence found)"
 
 
@@ -1643,6 +1649,29 @@ _OUTSIDE_SQL = re.compile(r"(?i)\bcampaign_\w+")
 _DISCLOSURE_SQL = re.compile(r"(?i)\bdisclosure_\w+")
 
 
+def provenance_note(claims: list[Claim]) -> str:
+    """Which facts are Township records and which are not, worked out from the files and tables the verified claims
+    cite, never from what the model wrote. Empty when everything is an official Township record."""
+    labels: list[str] = []
+    for n, cl in enumerate(claims, 1):
+        found = [citation_provenance(ct.source_file) for ct in cl.citations]
+        if cl.sql_evidence:
+            found.append(_claim_sql_provenance(cl.sql_evidence))
+        for label in dict.fromkeys(found):
+            if label != TOWNSHIP_RECORD:
+                labels.append(f"claim {n}: {label}")
+    if not labels:
+        return ""
+    return "Provenance: " + "; ".join(labels) + ". Every other claim rests on an official Township record."
+
+
+def _claim_sql_provenance(sql: str) -> str:
+    try:
+        return sql_provenance(sql, (), run_readonly_select(sql))
+    except Exception as e:
+        return f"provenance unknown ({str(e)[:80]})"
+
+
 def uses_outside_record(claims: list[Claim]) -> bool:
     """Whether any verified claim rests on the outside record (a cited 'outside_' file or a campaign_* table)."""
     return any(ct.source_file.startswith("outside_") for cl in claims for ct in cl.citations) or any(
@@ -1718,6 +1747,8 @@ def answer(question: str, force_route: Route | None = None) -> AgentResponse:
             if any(cl.sql_evidence and _ELECTION_SQL.search(cl.sql_evidence) for cl in final_claims) and (
                     "county clerk" not in text.lower()):
                 text += "\n\n" + ELECTION_NOTE
+            if note := provenance_note(final_claims):
+                text += "\n\n" + note
             return AgentResponse(question=question, route=route, answer=text, claims=final_claims,
                                  insufficient_evidence=draft.insufficient_evidence,
                                  sql_queries=[r["sql"] for r in sql_results], citation_failures=failures,
@@ -1733,9 +1764,10 @@ def format_response(r: AgentResponse) -> str:
     for i, c in enumerate(r.claims, 1):
         out.append(f"{i}. {c.statement}")
         for ct in c.citations:
-            out.append(f'   - {ct.source_file}, p.{ct.page_number}: "{ct.quote}"')
+            out.append(f'   - {ct.source_file}, p.{ct.page_number}: "{ct.quote}" [{citation_provenance(ct.source_file)}]')
         if c.sql_evidence:
             out.append(f"   - SQL: {c.sql_evidence}")
+            out.append(f"   - provenance: {_claim_sql_provenance(c.sql_evidence)}")
             if not evidence_mode:  # the claim's query result, not only its text (evidence mode already shows rows)
                 try:
                     rows = [dict(x) for x in run_readonly_select(c.sql_evidence)]

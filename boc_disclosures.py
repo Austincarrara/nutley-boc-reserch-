@@ -6,11 +6,15 @@ A downloaded PDF holds one or more statements. Only statements in which the file
 Township are kept; a file holding none (a statewide search on a surname) is recorded as checked and nothing else.
 A statement found in two files (same FDS number) is stored once.
 
-Not stored, so that no private individual is named:
-- the spouse's name (Section I) and the dependent-name column (Section II), kept only as 'Spouse' / 'Dependent';
-- addresses (the public download prints "Temporarily redacted ..." under Daniel's Law, P.L. 2021, c.371);
-- any source of income, fees or gifts, or business, that is a person's name. It is stored as "[filer's own name]",
-  "[spouse's name]" or "[private individual]" instead.
+Stored as printed: the spouse's name (Section I, ``disclosure_statements.spouse_name``) and every named source of income,
+fees or gifts and business interest (``disclosure_items.name``), with whose it is.
+
+Never stored: the dependent-name column, a person's name on a line marked Dependent, and addresses (the public download
+prints "Temporarily redacted ..." under Daniel's Law, P.L. 2021, c.371).
+
+``disclosure_items.public_name`` is the same entry with people's names replaced by "[filer's own name]", "[spouse's name]"
+or "[private individual]". Reports and CSV exports read that column; ``strip_names`` applies it to a copy of the database
+that leaves this computer (the seed committed to the repository).
 
 Usage:
     python boc_disclosures.py FILE.pdf [FILE.pdf ...]   # import; a file already imported (SHA-256) is skipped
@@ -50,7 +54,8 @@ CREATE TABLE IF NOT EXISTS disclosure_statements (
     file_name TEXT NOT NULL,          -- the user's file the statement was read from
     sha256 TEXT NOT NULL,
     page_start INTEGER NOT NULL,
-    page_end INTEGER NOT NULL
+    page_end INTEGER NOT NULL,
+    spouse_name TEXT NOT NULL DEFAULT ''  -- first and last name as printed; not for report exports
 );
 CREATE INDEX IF NOT EXISTS ix_disclosure_member ON disclosure_statements(member_key, year_of_service);
 CREATE TABLE IF NOT EXISTS disclosure_positions (
@@ -68,11 +73,12 @@ CREATE TABLE IF NOT EXISTS disclosure_items (
     section TEXT NOT NULL,            -- A income over $2,000 | B fees and honoraria | C gifts | D business interests
                                       -- | E real property in New Jersey
     line_no INTEGER NOT NULL,
-    name TEXT NOT NULL,               -- as printed, or a mask (see the module docstring); E: municipality (county)
+    name TEXT NOT NULL,               -- as printed (a person on a Dependent line is masked); E: municipality (county)
     whose TEXT NOT NULL DEFAULT '',   -- Self | Spouse | Dependent | '' (not marked)
     pct_own TEXT NOT NULL DEFAULT '', -- E only, as printed
     none_reported INTEGER NOT NULL,   -- 1 when the line reports NONE
     page_number INTEGER NOT NULL,
+    public_name TEXT NOT NULL DEFAULT '',  -- name with people's names masked: what reports and exports print
     PRIMARY KEY (fds_id, section, line_no)
 );
 CREATE INDEX IF NOT EXISTS ix_disclosure_items_name ON disclosure_items(name);
@@ -147,6 +153,12 @@ class Statement:
     @property
     def filer(self) -> str:
         return " ".join(p for p in (self.first, self.middle, self.last, self.suffix) if p)
+
+    @property
+    def spouse_name(self) -> str:
+        """The spouse's name, or '' when the form lists none (an empty box reads as its label, 'Suffix:')."""
+        parts = [re.sub(r"(?i)\bsuffix:.*$", "", p).strip() for p in self.spouse]
+        return " ".join(p for p in parts if re.search(r"[A-Za-z]", p) and not _NONE.match(p) and p.lower() != "na")
 
     def nutley_positions(self) -> list[Row]:
         return [p for p in self.positions if re.search(r"(?i)nutley", p.cells.get("entity", "") + " "
@@ -429,6 +441,19 @@ def _file_hash(path: Path) -> str:
 
 def init_schema(conn: sqlite3.Connection) -> None:
     conn.executescript(SCHEMA)
+    for table, column in (("disclosure_statements", "spouse_name"), ("disclosure_items", "public_name")):
+        if column not in {r[1] for r in conn.execute(f"PRAGMA table_info({table})")}:
+            conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} TEXT NOT NULL DEFAULT ''")
+            if column == "public_name":      # rows stored before this column existed held the masked name
+                conn.execute("UPDATE disclosure_items SET public_name = name")
+
+
+def strip_names(conn: sqlite3.Connection) -> None:
+    """Reduce a copy of the database to what may be shared: masked names only, no spouse's name."""
+    init_schema(conn)
+    with conn:
+        conn.execute("UPDATE disclosure_statements SET spouse_name = ''")
+        conn.execute("UPDATE disclosure_items SET name = public_name")
 
 
 def store_file(conn: sqlite3.Connection, path: Path, name: str | None = None, force: bool = False) -> dict[str, int]:
@@ -446,14 +471,17 @@ def store_file(conn: sqlite3.Connection, path: Path, name: str | None = None, fo
             if not st.nutley_positions():
                 continue
             stats["kept"] += 1
-            if conn.execute("SELECT 1 FROM disclosure_statements WHERE fds_id = ?", (st.fds_id,)).fetchone() and not force:
+            # a statement found in two files keeps the file it was first read from, also when re-imported
+            had = conn.execute("SELECT sha256 FROM disclosure_statements WHERE fds_id = ?", (st.fds_id,)).fetchone()
+            if had and (not force or had[0] != sha):
                 stats["already_stored"] += 1
                 continue
             for t in ("disclosure_statements", "disclosure_positions", "disclosure_items"):
                 conn.execute(f"DELETE FROM {t} WHERE fds_id = ?", (st.fds_id,))
-            conn.execute("INSERT INTO disclosure_statements VALUES (?,?,?,?,?,?,?,?,?,?)",
+            conn.execute("INSERT INTO disclosure_statements (fds_id, year_of_service, filed_on, certified_on, filer, "
+                         "member_key, file_name, sha256, page_start, page_end, spouse_name) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                          (st.fds_id, st.year, st.filed_on, st.certified_on, st.filer, commissioner_key(conn, st),
-                          name, sha, st.page_start, st.page_end))
+                          name, sha, st.page_start, st.page_end, st.spouse_name))
             for p in st.positions:
                 c = p.cells
                 conn.execute("INSERT INTO disclosure_positions VALUES (?,?,?,?,?,?,?)",
@@ -464,11 +492,13 @@ def store_file(conn: sqlite3.Connection, path: Path, name: str | None = None, fo
                 for r in rows:
                     c = r.cells
                     raw = c.get("name", "")
-                    shown = mask(raw, st, given) if sec != "E" else clean_name(raw)
-                    stats["masked"] += any(m in shown for m in MASKS)
-                    conn.execute("INSERT OR REPLACE INTO disclosure_items VALUES (?,?,?,?,?,?,?,?)",
-                                 (st.fds_id, sec, r.line_no, shown, whose(c), c.get("pct", "") if sec == "E" else "",
-                                  int(bool(_NONE.match(clean_name(raw)))), r.page))
+                    public = mask(raw, st, given) if sec != "E" else clean_name(raw)
+                    stats["masked"] += any(m in public for m in MASKS)
+                    stored = public if whose(c) == "Dependent" else clean_name(raw)
+                    conn.execute("INSERT OR REPLACE INTO disclosure_items (fds_id, section, line_no, name, whose, "
+                                 "pct_own, none_reported, page_number, public_name) VALUES (?,?,?,?,?,?,?,?,?)",
+                                 (st.fds_id, sec, r.line_no, stored, whose(c), c.get("pct", "") if sec == "E" else "",
+                                  int(bool(_NONE.match(clean_name(raw)))), r.page, public))
                     stats["items"] += 1
         conn.execute("INSERT OR REPLACE INTO disclosure_files VALUES (?,?,?,?,?)",
                      (sha, name, len(statements), stats["kept"], dt.datetime.now().isoformat(timespec="seconds")))
@@ -504,7 +534,7 @@ def main() -> None:
                               r.cells.get("pct", ""))
         return
     for f in args.files:
-        print(f.name, store_file(conn, f))
+        print(f.name, store_file(conn, f, force=args.force))
 
 
 if __name__ == "__main__":

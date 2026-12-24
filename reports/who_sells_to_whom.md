@@ -1,6 +1,6 @@
 # Who sells to whom, and who owns the businesses
 
-Nutley Board of Commissioners knowledge base, built Dec 23, 2026. It covers land and buildings, goods and services, surplus equipment and liquor licences. Sales, owners and votes carry the page, deed or website they came from. Totals add up the bill lists.
+Nutley Board of Commissioners knowledge base, built Dec 24, 2026. It covers land and buildings, goods and services, surplus equipment and liquor licences. Sales, owners and votes carry the page, deed or website they came from. Totals add up the bill lists.
 
 **How to read it.** People are named only as owners or officers of a business, in the role a public record gives them. Homeowners, residents and campaign donors aren't named. A shared name, owner or address is a fact about the records. It isn't proof of a conflict of interest, a profit or any wrongdoing.
 

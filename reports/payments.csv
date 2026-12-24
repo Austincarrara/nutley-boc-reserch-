@@ -274,8 +274,8 @@ meeting_date,po_number,vendor,amount,list_status,source_file,page
 2016-02-02,16-00209,TREASURER SCHOOL MONEY,2281910.0,reconciled,2016-02-02_bill_list_Bill_List_2e9dcf.pdf,1
 2016-02-02,16-00249,PAYROLL AGENCY 1/29/16,32048.41,reconciled,2016-02-02_bill_list_Bill_List_2e9dcf.pdf,1
 2016-02-02,16-00272,PAYROLL AGENCY DCRP,425.59,reconciled,2016-02-02_bill_list_Bill_List_2e9dcf.pdf,1
-2016-02-02,15-04791,COUNTY OF ESSEX NJ,45825.67,reconciled,2016-02-02_bill_list_Bill_List_2e9dcf.pdf,1
-2016-02-02,16-00268,COUNTY OF ESSEX NJ,4523103.8,reconciled,2016-02-02_bill_list_Bill_List_2e9dcf.pdf,1
+2016-02-02,15-04791,COUNTY OF ESSEX NJ,0.0,reconciled,2016-02-02_bill_list_Bill_List_2e9dcf.pdf,1
+2016-02-02,16-00268,COUNTY OF ESSEX NJ,0.0,reconciled,2016-02-02_bill_list_Bill_List_2e9dcf.pdf,1
 2016-02-02,16-00303,US BANK FOR TLCF,3472.64,reconciled,2016-02-02_bill_list_Bill_List_2e9dcf.pdf,1
 2016-02-02,16-00304,CHANGSHENG LU,1419.64,reconciled,2016-02-02_bill_list_Bill_List_2e9dcf.pdf,1
 2016-02-02,16-00305,CHANGSHENG LU,1950.35,reconciled,2016-02-02_bill_list_Bill_List_2e9dcf.pdf,1
@@ -7688,7 +7688,7 @@ meeting_date,po_number,vendor,amount,list_status,source_file,page
 2017-05-16,17-01514,TREASURER SCHOOL MONEY,2329705.0,unreconciled,2017-05-16_bill_list_Bill_List_9c5e76.pdf,1
 2017-05-16,17-01420,T/N PAYROLL AGENCY DCRP,316.5,unreconciled,2017-05-16_bill_list_Bill_List_9c5e76.pdf,1
 2017-05-16,17-01417,T/N PAYROLL AGENCY ACCT,33790.34,unreconciled,2017-05-16_bill_list_Bill_List_9c5e76.pdf,1
-2017-05-16,17-01577,CEDE & COMPANY,38625.0,unreconciled,2017-05-16_bill_list_Bill_List_9c5e76.pdf,1
+2017-05-16,17-01577,CEDE & COMPANY,19875.0,unreconciled,2017-05-16_bill_list_Bill_List_9c5e76.pdf,1
 2017-05-16,17-00758,MILLENIUM STRATEGIES,3333.0,unreconciled,2017-05-16_bill_list_Bill_List_9c5e76.pdf,1
 2017-05-16,17-00308,"INGLESINO,WEBSTER,WYCISKALA",5767.83,unreconciled,2017-05-16_bill_list_Bill_List_9c5e76.pdf,1
 2017-05-16,17-00305,"ING LES I NO, WEBSTER, WYCISKALA",860.73,unreconciled,2017-05-16_bill_list_Bill_List_9c5e76.pdf,1
@@ -14497,7 +14497,7 @@ meeting_date,po_number,vendor,amount,list_status,source_file,page
 2018-09-04,18-01411,"INGLESINO,PEARLMAN,WYCISKALA",2096.85,reconciled,2018-09-04_bill_list_Bill_List_7708f1.pdf,1
 2018-09-04,18-01487,MGL FORMS-SYSTEMS LLC,2747.6,reconciled,2018-09-04_bill_list_Bill_List_7708f1.pdf,1
 2018-09-04,18-01571,TREASURER OF SCHOOL MONEY ACCT,2485824.0,reconciled,2018-09-04_bill_list_Bill_List_7708f1.pdf,1
-2018-09-04,18-01934,"RUTGERS,STATE UNIVERSITY",2500.0,reconciled,2018-09-04_bill_list_Bill_List_7708f1.pdf,1
+2018-09-04,18-01934,"RUTGERS,STATE UNIVERSITY",0.0,reconciled,2018-09-04_bill_list_Bill_List_7708f1.pdf,1
 2018-09-04,18-02152,VERITEXT REPORTING CO,382.25,reconciled,2018-09-04_bill_list_Bill_List_7708f1.pdf,1
 2018-09-04,18-02272,W.B.MASON COMPANY INC,173.25,reconciled,2018-09-04_bill_list_Bill_List_7708f1.pdf,1
 2018-09-04,18-02280,"RUTGERS, THE STATE UNIVERSITY",733.0,reconciled,2018-09-04_bill_list_Bill_List_7708f1.pdf,1
@@ -14792,7 +14792,7 @@ meeting_date,po_number,vendor,amount,list_status,source_file,page
 2018-09-04,18-02509,MOBILE TECHTRONICS,60.0,reconciled,2018-09-04_bill_list_Bill_List_7708f1.pdf,10
 2018-09-04,18-02692,P.S.E.& G. COMPANY,16.07,reconciled,2018-09-04_bill_list_Bill_List_7708f1.pdf,10
 2018-09-04,18-02704,PASSAIC VALLEY WATER COMM,548.0,reconciled,2018-09-04_bill_list_Bill_List_7708f1.pdf,10
-2018-09-04,18-02718,SALVATORE SCARPELLI,51.95,reconciled,2018-09-04_bill_list_Bill_List_7708f1.pdf,10
+2018-09-04,18-02718,SALVATORE SCARPELLI,0.0,reconciled,2018-09-04_bill_list_Bill_List_7708f1.pdf,10
 2018-09-04,18-02728,"POSTMASTER, NEWARK",3000.0,reconciled,2018-09-04_bill_list_Bill_List_7708f1.pdf,10
 2018-09-18,18-00488,NESTLE WATERS,26.9,reconciled,2018-09-18_bill_list_Bill_List_6dd7dd.pdf,1
 2018-09-18,18-02395,BORGATA HOTEL CASINO & SPA,628.0,reconciled,2018-09-18_bill_list_Bill_List_6dd7dd.pdf,1

@@ -274,6 +274,84 @@ def roll_blocks(pages: list[tuple[int, str]]) -> tuple[list[tuple[int, str]], li
     return lines, [b for b in blocks if len(b.entries) >= 3]   # a roll call lists the board, not one or two names
 
 
+# Everyone the minutes list as a member since 2016 (appointed officials; their votes are public record). A scan prints
+# the same name many ways ('Malfit¿no', 'Goitiandia' as '(loitiandia', 'Del Tufo' as 'Del I'ufo'): an entry counts only
+# when it is close to one of these.
+PB_MEMBERS = ("Malfitano", "Contella", "Kucinski", "Del Tufo", "Smith", "Tangorra", "Arcuti", "Marchese", "Hamilton",
+              "Kirk", "Greengrove", "Algieri", "Koribanick", "Rempusheski", "Goitiandia", "Castro", "Barry", "McGovern",
+              "Evans", "Scarpelli", "Tucci", "Kelly", "Michels")
+_MEMBER_KEYS = {re.sub(r"[^a-z]", "", m.lower()): m for m in PB_MEMBERS}
+_CALL_ENTRY = re.compile(
+    r"(?<![A-Za-z])(?:M[rs]s?|Dr|Com[a-z]*er|Corn[a-z]*er|Mayor|[Il1][rn]?4?r|\\?4s|Me)[.,]?\s*"
+    r"(?P<n>[A-Z(][A-Za-z'’‘\[\]¿!|()1.]{1,12}(?:\s+[A-Za-z'’‘\[\]¿!|()1]{1,10}){0,2}?)"
+    r"(?:[^A-Za-z]{0,4}(?:Vice[\s-]*Chair\w*|Chair\w*|S[ec]{1,2}\w?retary|Alt\w*|Recording\s*S\w+))?[^A-Za-z]{1,9}"
+    r"(?P<a>(?:remote(?:ly)?\s+)?(?:approved|y[ecao]s|no|nay|abstain(?:ed|s)?|recused?|excused|absent|present|"
+    r"not\s+present))\b(?!\s*(?:body|one|longer))", re.I)
+_PAGE_FOOT = re.compile(r"\d{0,2}\s*Th.{1,3}proceedings in.{0,300}?Planning Board\.?\s*(?:\d{1,2}(?=\s|$))?", re.I)
+
+
+@dataclass
+class VoteCall:
+    """One Planning Board vote with every member's answer."""
+    entries: list[tuple[str, str, int]]     # member (as in PB_MEMBERS), answer, page
+    start: int                              # index of the first and last line among ``_numbered_lines``
+    end: int
+
+    @property
+    def tally(self) -> str:
+        n: dict[str, int] = {}
+        for _, a, _ in self.entries:
+            n[a] = n.get(a, 0) + 1
+        return ", ".join(f"{k} {v}" for k, v in sorted(n.items(), key=lambda kv: -kv[1]))
+
+
+def _member(raw: str) -> str | None:
+    """The member a scanned name stands for: 'lVlalfitano' is Malfitano; a name on nobody's list is None."""
+    k = re.sub(r"[^a-z]", "", raw.lower())
+    close = difflib.get_close_matches(k, _MEMBER_KEYS, n=1, cutoff=0.7)
+    return _MEMBER_KEYS[close[0]] if close else None
+
+
+def vote_calls(lines: list[tuple[int, str]]) -> list[VoteCall]:
+    """Every vote in one set of minutes with each member's answer, read across lines and page breaks.
+
+    ``roll_blocks`` reads one 'Name - answer' line at a time, so a name the scan garbled ends its roll call early and a
+    page break can cut one vote in two; here the text runs on, page footers are skipped and names are matched to the
+    list of members."""
+    text, marks = "", []
+    for i, (_, ln) in enumerate(lines):
+        if ln.startswith("=== p."):
+            continue
+        marks.append((len(text), i))
+        text += _collapse(ln) + " "
+    text = _PAGE_FOOT.sub(lambda m: " " * len(m.group(0)), text)
+
+    def line_at(at: int) -> int:
+        return next((i for o, i in reversed(marks) if o <= at), 0)
+
+    groups: list[list[tuple[str, str, int, int, int]]] = []     # member, answer, page, from, to
+    at = 0
+    while (m := _CALL_ENTRY.search(text, at)) is not None:
+        who = _member(m.group("n"))
+        if who is None:
+            at = m.start() + 2
+            continue
+        at = m.end()
+        answer = "YES" if re.fullmatch(r"y.s", m.group("a").lower()) else normalize_answer(m.group("a"))
+        last = groups[-1] if groups else None
+        between = _collapse(text[last[-1][4]:m.start()]) if last else ""
+        if last is None or len(between) > 70 or who in {e[0] for e in last} or re.search(
+                r"\bVOTE\b|(?i:\broll\s*call)", between):
+            groups.append(last := [])
+        last.append((who, answer, lines[line_at(m.start())][0], m.start(), m.end()))
+    out: list[VoteCall] = []
+    for g in groups:
+        votes = sum(a in _VOTE_ANSWERS for _, a, *_ in g)
+        if len(g) >= 3 and votes > sum(a == "PRESENT" for _, a, *_ in g):
+            out.append(VoteCall([e[:3] for e in g], line_at(g[0][3]), line_at(g[-1][4] - 1)))
+    return out
+
+
 def _heading(t: str) -> bool:
     """A heading above an item: '293 Prospect Street Subdivision', 'Hearing - Major Subdivision Application',
     'Redevelopment Plans Consistency Review Presentation'; not a sentence, an exhibit ('A2 -- Notice of Hearing') or
@@ -331,17 +409,29 @@ def member_records(source_file: str, meeting_date: str, pages: list[tuple[int, s
     """``pb_member_records`` rows for one set of Planning Board minutes: only the Mayor's and the commissioner's
     lines are kept (the other members are private citizens and are not stored)."""
     lines, blocks = roll_blocks(pages)
+    calls = vote_calls(lines)
     rows: list[tuple] = []
     prev_end = 0
+    seq = 0
+    told: VoteCall | None = None                # the vote the last block belonged to, and its subject and motion
+    kept: tuple = (None, None, None)
     # 'Mr. Koribanick, Mayor's Designee -- Present' (the attendance roll call names the designee)
     designee = next((m.group(1) for b in blocks if b.kind == "attendance" for e in b.entries
                      if (m := re.search(r"(?i)^\W*(?:Mr|Ms|Mrs|Miss|Dr)\.?\s*([A-Z][A-Za-z'’]{2,})[^-–—]{0,30}designee",
                                         e.line))), None)
-    for seq, b in enumerate(blocks, 1):
+    for b in blocks:
         subject = motion = mpage = None
-        if b.kind == "vote":
-            subject, motion, mpage = _subject_and_motion(lines, prev_end, b.start)
-        prev_end = b.end
+        # the whole vote this block is (part of): a page break or a garbled name cuts a block short
+        call = next((c for c in calls if c.start < b.end and b.start <= c.end), None) if b.kind == "vote" else None
+        if call is not None and call is told:
+            subject, motion, mpage = kept
+        else:
+            seq += 1
+            if b.kind == "vote":
+                subject, motion, mpage = _subject_and_motion(lines, prev_end, b.start)
+        told, kept = call, (subject, motion, mpage)
+        whole = call is not None and len(call.entries) >= len(b.entries)
+        prev_end = max(b.end, call.end + 1) if whole else b.end
         designee_voted = int(b.kind == "vote" and designee is not None and any(
             not e.seat and e.answer in _VOTE_ANSWERS and re.search(r"\b" + re.escape(designee[:5]), e.line)
             for e in b.entries))
@@ -354,7 +444,8 @@ def member_records(source_file: str, meeting_date: str, pages: list[tuple[int, s
                 continue
             seen.add(key[0])
             rows.append((source_file, e.page, meeting_date, seq, b.kind, key[0], e.seat, e.answer, e.note, e.line,
-                         subject, motion, mpage, len(b.entries), b.tally,
+                         subject, motion, mpage, len(call.entries) if whole else len(b.entries),
+                         call.tally if whole else b.tally,
                          designee_voted if e.seat == "Mayor" and e.answer in _VOTE_ANSWERS else 0))
     return rows
 

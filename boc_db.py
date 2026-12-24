@@ -366,6 +366,19 @@ vendor_totals(vendor, kind, sells, payments, paid, first_payment, last_payment, 
   -- the firms the Township paid most on the bill lists (2016 on), all spellings of a name together. kind: seller |
   -- property (the 777 Bloomfield purchase) | refund | lien (tax-lien buyers: not sales). Use it for "who does the
   -- Township buy from" and "how much was X paid"; for one bill list or a firm not listed here use payments.
+disclosure_statements(fds_id TEXT, year_of_service INT, filed_on TEXT, certified_on TEXT, filer TEXT, member_key TEXT,
+        file_name TEXT, sha256 TEXT, page_start INT, page_end INT, spouse_name TEXT)
+disclosure_positions(fds_id TEXT, line_no INT, entity TEXT, agency TEXT, position TEXT, term_expires TEXT, page_number INT)
+disclosure_items(fds_id TEXT, section TEXT, line_no INT, name TEXT, whose TEXT, pct_own TEXT, none_reported INT,
+        page_number INT, public_name TEXT)
+  -- OUTSIDE RECORD: Financial Disclosure Statements (N.J.S.A. 40A:9-22.6). section A income over $2,000 | B fees |
+  -- C gifts | D business interests | E real property (municipality). whose Self | Spouse | Joint | Dependent. A section A
+  -- row with whose='Spouse' is the spouse's employer or income source. Cite file_name and page_number.
+election_results(election_date TEXT, contest TEXT, candidate TEXT, member_key TEXT, votes INT, percent REAL, place INT,
+        seated_after INT, quote TEXT)
+  -- OUTSIDE RECORD: the Essex County Clerk's commissioner election results.
+  -- JOINING Township and OUTSIDE tables is allowed: member_key equals votes.commissioner ('TUCCI'); firms match on names (payments.vendor_key = campaign_contributions.contributor_key or employer_key;
+  -- disclosure_items.name LIKE part of payments.vendor), which is a match of names.
 """.strip()
 
 
@@ -398,6 +411,9 @@ def _migrate(conn: sqlite3.Connection) -> None:
     cols = {r[1] for r in conn.execute("PRAGMA table_info(processed_files)")}
     if "doc_format" not in cols:
         conn.execute("ALTER TABLE processed_files ADD COLUMN doc_format TEXT")   # transcript | text
+    if conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'disclosure_items'").fetchone():
+        from boc_disclosures import init_schema   # adds the columns a database saved before they existed lacks
+        init_schema(conn)
     vcols = {r[1] for r in conn.execute("PRAGMA table_info(votes)")}
     if "action" not in vcols:
         conn.execute("ALTER TABLE votes ADD COLUMN action TEXT NOT NULL DEFAULT ''")
@@ -507,6 +523,78 @@ def run_readonly_select(
         raise
     finally:
         conn.close()
+
+
+TOWNSHIP_RECORD = "official Township record"
+# Tables that hold something other than a Township document. Anything not listed is read from Township files.
+OUTSIDE_TABLES = {
+    "campaign_finance": "ELEC campaign finance, supplied by the user",
+    "campaign_filings": "ELEC campaign finance, supplied by the user",
+    "campaign_contributions": "ELEC campaign finance, supplied by the user",
+    "disclosure_files": "DCA financial disclosure statements, supplied by the user",
+    "disclosure_statements": "DCA financial disclosure statements, supplied by the user",
+    "disclosure_positions": "DCA financial disclosure statements, supplied by the user",
+    "disclosure_items": "DCA financial disclosure statements, supplied by the user",
+    "election_contests": "Essex County Clerk election results",
+    "election_results": "Essex County Clerk election results",
+    "law_sources": "State law", "law_sections": "State law", "law_history": "State law", "law_changes": "State law",
+}
+# Tables whose rows come from both; each row says which.
+MIXED_TABLES = {
+    "campaign_vendor_matches": "ELEC contributors matched to Township bill lists",
+    "property_deals": "each row's source_kind says which",
+    "business_owners": "each row's source_kind says which",
+}
+_STATE_LAW = re.compile(r"^(?:N\.J\.S\.A\.|N\.J\.A\.C\.|N\.J\. Const|Local Finance Board)")
+
+
+def citation_provenance(source_file: str) -> str:
+    if source_file.startswith("outside_"):
+        return "outside record (supplied by the user)"
+    if _STATE_LAW.match(source_file):
+        return "outside record (State law)"
+    return TOWNSHIP_RECORD
+
+
+def tables_read(sql: str, params: tuple[Any, ...] = (), path: Path | None = None) -> set[str]:
+    """The tables a SELECT reads, as SQLite itself reports them (so aliases, joins and subqueries all count)."""
+    sql = validate_select(sql)
+    seen: set[str] = set()
+
+    def note(action: int, arg1: Any = None, arg2: Any = None, *rest: Any) -> int:
+        if action == sqlite3.SQLITE_READ and arg1:
+            seen.add(str(arg1).lower())
+        return _authorizer(action, arg1, arg2, *rest)
+
+    conn = readonly_conn(path)
+    try:
+        conn.set_authorizer(note)
+        conn.execute("EXPLAIN " + sql, params).fetchall()
+    finally:
+        conn.close()
+    return seen
+
+
+def sql_provenance(sql: str, params: tuple[Any, ...] = (), rows: list[dict[str, Any]] | None = None,
+                   path: Path | None = None) -> str:
+    """'official Township record', 'outside record (...)', or both for a join of the two."""
+    tables = tables_read(sql, params, path)
+    outside = {OUTSIDE_TABLES[t] for t in tables if t in OUTSIDE_TABLES}
+    mixed = {MIXED_TABLES[t] for t in tables if t in MIXED_TABLES}
+    # pages and chunks hold every document, so there the row's own file name decides
+    for row in rows or []:
+        for v in row.values():
+            if isinstance(v, str) and v.startswith("outside_"):
+                outside.add("supplied by the user")
+            elif isinstance(v, str) and len(v) < 80 and _STATE_LAW.match(v):
+                outside.add("State law")
+    township = tables - set(OUTSIDE_TABLES) - set(MIXED_TABLES)
+    parts = [TOWNSHIP_RECORD + (f" ({', '.join(sorted(township))})" if outside or mixed else "")] if township else []
+    if outside:
+        parts.append(f"outside record ({'; '.join(sorted(outside))})")
+    if mixed:
+        parts.append(f"Township and outside records ({'; '.join(sorted(mixed))})")
+    return " + ".join(parts) or TOWNSHIP_RECORD
 
 
 def get_page_text(source_file: str, page_number: int, path: Path | None = None) -> str | None:

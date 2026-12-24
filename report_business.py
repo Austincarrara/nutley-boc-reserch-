@@ -539,7 +539,7 @@ def _own_businesses(conn: sqlite3.Connection) -> str:
              "Nutley BOE")
     held: dict[tuple[str, str], list] = {}
     for key, year, file, page, name in conn.execute(
-            "SELECT s.member_key, s.year_of_service, s.file_name, i.page_number, i.name FROM disclosure_items i JOIN "
+            "SELECT s.member_key, s.year_of_service, s.file_name, i.page_number, i.public_name FROM disclosure_items i JOIN "
             "disclosure_statements s USING (fds_id) WHERE s.member_key <> '' AND i.none_reported = 0 AND i.whose = 'Self' AND "
             "i.section IN ('A', 'C', 'D') ORDER BY s.member_key, s.year_of_service"):
         if name in plain:
