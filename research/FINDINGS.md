@@ -1,6 +1,6 @@
 # Nutley Board of Commissioners: new findings
 
-Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md). Family, job and business links found outside the Township record are in [CONNECTIONS.md](CONNECTIONS.md). Gift limits, emergency work and outside rulings are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md). Large donors, gift certifications and a list of emergency contracts are in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md). Rescue-plan money, large orders and staff changes are in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md).
+Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md). Family, job and business links found outside the Township record are in [CONNECTIONS.md](CONNECTIONS.md). Gift limits, emergency work and outside rulings are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md). Large donors, gift certifications and a list of emergency contracts are in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md). Rescue-plan money, large orders and staff changes are in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md). Absences and abstentions are in [ABSENCES_AND_ABSTENTIONS.md](ABSENCES_AND_ABSTENTIONS.md). Public statements tested against the records are in [CLAIMS_VS_RECORDS.md](CLAIMS_VS_RECORDS.md).
 
 ## Short version
 
@@ -80,6 +80,29 @@ Details and sources for these are in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_G
 | AA | One firm has held garbage and recycling since 2016; the 2024 garbage price rose 75% | $13,946,443 paid | On the record |
 | BB | Money for a pond seems to have been credited to a much older flood grant | $522,000 | Likely bookkeeping error |
 | CC | The first "confirming orders" came three weeks after a new purchasing agent was hired | | Timing only |
+
+### Added in the eighth review
+
+This review asked whether "Absent/Excused" is used to cover abstaining. Mostly it isn't. Details and sources are in [ABSENCES_AND_ABSTENTIONS.md](ABSENCES_AND_ABSTENTIONS.md).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| DD | Tucci said "Abstain" on a contract for a nonprofit Tucci once ran; the posted, unsigned vote sheet says "Absent/Excused" | $20,000 | On the record; may be an uncorrected draft |
+| EE | Eight vote sheets say "Yes" for members who were out of the room or absent, including one paving contract | $311,643.01 for the paving | On the record; no result would change |
+| FF | Members were absent on 10% of nights with a matter they abstain on, and 10% of other nights | | Fair test, small numbers |
+| GG | Three times a member seconded a motion, then abstained on it | | On the record |
+
+### Added in the ninth review
+
+This review took nothing officials said on trust. It tested 11 public statements against votes, audits and State law: two were contradicted, one held up, one was close, and seven fell somewhere between. Details, facts against and sources are in [CLAIMS_VS_RECORDS.md](CLAIMS_VS_RECORDS.md). I'd put HH alongside findings 1 to 3 above.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| HH | Unspent money from closed budgets was voted into a capital fund. Seven of eight votes came after the three months State law gives, and the public was told the move was "required" | $9,045,000 voted late | Strong on dates and words; needs a State or legal reading |
+| II | The Roche-site tax deals matched local tax through 2022, then fell short | $1,354,898, 2023–2025 | On the record, unless land tax is billed separately |
+| JJ | The public summary of the 2024 audit left out the advice about those tax deals | | On the record |
+| KK | The 2023 bonds cost about 3.5%, not the 2.5% forecast, and debt rose after the Board heard it wouldn't | $3,515,000 rise | On the record |
+| LL | An extra police and fire pension bill was paid with no public explanation found | $721,172.35 | On the record; the reason is unknown |
 
 ## 1. Gifts during a no-bid contract
 

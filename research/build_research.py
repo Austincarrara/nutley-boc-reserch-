@@ -4,9 +4,9 @@
 Usage: python3 research/build_research.py [path/to/boc.sqlite3]
 
 Opens the database read-only. The main quotations, votes and totals used in FINDINGS.md,
-ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTIFICATIONS.md
-and PURCHASING_AND_GRANTS.md are listed below; the script exits with status 1 if any of
-them no longer matches. It does not rebuild ten hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
+ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTIFICATIONS.md,
+PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md and CLAIMS_VS_RECORDS.md are listed below; the
+script exits with status 1 if any of them no longer matches. It does not rebuild ten hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
 IRS filings), rescue_plan_projects.csv (from Treasury) and rescue_plan_reclassified.csv (checked below). It does recheck the Township
@@ -771,6 +771,226 @@ with open(os.path.join(HERE, 'data', 'rescue_plan_projects.csv'), newline='') as
 for y in ('2025', '2026'): check('Treasury obligations ' + y, round(sum(float(r[f'obligated_reported_march_{y}']) for r in rows), 2), 2976145.68)
 check('orders by department', dict(sorted({r[3]: sum(1 for x in ROWS56 if x[3] == r[3]) for r in ROWS56}.items())), {'Parks and Public Property': 21, 'Public Safety': 22, 'Public Works': 10, 'Revenue and Finance': 1, 'Water': 2})
 check('orders under the State maximum', UNDER, (65, 2319712.97))
+
+# ---------- ABSENCES_AND_ABSTENTIONS.md ----------
+from math import comb
+FILES = [f for f, in q('select distinct source_file from pages')]
+def packet(prefix, p, words):
+    """Some packet or minutes file for that date has these words on that page."""
+    if not any(words.lower() in page(f, p).lower() for f in FILES if f.startswith(prefix)):
+        bad.append(f'quote not in {prefix} p.{p}: {words!r}')
+
+NIGHT = {}
+for d, m, c, x in q("select distinct meeting_date,measure_id,commissioner,vote from votes where meeting_date>='2012'"):
+    NIGHT.setdefault((d, c), {}).setdefault(x, set()).add(m)
+def night(d, c):
+    x = NIGHT[(d, c)]
+    return 'present' if 'ABSENT' not in x else 'absent' if len(x) == 1 else 'partial'
+check('whole nights missed', {c: sum(1 for k in NIGHT if k[1] == c and night(*k) == 'absent') for c in ('TUCCI', 'PETRACCO', 'ROGERS', 'EVANS', 'KELLY', 'SCARPELLI')},
+      {'TUCCI': 51, 'PETRACCO': 41, 'ROGERS': 29, 'EVANS': 27, 'KELLY': 11, 'SCARPELLI': 4})
+
+# why a member missed only some votes: date, member, kind, words, page ('note' = the Clerk typed it on the vote sheet)
+LEFT, CLOSED, OUT, ALOUD = 'came late, left early or joined only briefly', 'missed only a closed-session vote', 'stepped out for one to four items', 'abstained aloud, sheet says absent'
+WHOLE, MIN, NONE = 'absent all night, one sheet wrongly says yes', 'approving minutes of a missed meeting', 'no reason found'
+PART = [
+ ('2012-01-03','EVANS',NONE,'Commissioner Evans Absent/Excused',3), ('2012-08-21','EVANS',LEFT,'Evans is absent/excused this evening',2),
+ ('2013-04-25','TUCCI',LEFT,'Commissioner Tucci has exited from our meeting',21), ('2013-11-19','TUCCI',LEFT,"You're excused, Commissioner",36),
+ ('2014-02-04','SCARPELLI',WHOLE,'Commissioner Scarpelli is absent/excused this evening',4), ('2014-02-04','TUCCI',LEFT,'7:59','note'),
+ ('2014-04-01','PETRACCO',LEFT,'has exited the commission chambers, officially at 7:33',15), ('2014-09-02','EVANS',LEFT,'Evans is absent/excused this evening',2),
+ ('2014-10-07','EVANS',MIN,"I'm absent/excused",49), ('2015-07-07','TUCCI',LEFT,"Commissioner Tucci has left tonight's meeting",20),
+ ('2015-09-01','ROGERS',CLOSED,'Exited 7:28','note'), ('2015-10-06','PETRACCO',ALOUD,'I should abstain',111),
+ ('2015-11-05','EVANS',LEFT,'Commissioner Evans is absent/excused',2), ('2015-11-05','TUCCI',LEFT,'respectfully ask to be excused',11),
+ ('2015-12-01','PETRACCO',LEFT,'I am going to be leaving the meeting',13), ('2016-07-19','PETRACCO',LEFT,'I have to be excused',42),
+ ('2016-11-21','EVANS',LEFT,'Exited at 7:50','note'), ('2016-12-20','EVANS',LEFT,'has excused himself from the meeting',43),
+ ('2017-07-05','PETRACCO',LEFT,'We have a wake to go to',36), ('2017-07-05','TUCCI',LEFT,'We have a wake to go to',36),
+ ('2017-08-15','TUCCI',OUT,'Stepped Away','note'), ('2017-09-05','TUCCI',LEFT,'Commissioner Tucci is absent/excused',2),
+ ('2017-11-08','ROGERS',LEFT,'Arrived at 7:23','note'), ('2018-04-03','TUCCI',LEFT,'Commissioner Tucci is absent/excused',2),
+ ('2018-06-07','EVANS',OUT,'I had to step out to take a phone call',90), ('2019-06-18','PETRACCO',LEFT,'Left at 7:36','note'),
+ ('2019-06-18','ROGERS',LEFT,'Left at 7:36','note'), ('2019-09-17','ROGERS',CLOSED,'Commissioner Rogers just stepped out for a moment',9),
+ ('2020-06-04','PETRACCO',LEFT,'Entered at 9:26','note'), ('2020-10-06','TUCCI',OUT,'The Mayor just stepped out for a moment',76),
+ ('2020-11-17','EVANS',LEFT,'Exited at 7:30','note'), ('2021-03-16','TUCCI',LEFT,'Mayor Tucci had to be excused from the meeting',20),
+ ('2021-08-17','KELLY',LEFT,'Commissioner Kelly will be a few minutes late',3), ('2021-12-21','PETRACCO',LEFT,'in a little while',4),
+ ('2022-02-15','PETRACCO',CLOSED,'He stepped out',77), ('2022-08-16','PETRACCO',WHOLE,'Commissioner Petracco is absent, excused this evening',3),
+ ('2022-11-14','PETRACCO',LEFT,'Commissioner Petracco had to leave',9), ('2023-03-21','KELLY',LEFT,'having trouble with the access code',5),
+ ('2023-04-18','EVANS',OUT,'He stepped out',85), ('2023-04-18','TUCCI',CLOSED,'He stepped away',90),
+ ('2024-10-15','PETRACCO',CLOSED,'I think he stepped out',88), ('2025-12-02','TUCCI',ALOUD,'COMMISSIONER TUCCI: Abstain',44)]
+check('nights with some votes missed', sorted(k for k in NIGHT if night(*k) == 'partial'), sorted((r[0], r[1]) for r in PART))
+rows = []
+for d, c, kind, words, p in PART:
+    if p == 'note':
+        check(f'clerk note {d} {c}', q("select count(*)>0 from vote_exceptions where meeting_date=? and commissioner=? and reason='clerk_note' and raw_text like ?", d, c, f'%{words}%')[0][0], 1)
+    else: packet(f'{d}_minutes', p, words)
+    x = NIGHT[(d, c)]; ab = sorted(x['ABSENT'])
+    rows.append((d, c, len(ab), sum(len(v) for k, v in x.items() if k != 'ABSENT'), kind, words, 'note on the vote sheet' if p == 'note' else f'minutes p.{p}', '; '.join(ab)))
+save('partial_absences.csv', ['date', 'member', 'items_missed', 'items_voted', 'kind', 'words_on_record', 'where', 'missed'], rows)
+kinds = {k: sum(1 for r in PART if r[2] == k) for k in (LEFT, CLOSED, OUT, ALOUD, WHOLE, MIN, NONE)}
+check('kinds of partial night', list(kinds.values()), [27, 5, 4, 2, 2, 1, 1])
+
+# the signed sheet against the spoken vote: date, measure, member, spoken, page in minutes, sheet row, sheet file prefix, page, words
+SHEET = [
+ ('2010-12-30','RES 308-10','COCCHIOLA','abstained','','Absent/Excused, noted "ABSTAINED DUE TO CONFLIECT"','2010-12-30_minutes',62,'ABSTAINED'),
+ ('2011-10-18','RES 218-11','COCCHIOLA','abstained','','Absent/Excused, noted "(Due to Conflict)"','2011-10-18_minutes',69,'Due to'),
+ ('2015-10-06','RES 291-15','PETRACCO','I should abstain',111,'Absent/Excused, no note','2015-10-06_minutes',180,'291-15'),
+ ('2025-12-02','RES 349-25','TUCCI','Abstain',44,'Absent/Excused, no note','2025-12-02_resolution',24,'349-25'),
+ ('2013-07-02','RES 170-13','PETRACCO','I abstain',21,'Yes','2013-07-02_minutes',78,'CARRINO DIMAGGIO'),
+ ('2022-05-17','RES 141-22','SCARPELLI',"I'll abstain",6,'Yes','2022-05-17_resolution',1,'Mayor'),
+ ('2014-02-04','RES 36-14','SCARPELLI','Commissioner Scarpelli is absent/excused',4,'Yes','2014-02-04_minutes',81,'raffle'),
+ ('2021-04-06','RES 77-21','EVANS','He stepped out',46,'Yes','2021-04-06_resolution',11,'Distracted Driving'),
+ ('2021-04-20','RES 106-21','PETRACCO','He stepped out',54,'Yes','2021-04-20_resolution',19,'Contract Negotiations'),
+ ('2022-08-16','RES 223-22','TUCCI','He stepped away',127,'Yes','2022-08-16_resolution',9,'311,643.01'),
+ ('2022-08-16','RES 221-22','TUCCI','(not called)',128,'Yes','2022-08-16_resolution',5,'August 16, 2022'),
+ ('2022-08-16','RES 221-22','PETRACCO','Commissioner Petracco is absent, excused',3,'Yes','2022-08-16_resolution',5,'August 16, 2022'),
+ ('2022-08-16','RES 225-22','TUCCI',"while he's out",128,'Yes','2022-08-16_resolution',12,'Summer Theatre'),
+ ('2025-07-01','RES 167-25','SCARPELLI','He stepped out for a second',127,'Yes','2025-07-01_resolution',4,'7,000.00'),
+ ('2025-07-01','RES 168-25','SCARPELLI','(no answer when called)',128,'Yes','2025-07-01_resolution',5,'50,485.95'),
+ ('2014-04-01','RES 73-14','PETRACCO','Aye',11,'Absent/Excused','2014-04-01_minutes',76,'Autism'),
+ ('2015-11-05','RES 317-15','TUCCI','Aye',8,'Absent/Excused','2015-11-05_minutes',41,'Delta Dental')]
+for d, m, c, said_, p, mark, f, fp, words in SHEET:
+    if p and said_[0] != '(': packet(f'{d}_minutes', p, said_)
+    packet(f, fp, words)
+save('vote_sheet_mismatches.csv', ['date', 'measure', 'member', 'minutes_say', 'minutes_page', 'signed_sheet_row', 'sheet_file', 'sheet_page'],
+     [r[:6] + (q('select distinct source_file from pages where source_file like ? and page_number=? and text like ? order by 1', r[6] + '%', r[7], '%' + r[8].split()[0] + '%')[0][0], r[7]) for r in SHEET])
+cert = q("select meeting_date,measure_id,commissioner from votes where vote='ABSTAIN' and vote_basis='certified_grid'")
+check('abstentions on signed sheets', (len(cert), sum(1 for r in cert if r[0] >= '2012')), (64, 59))
+check('RES 349-25 as the ledger has it', dict(q("select commissioner,vote from votes where measure_id='RES 349-25'")), {'EVANS': 'AYE', 'TUCCI': 'ABSENT', 'SCARPELLI': 'AYE', 'PETRACCO': 'AYE', 'KELLY': 'AYE'})
+check('three yes votes in the room, RES 223-22', sorted(c for c, x in q("select commissioner,vote from votes where measure_id='RES 223-22'") if x == 'AYE' and c != 'TUCCI'), ['EVANS', 'KELLY', 'SCARPELLI'])
+nechn = q("select distinct a.meeting_date,v.vote from agenda_items a join votes v on v.meeting_date=a.meeting_date and v.measure_id=a.measure_id and v.commissioner='TUCCI' where a.meeting_date>='2012' and (upper(a.description) like '%NORTHWEST ESSEX%' or a.measure_id='RES 301-13') order by 1")
+check('Tucci on the health network', (len(nechn), [r for r in nechn if r[1] != 'ABSTAIN']), (16, [('2022-11-01', 'ABSENT'), ('2025-12-02', 'ABSENT')]))
+
+# were members absent more often on nights with a matter they abstain on?
+TIES = {'TUCCI': ['NORTHWEST ESSEX', '777 NUTLEY', '413 NUTLEY', 'BLOCK 2304', 'IACULLO', 'DIAMOND SPRING', '116 HARRISON', 'BRANCATO', 'PIRO, ZINNA', 'GENITEMPO', 'PASHMAN', 'AXA EQUITABLE'],
+        'PETRACCO': ['SEARLE', 'CARRINO', 'FRANKLIN STEAK', 'LINK2GOV', 'ALESSIO'],
+        'ROGERS': ['PBA', 'HUDDLE', 'RENT CONTROL', 'SALARIES OF CERTAIN OFFICERS'],
+        'EVANS': ['RED CROSS', 'HATCH MOTT', 'MOTT MACDONALD', 'HOMETOWN HEROES', 'FIRST AID SQUAD', 'AXA EQUITABLE'],
+        'KELLY': ['FOLEY', 'VFW', 'AMERICAN LEGION', 'CHAMBERS', 'CORRECTIVE ACTION PLAN']}
+AG = {}
+for d, m, t in q('select distinct meeting_date,measure_id,description from agenda_items'): AG.setdefault(d, []).append((m, flat(t).upper()))
+rows, tot = [], [0, 0, 0, 0]
+for c, names in TIES.items():
+    a = b = x = y = 0; missed = []
+    for d, cc in NIGHT:
+        if cc != c or night(d, c) == 'partial': continue
+        hit = sorted({m for m, t in AG.get(d, []) if any(n in t for n in names)}); ab = night(d, c) == 'absent'
+        if hit: a += ab; b += 1; missed += [f"{d} ({', '.join(hit)})"] * ab
+        else: x += ab; y += 1
+    n, K = b + y, a + x
+    p = sum(comb(K, i) * comb(n - K, b - i) for i in range(a, min(K, b) + 1)) / comb(n, b)
+    rows.append((c, a, b, round(100 * a / b), x, y, round(100 * x / y), round(p, 2), '; '.join(names), '; '.join(sorted(missed))))
+    tot = [i + j for i, j in zip(tot, (a, b, x, y))]
+save('absence_test.csv', ['member', 'conflict_nights_absent', 'conflict_nights', 'pct', 'other_nights_absent', 'other_nights', 'pct_other', 'chance_of_this_many_or_more', 'names_searched', 'conflict_nights_missed'], rows)
+check('absence test', ([r[:7] for r in rows], tot), ([('TUCCI', 6, 66, 9, 45, 318, 14), ('PETRACCO', 0, 24, 0, 41, 362, 11), ('ROGERS', 11, 70, 16, 18, 155, 12), ('EVANS', 0, 14, 0, 27, 374, 7), ('KELLY', 2, 19, 11, 9, 133, 7)], [19, 193, 140, 1342]))
+for f, p, w in (('2017-06-20_minutes', 44, 'if all four abstained, I believe it would be a "yes" vote'), ('2017-06-20_minutes', 45, 'you should vote "no", and not abstain'),
+                ('2025-09-16_minutes', 46, 'he has abstained from voting on that item'), ('2025-12-02_minutes', 44, 'COMMISSIONER TUCCI: Second'),
+                ('2014-07-15_minutes', 100, "I don't believe I have a conflict, but I'm going to abstain"), ('2018-03-20_minutes', 40, 'COMMISSIONER ROGERS: Second')): packet(f, p, w)
+law = lambda c: flat(q('select text from law_sections where citation=?', c)[0][0])
+for c, w in (('N.J.S.A. 40:72-14', 'shall be taken by yeas and nays and entered in the minutes'), ('N.J.S.A. 10:4-14', 'the vote of each member'), ('N.J.S.A. 40A:16-3', 'without being excused from attendance by a majority of the members')): check('law ' + c, w in law(c), True)
+B777 = {d: a for d, a in q("select meeting_date,sum(amount) from payments where po_number in ('25-00211','25-00890') and upper(vendor) like '%777%' group by 1")}
+check('777 Bloomfield payments voted yes on', round(sum(B777[d] for d in ('2025-01-21', '2025-04-01', '2025-07-01')), 2), 3180000.0)
+check('Tucci on ORD 3576', q("select vote from votes where measure_id='ORD 3576' and commissioner='TUCCI'"), [('AYE',)])
+
+# ---------- CLAIMS_VS_RECORDS.md ----------
+AUD = {y: next(f for f in FILES if f.startswith(f'undated_financial_{y}_Audit')) for y in range(2017, 2026)}
+apage = lambda y, p: page(AUD[y], p)
+
+# HH. unspent money from closed budgets voted into the Capital Improvement Fund
+# reserve year, vote date, resolution, voted, audit amount, year and page of that audit, resolution page, note
+MOVED = [
+ (2018, '2019-11-07', 'RES 277-19', 1375000, 1375000, 2019, 118, 30, ''),
+ (2019, '2021-01-05', 'RES 1-21', 500000, 500000, 2020, 120, 1, 'replaced RES 316-20 of December 15, 2020, which named the wrong budget year and law'),
+ (2020, '2021-11-04', 'RES 285-21', 280000, 280000, 2021, 121, None, 'the same vote moved $1,400,000 into the snow removal line'),
+ (2021, '2022-03-15', 'RES 98-22', 1500000, 1500000, 2022, 119, 11, 'inside the three months'),
+ (2022, '2023-12-05', 'RES 309-23', 1500000, 1709000, 2023, 116, 11, 'the audit shows $209,000 more than the vote; no other vote found'),
+ (2023, '2024-11-07', 'RES 327-24', 1890000, 1890000, 2024, 118, 5, 'agenda calls it RES 326-24; no minutes or marked vote sheet posted'),
+ (2024, '2025-06-17', 'RES 161-25', 2000000, 2000000, 2025, 117, 13, 'same night the 2025 budget was adopted'),
+ (2025, '2026-04-21', 'RES 83-26', 1500000, None, None, None, 1, 'cites 40A:4-58; the text scan garbles this amount, so it was read from the page image; no minutes posted'),
+]
+out = []
+for y, d, m, v, a, ay, ap, rp, note in MOVED:
+    late = (dt.date.fromisoformat(d) - dt.date(y + 1, 3, 31)).days
+    if a:
+        check(f'capital fund {y} reserves in audit', f'{a:,}.00' in apage(ay, ap), True)
+    if rp and y != 2025:
+        packet(f'{d}_resolution', rp, f'{v:,}.00')
+    out.append((y, d, m, v, a or 'audit not yet issued', max(late, 0), note))
+packet('2021-11-04_minutes', 31, 'the Capital Improvement Fund for $280,000')
+packet('2026-04-21_resolution', 2, '$2,250,000.00')
+check('moved into capital fund', (sum(r[3] for r in MOVED), sum(r[3] for r in MOVED if r[0] != 2021), sum(r[4] or 0 for r in MOVED)), (10545000, 9045000, 9254000))
+save('capital_fund_transfers.csv', ['budget_year_unspent', 'vote_date', 'resolution', 'amount_voted', 'amount_in_audit', 'days_after_march_31', 'note'], out)
+for c, w in (('N.J.S.A. 40A:4-59', 'If, during the first 3 months of any fiscal year'), ('N.J.S.A. 40A:4-59', 'insufficient to pay the claims authorized or incurred during said preceding year'),
+             ('N.J.S.A. 40A:4-60', 'all remaining unexpended balances shall forthwith lapse'), ('N.J.S.A. 40A:4-62.1', 'Unexpended balances budgeted annually for storm recovery may be lapsed into the reserve')):
+    check('law ' + c, w in law(c), True)
+check('audits citing 40A:4-59', q("select count(*) from pages where source_file like 'undated_financial_20%_Audit%' and text like '%4-59%'")[0][0], 0)
+packet('undated_financial_2025_Adopted_User_Friendly_Budget', 2, '42,828,417.20'); packet('2025-06-17_resolution', 4, '43,876,408.12')
+check('municipal levy rise 2025', round(43876408.12 - 42828417.20, 2), 1047990.92)
+for p, w in ((101, '1,412,025.00'), (101, '1,709,000.00')): check('2023 audit ' + w, w in apage(2023, p), True)
+for y, p, w in ((2021, 103, '1,455,796.55'), (2021, 105, '1,450,000.00'), (2021, 34, '1,839,514.08'), (2021, 34, '984,342.06'), (2020, 104, '580,000.00'), (2018, 99, '550,000.00'), (2023, 101, '200,000.00'), (2025, 99, '300,000.00')):
+    check(f'{y} audit p.{p} {w}', w in apage(y, p), True)
+packet('2026-01-20_resolution', 14, '5,467,081.35')
+check('pension bills 2026', (paid("po_number='26-00744'"), paid("po_number='26-01107'"), round(5467081.35 - 4745909, 2)), (721172.35, 4745909.0, 721172.35))
+
+# II. Roche-site tax deals: collected against the tax without the deal
+RATE = {2019: (1.283, .557, 1.768, 3.608), 2020: (1.292, .584, 1.806, 3.682), 2021: (1.283, .594, 1.835, 3.712), 2022: (1.308, .620, 1.936, 3.864),
+        2023: (.878, .405, 1.293, 2.576), 2024: (.897, .398, 1.337, 2.632), 2025: (.919, .397, 1.383, 2.699)}
+deals, S = [], {}
+for y, (mu, co, sc, tot) in RATE.items():
+    T, pos = '', []
+    for p, t in q('select page_number,text from pages where source_file=? order by 1', AUD[y]):
+        pos.append((len(T), p)); T += ' ' + flat(t)
+    num = lambda s: float(s.replace(',', ''))
+    for m in re.finditer(r'The Township (?:collected|recognized revenue in the amount of) \$([\d,]+\.\d\d).{0,900}?taxes which would have been paid on (?:this property|these two properties) for \d{4} without the abatement would have been \$([\d,]+\.\d\d) of which \$([\d,]+\.\d\d)', T):
+        who = re.findall(r'Seton Hall|100 Metro|200 Metro|senior citizen', T[max(0, m.start() - 3200):m.end()], re.I)[-1]
+        if who.lower().startswith('senior'):
+            continue
+        c, f, u = map(num, m.groups()); local = f * (mu + sc) / tot
+        check(f'{who} {y} municipal share follows the tax rate', abs(f * mu / tot - u) / u < .012, True)
+        pg = [p for o, p in pos if o <= m.end()][-1]
+        deals.append((y, {'Seton Hall': 'medical school'}.get(who, who + ' Boulevard'), c, f, round(local, 2), round(c - local, 2), f'{100 * c / local:.0f}%', pg))
+        s = S.setdefault(y, [0, 0, 0, 0]); s[0] += c; s[1] += f; s[2] += local; s[3] += c * .95 * sc / (mu + sc)
+save('roche_tax_deals.csv', ['year', 'property', 'collected', 'full_tax_without_deal', 'municipal_and_school_part_of_full_tax', 'collected_minus_that_part', 'collected_as_share', 'audit_page'], deals)
+part = lambda ys, i: sum(S[y][i] for y in ys)
+check('tax deals 2019-2025', (len(deals), round(part(S, 0), 2), round(part(S, 1), 2)), (17, 14185721.61, 18136481.27))
+check('tax deals against local tax', (round(part((2019, 2020, 2021, 2022), 0) - part((2019, 2020, 2021, 2022), 2)), round(part((2023, 2024, 2025), 0) - part((2023, 2024, 2025), 2)), round(S[2025][0] - S[2025][2]), round(100 * S[2025][0] / S[2025][2])),
+      (207034, -1354898, -626010, 81))
+check('school-rate part', round(part(S, 3), -5), 8000000)
+for y, p, w in ((2025, 82, 'such amount to increase by 5 percent every 5 years'), (2025, 83, 'such amount to increase by 2 percent each year'), (2025, 84, '1,173,967'), (2023, 14, '1,050,000.00'), (2025, 13, '332,817.78'),
+                (2025, 85, 'a copy of the related tax abatement agreement was not available'), (2024, 164, 'separate billing analysis'), (2025, 164, 'have been resolved')):
+    check(f'{y} audit p.{p}: {w}', w.lower() in apage(y, p).lower(), True)
+check('school building ordinances', [bool(q("select 1 from agenda_items where measure_id=? and description like ? and description like '%BOARD OF EDUCATION BUILDINGS%'", m, f'%{a}%')) for m, a in (('ORD 3519', '600,000'), ('ORD 3527', '450,000'), ('ORD 3592', '700,000'))], [True] * 3)
+check('money sent to the schools', [paid('po_number=?', p) for p in ('23-03402', '23-03893', '26-01501')], [600000.0, 100000.0, 700000.0])
+
+# KK. what the October 2023 bonds cost, allowing for the premium
+PR, CP = [425, 450, 465, 475, 500, 525, 550, 565, 585, 600], [5] * 7 + [4] * 3
+flow = [(h / 2, a * 1000 * k / 200) for i, (a, k) in enumerate(zip(PR, CP)) for h in range(1, 2 * i + 3)] + [(i + 1, a * 1000) for i, a in enumerate(PR)]
+lo, hi = 0.0, .1
+for _ in range(80):
+    mid = (lo + hi) / 2
+    lo, hi = (mid, hi) if sum(v / (1 + mid / 2) ** (2 * t) for t, v in flow) > sum(PR) * 1000 + 255225.20 else (lo, mid)
+net = sum(v for t, v in flow) - sum(PR) * 1000 - 255225.20
+check('2023 bonds', (sum(PR), round(100 * mid, 2), round(net), round(sum(sum(PR[i:]) for i in range(10)) * 25)), (5140, 3.52, 1082175, 747625))
+for y, p, w in ((2023, 57, '5,140,000'), (2023, 89, '255,225.20'), (2023, 55, '13,106,000'), (2023, 55, '9,591,000')): check(f'{y} audit p.{p} {w}', w in apage(y, p), True)
+for w in ('7,152,247.74', '7,861,662.64', '8,298,080.82'): check('surplus ' + w, any(w in flat(t) for y in (2022, 2023, 2024, 2025) for t, in q('select text from pages where source_file=? and page_number between 8 and 15', AUD[y])), True)
+check('777 note repaid', paid("meeting_date='2026-03-03' and amount=8339055.55"), 8339055.55)
+
+# statements tested: date, speaker, minutes page, words, result, what the record shows
+E9 = 'Evans'
+CLAIMS = [
+ ('2025-06-17', E9, 42, 'required by the -- by statute is to move certain balances around to a combined account that relate to the prior year', 'Contradicted', 'The law allows such transfers; it does not require them, and gives three months'),
+ ('2022-11-01', E9, 135, '100 percent of the local taxes', 'Held up then, not since', 'All three deals together matched through 2022, then fell $1,354,898 short in 2023-2025'),
+ ('2022-11-01', E9, 135, 'a 2 percent escalator', 'Partly', 'Two minimums rise 2% a year; the medical school base rises 5% every five years'),
+ ('2020-05-05', E9, 13, 'as well as a piece that goes to the schools for this, which is allocated separately', 'Not supported', 'The audits show no school share set aside; the first school payment found is November 2023'),
+ ('2025-05-06', E9, 63, "They're all municipal revenues", 'Conflicts with earlier statements', 'In 2018, 2020 and 2022 the same speaker said the deals include school tax'),
+ ('2025-07-01', E9, 116, 'There were a couple of recommendations, which was to continue to incorporate technology into', 'Left something out', 'The second recommendation was about reconciling the tax-deal bills to the contracts'),
+ ('2023-09-19', E9, 39, 'very close to 2.5 percent', 'Forecast missed', 'About 3.52% after counting the premium'),
+ ('2023-09-19', E9, 39, "so our outstanding debt won't go up", 'Contradicted', 'General bonds rose from $9,591,000 to $13,106,000 that year'),
+ ('2025-01-07', E9, 16, 'about the amount of the interest cost on the debt', 'Close', 'Interest was $339,055.55, or $240,303.53 after the premium, against $220,000 of rent'),
+ ('2025-05-06', 'township auditor', 57, '8.2 million', 'Held up', 'The audits show surplus of $7.15, $7.86 and $8.30 million for 2022 to 2024, slightly better than stated'),
+ ('2025-06-03', 'Petracco', 25, 'at no cost to the Township', "Can't tell", 'Township fee income from these jobs fell from $255,432.50 in 2020 to $74,717.85 in 2024'),
+]
+for d, who, p, w, r, rec in CLAIMS:
+    packet(d + '_minutes', p, w)
+save('claims_checked.csv', ['date', 'speaker', 'minutes_page', 'words', 'result', 'what_the_record_shows'], CLAIMS)
+for f, p, w in (('2018-11-07_minutes', 135, 'had to pay 100 percent of the municipal and school tax'), ('2018-12-18_minutes', 17, '2 percent a year'), ('2020-03-06_minutes', 6, 'money we set aside for the pilot that are due to the school'),
+                ('2025-06-17_minutes', 31, 'of which the municipal share is $93')): packet(f, p, w)
 
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))

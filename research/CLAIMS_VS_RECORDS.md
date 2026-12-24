@@ -1,0 +1,128 @@
+# What officials said, tested against the records
+
+Researched December 24, 2026. This is the ninth review, after [FINDINGS.md](FINDINGS.md) and the reports it links. It treats each public statement as a claim, then checks it against votes, payments, audits and State law. "Not found" means not found in the posted records. Nothing here proves a rule was broken.
+
+## Answer
+
+Of 11 statements I tested, two were contradicted by the record, one held up and one was close. The other seven were incomplete, unsupported, out of date, in conflict with an earlier statement, a missed forecast or impossible to test.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| HH | Unspent money from closed budgets was voted into a capital fund, mostly months after the period State law gives. The public was told this was "required" by statute | $10,545,000 voted; $9,045,000 of it late | Strong on dates and words. Needs a State or legal reading |
+| II | The three Roche-site tax deals no longer bring in "100 percent" of local tax | $1,354,898 short, 2023–2025 | On the record, unless land tax is billed separately |
+| JJ | The public summary of the 2024 audit left out the auditor's advice on those tax deals | | On the record |
+| KK | The 2023 bonds cost more than forecast, and debt went up after the Board heard it wouldn't | about 3.5%, not 2.5% | On the record |
+| LL | An extra police and fire pension bill was paid with no public explanation found | $721,172.35 | On the record; the reason is unknown |
+
+## HH. Unspent money moved into the capital fund
+
+**What was said.** On June 17, 2025, Commissioner Evans told the public the next item was "administrative as part of the budget and required by the -- by statute is to move certain balances around to a combined account that relate to the prior year" (p.42). The item moved $2,000,000 of unspent 2024 money into the Capital Improvement Fund.
+
+**What the law says.** N.J.S.A. 40A:4-59 *allows* these transfers. It doesn't require them. It applies "during the first 3 months of any fiscal year", when a line from the year before is "insufficient to pay the claims authorized or incurred during said preceding year". Money left at the end of the following year "shall forthwith lapse" (40A:4-60), which returns it to surplus.
+
+**What the Board did.** Only one of eight transfers was voted by March 31.
+
+| Unspent from | Voted | Days after March 31 | Amount voted |
+|---|---|---:|---:|
+| 2018 | November 7, 2019 (RES 277-19) | 221 | $1,375,000 |
+| 2019 | January 5, 2021 (RES 1-21) | 280 | $500,000 |
+| 2020 | November 4, 2021 (RES 285-21) | 218 | $280,000 |
+| 2021 | March 15, 2022 (RES 98-22) | in time | $1,500,000 |
+| 2022 | December 5, 2023 (RES 309-23) | 249 | $1,500,000 |
+| 2023 | November 7, 2024 (RES 327-24) | 221 | $1,890,000 |
+| 2024 | June 17, 2025 (RES 161-25) | 78 | $2,000,000 |
+| 2025 | April 21, 2026 (RES 83-26) | 21 | $1,500,000 |
+
+Other points:
+
+- **Taxes rose the same night.** On June 17, 2025 the Board also adopted a budget that raised the municipal levy by $1,047,990.92, or $93 for the average home (p.31). The $2,000,000 was nearly twice that rise. I found no mention of the transfer or the fund's $5,037,451 balance in the April 1 or May 6 budget discussions.
+- **The money comes from budget lines that ran well under.** Employee health insurance alone gave up $450,000, $600,000 and $770,000 in the last three transfers.
+- **One transfer came after the money should have lapsed.** The January 2021 vote used 2019 money. It replaced a December 15, 2020 vote that named the wrong budget year and the wrong section of law.
+- **One amount doesn't match.** The Board voted $1,500,000 in December 2023. The audit shows $1,709,000 going into the fund (2023 audit p.116). I found no vote for the other $209,000.
+- **Two votes are hard to check.** No minutes are posted for November 7, 2024 or April 21, 2026. The posted 2024 sheet has no vote marked; the 2026 sheet shows five yes votes. The 2026 resolution cites a different section, 40A:4-58, which covers the last two months of a year.
+- **Snow removal was used the same way.** The November 2021 vote also moved $1,400,000 into the 2020 snow removal line, much of it from police and fire pay and health insurance (pp.30–31). That year, $1,450,000 went into the storm reserve (2021 audit p.105). The storm law speaks of leftover money "budgeted annually for storm recovery" going into that reserve (40A:4-62.1), not police or insurance money.
+
+**Facts against.** The audits show every transfer openly, and no auditor comment on them turned up. No audit on file cites 40A:4-59 at all. The money stayed with the Township and paid for public projects, including school buildings and the 777 Bloomfield Avenue down payment. Saving for projects can reduce borrowing. The law also allows transfers to a prior-year line "deemed to be insufficient to fulfill its purpose", which the Township could argue covers the capital line. I found no State notice allowing later transfers, but I searched only briefly.
+
+All eight are in `data/capital_fund_transfers.csv`.
+
+## II. The Roche-site tax deals
+
+**What was said.** Evans told the public the deals gave Nutley "100 percent of the local taxes, which is school and the municipal piece", with "a 2 percent escalator" (November 1, 2022, p.135).
+
+**What the audits show.** Each audit gives the amount collected and the tax the property would have paid without the deal. I took out the county's share, since the claim was about school and municipal tax.
+
+| Year | Collected | Municipal and school tax without the deals | Difference |
+|---|---:|---:|---:|
+| 2019–2022 | $5,718,366 | $5,511,332 | $207,034 over |
+| 2023 | $2,890,038 | $3,179,382 | $289,344 short |
+| 2024 | $2,832,100 | $3,271,644 | $439,544 short |
+| 2025 | $2,745,218 | $3,371,228 | $626,010 short |
+
+- **The claim was fair when made.** The deals together matched local tax through 2022, though the medical school's fell short every year. By 2025 the three brought in 81%.
+- **The payments don't all rise 2% a year.** The two Metro Boulevard minimums do. The medical school's base charge rises 5% every five years (2025 audit pp.82–84).
+- **The schools' share was described two ways.** In 2020 Evans spoke of money "set aside for the pilot that are due to the school" (March 6, p.6) and a piece "allocated separately" for schools (May 5, p.13). In 2025 Evans said "They're all municipal revenues" (May 6, p.63).
+- **Where the school-rate part went.** By the tax rates, about $8.0 million of the $14,185,722 collected through 2025 matches the school rate. The audits show it held in Township reserves, then used in Township budgets. The Board has since set aside $1,750,000 for school buildings (ORD 3519, 3527 and 3592) and used $1,774,028 of tax-deal reserves toward 777 Bloomfield Avenue. The first payment to the schools I found was in November 2023.
+
+**Facts against.** State law makes the Township send 5% of these payments to the county. I found no rule making it share with the schools. The district's own audits say its levy isn't directly cut, because other taxpayers make up the gap. If the owners also pay land tax separately, the shortfall is smaller. The signed agreements aren't posted, so I can't tell. The district's audit also gives a full-tax figure for 2025 about $253,000 higher than the Township's.
+
+Yearly figures are in `data/roche_tax_deals.csv`.
+
+## JJ. The audit advice left out
+
+On July 1, 2025 Evans said the 2024 audit had no material findings and "a couple of recommendations, which was to continue to incorporate technology into our services" (pp.116–117). There were two. The second asked for a separate billing analysis "agreed and reconciled to the tax abatement contracts" (2024 audit p.164).
+
+That advice bears directly on II. The 2025 and 2026 budgets print identical billings for three Roche projects ([FINDINGS.md](FINDINGS.md), finding C). The 2025 audit says the issue has "been resolved" (p.164), but no analysis is posted. That audit also says the senior housing tax agreement "was not available" (p.85).
+
+## KK. The 2023 bonds
+
+On September 19, 2023, before a $5,140,000 bond sale, Evans expected a rate "very close to 2.5 percent". Evans also said a $5 million bond was expiring "so our outstanding debt won't go up" (p.39).
+
+- **Rate:** the bonds carry 5% and 4% interest. Counting the $255,225.20 premium the Township received, the true cost is about 3.52%. That is about $1,082,000 of net interest, against roughly $748,000 at 2.5%.
+- **Debt:** general bonds rose from $9,591,000 to $13,106,000 that year (2023 audit p.55). I found no $5 million bond expiring.
+- **In fairness:** the rate was a forecast, and rates rose across the market that autumn. By the end of 2025 general bonds were back to $9,891,000.
+
+## LL. An extra pension bill
+
+On April 7, 2026 the Township paid the police and fire pension system $721,172.35, two weeks before the regular yearly bill of $4,745,909. The Board had put the exact total, $5,467,081.35, in its January 20 temporary budget (resolution packet p.14). It then moved $750,000 of leftover 2025 money to cover the extra bill. I found no public explanation. The only earlier extra bills I found were $45,898.93 in 2018 and $76,831.76 in 2021. Back pay under new contracts is one possible cause.
+
+## Every statement tested
+
+| Date | Statement | Result | What the record shows |
+|---|---|---|---|
+| June 17, 2025 | Moving old balances is "required … by statute" | **Contradicted** | The law allows it, for three months |
+| September 19, 2023 | "our outstanding debt won't go up" | **Contradicted** | Up $3,515,000 that year |
+| July 1, 2025 | Audit advice was about technology | **Left something out** | The second item was about tax-deal bills |
+| May 5, 2020 | A piece "goes to the schools" separately | **Not supported** | No school share set aside; first payment found in November 2023 |
+| May 6, 2025 | "They're all municipal revenues" | **Conflicts with earlier statements** | Described as including school tax in 2018, 2020 and 2022 |
+| November 1, 2022 | "100 percent of the local taxes" | **Held up then, not since** | 81% in 2025 |
+| November 1, 2022 | "a 2 percent escalator" | **Partly true** | Not the medical school's base charge |
+| September 19, 2023 | A rate "very close to 2.5 percent" | **Missed forecast** | About 3.52% |
+| January 7, 2025 | The schools' $220,000 rent is "about" the 777 interest | **Close** | $240,303.53 after the premium; $339,055.55 before it |
+| May 6, 2025 | The auditor said surplus reached $8.2 million | **Held up** | $8.30 million at the end of 2024, slightly better than stated |
+| June 3, 2025 | Police jobs contract is "at no cost to the Township" | **Can't tell** | Township fee income fell from $255,432.50 in 2020 to $74,717.85 in 2024; cause unknown |
+
+Two more claims checked out: the Township did receive $4,500,000 for the Ciccolini site (2025 audit p.89), and the chambers project needed no bonds. The quoted words and pages are in `data/claims_checked.csv`.
+
+## Records to request
+
+1. Written advice from the auditor, a lawyer or the State on moving old balances after March 31. The Division of Local Government Services can say whether it is allowed.
+2. The minutes for November 7, 2024 and April 21, 2026, and the marked vote sheet for RES 327-24.
+3. The vote for the extra $209,000 of 2022 money.
+4. The signed agreements for the medical school, 100 Metro and 200 Metro, their yearly bills and any land-tax bills.
+5. The billing analysis the 2024 audit asked for, and the senior housing agreement.
+6. The October 2023 bond sale results and the rating report.
+7. The State's bill for the $721,172.35.
+8. Fee income from off-duty police jobs by year, and both vendors' reports.
+
+## Limits
+
+- I chose statements that could be tested. They are not a random sample of what officials say, and most are Evans's because Evans handles finance.
+- Transcripts can mishear words or name the wrong speaker.
+- The reading of the transfer law is mine, from its text. A lawyer or the State may read it differently.
+- The local-tax test splits each full tax bill by that year's audited tax rates. The county share is an estimate.
+- The April 2026 amount is garbled in the text scan. I read it from the page image.
+
+## Source outside the Township record
+
+- [State copy of the Local Budget Law](https://nj.gov/dca/dlgs/resources/misc_publications/local_budget_law_10-10.pdf) (October 2010 edition; the sections quoted match the copy in this project's database, except the storm reserve section, which was changed later)
