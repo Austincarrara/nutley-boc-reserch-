@@ -4,11 +4,12 @@
 Usage: python3 research/build_research.py [path/to/boc.sqlite3]
 
 Opens the database read-only. The main quotations, votes and totals used in FINDINGS.md,
-ORGANIZATIONS.md, CONNECTIONS.md and GIFT_LIMITS_AND_OVERSIGHT.md are listed below; the
-script exits with status 1 if any of them no longer matches. It does not rebuild seven
-hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
+ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md and
+DONORS_AND_CERTIFICATIONS.md are listed below; the script exits with status 1 if any of
+them no longer matches. It does not rebuild eight hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
-fema_ida_projects.csv (from FEMA) and oversight_rulings.csv. It does recheck the Township
+fema_ida_projects.csv (from FEMA), oversight_rulings.csv and transit_union_gifts.csv (from
+IRS filings). It does recheck the Township
 page and words given in the second and third. It cannot recheck outside websites.
 """
 import csv, datetime as dt, os, re, sqlite3, sys
@@ -460,7 +461,7 @@ check('roofer gift', q("select contribution_date,member_key,amount from campaign
 check('Murray paid', q("select count(*) from payments where upper(vendor) like '%MURRAY CONTR%' or upper(vendor) like '%MURRAY PAV%'")[0][0], 0)
 
 rows = []
-for f, p, t in q("select source_file,page_number,text from pages where text like '%Pay%Play Ordinance%' order by 1,2"):
+for f, p, t in q("select source_file,page_number,text from pages where text like '%Play%' and source_file like '20%' order by 1,2"):
     m = re.search(r"Township.{0,6}s? Local (?:Unit )?Pay.{0,3}to.{0,3}Play Ordinance( adopted by (?:a )?referendum)?", flat(t), re.I)
     if m and not f.startswith('2018-12-04'):
         d = f[:10]
@@ -468,18 +469,142 @@ for f, p, t in q("select source_file,page_number,text from pages where text like
 save('gift_ordinance_citations.csv', ['date', 'period', 'says_adopted_by_referendum', 'source', 'page'], rows)
 when = lambda k: sorted({r[0] for r in rows if r[1] == k})
 check('cited before adoption', (len(when('before adoption')), when('before adoption')[0], when('before adoption')[-1]), (6, '2015-05-19', '2018-01-16'))
-check('cited after repeal', (len(when('after repeal')), when('after repeal')[0], when('after repeal')[-1]), (17, '2024-05-21', '2026-11-05'))
+check('cited after repeal', (len(when('after repeal')), when('after repeal')[0], when('after repeal')[-1]), (18, '2024-05-21', '2026-11-05'))
 
 rows = q("""select contribution_date,member_key,contributor,amount,row_number from campaign_contributions where upper(contributor) like '%PBA%' or upper(contributor) like '%FMBA%'
- or upper(contributor) like '%IBEW%' or upper(contributor) like '%STEAMFITTERS%' or upper(contributor)='196 PAC' order by 1""")
+ or upper(contributor) like '%IBEW%' or upper(contributor) like '%STEAMFITTERS%' or upper(contributor)='196 PAC' or upper(contributor) like 'ATU %' order by 1""")
 save('union_gifts.csv', ['date', 'recipient', 'contributor_as_printed', 'amount', 'elec_row'], rows)
-check('union gifts', (sum(r[3] for r in rows), sum(r[3] for r in rows if r[1] == 'PETRACCO')), (9150.0, 5600.0))
+check('union gifts', (sum(r[3] for r in rows), sum(r[3] for r in rows if r[1] == 'PETRACCO')), (41950.0, 38400.0))
 for m, d, n in (('RES 163-15', '2015-05-19', 4), ('RES 201-23', '2023-09-05', 5), ('RES 229-23', '2023-10-03', 4), ('RES 116-22', '2022-04-19', None)):
     got = q("select count(*) from votes where measure_id=? and meeting_date=? and vote='AYE'", m, d)[0][0]
     if n: check(f'yes votes on {m}', got, n)
 with open(os.path.join(HERE, 'data', 'fema_ida_projects.csv'), newline='') as f:
     r = list(csv.DictReader(f))
     check('FEMA Ida table', (len(r), round(sum(float(x['project_amount']) for x in r), 2), round(sum(float(x['federal_share']) for x in r), 2)), (11, 2657224.27, 2404043.39))
+
+# ---------- DONORS_AND_CERTIFICATIONS.md ----------
+LABOR22, LABOR23 = '2022-12-06_resolution_BOC_Resolutions_-_12-6-22_567e8e.pdf', '2023-12-05_resolution_BOC_Resolutions_-_12-5-23_556523.pdf'
+LABOR24, FLOOR24 = '2024-10-15_resolution_BOC_Resolutions_-_10-15-24_35b8d1.pdf', '2024-10-15_minutes_BOC_Minutes_-_10-15-24_2fedb3.pdf'
+OTS23, OTS24 = '2023-11-21_resolution_BOC_Resolutions_-_11-21-23_12e8ba.pdf', '2024-12-03_resolution_BOC_Resolutions_-_12-3-24_190284.pdf'
+JAN25, DASSA, BF23 = '2025-01-07_resolution_BOC_Resolutions_-_1-7-25_33e1f6.pdf', '2024-11-07_resolution_BOC_Resolutions_-_11-7-24_307a8a.pdf', '2023-10-17_resolution_BOC_Resolutions_-_10-17-23_59ad4e.pdf'
+NONE = 'has not made any reportable contributions'
+for f, p, w in [
+    (LABOR22, 19, '350-22'), (LABOR22, 19, NONE), (LABOR23, 5, '304-23'), (LABOR23, 6, '305-23'), (LABOR23, 6, NONE),
+    (LABOR24, 25, '294-24'), (LABOR24, 25, NONE), (LABOR24, 25, 'proposal dated December 1, 2024'),
+    (FLOOR24, 40, 'has not made any reportable contributions to a political candidate'),
+    (OTS23, 12, '296-23'), (OTS23, 12, 'Seconded by: Commissioner Mauro G. Tucci'), (OTS24, 17, '361-24'),
+    (OTS24, 17, 'Seconded by: Commissioner Mauro G. Tucci'), (OTS24, 17, 'reportable disqualifying contributions'),
+    (JAN25, 2, 'not made any reportable disqualifying contributions'), (JAN25, 2, '$42,000.00'), (JAN25, 3, '$50,000.00'),
+    (DASSA, 11, '$38,000.00'), (DASSA, 11, 'has not made any reportable contributions'), (DASSA, 11, 'will prohibit Viridian Environmental Consultants from making'),
+    (BF23, 28, 'not exceed $15,000.00'), (BF23, 28, 'reportable disqualifying contributions'),
+    ('2022-11-14_resolution_BOC_Resolutions_-_11-14-22_e65b89.pdf', 12, 'undermining of Passaic Avenue, collapse of the public sidewalk'),
+    ('2022-11-14_minutes_BOC_Minutes_-_11-14-22_1d4760.pdf', 20, '$100,000'),
+    ('2018-11-20_resolution_Resolutions_3c29d3.pdf', 21, 'has notified the Purchasing Agent in writing of the emergency'),
+    ('2018-11-20_resolution_Resolutions_3c29d3.pdf', 10, 'on an emergent basis'),
+    ('2021-08-17_resolution_BOC_Resolutions_-_8-17-21_750bf6.pdf', 18, 'significant damage as the result of a storm'),
+    ('2021-08-17_minutes_BOC_Minutes_-_8-17-21_6c8278.pdf', 62, 'be reimbursed to the township'),
+    ('2022-05-03_minutes_BOC_Minutes_-_5-3-22_8af240.pdf', 15, 'Ciccolini Building demolition due to a partial roof collapse'),
+    ('2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf', 38, 'EMERGENCY DECLARATION'),
+    ('2024-04-02_resolution_BOC_Resolutions_-_4-2-24_63399e.pdf', 12, 'abruptly departed his position'),
+    ('2024-04-02_resolution_BOC_Resolutions_-_4-2-24_63399e.pdf', 12, 'constitute an emergency pursuant to N.J.S.A. 40A:11-6'),
+    ('2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf', 40, 'hourly rate of $150.00'),
+    (FLOOR24, 16, "while she wasn't here, the timeline is January 1"),
+    (JAN25, 10, '0716-32-008-009'), (JAN25, 10, 'reviewed the source of all funds')]:
+    quote(f, p, w)
+aud = q("select text from pages where source_file like '%2021_Audit_5d461b.pdf' and page_number=93")
+check('insurance money, 2021 audit', 'Insurance Reimbursements 204,528.62' in flat(aud[0][0]) if aud else None, True)
+for t in ('preceding one-year period', 'during the term of that contract', 'in excess of $17,500'):
+    check(f'19:44A-20.5: {t}', any(t in flat(x[0]) for x in q("select text from law_sections where citation like '%19:44A-20.5'")), True)
+check('19:44A-11.3 limit', any('$16,400 per election' in flat(x[0]) for x in q("select text from law_sections where citation like '%19:44A-11.3'")), True)
+
+GIFTS = {r[0]: r[1:] for r in q("select row_number,contribution_date,member_key,contributor,employer,amount from campaign_contributions")}
+CERT = [  # firm, ELEC rows, measure, contract date, term end, contract cap, source, page
+    ('Antonelli, Kantor and Rivera', (301,), 'RES 350-22', '2022-12-06', '2023-12-31', 75000, LABOR22, 19),
+    ('Antonelli, Kantor and Rivera', (301, 316), 'RES 305-23', '2023-12-05', '2024-12-31', 75000, LABOR23, 6),
+    ('Antonelli, Kantor and Rivera', (301, 316), 'RES 294-24', '2024-10-15', '2025-12-31', 75000, LABOR24, 25),
+    ('Iacullo, Martino & Reinitz', (966, 970), 'RES 323-23', '2023-12-19', '2024-12-31', 42000, '2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf', 9),
+    ("O'Toole Scrivo", (971, 972), 'RES 296-23', '2023-11-21', '2024-11-19', 25000, OTS23, 12),
+    ("O'Toole Scrivo", (971, 972), 'RES 361-24', '2024-12-03', '2025-11-19', 25000, OTS24, 17),
+    ("O'Toole Scrivo", (971, 972), 'RES 8-25', '2025-01-07', '2025-12-31', 42000, JAN25, 2),
+    ("O'Toole Scrivo", (971, 972), 'RES 9-25', '2025-01-07', '2025-12-31', 50000, JAN25, 3),
+    ('Dassa-Haines Architectural Group', (973, 1008), 'RES 323-24', '2024-11-07', '2025-11-06', 38000, DASSA, 11),
+    ('Bruno & Ferraro', (296,), 'RES 259-23', '2023-10-17', '2024-10-14', 15000, BF23, 28),
+    ('Bruno & Ferraro', (296,), 'RES 300-24', '2024-10-15', '2025-10-14', 15000, '2024-10-15_resolution_BOC_Resolutions_-_10-15-24_35b8d1.pdf', '')]
+rows = []
+for firm, ids, m, d, end, cap, f, p in CERT:
+    v = dict(q('select commissioner,vote from votes where measure_id=? and meeting_date=?', m, d))
+    for i in ids:
+        gd, mk, who, emp, amt = GIFTS[i]
+        gap = (dt.date.fromisoformat(d) - dt.date.fromisoformat(gd)).days
+        rel = 'during this contract' if d <= gd <= end else f'{gap} days before this contract'
+        rows.append((firm, gd, mk, who, amt, i, m, d, cap, rel, v.get(mk, 'no vote on file'), f, p))
+save('certifications_vs_gifts.csv', ['firm', 'gift_date', 'recipient', 'contributor_as_printed', 'gift', 'elec_row', 'contract', 'contract_date', 'contract_cap', 'gift_timing', 'recipient_vote', 'source', 'page'], rows)
+T = {(r[5], r[6]): (r[9], r[10]) for r in rows}
+check('labor firm gift timing', [T[k] for k in ((301, 'RES 350-22'), (316, 'RES 305-23'), (316, 'RES 294-24'))],
+      [('during this contract', 'AYE'), ('during this contract', 'AYE'), ('194 days before this contract', 'AYE')])
+check("O'Toole timing", [T[(971, m)] for m in ('RES 296-23', 'RES 361-24', 'RES 9-25')],
+      [('during this contract', 'AYE'), ('182 days before this contract', 'AYE'), ('217 days before this contract', 'AYE')])
+check('architect and litigation firm timing', (T[(973, 'RES 323-24')], T[(296, 'RES 259-23')][0], T[(296, 'RES 300-24')][0]),
+      (('231 days before this contract', 'no vote on file'), 'during this contract', '362 days before this contract'))
+check('firm gifts', {k: sum(GIFTS[i][4] for i in v) for k, v in {'labor': (301, 316), 'architect': (973, 1008), 'otoole': (971, 972), 'bruno': (296,)}.items()},
+      {'labor': 1300.0, 'architect': 500.0, 'otoole': 2000.0, 'bruno': 300.0})
+check('labor firm is the giver', q("select distinct contributor_type from campaign_contributions where row_number in (301,316)"), [('BUSINESS/CORP',)])
+check('change order vote', q("select vote from votes where measure_id='RES 304-23' and commissioner='PETRACCO'"), [('AYE',)])
+check('labor sponsor', {r[0] for r in q("select sponsor from agenda_items where measure_id in ('RES 350-22','RES 304-23','RES 305-23','RES 294-24')")}, {'PETRACCO'})
+check('labor firm paid', paid("upper(vendor) like '%ANTONELLI%'"), 276805.0)
+CERT_RX = re.compile(r'reportable.{0,40}contribution|disclosure (entity )?certification', re.I)  # on unwrapped text
+n = sum(1 for (t,) in q("select text from pages where source_file like '20__-__-__%resol%'") if CERT_RX.search(flat(t)))
+check('certification pages', n, 421)
+
+atu = q("select contribution_date,amount,row_number,member_key from campaign_contributions where contributor like 'ATU %' order by 1")
+check('transit union gifts', atu, [('2023-10-19', 1000.0, 319, 'PETRACCO'), ('2024-04-04', 15400.0, 320, 'PETRACCO'), ('2026-06-02', 16400.0, 321, 'PETRACCO')])
+check('Petracco listed total', q("select sum(amount) from campaign_contributions where member_key='PETRACCO'")[0][0], 166225.0)
+with open(os.path.join(HERE, 'data', 'transit_union_gifts.csv'), newline='') as f:
+    r = [x for x in csv.DictReader(f) if 'PETRACCO' in x['recipient_committee']]
+    check('IRS and ELEC agree', sum(float(x['amount']) for x in r), sum(x[1] for x in atu))
+
+rows = q("""select contribution_date,member_key,case when upper(contributor) like '%SHOP%RITE%' then contributor else contributor||' ('||employer||')' end,amount,row_number
+ from campaign_contributions where upper(contributor||' '||coalesce(employer,'')) like '%SHOP%RITE%' order by 1,5""")
+save('shoprite_gifts.csv', ['date', 'recipient', 'contributor_as_printed', 'amount', 'elec_row'], rows)
+by_m = {}
+for r in rows: by_m[r[1]] = by_m.get(r[1], 0) + r[3]
+check('ShopRite gifts', by_m, {'EVANS': 2000.0, 'PETRACCO': 6000.0, 'TUCCI': 5600.0, 'KELLY': 1000.0, 'SCARPELLI': 1000.0})
+check('ShopRite 2023-24', sum(r[3] for r in rows if '2023-02' < r[0] < '2024-05'), 10200.0)
+check('license votes', dict(q("select commissioner,vote from votes where measure_id='RES 6-25'")), dict.fromkeys(('KELLY', 'EVANS', 'TUCCI', 'PETRACCO', 'SCARPELLI'), 'AYE'))
+
+EMERG = [  # date, measure, contractor, reason, cap, payment filter or None if not traced
+    ('2016-06-08', 'RES 163-16', 'F. Basso', 'takes over the garbage contract', 'none stated', None),
+    ('2018-11-20', 'RES 268-18', 'Suburban/City Inspection', 'elevator checks after the last firm closed', 16100, "po_number='18-03865'"),
+    ('2018-11-20', 'RES 274-18', 'Gabriele Roofing & Siding', 'Public Safety roof', 45000, "po_number='18-03698'"),
+    ('2019-01-15', 'RES 28-19', 'Cummins', 'fire engine', 38959.37, "po_number='19-00197'"),
+    ('2020-04-07', 'RES 78-20', 'Millennium Strategies', 'COVID grant work at $180 an hour', 'none stated', "po_number='20-01382'"),
+    ('2021-08-17', 'RES 200-21', 'Caravella Demolition', '537 Franklin Avenue', 175000, "po_number='21-02323'"),
+    ('2022-11-14', 'RES 326-22', 'Joseph M. Sanzari', 'Third River bank', 100000, "upper(vendor) like '%SANZARI%' and meeting_date>='2022-11-14' and po_number!='25-00214'"),
+    ('2023-12-19', 'RES 346-23', 'Koch 33 Ford', 'vehicles', 156579, "po_number in ('23-04105','23-04107','23-04108','23-04109')"),
+    ('2024-04-02', 'RES 85-24', 'none named', 'temporary accounting help', 25000, None),
+    ('2024-04-16', 'RES 92-24', 'FF1 Apparatus', 'fire engine', 10581.25, "po_number='24-01221'"),
+    ('2025-04-15', 'RES 105-25', 'Montana Construction', 'sewer main', 60821.17, "po_number='25-01425'"),
+    ('2026-03-03', 'RES 58-26', 'Gabriele Roofing & Siding', 'garage and Town Hall roofs', 395000, "po_number='26-01296'")]
+rows = []
+for d, m, who, why, cap, w in EMERG:
+    s = q('select distinct sponsor from agenda_items where measure_id=? and meeting_date=?', m, d)
+    check(f'{m} on the agenda of {d}', len(s), 1)
+    rows.append((d, m, s[0][0] if s else '', who, why, cap, 'not traced' if w is None else paid(w)))
+save('emergency_contracts.csv', ['date', 'measure', 'introduced_by', 'contractor', 'reason', 'cap', 'paid'], rows)
+check('emergency payments', [r[6] for r in rows], ['not traced', 16000.0, 45000.0, 33116.79, 25920.0, 175000.0, 0, 156579.0, 'not traced', 10581.25, 60821.17, 393000.0])
+check('accounting emergency vote', dict(q("select commissioner,vote from votes where measure_id='RES 85-24'")), {'KELLY': 'ABSENT', 'EVANS': 'AYE', 'PETRACCO': 'AYE', 'TUCCI': 'AYE', 'SCARPELLI': 'AYE'})
+check('Phoenix paid', paid("po_number='24-00522'"), 46000.5)
+check('five finance orders', q("select count(*),sum(amount),count(distinct vendor) from payments where po_number in ('24-00528','24-00711','24-00985','24-01030','24-01270')")[0], (5, 15560.0, 1))
+check('finance chiefs', sorted({(n, t) for n, t in q("select name,title from audit_officials where audit_year in (2022,2024) and title like 'Chief Financial%'")}),
+      [('Heather McNamara', 'Chief Financial Officer (from 1/23/24 to 4/5/2024)'), ('John Ditinyak', 'Chief Financial Officer (from 3/1/22)'), ('John Ditinyak', 'Chief Financial Officer (to 1/2/24)'),
+       ('Rosemary Costa', 'Chief Financial Officer; Tax Collector (to 2/28/22)'), ('Stephanie Santana', 'Chief Financial Officer (from 4/5/2024)')])
+check('audit recommendations', [q("select count(*) from audit_recommendations where audit_year=? and text!='NONE'", y)[0][0] for y in range(2021, 2026)], [0, 0, 2, 2, 2])
+check('earlier gifts by the two lawyers', q("select member_key,contribution_date,amount from campaign_contributions where row_number in (1076,1084,1155,1228) order by 2,3"),
+      [('TUCCI', '2012-04-10', 250.0), ('TUCCI', '2016-05-12', 1000.0), ('TUCCI', '2020-03-16', 500.0), ('TUCCI', '2020-03-16', 1000.0)])
+check('no gifts from the earlier labor firm', q("select count(*) from campaign_contributions where upper(contributor||' '||coalesce(employer,'')) like '%SCARINCI%' or upper(contributor||' '||coalesce(employer,'')) like '%HOLLENBECK%'")[0][0], 0)
+check('emergency roofs', [r[2] for r in rows if 'Gabriele' in r[3]], ['TUCCI', 'TUCCI'])
+check('riverbank votes', dict(q("select commissioner,vote from votes where measure_id='RES 326-22'")), {'KELLY': 'AYE', 'TUCCI': 'AYE', 'SCARPELLI': 'AYE', 'EVANS': 'ABSENT', 'PETRACCO': 'ABSENT'})
+check('Sanzari payments', q("select meeting_date,po_number,amount from payments where upper(vendor) like '%SANZARI%' order by 1"), [('2021-11-30', '21-02820', 206131.0), ('2025-03-04', '25-00214', 560000.0)])
 
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))

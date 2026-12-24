@@ -1,5 +1,6 @@
 date,period,says_adopted_by_referendum,source,page
 2015-05-19,before adoption,yes,2015-05-19_minutes_Minutes_ce3ef1.pdf,65
+2016-02-02,before adoption,yes,2016-02-02_minutes_Minutes_3963e9.pdf,12
 2016-02-02,before adoption,yes,2016-02-02_minutes_Minutes_3963e9.pdf,53
 2016-02-02,before adoption,yes,2016-02-02_resolution_BOC_Resolutions_-_2-2-16_b20781.pdf,3
 2016-02-02,before adoption,yes,2016-02-02_resolution_Resolutions_d4e3d2.pdf,3
@@ -21,11 +22,15 @@ date,period,says_adopted_by_referendum,source,page
 2019-12-03,in force,yes,2019-12-03_resolution_Resolutions_ebfb39.pdf,15
 2019-12-17,in force,no,2019-12-17_resolution_Resolutions_9a82d3.pdf,3
 2020-08-18,in force,no,2020-08-18_minutes_Minutes_a2e698.pdf,27
+2020-08-18,in force,no,2020-08-18_minutes_Minutes_a2e698.pdf,30
 2020-08-18,in force,no,2020-08-18_resolution_Resolutions_51496a.pdf,8
 2020-08-18,in force,no,2020-08-18_resolution_Resolutions_51496a.pdf,10
 2020-11-17,in force,no,2020-11-17_resolution_Resolutions_9f1d61.pdf,18
 2020-12-15,in force,no,2020-12-15_minutes_Minutes_9c6388.pdf,23
+2020-12-15,in force,no,2020-12-15_minutes_Minutes_9c6388.pdf,50
 2020-12-15,in force,yes,2020-12-15_resolution_Resolutions_19098c.pdf,3
+2020-12-15,in force,yes,2020-12-15_resolution_Resolutions_19098c.pdf,29
+2020-12-15,in force,yes,2020-12-15_resolution_Resolutions_19098c.pdf,31
 2021-03-02,in force,no,2021-03-02_minutes_BOC_Minutes_-_3-2-21_f6bb55.pdf,33
 2021-03-02,in force,no,2021-03-02_resolution_BOC_Resolutions_-_3-2-21_91a626.pdf,15
 2021-04-06,in force,yes,2021-04-06_resolution_BOC_Resolutions_-_4-6-21_329f5a.pdf,6
@@ -41,6 +46,7 @@ date,period,says_adopted_by_referendum,source,page
 2021-12-07,in force,no,2021-12-07_minutes_BOC_Minutes_-_12-7-21_65aa32.pdf,35
 2021-12-07,in force,yes,2021-12-07_resolution_BOC_Resolutions_-_12-7-21_a75a52.pdf,8
 2021-12-07,in force,no,2021-12-07_resolution_BOC_Resolutions_-_12-7-21_a75a52.pdf,18
+2021-12-21,in force,yes,2021-12-21_resolution_BOC_Resolutions_-_12-21-21_423abe.pdf,12
 2022-03-15,in force,yes,2022-03-15_resolution_BOC_Resolutions_-_3-15-22_0bc0d2.pdf,24
 2022-06-07,in force,yes,2022-06-07_resolution_BOC_Resolutions_-_6-7-22_190041.pdf,8
 2022-07-05,in force,no,2022-07-05_minutes_BOC_Minutes_-_7-5-22_8866c3.pdf,28
@@ -52,8 +58,10 @@ date,period,says_adopted_by_referendum,source,page
 2023-05-16,in force,no,2023-05-16_resolution_BOC_Resolutions_-_5-16-23_c4eac9.pdf,12
 2023-07-18,in force,yes,2023-07-18_minutes_BOC_Minutes_-_7-18-23_182c21.pdf,17
 2023-07-18,in force,yes,2023-07-18_resolution_BOC_Resolutions_-_7-18-23_d76060.pdf,2
+2023-08-15,in force,no,2023-08-15_minutes_BOC_Minutes_-_8-15-23_7facaf.pdf,23
 2023-08-15,in force,no,2023-08-15_resolution_BOC_Resolutions_-_8-15-23_65a22c.pdf,2
 2023-10-03,in force,yes,2023-10-03_resolution_BOC_Resolutions_-_10-3-23_7a4384.pdf,14
+2023-10-17,in force,no,2023-10-17_minutes_BOC_Minutes_-_10-17-23_deef14.pdf,55
 2023-10-17,in force,no,2023-10-17_resolution_BOC_Resolutions_-_10-17-23_59ad4e.pdf,28
 2023-11-09,in force,no,2023-11-09_minutes_BOC_Minutes_-_11-9-23_a9ba1a.pdf,46
 2023-11-09,in force,no,2023-11-09_minutes_BOC_Minutes_-_11-9-23_a9ba1a.pdf,50
@@ -83,6 +91,8 @@ date,period,says_adopted_by_referendum,source,page
 2025-09-16,after repeal,no,2025-09-16_minutes_BOC_Minutes_-_9-16-25_c9bd55.pdf,41
 2025-09-16,after repeal,no,2025-09-16_resolution_BOC_Resolutions_-_9-16-25_54d426.pdf,4
 2025-09-16,after repeal,no,2025-09-16_resolution_BOC_Resolutions_-_9-16-25_54d426.pdf,16
+2025-09-16,after repeal,no,2025-09-16_resolution_BOC_Resolutions_-_9-16-25_54d426.pdf,19
+2025-10-21,after repeal,no,2025-10-21_minutes_BOC_Minutes_-_10-21-25_da84a1.pdf,37
 2025-10-21,after repeal,no,2025-10-21_resolution_BOC_Resolutions_-_10-21-25_8669e7.pdf,14
 2025-11-05,after repeal,yes,2025-11-05_resolution_BOC_Resolutions_-_11-5-25_6cee55.pdf,17
 2025-11-17,after repeal,no,2025-11-17_minutes_BOC_Minutes_-_11-17-25_4414dc.pdf,26
@@ -92,6 +102,8 @@ date,period,says_adopted_by_referendum,source,page
 2025-12-16,after repeal,no,2025-12-16_resolution_BOC_Resolutions_-_12-16-25_81f7ef.pdf,14
 2026-03-17,after repeal,no,2026-03-17_minutes_BOC_Minutes_-_3-17-26_80b5b0.pdf,16
 2026-03-17,after repeal,no,2026-03-17_resolution_BOC_Resolutions_-_3-17-26_00b4b2.pdf,20
+2026-07-21,after repeal,yes,2026-07-21_resolution_BOC_Resolutions_-_7-21-26_8bf58b.pdf,1
+2026-10-20,after repeal,no,2026-10-20_minutes_BOC_Minutes_-_10-20-26_8d07c1.pdf,35
 2026-10-20,after repeal,no,2026-10-20_resolution_BOC_Resolutions_-_10-20-26_34950c.pdf,17
 2026-11-05,after repeal,yes,2026-11-05_resolution_BOC_Resolutions_-_11-5-26_37c895.pdf,5
 2026-11-05,after repeal,no,2026-11-05_resolution_BOC_Resolutions_-_11-5-26_37c895.pdf,10

@@ -1,6 +1,6 @@
 # Nutley Board of Commissioners: new findings
 
-Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md). Family, job and business links found outside the Township record are in [CONNECTIONS.md](CONNECTIONS.md). Gift limits, emergency work and outside rulings are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md).
+Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md). Family, job and business links found outside the Township record are in [CONNECTIONS.md](CONNECTIONS.md). Gift limits, emergency work and outside rulings are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md). Large donors, gift certifications and a list of emergency contracts are in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md).
 
 ## Short version
 
@@ -13,7 +13,7 @@ Researched December 24, 2026, from the database restored from `seed/`. "Not foun
 | 5 | A Roche "government relations" contract held by a local publisher since 2021, never bid | $379,250 paid | Strong question | Monthly work product |
 | 6 | Tucci abstained on one Inglesino item and voted yes on two others the same night | $285,477 across the three | On the record | A stated reason for the abstention |
 | 7 | Towing contracts extended four times in 2026, each time after they had lapsed | no price stated | On the record | The new bid papers and the reason for the delay |
-| 8 | Police and fire vehicles bought as an "emergency" 27 months after the storm cited | $156,579 | On the record | The date and wording of the emergency notice |
+| 8 | Police and fire vehicles bought as an "emergency" 27 months after the storm cited. The signed notice gives August 31, 2021 as the date of the emergency | $156,579 | On the record; the notice is on file | Whether the State or a co-op contract covered the same vehicles |
 | 9 | Large orders to vendors never named in public | $2,302,455 | Weak alone | State or co-op contract number for each |
 | 10 | Overtime up 71% from 2019 to 2025; regular pay up 20% | $1,649,617 in 2025 | On the record | Overtime by department and reason |
 
@@ -55,6 +55,19 @@ Details and sources for these are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_
 | P | The Township said in 2010 that the rescue squad had no audits and needed none | $131,527 later lost | On the record |
 | Q | Insurance and federal money covered much of the Storm Ida work, and auditors reported no findings on the federal part. This weakens finding 2 | $4,898,482 | On the record |
 
+### Added in the fifth review
+
+Details and sources for these are in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md). R is now the strongest lead in all five reviews.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| R | The Township's labor law firm gave Petracco $1,000 during a no-bid contract. Its next contract, 194 days later, says it gave nothing reportable in the past year. Petracco introduced both contracts | $1,300 in gifts; $75,000 contract | Strongest lead |
+| S | Three more firms gave to a commissioner and were later described as having made no reportable gifts | $2,800 in gifts | Strong for one, weaker for two |
+| T | A national transit union gave Petracco the State maximum twice, for no reason I could find | $32,800 | On the record; the reason is unknown |
+| U | A 2022 riverbank "emergency" shows no payment to the contractor | $100,000 cap | Strong question |
+| V | ShopRite gave to all five commissioners, who later approved its liquor license transfer | $15,600 in gifts | Weak alone |
+| W | An April 2024 "emergency" for accounting help came three months after the finance chief left, and names no one to be paid | $25,000 cap | On the record |
+
 ## 1. Gifts during a no-bid contract
 
 - **Contract.** RES 323-23 (December 19, 2023) hired Iacullo, Martino & Reinitz for tax appeals as "a non-fair and open contract", up to $42,000, "from January 1, 2024 through December 31, 2024". It says "the contract will prohibit them from making any reportable contributions through the term of the contract" (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.9). All five members voted yes, Tucci included.
@@ -62,6 +75,8 @@ Details and sources for these are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_
 - **Law.** N.J.S.A. 19:44A-20.5 says a firm with this kind of contract "shall not make such a contribution … during the term of that contract", and "No such committee shall accept such a contribution".
 - **Against.** The law counts a person's gift as the firm's only if that person has an interest of more than 10% in it. Both share a surname with the firm, but no record on file states who owned it. A gift can also be refunded within 60 days; the file shows no refund. The $200 gift may be at, not over, the reporting limit. Only ELEC can decide a violation.
 - **Also.** Tucci abstained on this firm's first award (RES 112-22, April 5, 2022), then voted yes on RES 323-23 and on paying the balance (RES 148-25). The repo's table of 32 gifts "to check" doesn't include these.
+
+Four more firms show a similar pattern, one of them more clearly than this. See [R and S](DONORS_AND_CERTIFICATIONS.md#r-the-labor-law-firm).
 
 ## 2. Storm Ida work
 
@@ -142,7 +157,9 @@ The Board defines a confirming order as "a purchase made without the issuance of
 
 RES 346-23 bought four vehicles from Koch 33 Ford for $156,579 without bids. It cited police and fire vehicles "destroyed during the Ida Storm on August 31, 2021" and supply shortages (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.36). Petracco told the Board, "If you wait 'til tomorrow, they'll be gone", and also, "I believe they're still part of the state bid that we used" (`2023-12-19_minutes_BOC_Minutes_-_12-19-23_d7ca81.pdf` pp.44–45). If a State contract covered them, no emergency was needed.
 
-**Against.** The resolution says the Public Safety Director notified the Purchasing Agent in writing, as the law requires. All five members voted yes.
+**The notice.** It is on file at p.38 of the same document. Petracco signed it on December 15, 2023, and gave the "Date of emergency" as August 31, 2021. The Purchasing Agent approved up to $170,000. My first report missed this page and listed the notice as a record to request.
+
+**Against.** Petracco did notify the Purchasing Agent in writing, as the law requires, and the notice is open about the date. All five members voted yes.
 
 ## 9. Large orders to vendors never named
 
@@ -169,7 +186,7 @@ These are covered elsewhere, so I didn't repeat them: 777 Bloomfield Avenue (`re
 
 ## Records to request
 
-Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), and six in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md#records-to-request).
+Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), six in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md#records-to-request), and six in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md#records-to-request).
 
 1. Iacullo, Martino & Reinitz: the certification for RES 323-23, the signed contract and the ownership disclosure.
 2. Storm Ida: written emergency notices, contracts, quotes and vouchers for the ten orders in `data/storm_ida_orders.csv`.

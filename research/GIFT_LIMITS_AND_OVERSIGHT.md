@@ -94,7 +94,7 @@ These results cover only this ordinance. The later Iacullo and Martino gifts in 
 Many no-bid contracts say the vendor's gifts would not violate State law "or the Township's Local Unit Pay to Play Ordinance adopted by referendum".
 
 - **Before it existed.** That wording appears in the records of at least six meetings from May 19, 2015 to January 16, 2018. ORD 3403 was adopted in December 2018, by the Board and not by referendum. The Township's own State checklists for 2011, 2012 and 2013 answered "No" when asked if it had one (for example, `2011-09-06_minutes_Minutes_11e957.pdf` p.149).
-- **After it was repealed.** Contracts at 17 or more meetings from May 21, 2024 to November 5, 2026 still cite a Township gift-limit ordinance.
+- **After it was repealed.** Records of 18 or more meetings from May 21, 2024 to November 5, 2026 still cite a Township gift-limit ordinance.
 - **Why it matters.** It looks like a form copied from another town. If the forms aren't read closely, the certifications behind findings 1 and K deserve a check too. Dates and pages are in `data/gift_ordinance_citations.csv`.
 
 ## P. The rescue squad: an early warning, and a bill cut by a third
@@ -116,7 +116,9 @@ This adds to finding 2 in [FINDINGS.md](FINDINGS.md#2-storm-ida-work), and partl
 
 ## Union gifts and labor contracts
 
-Petracco runs Public Safety, which includes police, fire and dispatch. Labor groups gave Petracco $5,600 since 2013, of $9,150 to all members (`data/union_gifts.csv`).
+Petracco runs Public Safety, which includes police, fire and dispatch. Labor groups gave Petracco $38,400 since 2013, of $41,950 to all members (`data/union_gifts.csv`). Of that, $32,800 came from one national transit union, covered in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md#t-the-transit-unions-32800). That union has no Township contract I found.
+
+*Corrected December 24, 2026. An earlier version said $5,600 of $9,150. It missed the transit union because ELEC lists it as a trade association.*
 
 | Contract vote | Gift to Petracco | Gap |
 |---|---|---:|
