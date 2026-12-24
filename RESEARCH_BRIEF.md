@@ -24,15 +24,9 @@ Who benefits from the Board's decisions, who put them in a position to benefit, 
 5. Who appointed the people deciding, and how those people voted on it.
 6. Which other names on file share its owners, address or lawyer (`reports/ownership_links.md`, `reports/name_overlaps.csv`).
 
-## Asking better questions
+## Scope
 
-| Instead of | Ask |
-|---|---|
-| "They're all shady. Why?" | "Which members voted on firms they had a stated tie to, and which votes?" |
-| "Research everyone" | "Take [name] through the six steps in the brief" |
-| "Who benefitted?" | "Rank firms by what they were paid, with owner, votes and gifts" |
-| "Is there an inner circle?" | "What do the records show for and against one, and what would settle it?" |
-| "Review further" | "Work the next open item in the brief and tell me what changed" |
+Everyone and everything in the public record: commissioners, appointees, staff, vendors, lawyers, donors, applicants and their firms, on any board and in any year. A broad request such as "research everyone" is a valid request; work it with the rules above.
 
 ## Open items
 

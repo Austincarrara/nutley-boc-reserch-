@@ -1,0 +1,164 @@
+# Nutley Board of Commissioners: new findings
+
+Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md).
+
+## Short version
+
+| # | Finding | Amount | How strong | What would settle it |
+|---|---|---:|---|---|
+| 1 | Two lawyers gave to Tucci's campaign while their firm held a no-bid Township contract | $2,000 in gifts; contract up to $42,000 | Strong lead | The firm's signed certification and its ownership |
+| 2 | Five orders placed just after Storm Ida, with no public award found for any of them | $2,155,113 | Strong gap | The emergency notices, contracts and vouchers |
+| 3 | Four purchases approved after they were made or ordered | $304,376 | On the record | Original invoices and dates; the auditor's work papers |
+| 4 | Legal contracts set at about $95,000 a year, then raised by 59% to 171% | $1,221,161 in increases for one firm | On the record | Invoices and the dates they arrived |
+| 5 | A Roche "government relations" contract held by a local publisher since 2021, never bid | $379,250 paid | Strong question | Monthly work product |
+| 6 | Tucci abstained on one Inglesino item and voted yes on two others the same night | $285,477 across the three | On the record | A stated reason for the abstention |
+| 7 | Towing contracts extended four times in 2026, each time after they had lapsed | no price stated | On the record | The new bid papers and the reason for the delay |
+| 8 | Police and fire vehicles bought as an "emergency" 27 months after the storm cited | $156,579 | On the record | The date and wording of the emergency notice |
+| 9 | Large orders to vendors never named in public | $2,302,455 | Weak alone | State or co-op contract number for each |
+| 10 | Overtime up 71% from 2019 to 2025; regular pay up 20% | $1,649,617 in 2025 | On the record | Overtime by department and reason |
+
+### Added in the second review
+
+Details and sources for these are in [ORGANIZATIONS.md](ORGANIZATIONS.md). I'd put A and B alongside findings 1 to 3 above.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| A | The rescue squad told the IRS a former officer had misappropriated money. No Board record found mentions it, though the Township took over the squad | $131,527 | On the record |
+| B | Auditors say three years running that a senior housing tax agreement "was not available" | $199,842 less tax in 2025 | On the record |
+| C | Published tax-deal billings repeat to the cent and don't match collections | up to $234,937 apart | On the record |
+| D | A youth football booster club was paid 123 times with no agreement found; the IRS lists its exemption as revoked in 2014 | $259,075 | Strong question |
+| E | A commissioner's civic association was run by people whose names match that commissioner's staff | small | Strong on names |
+| F | The Township Attorney's firm did free work for a foundation Tucci started; Tucci then voted on that attorney's contracts | $15,000 a year | On the record |
+
+## 1. Gifts during a no-bid contract
+
+- **Contract.** RES 323-23 (December 19, 2023) hired Iacullo, Martino & Reinitz for tax appeals as "a non-fair and open contract", up to $42,000, "from January 1, 2024 through December 31, 2024". It says "the contract will prohibit them from making any reportable contributions through the term of the contract" (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.9). All five members voted yes, Tucci included.
+- **Gifts.** On June 5, 2024, Anthony Iacullo and Steven Martino each gave $1,000 to Tucci's committee. The state election file (ELEC) lists the firm as their employer (`outside_All_Nutley_BoC_ELEC_Contributions.xlsx` rows 966 and 970). The firm itself gave Petracco $200 on April 4, 2024. Steven Martino is the lawyer the contract names.
+- **Law.** N.J.S.A. 19:44A-20.5 says a firm with this kind of contract "shall not make such a contribution … during the term of that contract", and "No such committee shall accept such a contribution".
+- **Against.** The law counts a person's gift as the firm's only if that person has an interest of more than 10% in it. Both share a surname with the firm, but no record on file states who owned it. A gift can also be refunded within 60 days; the file shows no refund. The $200 gift may be at, not over, the reporting limit. Only ELEC can decide a violation.
+- **Also.** Tucci abstained on this firm's first award (RES 112-22, April 5, 2022), then voted yes on RES 323-23 and on paying the balance (RES 148-25). The repo's table of 32 gifts "to check" doesn't include these.
+
+## 2. Storm Ida work
+
+- On September 7, 2021, RES 222-21 declared an emergency and set aside public bidding. It names no contractor and no amount (`2021-09-07_resolution_BOC_Resolutions_-_9-7-21_8f768e.pdf` p.17).
+- These Parks orders have nearly consecutive numbers:
+
+| Order | Firm | Paid |
+|---|---|---:|
+| 21-02818 | Advanced Mechanical | $1,188,205.00 |
+| 21-02820 | Joseph M. Sanzari | $206,131.00 |
+| 21-02823 | A. Gingerelli Construction | $125,486.00 |
+| 21-02824 | A. Gingerelli Construction | $290,250.00 |
+| 21-02825 | Cifelli & Son | $345,041.00 |
+
+- No agenda, resolution or minutes page from September 2021 through 2022 names Gingerelli's firm. The others are named only for different contracts, with one exception: RES 204-22 (July 19, 2022) is a $61,110 change order to an Advanced Mechanical contract "due to Hurricane Ida". I found no award of that contract.
+- Five more orders from the same months may be storm work ($429,475.69; `data/storm_ida_orders.csv`). One went to First Call Environmental, which was named aloud on October 5, 2021, with no price.
+- **Against.** Emergency work can lawfully skip bidding (N.J.S.A. 40A:11-6). The bill lists don't say what each order was for; the tie to the storm rests on the order numbers, dates and RES 204-22. The Board did publish the storm bond ordinances ($5.7 million and $1.05 million).
+- **Contrast.** For other emergencies the Board named the firm and a cap: Caravella Demolition ($175,000, RES 200-21) and Sanzari ($100,000, RES 326-22).
+- **`[LEAD-UNVERIFIED]`** A David Scheidel sat on the Zoning Board during this work, and Advanced Mechanical's website names a Dave Scheidel as president. This is a name match only, and the Zoning Board doesn't award contracts.
+
+## 3. Purchases approved after the fact
+
+The Board defines a confirming order as "a purchase made without the issuance of a valid purchase order and/or encumbrance of funds" (RES 263-25).
+
+| Resolution | Date | Firm | Amount |
+|---|---|---|---:|
+| RES 263-25 | 2025-10-07 | JB General Contracting; Aerial Rise | $35,276.80 |
+| RES 96-26 | 2026-04-21 | Motorola ("retroactive approval") | $98,000.00 |
+| RES 99-26 | 2026-04-21 | Badger Meter | $83,040.00 |
+| RES 329-26 | 2026-11-05 | Badger Meter | $88,059.20 |
+
+- The 2025 audit says "there were two instances where public contracts law was not properly followed" (p.163). It doesn't name them. Another page of the same audit says of violations, "None were noted" (p.161).
+- **Against.** The three 2026 orders cite the exemption for proprietary goods. For Badger, the resolutions say the order "is being sought", so the goods may not have arrived yet.
+- **Why it matters.** The second Badger order came six months after the first, for the same product, after the audit had recommended "adherence to public contracts law".
+
+## 4. Legal contracts that grew
+
+- Inglesino's firm received 25 change orders worth $1,221,161.04, and 23 of them took a contract more than 20% over its first price. Township payments to the firm since 2016 total $2,888,198.27, with a high of $525,877.13 in 2025.
+- Five contracts that began at $95,000:
+
+| Award | Term | Ended at | Over |
+|---|---|---:|---:|
+| RES 4-18 | 2018 | $150,840 | 59% |
+| RES 270-20 | 2021 | $257,000 | 171% |
+| RES 351-21 | 2022 | $195,000 | 105% |
+| RES 281-23 | 2024 | $255,000 | 168% |
+| RES 376-24 | 2025 | $227,852 | 140% |
+
+- The 2026 contract was again set at $95,000 (RES 361-25), on the night the 2025 one was raised by $125,476.95.
+- O'Toole Scrivo's 2025 contract went from $50,000 to $148,516 through four change orders.
+- Four orders for 2025 work were adopted in 2026: RES 5-26, 52-26, 53-26 and 140-26. The last is "to pay for the legal services provided in 2025".
+- Across all firms, 114 of 224 change orders with a known price went more than 20% over. Two of those are the same order listed twice.
+- **Against.** Legal work is hard to predict and may lawfully be awarded without bids. I found no rule in the database that caps these increases.
+
+## 5. Government relations for the Roche site
+
+- In 2020 the Township hired Mercury, a lobbying firm, at $6,500 a month (RES 49-20) and paid $65,000 in one payment on January 19, 2021.
+- Since November 2021, Thomas Greco Publishing of Nutley has held the work under seven awards. The fee rose from $5,000 to $7,250 a month.
+- Every resolution I read describes a consultant for "government relations and support primarily related to the ongoing redevelopments of the Hoffmann-LaRoche site". Since 2024 the agenda has called it "Local Public Relations and Proactive Media Support".
+- In October 2022 the agenda printed $5,000; the resolution says $6,000 a month.
+- The awards cite the professional-services exemption. State law describes that as work by a person "authorized by law to practice a recognized profession" that is regulated by law. The resolutions don't say how publishing or public relations fits that.
+- **Gifts.** Greco or the firm gave $2,750 to Tucci, Scarpelli and Petracco from 2012 to March 2020. All of it came more than a year before the first award, so the one-year ban doesn't reach it.
+
+## 6. Abstentions that don't line up
+
+- **Inglesino, December 16, 2025.** Evans told Tucci, "You have to abstain to that" on a $65,000 change order (RES 378-25). Tucci answered, "Oh, I'm sorry. I abstain on the issue" (`2025-12-16_minutes_BOC_Minutes_-_12-16-25_61206f.pdf` pp.32–33). That night Tucci voted yes on two other Inglesino items: $125,476.95 (RES 377-25) and $95,000 (RES 361-25). Tucci had also voted for the original contract and its first increase. No reason was given.
+- **Diamond Spring.** Tucci abstained on the tax agreement (ORD 3562, September 2024) but voted yes on assigning it to a new owner (ORD 3576, January 2025).
+- **Foley equipment.** Kelly abstained on one purchase (RES 172-24) and voted yes on the next (RES 94-25).
+- **Against.** An abstention with no reason doesn't prove a conflict.
+
+## 7. Approved after the start date
+
+- Towing contracts with Nicolette Auto Body and Twin Towing "expired on January 31, 2026". Each 2026 extension came after the last one ended: by 2, 18, 3 and 35 days.
+- The Township Attorney was reappointed on July 7, 2026, for a term that began May 20 (RES 170-26).
+- `data/approved_after_start.csv` lists 21 late approvals. The longest is Ricci Planning: approved March 7, 2023, for a term that began April 1, 2022.
+
+## 8. The December 2023 vehicle "emergency"
+
+RES 346-23 bought four vehicles from Koch 33 Ford for $156,579 without bids. It cited police and fire vehicles "destroyed during the Ida Storm on August 31, 2021" and supply shortages (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.36). Petracco told the Board, "If you wait 'til tomorrow, they'll be gone", and also, "I believe they're still part of the state bid that we used" (`2023-12-19_minutes_BOC_Minutes_-_12-19-23_d7ca81.pdf` pp.44–45). If a State contract covered them, no emergency was needed.
+
+**Against.** The resolution says the Public Safety Director notified the Purchasing Agent in writing, as the law requires. All five members voted yes.
+
+## 9. Large orders to vendors never named
+
+- 24 orders above the bid limit, worth $2,302,455.37, went to vendors I found on no agenda, resolution or minutes page within about two years (`data/large_orders_vendor_not_named.csv`).
+- Seven of them ($727,911.82) are Public Safety orders from the end of 2024, led by Mobile Techtronics at $234,302.00 and $170,622.49.
+- **Likely innocent reason.** Each year the Board lets the Purchasing Agent buy from "any approved New Jersey State Contract Vendor" without naming one. That makes the purchases possible, but the public can't see them.
+- **Pairs to check.** Two Nielsen Ford orders of $46,482.50 were paid on the same day, and there are two Frank's Truck Center orders of $48,479.86. Each is under the $53,000 limit alone and over it as a pair.
+
+## 10. Payroll
+
+Overtime rose from $966,040 (2019) to $1,649,617 (2025), and from 4.9% to 7.0% of regular pay. The 2025 figure is missing one bill list, so it may be low.
+
+## 11. Smaller items
+
+- **Possible wrong payee.** Order 25-00278 is Inglesino's, but $7,396.00 of it is printed to Gaccione Pomaco (`2025-04-01_bill_list_BOC_Bill_List_-_4-1-25_dac12c.pdf` p.1). The voucher would show whether it is a typing error.
+- **Gifts from Township staff.** 85 gifts worth $19,395 list the Township or one of its departments as employer: Tucci $7,850, Scarpelli $5,350, Petracco $4,555, Evans $1,390, Kelly $250. Some came in groups on one day, such as nine to Petracco on April 4, 2024. Staff may lawfully give. Names are in `data/gifts_from_township_employees.csv`.
+- **Appointees who gave.** Alan Genitempo gave Petracco $300 on February 23, 2012, while appointed Municipal Prosecutor. Genitempo was later Township Attorney and then municipal judge. A Daniel Tolve gave Tucci $500 in 2019, and a person of that name has served on the Zoning Board; that is a name match.
+- **Almost no dissent.** Since February 20, 2019, the record shows 16,468 yes votes, 49 abstentions and one no: Kelly's, on an artificial intelligence resolution (RES 254-26).
+- **One bidder.** Turnout Uniforms was the only bidder for police uniforms in 2018, February 2021 and February 2023. It has held the work since at least 2010.
+
+## Already in the repo
+
+These are covered elsewhere, so I didn't repeat them: 777 Bloomfield Avenue and Tucci's brother (`reports/connection_explorer_review.md`), the school board overlaps (`reports/cross_board_audit/`), and donor and ownership links (`reports/ownership_links.md`).
+
+## Records to request
+
+Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request).
+
+1. Iacullo, Martino & Reinitz: the certification for RES 323-23, the signed contract and the ownership disclosure.
+2. Storm Ida: written emergency notices, contracts, quotes and vouchers for the ten orders in `data/storm_ida_orders.csv`.
+3. Confirming orders: invoices, delivery dates and the first request for each. Also ask which two purchases the 2025 audit meant.
+4. Inglesino and O'Toole Scrivo: 2024 and 2025 invoices with the dates received.
+5. Thomas Greco Publishing: monthly reports and work product since November 2021.
+6. The State or co-op contract number for each of the 24 large orders.
+7. The voucher behind the $7,396.00 payment.
+8. Overtime by department and reason, 2019 to 2025.
+
+## Limits
+
+- Some posted scans are poor, and vendor names vary. A name I missed could close a gap in section 2 or 9.
+- No minutes are on file for 15 meetings in 2025 and 2026 that had bill lists: March 18, August 19 and September 2, 2025; and March 3, April 7, April 21, May 5, May 19, June 4, July 21, August 4, August 18, September 1, November 5 and December 1, 2026. What members said that night is unknown.
+- ELEC data comes from the export on file and may be incomplete.
+- Two web searches found no news of a lawsuit or investigation involving the Board. That is not a full news search.
+- The bid limit used for orders before July 2020 ($40,000) isn't confirmed in the record.
