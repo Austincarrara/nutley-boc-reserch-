@@ -360,3 +360,21 @@ def test_a_draft_that_leaves_out_the_missed_measures_is_retried_and_told_which(m
     assert "does not name RES 167-25 (2025-07-01)" in prompts[1] and "RES 168-25 (2025-07-01)" in prompts[1]
     assert "[[p.126]]" in prompts[0] and "Resolution 167-25." in prompts[0]   # the page the measure is moved on
     assert lessons and "name every one of them" in lessons[0]
+
+
+@pytest.mark.skipif(not DB.exists(), reason="needs the knowledge base")
+def test_an_answer_from_one_record_says_when_the_other_disagrees() -> None:
+    """Dec 23, 2026: the model answered AYE for Scarpelli on RES 141-22 from the signed form; the minutes print 'I'll abstain'."""
+    sql = ("SELECT meeting_date, measure_id, commissioner, vote FROM votes WHERE meeting_date = '2022-05-17' "
+           "AND measure_id = 'RES 141-22' AND commissioner = '{}'")
+    note = boc_agent.conflict_note([Claim(statement="x", sql_evidence=sql.format("SCARPELLI"))])
+    assert "the minutes have ABSTAIN; the signed form has AYE" in note and "p.6" in note
+    assert boc_agent.conflict_note([Claim(statement="x", sql_evidence=sql.format("KELLY"))]) == ""
+
+
+@pytest.mark.skipif(not DB.exists(), reason="needs the knowledge base")
+def test_every_ordinance_introduced_that_day_must_be_named() -> None:
+    from boc_models import DraftAnswer
+    rows = boc_agent.run_sql(boc_agent.meeting_sql("What ordinances were introduced at the November 5, 2026 meeting?"))
+    draft = DraftAnswer(answer="Ordinance No. 3627 and Ordinance No. 3628.", claims=[])
+    assert boc_agent.uncovered(draft, rows) == ["3629 (2026-11-05)"]

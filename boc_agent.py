@@ -596,6 +596,9 @@ def meeting_sql(q: str) -> list[tuple[str, tuple]]:
         return []
     out: list[tuple[str, tuple]] = []
     for d in days[:2]:
+        if re.search(r"(?i)\bintroduc\w+", q) and re.search(r"(?i)\bordinances\b", q):   # every one of these must be in the answer
+            out.append((must_name("SELECT ord_no, introduced_on AS meeting_date, substr(title,1,200) AS title, source_file, page_number "
+                                  "FROM ordinance_headers WHERE file_kind = 'intro' AND introduced_on = ? ORDER BY ord_no", "ord_no"), (d,)))
         out.append(("SELECT meeting_date, measure_id, item_type, sponsor, description, source_file, page_number "
                     "FROM agenda_items WHERE meeting_date = ? ORDER BY item_type, measure_id", (d,)))
         out.append(("SELECT ord_no, file_kind, introduced_on, public_hearing, adopted_on, substr(title,1,200) AS title, "
@@ -1713,6 +1716,32 @@ def provenance_note(claims: list[Claim]) -> str:
     return "Provenance: " + "; ".join(labels) + ". Every other claim rests on an official Township record."
 
 
+def conflict_note(claims: list[Claim]) -> str:
+    """The places where the minutes and the signed form (or the Clerk's notice) disagree on a vote the answer reports, looked up from
+    the claims' own query rows. A model once answered 'AYE' for Scarpelli on RES 141-22 from the signed form alone, though the minutes
+    print 'I'll abstain'."""
+    keys: list[tuple[str, str, str]] = []
+    for cl in claims:
+        try:
+            rows = run_readonly_select(cl.sql_evidence) if cl.sql_evidence else []
+        except Exception:
+            continue                        # verify_claims reports a query that fails
+        for r in rows:
+            key = tuple(str(r.get(k) or "") for k in ("meeting_date", "measure_id", "commissioner"))
+            if all(key) and r.get("vote") and key not in keys:
+                keys.append(key)
+    if not 0 < len(keys) <= 40:             # a tally over many votes is no place for a list of single disagreements
+        return ""
+    lines = []
+    for key in keys:
+        for r in run_readonly_select("SELECT raw_text, source_file, page_number FROM vote_exceptions WHERE reason = 'source_conflict' AND "
+                                     "meeting_date = ? AND measure_id = ? AND commissioner = ?", key):
+            words = r["raw_text"].replace("transcript=", "the minutes have ").replace("minutes_summary=", "the minutes have ")
+            words = words.replace(" certified=", "; the signed form has ")
+            lines.append(f"- {key[2].title()} on {key[1]}, {key[0]}: {words} ({r['source_file']}, p.{r['page_number']})")
+    return "The records disagree on a vote reported here:\n" + "\n".join(dict.fromkeys(lines)) if lines else ""
+
+
 def _claim_sql_provenance(sql: str) -> str:
     try:
         return sql_provenance(sql, (), run_readonly_select(sql))
@@ -1795,6 +1824,8 @@ def answer(question: str, force_route: Route | None = None) -> AgentResponse:
             if any(cl.sql_evidence and _ELECTION_SQL.search(cl.sql_evidence) for cl in final_claims) and (
                     "county clerk" not in text.lower()):
                 text += "\n\n" + ELECTION_NOTE
+            if note := conflict_note(final_claims):
+                text += "\n\n" + note
             if note := provenance_note(final_claims):
                 text += "\n\n" + note
             return AgentResponse(question=question, route=route, answer=text, claims=final_claims,

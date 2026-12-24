@@ -425,7 +425,7 @@ certain stays `UNIDENTIFIED`. Further rules, each from a case found in the trans
 * An "Adopt" ordinance file is not proof of adoption: 36 of them repeat the introduction file word
   for word. The report counts an ordinance as adopted only on a recorded adoption roll call.
 
-Coverage on 2026-12-23: 4,503 files (4,432 documents once 71 re-posted copies are counted once, including
+Coverage on 2026-12-24: 4,504 files (4,433 documents once 71 re-posted copies are counted once, including
 576 Township news releases, 435 Planning Board files from 2016-2026 with 498 lines for the Mayor and the
 commissioner, 406 files of the Township's other boards from 2016-2026 with 42 sentences naming the Board or a
 member by title, 407 public notices and 17 pages from the Township's website with its 77-row roster of

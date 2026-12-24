@@ -1,6 +1,6 @@
 # Nutley Board of Commissioners: knowledge report
 
-Built 2026-12-24T04:12 from `data/boc.sqlite3`. Every figure is a count from the database; every row names its file and page; every quotation is verbatim. Where the record is silent the report says so. Full lists are in the CSV files beside this report.
+Built 2026-12-24T04:29 from `data/boc.sqlite3`. Every figure is a count from the database; every row names its file and page; every quotation is verbatim. Where the record is silent the report says so. Full lists are in the CSV files beside this report.
 
 Contents: 1 What the database holds · 2 The commissioners · 3 Mayors and directors · 4 How the Board votes · 5 Ordinances · 6 Money, contracts and interests · 7 Changes after 2026-11-05 · 8 Inconsistencies in the Township's documents · 9 Records not online (OPRA) · 10 NJ law (verbatim) · 11 Asking the agent
 
@@ -19,7 +19,7 @@ Contents: 1 What the database holds · 2 The commissioners · 3 Mayors and direc
 | outside_record | 7 | 1257 | 0 |  |  | 0 |
 | planning_board | 434 | 2140 | 906 | 2016-01-06 | 2026-12-16 | 1 |
 | proclamation | 69 | 100 | 5 | 2016-01-19 | 2026-12-01 | 4 |
-| public_notice | 407 | 576 | 52 |  |  | 0 |
+| public_notice | 408 | 577 | 52 |  |  | 0 |
 | report | 371 | 2383 | 1284 | 2018-02-06 | 2026-12-01 | 2 |
 | resolution | 273 | 5070 | 2352 | 2016-01-05 | 2026-11-05 | 16 |
 | township_page | 17 | 17 | 0 |  |  | 0 |
@@ -2717,11 +2717,11 @@ Appointments, recurring firms, members' votes on firms they had ties to, and the
 
 | Meeting | Ordinance | Roll call the notice prints | Notice | Note |
 |---|---|---|---|---|
-| 2026-12-01 | 3627: AN ORDINANCE TO AMENDA AN ORDINANCE CODIFIED IN THE CODE OF THE TOWNSHIP OF NUTLEY, CHAPTER 228, ENTITLED "VEHICLES AND TRAFFIC", PARTICULARLY ARTICL… | SCARPELLI AYE, EVANS AYE, PETRACCO AYE, TUCCI AYE, KELLY AYE | `undated_public_notice_Public_Notices_Ordinance_3627_Adoption_Ord_3627_Adopt_53fa5e.pdf` p.1 |  |
-| 2026-12-01 | 3628: AN ORDINANCE TO AMEND AN ORDINANCE CODIFIED IN THE CODE OF THE TOWNSHIP OF NUTLEY, CHAPTER 228, ENTITLED "VEHICLES AND TRAFFIC", PARTICULARLY ARTICLE… | SCARPELLI AYE, EVANS AYE, PETRACCO AYE, TUCCI AYE, KELLY AYE | `undated_public_notice_Public_Notices_Ordinance_3628_Adoption_Ord_3628_Adopt_eaeccd.pdf` p.1 |  |
-| 2026-12-15 | 3629: AN ORDINANCE TO AMENDING ORDINANCE NO. 3620 ADOPTED ON AUGUST 8, 2026, ESTABLISHING THE SALARIES OF NON-UNION EMPLOYEES OF THE TOWNSHIP OF NUTLEY, CO… | SCARPELLI AYE, EVANS AYE, PETRACCO AYE, TUCCI AYE, KELLY AYE | `undated_public_notice_Public_Notices_Ordinance_3629_Adoption_54d3e4.pdf` p.6 | The adopted ordinance itself, posted as the notice; the certification below its Record of Vote is unsigned. |
-| 2026-12-15 | 3632: ORDINANCE PROVIDING FOR FRANKLIN AVENUE SIDEWALK IMPROVEMENTS, IN AND BY THE TOWNSHIP OF NUTLEY, IN THE COUNTY OF ESSEX, STATE OF NEW JERSEY, APPROPR… | SCARPELLI AYE, EVANS AYE, PETRACCO AYE, TUCCI AYE, KELLY AYE | `undated_public_notice_Public_Notices_Ordinance_3632_Adoption_b8ca94.pdf` p.1 | The adopted ordinance itself, posted as the notice; the certification below its Record of Vote is unsigned. |
-| 2026-12-15 | 3633: ORDINANCE PROVIDING FOR INFRASTRUCTURE IMPROVEMENTS AT FATHER GLOTZBACH PARK , IN AND BY THE TOWNSHIP OF NUTLEY, IN THE COUNTY OF ESSEX, STATE OF NEW… | SCARPELLI AYE, EVANS AYE, PETRACCO AYE, TUCCI AYE, KELLY AYE | `undated_public_notice_Public_Notices_Ordinance_3633_Adoption_72466c.pdf` p.1 | The adopted ordinance itself, posted as the notice; the certification below its Record of Vote is unsigned. |
+| 2026-12-01 | 3627: AN ORDINANCE TO AMENDA AN ORDINANCE CODIFIED IN THE CODE OF THE TOWNSHIP OF NUTLEY, CHAPTER 228, ENTITLED "VEHICLES AND TRAFFIC", PARTICULARLY ARTICL… | EVANS AYE, KELLY AYE, PETRACCO AYE, TUCCI AYE, SCARPELLI AYE | `undated_public_notice_Public_Notices_Ordinance_3627_Adoption_Ord_3627_Adopt_53fa5e.pdf` p.1 |  |
+| 2026-12-01 | 3628: AN ORDINANCE TO AMEND AN ORDINANCE CODIFIED IN THE CODE OF THE TOWNSHIP OF NUTLEY, CHAPTER 228, ENTITLED "VEHICLES AND TRAFFIC", PARTICULARLY ARTICLE… | EVANS AYE, KELLY AYE, PETRACCO AYE, TUCCI AYE, SCARPELLI AYE | `undated_public_notice_Public_Notices_Ordinance_3628_Adoption_Ord_3628_Adopt_eaeccd.pdf` p.1 |  |
+| 2026-12-15 | 3629: AN ORDINANCE TO AMENDING ORDINANCE NO. 3620 ADOPTED ON AUGUST 8, 2026, ESTABLISHING THE SALARIES OF NON-UNION EMPLOYEES OF THE TOWNSHIP OF NUTLEY, CO… | EVANS AYE, KELLY AYE, PETRACCO AYE, TUCCI AYE, SCARPELLI AYE | `undated_public_notice_Public_Notices_Ordinance_3629_Adoption_54d3e4.pdf` p.6 | The adopted ordinance itself, posted as the notice; the certification below its Record of Vote is unsigned. |
+| 2026-12-15 | 3632: ORDINANCE PROVIDING FOR FRANKLIN AVENUE SIDEWALK IMPROVEMENTS, IN AND BY THE TOWNSHIP OF NUTLEY, IN THE COUNTY OF ESSEX, STATE OF NEW JERSEY, APPROPR… | EVANS AYE, KELLY AYE, PETRACCO AYE, TUCCI AYE, SCARPELLI AYE | `undated_public_notice_Public_Notices_Ordinance_3632_Adoption_b8ca94.pdf` p.1 | The adopted ordinance itself, posted as the notice; the certification below its Record of Vote is unsigned. |
+| 2026-12-15 | 3633: ORDINANCE PROVIDING FOR INFRASTRUCTURE IMPROVEMENTS AT FATHER GLOTZBACH PARK , IN AND BY THE TOWNSHIP OF NUTLEY, IN THE COUNTY OF ESSEX, STATE OF NEW… | EVANS AYE, KELLY AYE, PETRACCO AYE, TUCCI AYE, SCARPELLI AYE | `undated_public_notice_Public_Notices_Ordinance_3633_Adoption_72466c.pdf` p.1 | The adopted ordinance itself, posted as the notice; the certification below its Record of Vote is unsigned. |
 
 
 ### Contracts, extensions and change orders, by the Clerk's notices
@@ -3211,7 +3211,7 @@ Each difference:
 
 ### 9.2 The Township's public notices
 
-The Township's website posts its legal notices on its Public Notices pages, one per year from 2016, and its redevelopment plans on its Roche page. **407** of these files are on record (3 more were copies of a file already on record and 1 could not be downloaded). The site gives them no dates; where a date is needed it comes from the notice's own text.
+The Township's website posts its legal notices on its Public Notices pages, one per year from 2016, and its redevelopment plans on its Roche page. **408** of these files are on record (3 more were copies of a file already on record and 1 could not be downloaded). The site gives them no dates; where a date is needed it comes from the notice's own text.
 
 | Kind | Files |
 |---|---|
@@ -3222,7 +3222,7 @@ The Township's website posts its legal notices on its Public Notices pages, one 
 | Planning or Zoning Board decisions (notices of action) | 22 |
 | Other | 16 |
 | Board of Commissioners meeting schedules and Sunshine notices | 12 |
-| Bids, RFQs and auctions | 7 |
+| Bids, RFQs and auctions | 8 |
 | Budget and audit | 4 |
 | Elections | 4 |
 | Redevelopment plans | 1 |
