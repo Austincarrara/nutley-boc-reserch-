@@ -34,13 +34,14 @@ import logging
 import re
 import shutil
 import sqlite3
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Iterable
 from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, Field
 
+import boc_names
 from boc_business import on_page
 from boc_config import get_settings
 from boc_disclosures import SCHEMA as DISCLOSURE_SCHEMA
@@ -94,8 +95,10 @@ CREATE TABLE IF NOT EXISTS people_names (    -- everyone named in the structured
     name TEXT NOT NULL, last_name TEXT NOT NULL,
     person_key TEXT NOT NULL,                -- first and last name, lower case
     capacity TEXT NOT NULL,                  -- commissioner | official | official's spouse | appointee | business principal
-                                             -- | campaign donor | land-use lawyer or witness | party to a sale | property owner
-    detail TEXT NOT NULL, source_file TEXT NOT NULL, page_number INTEGER, document_type TEXT NOT NULL
+                                             -- | campaign donor | land-use lawyer or witness | party to a sale | property owner,
+                                             -- or a role a document states beside the name (boc_names.py): lawyer, speaker, applicant ...
+    detail TEXT NOT NULL, source_file TEXT NOT NULL, page_number INTEGER, document_type TEXT NOT NULL,
+    variant_of TEXT NOT NULL DEFAULT ''       -- person_key of the commoner name this one probably misspells or shortens
 );
 CREATE INDEX IF NOT EXISTS ix_people_key ON people_names(person_key);
 CREATE INDEX IF NOT EXISTS ix_people_last ON people_names(last_name);
@@ -934,7 +937,13 @@ def _people(conn: sqlite3.Connection, book: Book) -> list[dict]:
             continue
         seen.add((key, capacity, detail))
         out.append(dict(name=name.title() if name.isupper() else name, last_name=key.split()[-1], person_key=key, capacity=capacity, detail=detail,
-                        source_file=src, page_number=page, document_type=source))
+                        source_file=src, page_number=page, document_type=source, variant_of=""))
+    known = Counter()
+    for r in out:
+        known[r["person_key"]] += 1
+    for r in boc_names.people_in_records(conn, person_key, known):
+        out.append({**{k: r[k] for k in ("name", "person_key", "capacity", "detail", "source_file", "page_number", "document_type", "variant_of")},
+                    "last_name": r["person_key"].split()[-1]})
     return out
 
 
@@ -943,15 +952,17 @@ def name_overlaps(conn: sqlite3.Connection, surname: bool = False) -> list[dict]
     in two or more capacities, one of them inside government. A shared name is a lead to check, not proof of a tie."""
     groups: dict[str, list[dict]] = defaultdict(list)
     for r in _rows(conn, "SELECT * FROM people_names ORDER BY capacity, name, detail"):
-        groups[r["last_name" if surname else "person_key"]].append(r)
-    inside = {"commissioner", "official", "appointee"}
+        groups[r["last_name"] if surname else r["variant_of"] or r["person_key"]].append(r)
+    inside = {"commissioner", "official", "appointee", "appointed by the Board", "member of a Township board", "Township officer or employee",
+              "commissioner or mayor (roster since 1912)", "candidate for commissioner"}
+    same_trade = {"lawyer", "land-use lawyer or witness", "engineer, planner or accountant", "person with a title, employer not stated"}
     out = []
     for key, rows in sorted(groups.items()):
         caps = {r["capacity"] for r in rows}
         if surname and (len({r["person_key"] for r in rows}) < 2 or not caps & inside or not caps - inside or len(key) < 3):
             continue
         # filing a disclosure, being appointed and sitting on the Board are one capacity here
-        if not surname and len({"official" if c in inside else c for c in caps}) < 2:
+        if not surname and len({"official" if c in inside else "professional" if c in same_trade else c for c in caps}) < 2:
             continue
         out += [{"overlap": key, **r} for r in rows]
     return out
@@ -960,6 +971,8 @@ def name_overlaps(conn: sqlite3.Connection, surname: bool = False) -> list[dict]
 # ---------------------------------------------------------------- rebuild
 def rebuild(conn: sqlite3.Connection) -> dict[str, int]:
     conn.executescript(SCHEMA)
+    if "variant_of" not in {r[1] for r in conn.execute("PRAGMA table_info(people_names)")}:       # an index made before this column
+        conn.execute("ALTER TABLE people_names ADD COLUMN variant_of TEXT NOT NULL DEFAULT ''")
     conn.executescript(DISCLOSURE_SCHEMA)
     book, stats = Book(), {}
     _from_reference(conn, book)

@@ -6,6 +6,7 @@ Writes to ``reports/``:
 ``ownership_links.md``        ties between owners, donors, officials' disclosures, shared addresses and votes, each cited
 ``ownership_gaps.md`` + csv   businesses ranked by what the Township paid them, with what is known of their owners
 ``opra_requests.md``          one request draft for each business still open, and one for the best paid together
+``names_newly_found.md`` + csv  people the index missed until the documents' text was read, and where else each appears
 ``business_entities.csv``, ``business_principals.csv``, ``people_names.csv``, ``name_overlaps.csv``
 
 Every row carries its file, page and whether it is an official Township record or an outside record. Names are printed in
@@ -22,7 +23,8 @@ from pydantic import BaseModel
 
 from boc_business import on_page
 from boc_campaign import resolutions_naming
-from boc_ownership import NOBODY, STATUS, name_overlaps, owner_chains, owner_status, vendors_of
+from boc_names import READ_FROM_TEXT
+from boc_ownership import NOBODY, STATUS, name_overlaps, owner_chains, owner_status, person_key, vendors_of
 from report_boc import OUT_DIR, cell, flat, table, write_csv
 from report_business import (_cited, _prov, address_links, certified_then_gave, donor_links, entity_votes, official_overlaps, usd)
 
@@ -275,6 +277,80 @@ def _links_report(conn: sqlite3.Connection) -> str:
     return "\n".join(out)
 
 
+_GOVERNMENT = {"Township officer or employee", "appointed by the Board", "member of a Township board", "secretary of a Township board", "appointee", "official",
+               "candidate for commissioner", "commissioner", "commissioner or mayor (roster since 1912)"}
+_TRADE = {"lawyer", "engineer, planner or accountant", "person with a title, employer not stated", "land-use lawyer or witness"}
+_SITTING = {"commissioner", "commissioner or mayor (roster since 1912)"}
+
+
+def _people(conn: sqlite3.Connection) -> dict[str, list[dict]]:
+    """Everyone in the index, misspellings and short forms put with the name they probably stand for."""
+    cur = conn.execute("SELECT * FROM people_names ORDER BY capacity, name, detail")
+    keys, out = [c[0] for c in cur.description], defaultdict(list)
+    for r in cur:
+        r = dict(zip(keys, r))
+        out[r["variant_of"] or r["person_key"]].append(r)
+    return out
+
+
+def _names_report(conn: sqlite3.Connection) -> str:
+    everyone = _people(conn)
+    text = set(READ_FROM_TEXT)
+    new = {k: v for k, v in everyone.items() if all(r["capacity"] in text for r in v)}
+    more = {k: v for k, v in everyone.items() if k not in new and any(r["capacity"] in text for r in v)}
+    roles = lambda rows, pick: "; ".join(dict.fromkeys(f"{r['capacity']}: {cell(r['detail'], 110)}" for r in rows if pick(r["capacity"])))
+    gifts: dict[tuple[str, str], list[str]] = defaultdict(list)
+    for who, day, amount, to in conn.execute("SELECT contributor, contribution_date, amount, recipient FROM campaign_contributions ORDER BY contribution_date"):
+        gifts[person_key(who)].append(f"{usd(amount)} to {to.split(',')[0].title()}, {day}")
+    given = lambda rows: "; ".join(g for k in dict.fromkeys(r["person_key"] for r in rows) for g in gifts.get(k, []))
+    cite = lambda rows, pick: "; ".join(dict.fromkeys(_cited(r["source_file"], r["page_number"], r["document_type"]) for r in rows if pick(r["capacity"])))
+    name = lambda rows: min((r for r in rows), key=lambda r: (bool(r["variant_of"]), -len(r["name"])))["name"]
+    line = lambda rows, a, b: [name(rows), roles(rows, a), roles(rows, b), cite(rows, lambda c: a(c) or b(c))]
+    sitting = lambda rows: any(r["capacity"] in _SITTING for r in rows)
+    out = ["# People the index had missed\n",
+           f"The index of names used to hold {len(everyone) - len(new):,} people, all from tables: donors, filers, owners, appointees. Reading every "
+           f"Township document for people named in a stated role adds **{len(new):,}** and gives **{len(more):,}** already on file a further role. "
+           f"It now holds **{len(everyone):,}** people.\n",
+           "Each row cites the first page that states the role; `people_names.csv` has them all. A matching first and last name can still be two "
+           "people. \"Probably\" marks a spelling that looks like a misread or short form of a commoner name.\n",
+           "## 1. How many, by role\n"]
+    count = Counter((r["capacity"], k in new) for k, v in everyone.items() for r in {r["capacity"]: r for r in v}.values())
+    out.append(table(["Role stated in the documents", "New people", "Already on file"],
+                     [[c, count[c, True], count[c, False]] for c in sorted(READ_FROM_TEXT, key=lambda c: -count[c, True])]))
+
+    gave = [v for v in everyone.values() if not sitting(v) and any(r["capacity"] == "campaign donor" for r in v)
+            and any(r["capacity"] in text & _GOVERNMENT for r in v)]
+    out.append(f"\n## 2. Donors the documents show in a Township role ({len(gave)})\n\nThe gifts are from the ELEC file (outside record). Giving is lawful; "
+               "the dates show which came first. Gifts under a short form of the name count only where the index has matched the two.\n")
+    out.append(table(["Person", "Gifts", "Township role", "Sources"],
+                     [[name(v), given(v), *line(v, lambda c: c == "campaign donor", lambda c: c in _GOVERNMENT)[2:]] for v in gave]))
+    paid = [v for v in everyone.values() if not sitting(v) and any(r["capacity"] == "campaign donor" for r in v)
+            and any(r["capacity"] == "paid by the Township" for r in v)]
+    out.append(f"\n## 3. Donors the Township paid by name ({len(paid)})\n\nPeople paid $1,000 or more in all. The bill lists give no reason. "
+               "Amounts paid each June and December fit the Township Code's refund of Medicare premiums to retired employees, \"semiannually\" "
+               "(§ 127-32, `2022-09-06_ordinance_BOC_Ord_3496_Adopt_eb698e.pdf` p.10). A payment here isn't a contract unless a resolution says so.\n")
+    out.append(table(["Person", "Gifts", "Paid", "Sources"],
+                     [[name(v), given(v), *line(v, lambda c: c == "campaign donor", lambda c: c == "paid by the Township")[2:]] for v in paid]))
+    own = [v for v in everyone.values() if not sitting(v) and any(r["capacity"] == "business principal" for r in v)
+           and any(r["capacity"] in text and r["capacity"] not in ("lawyer", "engineer, planner or accountant") for r in v)]
+    out.append(f"\n## 4. People behind a business who also turn up elsewhere ({len(own)})\n")
+    out.append(table(["Person", "Business", "Elsewhere", "Sources"],
+                     [line(v, lambda c: c == "business principal", lambda c: c != "business principal") for v in own]))
+    ran = [v for v in everyone.values() if any(r["capacity"] == "candidate for commissioner" for r in v)]
+    out.append(f"\n## 5. Everyone who ran for commissioner, 2008 on, and where else they appear ({len(ran)})\n")
+    out.append(table(["Person", "Votes", "Elsewhere", "Sources"],
+                     [line(v, lambda c: c == "candidate for commissioner", lambda c: c != "candidate for commissioner") for v in ran]))
+    two = [v for v in new.values() if len({"office" if r["capacity"] in _GOVERNMENT else "trade" if r["capacity"] in _TRADE else r["capacity"] for r in v}) > 1]
+    out.append(f"\n## 6. New people with two or more roles ({len(two)})\n")
+    out.append(table(["Person", "Roles", "Sources"], [[name(v), roles(v, bool), cite(v, bool)] for v in two]))
+    out.append("\n## 7. What isn't here\n\n"
+               "- **Children.** Team, scout, school and scholarship lists are skipped, and so is any speaker whose words suggest they are at school.\n"
+               "- **People named only for a disability, illness or crime against them.**\n"
+               "- **Names with no role beside them,** such as people paying small fees in the 2011-2013 cash receipts, and people paid under $1,000 in all.\n"
+               "- **Speakers who gave only a last name,** and names the scans garble beyond reading.\n")
+    return "\n".join(out)
+
+
 def write_exports(conn: sqlite3.Connection, rows: list[Gap]) -> None:
     write_csv("ownership_gaps.csv", ["business", "group", "paid", "payments", "status", "on_record", "ask_for", "records"],
               [(g.name, g.group, f"{g.paid:.2f}", g.payments, g.status, g.known, "" if g.settled else " ".join(g.asks), "; ".join(g.records)) for g in rows])
@@ -291,6 +367,9 @@ def write_exports(conn: sqlite3.Connection, rows: list[Gap]) -> None:
     cur = conn.execute("SELECT * FROM people_names ORDER BY last_name, person_key, capacity, detail")
     keys = [c[0] for c in cur.description]
     write_csv("people_names.csv", head, [pick(dict(zip(keys, r))) for r in cur])
+    text = set(READ_FROM_TEXT)
+    write_csv("names_newly_found.csv", ["probably", *head], [(r["variant_of"].title(), *pick(r)) for rows in _people(conn).values()
+                                                             if all(r["capacity"] in text for r in rows) for r in rows])
     write_csv("name_overlaps.csv", ["match", *head], [("first and last name", *pick(r)) for r in name_overlaps(conn)]
               + [("last name only", *pick(r)) for r in name_overlaps(conn, surname=True)])
 
@@ -298,7 +377,7 @@ def write_exports(conn: sqlite3.Connection, rows: list[Gap]) -> None:
 def build(conn: sqlite3.Connection) -> dict[str, int]:
     rows = gaps(conn)
     for name, text in (("ownership_gaps.md", _gap_report(conn, rows)), ("opra_requests.md", _opra_report(conn, rows)),
-                       ("ownership_links.md", _links_report(conn))):
+                       ("ownership_links.md", _links_report(conn)), ("names_newly_found.md", _names_report(conn))):
         (OUT_DIR / name).write_text(text, encoding="utf-8")
     write_exports(conn, rows)
     return {"businesses": len(rows), "open": sum(not g.settled for g in rows)}

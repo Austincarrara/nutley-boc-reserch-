@@ -894,7 +894,7 @@ Rows of the exports described in `data/outside/README.md`. Provenance: outside r
 
 ### `people_names`
 
-Everyone named in the structured records, one row per person and role. Provenance: both: each row's document_type says which.
+Everyone the records name in a stated role, one row per person and role. Provenance: both: each row's document_type says which.
 
 | Column | Type | Note |
 |---|---|---|
@@ -906,6 +906,7 @@ Everyone named in the structured records, one row per person and role. Provenanc
 | `source_file` | TEXT |  |
 | `page_number` | INTEGER |  |
 | `document_type` | TEXT |  |
+| `variant_of` | TEXT |  |
 
 ### `business_owners`
 

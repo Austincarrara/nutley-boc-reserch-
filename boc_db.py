@@ -376,10 +376,15 @@ address_clusters(cluster_id, normalized_address, basis, member_name, member_kind
 ownership_filings(entity_id, kind, filing_date, measure_id, source_file, page_number, verbatim_quote)
   -- ownership forms filed with the Township (land_use_form, land_use_form_blank, land_use_applicant) and resolutions that
   -- say a firm filed its certification (disclosure_certification).
-people_names(name, last_name, person_key, capacity, detail, source_file, page_number, document_type)
-  -- everyone named in the structured records, by role: commissioner | official | official's spouse | appointee | business
-  -- principal | campaign donor | land-use lawyer or witness | party to a sale | property owner. Use it for "where else does X
-  -- appear". The same first and last name can be two people; a shared last name alone doesn't show a family tie.
+people_names(name, last_name, person_key, capacity, detail, source_file, page_number, document_type, variant_of)
+  -- everyone the records name, by role. From tables: commissioner | official | official's spouse | appointee | business
+  -- principal | campaign donor | land-use lawyer or witness | party to a sale | property owner. Read from the documents' text:
+  -- Township officer or employee | appointed by the Board | member of a Township board | secretary of a Township board | lawyer |
+  -- engineer, planner or accountant | officer of a business or organisation | person with a title, employer not stated |
+  -- named as land-use applicant | party to a lawsuit | paid by the Township | speaker at a public meeting | transcriber of the
+  -- Board's meetings | candidate for commissioner | commissioner or mayor (roster since 1912). variant_of: person_key of the
+  -- commoner name a misread or short form probably stands for. Use it for "where else does X appear". The same first and last
+  -- name can be two people; a shared last name alone doesn't show a family tie.
 vendor_totals(vendor, kind, sells, payments, paid, first_payment, last_payment, measure_id, source_file, page_number,
         quote, note, checked)
   -- the firms the Township paid most on the bill lists (2016 on), all spellings of a name together. kind: seller |

@@ -49,7 +49,7 @@ GROUPS: tuple[tuple[str, dict[str, str]], ...] = (
         "address_clusters": "Addresses or registered agents that two or more businesses share.",
         "ownership_filings": "Ownership forms filed with the Township, and resolutions that mention a firm's certification.",
         "ownership_imports": "Rows of the exports described in `data/outside/README.md`.",
-        "people_names": "Everyone named in the structured records, one row per person and role.",
+        "people_names": "Everyone the records name in a stated role, one row per person and role.",
         "business_owners": "Hand-read source rows for owners and officers; `business_principals` includes them.",
         "recurring_names": "Firms that recur, with payments, votes and gifts side by side."}),
     ("Campaign money and disclosures", {

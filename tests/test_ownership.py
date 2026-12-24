@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import csv
+from collections import Counter, defaultdict
 
 import pytest
 
+import boc_names
 import boc_ownership as bo
 import report_boc
 import report_business as rb
@@ -257,3 +259,48 @@ def test_a_numbered_bidder_list_does_not_lend_one_bidders_address_to_another(db)
                "Avenue, Newark, NJ\n5. Birch Sanitation, Inc\n155 Michigan Avenue, Paterson, NJ 07503\n6. Cedar Waste, Inc\n155 Michigan Avenue, Paterson, NJ 07503"))
     bo.rebuild(db)
     assert {r[0] for r in db.execute("SELECT member_name FROM address_clusters")} == {"Birch Sanitation, Inc", "Cedar Waste, Inc"}
+
+
+# ---------------------------------------------------------------- names read from the documents' text
+def test_a_name_is_taken_only_with_a_stated_role():
+    roles = lambda text, kind="minutes": [(n, c) for n, c, _ in boc_names.roles_on(text, kind)]
+    assert roles("Appearances: Robert Sample, Esq. spoke first.") == [("Robert Sample", "lawyer")]
+    assert roles("MS. SAMPLE: Good evening. My name is Linda Sample, and I live at 12 Oak Street.") == [("Linda Sample", "speaker at a public meeting")]
+    assert roles("Karen Sample walked down Franklin Avenue.") == []
+    assert roles("Tax Collector Karen Sample reported.") == [("Karen Sample", "Township officer or employee")]
+    assert roles("Belleville Police Chief Karen Sample spoke.") == [("Karen Sample", "person with a title, employer not stated")]
+    assert roles("Belleville Man of the Year, Police Chief Robert Sample; Nutley Woman of the Year, Linda Trial") == [
+        ("Robert Sample", "person with a title, employer not stated")]
+    assert roles("Karen Sample, Engineer, testified.", "planning_board") == [("Karen Sample", "person with a title, employer not stated")]
+    assert roles("PRESENT: Robert Sample, Linda Trial, Chairman Peter Proof EXCUSED: Karen Example * *", "other_board") == [
+        (n, "member of a Township board") for n in ("Robert Sample", "Linda Trial", "Peter Proof")]
+
+
+def test_children_are_never_listed():
+    for text in ("My name is Robert Sample, I live on Oak Street. I'm 11 years old and I like parks.",
+                 "I'm Linda Sample. I'm also a senior in high school.",
+                 "The members of the sixth grade basketball team, coached by Officer Robert Sample, are honored."):
+        assert boc_names.roles_on(text, "minutes") == []
+
+
+def test_a_speakers_home_address_is_not_kept():
+    (_, _, words), = boc_names.roles_on("My name is Linda Sample, 12 Oak Street.", "minutes")
+    assert words == ""
+
+
+def test_misspellings_point_to_the_commoner_name_and_ambiguous_short_forms_do_not():
+    counts = Counter({"robert petrocelli": 40, "robert petrucelli": 1, "robert smith": 9, "bob smith": 1, "christine vogt": 3, "christopher vogt": 3, "chris vogt": 1})
+    last, first = defaultdict(set), defaultdict(set)
+    for k in counts:
+        first[k.split()[0]].add(k)
+        last[k.split()[1]].add(k)
+    same = lambda k: boc_names.probably(k, counts, last, first)
+    assert same("robert petrucelli") == "robert petrocelli" and same("bob smith") == "robert smith"
+    assert same("chris vogt") == same("christine vogt") == same("robert petrocelli") == ""
+
+
+def test_an_index_made_before_the_new_column_is_upgraded(db):
+    db.execute("DROP TABLE IF EXISTS people_names")
+    db.execute("CREATE TABLE people_names (name TEXT, last_name TEXT, person_key TEXT, capacity TEXT, detail TEXT, source_file TEXT, page_number INTEGER, document_type TEXT)")
+    bo.rebuild(db)
+    assert "variant_of" in {r[1] for r in db.execute("PRAGMA table_info(people_names)")}
