@@ -244,32 +244,32 @@ The Zoning Board's minutes print a tally, not each member's answer, so its membe
 
 **Applicants who share a name with a campaign donor won 15 of 15 decided cases since 2016. Everyone else won 368 of 378 (97.4%).** The board approves nearly everything, so a donor's approval says little on its own. The match is on first and last name only, and many gifts came years before or after the case. Lawyers applying for clients are left out. Gifts are from ELEC's contributions file, an outside record supplied by the user.
 
-| Decided | Applicant | Property | Decision | Vote | Gifts under that name | Source |
-|---|---|---|---|---|---|---|
-| 2016-08-15 | Mr. Pasquale Custode | 74Dodd Street | approved | 6–1 | Tucci $200.00 2019-02-27 (row 1058) | `2016-08-15_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_8-15-16_e06b84.pdf` p.2 |
-| 2017-02-13 | Mr. and Mrs. Joseph Battaglia | 40 Enclosure | approved | 5–0 | Kelly $100.00 2024-02-08 (row 27); Petracco $100.00 2024-04-04 (row 331) | `2017-02-13_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_2-13-17_0c7bb2.pdf` p.6 |
-| 2017-03-20 | Mr. Peter Centanni | 37 Chase Street | approved | 7–0 | Petracco $60.00 2010-06-02 (row 700) | `2017-03-20_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_3-20-17_9ea7db.pdf` p.4 |
-| 2017-04-17 | Mr. Peter Centanni | 204 Harrison Street | approved | 7–0 | Petracco $60.00 2010-06-02 (row 700) | `2017-04-17_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_4-17-17_caa7f6.pdf` p.6 |
-| 2017-07-17 | Mr. Pasquale Custode | 72 & 74 Dodd Street | approved | 7–0 | Tucci $200.00 2019-02-27 (row 1058) | `2017-07-17_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_7-17-17_a55fda.pdf` p.3 |
-| 2020-01-13 | Mr. &Mrs. Brian Miller | 153Ohlson Avenue | approved | 2 against | Petracco $100.00 2025-10-30 (row 409) | `2020-01-13_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_1-13-20_f6c71e.pdf` p.2 |
-| 2020-01-13 | Mr. &Mrs. Alan Nardiello | 32 San Antonio | approved | not printed | Petracco $100.00 2019-11-01 (row 516) | `2020-01-13_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_1-13-20_f6c71e.pdf` p.3 |
-| 2020-06-15 | Ronald Labenski | 53 Alexander Avenue | approved | 7–0 | Petracco $300.00 2010-06-02 (row 760); Petracco $1,000.00 2011-11-16 (row 762); Petracco $1,000.00 2012-02-23 (row 761); Petracco $500.00 2013-03-14 (row 608); Petracco $500.00 2015-05-04 (row 609); Petracco $500.00 2016-01-08 (row 610); Petracco $1,000.00 2024-03-28 (row 392) | `2020-06-15_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_6-15-20_239660.pdf` p.1 |
-| 2020-07-20 | Mr. & Mrs. John Kaufman | 18 Dogwood Lane | approved | 7–0 | Petracco $65.00 2016-01-08 (row 606) | `2020-07-20_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_7-20-20_0a8584.pdf` p.4 |
-| 2020-07-20 | Mr. John McGuire | 148 Vreeland Avenue | approved | 7–0 | Petracco $250.00 2023-10-19 (row 403); Petracco $200.00 2024-04-04 (row 405); Petracco $100.00 2025-09-25 (row 404) | `2020-07-20_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_7-20-20_0a8584.pdf` p.5 |
-| 2020-10-19 | Frank Oliver | 434-438 Centre Street | approved | 7–0 | Petracco $60.00 2010-06-02 (row 796) | `2020-10-19_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_10-19-20_c5f492.pdf` p.1 |
-| 2022-06-20 | John Holland | 93 Mapes Avenues | approved | 7–0 | Petracco $100.00 2011-11-16 (row 749) | `2022-06-20_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_6-20-22_5fee56.pdf` p.7 |
-| 2025-03-17 | Mary and Paul Fenui | 409 Walnut Street | approved | 7–0 | Tucci $500.00 2024-03-21 (row 1002) | `2025-03-17_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_3-17-25_b81835.pdf` p.1 |
-| 2025-04-21 | Mr. Tom DiBiasi | 51 Albany Avenue | approved | 7–0 | Scarpelli $250.00 2024-04-21 (row 857) | `2025-04-21_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_4-21-25_32b3b2.pdf` p.1 |
-| 2025-11-17 | Frank C. Molinaro | 142 Raymond Avenue | approved | 7–0 | Petracco $100.00 2025-10-01 (row 414) | `2025-11-17_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_11-17-25_1a164e.pdf` p.3 |
+| Decided | Applicant | Decision | Vote | Gifts under that name | Source |
+|---|---|---|---|---|---|
+| 2016-08-15 | Mr. Pasquale Custode | approved | 6–1 | Tucci $200.00 2019-02-27 (row 1058) | `2016-08-15_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_8-15-16_e06b84.pdf` p.2 |
+| 2017-02-13 | Mr. and Mrs. Joseph Battaglia | approved | 5–0 | Kelly $100.00 2024-02-08 (row 27); Petracco $100.00 2024-04-04 (row 331) | `2017-02-13_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_2-13-17_0c7bb2.pdf` p.6 |
+| 2017-03-20 | Mr. Peter Centanni | approved | 7–0 | Petracco $60.00 2010-06-02 (row 700) | `2017-03-20_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_3-20-17_9ea7db.pdf` p.4 |
+| 2017-04-17 | Mr. Peter Centanni | approved | 7–0 | Petracco $60.00 2010-06-02 (row 700) | `2017-04-17_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_4-17-17_caa7f6.pdf` p.6 |
+| 2017-07-17 | Mr. Pasquale Custode | approved | 7–0 | Tucci $200.00 2019-02-27 (row 1058) | `2017-07-17_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_7-17-17_a55fda.pdf` p.3 |
+| 2020-01-13 | Mr. &Mrs. Brian Miller | approved | 2 against | Petracco $100.00 2025-10-30 (row 409) | `2020-01-13_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_1-13-20_f6c71e.pdf` p.2 |
+| 2020-01-13 | Mr. &Mrs. Alan Nardiello | approved | not printed | Petracco $100.00 2019-11-01 (row 516) | `2020-01-13_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_1-13-20_f6c71e.pdf` p.3 |
+| 2020-06-15 | Ronald Labenski | approved | 7–0 | Petracco $300.00 2010-06-02 (row 760); Petracco $1,000.00 2011-11-16 (row 762); Petracco $1,000.00 2012-02-23 (row 761); Petracco $500.00 2013-03-14 (row 608); Petracco $500.00 2015-05-04 (row 609); Petracco $500.00 2016-01-08 (row 610); Petracco $1,000.00 2024-03-28 (row 392) | `2020-06-15_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_6-15-20_239660.pdf` p.1 |
+| 2020-07-20 | Mr. & Mrs. John Kaufman | approved | 7–0 | Petracco $65.00 2016-01-08 (row 606) | `2020-07-20_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_7-20-20_0a8584.pdf` p.4 |
+| 2020-07-20 | Mr. John McGuire | approved | 7–0 | Petracco $250.00 2023-10-19 (row 403); Petracco $200.00 2024-04-04 (row 405); Petracco $100.00 2025-09-25 (row 404) | `2020-07-20_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_7-20-20_0a8584.pdf` p.5 |
+| 2020-10-19 | Frank Oliver | approved | 7–0 | Petracco $60.00 2010-06-02 (row 796) | `2020-10-19_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_10-19-20_c5f492.pdf` p.1 |
+| 2022-06-20 | John Holland | approved | 7–0 | Petracco $100.00 2011-11-16 (row 749) | `2022-06-20_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_6-20-22_5fee56.pdf` p.7 |
+| 2025-03-17 | Mary and Paul Fenui | approved | 7–0 | Tucci $500.00 2024-03-21 (row 1002) | `2025-03-17_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_3-17-25_b81835.pdf` p.1 |
+| 2025-04-21 | Mr. Tom DiBiasi | approved | 7–0 | Scarpelli $250.00 2024-04-21 (row 857) | `2025-04-21_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_4-21-25_32b3b2.pdf` p.1 |
+| 2025-11-17 | Frank C. Molinaro | approved | 7–0 | Petracco $100.00 2025-10-01 (row 414) | `2025-11-17_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_11-17-25_1a164e.pdf` p.3 |
 
 
 These applicants share a name with someone who sat on the board. The date shows when that name first appears on page 1 of the board's minutes, where attendance is listed:
 
-| Decided | Applicant | Property | Decision | Vote | First listed at a meeting | Source |
-|---|---|---|---|---|---|---|
-| 2016-05-16 | Mr. and Mrs. David Scheidel | 72 Crestwood Avenue | approved | 7–0 | 2020-10-19 | `2016-05-16_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_5-16-16_db424a.pdf` p.2 |
-| 2016-07-18 | Mr. Daniel Fraginals | 25 Ravine Avenue | approved | 6–0 | 2022-01-24 | `2016-07-18_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_7-18-16_e631f3.pdf` p.2 |
-| 2017-02-13 | Mr. and Mrs. Joseph Battaglia | 40 Enclosure | approved | 5–0 | 2018-01-22 | `2017-02-13_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_2-13-17_0c7bb2.pdf` p.6 |
+| Decided | Applicant | Decision | Vote | First listed at a meeting | Source |
+|---|---|---|---|---|---|
+| 2016-05-16 | Mr. and Mrs. David Scheidel | approved | 7–0 | 2020-10-19 | `2016-05-16_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_5-16-16_db424a.pdf` p.2 |
+| 2016-07-18 | Mr. Daniel Fraginals | approved | 6–0 | 2022-01-24 | `2016-07-18_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_7-18-16_e631f3.pdf` p.2 |
+| 2017-02-13 | Mr. and Mrs. Joseph Battaglia | approved | 5–0 | 2018-01-22 | `2017-02-13_other_board_Zoning_Board_of_Adjustment_minutes_ZBA_Minutes_-_2-13-17_0c7bb2.pdf` p.6 |
 
 ## 5. Gifts from people who share a name with an official or an owner
 

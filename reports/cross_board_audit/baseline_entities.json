@@ -1,0 +1,2435 @@
+{
+ "built_from": "data/boc.sqlite3, opened read-only",
+ "records_to": "2026-12-24",
+ "top_vendors": [
+  {
+   "vendor": "F. Basso Jr. Rubbish Removal, Inc.",
+   "sells": "Rubbish and recycling collection",
+   "paid": 13946443.01,
+   "payments": 235,
+   "resolutions_2008_on": 13,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "777 Nutley, LLC",
+   "sells": "777 Bloomfield Avenue and the lot at 413 Kingsland Street, renovated as a school",
+   "paid": 9046750.0,
+   "payments": 13,
+   "resolutions_2008_on": 2,
+   "non_fair_and_open": [],
+   "owner_status": "known",
+   "missing_ownership_record": false,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Public Service Electric & Gas (PSE&G)",
+   "sells": "Electricity and gas",
+   "paid": 6374529.83,
+   "payments": 2267,
+   "resolutions_2008_on": 2,
+   "non_fair_and_open": [],
+   "owner_status": "not checked",
+   "missing_ownership_record": false,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "National Fuel Oil, Inc.",
+   "sells": "Gasoline and diesel for Township vehicles, bought under a State contract",
+   "paid": 3517628.22,
+   "payments": 647,
+   "resolutions_2008_on": 0,
+   "non_fair_and_open": [],
+   "owner_status": "officer",
+   "missing_ownership_record": false,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Delta Dental of New Jersey, Inc.",
+   "sells": "Employee dental insurance",
+   "paid": 3480104.24,
+   "payments": 439,
+   "resolutions_2008_on": 11,
+   "non_fair_and_open": [
+    "RES 300-10",
+    "RES 1-13"
+   ],
+   "owner_status": "nobody",
+   "missing_ownership_record": false,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Advanced Mechanical Corp.",
+   "sells": "Plumbing, heating, air conditioning and refrigeration",
+   "paid": 3244277.38,
+   "payments": 156,
+   "resolutions_2008_on": 23,
+   "non_fair_and_open": [],
+   "owner_status": "officer",
+   "missing_ownership_record": false,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Inglesino firm (Inglesino, Webster, Wyciskala & Taylor; now Inglesino Taylor, LLC)",
+   "sells": "Legal counsel, mostly on redevelopment",
+   "paid": 2910500.29,
+   "payments": 382,
+   "resolutions_2008_on": 81,
+   "non_fair_and_open": [
+    "RES 95-15",
+    "RES 21-18",
+    "RES 184-20",
+    "RES 185-20",
+    "RES 300-20",
+    "RES 75-21",
+    "RES 74-21",
+    "RES 250-21",
+    "RES 251-21",
+    "RES 276-21",
+    "RES 346-21",
+    "RES 133-22",
+    "RES 158-22",
+    "RES 321-22",
+    "RES 322-22",
+    "RES 180-25"
+   ],
+   "owner_status": "not checked",
+   "missing_ownership_record": false,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "A.J.M. Contractors, Inc.",
+   "sells": "Road construction",
+   "paid": 2529874.34,
+   "payments": 51,
+   "resolutions_2008_on": 34,
+   "non_fair_and_open": [],
+   "owner_status": "officer",
+   "missing_ownership_record": false,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Cifelli & Son General Contracting, Inc.",
+   "sells": "Road, sidewalk and park construction",
+   "paid": 2340531.78,
+   "payments": 40,
+   "resolutions_2008_on": 17,
+   "non_fair_and_open": [],
+   "owner_status": "share_missing",
+   "missing_ownership_record": false,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "D&L Paving Contractors, Inc.",
+   "sells": "Road paving",
+   "paid": 2312864.81,
+   "payments": 23,
+   "resolutions_2008_on": 25,
+   "non_fair_and_open": [],
+   "owner_status": "share_missing",
+   "missing_ownership_record": false,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Pennoni Associates, Inc.",
+   "sells": "Township engineer",
+   "paid": 2106680.73,
+   "payments": 672,
+   "resolutions_2008_on": 24,
+   "non_fair_and_open": [
+    "RES 20-11",
+    "RES 37-12",
+    "RES 343-12",
+    "RES 18-13",
+    "RES 40-13",
+    "RES 18-14",
+    "RES 35-16",
+    "RES 28-22",
+    "RES 358-24",
+    "RES 374-25",
+    "RES 95-26"
+   ],
+   "owner_status": "company",
+   "missing_ownership_record": false,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Ocean Computer Group, Inc.",
+   "sells": "Computers, software and IT support",
+   "paid": 1928060.18,
+   "payments": 182,
+   "resolutions_2008_on": 3,
+   "non_fair_and_open": [],
+   "owner_status": "officer",
+   "missing_ownership_record": false,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Nisivoccia LLP",
+   "sells": "Township auditor",
+   "paid": 1876904.0,
+   "payments": 39,
+   "resolutions_2008_on": 23,
+   "non_fair_and_open": [
+    "RES 225-10",
+    "RES 307-10",
+    "RES 280-11",
+    "RES 12-13",
+    "RES 12-14",
+    "RES 301-20"
+   ],
+   "owner_status": "officer",
+   "missing_ownership_record": false,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "D.L.S. Contracting, Inc.",
+   "sells": "Road construction",
+   "paid": 1451660.55,
+   "payments": 10,
+   "resolutions_2008_on": 8,
+   "non_fair_and_open": [],
+   "owner_status": "officer",
+   "missing_ownership_record": false,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Athletic Fields of America",
+   "sells": "Artificial turf fields",
+   "paid": 1227710.5,
+   "payments": 11,
+   "resolutions_2008_on": 3,
+   "non_fair_and_open": [],
+   "owner_status": "company",
+   "missing_ownership_record": false,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Montillo Electric, LLC",
+   "sells": "Electrical work and the generator project",
+   "paid": 1148455.0,
+   "payments": 17,
+   "resolutions_2008_on": 4,
+   "non_fair_and_open": [],
+   "owner_status": "share_missing",
+   "missing_ownership_record": false,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Tilcon New York Inc.",
+   "sells": "Road resurfacing and asphalt",
+   "paid": 1061371.19,
+   "payments": 184,
+   "resolutions_2008_on": 12,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Gabriele Roofing & Siding, Inc.",
+   "sells": "Roof repairs and replacement",
+   "paid": 921440.0,
+   "payments": 58,
+   "resolutions_2008_on": 7,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "S. Rotondi & Sons, Inc.",
+   "sells": "Leaf and yard-waste recycling",
+   "paid": 914445.29,
+   "payments": 226,
+   "resolutions_2008_on": 21,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Montana Construction Corp., Inc.",
+   "sells": "Sewer inspection, cleaning, relining and repair",
+   "paid": 891931.17,
+   "payments": 10,
+   "resolutions_2008_on": 2,
+   "non_fair_and_open": [],
+   "owner_status": "share_missing",
+   "missing_ownership_record": false,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Keystone Sports Construction",
+   "sells": "Softball field at Father Glotzbach Park",
+   "paid": 880414.62,
+   "payments": 6,
+   "resolutions_2008_on": 2,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Pierce Manufacturing, Inc.",
+   "sells": "Fire ladder truck",
+   "paid": 860943.0,
+   "payments": 2,
+   "resolutions_2008_on": 1,
+   "non_fair_and_open": [],
+   "owner_status": "company",
+   "missing_ownership_record": false,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "American Athletic Courts, Inc.",
+   "sells": "Rebuilding of DeMuro Park",
+   "paid": 841438.45,
+   "payments": 3,
+   "resolutions_2008_on": 2,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Beyer Ford and Beyer Fleet",
+   "sells": "Vehicles, bought under State contracts",
+   "paid": 813838.4,
+   "payments": 27,
+   "resolutions_2008_on": 0,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Foley, Incorporated",
+   "sells": "Loaders and other heavy equipment",
+   "paid": 810108.67,
+   "payments": 107,
+   "resolutions_2008_on": 3,
+   "non_fair_and_open": [],
+   "owner_status": "officer",
+   "missing_ownership_record": false,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "AT&T Mobility",
+   "sells": "Mobile phone service, bought under a State contract",
+   "paid": 807765.2,
+   "payments": 1024,
+   "resolutions_2008_on": 1,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Joseph M. Sanzari, Inc.",
+   "sells": "Emergency river-bank repair and flood work",
+   "paid": 766131.0,
+   "payments": 2,
+   "resolutions_2008_on": 2,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Louis Gargiulo Company, Inc.",
+   "sells": "Rebuilding of the Commission Chambers",
+   "paid": 765003.78,
+   "payments": 6,
+   "resolutions_2008_on": 1,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Advanced Enterprises Recycling",
+   "sells": "The bill lists don't say what for",
+   "paid": 725905.39,
+   "payments": 68,
+   "resolutions_2008_on": 0,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Fire & Safety Services, Ltd.",
+   "sells": "The bill lists don't say what for",
+   "paid": 707013.61,
+   "payments": 66,
+   "resolutions_2008_on": 0,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "W.B. Mason Company, Inc.",
+   "sells": "The bill lists don't say what for",
+   "paid": 676759.51,
+   "payments": 2069,
+   "resolutions_2008_on": 0,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Ben Shaffer Recreation, Inc.",
+   "sells": "Playground equipment and surfaces",
+   "paid": 668815.64,
+   "payments": 29,
+   "resolutions_2008_on": 2,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Mobile Techtronics, Inc.",
+   "sells": "The bill lists don't say what for",
+   "paid": 644002.41,
+   "payments": 165,
+   "resolutions_2008_on": 0,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "CDW Government",
+   "sells": "Computer hardware and software",
+   "paid": 640844.31,
+   "payments": 266,
+   "resolutions_2008_on": 3,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Turnout Uniforms, Inc.",
+   "sells": "Police and crossing-guard uniforms",
+   "paid": 622207.04,
+   "payments": 990,
+   "resolutions_2008_on": 17,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Atlantic Machinery",
+   "sells": "Street sweepers",
+   "paid": 586590.8,
+   "payments": 2,
+   "resolutions_2008_on": 1,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Philip M. Casciano (PMC Associates)",
+   "sells": "The bill lists don't say what for",
+   "paid": 544983.71,
+   "payments": 66,
+   "resolutions_2008_on": 0,
+   "non_fair_and_open": [],
+   "owner_status": "not checked",
+   "missing_ownership_record": false,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Zuccaro, Inc.",
+   "sells": "Municipal Plaza improvements",
+   "paid": 544958.4,
+   "payments": 3,
+   "resolutions_2008_on": 1,
+   "non_fair_and_open": [],
+   "owner_status": "officer",
+   "missing_ownership_record": false,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Waste Management of New Jersey",
+   "sells": "The bill lists don't say what for",
+   "paid": 540556.31,
+   "payments": 63,
+   "resolutions_2008_on": 0,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "IPS Group, Inc.",
+   "sells": "Parking meters and parking-management service",
+   "paid": 538585.13,
+   "payments": 80,
+   "resolutions_2008_on": 5,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Millennium Strategies, LLC",
+   "sells": "Grant writing",
+   "paid": 532617.8,
+   "payments": 142,
+   "resolutions_2008_on": 18,
+   "non_fair_and_open": [
+    "RES 64-13",
+    "RES 277-20",
+    "RES 182-21",
+    "RES 40-23",
+    "RES 324-23",
+    "RES 8-26"
+   ],
+   "owner_status": "officer",
+   "missing_ownership_record": false,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "SHI International Corp.",
+   "sells": "Computer and audio equipment",
+   "paid": 510039.45,
+   "payments": 33,
+   "resolutions_2008_on": 3,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Nutley Family Service Bureau",
+   "sells": "Food bank and services for residents",
+   "paid": 505057.19,
+   "payments": 42,
+   "resolutions_2008_on": 14,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Appraisal Systems, Inc.",
+   "sells": "Revaluation of all Township property",
+   "paid": 488790.0,
+   "payments": 20,
+   "resolutions_2008_on": 4,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Musco Sports Lighting, LLC",
+   "sells": "Sports-field lighting",
+   "paid": 477434.0,
+   "payments": 11,
+   "resolutions_2008_on": 2,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Gen-El Industries, Inc.",
+   "sells": "Breathing apparatus for the Fire Department",
+   "paid": 466183.89,
+   "payments": 47,
+   "resolutions_2008_on": 1,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Motorola Solutions, Inc.",
+   "sells": "Police radios and in-car video",
+   "paid": 461722.68,
+   "payments": 59,
+   "resolutions_2008_on": 2,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "Turn-Out Fire & Safety",
+   "sells": "Firefighter clothing and equipment, bought under State contracts",
+   "paid": 454781.98,
+   "payments": 559,
+   "resolutions_2008_on": 0,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "East Coast Emergency Lighting",
+   "sells": "Police-car parts, bought under State contracts",
+   "paid": 452429.24,
+   "payments": 67,
+   "resolutions_2008_on": 2,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  },
+  {
+   "vendor": "A. Gingerelli Construction, LLC",
+   "sells": "The bill lists don't say what for",
+   "paid": 440271.0,
+   "payments": 11,
+   "resolutions_2008_on": 1,
+   "non_fair_and_open": [],
+   "owner_status": "unknown",
+   "missing_ownership_record": true,
+   "source": "reports/vendor_totals.csv (payments table)",
+   "tag": "[DB]"
+  }
+ ],
+ "appointed_posts": [
+  {
+   "post": "Boards, in general",
+   "person": "",
+   "start": null,
+   "ends": null,
+   "measure_id": null,
+   "source_file": "2016-02-02_minutes_Minutes_3963e9.pdf",
+   "page_number": 35,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Boards, in general",
+   "person": "",
+   "start": null,
+   "ends": null,
+   "measure_id": null,
+   "source_file": "2017-09-11_minutes_Minutes_a6eba3.pdf",
+   "page_number": 42,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Chief financial officer",
+   "person": "Heather McNamara",
+   "start": "2024-01-01",
+   "ends": null,
+   "measure_id": "RES 6-24",
+   "source_file": "2024-01-02_resolution_BOC_Resolutions_-_1-2-24_dab4f1.pdf",
+   "page_number": 14,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Chief financial officer",
+   "person": "Stephanie Santana",
+   "start": "2024-01-01",
+   "ends": null,
+   "measure_id": "RES 273-24",
+   "source_file": "2024-10-15_resolution_BOC_Resolutions_-_10-15-24_35b8d1.pdf",
+   "page_number": 1,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Chief financial officer",
+   "person": "Stephanie Santana",
+   "start": "2024-04-08",
+   "ends": null,
+   "measure_id": "RES 88-24",
+   "source_file": "2024-04-16_resolution_BOC_Resolutions_-_4-16-24_a5d86e.pdf",
+   "page_number": 8,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Community development (CDBG) representative",
+   "person": "Joanne Cocchiola and Kathy Rempusheski",
+   "start": "2011-01-01",
+   "ends": "2011-12-31",
+   "measure_id": "RES 315-10",
+   "source_file": "2010-12-30_minutes_Minutes_208d52.pdf",
+   "page_number": 70,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Community development (CDBG) representative",
+   "person": "Alphonse Petracco and Kathy Rempusheski",
+   "start": "2013-01-01",
+   "ends": "2013-12-31",
+   "measure_id": "RES 37-13",
+   "source_file": "2013-02-05_minutes_Minutes_218f32.pdf",
+   "page_number": 76,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Community development (CDBG) representative",
+   "person": "Joseph P. Scarpelli and Kathy Rempusheski",
+   "start": "2016-05-17",
+   "ends": "2016-12-31",
+   "measure_id": "RES 173-16",
+   "source_file": "2016-06-21_resolution_BOC_Resolutions_-_6-21-16_46af84.pdf",
+   "page_number": 12,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Community development (CDBG) representative",
+   "person": "Mauro G. Tucci",
+   "start": "2020-05-19",
+   "ends": "2020-12-31",
+   "measure_id": "RES 139-20",
+   "source_file": "2020-06-16_resolution_Resolutions_791322.pdf",
+   "page_number": 7,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Community development (CDBG) representative",
+   "person": "Mauro G. Tucci and Kathy Rempusheski",
+   "start": "2021-01-01",
+   "ends": "2021-12-31",
+   "measure_id": "RES 307-20",
+   "source_file": "2020-12-15_resolution_Resolutions_19098c.pdf",
+   "page_number": 23,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Community development (CDBG) representative",
+   "person": "John V. Kelly, III and Kathy Rempusheski",
+   "start": "2024-05-21",
+   "ends": "2024-12-31",
+   "measure_id": "RES 141-24",
+   "source_file": "2024-05-21_resolution_BOC_Resolutions_-_5-21-24_987bc5.pdf",
+   "page_number": 11,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Community development (CDBG) representative",
+   "person": "Salvatore Ferraro",
+   "start": "2025-09-01",
+   "ends": "2025-12-31",
+   "measure_id": "RES 208-25",
+   "source_file": "2025-08-19_resolution_BOC_Resolutions_-_8-19-25_084dc8.pdf",
+   "page_number": 12,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Community development (CDBG) representative",
+   "person": "John V. Kelly, III and Salvatore Ferraro",
+   "start": "2026-01-01",
+   "ends": "2026-12-31",
+   "measure_id": "RES 355-25",
+   "source_file": "2025-12-16_resolution_BOC_Resolutions_-_12-16-25_81f7ef.pdf",
+   "page_number": 1,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Emergency management coordinator",
+   "person": "William Cassidy",
+   "start": "2019-01-15",
+   "ends": "2022-01-15",
+   "measure_id": "RES 56-19",
+   "source_file": "2019-02-19_resolution_Resolutions_d22288.pdf",
+   "page_number": 9,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Emergency management coordinator",
+   "person": "William Cassidy",
+   "start": "2022-01-16",
+   "ends": "2025-01-16",
+   "measure_id": "RES 83-23",
+   "source_file": "2023-03-21_resolution_BOC_Resolutions_-_3-21-23_b5759a.pdf",
+   "page_number": 11,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Fire official",
+   "person": "Paul Cafone",
+   "start": "2013-01-01",
+   "ends": null,
+   "measure_id": "RES 8-13",
+   "source_file": "2013-01-03_minutes_Minutes_2fe1b1.pdf",
+   "page_number": 43,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Historic Preservation Committee member",
+   "person": "James Levendusky",
+   "start": "2024-08-15",
+   "ends": null,
+   "measure_id": null,
+   "source_file": "2024-08-15_other_board_Historic_Preservation_Commission_minutes_HPC_Minutes_-_8-15-24_3f5e33.pdf",
+   "page_number": 1,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Historic Preservation Committee, Class C",
+   "person": "Jeanne Van Steen",
+   "start": "2013-08-01",
+   "ends": null,
+   "measure_id": "RES 114-13",
+   "source_file": "2013-04-25_minutes_Minutes_9c748d.pdf",
+   "page_number": 182,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Housing liaison",
+   "person": "Ceci Tramontana",
+   "start": "2018-06-19",
+   "ends": null,
+   "measure_id": "RES 158-18",
+   "source_file": "2018-06-19_resolution_Resolutions_c4b3c6.pdf",
+   "page_number": 15,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Housing liaison",
+   "person": "Lucy Jacobs",
+   "start": "2026-09-01",
+   "ends": null,
+   "measure_id": "RES 220-26",
+   "source_file": "2026-09-01_resolution_BOC_Resolutions_-_9-1-26_404171.pdf",
+   "page_number": 5,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Library Board trustee",
+   "person": "Anthony J. Iannarone",
+   "start": "1972-09",
+   "ends": null,
+   "measure_id": null,
+   "source_file": "2022-10-04_minutes_BOC_Minutes_-_10-4-22_f4ea28.pdf",
+   "page_number": 13,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Municipal Court Judge",
+   "person": "Michael J. Viola",
+   "start": "2009-09-01",
+   "ends": "2012-05-15",
+   "measure_id": "RES 237-09",
+   "source_file": "2009-09-01_agenda_Agenda_1453a7.pdf",
+   "page_number": 3,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Municipal Court Judge",
+   "person": "Joanne Cocchiola",
+   "start": "2011-12-30",
+   "ends": "2012-05-15",
+   "measure_id": "RES 267-11",
+   "source_file": "2011-12-06_minutes_Minutes_13200c.pdf",
+   "page_number": 125,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Municipal Court Judge",
+   "person": "Joanne Cocchiola",
+   "start": "2012-05-15",
+   "ends": "2015-05-15",
+   "measure_id": "RES 124-12",
+   "source_file": "2012-05-15_minutes_Minutes_02b658.pdf",
+   "page_number": 91,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Municipal Court Judge",
+   "person": "Joanne Cocchiola",
+   "start": "2015-05-15",
+   "ends": "2018-05-15",
+   "measure_id": "RES 140-15",
+   "source_file": "2015-05-19_agenda_Agenda_6b86b7.pdf",
+   "page_number": 2,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Municipal Court Judge",
+   "person": "Joanne Cocchiola",
+   "start": "2018-05-15",
+   "ends": "2021-05-15",
+   "measure_id": "RES 103-18",
+   "source_file": "2018-04-17_resolution_Resolutions_d92119.pdf",
+   "page_number": 4,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Municipal Court Judge",
+   "person": "Joanne Cocchiola",
+   "start": "2021-05-15",
+   "ends": "2024-05-15",
+   "measure_id": "RES 112-21",
+   "source_file": "2021-05-04_resolution_BOC_Resolutions_-_5-4-21_f917d0.pdf",
+   "page_number": 6,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Municipal Court Judge",
+   "person": "Alan Genitempo",
+   "start": "2022-02-15",
+   "ends": "2024-05-15",
+   "measure_id": "RES 61-22",
+   "source_file": "2022-02-15_resolution_BOC_Resolutions_-_2-15-22_acb120.pdf",
+   "page_number": 17,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Municipal Court Judge",
+   "person": "Alan Genitempo",
+   "start": "2024-05-21",
+   "ends": "2027-05-20",
+   "measure_id": "RES 130-24",
+   "source_file": "2024-05-21_minutes_BOC_Reorg_Resolutions_-_5-21-24_978b4f.pdf",
+   "page_number": 20,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Municipal Prosecutor",
+   "person": "Alan Genitempo",
+   "start": "2008-01-01",
+   "ends": "2008-05-20",
+   "measure_id": null,
+   "source_file": "2008-01-02_agenda_Agenda_3b70fc.pdf",
+   "page_number": 2,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Municipal Prosecutor",
+   "person": "Alan Genitempo",
+   "start": "2011-01-01",
+   "ends": "2012-05-15",
+   "measure_id": "RES 313-10",
+   "source_file": "2010-12-30_minutes_Minutes_208d52.pdf",
+   "page_number": 68,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Municipal Prosecutor",
+   "person": "Angelo Servidio",
+   "start": "2013-10-03",
+   "ends": "2013-12-31",
+   "measure_id": "RES 238-13",
+   "source_file": "2013-10-01_minutes_Minutes_771bcb.pdf",
+   "page_number": 64,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Municipal Prosecutor",
+   "person": "Angelo Servidio",
+   "start": "2013-10-03",
+   "ends": "2013-12-31",
+   "measure_id": "RES 250-13",
+   "source_file": "2013-10-15_minutes_Minutes_e2a48d.pdf",
+   "page_number": 112,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Municipal Prosecutor",
+   "person": "Angelo Servidio",
+   "start": "2014-01-01",
+   "ends": "2016-05-31",
+   "measure_id": "RES 142-14",
+   "source_file": "2014-06-17_minutes_Minutes_16998f.pdf",
+   "page_number": 88,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Municipal Prosecutor",
+   "person": "Angelo Servidio",
+   "start": "2016-05-17",
+   "ends": "2020-05-17",
+   "measure_id": "RES 143-16",
+   "source_file": "2016-05-17_resolution_BOC_Resolutions_-_5-17-16_Re-Org_a4bf39.pdf",
+   "page_number": 23,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Municipal Prosecutor",
+   "person": "Angelo Servidio",
+   "start": "2020-05-19",
+   "ends": "2024-05-21",
+   "measure_id": "RES 109-20",
+   "source_file": "2020-05-19_resolution_Resolutions_975d1e.pdf",
+   "page_number": 24,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Municipal Prosecutor",
+   "person": "Raymond Reddin",
+   "start": "2023-01-01",
+   "ends": "2023-12-31",
+   "measure_id": "RES 38-23",
+   "source_file": "2023-02-07_resolution_BOC_Resolutions_-_2-7-23_aa9698.pdf",
+   "page_number": 11,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Municipal Prosecutor",
+   "person": "Raymond Reddin",
+   "start": "2024-01-01",
+   "ends": "2024-12-31",
+   "measure_id": "RES 3-24",
+   "source_file": "2024-01-02_resolution_BOC_Resolutions_-_1-2-24_dab4f1.pdf",
+   "page_number": 11,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Municipal Prosecutor",
+   "person": "Raymond Reddin",
+   "start": "2025-01-01",
+   "ends": "2026-12-31",
+   "measure_id": "RES 22-26",
+   "source_file": "2026-02-03_resolution_BOC_Resolutions_-_2-3-26_b0d079.pdf",
+   "page_number": 2,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Municipal Prosecutor",
+   "person": "Raymond Reddin",
+   "start": "2027-01-01",
+   "ends": "2027-12-31",
+   "measure_id": "RES 368-26",
+   "source_file": "2026-12-01_agenda_BOC_Agenda_-_12-1-26_d69b2f.pdf",
+   "page_number": 6,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Planning Board member",
+   "person": "Carol Tangorra",
+   "start": null,
+   "ends": null,
+   "measure_id": null,
+   "source_file": "2018-11-20_minutes_Minutes_ed21be.pdf",
+   "page_number": 46,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Public Defender",
+   "person": "Angelo Servidio",
+   "start": "2008-01-01",
+   "ends": "2008-05-20",
+   "measure_id": null,
+   "source_file": "2008-01-02_agenda_Agenda_3b70fc.pdf",
+   "page_number": 2,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Public Defender",
+   "person": "Angelo Servidio",
+   "start": "2010-01-01",
+   "ends": "2010-12-31",
+   "measure_id": "RES 357-09",
+   "source_file": "2009-12-31_agenda_Agenda_17f621.pdf",
+   "page_number": 2,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Public Defender",
+   "person": "Angelo Servidio",
+   "start": "2011-01-01",
+   "ends": "2012-05-15",
+   "measure_id": "RES 314-10",
+   "source_file": "2010-12-30_minutes_Minutes_208d52.pdf",
+   "page_number": 69,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Public Defender",
+   "person": "Angelo Servidio",
+   "start": "2012-05-16",
+   "ends": "2012-12-31",
+   "measure_id": "RES 137-12",
+   "source_file": "2012-06-05_minutes_Minutes_38a155.pdf",
+   "page_number": 99,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Public Defender",
+   "person": "James Pomaco",
+   "start": "2014-01-01",
+   "ends": "2016-05-31",
+   "measure_id": "RES 143-14",
+   "source_file": "2014-06-17_minutes_Minutes_16998f.pdf",
+   "page_number": 89,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Public Defender",
+   "person": "Jonathan Bruno",
+   "start": "2016-10-03",
+   "ends": "2017-10-03",
+   "measure_id": "RES 276-16",
+   "source_file": "2016-11-01_resolution_Resolutions_79e89e.pdf",
+   "page_number": 25,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Public Defender",
+   "person": "Jonathan Bruno",
+   "start": "2018-01-01",
+   "ends": "2018-12-31",
+   "measure_id": "RES 34-18",
+   "source_file": "2018-02-06_resolution_Resolutions_58c59d.pdf",
+   "page_number": 10,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Public Defender",
+   "person": "Jonathan Bruno",
+   "start": "2019-01-01",
+   "ends": "2019-12-31",
+   "measure_id": "RES 2-19",
+   "source_file": "2019-01-02_resolution_Resolutions_0261b2.pdf",
+   "page_number": 2,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Public Defender",
+   "person": "Jonathan Bruno",
+   "start": "2020-01-01",
+   "ends": "2020-12-31",
+   "measure_id": "RES 10-20",
+   "source_file": "2020-01-14_resolution_Resolutions_e25f35.pdf",
+   "page_number": 4,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Public Defender",
+   "person": "Jonathan Bruno",
+   "start": "2021-01-01",
+   "ends": "2021-12-31",
+   "measure_id": "RES 13-21",
+   "source_file": "2021-01-19_resolution_BOC_Resolutions_-_1-19-21_2d545d.pdf",
+   "page_number": 2,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Public Defender",
+   "person": "Joseph Donatiello",
+   "start": "2022-02-15",
+   "ends": "2022-12-31",
+   "measure_id": "RES 59-22",
+   "source_file": "2022-02-15_resolution_BOC_Resolutions_-_2-15-22_acb120.pdf",
+   "page_number": 15,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Public Defender",
+   "person": "Joseph Donatiello",
+   "start": "2023-01-01",
+   "ends": "2023-12-31",
+   "measure_id": "RES 39-23",
+   "source_file": "2023-02-07_resolution_BOC_Resolutions_-_2-7-23_aa9698.pdf",
+   "page_number": 12,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Public Defender",
+   "person": "Joseph Donatiello",
+   "start": "2024-01-01",
+   "ends": "2024-12-31",
+   "measure_id": "RES 4-24",
+   "source_file": "2024-01-02_resolution_BOC_Resolutions_-_1-2-24_dab4f1.pdf",
+   "page_number": 12,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Public Defender",
+   "person": "Joseph Donatiello",
+   "start": "2025-01-01",
+   "ends": "2026-12-31",
+   "measure_id": "RES 23-26",
+   "source_file": "2026-02-03_resolution_BOC_Resolutions_-_2-3-26_b0d079.pdf",
+   "page_number": 3,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Public Defender",
+   "person": "Joseph Donatiello",
+   "start": "2027-01-01",
+   "ends": "2027-12-31",
+   "measure_id": "RES 369-26",
+   "source_file": "2026-12-01_agenda_BOC_Agenda_-_12-1-26_d69b2f.pdf",
+   "page_number": 6,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Purchasing agent",
+   "person": "Kathy Rempusheski",
+   "start": "2017-10-01",
+   "ends": null,
+   "measure_id": "RES 215-17",
+   "source_file": "2017-10-03_resolution_Resolutions_b2a034.pdf",
+   "page_number": 4,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Purchasing agent",
+   "person": "Denise D. Cafone",
+   "start": "2025-09-16",
+   "ends": null,
+   "measure_id": "RES 247-25",
+   "source_file": "2025-09-16_resolution_BOC_Resolutions_-_9-16-25_54d426.pdf",
+   "page_number": 4,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Registrar of vital statistics",
+   "person": "Meredith Blank",
+   "start": "2012-06-05",
+   "ends": "2015-06-05",
+   "measure_id": "RES 147-12",
+   "source_file": "2012-06-05_minutes_Minutes_38a155.pdf",
+   "page_number": 89,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Tax assessor",
+   "person": "George Librizzi",
+   "start": "2009-07-07",
+   "ends": null,
+   "measure_id": "RES 189-09",
+   "source_file": "2009-07-07_agenda_Agenda_4db080.pdf",
+   "page_number": 2,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Tax assessor",
+   "person": "Edmund Benjamin Brown",
+   "start": "2016-08-30",
+   "ends": null,
+   "measure_id": "RES 216-16",
+   "source_file": "2016-09-06_resolution_Resolutions_e578ca.pdf",
+   "page_number": 11,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Tax assessor",
+   "person": "Edmund Benjamin Brown",
+   "start": "2021-07-01",
+   "ends": null,
+   "measure_id": "RES 141-21",
+   "source_file": "2021-06-15_resolution_BOC_Resolutions_-_6-15-21_aafa40.pdf",
+   "page_number": 1,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Tax collector",
+   "person": "Rosemarie Berry",
+   "start": "2018-05-01",
+   "ends": "2022-04-30",
+   "measure_id": "RES 101-18",
+   "source_file": "2018-04-17_resolution_Resolutions_d92119.pdf",
+   "page_number": 2,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Tax collector",
+   "person": "Rosemarie Berry",
+   "start": "2023-01-01",
+   "ends": null,
+   "measure_id": "RES 27-23",
+   "source_file": "2023-01-17_resolution_BOC_Resolutions_-_1-17-23_d34e53.pdf",
+   "page_number": 23,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Township Attorney",
+   "person": "Kevin Harkins",
+   "start": "2008-01-01",
+   "ends": "2008-05-20",
+   "measure_id": null,
+   "source_file": "2008-01-02_agenda_Agenda_3b70fc.pdf",
+   "page_number": 2,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Township Attorney",
+   "person": "Kevin Harkins",
+   "start": "2011-01-01",
+   "ends": "2012-05-15",
+   "measure_id": "RES 312-10",
+   "source_file": "2010-12-30_minutes_Minutes_208d52.pdf",
+   "page_number": 67,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Township Attorney",
+   "person": "Alan Genitempo",
+   "start": "2014-01-01",
+   "ends": "2016-05-31",
+   "measure_id": "RES 141-14",
+   "source_file": "2014-06-17_minutes_Minutes_16998f.pdf",
+   "page_number": 87,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Township Attorney",
+   "person": "Alan Genitempo",
+   "start": "2016-05-17",
+   "ends": "2020-05-17",
+   "measure_id": "RES 142-16",
+   "source_file": "2016-05-17_resolution_BOC_Resolutions_-_5-17-16_Re-Org_a4bf39.pdf",
+   "page_number": 22,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Township Attorney",
+   "person": "Alan Genitempo",
+   "start": "2020-05-19",
+   "ends": "2024-05-21",
+   "measure_id": "RES 108-20",
+   "source_file": "2020-05-19_resolution_Resolutions_975d1e.pdf",
+   "page_number": 23,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Township Attorney",
+   "person": "Jonathan Bruno",
+   "start": "2022-02-15",
+   "ends": "2022-12-31",
+   "measure_id": "RES 60-22",
+   "source_file": "2022-02-15_resolution_BOC_Resolutions_-_2-15-22_acb120.pdf",
+   "page_number": 16,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Township Attorney",
+   "person": "Jonathan Bruno",
+   "start": "2023-01-01",
+   "ends": "2024-05-21",
+   "measure_id": "RES 37-23",
+   "source_file": "2023-02-07_resolution_BOC_Resolutions_-_2-7-23_aa9698.pdf",
+   "page_number": 10,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Township Attorney",
+   "person": "Jonathan Bruno",
+   "start": "2024-05-21",
+   "ends": "2025-05-20",
+   "measure_id": "RES 131-24",
+   "source_file": "2024-05-21_minutes_BOC_Reorg_Resolutions_-_5-21-24_978b4f.pdf",
+   "page_number": 21,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Township Attorney",
+   "person": "Jonathan Bruno",
+   "start": "2025-05-20",
+   "ends": "2026-05-19",
+   "measure_id": "RES 127-25",
+   "source_file": "2025-05-20_resolution_BOC_Resolutions_-_5-20-25_1256d5.pdf",
+   "page_number": 11,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Township Attorney",
+   "person": "Jonathan Bruno",
+   "start": "2026-05-20",
+   "ends": "2028-05-15",
+   "measure_id": "RES 170-26",
+   "source_file": "2026-07-07_resolution_BOC_Resolutions_-_7-7-26_c38cec.pdf",
+   "page_number": 26,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Township physician",
+   "person": "Maryann Alessio",
+   "start": "2012-08-03",
+   "ends": null,
+   "measure_id": "RES 173-12",
+   "source_file": "2012-07-03_minutes_Minutes_ce1a23.pdf",
+   "page_number": 68,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Zoning Board member",
+   "person": "Patricia Doherty",
+   "start": null,
+   "ends": null,
+   "measure_id": null,
+   "source_file": "2019-01-15_minutes_Minutes_0346f9.pdf",
+   "page_number": 80,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Zoning Board member",
+   "person": "James Citello (phonetic)",
+   "start": null,
+   "ends": null,
+   "measure_id": null,
+   "source_file": "2022-04-05_minutes_BOC_Minutes_-_4-5-22_0b6e0a.pdf",
+   "page_number": 53,
+   "tag": "[DB]"
+  },
+  {
+   "post": "Zoning official",
+   "person": "David Berry",
+   "start": "2010-01-26",
+   "ends": null,
+   "measure_id": "RES 22-10",
+   "source_file": "2010-01-26_minutes_Minutes_9bb9b2.pdf",
+   "page_number": 82,
+   "tag": "[DB]"
+  }
+ ],
+ "professional_firms": [
+  {
+   "firm": "Inglesino firm (several names)",
+   "role": "redevelopment, affordable-housing and general special counsel",
+   "paid": 2910500.29,
+   "payments": 382,
+   "tag": "[DB]"
+  },
+  {
+   "firm": "O'Toole Scrivo",
+   "role": "employment, tax and ON3 redevelopment counsel",
+   "paid": 276612.5,
+   "payments": 43,
+   "tag": "[DB]"
+  },
+  {
+   "firm": "Antonelli Kantor (Rivera)",
+   "role": "labor counsel",
+   "paid": 276805.0,
+   "payments": 31,
+   "tag": "[DB]"
+  },
+  {
+   "firm": "Bruno and Ferraro",
+   "role": "outside litigation counsel",
+   "paid": 14271.0,
+   "payments": 4,
+   "tag": "[DB]"
+  },
+  {
+   "firm": "Gaccione Pomaco",
+   "role": "outside litigation counsel for the Zoning Board",
+   "paid": 24709.5,
+   "payments": 18,
+   "tag": "[DB]"
+  },
+  {
+   "firm": "Hawkins Delafield & Wood",
+   "role": "bond counsel",
+   "paid": 216353.15,
+   "payments": 13,
+   "tag": "[DB]"
+  },
+  {
+   "firm": "Genova Burns",
+   "role": "railroad-matter counsel, 2018–2021 contracts",
+   "paid": 35859.93,
+   "payments": 18,
+   "tag": "[DB]"
+  },
+  {
+   "firm": "Piro Zinna",
+   "role": "land-use and tax-appeal counsel, contracts through 2022",
+   "paid": 405710.73,
+   "payments": 148,
+   "tag": "[DB]"
+  },
+  {
+   "firm": "Nisivoccia",
+   "role": "Township auditor",
+   "paid": 1876904.0,
+   "payments": 39,
+   "tag": "[DB]"
+  },
+  {
+   "firm": "Pennoni Associates",
+   "role": "engineer",
+   "paid": 2106680.73,
+   "payments": 672,
+   "tag": "[DB]"
+  },
+  {
+   "firm": "Ricci Planning",
+   "role": "planner to the land-use boards",
+   "paid": 112083.55,
+   "payments": 114,
+   "tag": "[DB]"
+  },
+  {
+   "firm": "DMR Architects",
+   "role": "redevelopment planner to 2025",
+   "paid": 242433.28,
+   "payments": 58,
+   "tag": "[DB]"
+  },
+  {
+   "firm": "FAR Planning",
+   "role": "redevelopment planner from 2025",
+   "paid": 72200.81,
+   "payments": 13,
+   "tag": "[DB]"
+  },
+  {
+   "firm": "Klein Traffic Consulting",
+   "role": "traffic reviewer",
+   "paid": 27830.0,
+   "payments": 13,
+   "tag": "[DB]"
+  },
+  {
+   "firm": "Ostergaard Acoustical Associates",
+   "role": "noise reviewer",
+   "paid": 8183.42,
+   "payments": 3,
+   "tag": "[DB]"
+  },
+  {
+   "firm": "Dassa Haines Architects",
+   "role": "architect",
+   "paid": 83490.0,
+   "payments": 14,
+   "tag": "[DB]"
+  },
+  {
+   "firm": "Appraisal Systems",
+   "role": "revaluation appraiser",
+   "paid": 488790.0,
+   "payments": 20,
+   "tag": "[DB]"
+  },
+  {
+   "firm": "Hendricks Appraisal",
+   "role": "tax-appeal appraiser",
+   "paid": 299510.0,
+   "payments": 45,
+   "tag": "[DB]"
+  },
+  {
+   "firm": "C. Walter Searle / World Associates",
+   "role": "insurance consultant and risk manager",
+   "paid": 110765.0,
+   "payments": 18,
+   "tag": "[DB]"
+  }
+ ],
+ "projects": [
+  {
+   "project": "ON3 / former Hoffmann-La Roche site",
+   "key_measures": [
+    "RES 199-16",
+    "ORD 3346",
+    "RES 186-18",
+    "ORD 3416",
+    "ORD 3417",
+    "RES 58-22",
+    "RES 189-25",
+    "ORD 3600",
+    "ORD 3617"
+   ],
+   "tag": "[DB]"
+  },
+  {
+   "project": "777 Bloomfield Avenue",
+   "key_measures": [
+    "ORD 3574",
+    "ORD 3575",
+    "RES 1-25",
+    "RES 13-25",
+    "RES 379-25"
+   ],
+   "tag": "[DB]"
+  },
+  {
+   "project": "Franklin Avenue / Ciccolini",
+   "key_measures": [
+    "RES 356-22",
+    "ORD 3571",
+    "RES 382-24",
+    "RES 118-26"
+   ],
+   "tag": "[DB]"
+  },
+  {
+   "project": "Diamond Spring",
+   "key_measures": [
+    "RES 137-22",
+    "RES 154-23",
+    "ORD 3562",
+    "RES 383-24",
+    "ORD 3576"
+   ],
+   "tag": "[DB]"
+  },
+  {
+   "project": "536–544 Washington Avenue",
+   "key_measures": [],
+   "tag": "[DB]"
+  }
+ ],
+ "officials_2026": [
+  {
+   "filer": "Diana Powell McGovern",
+   "body": "",
+   "position": "Attorney",
+   "term_expires": "",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 1,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Denise D Cafone",
+   "body": "Administration",
+   "position": "Municipal Clerk",
+   "term_expires": "",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 1,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Denise D Cafone",
+   "body": "Administration",
+   "position": "Qualified Purchasing Agent",
+   "term_expires": "08/31/2026",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 1,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Edmund Brown",
+   "body": "Administration",
+   "position": "Tax Assessor",
+   "term_expires": "",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 4,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Jonathan Bruno",
+   "body": "Borough of Rutherford",
+   "position": "Borough Attorney",
+   "term_expires": "",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 15,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Edmund Brown",
+   "body": "Borough of Wallington",
+   "position": "Tax Assessor",
+   "term_expires": "06/30/2024",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 4,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Michele O'Reilly",
+   "body": "Essex Regional Health Commission",
+   "position": "Board Member",
+   "term_expires": "",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 34,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Dante Gerard Intindola",
+   "body": "Historic Preservation Committee",
+   "position": "Alternate II Board Secretary",
+   "term_expires": "12/31/2025",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 45,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "James Levendusky",
+   "body": "Historic Preservation Committee",
+   "position": "Class B Member Chairman",
+   "term_expires": "05/14/2028",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 28,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "John Francis Demmer jr",
+   "body": "Historic Preservation Committee",
+   "position": "Class C Member Vice Chairperson",
+   "term_expires": "12/31/2026",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 41,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "John Simko",
+   "body": "Historic Preservation Committee",
+   "position": "Class C Member",
+   "term_expires": "12/31/2028",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 44,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Luke Evan Michels",
+   "body": "Historic Preservation Committee",
+   "position": "Alternate I",
+   "term_expires": "12/31/2026",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 42,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Luke Evan Michels",
+   "body": "Historic Preservation Committee",
+   "position": "Alternate I",
+   "term_expires": "12/31/2026",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 61,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Salvatore Corvino 6671036",
+   "body": "Historic Preservation Committee",
+   "position": "Class A Member",
+   "term_expires": "12/31/2026",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 56,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Michelle Salimbene Albert",
+   "body": "Library Board of Trustees",
+   "position": "Library Director",
+   "term_expires": "",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 65,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Edmund Brown",
+   "body": "Managerial Employee",
+   "position": "Tax Assessor",
+   "term_expires": "",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 4,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Denise D Cafone",
+   "body": "Municipal",
+   "position": "Municipal Clerk",
+   "term_expires": "06/19/2028",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 1,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Edmund Brown",
+   "body": "Municipal",
+   "position": "Tax Assessor",
+   "term_expires": "12/31/2026",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 4,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Joseph John Donatiello",
+   "body": "Municipal Court",
+   "position": "Public Defender",
+   "term_expires": "12/31/2024",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 7,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Christina Osieja",
+   "body": "Nutley Public Library",
+   "position": "Trustee",
+   "term_expires": "12/31/2027",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 60,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Jerilyn Margulies",
+   "body": "Nutley Public Library Board",
+   "position": "Designee for Superintendent of Schools",
+   "term_expires": "05/16/2028",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 26,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Pat R Ritacco",
+   "body": "Nutley Public Library Board",
+   "position": "Trustee",
+   "term_expires": "12/31/2026",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 7,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Salvatore Scarpelli",
+   "body": "Nutley Public Library Board",
+   "position": "Trustee",
+   "term_expires": "12/31/2029",
+   "file": "FDSFiles_10.pdf",
+   "page_number": 7,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Theresa Ruffo",
+   "body": "Nutley Public Library Board",
+   "position": "Mayor's Designee - Library Board",
+   "term_expires": "05/19/2028",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 36,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "WAYNE David GREENFEDER",
+   "body": "Nutley Public Library Board",
+   "position": "President/Trustee",
+   "term_expires": "12/31/2028",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 53,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "WAYNE David GREENFEDER",
+   "body": "Nutley Public Library Board",
+   "position": "President/Trustee",
+   "term_expires": "12/31/2028",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 56,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Barry Kozyra",
+   "body": "Planning Board",
+   "position": "Planning Board Attorney",
+   "term_expires": "12/31/2025",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 13,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Carol J Tangorra miss",
+   "body": "Planning Board",
+   "position": "Class IV Member Vice Chairwoman",
+   "term_expires": "12/31/2029",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 47,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "FRANK E CONTELLA",
+   "body": "Planning Board",
+   "position": "Class IV Alternate I",
+   "term_expires": "12/31/2025",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 26,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Gail Santasieri",
+   "body": "Planning Board",
+   "position": "Recording Secretary",
+   "term_expires": "12/31/2024",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 4,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Gail Santasieri",
+   "body": "Planning Board",
+   "position": "Recording Secretary",
+   "term_expires": "12/31/2026",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 57,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Gail Santasieri",
+   "body": "Planning Board",
+   "position": "Recording Secretary",
+   "term_expires": "12/31/2026",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 57,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Gerard Del Tufo",
+   "body": "Planning Board",
+   "position": "Class IV Member",
+   "term_expires": "12/31/2025",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 32,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "John V. Kelly",
+   "body": "Planning Board",
+   "position": "Class I Member",
+   "term_expires": "05/16/2028",
+   "file": "FDSFiles.pdf",
+   "page_number": 1,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Kathy G Rempusheski",
+   "body": "Planning Board",
+   "position": "Class IV Member",
+   "term_expires": "12/31/2027",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 51,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Larry Edward Marchese",
+   "body": "Planning Board",
+   "position": "Class IV Member",
+   "term_expires": "12/31/2025",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 22,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Luke Evan Michels",
+   "body": "Planning Board",
+   "position": "Class II Member",
+   "term_expires": "12/31/2026",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 61,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Mark Arcuti",
+   "body": "Planning Board",
+   "position": "Chairman",
+   "term_expires": "12/31/2025",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 10,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Michael Andrew Koribanick",
+   "body": "Planning Board",
+   "position": "Class I Member, Mayor's Designee",
+   "term_expires": "12/31/2028",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 40,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Michael Goitiandia",
+   "body": "Planning Board",
+   "position": "Class II Member",
+   "term_expires": "12/31/2026",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 50,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Paul Cafone",
+   "body": "Planning Board",
+   "position": "Chairman",
+   "term_expires": "12/31/2026",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 47,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Walter Smith",
+   "body": "Planning Board",
+   "position": "Class IV Member",
+   "term_expires": "12/31/2026",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 27,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "anthony Luciano malfitano",
+   "body": "Planning Board",
+   "position": "Class IV Member",
+   "term_expires": "12/31/2029",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 34,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Dipti Raja",
+   "body": "Planning Board & Zoning Board of Adjustments",
+   "position": "Engineer PE, LEED Green Associate",
+   "term_expires": "12/31/2025",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 66,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Bradford Graves",
+   "body": "Rent Leveling Board",
+   "position": "member",
+   "term_expires": "12/31/2025",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 10,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Gerard Parisi",
+   "body": "Rent Leveling Board",
+   "position": "Member",
+   "term_expires": "12/31/2025",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 1,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "James Andrew Kuchta",
+   "body": "Rent Leveling Board",
+   "position": "Chairman",
+   "term_expires": "12/31/2026",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 19,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Jason M Kirk",
+   "body": "Rent Leveling Board",
+   "position": "Alternate II",
+   "term_expires": "12/31/2028",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 37,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Joseph Michael Hannon",
+   "body": "Rent Leveling Board",
+   "position": "Rent Leveling Board Attorney",
+   "term_expires": "12/31/2025",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 47,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Marilyn R. R. Del Plato Ms.",
+   "body": "Rent Leveling Board",
+   "position": "Member",
+   "term_expires": "12/31/2025",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 13,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Stephen Tedesco",
+   "body": "Rent Leveling Board",
+   "position": "Member",
+   "term_expires": "12/31/2025",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 30,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "lori ann monaco ms",
+   "body": "Rent Leveling Board",
+   "position": "Member",
+   "term_expires": "12/31/2025",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 24,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Denise D Cafone",
+   "body": "Revenue & Finance Department Township of Nutley",
+   "position": "Qualified Purchasing Agent",
+   "term_expires": "09/17/2028",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 1,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Deyanira I Bartlett",
+   "body": "Revenue & Finance Department Township of Nutley",
+   "position": "Certified Municipal Financial Officer",
+   "term_expires": "12/31/2029",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 35,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Edmund Brown",
+   "body": "Tax Assessor",
+   "position": "Tax Assessor",
+   "term_expires": "06/30/2027",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 4,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Edmund Brown",
+   "body": "Tax Assessor",
+   "position": "Tax Assessor",
+   "term_expires": "",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 4,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "David b Berry m",
+   "body": "The Township of Nutley",
+   "position": "Construction Official/Zoning Official/ Building Sub-Code",
+   "term_expires": "",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 53,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Gerard Green",
+   "body": "Township Of Nutley",
+   "position": "Deputy Chief of Nutley Police Department",
+   "term_expires": "",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 31,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "John V. Kelly",
+   "body": "Township Of Nutley",
+   "position": "Public Affairs Director /Mayor",
+   "term_expires": "05/16/2028",
+   "file": "FDSFiles.pdf",
+   "page_number": 1,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Raymond Bruno Reddin",
+   "body": "Township Of Nutley",
+   "position": "Municipal Prosecutor",
+   "term_expires": "12/31/2025",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 15,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Alphonse Petracco",
+   "body": "Township of Nutley",
+   "position": "Public Safety Director",
+   "term_expires": "05/16/2028",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 41,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Anthony George Gagliardo",
+   "body": "Township of Nutley",
+   "position": "Resource Manager Coordinator",
+   "term_expires": "12/31/2027",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 38,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Christopher Formato",
+   "body": "Township of Nutley",
+   "position": "Terrorism Coordinator",
+   "term_expires": "12/31/2027",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 21,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Don Santangelo",
+   "body": "Township of Nutley",
+   "position": "Emergency Management Coordinator",
+   "term_expires": "12/31/2027",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 12,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Edmund Brown",
+   "body": "Township of Nutley",
+   "position": "Certified Tax Assessor & Real Estate Appraiser",
+   "term_expires": "06/30/2025",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 4,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Eleni Pettas",
+   "body": "Township of Nutley",
+   "position": "Municipal Clerk - Tenure",
+   "term_expires": "",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 38,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Frank Anthony DeMaio Sr",
+   "body": "Township of Nutley",
+   "position": "Disaster Recovery Coordinator",
+   "term_expires": "12/31/2027",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 44,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Gabriel Miller",
+   "body": "Township of Nutley",
+   "position": "Deputy Coordinator/Radiological Coordinator",
+   "term_expires": "12/31/2027",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 59,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Jason M Kirk",
+   "body": "Township of Nutley",
+   "position": "IT/Cybersecurity/Alert & Warning Coordinator",
+   "term_expires": "12/31/2027",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 37,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Jonathan Bruno",
+   "body": "Township of Nutley",
+   "position": "Municipal Attorney",
+   "term_expires": "05/16/2028",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 15,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Joseph P. Scarpelli",
+   "body": "Township of Nutley",
+   "position": "Public Works Director",
+   "term_expires": "05/16/2028",
+   "file": "FDSFiles_10.pdf",
+   "page_number": 4,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Michael Luzzi, Sr.",
+   "body": "Township of Nutley",
+   "position": "Superintendent of the Department of Public Works",
+   "term_expires": "",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 16,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Michele O'Reilly",
+   "body": "Township of Nutley",
+   "position": "Public Health Coordinator",
+   "term_expires": "12/31/2027",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 34,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Michele O'Reilly",
+   "body": "Township of Nutley",
+   "position": "Public Health Officer",
+   "term_expires": "",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 34,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Mike Kirk",
+   "body": "Township of Nutley",
+   "position": "Debris Manager Coordinator",
+   "term_expires": "12/31/2027",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 64,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Paul Cafone",
+   "body": "Township of Nutley",
+   "position": "Fire Chief",
+   "term_expires": "",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 47,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "ROSEMARIE BERRY",
+   "body": "Township of Nutley",
+   "position": "Tax Collector",
+   "term_expires": "",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 23,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Salvatore Scarpelli",
+   "body": "Township of Nutley",
+   "position": "Emerg. Ops. /Deputy Alert & Warnings Coordinator",
+   "term_expires": "01/01/2027",
+   "file": "FDSFiles_10.pdf",
+   "page_number": 7,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Thomas J Evans",
+   "body": "Township of Nutley",
+   "position": "Revenue & Finance Director",
+   "term_expires": "05/16/2028",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 29,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Thomas Joseph Strumolo",
+   "body": "Township of Nutley",
+   "position": "Police Chief",
+   "term_expires": "",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 54,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Frank Anthony DeMaio Sr",
+   "body": "Township of Nutley/Parks and Recreation Department",
+   "position": "Recreation Director",
+   "term_expires": "",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 44,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Theresa Sullivan Duva",
+   "body": "Zoning Board of Adjustmen",
+   "position": "Member",
+   "term_expires": "12/31/2026",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 63,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Frank Orlando Graziano",
+   "body": "Zoning Board of Adjustment",
+   "position": "Member Chairman",
+   "term_expires": "12/31/2027",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 4,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "John Cafone",
+   "body": "Zoning Board of Adjustment",
+   "position": "Member",
+   "term_expires": "12/31/2025",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 68,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Diana Powell McGovern",
+   "body": "Zoning Board of Adjustments",
+   "position": "Zoning Board of Adjustments Attorney",
+   "term_expires": "12/31/2025",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 1,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Gregory Emil Tolve",
+   "body": "Zoning Board of Adjustments",
+   "position": "Member",
+   "term_expires": "12/31/2026",
+   "file": "FDSFiles_13.pdf",
+   "page_number": 10,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Lori Castro",
+   "body": "Zoning Board of Adjustments",
+   "position": "Alternate 1",
+   "term_expires": "12/31/2024",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 59,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Marc Calicchio",
+   "body": "Zoning Board of Adjustments",
+   "position": "Alternate 2",
+   "term_expires": "12/31/2025",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 62,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Patricia Eileen Doherty",
+   "body": "Zoning Board of Adjustments",
+   "position": "Secretary",
+   "term_expires": "12/31/2028",
+   "file": "FDSFiles_11.pdf",
+   "page_number": 18,
+   "tag": "[OUTSIDE]"
+  },
+  {
+   "filer": "Robin LePre",
+   "body": "Zoning Board of Adjustments",
+   "position": "Alternate III Member",
+   "term_expires": "12/31/2025",
+   "file": "FDSFiles_12.pdf",
+   "page_number": 7,
+   "tag": "[OUTSIDE]"
+  }
+ ]
+}

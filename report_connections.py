@@ -202,10 +202,10 @@ def build(conn: sqlite3.Connection) -> None:
                f"2016. Everyone else won {won['other']} of {won['other'] + za['other', 'denied']} ({_share(won['other'], za['other', 'denied'])}).** "
                "The board approves nearly everything, so a donor's approval says little on its own. The match is on first and last name only, and "
                f"many gifts came years before or after the case. Lawyers applying for clients are left out. Gifts are from {ELEC}.\n")
-    out.append(table(["Decided", "Applicant", "Property", "Decision", "Vote", "Gifts under that name", "Source"], zd))
+    out.append(table(["Decided", "Applicant", "Decision", "Vote", "Gifts under that name", "Source"], [(*r[:2], *r[3:]) for r in zd]))
     out.append("\nThese applicants share a name with someone who sat on the board. The date shows when that name first appears on page 1 of the "
                "board's minutes, where attendance is listed:\n")
-    out.append(table(["Decided", "Applicant", "Property", "Decision", "Vote", "First listed at a meeting", "Source"], zm))
+    out.append(table(["Decided", "Applicant", "Decision", "Vote", "First listed at a meeting", "Source"], [(*r[:2], *r[3:]) for r in zm]))
     out.append("## 5. Gifts from people who share a name with an official or an owner\n")
     out.append(f"From {ELEC}. **Each row is a match on a name, not proof of identity.** The employer ELEC prints can support it or "
                "count against it. Officials are listed by post.\n")
