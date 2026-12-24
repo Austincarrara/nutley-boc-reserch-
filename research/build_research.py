@@ -5,8 +5,8 @@ Usage: python3 research/build_research.py [path/to/boc.sqlite3]
 
 Opens the database read-only. The main quotations, votes and totals used in FINDINGS.md,
 ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTIFICATIONS.md,
-PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md and CLAIMS_VS_RECORDS.md are listed below; the
-script exits with status 1 if any of them no longer matches. It does not rebuild ten hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
+PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md and
+PATTERNS_AND_PRICES.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild ten hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
 IRS filings), rescue_plan_projects.csv (from Treasury) and rescue_plan_reclassified.csv (checked below). It does recheck the Township
@@ -991,6 +991,98 @@ for d, who, p, w, r, rec in CLAIMS:
 save('claims_checked.csv', ['date', 'speaker', 'minutes_page', 'words', 'result', 'what_the_record_shows'], CLAIMS)
 for f, p, w in (('2018-11-07_minutes', 135, 'had to pay 100 percent of the municipal and school tax'), ('2018-12-18_minutes', 17, '2 percent a year'), ('2020-03-06_minutes', 6, 'money we set aside for the pilot that are due to the school'),
                 ('2025-06-17_minutes', 31, 'of which the municipal share is $93')): packet(f, p, w)
+
+# ---------- tenth review: PATTERNS_AND_PRICES.md ----------
+norm = lambda s: re.sub(r'[^A-Z0-9]', '', s.upper())
+def ident(prefix, p, vin):
+    r = q('select text from pages where source_file like ? and page_number=?', prefix + '%', p)
+    check(f'vehicle ID {vin} on {prefix} p.{p}', any(norm(vin) in norm(t) for t, in r), True)
+BOTH = [
+ ('2003 Ford E-250', '1FTNE24L53HA91070', '2021-08-17', 'RES 192-21', 5, 1661.00, 'Jersey One Auto Sales', '2022-02-01', 'RES 48-22', 27, 6508.50, 'Storm Ida, September 1, 2021'),
+ ('2002 GMC Yukon', '1GKEK13Z82J176845', '2021-08-17', 'RES 192-21', 5, 1561.00, 'Jersey One Auto Sales', '2022-02-01', 'RES 48-22', 27, 4759.50, 'Storm Ida, September 1, 2021'),
+ ('2018 Dodge Charger', '2C3CDXKTXJH248906', '2024-01-16', 'RES 09-24', 3, '', 'Bibbs Auto Recycling ($3,000 for seven vehicles)', '2022-05-17', 'RES 144-22', 4, 33063.59, 'accident, March 13, 2022'),
+]
+for v in BOTH:
+    ident(v[2] + '_resolution', v[4], v[1]); ident(v[7] + '_resolution', v[9], v[1])
+    packet(v[7] + '_resolution', v[9], f'{v[10]:,.2f}')
+    if v[5]: packet(v[2] + '_resolution', v[4], f'{v[5]:,.2f}')
+check('claims on the three', round(sum(v[10] for v in BOTH), 2), 44331.59)
+check('storm pair sold', BOTH[0][5] + BOTH[1][5], 3222.0)
+check('storm pair claimed', BOTH[0][10] + BOTH[1][10], 11268.0)
+save('vehicles_sold_and_insured.csv', ['vehicle', 'vin', 'sale_date', 'sale_resolution', 'sale_page', 'sale_price', 'buyer', 'claim_date', 'claim_resolution', 'claim_page', 'insurance_value', 'cause_of_loss'], BOTH)
+packet('2022-02-01_resolution', 27, 'were destroyed by the flood from Tropical Storm Ida while located at the Township Garage')
+packet('2022-05-17_resolution', 4, 'pick up the vehicle at 1 Tremont Place')
+packet('2022-05-17_minutes', 37, 'just to save some time')
+packet('2024-01-16_resolution', 3, 'is in possession of')
+packet('2022-08-02_resolution', 3, 'to be used for parts')
+TWINS = [
+ ('2012 Dodge Charger', '2C3CDXAT9CH260971', '2021-12-21', 10, 46635.50, '2C3CDXAT0CH260972', '2024-01-16', 3, '$3,000 for seven'),
+ ('2012 Dodge Charger', '2C3CDXAT9CH260971', '2021-12-21', 10, 46635.50, '2C3CDXAT2CH260973', '2025-08-19', 10, '$2,500 for six'),
+ ('2013 Dodge Charger', '2C3CDXAT2DH661313', '2021-12-21', 10, 48117.50, '2C3CDXAT7DH661310', '2024-01-16', 3, '$3,000 for seven'),
+ ('2013 Dodge Charger', '2C3CDXAT2DH661313', '2021-12-21', 10, 48117.50, '2C3CDXAT0DH661312', '2024-01-16', 3, '$3,000 for seven'),
+ ('2013 Dodge Charger', '2C3CDXAT2DH661313', '2021-12-21', 10, 48117.50, '2C3CDXAT9DH661311', '2025-08-19', 10, '$2,500 for six'),
+ ('2008 Crown Victoria', '2FAFP71V48X152486', '2021-12-21', 10, 16149.50, '2FAFP71V08X152484', '2025-08-19', 10, '$2,500 for six'),
+ ('2003 International truck', '3HTMNAAL73N585191', '2022-02-01', 27, 18819.50, '3HTMNAAL53N585190', '2022-08-16', 11, '$2,222.00'),
+ ('2005 Ford Ranger', '1FTYR15E25PA72481', '2022-02-01', 27, 8636.50, '1FTYR15E04PA72480', '2022-11-14', 6, '$2,353.99'),
+]
+serial = lambda p, d, s: check(f'serial {s} on {d} p.{p}', any(s in norm(t).replace('O', '0') for t, in q('select text from pages where source_file like ? and page_number=?', d + '_resolution%', p)), True)
+for v in TWINS:
+    serial(v[3], v[2], v[1][-6:]); serial(v[7], v[6], v[5][-6:]); packet(v[2] + '_resolution', v[3], f'{v[4]:,.2f}')
+save('near_twin_vehicles.csv', ['vehicle', 'insured_vin', 'claim_vote', 'claim_page', 'insurance_value', 'sold_vin', 'sale_vote', 'sale_page', 'sale_price'], TWINS)
+check('police vehicle claim adds up', round(sum((48117.50, 4878.50, 5867.50, 46635.50, 46929.50, 4736.00, 16149.50, 3308.33, 15437.00, 21225.00, 22607.50)), 2), 235891.83)
+REPL = ('22-00933', '22-00960', '22-00984', '22-00996', '22-04195', '22-04197', '22-04206', '21-03200')
+check('eight replacement orders', round(sum(paid('po_number=? and public_safety>0', x) for x in REPL), 2), 316917.72)
+check('order 22-00984 is twice 22-00933', paid("po_number='22-00984'"), 2 * paid("po_number='22-00933'"))
+check('paid February 20, 2024', q("select count(distinct po_number) from payments where meeting_date='2024-02-20' and po_number in ('22-00996','22-04195','22-04197','22-04206')")[0][0], 4)
+
+# the State form on increases over 20 percent, against the votes
+votes20 = {}
+for d, pro, amt in q("select meeting_date,professional,change_amount from change_orders where change_amount>0 and percent_of_original>20.05 and meeting_date between '2013' and '2026'"):
+    a = votes20.setdefault(d[:4], [0, 0, 0.0]); a[0] += 1; a[1] += (not pro); a[2] += amt
+rows = []
+for y, src, p, n, says, box in q('select list_year,source_file,page_number,row_count,state,box from (select list_year,source_file,page_number,' + ','.join(f'"{x[1]}" as {a}' for x, a in zip(q('pragma table_info(change_order_list_pages)')[3:6], ('row_count', 'state', 'box'))) + ' from change_order_list_pages) where list_year between 2013 and 2025 order by 1,2,3'):
+    a = votes20.get(str(y), [0, 0, 0.0]); rows.append((y, src, p, says, box or 'not read', n, a[0], a[1], round(a[2], 2)))
+save('change_order_forms.csv', ['increases_in_year', 'budget_file', 'page', 'form_says', 'none_box', 'rows_listed', 'increases_over_20_percent', 'of_those_not_professional', 'total_of_those_increases'], rows)
+check('increases over 20% by year', {y: a[0] for y, a in votes20.items()}, {'2013': 7, '2014': 9, '2015': 5, '2016': 9, '2017': 3, '2018': 6, '2019': 13, '2020': 7, '2021': 11, '2022': 13, '2023': 3, '2024': 7, '2025': 8})
+check('2020 and 2021 totals', (round(votes20['2020'][2], 2), round(votes20['2021'][2], 2), votes20['2020'][1], votes20['2021'][1]), (211979.73, 241155.39, 1, 0))
+check('2020 forms all ticked and blank', {(r[3], r[4]) for r in rows if r[0] == 2020}, {('blank', 'ticked')})
+quote('2020-05-05_resolution_Resolutions_a481c5.pdf', 5, 'for a total adjusted contract amount of $120,000.00')
+check('exact 20%', len([1 for a, b in q('select percent_this_order,percent_of_original from change_orders where change_amount>0 and professional=0') if any(x is not None and abs(x - 20) < .02 for x in (a, b))]), 8)
+check('non-professional increases', q('select count(*) from change_orders where change_amount>0 and professional=0')[0][0], 74)
+
+# leaf and brush recycling by department and order year; 23-00655 paid a 2022 bill
+LIMIT = {'20': 75000.0, '21': 76500.0, '22': 81253.18, '23': 107634.65, '24': 100000.0, '25': 81155.80}
+leaf = {y: [0.0, 0.0] for y in LIMIT}
+for po, amt, w in q("select po_number,amount,public_works from payments where upper(vendor) like '%ROTONDI%' and po_number>='20-' and po_number<'26-'"):
+    y = '22' if po == '23-00655' else po[:2]
+    leaf[y][0 if w else 1] += amt
+rows = [('20' + y, round(a, 2), round(b, 2), round(a + b, 2), LIMIT[y]) for y, (a, b) in sorted(leaf.items())]
+save('leaf_recycling_by_department.csv', ['orders_from', 'public_works', 'parks', 'total', 'limit_voted_with_increases'], rows)
+check('leaf totals', [r[1:4] for r in rows], [(76872.6, 45453.35, 122325.95), (69455.15, 15957.0, 85412.15), (76732.25, 17730.0, 94462.25), (106700.9, 28830.7, 135531.6), (86686.0, 29971.5, 116657.5), (81155.8, 19415.5, 100571.3)])
+check('Parks six years', round(sum(r[2] for r in rows), 2), 157358.05)
+check('Parks 2020 whole yards', sum(abs(a / 9.85 - round(a / 9.85)) < .001 for a, in q("select amount from payments where upper(vendor) like '%ROTONDI%' and po_number like '20-%' and parks_property>0")), 10)
+for d, p, w in (('2019-12-03', 13, 'not to exceed $75,000.00'), ('2020-12-15', 19, '$75,000.00'), ('2022-02-15', 6, '$1,500.00'), ('2023-02-21', 15, '$6,253.18'), ('2023-12-05', 13, '$95,000.00'), ('2024-02-20', 7, '$12,634.65'),
+                ('2024-02-06', 25, '$80,000.00'), ('2024-12-03', 10, '$20,000.00'), ('2026-04-07', 13, 'total adjusted contract amount of $81,155.80'), ('2025-12-16', 41, '$8.44 per cubic yard')): packet(d + '_resolution', p, w)
+
+# counsel's rate, library jobs, uniforms, electrical work, Viridian
+packet('2025-12-16_resolution', 14, 'has submitted a 2026 fee schedule to provide such services at an hourly rate of $250.00')
+packet('2026-04-21_resolution', 18, 'incorrectly stated the hourly rate'); packet('2026-04-21_resolution', 18, 'intended and correct rate was $295.00')
+packet('2024-12-17_resolution', 25, '$250.00'); packet('2023-11-09_resolution', 25, '$215.00'); packet('2025-07-01_resolution', 19, 'hourly rate of $295.00')
+packet('2022-12-06_resolution', 6, 'were received and opened on Wednesday, September 7, 2022'); packet('2023-01-17_resolution', 2, 'as a result of Value Engineering between the Architect and Contractor')
+packet('2021-09-21_resolution', 30, 'went out of business after signing a contract'); packet('2021-09-21_resolution', 30, '249,340.00')
+days = lambda a, b: (dt.date.fromisoformat(b) - dt.date.fromisoformat(a)).days
+check('library waits', (days('2022-09-07', '2022-12-06'), days('2020-10-14', '2021-09-21'), days('2021-08-17', '2021-09-01')), (90, 342, 15))
+check('library paid', (paid("po_number='23-00726'"), paid("po_number='21-03397'")), (800000.0, 280400.0))
+packet('2024-12-03_resolution', 14, '$147,000.00'); packet('2024-12-03_resolution', 14, '$12,500.00')
+packet('2024-06-06_agenda', 3, 'Total Amount: $60,500.00'); packet('2026-01-20_agenda', 3, 'Total: $168,500.00')
+check('uniforms paid', [paid("upper(vendor) like '%TURNOUT%' and meeting_date like ?", y + '%') for y in ('2025', '2026')], [75691.64, 73287.52])
+check('DNT paid', q("select count(*),sum(amount) from payments where upper(vendor) like 'DNT %' and meeting_date like '2026%'")[0], (8, 16125.0))
+vir = {}
+for a, d, m, amt, orig in q("select award_measure,meeting_date,measure_id,change_amount,original_amount from change_orders where contractor_family='VIRIDIAN' and change_amount>0 order by 1,2"):
+    vir.setdefault(a, [orig, orig, 0]); vir[a][1] += amt; vir[a][2] += 1
+save('viridian_contracts.csv', ['first_vote', 'started_at', 'increases', 'ended_at'], [(a, o, n, round(t, 2)) for a, (o, t, n) in sorted(vir.items())])
+check('Viridian contracts', [round(vir[a][1], 2) for a in ('RES 45-19', 'RES 163-18', 'RES 80-17')], [42383.75, 32995.98, 30441.56])
+check('Viridian paid', paid("upper(vendor) like '%VIRIDIAN%'"), 283323.12)
 
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))

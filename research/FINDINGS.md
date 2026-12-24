@@ -104,6 +104,20 @@ This review took nothing officials said on trust. It tested 11 public statements
 | KK | The 2023 bonds cost about 3.5%, not the 2.5% forecast, and debt rose after the Board heard it wouldn't | $3,515,000 rise | On the record |
 | LL | An extra police and fire pension bill was paid with no public explanation found | $721,172.35 | On the record; the reason is unknown |
 
+### Added in the tenth review
+
+This review compared records that should agree: vehicle ID numbers, prices for near-identical items, totals by department and the Township's own State forms. Details, facts against and sources are in [PATTERNS_AND_PRICES.md](PATTERNS_AND_PRICES.md). MM is the one to look at first.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| MM | Three vehicles appear both in a sale and in an insurance claim. The Board voted to sell two of them 15 days before the storm said to have destroyed them | $44,331.59 in claims | Strong on the ID numbers; what happened is unknown |
+| NN | A State form in the budget says no contract went more than 20% over its price in 2020. The Board had doubled one | $60,000 | On the record |
+| OO | Two departments bought from one leaf and brush contract, but only one's spending was counted against its limit | $122,325.95 on a $75,000 limit, 2020 | On the record; the limit's scope is the question |
+| PP | A lawyer's $250 hourly rate was called an error and raised to $295 four months after the vote | 18% more an hour | On the record |
+| QQ | One library job was cut by $150,000 after award; another was re-awarded 342 days after bids opened | $800,000 and $280,400 paid | Open question |
+| RR | A uniform contract was "extended" at 2.6 times its first amount; electrical bids led to no vote found | $159,500; $16,125 | On the record |
+| SS | One environmental firm's contracts often started under $17,500 and ended well over it | up to $42,383.75 | Weak alone |
+
 ## 1. Gifts during a no-bid contract
 
 - **Contract.** RES 323-23 (December 19, 2023) hired Iacullo, Martino & Reinitz for tax appeals as "a non-fair and open contract", up to $42,000, "from January 1, 2024 through December 31, 2024". It says "the contract will prohibit them from making any reportable contributions through the term of the contract" (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.9). All five members voted yes, Tucci included.
@@ -195,6 +209,8 @@ The Board defines a confirming order as "a purchase made without the issuance of
 RES 346-23 bought four vehicles from Koch 33 Ford for $156,579 without bids. It cited police and fire vehicles "destroyed during the Ida Storm on August 31, 2021" and supply shortages (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.36). Petracco told the Board, "If you wait 'til tomorrow, they'll be gone", and also, "I believe they're still part of the state bid that we used" (`2023-12-19_minutes_BOC_Minutes_-_12-19-23_d7ca81.pdf` pp.44–45). If a State contract covered them, no emergency was needed.
 
 **The notice.** It is on file at p.38 of the same document. Petracco signed it on December 15, 2023, and gave the "Date of emergency" as August 31, 2021. The Purchasing Agent approved up to $170,000. My first report missed this page and listed the notice as a record to request.
+
+**Replacements already ordered.** The storm destroyed eight police vehicles and one motorcycle. Before this emergency, Public Safety had already ordered what looks like eight cars and one motorcycle, for $316,917.72. Four of those cars were paid for on February 20, 2024, the same night as the emergency vehicles. That supports the claim that cars were scarce. See MM in [PATTERNS_AND_PRICES.md](PATTERNS_AND_PRICES.md).
 
 **Against.** Petracco did notify the Purchasing Agent in writing, as the law requires, and the notice is open about the date. All five members voted yes.
 

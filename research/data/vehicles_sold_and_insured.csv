@@ -1,0 +1,4 @@
+vehicle,vin,sale_date,sale_resolution,sale_page,sale_price,buyer,claim_date,claim_resolution,claim_page,insurance_value,cause_of_loss
+2003 Ford E-250,1FTNE24L53HA91070,2021-08-17,RES 192-21,5,1661.0,Jersey One Auto Sales,2022-02-01,RES 48-22,27,6508.5,"Storm Ida, September 1, 2021"
+2002 GMC Yukon,1GKEK13Z82J176845,2021-08-17,RES 192-21,5,1561.0,Jersey One Auto Sales,2022-02-01,RES 48-22,27,4759.5,"Storm Ida, September 1, 2021"
+2018 Dodge Charger,2C3CDXKTXJH248906,2024-01-16,RES 09-24,3,,"Bibbs Auto Recycling ($3,000 for seven vehicles)",2022-05-17,RES 144-22,4,33063.59,"accident, March 13, 2022"
