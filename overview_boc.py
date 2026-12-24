@@ -371,7 +371,7 @@ you supplied, kept apart from Township documents.</p>
 <ul class=f>{"".join(f"<li>{f}</li>" for f in findings if f)}</ul>
 
 <h2>Gifts from a firm close to a contract with that firm</h2>
-<div class=note>A lead to check, not a finding. N.J.S.A. 19:44A-20.5 bars a contract over $17,500 awarded other than
+<div class=note>N.J.S.A. 19:44A-20.5 bars a contract over $17,500 awarded other than
 through a fair and open process to a business that made a reportable contribution to a sitting member's campaign in
 the year before, and bars such a contractor from giving during the contract's term. Only ELEC can decide a violation.
 Rows where ELEC lists the firm itself as the giver; gifts by employees are in report section 6.8.</div>

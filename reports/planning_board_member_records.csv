@@ -405,8 +405,8 @@ meeting_date,member_key,seat,kind,answer,note,subject,all_members_answers,design
 2025-05-07,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 11, EXCUSED 2",0,2025-05-07_planning_board_Planning_Board_minutes_PB_Minutes_-_5-7-25_0878f5.pdf,1
 2025-05-21,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2025-05-21_planning_board_Planning_Board_minutes_PB_Minutes_-_5-21-25_db789d.pdf,1
 2025-05-21,KELLY,Mayor,attendance,PRESENT,late,,"PRESENT 11, EXCUSED 2",0,2025-05-21_planning_board_Planning_Board_minutes_PB_Minutes_-_5-21-25_db789d.pdf,1
-2025-05-21,SCARPELLI,Commissioner,vote,NO,,85 Grant Avenue,"YES 7, EXCUSED 1, NO 1",0,2025-05-21_planning_board_Planning_Board_minutes_PB_Minutes_-_5-21-25_db789d.pdf,2
-2025-05-21,SCARPELLI,Commissioner,vote,YES,,415 Prospect/58 Mountainview,"YES 8, EXCUSED 1",0,2025-05-21_planning_board_Planning_Board_minutes_PB_Minutes_-_5-21-25_db789d.pdf,2
+2025-05-21,SCARPELLI,Commissioner,vote,NO,,85 Grant Avenue,"YES 8, EXCUSED 3, NO 1",0,2025-05-21_planning_board_Planning_Board_minutes_PB_Minutes_-_5-21-25_db789d.pdf,2
+2025-05-21,SCARPELLI,Commissioner,vote,YES,,415 Prospect/58 Mountainview,"YES 8, EXCUSED 3, ABSTAIN 1",0,2025-05-21_planning_board_Planning_Board_minutes_PB_Minutes_-_5-21-25_db789d.pdf,2
 2025-05-21,SCARPELLI,Commissioner,vote,YES,,10 St. Paul's Place,"YES 10, EXCUSED 2",0,2025-05-21_planning_board_Planning_Board_minutes_PB_Minutes_-_5-21-25_db789d.pdf,4
 2025-05-21,KELLY,Mayor,vote,YES,,10 St. Paul's Place,"YES 10, EXCUSED 2",0,2025-05-21_planning_board_Planning_Board_minutes_PB_Minutes_-_5-21-25_db789d.pdf,4
 2025-06-04,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 12, EXCUSED 1",0,2025-06-04_planning_board_Planning_Board_minutes_PB_Minutes_-_6-4-25_8cd8d7.pdf,1
@@ -428,8 +428,8 @@ meeting_date,member_key,seat,kind,answer,note,subject,all_members_answers,design
 2025-08-20,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 10, EXCUSED 3",0,2025-08-20_planning_board_Planning_Board_minutes_PB_Minutes_-_8-20-25_78ee32.pdf,1
 2025-08-27,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf,1
 2025-08-27,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 10, EXCUSED 3",0,2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf,1
-2025-08-27,SCARPELLI,Commissioner,vote,YES,,777-789 Bloomfield Avenue,"YES 7, PRESENT 1, EXCUSED 1",0,2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf,3
-2025-08-27,KELLY,Mayor,vote,EXCUSED,,777-789 Bloomfield Avenue,"YES 7, PRESENT 1, EXCUSED 1",0,2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf,3
+2025-08-27,SCARPELLI,Commissioner,vote,YES,,777-789 Bloomfield Avenue,"YES 8, PRESENT 1, EXCUSED 1",0,2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf,3
+2025-08-27,KELLY,Mayor,vote,EXCUSED,,777-789 Bloomfield Avenue,"YES 8, PRESENT 1, EXCUSED 1",0,2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf,3
 2025-08-27,SCARPELLI,Commissioner,vote,YES,,Pre-Prepared Resolution,"YES 9, EXCUSED 1",0,2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf,3
 2025-08-27,KELLY,Mayor,vote,EXCUSED,,Pre-Prepared Resolution,"YES 9, EXCUSED 1",0,2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf,3
 2025-09-03,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 4",0,2025-09-03_planning_board_Planning_Board_minutes_PB_Minutes_-_9-3-25_881246.pdf,1
@@ -450,7 +450,7 @@ meeting_date,member_key,seat,kind,answer,note,subject,all_members_answers,design
 2025-12-03,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 3, EXCUSED 1",0,2025-12-03_planning_board_Planning_Board_minutes_PB_Minutes_-_12-3-25_6d003a.pdf,1
 2025-12-03,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 3, EXCUSED 1",0,2025-12-03_planning_board_Planning_Board_minutes_PB_Minutes_-_12-3-25_6d003a.pdf,1
 2025-12-03,SCARPELLI,Commissioner,vote,YES,,Franklin Avenue Redevelopment and Rehahilitation Area Application,"YES 7, ABSTAIN 2",0,2025-12-03_planning_board_Planning_Board_minutes_PB_Minutes_-_12-3-25_6d003a.pdf,2
-2025-12-03,SCARPELLI,Commissioner,vote,YES,,,YES 5,0,2025-12-03_planning_board_Planning_Board_minutes_PB_Minutes_-_12-3-25_6d003a.pdf,5
+2025-12-03,SCARPELLI,Commissioner,vote,YES,,3{12 Franklin Avenue I'reliminan /Final Sitc Plan Annlication,YES 9,0,2025-12-03_planning_board_Planning_Board_minutes_PB_Minutes_-_12-3-25_6d003a.pdf,5
 2025-12-17,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 7, EXCUSED 2",0,2025-12-17_planning_board_Planning_Board_minutes_PB_Minutes_-_12-17-25_7065d0.pdf,1
 2026-01-07,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 6, EXCUSED 1",0,2026-01-07_planning_board_Planning_Board_minutes_PB_Minutes_1-7-26_c86196.pdf,1
 2026-01-07,KELLY,Mayor,attendance,EXCUSED,,,"PRESENT 6, EXCUSED 1",0,2026-01-07_planning_board_Planning_Board_minutes_PB_Minutes_1-7-26_c86196.pdf,1
@@ -474,7 +474,7 @@ meeting_date,member_key,seat,kind,answer,note,subject,all_members_answers,design
 2026-05-20,SCARPELLI,Commissioner,vote,YES,,,YES 8,0,2026-05-20_planning_board_Planning_Board_minutes_PB_Minutes_-_5-20-26_ff67c0.pdf,3
 2026-06-03,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2026-06-03_planning_board_Planning_Board_minutes_PB_Minutes_-_6-3-26_f6d042.pdf,1
 2026-06-03,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 11, EXCUSED 2",0,2026-06-03_planning_board_Planning_Board_minutes_PB_Minutes_-_6-3-26_f6d042.pdf,1
-2026-06-03,SCARPELLI,Commissioner,vote,YES,,,YES 6,0,2026-06-03_planning_board_Planning_Board_minutes_PB_Minutes_-_6-3-26_f6d042.pdf,2
+2026-06-03,SCARPELLI,Commissioner,vote,YES,,,YES 8,0,2026-06-03_planning_board_Planning_Board_minutes_PB_Minutes_-_6-3-26_f6d042.pdf,2
 2026-06-17,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3, RECUSED 1",0,2026-06-17_planning_board_Planning_Board_minutes_PB_Minutes_-_6-17-26_c8e7f1.pdf,1
 2026-06-17,KELLY,Mayor,attendance,PRESENT,,,"PRESENT 9, EXCUSED 3, RECUSED 1",0,2026-06-17_planning_board_Planning_Board_minutes_PB_Minutes_-_6-17-26_c8e7f1.pdf,1
 2026-07-01,SCARPELLI,Commissioner,attendance,PRESENT,,,"PRESENT 10, EXCUSED 3",0,2026-07-01_planning_board_Planning_Board_minutes_PB_Minutes_-_7-1-26_09fdb2.pdf,1

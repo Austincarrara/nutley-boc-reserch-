@@ -118,7 +118,7 @@ _OFFICIAL_WORDS = re.compile(r"officials?(?:\s+in\s+office)?|\bmayor\b|chief\s+f
 _CAMPAIGN_WORDS = re.compile(r"\bcampaign|\bELEC\b|contribut|\bdonors?\b|\bdonations?\b|fund-?rais|\braised?\b|"
                              r"war\s*chest|election\s+(?:spending|expenses|finance)|\bexpenditures?\b", re.I)
 # Financial disclosure statements (Local Government Ethics Law): an outside record the user downloaded from DCA's FDS
-# search (boc_disclosures.py). Filers other than commissioners are shown by position, never by name.
+# search (boc_disclosures.py). Other filers are named with the Township position that made them file.
 _DISCLOSURE_WORDS = re.compile(r"\bdisclos|\bFDS\b|ethics\s+(?:law|form|filing)|sources?\s+of\s+income|income\s+sources?|"
                                r"business\s+interests?|\bemploy(?:er|ed|ment)\b|outside\s+(?:job|income|work)|"
                                r"\b(?:own|owns|owned)\s+(?:a\s+)?(?:business|company|firm|property|properties)|"
@@ -264,10 +264,10 @@ def contribution_sql(q: str, names: list[str]) -> list[tuple[str, tuple]]:
                     (*keys, *keys)))
     if re.search(r"vendor|payee|paid|payments?|contracts?|contractor|bill", q, re.I):
         who = " AND member_key IN (%s)" % ",".join("?" * len(names)) if names else ""
-        out.append(("SELECT match_basis, contributor_names, member_key, contributions, contributed, first_contribution, "
+        out.append(("SELECT match_basis, individual, contributor_names, member_key, contributions, contributed, first_contribution, "
                     "last_contribution, payee_names, payments, paid, first_payment, last_payment, resolutions, "
-                    "source_file, contribution_rows, 'same NAME only: identity not confirmed; legality not assessed' "
-                    f"AS caution FROM campaign_vendor_matches WHERE individual = 0{who} ORDER BY paid DESC LIMIT 60",
+                    "source_file, contribution_rows, 'matched on the name; individual=1 is a person' "
+                    f"AS match_note FROM campaign_vendor_matches WHERE 1 = 1{who} ORDER BY paid DESC LIMIT 60",
                     tuple(n.upper() for n in names)))
     return out
 
@@ -410,7 +410,7 @@ def boards_sql(q: str, names: list[str], years: list[str]) -> list[tuple[str, tu
 def disclosure_sql(q: str, names: list[str], years: list[str]) -> list[tuple[str, tuple]]:
     """Financial Disclosure Statements (an outside record): what the named commissioners reported, section by
     section, and the positions they listed; with no commissioner named, who filed which years. Other filers appear
-    only by the positions on their statements."""
+    by name with the positions and the business interests and income sources they listed."""
     prov = ("'Financial Disclosure Statement downloaded by the user from the DCA FDS search (outside record, not a "
             "Township document)' AS provenance")
     yf = (" AND s.year_of_service IN (%s)" % ",".join("?" * len(years))) if years else ""
@@ -431,11 +431,12 @@ def disclosure_sql(q: str, names: list[str], years: list[str]) -> list[tuple[str
         out.append((f"SELECT s.member_key, s.year_of_service, s.fds_id, s.filed_on, s.file_name, s.page_start, {prov} "
                     "FROM disclosure_statements s WHERE s.member_key IS NOT NULL" + yf +
                     " ORDER BY s.member_key, s.year_of_service", tuple(int(y) for y in years)))
-        out.append(("SELECT s.year_of_service, COUNT(DISTINCT s.fds_id) AS statements, "
-                    "GROUP_CONCAT(DISTINCT p.agency || ': ' || p.position) AS positions_listed, "
-                    "'other filers are shown by position only' AS note FROM disclosure_statements s JOIN "
-                    "disclosure_positions p USING (fds_id) WHERE s.member_key IS NULL" + yf +
-                    " GROUP BY s.year_of_service ORDER BY s.year_of_service", tuple(int(y) for y in years)))
+        out.append(("SELECT s.filer, s.year_of_service, s.fds_id, (SELECT GROUP_CONCAT(DISTINCT p.agency || ': ' || "
+                    "p.position) FROM disclosure_positions p WHERE p.fds_id = s.fds_id) AS positions_listed, "
+                    "(SELECT GROUP_CONCAT(i.section || ' ' || i.whose || ': ' || i.name, '; ') FROM disclosure_items i "
+                    "WHERE i.fds_id = s.fds_id AND i.none_reported = 0 AND i.section IN ('A', 'D')) AS income_and_business, "
+                    f"s.file_name, s.page_start, {prov} FROM disclosure_statements s WHERE s.member_key IS NULL" + yf +
+                    " ORDER BY s.year_of_service DESC, s.filer", tuple(int(y) for y in years)))
     return out
 
 

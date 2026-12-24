@@ -65,12 +65,11 @@ def _db() -> sqlite3.Connection:
     return conn
 
 
-def test_agent_disclosure_queries_name_commissioners_only():
+def test_agent_disclosure_queries_cover_commissioners_and_other_filers():
     conn = _db()
     named = boc_agent.disclosure_sql("What business interests did Tucci disclose?", ["TUCCI"], [])
     assert named
     for sql, params in named:
-        assert not re.search(r"\bfiler\b", sql)               # the filer's printed name is never selected
         rows = conn.execute(sql, params).fetchall()
         assert rows and all(r[0] == "TUCCI" for r in rows)    # only the named commissioner's statement
         assert "outside record" in sql
@@ -79,7 +78,9 @@ def test_agent_disclosure_queries_name_commissioners_only():
     unnamed = boc_agent.disclosure_sql("Who filed financial disclosure statements in 2026?", [], ["2026"])
     commissioners, others = (conn.execute(s, p).fetchall() for s, p in unnamed)
     assert [r[0] for r in commissioners] == ["TUCCI"]
-    assert others == [(2026, 1, "Zoning Board of Adjustment: Member", "other filers are shown by position only")]
+    assert [(r[0], r[3], r[4]) for r in others] == [
+        ("Private Q Person", "Zoning Board of Adjustment: Member", "A Self: Example Fence Co.")]
+    assert "outside record" in others[0][-1]
 
 
 def test_disclosure_questions_are_routed_and_noted():
@@ -184,3 +185,15 @@ def test_every_template_query_passes_the_read_only_guard():
               "How did Evans vote on Ordinance 3574?", "Who sold 777 Bloomfield Avenue to the Township?"):
         for sql, _ in boc_agent.template_sql(q):
             boc_db.validate_select(sql)
+
+
+def test_a_gift_matched_on_an_exact_and_a_similar_name_is_listed_once_with_the_right_giver():
+    """The firm's own gifts were listed twice, the second time as 'an employee of' the firm."""
+    import csv
+    from pathlib import Path
+    with open(Path(boc_agent.__file__).parent / "reports" / "campaign_timing.csv", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    keys = [(r["sheet_row"], r["resolution"], r["resolution_date"]) for r in rows]
+    assert len(keys) == len(set(keys))
+    firm = [r["giver_is"] for r in rows if r["name_in_elec"] == "ANTONELLI KANTOR RIVERA"]
+    assert firm and set(firm) == {"the giver"}

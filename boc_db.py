@@ -338,8 +338,8 @@ campaign_contributions(source_file TEXT, row_number INT, member_key TEXT, recipi
 campaign_vendor_matches(match_basis TEXT, name_key TEXT, contributor_names TEXT, member_key TEXT, contributions INT,
       contributed REAL, first_contribution TEXT, last_contribution TEXT, contribution_rows TEXT, individual INT,
       payee_names TEXT, payments INT, paid REAL, first_payment TEXT, last_payment TEXT, resolutions TEXT)
-  -- a contributor (or the employer a contributor listed) whose NAME equals a bill-list payee's. A name match is
-  --   not proof of identity, and nothing here says a law was broken; say both when you use it.
+  -- a contributor (or the employer a contributor listed) whose NAME equals a bill-list payee's, or
+  --   ('... (similar name)') begins with it or is begun by it. Say which kind of match a link rests on.
   -- OUTSIDE RECORD: NJ ELEC campaign-finance summaries (one row per member per election) and filing logs, from a
   --   document the USER supplied (document_type 'outside_record'). Not a Township record and not checked against
   --   ELEC: say "according to the ELEC summary the user supplied" whenever you use it. Totals are ELEC's online

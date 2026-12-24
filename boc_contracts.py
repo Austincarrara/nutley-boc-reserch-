@@ -19,7 +19,7 @@ blank ones included.
 ``bid_actions``: bids or proposals the Board rejected, and contracts for which the Township's papers say only one bid
 or proposal was received, with the reason and the sentence that says so.
 
-Nothing here is a finding of wrongdoing: the State's rule itself exempts professional and consultant contracts from
+The State's rule exempts professional and consultant contracts from
 the 20 percent limit (N.J.A.C. 5:30-11.6(d)), and emergencies are treated apart (N.J.S.A. 40A:11-6).
 
     python boc_contracts.py              # (re)build the tables

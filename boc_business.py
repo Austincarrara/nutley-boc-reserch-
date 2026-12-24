@@ -24,8 +24,7 @@ bill lists for each firm. Where a row comes from:
 * ``other_government``: another public body's website (the State's insurance department, a purchasing cooperative).
 
 The table names people only as owners or officers of a business, in the role the record states. Buyers and sellers who
-are private individuals stay unnamed. A shared name, address or owner is a fact about the records, not proof of a
-conflict of interest.
+are private individuals stay unnamed.
 """
 
 from __future__ import annotations

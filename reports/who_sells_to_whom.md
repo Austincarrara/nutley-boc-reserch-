@@ -2,7 +2,7 @@
 
 Nutley Board of Commissioners knowledge base, built Dec 24, 2026. It covers land and buildings, goods and services, surplus equipment and liquor licences. Sales, owners and votes carry the page, deed or website they came from. Totals add up the bill lists.
 
-**How to read it.** People are named only as owners or officers of a business, in the role a public record gives them. Homeowners, residents and campaign donors aren't named. A shared name, owner or address is a fact about the records. It isn't proof of a conflict of interest, a profit or any wrongdoing.
+**How to read it.** People are named only as owners or officers of a business, in the role a public record gives them. Homeowners, residents and campaign donors aren't named.
 
 **Sources.** A file name in `this style` is a Township document. "Essex County Register, instrument …" is a deed in the [Register's public search](https://press.essexregister.com/prodpress/TermsOfUse.aspx). "State sales file" is the [Division of Taxation's list of deeds](https://www.nj.gov/treasury/taxation/lpt/statdata.shtml).
 
@@ -659,7 +659,7 @@ These 112 firms were paid $90,043,671.15 on the bill lists online, Jan 5, 2016 t
 
 ### 6.1 Firms on this list that gave to a commissioner's campaign in the firm's own name
 
-From the ELEC contributions file, matched by name only. A lawful gift isn't evidence of anything improper. Section 6.8 of the knowledge report covers these gifts and the pay-to-play rules.
+From the ELEC contributions file, matched by name. Section 6.8 of the knowledge report covers these gifts and the pay-to-play rules.
 
 | Firm | Gifts |
 |---|---|
@@ -728,7 +728,7 @@ From the State disclosure forms supplied for this project. Jobs, rentals, pensio
 
 ### 8.1 Businesses that other Township officers and board members disclosed, and the Township paid
 
-People are listed by role, not by name. Several of these firms hold the job through the Board's own contract, so the payments are what the contract provides for. Doing business with the Township openly isn't wrongdoing.
+People are listed by role, not by name. Several of these firms hold the job through the Board's own contract, so the payments are what the contract provides for.
 
 | Role | Business | Disclosed as | Form | Paid by the Township |
 |---|---|---|---|---|

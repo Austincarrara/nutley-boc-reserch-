@@ -1,6 +1,6 @@
 # Nutley Board of Commissioners: knowledge report
 
-Built 2026-12-24T03:02 from `data/boc.sqlite3`. Every figure is a count from the database; every row names its file and page; every quotation is verbatim. Where the record is silent the report says so. Full lists are in the CSV files beside this report.
+Built 2026-12-24T03:24 from `data/boc.sqlite3`. Every figure is a count from the database; every row names its file and page; every quotation is verbatim. Where the record is silent the report says so. Full lists are in the CSV files beside this report.
 
 Contents: 1 What the database holds · 2 The commissioners · 3 Mayors and directors · 4 How the Board votes · 5 Ordinances · 6 Money, contracts and interests · 7 Changes after 2026-11-05 · 8 Inconsistencies in the Township's documents · 9 Records not online (OPRA) · 10 NJ law (verbatim) · 11 Asking the agent
 
@@ -72,7 +72,7 @@ Recorded votes (one row per member per roll call): **46,184** in **9,334** roll 
 | partial_abstention | minutes | 34 |
 | duplicate_measure_number | certified_grid | 29 |
 | speaker_mismatch | minutes | 28 |
-| certification_date_conflict | certified_grid | 22 |
+| certification_date_conflict | certified_grid | 23 |
 | grid_unreadable | certified_grid | 21 |
 | source_conflict | minutes | 21 |
 | grid_unassigned | certified_grid | 17 |
@@ -1182,7 +1182,7 @@ The clerk printed each in full with its planned dates, marked as not introduced 
 
 ## 6. Money, contracts and interests: what the record shows
 
-This section lists documented facts that bear on incentives: the members' own pay, contracts awarded without public bidding, tax agreements with developers, and what the Board discusses in closed session. The documents do not state motives, and none of these items is, by itself, evidence of wrongdoing. Campaign contributions come from the ELEC files the user supplied, not from Township records (6.8).
+This section lists documented facts that bear on incentives: the members' own pay, contracts awarded without public bidding, tax agreements with developers, and what the Board discusses in closed session. Campaign contributions come from the ELEC files the user supplied, not from Township records (6.8).
 
 ### 6.1 The commissioners' own pay (salary ordinances)
 
@@ -1496,45 +1496,57 @@ The 20 largest givers that are organisations (unions, PACs, party and candidate 
 **76** contributions ($17,820.00) came from people who gave the Township of Nutley as their employer: TUCCI 29 ($7,000.00), PETRACCO 24 ($4,080.00), SCARPELLI 16 ($5,350.00), EVANS 7 ($1,390.00). Township employees may lawfully give to campaigns; this is listed because the commissioners direct the departments they work in.
 
 
-**Givers whose name matches a payee on the Township's bill lists.** This is a match of *names*: the same name can belong to a different firm, and an employee who lists a firm as employer is not the firm. A match is a lead to check, not a finding. Organisations only; matches on a private individual's own name are only counted.
+**Givers whose name matches a payee on the Township's bill lists.** This is a match of *names*: '(similar name)' means one name begins with the other. An employee who lists a firm as employer is not the firm. Organisations only; matches on a private individual's own name are only counted.
 
 | Payee is | Name in ELEC | To | Gifts | Given ($) | Given | Bill-list payee | Payments | Paid ($) | Paid | Resolutions naming the payee |
 |---|---|---|---|---|---|---|---|---|---|---|
-| the giver | GABRIELE ROOFING & SIDING INC | TUCCI | 1 | 500.00 | 2016-02-12 to 2016-02-12 | GABRIELE ROOFING & SIDING INC | 48 | 846,040.00 | 2018-09-04 to 2026-09-01 | RES 274-18 (2018-11-20); RES 116-20 (2020-05-19); RES 166-21 (2021-07-06); RES 194-22 (20… |
-| the giver | TURN OUT UNIFORMS, INC | PETRACCO | 1 | 200.00 | 2025-10-02 to 2025-10-02 | TURNO UT UNIFORMS; TURNOUT UN IFORMS; TURNOUT UN.… | 970 | 610,049.07 | 2016-01-19 to 2026-12-01 | RES 136-10 (2010-05-18); RES 156-11 (2011-07-19); RES 133-12 (2012-05-15); RES 141-13 (20… |
-| giver's employer | TURN OUT UNIFORMS | TUCCI | 1 | 250.00 | 2016-02-12 to 2016-02-12 | TURNO UT UNIFORMS; TURNOUT UN IFORMS; TURNOUT UN.… | 970 | 610,049.07 | 2016-01-19 to 2026-12-01 | RES 136-10 (2010-05-18); RES 156-11 (2011-07-19); RES 133-12 (2012-05-15); RES 141-13 (20… |
-| giver's employer | MILLENNIUM STRATEGIES LLC | TUCCI | 1 | 250.00 | 2011-12-07 to 2011-12-07 | MILLENNIUM STRATEGIES LLC | 117 | 449,709.14 | 2018-04-03 to 2026-11-05 | RES 206-10 (2010-08-17); RES 64-13 (2013-02-19); RES 65-15 (2015-03-03); RES 69-16 (2016-… |
-| giver's employer | TURN OUT FIRE AND SAFETY | TUCCI | 1 | 200.00 | 2019-02-27 to 2019-02-27 | TURN-OUT FIRE & SAFETY; TURNOUT FIRE & SAFETY; TU… | 547 | 447,287.26 | 2016-01-19 to 2026-10-20 |  |
+| giver's employer (similar name) | PASSAIC VALLEY SEWERAGE COMMISSIONERS | TUCCI | 1 | 700.00 | 2019-02-27 to 2019-02-27 | PASSAIC VALLEY SEW; PASSAIC VALLEY SEWER; PASSAIC… | 50 | 36,445,106.57 | 2016-02-02 to 2026-10-20 |  |
+| giver's employer (similar name) | PASSAIC VALLEY WATER COMMISSION | TUCCI | 1 | 200.00 | 2017-11-02 to 2017-11-02 | PASSAIC VALLEY WATER; PASSAIC VALLEY WATER COM; P… | 254 | 8,974,311.32 | 2016-02-02 to 2026-11-05 |  |
+| the giver | GABRIELE ROOFING & SIDING INC | TUCCI | 1 | 500.00 | 2016-02-12 to 2016-02-12 | GABRIELE ROOFING & SIDING INC | 49 | 895,040.00 | 2018-09-04 to 2026-09-01 | RES 274-18 (2018-11-20); RES 116-20 (2020-05-19); RES 166-21 (2021-07-06); RES 194-22 (20… |
+| the giver | TURN OUT UNIFORMS, INC | PETRACCO | 1 | 200.00 | 2025-10-02 to 2025-10-02 | TURNO UT UNIFORMS; TURNOUT UN IFORMS; TURNOUT UN.… | 973 | 618,542.02 | 2016-01-19 to 2026-12-01 | RES 136-10 (2010-05-18); RES 156-11 (2011-07-19); RES 133-12 (2012-05-15); RES 141-13 (20… |
+| giver's employer | TURN OUT UNIFORMS | TUCCI | 1 | 250.00 | 2016-02-12 to 2016-02-12 | TURNO UT UNIFORMS; TURNOUT UN IFORMS; TURNOUT UN.… | 973 | 618,542.02 | 2016-01-19 to 2026-12-01 | RES 136-10 (2010-05-18); RES 156-11 (2011-07-19); RES 133-12 (2012-05-15); RES 141-13 (20… |
+| giver's employer | TURN OUT FIRE AND SAFETY | TUCCI | 1 | 200.00 | 2019-02-27 to 2019-02-27 | TURN-OUT FIRE & SAFETY; TURNOUT FIRE & SAFETY; TU… | 557 | 453,622.21 | 2016-01-19 to 2026-10-20 |  |
+| giver's employer | MILLENNIUM STRATEGIES LLC | TUCCI | 1 | 250.00 | 2011-12-07 to 2011-12-07 | MILLENNIUM STRATEGIES LLC | 118 | 452,625.80 | 2018-04-03 to 2026-11-05 | RES 206-10 (2010-08-17); RES 64-13 (2013-02-19); RES 65-15 (2015-03-03); RES 69-16 (2016-… |
 | giver's employer | THOMAS GRECO PUBLISHING | PETRACCO | 1 | 500.00 | 2019-11-01 to 2019-11-01 | THOMAS GRECO PUBLISHING, INC | 57 | 379,250.00 | 2022-02-15 to 2026-12-01 | RES 323-21 (2021-11-30); RES 127-22 (2022-04-19); RES 270-22 (2022-10-04); RES 230-23 (20… |
 | giver's employer | THOMAS GRECO PUBLISHING | SCARPELLI | 1 | 500.00 | 2020-03-10 to 2020-03-10 | THOMAS GRECO PUBLISHING, INC | 57 | 379,250.00 | 2022-02-15 to 2026-12-01 | RES 323-21 (2021-11-30); RES 127-22 (2022-04-19); RES 270-22 (2022-10-04); RES 230-23 (20… |
 | the giver | THOMAS GRECO PUBLISHING INC | TUCCI | 1 | 500.00 | 2012-04-10 to 2012-04-10 | THOMAS GRECO PUBLISHING, INC | 57 | 379,250.00 | 2022-02-15 to 2026-12-01 | RES 323-21 (2021-11-30); RES 127-22 (2022-04-19); RES 270-22 (2022-10-04); RES 230-23 (20… |
 | giver's employer | THOMAS GRECO PUBLISHING | TUCCI | 2 | 1,000.00 | 2019-02-27 to 2020-02-25 | THOMAS GRECO PUBLISHING, INC | 57 | 379,250.00 | 2022-02-15 to 2026-12-01 | RES 323-21 (2021-11-30); RES 127-22 (2022-04-19); RES 270-22 (2022-10-04); RES 230-23 (20… |
-| the giver | VIOLA BROTHERS INC | PETRACCO | 1 | 2,500.00 | 2016-03-15 to 2016-03-15 | VIOLA BROTHERS; VIOLA BROTHERS INC; VIOLA BROTHER… | 500 | 305,177.87 | 2016-01-19 to 2026-12-01 |  |
-| giver's employer | OTOOLE SCRIVO LLC,O'TOOLE SCRIVO | TUCCI | 4 | 4,000.00 | 2020-03-16 to 2024-06-04 | O'TOOLE SCRIVO, LLC | 43 | 276,612.50 | 2024-02-20 to 2026-12-01 | RES 296-23 (2023-11-21); RES 214-24 (2024-08-20); RES 361-24 (2024-12-03); RES 8-24 (2025… |
+| the giver | VIOLA BROTHERS INC | PETRACCO | 1 | 2,500.00 | 2016-03-15 to 2016-03-15 | VIOLA BROTHERS; VIOLA BROTHERS INC; VIOLA BROTHER… | 506 | 308,405.87 | 2016-01-19 to 2026-12-01 |  |
+| giver's employer | OTOOLE SCRIVO LLC,O'TOOLE SCRIVO | TUCCI | 4 | 4,000.00 | 2020-03-16 to 2024-06-04 | O'TOOLE SCRIVO, LLC | 43 | 276,612.50 | 2024-02-20 to 2026-12-01 | RES 296-23 (2023-11-21); RES 214-24 (2024-08-20); RES 361-24 (2024-12-03); RES 8-25 (2025… |
 | the giver | NUTLEY PARK SHOPRITE,NUTLEY PARK SHOPRITE INC | EVANS | 2 | 1,500.00 | 2010-05-20 to 2024-02-20 | NUTLEY PARK SHOP RITE; NUTLEY PARK SHOP-RITE; NUT… | 543 | 183,783.14 | 2016-01-19 to 2026-12-01 |  |
 | the giver | NUTLEY PARK SHOPRITE INC,NUTLEY PARK SHOP RITE INC | KELLY | 2 | 1,000.00 | 2023-06-12 to 2023-10-16 | NUTLEY PARK SHOP RITE; NUTLEY PARK SHOP-RITE; NUT… | 543 | 183,783.14 | 2016-01-19 to 2026-12-01 |  |
 | the giver | NUTLEY PARK SHOP RITE INC | PETRACCO | 1 | 1,000.00 | 2024-04-04 to 2024-04-04 | NUTLEY PARK SHOP RITE; NUTLEY PARK SHOP-RITE; NUT… | 543 | 183,783.14 | 2016-01-19 to 2026-12-01 |  |
 | giver's employer | NUTLEY PARK SHOPRITE | SCARPELLI | 1 | 1,000.00 | 2024-04-21 to 2024-04-21 | NUTLEY PARK SHOP RITE; NUTLEY PARK SHOP-RITE; NUT… | 543 | 183,783.14 | 2016-01-19 to 2026-12-01 |  |
 | the giver | NUTLEY PARK SHOPRITE INC | TUCCI | 3 | 5,300.00 | 2016-02-04 to 2024-03-21 | NUTLEY PARK SHOP RITE; NUTLEY PARK SHOP-RITE; NUT… | 543 | 183,783.14 | 2016-01-19 to 2026-12-01 |  |
+| the giver (similar name) | ANTONELLI KANTOR RIVERA | PETRACCO | 2 | 1,300.00 | 2023-10-19 to 2024-04-04 | ANTONELLI KANTOR, P.C | 11 | 141,180.00 | 2023-04-04 to 2024-07-02 | RES 350-22 (2022-12-06); RES 304-23 (2023-12-05); RES 305-23 (2023-12-05); RES 294-24 (20… |
 | the giver | ANTONELLI KANTOR RIVERA | PETRACCO | 2 | 1,300.00 | 2023-10-19 to 2024-04-04 | ANTONELLI KANTOR RIVERA PC; ANTONELLI KANTOR RIVE… | 20 | 135,625.00 | 2024-09-03 to 2026-09-01 | RES 350-22 (2022-12-06); RES 304-23 (2023-12-05); RES 305-23 (2023-12-05); RES 294-24 (20… |
 | giver's employer | ALL CLEAR PLUMBING | PETRACCO | 1 | 500.00 | 2023-10-19 to 2023-10-19 | ALL CLEAR PLUMBING | 15 | 109,455.00 | 2022-02-15 to 2026-07-21 | RES 57-25 (2025-02-18); RES 291-25 (2025-11-05) |
+| giver's employer (similar name) | C WALTER SEARLE | TUCCI | 1 | 1,000.00 | 2011-12-01 to 2011-12-01 | C. WALTER SEARLE AGENCY; C. WALTER SEARLE AGNECY;… | 17 | 100,765.00 | 2016-12-20 to 2026-01-06 | RES 185-10 (2010-07-20); RES 90-11 (2011-04-07); RES 119-13 (2013-05-07); RES 66-15 (2015… |
+| giver's employer (similar name) | DASSA HAINES ARCH GROUP | TUCCI | 1 | 250.00 | 2024-03-21 to 2024-03-21 | DASSA HAINES ARCHITECTS; DASSA HAINES ARCHITECTS… | 14 | 83,490.00 | 2018-04-03 to 2026-09-01 |  |
 | the giver | NEGLIA ENGINEERING ASSOCIATES INC | TUCCI | 1 | 225.00 | 2019-02-27 to 2019-02-27 | NEGLIA ENGINEERING; NEGLIA ENGINEERING ASSOC; NEG… | 9 | 73,578.43 | 2016-12-20 to 2024-03-05 | RES 154-10 (2010-06-15); RES 30-11 (2011-02-15); RES 258-12 (2012-10-02); RES 100-13 (201… |
-| the giver | RELIANCE GRAPHICS | KELLY | 1 | 200.00 | 2016-04-26 to 2016-04-26 | RELIANCE GRAPHICS | 3 | 67,322.81 | 2016-05-03 to 2024-08-06 | RES 57-12 (2012-02-21) |
+| the giver | RELIANCE GRAPHICS | KELLY | 1 | 200.00 | 2016-04-26 to 2016-04-26 | RELIANCE GRAPHICS | 3 | 67,322.81 | 2016-05-03 to 2024-08-06 | RES 58-12 (2012-02-21) |
+| giver's employer (similar name) | IACULLO MARTINO LLC | SCARPELLI | 1 | 75.00 | 2016-04-12 to 2016-04-12 | IACULLO MARTINO & REINITZ | 9 | 54,152.53 | 2022-06-21 to 2024-09-17 | RES 112-22 (2022-04-05); RES 294-22 (2022-11-01); RES 323-23 (2023-12-19); RES 148-25 (20… |
+| giver's employer (similar name) | IACULLO AND MARTINO,IACULLO & MARTINO LLC,IACULLO… | TUCCI | 5 | 3,250.00 | 2012-04-10 to 2020-03-16 | IACULLO MARTINO & REINITZ | 9 | 54,152.53 | 2022-06-21 to 2024-09-17 | RES 112-22 (2022-04-05); RES 294-22 (2022-11-01); RES 323-23 (2023-12-19); RES 148-25 (20… |
 | giver's employer | IACULLO, MARTINO & REINITZ | TUCCI | 2 | 2,000.00 | 2024-06-05 to 2024-06-05 | IACULLO MARTINO & REINITZ | 9 | 54,152.53 | 2022-06-21 to 2024-09-17 | RES 112-22 (2022-04-05); RES 294-22 (2022-11-01); RES 323-23 (2023-12-19); RES 148-25 (20… |
-| giver's employer | VERIZON | SCARPELLI | 1 | 250.00 | 2016-03-11 to 2016-03-11 | VERIZON; VERIZON I i | 203 | 36,820.14 | 2016-01-19 to 2022-09-06 | RES 134-12 (2012-05-15); RES 242-12 (2012-09-18); RES 184-16 (2016-07-19); RES 27-17 (201… |
-| giver's employer | ARTISTIC FENCE CO | TUCCI | 1 | 250.00 | 2024-04-09 to 2024-04-09 | ARTISTIC FENCE COMPANY | 47 | 31,913.02 | 2018-11-20 to 2026-12-01 |  |
+| giver's employer | VERIZON | SCARPELLI | 1 | 250.00 | 2016-03-11 to 2016-03-11 | VERIZON; VERIZON I i | 207 | 38,113.77 | 2016-01-19 to 2022-09-06 | RES 134-12 (2012-05-15); RES 242-12 (2012-09-18); RES 184-16 (2016-07-19); RES 27-17 (201… |
+| giver's employer | ARTISTIC FENCE CO | TUCCI | 1 | 250.00 | 2024-04-09 to 2024-04-09 | ARTISTIC FENCE COMPANY | 48 | 32,076.77 | 2018-11-20 to 2026-12-01 |  |
+| the giver (similar name) | GABRIELE ROOFING & SIDING INC | TUCCI | 1 | 500.00 | 2016-02-12 to 2016-02-12 | GABRIELE ROOF ING; GABRIELE ROOFING; GABRIELE ROO… | 9 | 26,400.00 | 2016-02-02 to 2024-05-07 | RES 274-18 (2018-11-20); RES 116-20 (2020-05-19); RES 166-21 (2021-07-06); RES 194-22 (20… |
 | giver's employer | GACCIONE POMACO PC | TUCCI | 3 | 900.00 | 2012-04-10 to 2012-04-10 | GACCIONE POMACO PC; GACCIONE POMACO, PC | 18 | 24,709.50 | 2023-11-09 to 2026-09-01 | RES 168-23 (2023-08-15); RES 283-23 (2023-11-09); RES 333-24 (2024-11-21); RES 10-25 (202… |
 | giver's employer | RALPHS PIZZERIA | KELLY | 2 | 400.00 | 2016-02-07 to 2016-02-09 | RALPH'S PIZZERIA; RALPHS PIZZERIA | 37 | 24,541.17 | 2016-01-19 to 2026-11-05 |  |
 | the giver | RALPHS PIZZERIA | PETRACCO | 1 | 500.00 | 2016-01-20 to 2016-01-20 | RALPH'S PIZZERIA; RALPHS PIZZERIA | 37 | 24,541.17 | 2016-01-19 to 2026-11-05 |  |
 | giver's employer | RALPHS PIZZERIA | TUCCI | 2 | 450.00 | 2019-02-27 to 2024-03-21 | RALPH'S PIZZERIA; RALPHS PIZZERIA | 37 | 24,541.17 | 2016-01-19 to 2026-11-05 |  |
 | giver's employer | LSG CONTRACTORS LLC | SCARPELLI | 2 | 1,000.00 | 2022-10-28 to 2024-04-21 | LSG CONTRACTORS | 2 | 16,800.00 | 2016-02-16 to 2016-06-21 |  |
-| giver's employer | MCCARTER ENGLISH,MCCARTER & ENGLISH LLP,MCCARTER… | SCARPELLI | 5 | 700.00 | 2015-11-14 to 2024-04-30 | MCCARTER & ENGLISH | 1 | 13,673.62 | 2026-03-17 to 2026-03-17 |  |
+| giver's employer | MCCARTER ENGLISH,MCCARTER & ENGLISH LLP,MCCARTER… | SCARPELLI | 5 | 700.00 | 2015-11-14 to 2024-04-30 | MCCARTER & ENGLISH; McCARTER & ENGLISH LLP | 2 | 15,731.86 | 2021-02-02 to 2026-03-17 |  |
+| giver's employer (similar name) | MINITMAN INDUSTRIES INC | PETRACCO | 1 | 500.00 | 2015-05-15 to 2015-05-15 | MINITMAN IND | 90 | 15,462.25 | 2018-02-06 to 2022-07-05 |  |
+| the giver (similar name) | BRUNO & FERRARO | PETRACCO | 1 | 300.00 | 2023-10-19 to 2023-10-19 | BRUNO AND FERRARO ESQUIRES | 4 | 14,271.00 | 2024-02-20 to 2026-12-01 |  |
 | giver's employer | PARKWAY AUTO BODY | SCARPELLI | 1 | 500.00 | 2022-10-24 to 2022-10-24 | PARKWAY AUTO BODY | 2 | 11,283.36 | 2016-01-19 to 2018-10-16 |  |
 | giver's employer | C_ WALTER SEARLE AGENCY | TUCCI | 1 | 750.00 | 2019-02-27 to 2019-02-27 | C. WALTER SEARLE AGENCY | 3 | 10,200.00 | 2017-05-16 to 2018-03-06 | RES 185-10 (2010-07-20); RES 90-11 (2011-04-07); RES 119-13 (2013-05-07); RES 66-15 (2015… |
+| the giver (similar name) | NUTLEY RAIDERS BOOSTER CLUB,NUTLEY NJ RAIDERS BOO… | TUCCI | 2 | 1,275.00 | 2023-02-24 to 2024-03-21 | NUTLEY RAIDERS BOOSTER | 1 | 9,750.00 | 2017-02-07 to 2017-02-07 | RES 227-16 (2016-09-20); RES 345-19 (2019-12-31) |
 | giver's employer | ACCENT GROUP | PETRACCO | 1 | 1,500.00 | 2012-02-23 to 2012-02-23 | THE ACCENT GROUP | 2 | 5,975.00 | 2016-12-06 to 2026-08-18 |  |
 | the giver | ACCENT GROUP INC | TUCCI | 1 | 1,000.00 | 2012-02-17 to 2012-02-17 | THE ACCENT GROUP | 2 | 5,975.00 | 2016-12-06 to 2026-08-18 |  |
-| giver's employer | DANA AUTOMOTIVE INC. | PETRACCO | 1 | 250.00 | 2023-10-19 to 2023-10-19 | DANA AUTOMOTIVE | 2 | 3,362.00 | 2020-12-01 to 2021-05-04 |  |
+| giver's employer | DANA AUTOMOTIVE INC. | PETRACCO | 1 | 250.00 | 2023-10-19 to 2023-10-19 | DANA AUTOMOTIVE | 3 | 3,618.00 | 2020-12-01 to 2021-05-04 |  |
 | giver's employer | KENNEDY TILE | TUCCI | 1 | 300.00 | 2024-03-21 to 2024-03-21 | KENNEDY TILE | 1 | 2,300.00 | 2017-08-15 to 2017-08-15 |  |
+| giver's employer (similar name) | RALPHS PIZZA | PETRACCO | 2 | 540.00 | 2010-06-02 to 2019-11-01 | RALPHS PIZZARIA | 2 | 2,128.00 | 2016-06-08 to 2017-05-02 |  |
 | the giver | GELTRUDE & COMPANY,GELTRUDE & CO | EVANS | 2 | 750.00 | 2016-02-09 to 2024-03-26 | GELTRUDE & CO; GELTRUDE & COMPANY, LLC | 3 | 1,867.29 | 2017-03-21 to 2019-07-16 | RES 154-20 (2020-07-09); RES 162-20 (2020-07-21) |
 | giver's employer | GELTRUDE & CO LLC | EVANS | 3 | 900.00 | 2010-05-20 to 2012-05-02 | GELTRUDE & CO; GELTRUDE & COMPANY, LLC | 3 | 1,867.29 | 2017-03-21 to 2019-07-16 | RES 154-20 (2020-07-09); RES 162-20 (2020-07-21) |
 | giver's employer | GELTRUDE & COMPANY,GELTRUDE & CO | KELLY | 3 | 3,000.00 | 2014-09-17 to 2023-05-22 | GELTRUDE & CO; GELTRUDE & COMPANY, LLC | 3 | 1,867.29 | 2017-03-21 to 2019-07-16 | RES 154-20 (2020-07-09); RES 162-20 (2020-07-21) |
@@ -1543,14 +1555,31 @@ The 20 largest givers that are organisations (unions, PACs, party and candidate 
 | giver's employer | GELTRUDE AND CO LLC,GELTRUDE & CO LLC | TUCCI | 2 | 750.00 | 2016-02-12 to 2024-03-21 | GELTRUDE & CO; GELTRUDE & COMPANY, LLC | 3 | 1,867.29 | 2017-03-21 to 2019-07-16 | RES 154-20 (2020-07-09); RES 162-20 (2020-07-21) |
 | giver's employer | ATLANTIC SCALE COMPANY INC. | PETRACCO | 3 | 550.00 | 2023-10-19 to 2025-09-25 | ATLANTIC SCALE CO | 5 | 1,794.00 | 2021-08-17 to 2025-10-21 |  |
 | giver's employer | ATLANTIC SCALE | TUCCI | 1 | 75.00 | 2015-02-13 to 2015-02-13 | ATLANTIC SCALE CO | 5 | 1,794.00 | 2021-08-17 to 2025-10-21 |  |
+| giver's employer (similar name) | TURN OUT FIRE AND SAFETY | TUCCI | 1 | 200.00 | 2019-02-27 to 2019-02-27 | TURNOUT FIRE & SAFETY 599 .88; TURNOUT FIRE SAFET… | 2 | 1,159.77 | 2016-08-02 to 2016-12-06 |  |
+| giver's employer (similar name) | KENNEDY TILE | TUCCI | 1 | 300.00 | 2024-03-21 to 2024-03-21 | KENNEDY TILE & MARBLE | 1 | 1,000.00 | 2017-05-16 to 2017-05-16 |  |
+| the giver (similar name) | VIOLA BROTHERS INC | PETRACCO | 1 | 2,500.00 | 2016-03-15 to 2016-03-15 | VIOLA BROTHER | 3 | 709.28 | 2017-06-08 to 2017-06-20 |  |
 | the giver | N. AMERICAN EAGLE CONSTRUCTION, LLC | EVANS | 1 | 2,600.00 | 2024-02-20 to 2024-02-20 | N.AMERICAN EAGLE CONSTRUCTION | 2 | 704.00 | 2019-05-21 to 2023-06-08 | RES 186-17 (2017-09-05); RES 187-17 (2017-09-05); RES 188-17 (2017-09-05); RES 203-17 (20… |
+| the giver (similar name) | TURN OUT UNIFORMS, INC | PETRACCO | 1 | 200.00 | 2025-10-02 to 2025-10-02 | TURNOUT UNIFORM; TURNOUT UNIFORMS 170.SOi; TURNOU… | 5 | 694.93 | 2016-02-16 to 2016-07-19 | RES 136-10 (2010-05-18); RES 156-11 (2011-07-19); RES 133-12 (2012-05-15); RES 141-13 (20… |
+| giver's employer (similar name) | TURN OUT UNIFORMS | TUCCI | 1 | 250.00 | 2016-02-12 to 2016-02-12 | TURNOUT UNIFORM; TURNOUT UNIFORMS 170.SOi; TURNOU… | 5 | 694.93 | 2016-02-16 to 2016-07-19 | RES 136-10 (2010-05-18); RES 156-11 (2011-07-19); RES 133-12 (2012-05-15); RES 141-13 (20… |
 | the giver | NUTLEY SHOP RITE | PETRACCO | 4 | 3,700.00 | 2013-03-14 to 2025-09-18 | NUTLEY SHOPRITE | 4 | 462.00 | 2016-11-01 to 2017-09-19 | RES 6-25 (2025-01-07) |
 | giver's employer | NUTLEY SHOPRITE | PETRACCO | 1 | 200.00 | 2023-10-19 to 2023-10-19 | NUTLEY SHOPRITE | 4 | 462.00 | 2016-11-01 to 2017-09-19 | RES 6-25 (2025-01-07) |
 | the giver | NUTLEY SHOPRITE INC | TUCCI | 1 | 300.00 | 2019-02-27 to 2019-02-27 | NUTLEY SHOPRITE | 4 | 462.00 | 2016-11-01 to 2017-09-19 | RES 6-25 (2025-01-07) |
 | the giver | NUTLEY JR RAIDERS BOOSTER CLUB | TUCCI | 2 | 1,500.00 | 2023-02-24 to 2024-03-21 | NUTLEY JR RAIDERS BOOSTER CLUB | 1 | 345.21 | 2017-03-21 to 2017-03-21 | RES 227-16 (2016-09-20); RES 345-19 (2019-12-31) |
+| the giver (similar name) | NUTLEY SHOP RITE | PETRACCO | 4 | 3,700.00 | 2013-03-14 to 2025-09-18 | NUTLEY SHOPRITE 340.0S | 1 | 340.05 | 2016-06-08 to 2016-06-08 |  |
+| giver's employer (similar name) | NUTLEY SHOPRITE | PETRACCO | 1 | 200.00 | 2023-10-19 to 2023-10-19 | NUTLEY SHOPRITE 340.0S | 1 | 340.05 | 2016-06-08 to 2016-06-08 |  |
+| the giver (similar name) | NUTLEY SHOPRITE INC | TUCCI | 1 | 300.00 | 2019-02-27 to 2019-02-27 | NUTLEY SHOPRITE 340.0S | 1 | 340.05 | 2016-06-08 to 2016-06-08 |  |
+| the giver (similar name) | LANDSCAPE TECHNIQUES | KELLY | 3 | 1,130.00 | 2014-09-17 to 2024-02-08 | LANDSCAPE TECH | 1 | 277.34 | 2017-12-05 to 2017-12-05 |  |
+| giver's employer (similar name) | COLDWELL BANKER FRANKLIN REALTY | PETRACCO | 1 | 200.00 | 2024-03-28 to 2024-03-28 | COLDWELL BANKER | 1 | 164.24 | 2017-10-03 to 2017-10-03 |  |
+| the giver (similar name) | NUTLEY PARK SHOPRITE,NUTLEY PARK SHOPRITE INC | EVANS | 2 | 1,500.00 | 2010-05-20 to 2024-02-20 | NUTLEY PARK SHOPRITE 129 .69 | 1 | 129.69 | 2017-04-04 to 2017-04-04 |  |
+| the giver (similar name) | NUTLEY PARK SHOPRITE INC,NUTLEY PARK SHOP RITE INC | KELLY | 2 | 1,000.00 | 2023-06-12 to 2023-10-16 | NUTLEY PARK SHOPRITE 129 .69 | 1 | 129.69 | 2017-04-04 to 2017-04-04 |  |
+| the giver (similar name) | NUTLEY PARK SHOP RITE INC | PETRACCO | 1 | 1,000.00 | 2024-04-04 to 2024-04-04 | NUTLEY PARK SHOPRITE 129 .69 | 1 | 129.69 | 2017-04-04 to 2017-04-04 |  |
+| giver's employer (similar name) | NUTLEY PARK SHOPRITE | SCARPELLI | 1 | 1,000.00 | 2024-04-21 to 2024-04-21 | NUTLEY PARK SHOPRITE 129 .69 | 1 | 129.69 | 2017-04-04 to 2017-04-04 |  |
+| the giver (similar name) | NUTLEY PARK SHOPRITE INC | TUCCI | 3 | 5,300.00 | 2016-02-04 to 2024-03-21 | NUTLEY PARK SHOPRITE 129 .69 | 1 | 129.69 | 2017-04-04 to 2017-04-04 |  |
+| the giver (similar name) | NUTLEY JR RAIDERS BOOSTER CLUB | TUCCI | 2 | 1,500.00 | 2023-02-24 to 2024-03-21 | NUTLEY JR.RAIDERS BOOSTER | 1 | 125.00 | 2016-03-01 to 2016-03-01 | RES 227-16 (2016-09-20); RES 345-19 (2019-12-31) |
+| giver's employer (similar name) | NUTLEY HIGH SCHOOL | PETRACCO | 1 | 360.00 | 2010-06-02 to 2010-06-02 | NUTLEY HIGH SCHOOL PTO | 1 | 60.00 | 2020-06-16 to 2020-06-16 | RES 131-20 (2020-06-04) |
 
 
-(48 organisation matches; 74 more names match only a private individual's name and are not listed.) The full table is in `reports/campaign_vendor_matches.csv`.
+(77 organisation matches; 74 more names match only a private individual's name and are not listed.) The full table is in `reports/campaign_vendor_matches.csv`.
 
 
 **Timing to check: 20 gifts made within 365 days before a resolution naming the same payee, or during the term a non-fair-and-open award states**, while the recipient sat on the Board. N.J.S.A. 19:44A-20.5 (current text, as amended by P.L.2023, c.30) says a municipality "shall not enter into a contract having an anticipated value in excess of $17,500 ... with a business entity, except a contract that is awarded pursuant to a fair and open process, if, during the preceding one-year period, that business entity has made a contribution that is reportable by the recipient ... to any candidate committee of any person serving in an elective public office of that municipality when the contract is awarded"; and such a business entity "shall not make such a contribution ... during the term of that contract". N.J.S.A. 19:44A-20.6 counts a gift by "any person or other business entity having an interest therein" as the firm's own (20.7: an interest is more than 10%), and 19:44A-20.8 requires the Township, before a non-fair-and-open award, to obtain "a written certification that it has not made a contribution that would bar the award" (that certification is in the Clerk's files, not online). From late 2018 through 2022 the Township's own Ordinance 3403 also applied: "The monetary thresholds of this Ordinance are: (i) a maximum of $300 per calendar year each for any purpose to any candidate or candidate committee for mayor or governing body" (`2018-12-04_ordinance_Ord_3403_Adopt_becc10.pdf` p.4); Ordinance 3539 records that state law superseded it: "the Act repeals local authority to impose more restrictive pay-to-play provisions than those in State Law, retroactive to January 1, 2023; and WHEREAS, the Act supersedes the Townships Ordinance No. 3403" (`2023-12-19_ordinance_BOC_Ord_3539_Intro_5d81f3.pdf` p.1).
@@ -1576,14 +1605,14 @@ What this table cannot show: whether the giver is legally the same business enti
 | 2024-04-04 | 194 days before | the giver | ANTONELLI KANTOR RIVERA | 1,000.00 | PETRACCO | RES 294-24 | 2024-10-15 | Award of non-fair and open contract for labor counsel / Antonelli, Kantor and Rivera / Term: January 1, 2025… | non-fair and open | state law | 316 |
 | 2024-06-04 | 182 days before | an employee of | OTOOLE SCRIVO LLC,O'TOOLE SCRIVO | 1,000.00 | TUCCI | RES 361-24 | 2024-12-03 | Award of Professional Services Contract / Law Firm of O'Toole Scrivo / Outside Counsel to provide consultatio… | not stated | state law | 971 |
 | 2024-06-04 | 182 days before | an employee of | OTOOLE SCRIVO LLC,O'TOOLE SCRIVO | 1,000.00 | TUCCI | RES 361-24 | 2024-12-03 | Award of Professional Services Contract / Law Firm of O'Toole Scrivo / Outside Counsel to provide consultatio… | not stated | state law | 972 |
-| 2024-06-04 | 217 days before | an employee of | OTOOLE SCRIVO LLC,O'TOOLE SCRIVO | 1,000.00 | TUCCI | RES 8-24 | 2025-01-07 |  | not stated | state law | 971 |
-| 2024-06-04 | 217 days before | an employee of | OTOOLE SCRIVO LLC,O'TOOLE SCRIVO | 1,000.00 | TUCCI | RES 8-24 | 2025-01-07 |  | not stated | state law | 972 |
+| 2024-06-04 | 217 days before | an employee of | OTOOLE SCRIVO LLC,O'TOOLE SCRIVO | 1,000.00 | TUCCI | RES 8-25 | 2025-01-07 | Award of Professional Services contract to Joseph McGlone, Esq., of the Law Firm of O'Toole Scrivo, LLC / Mun… | not stated | state law | 971 |
+| 2024-06-04 | 217 days before | an employee of | OTOOLE SCRIVO LLC,O'TOOLE SCRIVO | 1,000.00 | TUCCI | RES 8-25 | 2025-01-07 | Award of Professional Services contract to Joseph McGlone, Esq., of the Law Firm of O'Toole Scrivo, LLC / Mun… | not stated | state law | 972 |
 | 2025-10-02 | 110 days before | the giver | TURN OUT UNIFORMS, INC | 200.00 | PETRACCO | RES 11-26 | 2026-01-20 | Award of a contract extension to Turnout Uniforms / Police, Dispatchers and Crossing Guard Uniforms and Equip… | not stated | state law | 292 |
 
 
 ### 6.9 The Township's annual audits: what the auditor recommended
 
-Audits on the Township's "Budget and Financial Documents" page: **17** (2009–2025). Each ends with a "Summary of Recommendations"; below is every item, verbatim, with the page. "NONE" means the auditor listed no recommendation that year. A recommendation is the auditor's finding about the Township's books and procedures, not a finding of wrongdoing by any person.
+Audits on the Township's "Budget and Financial Documents" page: **17** (2009–2025). Each ends with a "Summary of Recommendations"; below is every item, verbatim, with the page. "NONE" means the auditor listed no recommendation that year. A recommendation is the auditor's finding about the Township's books and procedures.
 
 Areas the auditor raised in more than one year (the heading the auditor gave the item):
 
@@ -1955,7 +1984,7 @@ The commissioners' own statements (Section A: sources of income over $2,000; D: 
 Where the form asks, in Section A, to "List the name and address of each source of income, earned and unearned, which you received in excess of $2,000", some lines give a kind of income rather than the source's name: KELLY: 2021 (FDS 228373, `FDSFiles_6.pdf` p.1: 'Job' ×2, 'Landlord'), 2022 (FDS 255923, `FDSFiles_5.pdf` p.1: 'Job' ×3), 2023 (FDS 300838, `FDSFiles_4.pdf` p.1: 'Job' ×3), 2024 (FDS 328560, `FDSFiles_3.pdf` p.1: 'Job' ×3), 2025 (FDS 342188, `FDSFiles_9.pdf` p.1: 'Job' ×4), 2026 (FDS 389658, `FDSFiles.pdf` p.1: 'Job' ×4); PETRACCO: 2020 (FDS 210853, `FDSFiles_19.pdf` p.52: 'Rental' ×3), 2026 (FDS 377827, `FDSFiles_13.pdf` p.41: 'Rental' ×3). The statements show what was filed; whether the Local Finance Board accepted or questioned any entry is not in these files.
 
 
-Organisations named on any of the Nutley statements (other than governments and public bodies) that also appear as a Township payee on the bill lists, or as a campaign donor or donors' employer in the ELEC file: **21**. These are name matches (punctuation, 'LLC', 'Inc.' and a plural 's' ignored), not proof that the two are one business; filers other than commissioners are shown by position, not name, and donors are never named.
+Organisations named on any of the Nutley statements (other than governments and public bodies) that also appear as a Township payee on the bill lists, or as a campaign donor or donors' employer in the ELEC file: **21**. These are name matches (punctuation, 'LLC', 'Inc.' and a plural 's' ignored); filers other than commissioners are shown by position, not name, and donors are never named.
 
 | Organisation (as disclosed) | Section | Self/Spouse | Commissioner | Filer's positions | Year | FDS no. | File | Township payee | Campaign donors | Named in agenda resolutions |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -1981,7 +2010,7 @@ Organisations named on any of the Nutley statements (other than governments and 
 | Clara Maass Medical Center | income source | Spouse | (not a commissioner) | Planning Board & Zoning Board of Adjustments: Engineer PE, LEED Green Associate | 2026 | 391894 | `FDSFiles_13.pdf` p.66 |  | as donors' employer ('CLARA MAASS MEDICAL CENTER'): 2 contributions, $650.00, to KELLY, 2014-08-14 to 2016-05-04 |  |
 | Pennoni Associates | income source | Self | (not a commissioner) | Planning Board & Zoning Board of Adjustments: Engineer PE, LEED Green Associate | 2026 | 391894 | `FDSFiles_13.pdf` p.66 | 'PENNONI ASSOCIATES INC': 650 lines, $2,067,871.32, 2016-03-15 to 2026-12-01 |  | 24 agenda resolutions, 2011-02-01 to 2026-12-15; first: RES 20-11 'Award Non-Fair & Open Contract/Pennoni Associates, Inc./Engineering Consultant/January 1, 2011 - December 31,…' |
 
-A firm a board's attorney, engineer or purchasing agent works through is paid by the Township under that appointment, which the agenda column shows where the agendas name it (for example the Qualified Purchasing Agent's contract with Dynamic Municipal Consulting, LLC). A match with no such entry is a lead for the Clerk's contract files, not a finding.
+A firm a board's attorney, engineer or purchasing agent works through is paid by the Township under that appointment, which the agenda column shows where the agendas name it (for example the Qualified Purchasing Agent's contract with Dynamic Municipal Consulting, LLC). A match with no such entry is one to check in the Clerk's contract files.
 
 
 ### 6.14 The Township's own statements (news releases on nutleynj.org)
@@ -2133,7 +2162,7 @@ N.J.S.A. 40:55D-23 (UPDATED THROUGH P.L.2026, c.90, and J.R.2) sets the classes 
 
 > … The terms of the members composing Class II and Class III shall be for one year or terminate at the completion of their respective terms of office, whichever occurs first …
 
-The Planning Board's calendar on the Township's meetings portal lists **222** meetings from 2016-01-06 to 2026-12-16 (33 cancelled; none listed in 2020). Its posted files are stored once each: **435** files, 2,145 pages (906 read by OCR): 186 minutes, 184 agenda, 62 attachment, 2 resolutions, 1 staff report. 27 plan sets and drawings are listed but not read. Only the Mayor's and the commissioner's lines are read from its minutes; the other members are private citizens and are not named in this report. These are Planning Board votes, never counted as Board of Commissioners votes.
+The Planning Board's calendar on the Township's meetings portal lists **222** meetings from 2016-01-06 to 2026-12-16 (33 cancelled; none listed in 2020). Its posted files are stored once each: **435** files, 2,145 pages (906 read by OCR): 186 minutes, 184 agenda, 62 attachment, 2 resolutions, 1 staff report. 27 plan sets and drawings are listed but not read. Only the Mayor's and the commissioner's lines are read from its minutes; the other members' votes are not listed in this section. These are Planning Board votes, never counted as Board of Commissioners votes.
 
 **Appointments in the record.**
 
@@ -2202,8 +2231,8 @@ Votes on which the Mayor or the commissioner did not vote yes:
 | 2019-01-09 | Scarpelli | Mayor | ABSTAIN | 293Prospect Street Subdivision | YES 7, ABSTAIN 3, ABSENT 2 | `2019-01-09_planning_board_Planning_Board_minutes_PB_Minutes_-_1-9-19_1b101c.pdf` p.2 |
 | 2022-10-19 | Scarpelli | Mayor | NO | 443 Harrison Street | YES 4, NO 4 | `2022-10-19_planning_board_Planning_Board_minutes_PB_Minutes_-_10-19-22_0952a0.pdf` p.8 |
 | 2024-08-07 | Kelly | Mayor | NO | Site Plan Approval - 382 Franklin Avenue | YES 8, NO 1 | `2024-08-07_planning_board_Planning_Board_minutes_PB_Minutes_-_8-7-24_c7662a.pdf` p.4 |
-| 2025-05-21 | Scarpelli | Commissioner | NO | 85 Grant Avenue | YES 7, EXCUSED 1, NO 1 | `2025-05-21_planning_board_Planning_Board_minutes_PB_Minutes_-_5-21-25_db789d.pdf` p.2 |
-| 2025-08-27 | Kelly | Mayor | EXCUSED | 777-789 Bloomfield Avenue | YES 7, PRESENT 1, EXCUSED 1 | `2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf` p.3 |
+| 2025-05-21 | Scarpelli | Commissioner | NO | 85 Grant Avenue | YES 8, EXCUSED 3, NO 1 | `2025-05-21_planning_board_Planning_Board_minutes_PB_Minutes_-_5-21-25_db789d.pdf` p.2 |
+| 2025-08-27 | Kelly | Mayor | EXCUSED | 777-789 Bloomfield Avenue | YES 8, PRESENT 1, EXCUSED 1 | `2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf` p.3 |
 | 2025-08-27 | Kelly | Mayor | EXCUSED | Pre-Prepared Resolution | YES 9, EXCUSED 1 | `2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf` p.3 |
 
 
@@ -2239,9 +2268,9 @@ The Planning Board's recorded votes on redevelopment matters (investigations, ne
 
 | Date | The Board's members' answers | Motion (from the minutes) | Source |
 |---|---|---|---|
-| 2018-08-01 | Evans (Commissioner) Yes; Scarpelli (Mayor) Yes | [name] also made a motion to approve the Nutley Phase IIA Redevelopment Plan with no changes or recommendations, seconded by Mayor Scarpelli. Board Roll Call | `2018-08-01_planning_board_Planning_Board_minutes_PB_Minutes_-_8-1-18_2d47e6.pdf` p.5 |
+| 2018-08-01 | Evans (Commissioner) Yes; Scarpelli (Mayor) Yes | Mr. Arcuti also made a motion to approve the Nutley Phase IIA Redevelopment Plan with no changes or recommendations, seconded by Mayor Scarpelli. Board Roll Call | `2018-08-01_planning_board_Planning_Board_minutes_PB_Minutes_-_8-1-18_2d47e6.pdf` p.5 |
 | 2021-02-24 | Scarpelli (Commissioner) Yes; Tucci (Mayor) Yes | Mayor Tucci made a motion to approve the Resolution. | `2021-02-24_planning_board_Planning_Board_minutes_PB_Minutes_-_2-24-21_4cbd37.pdf` p.2 |
-| 2021-03-24 | Scarpelli (Commissioner) Yes; Tucci (Mayor) Yes | In addition as stated on page 1 of the report, first paragraph, the purpose of the DMR report was to evaluate these properties as an \\| area in need of redevelopment with condemnation which [name] rec… | `2021-03-24_planning_board_Planning_Board_minutes_PB_Minutes_-_3-24-21_1b0c7a.pdf` p.8 |
+| 2021-03-24 | Scarpelli (Commissioner) Yes; Tucci (Mayor) Yes | In addition as stated on page 1 of the report, first paragraph, the purpose of the DMR report was to evaluate these properties as an \\| area in need of redevelopment with condemnation which Mr. Del Tu… | `2021-03-24_planning_board_Planning_Board_minutes_PB_Minutes_-_3-24-21_1b0c7a.pdf` p.8 |
 | 2022-08-03 | Scarpelli (Mayor) Yes | A motion was passed to approve the application with recommendation to increase the number of bicycle parking spaces and the removing proposed childcare facilities: | `2022-08-03_planning_board_Planning_Board_minutes_PB_Minutes_-_8-3-22_b3574f.pdf` p.5 |
 | 2022-10-05 | Scarpelli (Mayor) Yes; Tucci (Commissioner) Yes | A motion was passed to accept the Redevelopment Plan as being consistent with the Master Plan, with the following changes: recommendation to remove the public school use and recommendation to increas… | `2022-10-05_planning_board_Planning_Board_minutes_PB_Minutes_-_10-5-22_db7790.pdf` p.5 |
 | 2022-10-19 | Scarpelli (Mayor) Yes; Tucci (Commissioner) Yes | An Invoice for Lisa Zitola for $150.00 for her attendance at the September 7" meeting was approved by the Board. \\| Memorialization of Resolution: \\| Ciccolini Franklin Avenue Redevelopment Plan Lots 2… | `2022-10-19_planning_board_Planning_Board_minutes_PB_Minutes_-_10-19-22_0952a0.pdf` p.2 |
@@ -2388,7 +2417,7 @@ Every measure is in `reports/member_bio_organizations.csv`. Recorded votes of th
 
 ### 6.18 Who sells to whom, and who owns the businesses
 
-The full account is a report of its own, [who_sells_to_whom.md](who_sells_to_whom.md), with every deed, owner, payment total and vote cited. The section numbers below are that report's. Owners and officers are named only in the role a public record gives them. None of this is evidence of wrongdoing.
+The full account is a report of its own, [who_sells_to_whom.md](who_sells_to_whom.md), with every deed, owner, payment total and vote cited. The section numbers below are that report's. Owners and officers are named only in the role a public record gives them.
 
 1. **The largest purchase is 777 Bloomfield Avenue, $9,800,000.** The sellers were 777 Nutley, LLC and 413 Nutley, LLC. A Planning Board form lists four owners of 777 Nutley with 25% each: Robert Grogan, Gerard Tucci, Charles Gambino and John Canella. Gerard Tucci signed the deed. The two companies had paid Roche $1,800,000 in Dec 2023 for four of the building's six units and the corner lot. The Township's price includes a full renovation, which Commissioner Evans put at $7 million. Commissioner Tucci told the public that a brother belongs to the group that bought it (section 2.1).
 2. **On Franklin Avenue the Township was buyer, then seller.** It paid 8 CB Realty, LLC (Robert V. Ciccolini) $3,425,000 in 2016. In Dec 2025 it sold that land and one more lot for $4,500,000 to a company of JMF Properties (section 2.2).
@@ -2587,11 +2616,11 @@ The full account is a report of its own, [who_sells_to_whom.md](who_sells_to_who
 
 | Meeting | Ordinance | Roll call the notice prints | Notice | Note |
 |---|---|---|---|---|
-| 2026-12-01 | 3627: AN ORDINANCE TO AMENDA AN ORDINANCE CODIFIED IN THE CODE OF THE TOWNSHIP OF NUTLEY, CHAPTER 228, ENTITLED "VEHICLES AND TRAFFIC", PARTICULARLY ARTICL… | EVANS AYE, TUCCI AYE, KELLY AYE, PETRACCO AYE, SCARPELLI AYE | `undated_public_notice_Public_Notices_Ordinance_3627_Adoption_Ord_3627_Adopt_53fa5e.pdf` p.1 |  |
-| 2026-12-01 | 3628: AN ORDINANCE TO AMEND AN ORDINANCE CODIFIED IN THE CODE OF THE TOWNSHIP OF NUTLEY, CHAPTER 228, ENTITLED "VEHICLES AND TRAFFIC", PARTICULARLY ARTICLE… | EVANS AYE, TUCCI AYE, KELLY AYE, PETRACCO AYE, SCARPELLI AYE | `undated_public_notice_Public_Notices_Ordinance_3628_Adoption_Ord_3628_Adopt_eaeccd.pdf` p.1 |  |
-| 2026-12-15 | 3629: AN ORDINANCE TO AMENDING ORDINANCE NO. 3620 ADOPTED ON AUGUST 8, 2026, ESTABLISHING THE SALARIES OF NON-UNION EMPLOYEES OF THE TOWNSHIP OF NUTLEY, CO… | EVANS AYE, TUCCI AYE, KELLY AYE, PETRACCO AYE, SCARPELLI AYE | `undated_public_notice_Public_Notices_Ordinance_3629_Adoption_54d3e4.pdf` p.6 | The adopted ordinance itself, posted as the notice; the certification below its Record of Vote is unsigned. |
-| 2026-12-15 | 3632: ORDINANCE PROVIDING FOR FRANKLIN AVENUE SIDEWALK IMPROVEMENTS, IN AND BY THE TOWNSHIP OF NUTLEY, IN THE COUNTY OF ESSEX, STATE OF NEW JERSEY, APPROPR… | EVANS AYE, TUCCI AYE, KELLY AYE, PETRACCO AYE, SCARPELLI AYE | `undated_public_notice_Public_Notices_Ordinance_3632_Adoption_b8ca94.pdf` p.1 | The adopted ordinance itself, posted as the notice; the certification below its Record of Vote is unsigned. |
-| 2026-12-15 | 3633: ORDINANCE PROVIDING FOR INFRASTRUCTURE IMPROVEMENTS AT FATHER GLOTZBACH PARK , IN AND BY THE TOWNSHIP OF NUTLEY, IN THE COUNTY OF ESSEX, STATE OF NEW… | EVANS AYE, TUCCI AYE, KELLY AYE, PETRACCO AYE, SCARPELLI AYE | `undated_public_notice_Public_Notices_Ordinance_3633_Adoption_72466c.pdf` p.1 | The adopted ordinance itself, posted as the notice; the certification below its Record of Vote is unsigned. |
+| 2026-12-01 | 3627: AN ORDINANCE TO AMENDA AN ORDINANCE CODIFIED IN THE CODE OF THE TOWNSHIP OF NUTLEY, CHAPTER 228, ENTITLED "VEHICLES AND TRAFFIC", PARTICULARLY ARTICL… | TUCCI AYE, SCARPELLI AYE, KELLY AYE, PETRACCO AYE, EVANS AYE | `undated_public_notice_Public_Notices_Ordinance_3627_Adoption_Ord_3627_Adopt_53fa5e.pdf` p.1 |  |
+| 2026-12-01 | 3628: AN ORDINANCE TO AMEND AN ORDINANCE CODIFIED IN THE CODE OF THE TOWNSHIP OF NUTLEY, CHAPTER 228, ENTITLED "VEHICLES AND TRAFFIC", PARTICULARLY ARTICLE… | TUCCI AYE, SCARPELLI AYE, KELLY AYE, PETRACCO AYE, EVANS AYE | `undated_public_notice_Public_Notices_Ordinance_3628_Adoption_Ord_3628_Adopt_eaeccd.pdf` p.1 |  |
+| 2026-12-15 | 3629: AN ORDINANCE TO AMENDING ORDINANCE NO. 3620 ADOPTED ON AUGUST 8, 2026, ESTABLISHING THE SALARIES OF NON-UNION EMPLOYEES OF THE TOWNSHIP OF NUTLEY, CO… | TUCCI AYE, SCARPELLI AYE, KELLY AYE, PETRACCO AYE, EVANS AYE | `undated_public_notice_Public_Notices_Ordinance_3629_Adoption_54d3e4.pdf` p.6 | The adopted ordinance itself, posted as the notice; the certification below its Record of Vote is unsigned. |
+| 2026-12-15 | 3632: ORDINANCE PROVIDING FOR FRANKLIN AVENUE SIDEWALK IMPROVEMENTS, IN AND BY THE TOWNSHIP OF NUTLEY, IN THE COUNTY OF ESSEX, STATE OF NEW JERSEY, APPROPR… | TUCCI AYE, SCARPELLI AYE, KELLY AYE, PETRACCO AYE, EVANS AYE | `undated_public_notice_Public_Notices_Ordinance_3632_Adoption_b8ca94.pdf` p.1 | The adopted ordinance itself, posted as the notice; the certification below its Record of Vote is unsigned. |
+| 2026-12-15 | 3633: ORDINANCE PROVIDING FOR INFRASTRUCTURE IMPROVEMENTS AT FATHER GLOTZBACH PARK , IN AND BY THE TOWNSHIP OF NUTLEY, IN THE COUNTY OF ESSEX, STATE OF NEW… | TUCCI AYE, SCARPELLI AYE, KELLY AYE, PETRACCO AYE, EVANS AYE | `undated_public_notice_Public_Notices_Ordinance_3633_Adoption_72466c.pdf` p.1 | The adopted ordinance itself, posted as the notice; the certification below its Record of Vote is unsigned. |
 
 
 ### Contracts, extensions and change orders, by the Clerk's notices

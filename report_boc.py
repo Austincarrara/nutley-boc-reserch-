@@ -25,6 +25,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Iterable, Sequence
 
+from boc_planning import PB_MEMBERS
 from boc_db import readonly_conn
 from boc_members import TERMS, roster_on
 from boc_models import NOT_BOARD_SQL, OTHER_BODY_SQL, PageText
@@ -545,8 +546,7 @@ def audits_section(conn: sqlite3.Connection) -> str:
            f"Audits on the Township's \"Budget and Financial Documents\" page: **{len(audited)}** "
            f"({audited[0]}–{audited[-1]}). Each ends with a \"Summary of Recommendations\"; below is every item, "
            "verbatim, with the page. \"NONE\" means the auditor listed no recommendation that year. A "
-           "recommendation is the auditor's finding about the Township's books and procedures, not a finding of "
-           "wrongdoing by any person.\n"]
+           "recommendation is the auditor's finding about the Township's books and procedures.\n"]
     rows = [(y, i or "–", cell(t, 400), cite(src, pg)) for y, i, t, src, pg in recs]
     missing = [y for y in audited if y not in found]
     # The auditor heads each item with the area it concerns ("Water Rents:", "Municipal Court:"); the same
@@ -1161,9 +1161,9 @@ _PB_NAME = re.compile(r"\b(?:Mr|Ms|Mrs|Miss|Dr)\.?\s*[A-Z][\w'’-]+(?:\s+[A-Z][
 
 
 def _pb_mask(text: str | None) -> str:
-    """Planning Board text with its private members, witnesses and applicants' names taken out ('Mr. Arcuti' ->
-    '[name]'); the Mayor and commissioners keep their names."""
-    return _PB_NAME.sub("[name]", text or "")
+    """Planning Board text with witnesses' and applicants' names taken out; the board's own members, the Mayor and
+    commissioners keep theirs."""
+    return _PB_NAME.sub(lambda m: m.group(0) if any(n in m.group(0) for n in PB_MEMBERS) else "[name]", text or "")
 
 
 _PB_SUBJECT_OK = re.compile(r"(?i)^(?:\d|hearing|resolution|site\s+plan|application|redevelopment|ordinance|master\s+plan|"
@@ -1228,8 +1228,8 @@ def planning_board_section(conn: sqlite3.Connection) -> str:
                f"{d0} to {d1} ({n_canc or 0} cancelled; none listed in {', '.join(gaps) or 'no year'}). Its posted "
                f"files are stored once each: **{files[0]}** files, {files[1]:,} pages ({files[2]:,} read by OCR): "
                + ", ".join(f"{n} {k}" for k, n in kinds) + f". {skipped} plan sets and drawings are listed but not "
-               "read. Only the Mayor's and the commissioner's lines are read from its minutes; the other members are "
-               "private citizens and are not named in this report. These are Planning Board votes, never counted as "
+               "read. Only the Mayor's and the commissioner's lines are read from its minutes; the other members' "
+               "votes are not listed in this section. These are Planning Board votes, never counted as "
                "Board of Commissioners votes.\n")
     # how each seat was filled, in the records
     out.append("**Appointments in the record.**\n")
@@ -1917,7 +1917,7 @@ def disclosures_section(conn: sqlite3.Connection) -> str:
     out.append(f"\nOrganisations named on any of the Nutley statements (other than governments and public bodies) "
                f"that also appear as a Township payee on the bill lists, or as a campaign donor or donors' employer in "
                f"the ELEC file: **{len(matches)}**. These are name matches (punctuation, 'LLC', 'Inc.' and a plural "
-               f"'s' ignored), not proof that the two are one business; filers other than commissioners are shown by "
+               f"'s' ignored); filers other than commissioners are shown by "
                f"position, not name, and donors are never named.\n")
     out.append(table(["Organisation (as disclosed)", "Section", "Self/Spouse", "Commissioner", "Filer's positions",
                       "Year", "FDS no.", "File", "Township payee", "Campaign donors", "Named in agenda resolutions"],
@@ -1925,7 +1925,7 @@ def disclosures_section(conn: sqlite3.Connection) -> str:
     out.append("A firm a board's attorney, engineer or purchasing agent works through is paid by the Township under that "
                "appointment, which the agenda column shows where the agendas name it (for example the Qualified "
                "Purchasing Agent's contract with Dynamic Municipal Consulting, LLC). A match with no such entry is "
-               "a lead for the Clerk's contract files, not a finding.\n")
+               "one to check in the Clerk's contract files.\n")
     return "\n".join(out)
 
 
@@ -2249,8 +2249,7 @@ def money(conn: sqlite3.Connection) -> str:
     out = ["## 6. Money, contracts and interests: what the record shows\n",
            "This section lists documented facts that bear on incentives: the members' own pay, contracts "
            "awarded without public bidding, tax agreements with developers, and what the Board discusses in "
-           "closed session. The documents do not state motives, and none of these items is, by itself, "
-           "evidence of wrongdoing. Campaign contributions come from the ELEC files the user supplied, not from Township records (6.8).\n",
+           "closed session. Campaign contributions come from the ELEC files the user supplied, not from Township records (6.8).\n",
            "### 6.1 The commissioners' own pay (salary ordinances)\n",
            "N.J.S.A. 40:73-6: \"The salary or compensation of all officers and employees of the municipality shall "
            "be fixed by the board of commissioners\". The salary ordinances list the members' own posts:\n"]
@@ -2401,7 +2400,7 @@ def sellers_section(conn: sqlite3.Connection) -> str:
     return ("\n### 6.18 Who sells to whom, and who owns the businesses\n\n"
             f"The full account is a report of its own, [{FILE}]({FILE}), with every deed, owner, payment total and vote cited. "
             "The section numbers below are that report's. Owners and officers are named only in the role a public record gives "
-            "them. None of this is evidence of wrongdoing.\n\n" + text)
+            "them.\n\n" + text)
 
 
 def _seated(conn: sqlite3.Connection) -> dict[str, tuple[str | None, str | None]]:
@@ -2574,15 +2573,15 @@ def contributions_section(conn: sqlite3.Connection) -> str:
     if not conn.execute("SELECT 1 FROM campaign_vendor_matches LIMIT 1").fetchone():
         return "\n".join(out)
     out.append("\n**Givers whose name matches a payee on the Township's bill lists.** This is a match of *names*: "
-               "the same name can belong to a different firm, and an employee who lists a firm as employer is not "
-               "the firm. A match is a lead to check, not a finding. Organisations only; matches on a private "
+               "'(similar name)' means one name begins with the other. An employee who lists a firm as employer is not "
+               "the firm. Organisations only; matches on a private "
                "individual's own name are only counted.\n")
     rows = conn.execute(
         "SELECT match_basis, contributor_names, member_key, contributions, contributed, first_contribution, "
         "last_contribution, payee_names, payments, paid, first_payment, last_payment, resolutions, contribution_rows "
         "FROM campaign_vendor_matches WHERE individual = 0 ORDER BY paid DESC, member_key").fetchall()
     people = conn.execute("SELECT COUNT(DISTINCT name_key) FROM campaign_vendor_matches WHERE individual = 1").fetchone()[0]
-    show = [(("the giver" if b == "contributor" else "giver's employer"), cell(nm, 50), k, c, m(a),
+    show = [(b.replace("contributor", "the giver").replace("employer", "giver's employer"), cell(nm, 50), k, c, m(a),
              f"{f} to {l}", cell(p, 50), pn, m(pd), f"{pf} to {pl}", cell(r or "", 90))
             for b, nm, k, c, a, f, l, p, pn, pd, pf, pl, r, _ in rows]
     out.append(table(["Payee is", "Name in ELEC", "To", "Gifts", "Given ($)", "Given", "Bill-list payee",
@@ -2607,7 +2606,7 @@ def contributions_section(conn: sqlite3.Connection) -> str:
         pick = [p for p in names if p.split()[0].upper() in (recipient or "").upper()] if len(names) > 1 else names
         return by_person.get(pick[0], (None, None)) if len(pick) == 1 else (None, None)
 
-    timing = []
+    timing, listed = [], set()      # a gift matched on both an exact and a similar name is listed once
     for b, nm, k, _, _, _, _, payee, *_x, res, crow in rows:
         awards = [(mm.group(1), mm.group(2)) for mm in re.finditer(r"(RES \d+-\d+) \((\d{4}-\d{2}-\d{2})\)", res or "")]
         if not awards:
@@ -2633,7 +2632,10 @@ def contributions_section(conn: sqlite3.Connection) -> str:
                     when = f"during the stated term ({term[0]} to {term[1]})"
                 else:
                     continue
-                timing.append((gdate, when, "the giver" if b == "contributor" else "an employee of", cell(nm, 40),
+                if (rn, mid, rdate) in listed:
+                    continue
+                listed.add((rn, mid, rdate))
+                timing.append((gdate, when, "the giver" if b.startswith("contributor") else "an employee of", cell(nm, 40),
                                m(amt), k, mid, rdate, cell(desc, 110), says, period, rn))
     timing.sort(key=lambda r: (r[7], r[0]))
     out.append(f"\n**Timing to check: {len(timing)} gifts made within 365 days before a resolution naming the same "

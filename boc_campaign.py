@@ -99,7 +99,7 @@ CREATE INDEX IF NOT EXISTS ix_contrib_member ON campaign_contributions(member_ke
 CREATE INDEX IF NOT EXISTS ix_contrib_key ON campaign_contributions(contributor_key);
 CREATE INDEX IF NOT EXISTS ix_contrib_employer ON campaign_contributions(employer_key);
 -- Contributors (or the employers they listed) whose name matches a payee on the Township's bill lists.
--- A NAME match only: the same name can be a different person or firm, and nothing here assesses legality.
+-- match_basis ends in ' (similar name)' when one name begins with the other ('DASSA HAINES' / 'DASSA HAINES ARCHITECTS').
 CREATE TABLE IF NOT EXISTS campaign_vendor_matches (
     match_basis       TEXT NOT NULL,       -- 'contributor' (the giver is the payee) or 'employer' (giver's employer)
     name_key          TEXT NOT NULL,       -- the shared payee_family() key
@@ -506,16 +506,22 @@ def match_vendors(conn: sqlite3.Connection, source_file: str) -> int:
             f"WHERE source_file = ? AND member_key IS NOT NULL AND {keycol} <> '' GROUP BY {keycol}, member_key",
             (source_file,)).fetchall()
         for key, member, names, n, amt, first, last, rows_, individual in groups:
-            p = payees.get(key)
-            if not p or key in _GENERIC_KEYS or _PUBLIC_EMPLOYER.search(key):
+            if key in _GENERIC_KEYS or _PUBLIC_EMPLOYER.search(key):
                 continue
+            found = [(basis, payees[key])] if key in payees else []
+            near = [g for k, g in payees.items() if k != key and min(len(k), len(key)) >= 9
+                    and (k.startswith(key) or key.startswith(k))]
+            if near and not individual:
+                found.append((basis + " (similar name)", [set().union(*(g[0] for g in near)), sum(g[1] for g in near),
+                              sum(g[2] for g in near), min(g[3] for g in near), max(g[4] for g in near)]))
             if basis == "employer" and looks_like_person(names.split(",")[0], first_names):
                 individual = 1
-            conn.execute("INSERT INTO campaign_vendor_matches VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                         (basis, key, names, member, n, round(amt, 2), first, last, rows_, individual,
-                          "; ".join(sorted(p[0])), p[1], round(p[2], 2), p[3], p[4],
-                          "; ".join(resolutions_naming(conn, sorted(p[0]))), source_file))
-            out += 1
+            for how, p in found:
+                conn.execute("INSERT INTO campaign_vendor_matches VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                             (how, key, names, member, n, round(amt, 2), first, last, rows_, individual,
+                              "; ".join(sorted(p[0])), p[1], round(p[2], 2), p[3], p[4],
+                              "; ".join(resolutions_naming(conn, sorted(p[0]))), source_file))
+                out += 1
     return out
 
 

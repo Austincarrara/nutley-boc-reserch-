@@ -513,7 +513,7 @@ def _firms(conn: sqlite3.Connection) -> str:
                 break
     if gifts:
         out += ["\n### 6.1 Firms on this list that gave to a commissioner's campaign in the firm's own name\n",
-                "From the ELEC contributions file, matched by name only. A lawful gift isn't evidence of anything improper. "
+                "From the ELEC contributions file, matched by name. "
                 "Section 6.8 of the knowledge report covers these gifts and the pay-to-play rules.\n",
                 table(["Firm", "Gifts"], [(v, "; ".join(f"{w.title()} {cents(a)} ({n} gift{'s' if n > 1 else ''})"
                                                        for w, (n, a) in g.items()))
@@ -600,7 +600,7 @@ def _own_businesses(conn: sqlite3.Connection) -> str:
         lines.append((b.role, b.business, b.relation, f"`{b.form}`", text))
     out += ["\n### 8.1 Businesses that other Township officers and board members disclosed, and the Township paid\n",
             "People are listed by role, not by name. Several of these firms hold the job through the Board's own contract, so "
-            "the payments are what the contract provides for. Doing business with the Township openly isn't wrongdoing.\n",
+            "the payments are what the contract provides for.\n",
             table(["Role", "Business", "Disclosed as", "Form", "Paid by the Township"], lines)]
     return "\n".join(out)
 
@@ -771,8 +771,7 @@ def build(conn: sqlite3.Connection, today: str) -> str | None:
             "services, surplus equipment and liquor licences. Sales, owners and votes carry the page, deed or website they came "
             "from. Totals add up the bill lists.\n\n"
             "**How to read it.** People are named only as owners or officers of a business, in the role a public record gives "
-            "them. Homeowners, residents and campaign donors aren't named. A shared name, owner or address is a fact about the "
-            "records. It isn't proof of a conflict of interest, a profit or any wrongdoing.\n\n"
+            "them. Homeowners, residents and campaign donors aren't named.\n\n"
             "**Sources.** A file name in `this style` is a Township document. \"Essex County Register, instrument …\" is a deed in "
             "the [Register's public search](https://press.essexregister.com/prodpress/TermsOfUse.aspx). \"State sales file\" is the "
             "[Division of Taxation's list of deeds](https://www.nj.gov/treasury/taxation/lpt/statdata.shtml).\n")
