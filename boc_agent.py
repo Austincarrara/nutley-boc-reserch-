@@ -518,6 +518,11 @@ def business_sql(q: str, years: list[str]) -> list[tuple[str, tuple]]:
         cols = columns.split()
         return "(" + " OR ".join(f"{c} LIKE ?" for c in cols) + ")", (f"%{term}%",) * len(cols)
     for t in business_terms(q):
+        w, p = like("e.legal_name p.person_or_parent_entity_name", t)
+        out.append(("SELECT e.legal_name, p.person_or_parent_entity_name, p.role, p.ownership_pct, p.effective_date, p.verbatim_quote, "
+                    "p.source_file, p.page_number, CASE p.document_type WHEN 'township_record' THEN 'official Township record' ELSE "
+                    "'outside record' END AS provenance FROM business_principals p JOIN business_entities e USING (entity_id) WHERE "
+                    f"{w} ORDER BY p.role LIKE 'owner%' DESC, p.effective_date DESC LIMIT 40", p))
         w, p = like("business name note", t)
         out.append((f"SELECT {own} FROM business_owners WHERE {w} OR deal IN (SELECT deal FROM business_owners WHERE deal <> '' "
                     f"AND {w}) ORDER BY {w} DESC, rowid LIMIT 40", p * 3))
@@ -563,6 +568,9 @@ def connection_sql(q: str) -> list[tuple[str, tuple]]:
         out.append((f"{rec} WHERE name LIKE ? OR owners LIKE ? ORDER BY paid DESC", (p, p)))
         out.append(("SELECT person, basis, post, member_key, gift_date, amount, elec_employer, elec_town, sheet_row, 'match on the name "
                     "only' AS match_basis FROM named_person_gifts WHERE person LIKE ? OR post LIKE ? ORDER BY gift_date LIMIT 40", (p, p)))
+        out.append(("SELECT name, capacity, detail, source_file, page_number, CASE document_type WHEN 'township_record' THEN 'official "
+                    "Township record' ELSE 'outside record' END AS provenance FROM people_names WHERE name LIKE ? ORDER BY name, capacity "
+                    "LIMIT 40", (p,)))
         out.append(("SELECT a.firm, a.person, a.role, i.meeting_date, i.matter, i.decision, i.tally, i.source_file, i.page_number FROM "
                     "land_use_appearances a JOIN land_use_items i ON i.matter_id = a.matter_id WHERE a.firm LIKE ? OR a.person LIKE ? "
                     "ORDER BY i.meeting_date LIMIT 40", (p, p)))
@@ -690,7 +698,8 @@ def heuristic_route(question: str) -> Route:
             or _ELECTION_WORDS.search(question) or _PLANNING_WORDS.search(question)
             or _BOARDS_WORDS.search(question) or _NOTICE_WORDS.search(question)
             or _CHANGE_ORDER_WORDS.search(question) or _BID_WORDS.search(question)
-            or _CONFLICT_WORDS.search(question) or _ROSTER_WORDS.search(question)):
+            or _CONFLICT_WORDS.search(question) or _ROSTER_WORDS.search(question)
+            or _BUSINESS_WORDS.search(question) or _CONNECTION_WORDS.search(question)):
         return Route.BOTH
     if _MEMBER_WORDS.search(question) or re.search(r"(?i)\b(?:resolution|res\.?|ordinance|ord\.?)\s*(?:no\.?|number|#)?\s*\d", question):
         return Route.BOTH
@@ -1452,6 +1461,9 @@ Rules:
   behind it, what the firm was paid, how each member voted and who stepped aside. Give the facts for and against a claimed
   pattern, and the base rate: nearly every vote is a yes, so a yes alone shows nothing about one firm. A named_person_gifts row
   matches a name only.
+- People behind businesses (business_entities, business_principals, address_clusters, people_names): follow
+  principal_entity_id up through parent companies to the people. Give each person's role as the row prints it, the share when
+  there is one, and the provenance. Say when nobody is named. A shared last name or street address is a lead: say so.
 - Local Finance Board advisory opinions (source_file 'Local Finance Board Advisory Opinion 07-009') are the State
   board's answers to other officials' questions, published without names. They show how the board read the Local
   Government Ethics Law on those facts. They are not about Nutley or its commissioners: say so whenever you use one.

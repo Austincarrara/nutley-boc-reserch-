@@ -360,7 +360,26 @@ business_owners(business, deal, name, role, percent, as_of, source_kind, source,
   -- are web pages (url). The same name in two rows is not proof of the same person unless the note says so.
 licence_transfers(meeting_date, measure_id, licence_no, kind, seller, seller_trade_name, buyer, buyer_trade_name,
         premises, effective, source_file, page_number, quote, note, checked)
-  -- liquor licences the Board let change hands; no price is stated and the people behind the companies aren't named.
+  -- liquor licences the Board let change hands; no price is stated; owners are in business_principals.
+business_entities(entity_id, legal_name, normalized_name, entity_type, nj_dores_id, status, formation_date, registered_agent,
+        primary_address, mailing_address, source_type)
+  -- one row per business that deals with the Township or that an official disclosed.
+business_principals(entity_id, person_or_parent_entity_name, role, ownership_pct, effective_date, source_file, page_number,
+        verbatim_quote, document_type, principal_kind, principal_entity_id, basis, url, checked)
+  -- who is behind a business. role: owner_10pct_plus | owner_under_10pct | owner_pct_not_stated | no_10pct_holder | officer |
+  -- manager | registered_agent | dba_filer | liquor_licensee | deed_signatory | fds_business_interest | attorney | associated.
+  -- Only the owner_ roles are owners. principal_entity_id joins to entity_id when a company owns the company. document_type is
+  -- township_record or outside_record: always say which.
+address_clusters(cluster_id, normalized_address, basis, member_name, member_kind, entity_id, source_file, page_number,
+        document_type)
+  -- addresses that two or more businesses share.
+ownership_filings(entity_id, kind, filing_date, measure_id, source_file, page_number, verbatim_quote)
+  -- ownership forms filed with the Township (land_use_form, land_use_form_blank, land_use_applicant) and resolutions that
+  -- say a firm filed its certification (disclosure_certification).
+people_names(name, last_name, person_key, capacity, detail, source_file, page_number, document_type)
+  -- everyone named in the structured records, by role: commissioner | official | official's spouse | appointee | business
+  -- principal | campaign donor | land-use lawyer or witness | party to a sale | property owner. Use it for "where else does X
+  -- appear". The same first and last name can be two people; a shared last name alone doesn't show a family tie.
 vendor_totals(vendor, kind, sells, payments, paid, first_payment, last_payment, measure_id, source_file, page_number,
         quote, note, checked)
   -- the firms the Township paid most on the bill lists (2016 on), all spellings of a name together. kind: seller |
@@ -423,6 +442,8 @@ def connect(path: Path | None = None) -> sqlite3.Connection:
     conn.executescript(LANDUSE_SCHEMA)
     from boc_connections import SCHEMA as CONNECTIONS_SCHEMA  # appointments, recurring names, gifts by named people
     conn.executescript(CONNECTIONS_SCHEMA)
+    from boc_ownership import SCHEMA as OWNERSHIP_SCHEMA      # businesses, the people behind them, everyone by name
+    conn.executescript(OWNERSHIP_SCHEMA)
     _migrate(conn)
     return conn
 
@@ -556,6 +577,7 @@ OUTSIDE_TABLES = {
     "disclosure_statements": "DCA financial disclosure statements, supplied by the user",
     "disclosure_positions": "DCA financial disclosure statements, supplied by the user",
     "disclosure_items": "DCA financial disclosure statements, supplied by the user",
+    "ownership_imports": "business-ownership exports, supplied by the user",
     "election_contests": "Essex County Clerk election results",
     "election_results": "Essex County Clerk election results",
     "law_sources": "State law", "law_sections": "State law", "law_history": "State law", "law_changes": "State law",
@@ -567,6 +589,10 @@ MIXED_TABLES = {
     "business_owners": "each row's source_kind says which",
     "recurring_names": "Township payments and votes beside ELEC gifts",
     "named_person_gifts": "ELEC givers matched by name to officials and business owners",
+    "business_entities": "each row's source_type says which",
+    "business_principals": "each row's document_type says which",
+    "address_clusters": "each row's document_type says which",
+    "people_names": "each row's document_type says which",
 }
 _STATE_LAW = re.compile(r"^(?:N\.J\.S\.A\.|N\.J\.A\.C\.|N\.J\. Const|Local Finance Board)")
 

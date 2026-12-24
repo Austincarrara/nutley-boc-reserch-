@@ -138,7 +138,7 @@ _BUSINESS_MARK = re.compile(r"\b(?:INC|LLC|LLP|PLLC|CO|CORP|COMPANY|CORPORATION|
 
 def looks_like_person(name: str, first_names: set[str]) -> bool:
     """'FRANK GABRIELE', 'JOHN GIZZO ESQ': two or three words, the first a given name ELEC lists for some giver, and
-    no business word. Such an 'employer' is a person, and the report does not name private individuals."""
+    no business word. Such an 'employer' is a person, not a firm."""
     toks = re.findall(r"[A-Z]+", _plain(name))
     if re.search(r"\bESQS?\b|\bDDS\b|\bCPA\b|\bMD\b", " ".join(toks)):
         return True

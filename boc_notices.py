@@ -591,7 +591,6 @@ BASIS = "legal_notice"
 _PLAIN = frozenset("the and for inc llc llp corp corporation company group services service associates association township "
                    "nutley new jersey professional law firm office offices esq attorney attorneys counsel street road avenue "
                    "suite floor esquire consultants consulting engineering engineers department dba".split())
-_COMPANY = re.compile(r"(?i)\b(?:Inc|LLC|L\.L\.C|LLP|Corp|Company|Co|Associates|Group|Township|County|Club|Church|School)\b")
 _BOUND_NOTICE = re.compile(r"(?i)NOTICE\s+IS\s+HEREBY\s+GIVEN")
 
 
@@ -824,8 +823,6 @@ def rebuild(conn: sqlite3.Connection) -> dict[str, int]:
         c = check_term(check_posting(settle_number(c, {mid: t[2] for mid, t in today.items()})))
         if c.measure_id in today:
             c = check_amount(c, *today[c.measure_id])
-        if c.kind == "sale" and not _COMPANY.search(c.awarded_to):
-            c = c.model_copy(update={"awarded_to": "[private bidder]"})     # surplus sold to a resident
         conn.execute("INSERT OR IGNORE INTO contract_notices (source_file, page_number, measure_id, printed_id, meeting_date, kind, "
                      "process, award_type, awarded_to, term, work, amount_words, amount, original_measure, order_no, posted_in, "
                      "posted_on, note) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",

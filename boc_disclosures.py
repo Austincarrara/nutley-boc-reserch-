@@ -13,7 +13,7 @@ Never stored: the dependent-name column, a person's name on a line marked Depend
 prints "Temporarily redacted ..." under Daniel's Law, P.L. 2021, c.371).
 
 ``disclosure_items.public_name`` is the same entry with people's names replaced by "[filer's own name]", "[spouse's name]"
-or "[private individual]". Reports and CSV exports read that column; ``strip_names`` applies it to a copy of the database
+or "[private individual]". Only a dependent's entries are shown that way; the rest print ``name``
 that leaves this computer (the seed committed to the repository).
 
 Usage:
@@ -55,7 +55,7 @@ CREATE TABLE IF NOT EXISTS disclosure_statements (
     sha256 TEXT NOT NULL,
     page_start INTEGER NOT NULL,
     page_end INTEGER NOT NULL,
-    spouse_name TEXT NOT NULL DEFAULT ''  -- first and last name as printed; not for report exports
+    spouse_name TEXT NOT NULL DEFAULT ''  -- first and last name as printed
 );
 CREATE INDEX IF NOT EXISTS ix_disclosure_member ON disclosure_statements(member_key, year_of_service);
 CREATE TABLE IF NOT EXISTS disclosure_positions (
@@ -78,7 +78,7 @@ CREATE TABLE IF NOT EXISTS disclosure_items (
     pct_own TEXT NOT NULL DEFAULT '', -- E only, as printed
     none_reported INTEGER NOT NULL,   -- 1 when the line reports NONE
     page_number INTEGER NOT NULL,
-    public_name TEXT NOT NULL DEFAULT '',  -- name with people's names masked: what reports and exports print
+    public_name TEXT NOT NULL DEFAULT '',  -- name with people's names masked: shown only for a dependent's entries
     PRIMARY KEY (fds_id, section, line_no)
 );
 CREATE INDEX IF NOT EXISTS ix_disclosure_items_name ON disclosure_items(name);
@@ -446,14 +446,6 @@ def init_schema(conn: sqlite3.Connection) -> None:
             conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} TEXT NOT NULL DEFAULT ''")
             if column == "public_name":      # rows stored before this column existed held the masked name
                 conn.execute("UPDATE disclosure_items SET public_name = name")
-
-
-def strip_names(conn: sqlite3.Connection) -> None:
-    """Reduce a copy of the database to what may be shared: masked names only, no spouse's name."""
-    init_schema(conn)
-    with conn:
-        conn.execute("UPDATE disclosure_statements SET spouse_name = ''")
-        conn.execute("UPDATE disclosure_items SET name = public_name")
 
 
 def store_file(conn: sqlite3.Connection, path: Path, name: str | None = None, force: bool = False) -> dict[str, int]:

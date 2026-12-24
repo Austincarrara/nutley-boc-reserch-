@@ -7,7 +7,7 @@ import sqlite3
 import boc_agent
 import boc_db
 import boc_disclosures
-from boc_disclosures import SCHEMA, Row, Statement, mask, store_file, strip_names, whose
+from boc_disclosures import SCHEMA, Row, Statement, mask, store_file, whose
 from report_boc import member_name_forms, org_keys
 
 
@@ -119,13 +119,6 @@ def test_spouse_employer_business_and_income_names_are_stored_but_dependents_and
                    ("D", "Doe Holdings LLC", "Joint", "Doe Holdings LLC")]
     dump = "\n".join(conn.iterdump())
     assert "Childname" not in dump and "Hidden Street" not in dump and "Robert Doe" not in dump
-
-
-def test_a_copy_that_is_shared_holds_masked_names_only(tmp_path, monkeypatch):
-    conn, _ = _stored(tmp_path, monkeypatch)
-    strip_names(conn)
-    dump = "\n".join(conn.iterdump())
-    assert "John Doe" not in dump and "Mary Ellen" not in dump and "Example Bank" in dump
 
 
 def test_reimporting_a_second_file_with_the_same_statement_keeps_the_first_citation(tmp_path, monkeypatch):

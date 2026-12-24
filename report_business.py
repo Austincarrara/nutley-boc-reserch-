@@ -4,8 +4,7 @@ Everything comes from the database. ``boc_business.py`` holds the sales, the own
 words they rest on; the votes and the bill-list payments are the ledger's own. The few sentences written here quote a
 page, and a quotation that is no longer on its page is left out and logged, not printed.
 
-People are named only as owners or officers of a business, in the role a public record gives them. Private buyers and
-sellers, residents, campaign donors and members of the Township's other boards are not named.
+People are named in the role a public record gives them.
 """
 
 from __future__ import annotations
@@ -539,7 +538,7 @@ def _own_businesses(conn: sqlite3.Connection) -> str:
              "Nutley BOE")
     held: dict[tuple[str, str], list] = {}
     for key, year, file, page, name in conn.execute(
-            "SELECT s.member_key, s.year_of_service, s.file_name, i.page_number, i.public_name FROM disclosure_items i JOIN "
+            "SELECT s.member_key, s.year_of_service, s.file_name, i.page_number, i.name FROM disclosure_items i JOIN "
             "disclosure_statements s USING (fds_id) WHERE s.member_key <> '' AND i.none_reported = 0 AND i.whose = 'Self' AND "
             "i.section IN ('A', 'C', 'D') ORDER BY s.member_key, s.year_of_service"):
         if name in plain:
@@ -749,6 +748,220 @@ def points(conn: sqlite3.Connection) -> str:
             "that nonprofit, and abstained or was absent on each of its contracts since 2012 (section 8).\n")
 
 
+# ---------------------------------------------------------------------------
+# cross-links: owners and firms beside gifts, addresses, disclosures and votes (tables from boc_ownership.py)
+# ---------------------------------------------------------------------------
+
+class CrossLink(NamedTuple):
+    """One tie between two records, with what it rests on and where both ends can be checked."""
+    kind: str
+    business: str
+    who: str                       # the principal, a spouse, the firm itself or people listing it as employer
+    tie: str
+    rests_on: str
+    sources: tuple[str, ...]       # each with its page or row and its provenance
+    entity_id: str = ""
+    member: str = ""
+
+
+def _prov(document_type: str) -> str:
+    return "official Township record" if document_type == "township_record" else "outside record"
+
+
+def _cited(src: str, page: int | None, document_type: str) -> str:
+    at = (f"`{src}` " + (f"row {page}" if src.endswith((".xlsx", ".csv")) else f"p.{page}")) if page else src
+    return f"{at} ({_prov(document_type)})"
+
+
+def _firm_key(name: str) -> str:
+    """'NEWARK POOLS LLC', 'Newark Pool Co.' and 'NEWARK POOL COMPANY LLC' agree; general names give ''."""
+    from boc_campaign import _GENERIC_KEYS, payee_family
+    k = payee_family(name)
+    return "" if len(k) < 6 or k in _GENERIC_KEYS else k.rstrip("S")
+
+
+def _principals(conn: sqlite3.Connection) -> list[sqlite3.Row]:
+    return conn.execute("SELECT e.legal_name, p.* FROM business_principals p JOIN business_entities e USING (entity_id) "
+                        "WHERE p.role NOT IN ('no_10pct_holder', 'dba_filer', 'liquor_licensee') ORDER BY e.legal_name, "
+                        "p.role LIKE 'owner%' DESC, p.ownership_pct IS NULL, p.effective_date DESC").fetchall()
+
+
+def donor_links(conn: sqlite3.Connection) -> list[CrossLink]:
+    """Firms and their principals who gave to a commissioner: under the firm's name, by a principal, by the spouse a
+    principal's own disclosure names, or by people who list the firm as employer."""
+    from boc_ownership import person_key
+    gifts = conn.execute("SELECT * FROM campaign_contributions ORDER BY contribution_date").fetchall()
+    by_person, by_firm, by_employer = defaultdict(list), defaultdict(list), defaultdict(list)
+    for g in gifts:
+        if g["is_individual"]:
+            by_person[person_key(g["contributor"] or "")].append(g)
+        else:
+            by_firm[_firm_key(g["contributor"] or "")].append(g)
+        by_employer[_firm_key(g["employer"] or "")].append(g)
+    spouses = {person_key(f): s for f, s in conn.execute(
+        "SELECT filer, spouse_name FROM disclosure_statements WHERE spouse_name <> ''")} if conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE name = 'disclosure_statements'").fetchone() else {}
+    out: list[CrossLink] = []
+
+    def add(kind: str, biz: str, who: str, rows: list, rests: str, src: tuple[str, ...], eid: str) -> None:
+        per: dict[str, list] = defaultdict(list)
+        for g in rows:
+            per[g["recipient"]].append(g)
+        for to, gs in per.items():
+            yrs = sorted({(g["contribution_date"] or "")[:4] for g in gs} - {""})
+            at = ", ".join(str(g["row_number"]) for g in gs[:12]) + (" and others" if len(gs) > 12 else "")
+            out.append(CrossLink(kind, biz, who, f"{len(gs)} gift{'s' * (len(gs) > 1)}, {cents(sum(g['amount'] for g in gs))}, to {to.title()} "
+                                 f"({'\u2013'.join(sorted({yrs[0], yrs[-1]}))})" if yrs else f"{len(gs)} gifts to {to.title()}", rests,
+                                 (*src, f"`{gs[0]['source_file']}` rows {at} (outside record)"), eid, gs[0]["member_key"] or ""))
+    done = set()
+    for p in _principals(conn):
+        spouse_of = re.sub(r"^.*\(spouse of (.+)\)$", r"\1", p["person_or_parent_entity_name"])
+        k = person_key(spouse_of)
+        if p["principal_kind"] != "person" or not k or (p["entity_id"], k, spouse_of != p["person_or_parent_entity_name"]) in done:
+            continue
+        if p["role"] == "fds_business_interest" and not dealings(conn, p["entity_id"]):
+            continue                                    # an official's own investment that never met the Township
+        done.add((p["entity_id"], k, spouse_of != p["person_or_parent_entity_name"]))
+        src = (_cited(p["source_file"], p["page_number"], p["document_type"]),)
+        firm = _firm_key(p["legal_name"])
+        if spouse_of == p["person_or_parent_entity_name"]:
+            same = [g for g in by_person.get(k, []) if firm and _firm_key(g["employer"] or "") == firm]
+            rest = [g for g in by_person.get(k, []) if g not in same]
+            role = p["role"].replace("_", " ")
+            if same:
+                add("principal gave", p["legal_name"], f"{spouse_of} ({role})", same, "same name, and ELEC lists this firm as the employer", src, p["entity_id"])
+            if rest:
+                add("principal gave", p["legal_name"], f"{spouse_of} ({role})", rest, "same first and last name only", src, p["entity_id"])
+        if spouses.get(k) and by_person.get(person_key(spouses[k])):
+            add("spouse gave", p["legal_name"], f"{spouses[k]} (spouse of {spouse_of})", by_person[person_key(spouses[k])],
+                "the spouse named in the filer's own disclosure; same first and last name", src, p["entity_id"])
+    firms: dict[str, sqlite3.Row] = {}
+    for e in conn.execute("SELECT DISTINCT e.entity_id, e.legal_name, v.source_file, v.page_number FROM business_entities e JOIN vendor_totals v "
+                          "ON v.kind = 'seller' AND v.vendor = e.legal_name UNION SELECT DISTINCT e.entity_id, e.legal_name, f.source_file, f.page_number "
+                          "FROM business_entities e JOIN ownership_filings f USING (entity_id)").fetchall():
+        k = _firm_key(e["legal_name"])
+        if k and k not in firms:                        # 'Gaccione Pomaco' and 'Gaccione & Pomaco' are one giver
+            firms[k] = e
+    for k, e in firms.items():
+        src = (_cited(e["source_file"], e["page_number"], "township_record"),) if e["source_file"] else ()
+        if by_firm.get(k):
+            add("firm gave", e["legal_name"], "the firm itself", by_firm[k], "same business name", src, e["entity_id"])
+        named = [g for g in by_employer.get(k, []) if g["is_individual"]]
+        if named:
+            add("employees gave", e["legal_name"], ", ".join(sorted({g["contributor"].title() for g in named})) + " (listing it as employer)", named,
+                "the employer ELEC prints; an employee isn't an owner", src, e["entity_id"])
+    return sorted(set(out), key=lambda x: (x.kind, x.business, x.who))
+
+
+def certified_then_gave(conn: sqlite3.Connection) -> list[tuple]:
+    """Firms whose certification a resolution relies on, with a gift over $200 in the firm's own name in the 365 days before:
+    (firm, meeting, measure, gift date, amount, recipient, certification page, ELEC row)."""
+    out = []
+    gifts = [(g, _firm_key(g["contributor"] or "")) for g in conn.execute(
+        "SELECT * FROM campaign_contributions WHERE is_individual = 0 AND amount > 200 AND contribution_date IS NOT NULL")]
+    for f in conn.execute("SELECT f.*, e.legal_name FROM ownership_filings f JOIN business_entities e USING (entity_id) WHERE f.kind = "
+                          "'disclosure_certification' AND f.filing_date IS NOT NULL ORDER BY f.filing_date").fetchall():
+        k, on = _firm_key(f["legal_name"]), dt.date.fromisoformat(f["filing_date"])
+        for g, gk in gifts:
+            if k and gk == k and 0 <= (on - dt.date.fromisoformat(g["contribution_date"][:10])).days <= 365:
+                out.append((f["legal_name"], f["filing_date"], f["measure_id"] or "", g["contribution_date"][:10], g["amount"],
+                            g["recipient"].title(), _cited(f["source_file"], f["page_number"], "township_record"),
+                            f"`{g['source_file']}` row {g['row_number']} (outside record)", f["verbatim_quote"]))
+    return out
+
+
+def dealings(conn: sqlite3.Connection, entity_id: str) -> list[str]:
+    """What a business has to do with the Township, in a few words each."""
+    name = conn.execute("SELECT legal_name FROM business_entities WHERE entity_id = ?", (entity_id,)).fetchone()
+    if not name:
+        return []
+    out = [f"paid {usd(r[1])}" for r in conn.execute("SELECT vendor, paid FROM vendor_totals WHERE kind = 'seller' AND (vendor = ? OR "
+                                                     "instr(vendor, ? || ' ('))", (name[0], name[0]))]
+    if conn.execute("SELECT 1 FROM property_deals WHERE instr(seller, ?) OR instr(buyer, ?)", (name[0], name[0])).fetchone():
+        out.append("party to a property sale")
+    kinds = {r[0] for r in conn.execute("SELECT DISTINCT kind FROM ownership_filings WHERE entity_id = ?", (entity_id,))}
+    if kinds & {"land_use_form", "land_use_form_blank", "land_use_applicant"}:
+        out.append("land-use applicant")
+    if "disclosure_certification" in kinds:
+        out.append("no-bid contract certification")
+    if conn.execute("SELECT 1 FROM business_principals WHERE principal_entity_id = ? AND role = 'liquor_licensee'", (entity_id,)).fetchone():
+        out.append("liquor licensee")
+    return out
+
+
+def address_links(conn: sqlite3.Connection) -> list[tuple[str, str, list[tuple[str, str, str]]]]:
+    """[(address, basis, [(name, dealings, source)])] for addresses or agents that different businesses share."""
+    groups: dict[tuple[str, str], list] = defaultdict(list)
+    for r in conn.execute("SELECT * FROM address_clusters ORDER BY basis, normalized_address, member_name"):
+        groups[(r["normalized_address"], r["basis"])].append(
+            (r["member_name"], "; ".join(dealings(conn, r["entity_id"] or "")) or r["member_kind"],
+             _cited(r["source_file"], r["page_number"], r["document_type"])))
+    return [(a, b, rows) for (a, b), rows in groups.items()]
+
+
+def entity_votes(conn: sqlite3.Connection, entity_id: str, member: str) -> list[tuple[str, str, str, str]]:
+    """How one commissioner voted on measures that name a business: (measure, date, vote, page)."""
+    from boc_campaign import resolutions_naming
+    name = conn.execute("SELECT legal_name FROM business_entities WHERE entity_id = ?", (entity_id,)).fetchone()[0]
+    ms = {m.split(" (")[0] for m in resolutions_naming(conn, [name])}
+    for (m,) in conn.execute("SELECT measures FROM property_deals WHERE instr(seller, ?) OR instr(buyer, ?)", (name, name)):
+        ms |= {x for x in m.split(";") if x}
+    out = []
+    for m in ms:
+        for md, vote, src, pg in conn.execute("SELECT meeting_date, vote, source_file, MIN(page_number) FROM votes WHERE measure_id = ? AND "
+                                              "commissioner = ? AND action NOT IN ('superseded', 'introduction') GROUP BY 1, 2", (m, member)):
+            out.append((m, md, vote, cite(src, pg)))
+    return sorted(set(out), key=lambda r: (r[1], r[0]))
+
+
+def official_overlaps(conn: sqlite3.Connection) -> list[CrossLink]:
+    """Where an official's own disclosure meets a business on record: the disclosed business deals with the Township, or a
+    business's principal works for or owns the firm the official disclosed. ``member`` is set for commissioners, whose
+    votes ``entity_votes`` then lists."""
+    from boc_ownership import find_entity, person_key
+    disclosed: dict[str, list] = defaultdict(list)
+    out: list[CrossLink] = []
+    for i in conn.execute("SELECT i.name, i.whose, i.section, i.page_number, s.filer, s.spouse_name, s.file_name, s.year_of_service, s.member_key, (SELECT "
+                          "GROUP_CONCAT(DISTINCT p.position) FROM disclosure_positions p WHERE p.fds_id = s.fds_id) AS post FROM "
+                          "disclosure_items i JOIN disclosure_statements s USING (fds_id) WHERE i.none_reported = 0 AND i.section IN ('A', 'D') "
+                          "AND i.whose IN ('Self', 'Spouse') ORDER BY s.year_of_service DESC").fetchall():
+        for part in re.split(r"(?i)\s+(?:dba|d/b/a|t/a)\s+", i["name"]):
+            if k := _firm_key(part):
+                disclosed[k].append(i)
+            eid = find_entity(conn, part)
+            deals = dealings(conn, eid) if eid else []
+            if deals:
+                filer = i["filer"].title() if i["filer"].islower() or i["filer"].isupper() else i["filer"]
+                who = f"{i['spouse_name'] or 'spouse'} (spouse of {filer})" if i["whose"] == "Spouse" else filer
+                what = "source of income" if i["section"] == "A" else "business interest"
+                name = conn.execute("SELECT legal_name FROM business_entities WHERE entity_id = ?", (eid,)).fetchone()[0]
+                if not any(x.entity_id == eid and x.who.startswith(who) and x.kind == "disclosed business deals with the Township" for x in out):
+                    out.append(CrossLink("disclosed business deals with the Township", name, f"{who}, {i['post']}" if i["post"] else who, "; ".join(deals),
+                                         f"disclosed as a {what} for {i['year_of_service']}",
+                                         (_cited(i["file_name"], i["page_number"], "outside_record"),), eid, i["member_key"] or ""))
+    seen = set()
+    for p in _principals(conn):
+        k = person_key(p["person_or_parent_entity_name"])
+        if p["principal_kind"] != "person" or not k or p["role"] == "fds_business_interest" or (p["entity_id"], k) in seen:
+            continue
+        seen.add((p["entity_id"], k))
+        for g in conn.execute("SELECT DISTINCT contributor, employer, occupation, source_file, MIN(row_number) AS row_number FROM campaign_contributions "
+                              "WHERE is_individual = 1 AND employer <> '' GROUP BY contributor, employer").fetchall():
+            ek = _firm_key(g["employer"])
+            if person_key(g["contributor"]) != k or not ek:
+                continue
+            hit = disclosed.get(ek)
+            if hit and _firm_key(p["legal_name"]) != ek and not any(x.kind.startswith("shares") and x.entity_id == p["entity_id"] and k == person_key(x.who.split(" (")[0]) for x in out):
+                i = hit[0]
+                out.append(CrossLink("shares a business with an official", p["legal_name"], f"{p['person_or_parent_entity_name']} ({p['role'].replace('_', ' ')})",
+                                     f"ELEC lists {g['employer'].title()} as the employer ({(g['occupation'] or 'no occupation given').lower()}); {i['filer']} "
+                                     f"disclosed \"{i['name']}\" for {i['year_of_service']}",
+                                     "same business name in both records, and the giver's first and last name",
+                                     (_cited(p["source_file"], p["page_number"], p["document_type"]), f"`{g['source_file']}` row {g['row_number']} (outside record)",
+                                      _cited(i["file_name"], i["page_number"], "outside_record")), p["entity_id"], i["member_key"] or ""))
+    return out
+
+
 def _short_answer(conn: sqlite3.Connection) -> str:
     return ("## 1. The short answer\n\n" + points(conn) +
             "\n### 1.1 The main property sales at a glance\n\n"
@@ -770,8 +983,7 @@ def build(conn: sqlite3.Connection, today: str) -> str | None:
             f"Nutley Board of Commissioners knowledge base, built {day(today)}. It covers land and buildings, goods and "
             "services, surplus equipment and liquor licences. Sales, owners and votes carry the page, deed or website they came "
             "from. Totals add up the bill lists.\n\n"
-            "**How to read it.** People are named only as owners or officers of a business, in the role a public record gives "
-            "them. Homeowners, residents and campaign donors aren't named.\n\n"
+            "**How to read it.** People are named in the role a public record gives them.\n\n"
             "**Sources.** A file name in `this style` is a Township document. \"Essex County Register, instrument …\" is a deed in "
             "the [Register's public search](https://press.essexregister.com/prodpress/TermsOfUse.aspx). \"State sales file\" is the "
             "[Division of Taxation's list of deeds](https://www.nj.gov/treasury/taxation/lpt/statdata.shtml).\n")

@@ -25,7 +25,6 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Iterable, Sequence
 
-from boc_planning import PB_MEMBERS
 from boc_db import readonly_conn
 from boc_members import TERMS, roster_on
 from boc_models import NOT_BOARD_SQL, OTHER_BODY_SQL, PageText
@@ -460,7 +459,6 @@ def elections_table(conn: sqlite3.Connection) -> str:
 
 # 'I'm going to abstain as Mr. ... is a relative of mine. He's an objector.' (2011-10-04 p.39): a private person's name is
 # left out; the page has it
-_RELATIVE = re.compile(r"\b(?:Mr|Mrs|Ms|Dr)\.?\s+[A-Z][\w'-]+(?=\s+is\s+a\s+(?:relative|cousin|friend))")
 
 
 def vote_words(conn, key, day, measure, src="", page=0, basis="", limit: int = 260, only_why: bool = False) -> str:
@@ -477,7 +475,7 @@ def vote_words(conn, key, day, measure, src="", page=0, basis="", limit: int = 2
     for kind, speaker, words, _, s, p in keep[:3]:
         who = {"said to the member": f"{speaker.title()} to the member: ", "said before": "earlier at the meeting: ",
                "minutes": "the minutes: ", "form": "typed on the form: "}.get(kind, "")
-        out.append(f"{who}\"{cell(_RELATIVE.sub('[a private individual]', words), limit)}\" ({cite(s, p)})")
+        out.append(f"{who}\"{cell(words, limit)}\" ({cite(s, p)})")
     return "; ".join(out)
 
 
@@ -581,27 +579,6 @@ def audits_section(conn: sqlite3.Connection) -> str:
 # file has the full text); organisations keep their names.
 _ORG_WORDS = re.compile(r"(?i)\b(LLC|L\.L\.C|Inc|Corp|Corporation|Company|Co\.|Association|Local|Board|Township|"
                         r"Department|NJDEP|Authority|Foundation|P\.C|LLP|Esqs?|Roche|Prism)\b")
-_PERSON_SLOTS = (
-    re.compile(r"(Plaintiff,?\s+)([A-Z][a-z]+(?:\s+[A-Z]\.)?\s+[A-Z][A-Za-z'-]+)"),
-    re.compile(r"((?:agreement|matter)\s+with\s+)([A-Z][a-z]+\s+[A-Z][A-Za-z'-]+)(?=\s*/)"),
-    re.compile(r"((?:in the matter(?: of)?|in reference to|pertaining to|regarding|concerning)\s+)"
-               r"([A-Z][a-z]+(?:\s+[A-Z][A-Za-z'-]+)?)(?=\s+vs?\.?\s)"),
-    re.compile(r"(/\s*)([A-Z][a-z]+(?:\s+[A-Z][A-Za-z'-]+)?)(?=\s+vs?\.?\s)"),
-    # 'in the following matter, Malik Saqib vs. ...' (Dec 15, 2026 agenda: 'vs' with no full stop)
-    re.compile(r"((?:[Mm]atter|[Cc]ase|[Aa]ction)(?:\s+of)?,?\s+)([A-Z][a-z]+(?:\s+[A-Z]\.)?\s+[A-Z][A-Za-z'-]+)"
-               r"(?=\s+vs?\.?\s)"),
-)
-
-
-def mask_people(text: str) -> str:
-    """Replace a private individual's name in a lawsuit or settlement caption with [private individual]."""
-    def sub(m: re.Match) -> str:
-        return m.group(1) + (m.group(2) if _ORG_WORDS.search(m.group(2)) else "[private individual]")
-    for rx in _PERSON_SLOTS:
-        text = rx.sub(sub, text)
-    return text
-
-
 _SETTLE = re.compile(r"settle", re.I)
 _OPIOID = re.compile(r"opioids?\s+settlement", re.I)
 _LAWSUIT = re.compile(r"(?i)litigation|docket")
@@ -652,15 +629,13 @@ def legal_section(conn: sqlite3.Connection) -> str:
     if not (settle or suits or refunds):
         return ""
     out = ["\n### 6.10 Settlements, lawsuits and tax-appeal refunds approved by resolution\n",
-           "Taken from the agenda text of each resolution, with the fullest roll call recorded on it. Names of "
-           "private individuals in lawsuit captions are shown as [private individual]; the cited page has the "
-           "full text. Amounts are the figures printed on the agenda.\n",
+           "Taken from the agenda text of each resolution, with the fullest roll call recorded on it. Amounts are the figures printed on the agenda.\n",
            f"**Settlement agreements ({len(settle)}).** These include labour agreements reached by \"negotiated "
            "settlement\" and disputes over water bills.\n"]
-    rows = [(md, mid, cell(mask_people(d), 230), _roll_call(conn, md, mid), cite(src, pg))
+    rows = [(md, mid, cell(d, 230), _roll_call(conn, md, mid), cite(src, pg))
             for md, mid, d, src, pg in settle]
     out.append(table(["Date", "Measure", "Agenda text", "Roll call", "Source"], rows))
-    srows = [(md, mid, cell(mask_people(d), 230), _roll_call(conn, md, mid), cite(src, pg))
+    srows = [(md, mid, cell(d, 230), _roll_call(conn, md, mid), cite(src, pg))
              for md, mid, d, src, pg in suits]
     out.append(f"\n**Lawsuits and outside lawyers named in resolutions ({len(suits)}).** Contracts for outside "
                "litigation counsel and other items that name a docket or a lawsuit:\n")
@@ -721,11 +696,11 @@ def legal_section(conn: sqlite3.Connection) -> str:
                    + ". This is money paid to the Township, not a settlement it made.\n")
     write_csv("settlements_and_lawsuits.csv", ["kind", "date", "measure", "agenda_text", "amount", "roll_call",
                                                "source_file", "page_number"],
-              [("settlement", md, mid, mask_people(d), _last_amount(d), _roll_call(conn, md, mid), src, pg)
+              [("settlement", md, mid, d, _last_amount(d), _roll_call(conn, md, mid), src, pg)
                for md, mid, d, src, pg in settle]
-              + [("lawsuit", md, mid, mask_people(d), _last_amount(d), _roll_call(conn, md, mid), src, pg)
+              + [("lawsuit", md, mid, d, _last_amount(d), _roll_call(conn, md, mid), src, pg)
                  for md, mid, d, src, pg in suits]
-              + [("tax_appeal_refund", md, mid, mask_people(d), a, _roll_call(conn, md, mid), src, pg)
+              + [("tax_appeal_refund", md, mid, d, a, _roll_call(conn, md, mid), src, pg)
                  for md, mid, a, d, src, pg in refunds]
               + [("opioid_settlement_revenue", md, mid, "", a, _roll_call(conn, md, mid), src, pg)
                  for md, mid, a, src, pg in opioid])
@@ -1040,7 +1015,7 @@ def member_payments_section(conn: sqlite3.Connection) -> str:
             for (pg,) in conn.execute("SELECT page_number FROM pages WHERE source_file = ? ORDER BY page_number", (src,)):
                 q = page_quote(conn, src, pg, start, end)
                 if q:
-                    q = mask_people(q.replace("Mr. Moore", "[a resident]"))
+                    q = q
                     more = ""
                     if day == "2021-12-07":
                         m = page_quote(conn, src, pg + 1, "It goes by your income", "is in fact submitted.")
@@ -1157,15 +1132,6 @@ def news_section(conn: sqlite3.Connection) -> str:
     return "\n".join(out)
 
 
-_PB_NAME = re.compile(r"\b(?:Mr|Ms|Mrs|Miss|Dr)\.?\s*[A-Z][\w'’-]+(?:\s+[A-Z][\w'’-]+)?")
-
-
-def _pb_mask(text: str | None) -> str:
-    """Planning Board text with witnesses' and applicants' names taken out; the board's own members, the Mayor and
-    commissioners keep theirs."""
-    return _PB_NAME.sub(lambda m: m.group(0) if any(n in m.group(0) for n in PB_MEMBERS) else "[name]", text or "")
-
-
 _PB_SUBJECT_OK = re.compile(r"(?i)^(?:\d|hearing|resolution|site\s+plan|application|redevelopment|ordinance|master\s+plan|"
                             r"historic|signage|subdivision|memorialization|section|amendment|preliminary|final|major|"
                             r"minor|relief|consistency|clover|franklin|kingsland|metro|innovation|roche|yantacaw|"
@@ -1182,7 +1148,7 @@ def _pb_subject(sub: str | None, motion: str | None = None) -> str:
     motion "approve Ordinance 3608"), the motion's number is shown beside it."""
     if not sub or not _PB_SUBJECT_OK.match(sub) or re.match(r"^[A-Z][a-z]+\s+[A-Z][a-z]+\b[^,]{0,20},\s*\d", sub):
         return ""
-    out = _pb_mask(sub)
+    out = sub
     named, said = set(_PB_ORD_NO.findall(sub)), set(_PB_ORD_NO.findall(motion or ""))
     if named and said and not named & said:
         out += f" (the motion reads Ordinance {', '.join(sorted(said))})"
@@ -1251,7 +1217,7 @@ def planning_board_section(conn: sqlite3.Connection) -> str:
                     ("2021-01-06", r"Commissioner Joseph Scarpelli \(officer\) took their Oaths of Office.{0,80}?2021")):
         q = _pb_quote(conn, day, rx)
         if q:
-            out.append(f"- The Planning Board's minutes, {day}: \"{_pb_mask(q[0])}\" ({q[1]}).\n")
+            out.append(f"- The Planning Board's minutes, {day}: \"{q[0]}\" ({q[1]}).\n")
     # who sat, year by year
     seats = conn.execute(
         "SELECT substr(meeting_date, 1, 4), member_key, seat, COUNT(DISTINCT source_file), SUM(answer = 'PRESENT'), "
@@ -1328,7 +1294,7 @@ def planning_board_section(conn: sqlite3.Connection) -> str:
         out.append("\nThe Planning Board's recorded votes on redevelopment matters (investigations, need "
                    "determinations, plan consistency reviews):\n")
         out.append(table(["Date", "The Board's members' answers", "Motion (from the minutes)", "Source"],
-                         [(d, who.title(), cell(_pb_mask(mo or sub), 200), cite(src, pg))
+                         [(d, who.title(), cell(mo or sub, 200), cite(src, pg))
                           for d, _, src, who, sub, mo, pg in redev]))
     # the Township's purchase of 777-789 Bloomfield Avenue
     q1 = _pb_quote(conn, "2025-08-27", r"All came to a unanimous decision to dissolve the condominium association\s*so "
@@ -1367,63 +1333,6 @@ def planning_board_section(conn: sqlite3.Connection) -> str:
 
 # First names that start a private person's name in the other boards' minutes ('John Simko', 'Greg Palma'); a
 # name after one of these is masked unless it is a Board member's surname or a place ('Kelly Street').
-_FIRST_NAMES = frozenset("""
-aaron adam al alan albert alex alexander alfred alice allison amanda amy andrea andrew angela ann anna anne anthony
-antonio arthur barbara ben benjamin betty beverly bill bob bonnie brad brandon brenda brian bruce carl carla carmen
-carol caroline catherine charles cheryl chris christina christine christopher cindy claire craig cynthia dale dan
-daniel danielle dante david dawn dean debbie deborah debra denise dennis diana diane dominic donald donna dorothy
-doug douglas edward eileen elaine elizabeth ellen emily eric erin eugene evelyn frances francis frank fred gail
-gary george gerald gina gloria grace greg gregory harold harry heather helen henry irene jack jacqueline james jamie
-jane janet janice jason jean jeanne jeff jeffrey jennifer jeremy jerry jessica jill jim jimmy joan joanne joe joel
-john johnny jon jonathan jose joseph joshua joyce judith judy julia julie justin karen kate katherine kathleen
-kathy keith ken kenneth kevin kim kimberly larry laura lauren lawrence leonard linda lisa lori louis louise lucy
-luis luke lynn margaret maria marie marilyn mark martha martin mary matt matthew maureen megan melissa michael
-michele michelle mike nancy nicholas nick nicole norma pamela pat patricia patrick paul paula peggy peter philip
-phyllis rachel ralph raymond rebecca richard rick rita robert robin roger ronald rose ruth ryan sal salvador
-salvatore sally samuel sandra sara sarah scott sean sharon shirley stephanie stephen steve steven sue susan suzanne
-teresa terry theresa thomas timothy tina todd tom tony tracy valerie victor vincent virginia walter wayne william
-""".split())
-_NOT_A_SURNAME = re.compile(r"^(?:Street|St|Avenue|Ave|Place|Road|Rd|Lane|Drive|Terrace|Park|Square|Hall|House|Manor|"
-                            r"Homestead|Club|Garden|Way|Boulevard|Court|Crescent|Parkway|Day|School|Field|Center|"
-                            r"Township|Nutley|Board|Commission|Committee|County|State)$")
-_BOARD_SURNAMES = frozenset(("Cocchiola", "Evans", "Kelly", "Orechio", "Petracco", "Rogers", "Scarpelli", "Tucci"))
-_HONORIFIC_NAME = re.compile(r"\b(?:Mr|Ms|Mrs|Miss|Dr)\.?\s*(?P<full>(?:[A-Z][\w'’-]+\s+)?(?P<last>[A-Z][\w'’-]+))")
-_FIRST_LAST = re.compile(r"\b(?P<first>[A-Z][a-z]+)\s+(?:[A-Z]\.\s+)?(?P<last>[A-Z][\w'’-]+)")
-
-
-def _people_masker(texts: Iterable[str]):
-    """A masker for the other boards' quotes. Their members, residents and staff are private persons here: 'Mr.
-    Levendusky', 'John Simko' and, once one of them is seen that way anywhere in these quotes, 'Levendusky' alone
-    become [name]. These records name the Board's members by title ('Commissioner Tucci', 'Mayor Kelly'), and those
-    keep their names; anyone named 'Mr.'/'Ms.' is masked, whatever the surname. Officials named by their office keep
-    theirs ('Township Attorney Bruno', 'Superintendent Glazer')."""
-    full: set[str] = set()
-    last: set[str] = set()
-    for t in texts:
-        for m in _HONORIFIC_NAME.finditer(t):
-            if m.group("last") not in _BOARD_SURNAMES:     # 'Mr. <first> Scarpelli' is masked, the surname kept
-                full.add(m.group("full"))
-                last.add(m.group("last"))
-        for m in _FIRST_LAST.finditer(t):
-            if m.group("first").lower() in _FIRST_NAMES and m.group("last") not in _BOARD_SURNAMES \
-                    and not _NOT_A_SURNAME.match(m.group("last")):
-                last.add(m.group("last"))
-    names = sorted(full | last, key=len, reverse=True)
-    bare = re.compile(r"\b(?:" + "|".join(map(re.escape, names)) + r")\b") if names else None
-
-    def mask(t: str) -> str:
-        t = _HONORIFIC_NAME.sub("[name]", t)
-        if bare:                                          # full names first: 'Jeanne Van Steen' -> 'Jeanne [name]'
-            t = bare.sub("[name]", t)
-        t = _FIRST_LAST.sub(lambda m: "[name]" if m.group("first").lower() in _FIRST_NAMES
-                            and m.group("last") not in _BOARD_SURNAMES and not _NOT_A_SURNAME.match(m.group("last"))
-                            else m.group(0), t)
-        t = re.sub(r"\b([A-Z][a-z]+)\s+\[name\]", lambda m: "[name]" if m.group(1).lower() in _FIRST_NAMES
-                   else m.group(0), t)
-        return re.sub(r"\[name\](?:\s+\[name\])+", "[name]", t)
-    return mask
-
-
 def _window(text: str, rx: str, before: int = 170, after: int = 230) -> str:
     """The part of a long sentence around the first match of ``rx`` (cut at spaces, marked with '…'); an attendance
     table run into the sentence ('... Michels E Mr. Levendusky was re-appointed by Mayor Kelly') is cut off."""
@@ -1490,7 +1399,6 @@ def other_boards_section(conn: sqlite3.Connection) -> str:
                         "FROM board_mentions ORDER BY meeting_date, source_file, page_number").fetchall()
     if not ment:
         return "\n".join(out)
-    mask = _people_masker(r[5] for r in ment)
     by_board = Counter(r[1] for r in ment)
     zb = conn.execute("SELECT COUNT(*), COALESCE(SUM(page_count), 0) FROM processed_files WHERE document_type = "
                       "'other_board' AND title LIKE 'Zoning Board of Adjustment minutes:%'").fetchone()
@@ -1501,7 +1409,7 @@ def other_boards_section(conn: sqlite3.Connection) -> str:
                "surnames." + (f" The Zoning Board of Adjustment's {zb[0]} minutes files ({zb[1]:,} pages) name "
                                "neither the Board nor any of its members." if zb and zb[0] and
                                "Zoning Board of Adjustment" not in by_board else "") +
-               " Other people named in these sentences are shown as [name].\n")
+               "\n")
     grouped: dict[tuple, list] = {}
     for d, b, kind, key, title, q, src, pg in ment:
         g = grouped.setdefault((d, b, src, pg, q), [])
@@ -1513,7 +1421,7 @@ def other_boards_section(conn: sqlite3.Connection) -> str:
         names = [w.split(" (")[0] for w in who if not w.startswith("the Board")]
         rx = (r"(?i)\b(?:Commissioners?|Comm\.|Mayor)\b[^.]{0,40}?\b(?:" + "|".join(names) + r")\b") if names \
             else r"Commissioners"
-        rows.append((d, b, "; ".join(who), cell(mask(_window(q, rx)), 420), cite(src, pg)))
+        rows.append((d, b, "; ".join(who), cell(_window(q, rx), 420), cite(src, pg)))
     out.append(table(["Date", "Board", "Named (title as printed)", "What the record says", "Source"], rows))
     own = conn.execute("SELECT p.text, p.source_file, p.page_number FROM pages p JOIN board_mentions m USING "
                        "(source_file, page_number) WHERE m.quote LIKE '%capacity of properties%owner%'").fetchone()
@@ -1540,7 +1448,7 @@ def other_boards_section(conn: sqlite3.Connection) -> str:
                        "not matched.\n")
     write_csv("other_board_mentions.csv", ["meeting_date", "board", "named", "quote_names_masked", "source_file",
                                            "page_number"],
-              [(d, b, "; ".join(who), mask(q), src, pg) for (d, b, src, pg, q), who in grouped.items()])
+              [(d, b, "; ".join(who), q, src, pg) for (d, b, src, pg, q), who in grouped.items()])
     out.append("\nEvery sentence is in `reports/other_board_mentions.csv` (other people's names removed). The "
                "boards' own agendas, minutes and resolutions are searchable through the agent, labelled with the "
                "board's name.\n")
@@ -1818,8 +1726,7 @@ def disclosures_section(conn: sqlite3.Connection) -> str:
                f"40A:9-22.1 et seq., the Local Government Ethics Law.\" The user downloaded **{files[0]}** files from "
                f"the Division of Local Government Services' public search ({files[1]} statements); **{n}** statements "
                f"list a Nutley position ({filers} filers, years of service {y0}–{y1}) and are kept, each once. Each is "
-               f"cited by its FDS number, the user's file and its page. Not printed here: spouses' and dependents' "
-               f"names, and any income source that is a person's name (shown as [private individual]); DLGS's public copy "
+               f"cited by its FDS number, the user's file and its page. Not printed here: the names of dependent children; DLGS's public copy "
                f"already withholds addresses under Daniel's Law. Only the statements in the user's files are here, "
                f"so a year missing below was not among them.\n")
     # the commissioners' own statements
@@ -1827,7 +1734,7 @@ def disclosures_section(conn: sqlite3.Connection) -> str:
     for key, yr, fid, filed, fname, p0, p1 in conn.execute(
             "SELECT member_key, year_of_service, fds_id, filed_on, file_name, page_start, page_end FROM "
             "disclosure_statements WHERE member_key IS NOT NULL ORDER BY member_key, year_of_service"):
-        items = conn.execute("SELECT section, public_name, whose FROM disclosure_items WHERE fds_id = ? AND none_reported = 0 "
+        items = conn.execute("SELECT section, CASE WHEN whose = 'Dependent' THEN public_name ELSE name END, whose FROM disclosure_items WHERE fds_id = ? AND none_reported = 0 "
                              "ORDER BY section, line_no", (fid,)).fetchall()
         def col(sec: str) -> str:
             got = [f"{nm} ({wh})" if wh else nm for s_, nm, wh in items if s_ == sec]
@@ -1843,8 +1750,8 @@ def disclosures_section(conn: sqlite3.Connection) -> str:
     out.append(table(["Member", "Year", "FDS no.", "Filed", "Positions listed", "A. Income sources",
                       "D. Business interests", "E. Property", "File"], rows))
     job = conn.execute("SELECT s.member_key, s.year_of_service, s.fds_id, s.file_name, i.page_number, "
-                       "GROUP_CONCAT(i.public_name, '|') FROM disclosure_items i JOIN disclosure_statements s USING (fds_id) "
-                       "WHERE s.member_key IS NOT NULL AND i.section = 'A' AND i.public_name IN ('Job', 'Landlord', 'Rental') "
+                       "GROUP_CONCAT(i.name, '|') FROM disclosure_items i JOIN disclosure_statements s USING (fds_id) "
+                       "WHERE s.member_key IS NOT NULL AND i.section = 'A' AND i.name IN ('Job', 'Landlord', 'Rental') "
                        "GROUP BY s.fds_id ORDER BY s.member_key, s.year_of_service").fetchall()
     if job:
         by_member: dict[str, list[str]] = {}
@@ -1893,9 +1800,9 @@ def disclosures_section(conn: sqlite3.Connection) -> str:
 
     matches, seen_items = [], set()
     for name, sec, whose, fid, yr, key, pg, fname in conn.execute(
-            "SELECT i.public_name, i.section, i.whose, s.fds_id, s.year_of_service, s.member_key, i.page_number, s.file_name "
+            "SELECT i.name, i.section, i.whose, s.fds_id, s.year_of_service, s.member_key, i.page_number, s.file_name "
             "FROM disclosure_items i JOIN disclosure_statements s USING (fds_id) WHERE i.section IN ('A','B','C','D') "
-            "AND i.none_reported = 0 AND i.public_name NOT LIKE '[%' ORDER BY s.year_of_service, s.fds_id, i.section, i.line_no"):
+            "AND i.none_reported = 0 AND i.name NOT LIKE '[%' ORDER BY s.year_of_service, s.fds_id, i.section, i.line_no"):
         if _PUBLIC_BODY.search(name):
             continue
         keys = org_keys(name)
@@ -2286,7 +2193,7 @@ def money(conn: sqlite3.Connection) -> str:
         seen.add((md, mid))
         amt = _AMOUNT.search(desc)
         t = tallies.get((md, mid))
-        full.append((md, mid, _vendor(desc), amt.group(1) if amt else "", mask_people(flat(desc)),
+        full.append((md, mid, _vendor(desc), amt.group(1) if amt else "", flat(desc),
                      f"AYE {t[0]} NAY {t[1]} ABST {t[2]} ABS {t[3]}" if t else "no roll call online",
                      f"{src} p.{page}"))
     write_csv("non_fair_and_open_contracts.csv",
@@ -2560,7 +2467,7 @@ def contributions_section(conn: sqlite3.Connection) -> str:
         "GROUP BY contributor_key "
         "ORDER BY SUM(amount) DESC LIMIT 20").fetchall()
     out.append("\nThe 20 largest givers that are organisations (unions, PACs, party and candidate committees, "
-               "businesses). Givers who are private individuals are not listed by name in this report.\n")
+               "businesses).\n")
     out.append(table(["Giver", "ELEC type", "Gifts", "Total ($)", "To", "First", "Last", "Sheet rows"],
                      [(g, t, c, m(a), r, f, l, cell(rows, 60)) for g, t, c, a, r, f, l, rows in orgs]))
     twp = conn.execute(
@@ -2576,20 +2483,17 @@ def contributions_section(conn: sqlite3.Connection) -> str:
         return "\n".join(out)
     out.append("\n**Givers whose name matches a payee on the Township's bill lists.** This is a match of *names*: "
                "'(similar name)' means one name begins with the other. An employee who lists a firm as employer is not "
-               "the firm. Organisations only; matches on a private "
-               "individual's own name are only counted.\n")
+               "the firm.\n")
     rows = conn.execute(
         "SELECT match_basis, contributor_names, member_key, contributions, contributed, first_contribution, "
         "last_contribution, payee_names, payments, paid, first_payment, last_payment, resolutions, contribution_rows "
-        "FROM campaign_vendor_matches WHERE individual = 0 ORDER BY paid DESC, member_key").fetchall()
-    people = conn.execute("SELECT COUNT(DISTINCT name_key) FROM campaign_vendor_matches WHERE individual = 1").fetchone()[0]
+        "FROM campaign_vendor_matches ORDER BY paid DESC, member_key").fetchall()
     show = [(b.replace("contributor", "the giver").replace("employer", "giver's employer"), cell(nm, 50), k, c, m(a),
              f"{f} to {l}", cell(p, 50), pn, m(pd), f"{pf} to {pl}", cell(r or "", 90))
             for b, nm, k, c, a, f, l, p, pn, pd, pf, pl, r, _ in rows]
     out.append(table(["Payee is", "Name in ELEC", "To", "Gifts", "Given ($)", "Given", "Bill-list payee",
                       "Payments", "Paid ($)", "Paid", "Resolutions naming the payee"], show))
-    out.append(f"\n({len(rows)} organisation matches; {people} more names match only a private individual's name and "
-               "are not listed.) The full table is in `reports/campaign_vendor_matches.csv`.\n")
+    out.append(f"\n({len(rows)} matches; a match on a person's name alone doesn't show it is the same person.) The full table is in `reports/campaign_vendor_matches.csv`.\n")
     write_csv("campaign_vendor_matches.csv",
               ["match_basis", "name_in_elec", "recipient", "contributions", "contributed", "first_contribution",
                "last_contribution", "payee_names", "payments", "paid", "first_payment", "last_payment",
@@ -2768,7 +2672,7 @@ def since_notices(conn: sqlite3.Connection, since: str) -> str:
     out.append("\n### Contracts, extensions and change orders, by the Clerk's notices\n")
     out.append(table(["Meeting", "Resolution", "Kind", "With", "Work", "Term", "Amount as printed", "Notice"], [
         (r[0], r[1], f"{r[2]}{f' No. {r[9]}' if r[9] else ''}{f' to {r[8]}' if r[8] else ''}", cell(_party(r[3]), 70),
-         cell(mask_people(r[4]), 130), cell(r[5], 60), cell(r[6], 90), cite(r[7], r[10])) for r in conn.execute(
+         cell(r[4], 130), cell(r[5], 60), cell(r[6], 90), cite(r[7], r[10])) for r in conn.execute(
             "SELECT meeting_date, measure_id, kind, awarded_to, work, term, amount_words, source_file, original_measure, order_no, "
             "page_number FROM contract_notices WHERE meeting_date >= ? ORDER BY meeting_date, CAST(substr(measure_id, 5) AS INTEGER)",
             (since,))]))
@@ -2808,7 +2712,7 @@ def since_section(conn: sqlite3.Connection, since: str, today: str) -> str:
             f"AND document_type NOT IN {OTHER_BODY_SQL} ORDER BY meeting_date, document_type, source_file", (since,))]))
     out.append("\n### Agenda items listed for those meetings\n")
     out.append(table(["Meeting date", "Item", "Type", "Agenda text", "Source"], [
-        (r[0], r[1], r[2], cell(mask_people(r[3]), 170), cite(r[4], r[5])) for r in conn.execute(
+        (r[0], r[1], r[2], cell(r[3], 170), cite(r[4], r[5])) for r in conn.execute(
             "SELECT meeting_date, measure_id, item_type, description, source_file, page_number FROM agenda_items "
             "WHERE meeting_date >= ? ORDER BY meeting_date, CAST(substr(measure_id, 5) AS INTEGER)", (since,))]))
     out.append(since_notices(conn, since))
@@ -3116,7 +3020,7 @@ def notice_tables(conn: sqlite3.Connection) -> str:
                         "CAST(substr(measure_id, 5) AS INTEGER), source_file").fetchall()
     write_csv("contract_notices.csv", ["meeting_date", "measure", "kind", "process", "with", "work", "term", "amount_as_printed", "amount",
                                        "original_contract", "change_order_no", "posted_in", "posted_on", "note", "source_file", "page"],
-              [(*r[:4], _party(r[4]), mask_people(r[5]), *r[6:]) for r in cons])
+              [(*r[:4], _party(r[4]), r[5], *r[6:]) for r in cons])
     years = sorted({r[0][:4] for r in cons if r[0]})
     kinds = [k for k, _ in Counter(r[2] for r in cons).most_common()]
     count = Counter((r[2], (r[0] or "")[:4]) for r in cons)
@@ -3576,8 +3480,8 @@ def caption_party(before: str) -> str | None:
 
 def _party_labels(parties: list[str]) -> list[str]:
     """One label per party named in a docket's captions: an organisation keeps its fullest name ('PB Nutclif' and
-    'PB Nutclif Master, LLC' are one), a private individual becomes '[private individual N]', numbered by first
-    appearance, with spellings that differ by a scanning slip ('Saqib' / 'Sagib') counted as one person."""
+    'PB Nutclif Master, LLC' are one), spellings of a person's name that differ by a scanning slip ('Saqib' / 'Sagib') count as one
+    person and take the first spelling."""
     def key(p: str) -> str:
         return re.sub(r"(?:llc|inc|corp|co|lp|llp|pc)$", "", re.sub(r"[^a-z]", "", p.lower()))
 
@@ -3585,7 +3489,7 @@ def _party_labels(parties: list[str]) -> list[str]:
         return bool(_ORG_WORDS.search(p) or (re.search(r"\b[A-Z]{2,}\b", p) and re.search(r"[a-z]", p)))
 
     orgs: list[str] = []      # fullest name of each organisation
-    people: list[str] = []
+    people: list[tuple[str, str]] = []
     labels = []
     for p in parties:
         k = key(p)
@@ -3598,13 +3502,13 @@ def _party_labels(parties: list[str]) -> list[str]:
                 orgs.append(p)
             labels.append(("org", k))
             continue
-        for i, q in enumerate(people, 1):
+        for q, printed in people:
             if difflib.SequenceMatcher(None, q, k).ratio() >= 0.8:
-                labels.append(("person", f"[private individual {i}]"))
+                labels.append(("person", printed))
                 break
         else:
-            people.append(k)
-            labels.append(("person", f"[private individual {len(people)}]"))
+            people.append((k, p))
+            labels.append(("person", p))
     out = []
     for kind, v in labels:
         if kind == "person":
@@ -3643,8 +3547,7 @@ def docket_parties(conn: sqlite3.Connection) -> str:
         "\n### 8.7 One court docket number, different parties named\n",
         "Agendas, resolutions and minutes that cite the same Superior Court docket number but name a different "
         "first party in its caption. One of the captions is likely a clerical error; the records do not say which. "
-        "Private individuals are numbered, not named (spelling variants of one name count as one person); the "
-        "cited pages have the full text.\n",
+        "Spelling variants of one name count as one person.\n",
         table(["Docket", "First party named", "Dates", "Pages", "Where (first three)"], rows)])
 
 

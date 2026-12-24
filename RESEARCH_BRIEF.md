@@ -22,7 +22,7 @@ Who benefits from the Board's decisions, who put them in a position to benefit, 
 3. Every vote on it: who voted yes, who stepped aside, what they said.
 4. Gifts from the firm, its owners or its employees, with dates beside the votes.
 5. Who appointed the people deciding, and how those people voted on it.
-6. Which other names on file share its owners, address or lawyer.
+6. Which other names on file share its owners, address or lawyer (`reports/ownership_links.md`, `reports/name_overlaps.csv`).
 
 ## Asking better questions
 
@@ -36,7 +36,8 @@ Who benefits from the Board's decisions, who put them in a position to benefit, 
 
 ## Open items
 
-- Ownership statements and pay-to-play certifications for the best-paid firms (OPRA request to the Clerk).
+- Ownership statements and pay-to-play certifications for the best-paid firms: ready-to-send drafts are in `reports/opra_requests.md`.
+- State business, liquor-licence, Form BE, trade-name and property exports: steps in `data/outside/README.md`.
 - The Mayor's appointment letters for the Planning, Zoning, Library and Rent Leveling Boards (OPRA).
 - Zoning Board members' financial disclosures for 2021 to 2025 (DCA search, in a browser).
 - What business Commissioner Petracco did with the Searle agency, and when it ended.

@@ -10,5 +10,6 @@ __pycache__/
 .pytest_cache/
 *.pyc
 .env
-# Financial disclosure PDFs print family members' names: only the masked rows (database) are kept in git.
+# Financial disclosure PDFs print children's names; ownership exports print home addresses. Neither goes in git.
 data/outside/fds/
+data/outside/ownership/

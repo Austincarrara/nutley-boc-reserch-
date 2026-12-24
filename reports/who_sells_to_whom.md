@@ -2,7 +2,7 @@
 
 Nutley Board of Commissioners knowledge base, built Dec 24, 2026. It covers land and buildings, goods and services, surplus equipment and liquor licences. Sales, owners and votes carry the page, deed or website they came from. Totals add up the bill lists.
 
-**How to read it.** People are named only as owners or officers of a business, in the role a public record gives them. Homeowners, residents and campaign donors aren't named.
+**How to read it.** People are named in the role a public record gives them.
 
 **Sources.** A file name in `this style` is a Township document. "Essex County Register, instrument …" is a deed in the [Register's public search](https://press.essexregister.com/prodpress/TermsOfUse.aspx). "State sales file" is the [Division of Taxation's list of deeds](https://www.nj.gov/treasury/taxation/lpt/statdata.shtml).
 
@@ -231,7 +231,7 @@ The Township bought the Ciccolini property here in 2016 and sold it, with one mo
 | Feb 8, 2008 | Nutley Volunteer First Aid Squad, Inc. | Township of Nutley | 119 Chestnut Street | $1.00 | Essex County Register, instrument 9009015, p.4 |
 | Sep 2010 | Franklin Reformed Church of Nutley, Inc. | Township of Nutley | 33 Hillside Crescent | $240,000 | Essex County Register, instrument 10071029, p.2 |
 | May 17, 2012 | Woman's Club of Nutley, N.J. | Township of Nutley | 216 Chestnut Street | $10.00 | Essex County Register, instrument 12049452, p.3 |
-| 2013 | the owners of three homes (private people, not named) | Township of Nutley | Three flood-prone homes, bought with federal flood money | not stated | `2013-03-05_minutes_Minutes_8169d6.pdf` p.41 |
+| 2013 | the owners of three homes (names not printed in the resolution or ordinance) | Township of Nutley | Three flood-prone homes, bought with federal flood money | not stated | `2013-03-05_minutes_Minutes_8169d6.pdf` p.41 |
 | Jun 27, 2016 | Robert E. Davis and Martha A. Davis Corporation (signed by Robert E. Davis, President) | Township of Nutley | 307-309 Franklin Avenue | $900,000 | Essex County Register, instrument 2016055937, p.2 |
 
 - *119 Chestnut Street* (Feb 8, 2008). The block and lot were corrected by a second deed, instrument 9024650, recorded Apr 3, 2009. No Board measure for this transfer was found online.
@@ -270,8 +270,8 @@ The Township bought the Ciccolini property here in 2016 and sold it, with one mo
 
 | Date | Seller | Buyer | What | Price | Source |
 |---|---|---|---|---|---|
-| May 2009 | Township of Nutley | a neighbouring owner (private, not named) | Unimproved, land-locked lot | $7,000.00 | `2009-05-19_minutes_Minutes_8c0f26.pdf` p.10 |
-| Oct 2016 | Township of Nutley | a private buyer (not named) | Unimproved, land-locked lot | not stated | `2015-11-23_minutes_Minutes_4ac7be.pdf` p.107 |
+| May 2009 | Township of Nutley | Robert & Jodi Price | Unimproved, land-locked lot | $7,000.00 | `2009-05-19_minutes_Minutes_8c0f26.pdf` p.10 |
+| Oct 2016 | Township of Nutley | a private buyer (name not on file) | Unimproved, land-locked lot | not stated | `2015-11-23_minutes_Minutes_4ac7be.pdf` p.107 |
 | Feb 2018 | Township of Nutley (signed by Mayor Joseph P. Scarpelli) | TFJ Kingsland, LLC | 1,556 square feet of Baltimore Street beside 10 Kingsland Street | $1.00 | Essex County Register, instrument 2018021151, p.4 |
 | Dec 5, 2025 | Township of Nutley (signed by Thomas J. Evans, Commissioner/Deputy Mayor) | Nutley Town Center Redevelopers Urban Renewal Entity, LLC | Township lots, including the Ciccolini property | $4,500,000 | Essex County Register, instrument 2026028461, p.3 |
 
@@ -330,11 +330,11 @@ For a lease, the seller is the landlord and the buyer is the tenant.
 | May 15, 2018 | Marczaks, Inc. | Surplus equipment and vehicles | $2,387.00 | RES 131-18 | 4–0, Petracco absent (May 15, 2018) | `2018-05-15_agenda_Agenda_416315.pdf` p.3 |
 | Nov 7, 2018 | Marczaks, Inc. and Jersey One Auto Sales, Inc. | Snow blower, pickup truck and bus | $2,020.00 | RES 242-18 | 4–0, Rogers absent (Nov 7, 2018) | `2018-11-07_agenda_Agenda_dc57fc.pdf` p.2 |
 | Mar 5, 2019 | Marczaks, Inc. and Jersey One Auto Sales, Inc. | Bus and two dump trucks | $3,881.00 | RES 63-19 | 5–0 (Mar 5, 2019) | `2019-03-05_agenda_Agenda_dff0c0.pdf` p.3 |
-| Apr 21, 2020 | a private buyer (not named) | 1990 Ford ambulance van and 2002 Dodge Durango | $100.00 | RES 80-20 | 5–0 (Apr 21, 2020) | `2020-04-21_agenda_Agenda_861970.pdf` p.3 |
+| Apr 21, 2020 | Sean Irwin | 1990 Ford ambulance van and 2002 Dodge Durango | $100.00 | RES 80-20 | 5–0 (Apr 21, 2020) | `2020-04-21_agenda_Agenda_861970.pdf` p.3 |
 | Jun 15, 2021 | Liberty Motors, Inc. and Jersey One Auto Sales, Inc. | 2014 Dodge Charger; 2001 Dodge Durango and two Crown Victorias | $1,590.99 | RES 150-21 | 5–0 (Jun 15, 2021) | `2021-06-15_agenda_BOC_Agenda_-_6-15-21_881179.pdf` p.3 |
 | Aug 17, 2021 | Jersey One Auto Sales, Inc. and Liberty Motors, Inc. | Loader, six trucks and vans, and attachments; 1986 Autocar truck | $19,423.99 | RES 192-21 | 5–0 (Aug 17, 2021) | `2021-08-17_resolution_BOC_Resolutions_-_8-17-21_750bf6.pdf` p.5 |
 | Sep 21, 2021 | Jersey One Auto Sales, Inc. | 2003 Crown Victoria | $76.00 | RES 231-21 | 5–0 (Sep 21, 2021) | `2021-09-21_resolution_BOC_Resolutions_-_9-21-21_2fa3d0.pdf` p.3 |
-| Apr 5, 2022 | Jersey One Auto Sales, Inc. and a private buyer (not named) | 2002 GMC van; 1962 tractor | $1,061.00 | RES 113-22 | 5–0 (Apr 5, 2022) | `2022-04-05_agenda_BOC_Agenda_-_4-5-22_ed55e4.pdf` p.3 |
+| Apr 5, 2022 | Jersey One Auto Sales, Inc. and Bill Hamilton | 2002 GMC van; 1962 tractor | $1,061.00 | RES 113-22 | 5–0 (Apr 5, 2022) | `2022-04-05_agenda_BOC_Agenda_-_4-5-22_ed55e4.pdf` p.3 |
 | Aug 2, 2022 | Bibbs Auto Recycling | 2015 Ford Explorer | $600.00 | RES 210-22 | 5–0 (Aug 2, 2022) | `2022-08-02_agenda_BOC_Agenda_-_8-2-22_b2a93d.pdf` p.2 |
 | Aug 16, 2022 | Marczaks, Inc. | 2003 recycling truck | $2,222.00 | RES 224-22 | 4–0, Petracco absent (Aug 16, 2022) | `2022-08-16_agenda_BOC_Agenda_-_8-16-22_5f2f9b.pdf` p.3 |
 | Nov 14, 2022 | Liberty Motors, Inc. | 2005 Ford Ranger | $2,353.99 | RES 328-22 | 3–0, Evans and Petracco absent (Nov 14, 2022) | `2022-11-14_agenda_BOC_Agenda_-_11-14-22_b82806.pdf` p.2 |
@@ -694,7 +694,7 @@ From the State disclosure forms supplied for this project. Jobs, rentals, pensio
 |---|---|---|---|---|
 | Evans | PricewaterhouseCoopers LLC | 2020, 2026 | FDSFiles_18.pdf p.4 | no payment found |
 | Petracco | Petracco and Sons Deli | 2020, 2026 | FDSFiles_19.pdf p.52 | no payment found |
-| Scarpelli | their own practice (listed under the member's name) | 2020, 2026 | FDSFiles_19.pdf p.45 | not looked up by name |
+| Scarpelli | Dr. Joseph P. Scarpelli | 2020, 2026 | FDSFiles_19.pdf p.45 | not looked up by name |
 | Tucci | NECHN | 2020 | FDSFiles_20.pdf p.9 | $170,000.00 in 9 payments |
 | Tucci | Nutley Pool and Spa | 2020 | FDSFiles_20.pdf p.9 | no payment found |
 | Kelly | none listed | 2021 to 2026 |  |  |

@@ -23,8 +23,7 @@ bill lists for each firm. Where a row comes from:
 * ``trade_directory``: a directory of contractors, which prints what the firm told it;
 * ``other_government``: another public body's website (the State's insurance department, a purchasing cooperative).
 
-The table names people only as owners or officers of a business, in the role the record states. Buyers and sellers who
-are private individuals stay unnamed.
+The table names people in the role the record states.
 """
 
 from __future__ import annotations

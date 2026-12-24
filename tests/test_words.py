@@ -134,12 +134,12 @@ def test_rebuild_joins_the_form_the_spoken_answer_and_the_clerks_note(db):
     assert words == f"\"I abstain. I do some business with them.\" (`{MINUTES}` p.1)"
 
 
-def test_a_relatives_name_is_left_out_of_the_report(db):
+def test_a_relatives_name_is_quoted_as_spoken(db):
     db.execute("INSERT INTO vote_words (meeting_date, measure_id, commissioner, vote, kind, speaker, words, reason, source_file, "
                "page_number) VALUES (?, 'ORD 9001', 'EVANS', 'ABSTAIN', 'answer', 'COMMISSIONER EVANS', "
                "'I''m going to abstain as Mr. Example is a relative of mine.', 1, ?, 3)", (DAY, MINUTES))
     said = report_boc.vote_words(db, "EVANS", DAY, "ORD 9001")
-    assert "Example" not in said and "as [a private individual] is a relative of mine" in said
+    assert "as Mr. Example is a relative of mine" in said
 
 
 def test_a_spoken_answer_under_a_signed_form_is_kept_with_its_own_page(db):

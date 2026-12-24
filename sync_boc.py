@@ -260,6 +260,12 @@ def sync(full: bool = False, refresh_days: int = 120, workers: int = 3, evaluate
     except Exception as e:
         log.warning("connections not rebuilt: %s", e)
         report["connections"] = {"error": str(e)[:300]}
+    try:                                                  # businesses, the people behind them, everyone by name
+        from boc_ownership import rebuild as rebuild_ownership
+        report["ownership"] = rebuild_ownership(conn)
+    except Exception as e:
+        log.warning("ownership not rebuilt: %s", e)
+        report["ownership"] = {"error": str(e)[:300]}
     conn.commit()
     # Re-chunking a file deletes and re-inserts its keyword-index rows; merging the index's segments keeps it
     # (and the cached database) from growing with every run: one full re-derive tripled it, 60 MB -> 190 MB.
