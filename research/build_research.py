@@ -5,8 +5,8 @@ Usage: python3 research/build_research.py [path/to/boc.sqlite3]
 
 Opens the database read-only. The main quotations, votes and totals used in FINDINGS.md,
 ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTIFICATIONS.md,
-PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md and
-PATTERNS_AND_PRICES.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild ten hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
+PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
+PATTERNS_AND_PRICES.md and TAX_DEALS_AND_RESERVES.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild ten hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
 IRS filings), rescue_plan_projects.csv (from Treasury) and rescue_plan_reclassified.csv (checked below). It does recheck the Township
@@ -889,7 +889,7 @@ check('777 Bloomfield payments voted yes on', round(sum(B777[d] for d in ('2025-
 check('Tucci on ORD 3576', q("select vote from votes where measure_id='ORD 3576' and commissioner='TUCCI'"), [('AYE',)])
 
 # ---------- CLAIMS_VS_RECORDS.md ----------
-AUD = {y: next(f for f in FILES if f.startswith(f'undated_financial_{y}_Audit')) for y in range(2017, 2026)}
+AUD = {y: next(f for f in FILES if f.startswith(f'undated_financial_{y}_Audit')) for y in range(2016, 2026)}
 apage = lambda y, p: page(AUD[y], p)
 
 # HH. unspent money from closed budgets voted into the Capital Improvement Fund
@@ -1083,6 +1083,114 @@ for a, d, m, amt, orig in q("select award_measure,meeting_date,measure_id,change
 save('viridian_contracts.csv', ['first_vote', 'started_at', 'increases', 'ended_at'], [(a, o, n, round(t, 2)) for a, (o, t, n) in sorted(vir.items())])
 check('Viridian contracts', [round(vir[a][1], 2) for a in ('RES 45-19', 'RES 163-18', 'RES 80-17')], [42383.75, 32995.98, 30441.56])
 check('Viridian paid', paid("upper(vendor) like '%VIRIDIAN%'"), 283323.12)
+
+# ---------- eleventh review: TAX_DEALS_AND_RESERVES.md ----------
+# TT. guaranteed minimum payments. Year one is 2019: the 2023 budget and the 2020 payment both fit it to the dollar.
+BASE = {'100 Metro Boulevard': 927241, '200 Metro Boulevard': 1173967}
+BUDGET = {('100 Metro Boulevard', 2023): 1003675.00, ('200 Metro Boulevard', 2023): 1270740.00}
+BILLED = {('100 Metro Boulevard', 2023): 1228678.68, ('200 Metro Boulevard', 2023): 1043060.83, ('100 Metro Boulevard', 2024): 1246447.72, ('200 Metro Boulevard', 2024): 1277414.28}
+low = {(w, y): round(b * 1.02 ** (y - 2019), 2) for w, b in BASE.items() for y in range(2019, 2026)}
+rows = [(w, y, low[w, y], BUDGET.get((w, y), ''), BILLED.get((w, y), ''), c, round(c - low[w, y], 2), pg) for y, w, c, f, l, d, s, pg in deals if w in BASE]
+save('tax_deal_minimums.csv', ['building', 'year', 'minimum_counting_from_2019', 'township_budget_expected', 'billed_on_state_form', 'collected', 'collected_minus_minimum', 'audit_page'], sorted(rows))
+gap = {(r[0][:3], r[1]): r[6] for r in rows}
+check('200 Metro against minimum', [round(gap['200', y]) for y in (2023, 2024, 2025)], [-97875, -100817, 29175])
+check('100 Metro against minimum', [round(gap['100', y]) for y in (2023, 2024, 2025)], [225003, 237843, -32713])
+check('200 Metro two years under', round(gap['200', 2023] + gap['200', 2024]), -198692)
+check('minimums match the 2023 budget', [round(low[k]) for k in BUDGET], [int(v) for v in BUDGET.values()])
+check('100 Metro 2020 is the minimum', (round(961660.96 - 15875.09, 2), low['100 Metro Boulevard', 2020]), (945785.87, 945785.82))
+check('100 Metro over in total', sum(r[6] for r in rows if r[0].startswith('100')) > 900000, True)
+check('billed under the minimum', round(low['200 Metro Boulevard', 2023] - 1043060.83), 227679)
+check('200 Metro if year one is 2022', [round(c - 1173967 * 1.02 ** (y - 2022)) for y, c in ((2023, 1172864.33), (2024, 1195337.75), (2025, 1351252.85))], [-24582, -26058, 105430])
+for y, p, w in ((2025, 83, 'equal to $927,241'), (2025, 84, 'equal to $1,173,967'), (2023, 16, '1,003,675.00'), (2023, 16, '1,270,740.00'), (2023, 16, '156,518.89'), (2022, 19, '31,308.14'), (2023, 18, '7,931.84'), (2024, 19, '55,604.36'), (2025, 18, '42,651.11'),
+                (2024, 164, 'has not prepared a separate billing analysis that is agreed to the tax abatement contracts'), (2022, 87, 'PB-200 Metro Urban Renewal'), (2025, 84, 'PB-200 Metro Urban Renewal')):
+    # the 2023 audit's page 16 was scanned sideways and its text is stored backwards
+    check(f'{y} audit p.{p}: {w}', w.lower() in apage(y, p).lower() or w[::-1] in apage(y, p), True)
+packet('2019-03-05_minutes', 92, 'downside protection with the minimum annual service charge payments'); packet('2019-03-05_minutes', 95, "that's the minimum that we would collect")
+packet('2019-03-05_minutes', 95, 'on file with the clerks'); packet('2019-03-05_minutes', 106, 'remove that risk to the township'); packet('2022-11-01_minutes', 135, '2 percent annual fee')
+packet('2022-02-15_resolution', 11, 'No. 58-22'); packet('2022-02-15_resolution', 13, 'Cantor Fitzgerald Income Trust')
+uf = lambda y: q("select distinct source_file from pages where source_file like ?", f'undated_financial_{y}_Adopted_User_Friendly%')[0][0]
+quote(uf(2024), 7, '$1,043,060.83'); quote(uf(2025), 7, '$1,277,414.28')
+check('land tax credit law', 'credit for the amount, without interest, of the real estate taxes on land paid by it in the last four preceding quarterly installments' in law('N.J.S.A. 40A:20-12'), True)
+check('owner audit law', 'within 90 days after the close of its fiscal year' in law('N.J.S.A. 40A:20-9'), True)
+
+# UU. 119 Chestnut Street
+R25, R26 = '2025-12-02_resolution', '2026-11-05_resolution'
+save('rescue_building_timeline.csv', ['date', 'item', 'what', 'amount', 'source', 'page'], [
+    ('2024-11-07', 'RES 323-24', 'Architect Dassa-Haines, municipal chambers and emergency building', 38000.00, 'resolution packet', 11),
+    ('2025-10-07', 'RES 265-25', 'Architect Dassa-Haines, fire headquarters (agenda said $25,000)', 19750.00, 'resolution packet', 13),
+    ('2025-11-17', 'RES 330-25', 'Fire and ambulance salary money moved to spending', 300000.00, 'resolution packet', 37),
+    ('2025-12-02', 'RES 343-25', 'Murray Contracting through a purchasing co-op', 242231.72, 'resolution packet', '16-17'),
+    ('2026-03-03', 'RES 54-26', 'Architect Dassa-Haines, 119 Chestnut Street', 10900.00, 'resolution packet', 20),
+    ('2026-05-05', 'RES 107-26', 'Change order on RES 54-26; on the agenda, not in the posted resolutions', 16800.00, 'agenda', 3),
+    ('2026-05-19', 'RES 122-26', 'RES 54-26 rescinded', '', 'resolution packet', 2),
+    ('2026-05-19', 'RES 123-26', 'Architect Dassa-Haines re-awarded', 27700.00, 'resolution packet', 3),
+    ('2026-05-19', 'RES 131-26', '2024 architect contract extended back to November 7, 2025', '', 'resolution packet', 14),
+    ('2026-06-04', 'RES 146-26', 'Franzone Consulting, construction closeout; plus $175 an hour', 2975.00, 'resolution packet', 16),
+    ('2026-07-08', 'letter', 'Township disputes charges', 82746.61, '2026-11-05 resolution packet', 35),
+    ('2026-11-05', 'RES 322-26', 'Settlement: amount to be paid (agenda: "Total refund: $82,746.61")', 159485.11, 'resolution packet', 35)])
+check('Murray arithmetic', (round(242231.72 - 82746.61, 2), round(100 * 82746.61 / 242231.72), 10900 + 16800), (159485.11, 34, 27700))
+check('architect contracts', 38000 + 19750 + 6750 + 27700 + 28750, 120950)
+check('RES 343-25 vote', sorted(v for v, in q("select vote from votes where measure_id='RES 343-25' and meeting_date='2025-12-02'")), ['AYE'] * 5)
+check('Murray not paid', q("select count(*) from payments where upper(vendor) like 'MURRAY%' or upper(vendor) like '%MURRAY CON%' or upper(vendor) like '%MURRAY PAV%'")[0][0], 0)
+for d, p, w in ((R25, 16, '23/24-38'), (R25, 16, 'consistent with pricing under ESCNJ Contract No.23/24-28'), (R25, 17, '$242,231.72'), ('2025-11-17_resolution', 37, '$300,000.00'), ('2026-03-03_resolution', 20, '$10,900.00'), ('2026-05-05_agenda', 3, 'Total: $16,800.00'),
+                ('2026-05-19_resolution', 3, '$27,700.00'), ('2026-06-04_resolution', 16, 'construction closeout resolution'), (R26, 35, 'by correspondence dated July 8, 2026'), (R26, 35, 'the Township will pay $159,485.11 in full and final settlement'), ('2026-11-05_agenda', 5, 'Total refund: $82,746.61')): packet(d, p, w)
+
+# VV. storm reserve. Columns: leftover budget money in, what the snow lines had left, other money in, spent, balance
+STORM = [(2017, 0, '', 0, 0, 493825.62), (2018, 550000, 49109.28, 0, 0, 1043825.62), (2019, 0, '', 0, 0, 1043825.62), (2020, 580000, 38646.64, 1132440.09, 1771923.65, 984342.06), (2021, 1450000, 1497750.05, 14061, 608888.98, 1839514.08),
+         (2022, 0, '', 250000, 234178.88, 1855335.20), (2023, 200000, 68218.73, 0, 249841.99, 1805493.21), (2024, 0, '', 0, 86845, 1718648.21), (2025, 300000, 36607.58, 0, 915, 2017733.21)]
+save('storm_reserve.csv', ['year', 'leftover_budget_money_in', 'left_in_snow_lines', 'federal_money_in', 'spent', 'year_end_balance'], STORM)
+for a, b in zip(STORM, STORM[1:]): check(f'storm reserve {b[0]} adds up', round(a[5] + b[1] + b[3] - b[4], 2), b[5])
+check('storm totals', (sum(s[1] for s in STORM), round(sum(s[4] for s in STORM), 2)), (3080000, 2952593.50))
+check('storm money not from snow lines', round(sum(s[1] - s[2] for s in STORM if s[1] and s[0] != 2021) + 1400000, 2), 2837417.77)
+for y, p, w in ((2018, 99, '550,000.00'), (2018, 97, '26,891.11'), (2020, 104, '580,000.00'), (2020, 102, '22,500.00'), (2020, 93, '181,554.70'), (2020, 107, '1,132,440.09'), (2020, 108, '1,590,368.95'), (2021, 105, '1,450,000.00'), (2021, 93, '14,061.00'), (2021, 94, '336,328.42'),
+                (2021, 109, '272,560.56'), (2022, 91, '250,000.00'), (2022, 107, '234,178.88'), (2023, 101, '200,000.00'), (2023, 99, '30,845.73'), (2023, 104, '249,841.99'), (2024, 106, '86,845.00'), (2025, 99, '300,000.00'), (2025, 97, '30,957.58'), (2025, 31, '2,017,733.21')):
+    check(f'{y} audit p.{p} {w}', w in apage(y, p), True)
+check('storm reserve law', [w in law('N.J.S.A. 40A:4-62.1') for w in ('budgeted annually for storm recovery', 'passage of a resolution of the governing body')], [True, True])
+packet('2009-05-19_minutes', 7, 'Snow Removal Reserve')
+hits = [(f, p) for f, p, t in q("select source_file,page_number,text from pages where source_file>='2014' and source_file<'2027' and (source_file like '%_resolution%' or source_file like '%_agenda%') and text like '%storm%'") if re.search(r'storm (recovery )?(reserve|trust|fund\b)|reserve for storm', flat(t), re.I)]
+check('no resolution or agenda names a storm reserve', hits, [])
+
+# WW. five reserves, and leftover budget money moved to savings
+RES5 = {'Pending tax appeals': [(11, '3,500,000.00'), (13, '7,200,983.59')], 'Capital improvement fund': [(103, '774,757.00'), (35, '5,922,451.00')], 'Storm recovery': [(31, ''), (31, '2,017,733.21')], 'Economic development project': [(35, '328,000.00'), (35, '1,227,977.72')], 'Paving': [(35, '20,900.00'), (35, '605,995.12')]}
+BAL = {'Pending tax appeals': (3500000, 4509000, 6487522.57, 6833006.51, 6414024.52, 6402251.42, 6730680.29, 6730680.29, 6750325.83, 7200983.59), 'Capital improvement fund': (774757, 895241, 995241, 2456766, 3080441, 3133612, 3237296, 3858446, 5037451, 5922451),
+       'Storm recovery': (493825.62,) + tuple(s[5] for s in STORM), 'Economic development project': (328000, 403150, 553150, 580350, 661845, 920694.97, 1110477.72, 1110477.72, 1227977.72, 1227977.72), 'Paving': (20900, 21697.32, 96153.34, 196153.34, 205995.12, 305995.12, 405995.12, 605995.12, 605995.12, 605995.12)}
+save('reserve_balances.csv', ['account'] + [f'end_{y}' for y in range(2016, 2026)], [(k, *v) for k, v in BAL.items()] + [('Total', *(round(sum(v[i] for v in BAL.values()), 2) for i in range(10)))])
+check('five accounts', [round(sum(v[i] for v in BAL.values()), 2) for i in (0, 3, 9)], [5117482.62, 11110101.47, 16975140.64])
+for k, ((a, x), (b, z)) in RES5.items(): check(k + ' on audit pages', (x in apage(2016, a), z in apage(2025, b)), (True, True))
+PAIDOUT = {2017: (84, 16287.33), 2018: (88, 78477.43), 2019: (91, 4516.06), 2020: (93, 72247.99), 2021: (94, 11773.10), 2022: (92, 21571.13), 2024: (90, 90354.46), 2025: (90, 49342.24)}
+check('tax appeal payments', (round(sum(v for _, v in PAIDOUT.values()), 2), [f'{v:,.2f}' in apage(y, p) for y, (p, v) in PAIDOUT.items()]), (344569.74, [True] * 8))
+SAVED = [(2018, 99, 0, 600000, 550000, 239000, 0), (2019, 102, 1375000, 256000, 0, 0, 0), (2020, 104, 500000, 0, 580000, 0, 0), (2021, 105, 280000, 557000, 1450000, 101000, 60000), (2022, 103, 1500000, 0, 0, 0, 0), (2023, 101, 1709000, 500000, 200000, 0, 0), (2024, 100, 1890000, 0, 0, 0, 0), (2025, 99, 2000000, 400000, 300000, 240000, 60000)]
+save('leftover_money_to_savings.csv', ['year', 'audit_page', 'capital_improvement_fund', 'sick_and_vacation', 'storm', 'self_insurance', 'unemployment'], SAVED)
+check('leftover money', (sum(r[2] for r in SAVED), sum(sum(r[3:]) for r in SAVED)), (9254000, 6093000))
+for r in SAVED:
+    for v in r[2:]:
+        if v: check(f'{r[0]} audit p.{r[1]} {v}', f'{v:,}.00' in apage(r[0], r[1]), True)
+packet('2020-06-04_minutes', 34, "a few million dollars, but they're there for particular reasons"); packet('2020-06-04_minutes', 35, 'Not at this time'); packet('2020-06-04_minutes', 35, 'under guidance from the state')
+
+# XX. Public Safety's year-end transfers
+SHIFT = [('2018-11-07', 'RES 252-18', 14, 200000), ('2018-12-04', 'RES 306-18', 52, 300000), ('2019-12-03', 'RES 305-19', 5, 100000), ('2019-12-17', 'RES 341-19', 21, 125000), ('2021-12-21', 'RES 365-21', 3, 197000), ('2022-12-20', 'RES 366-22', 2, 140000), ('2023-01-03', 'RES 6-23', 9, 60000),
+         ('2023-12-19', 'RES 328-23', 16, 200000), ('2023-12-19', 'RES 333-23', 22, 220000), ('2024-12-17', 'RES 365-24', 3, 537156.46), ('2025-11-17', 'RES 330-25', 37, 300000), ('2025-12-02', 'RES 352-25', 27, 220000)]
+save('public_safety_shifts.csv', ['date', 'item', 'resolution_page', 'amount'], [(d, m, p, a) for d, m, p, a in SHIFT])
+check('Public Safety shifts', round(sum(s[3] for s in SHIFT), 2), 2599156.46)
+for d, m, p, a in SHIFT:
+    packet(d + '_resolution', p, f'{a:,.2f}'); check(m + ' sponsor', q('select distinct sponsor from agenda_items where measure_id=? and meeting_date=?', m, d), [('PETRACCO',)])
+check('spring 2025 orders', (paid("po_number in ('24-04118','24-04121')"), paid("po_number='24-04120'")), (404924.49, 90182.22))
+named = [f for f, t in q("select source_file,text from pages where source_file>='2016' and source_file<'2027' and (source_file like '%_agenda%' or source_file like '%_resolution%' or source_file like '%_minutes%') and (text like '%techtr%' or text like '%mobile tech%' or text like '%casciano%')") if re.search(r'mobile\s+tech(tr|\b(?!nolog))|casciano', t, re.I)]
+check('two vendors never named', named, [])
+
+# YY. agendas against votes
+MIS = [('2024-12-17', 'RES 365-24', 'Public Safety transfer', '$197,156.46', 4, '$537,156.46', 3), ('2026-11-05', 'RES 322-26', 'rescue squad building settlement', 'refund: $82,746.61', 5, '$159,485.11', 35), ('2026-06-04', 'RES 147-26', 'internet service (agenda says per month; resolution per year)', '$16,973.76 per month', 4, '$84,868.80', 17),
+       ('2023-10-03', 'RES 223-23', 'tax refund', '$12,914.34', 3, '$490.29', 5), ('2026-05-19', 'RES 121-26', 'tax refunds', '$7,348.57', 3, '$13,030.26', 1), ('2025-10-07', 'RES 265-25', 'architect', '$25,000.00', 4, '$19,750.00', 13), ('2026-10-06', 'RES 273-26', 'payroll help', '$4,500.00', 2, '$6,000', 18), ('2025-12-16', 'RES 363-25', 'Parks transfer', '$85,000.00', 3, '$89,000.00', 19)]
+save('agenda_mismatches.csv', ['date', 'item', 'subject', 'agenda_said', 'agenda_page', 'approved', 'resolution_page'], MIS)
+for d, m, s, a, ap, r, rp in MIS: packet(d + '_agenda', ap, a); packet(d + '_resolution', rp, r)
+check('internet service is yearly', round(84868.80 / 16973.76, 6), 5.0)
+
+# smaller items
+check('fireworks', [paid('po_number=?', p) for p in ('25-01934', '26-01849', '26-02942')], [24200.0, 40000.0, 2600.0])
+packet('2026-07-07_minutes', 12, 'right before they were about to leave with the fireworks'); packet('2026-09-15_resolution', 28, '$2,600.00')
+check('IPS 2026 orders', paid("po_number in ('26-00076','26-01628','26-02794') and upper(vendor) like '%IPS%'"), 35687.77)
+packet('2026-07-07_resolution', 10, '$35,000.00'); packet('2026-07-21_resolution', 1, 'allowable uses, compliance and procedural issues')
+check('late approvals', [days(a, b) for a, b in (('2017-01-01', '2017-10-03'), ('2021-01-01', '2021-11-30'), ('2021-01-01', '2021-09-21'), ('2024-02-07', '2024-08-20'))], [275, 333, 263, 195])
 
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))

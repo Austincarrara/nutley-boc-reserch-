@@ -118,6 +118,19 @@ This review compared records that should agree: vehicle ID numbers, prices for n
 | RR | A uniform contract was "extended" at 2.6 times its first amount; electrical bids led to no vote found | $159,500; $16,125 | On the record |
 | SS | One environmental firm's contracts often started under $17,500 and ended well over it | up to $42,383.75 | Weak alone |
 
+### Added in the eleventh review
+
+This review followed money the Township saves or is owed, and compared agendas with what was approved. Details, facts against and sources are in [TAX_DEALS_AND_RESERVES.md](TAX_DEALS_AND_RESERVES.md). TT is the one to look at first.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| TT | A Roche-site building, 200 Metro Boulevard, paid less than its guaranteed minimum in 2023 and 2024 | $198,692 under, then $29,175 over in 2025 | Strong on the figures; a land-tax credit or a later start date could explain it |
+| UU | The Township disputed a third of the bill for the rescue squad building and won all of it. The agenda called the settlement a "refund" and left out what would be paid | $82,746.61 of $242,231.72 | On the record; the reason isn't stated |
+| VV | The storm reserve was filled mostly from non-storm budget lines, with no vote found to spend it | $2,952,593.50 spent since 2020 | Strong on the money; the votes need a records request |
+| WW | Five savings accounts more than tripled in nine years. Asked for the total in 2020, Evans said "Not at this time" | $5,117,483 to $16,975,141 | On the record |
+| XX | Public Safety moves salary money to spending almost every November or December | $2,599,156.46 since 2018 | On the record; mostly legal and mostly spent |
+| YY | Several agendas gave a different amount from the one approved | up to $340,000 | On the record; most look like typing errors |
+
 ## 1. Gifts during a no-bid contract
 
 - **Contract.** RES 323-23 (December 19, 2023) hired Iacullo, Martino & Reinitz for tax appeals as "a non-fair and open contract", up to $42,000, "from January 1, 2024 through December 31, 2024". It says "the contract will prohibit them from making any reportable contributions through the term of the contract" (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.9). All five members voted yes, Tucci included.

@@ -46,6 +46,8 @@ Other points:
 
 All eight are in `data/capital_fund_transfers.csv`.
 
+**Added in the eleventh review.** Another $6,093,000 of unspent budget money went to trust accounts between 2018 and 2025. See findings VV and WW in [TAX_DEALS_AND_RESERVES.md](TAX_DEALS_AND_RESERVES.md).
+
 ## II. The Roche-site tax deals
 
 **What was said.** Evans told the public the deals gave Nutley "100 percent of the local taxes, which is school and the municipal piece", with "a 2 percent escalator" (November 1, 2022, p.135).
@@ -67,6 +69,8 @@ All eight are in `data/capital_fund_transfers.csv`.
 **Facts against.** State law makes the Township send 5% of these payments to the county. I found no rule making it share with the schools. The district's own audits say its levy isn't directly cut, because other taxpayers make up the gap. If the owners also pay land tax separately, the shortfall is smaller. The signed agreements aren't posted, so I can't tell. The district's audit also gives a full-tax figure for 2025 about $253,000 higher than the Township's.
 
 Yearly figures are in `data/roche_tax_deals.csv`.
+
+**Added in the eleventh review.** One of the buildings also paid less than its own guaranteed minimum in 2023 and 2024. See finding TT in [TAX_DEALS_AND_RESERVES.md](TAX_DEALS_AND_RESERVES.md).
 
 ## JJ. The audit advice left out
 

@@ -121,7 +121,7 @@ F. Basso Jr. has been paid $13,946,443.01 since 2016 (`data/garbage_contracts.cs
 1. All purchase orders dated by December 31, 2024 for the $502,479.68, and the Township's rescue-plan reports to Treasury since 2024.
 2. The certification of funds for RES 389-25, and the account charged for each payment on order 26-00590.
 3. The backup for RES 47-26: the seven invoices, who found the error and the vote.
-4. Advice from NW Financial, the Township's rescue-plan consultant, on the 2024 deadline.
+4. Advice from NW Financial, the Township's rescue-plan consultant, on the 2024 deadline. The Board hired it for "compliance and procedural issues" on July 21, 2026, backdated to January 1 (RES 175-26), and again for 2027 (RES 309-26).
 5. The State or co-op contract number for the SHI sound system.
 6. The State or co-op contract number for each of the 56 orders, starting with Ocean and Cifelli order 25-00886.
 7. Any resolution raising Nutley's bid limit between November 2017 and October 2025.
