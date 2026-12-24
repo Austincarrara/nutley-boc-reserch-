@@ -4,11 +4,12 @@
 Usage: python3 research/build_research.py [path/to/boc.sqlite3]
 
 Opens the database read-only. The main quotations, votes and totals used in FINDINGS.md,
-ORGANIZATIONS.md and CONNECTIONS.md are listed below; the script exits with status 1 if
-any of them no longer matches. It does not rebuild five hand-made tables:
-organizations.csv (from IRS files), shared_officers.csv, rescue_squad_timeline.csv,
-connections.csv and sewer_commission_shared_firms.csv. It does recheck the Township page
-and words given in the second and third. It cannot recheck outside websites.
+ORGANIZATIONS.md, CONNECTIONS.md and GIFT_LIMITS_AND_OVERSIGHT.md are listed below; the
+script exits with status 1 if any of them no longer matches. It does not rebuild seven
+hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
+rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
+fema_ida_projects.csv (from FEMA) and oversight_rulings.csv. It does recheck the Township
+page and words given in the second and third. It cannot recheck outside websites.
 """
 import csv, datetime as dt, os, re, sqlite3, sys
 
@@ -361,6 +362,124 @@ for m, d, who, want in (('RES 58-20', '2020-03-03', 'TUCCI', 'AYE'), ('RES 26-26
 for m, d in (('RES 247-25', '2025-09-16'), ('RES 275-26', '2026-10-20'), ('RES 69-25', '2025-03-04'), ('RES 21-26', '2026-02-03')):
     check(f'5-0 on {m}', q('select count(distinct commissioner),min(vote),max(vote) from votes where measure_id=? and meeting_date=?', m, d), [(5, 'AYE', 'AYE')])
 check('RES 43-26 has no recorded vote', q("select count(*) from votes where measure_id='RES 43-26'")[0][0], 0)
+
+# ---------- GIFT_LIMITS_AND_OVERSIGHT.md ----------
+O18, M18 = '2018-12-04_ordinance_Ord_3403_Adopt_becc10.pdf', '2018-12-04_minutes_Minutes_55f3d3.pdf'
+R19, R20 = '2019-11-07_resolution_Resolutions_535108.pdf', '2020-11-17_resolution_Resolutions_9f1d61.pdf'
+ROOF, NOV26 = '2026-03-03_resolution_BOC_Resolutions_-_3-3-26_82acd2.pdf', '2026-11-05_resolution_BOC_Resolutions_-_11-5-26_37c895.pdf'
+A22, SQUAD = 'undated_financial_2022_Audit_71a61f.pdf', '2025-12-02_resolution_BOC_Resolutions_-_12-2-25_1e3749.pdf'
+for x in [
+    (O18, 3, 'banking, insurance or other consulting service'), (O18, 3, 'within one calendar year immediately preceding the date of the contract'),
+    (O18, 4, 'a maximum of $300 per calendar year'), (O18, 2, 'any person who owns 10% or more'), (O18, 2, 'all partners or officers of such an entity'),
+    (O18, 5, 'No contract subject to this ordinance may be renewed, extended'), (O18, 5, 'shall receive a sworn statement'),
+    (O18, 6, 'There is no exemption for contracts awarded pursuant to a "Fair and Open Process"'), (O18, 6, 'within 30 days after the date on which the applicable ELEC report is published'),
+    (O18, 7, 'rounded to the nearest $10.00'), (O18, 8, 'twenty (20) days following the final adoption'),
+    ('2024-01-16_ordinance_BOC_Ord_3539_Adopt_96f775.pdf', 1, 'retroactive to January 1, 2023'),
+    ('2024-01-16_ordinance_BOC_Ord_3539_Adopt_96f775.pdf', 1, 'to impose more restrictive pay-to-play provisions than those in State Law'),
+    ('2018-11-07_minutes_Minutes_cc8525.pdf', 6, "no different than the pay-to-play rules we follow under the state statute"),
+    ('2018-11-07_minutes_Minutes_cc8525.pdf', 6, 'to have our state aid released for $4.1 million'),
+    (M18, 59, "if it's an open and fair bid, it's -- they're not required to comply with those other requirements"),
+    (M18, 60, "That's why it's called a fair and open process"), (M18, 61, 'our procedures will not change at all'), (M18, 61, 'we had been following this'),
+    (R19, 17, 'authorize the extension of the contract between C. Walter Searle'), (R19, 17, 'will not exceed $40,000.00 per year'),
+    (R19, 17, 'Suburban Essex Joint Insurance Fund 2020 budget'), (R19, 12, 'will not exceed $10,000 per year'),
+    (R20, 29, 'shall not exceed $40,000.00 per year for 2021 and 2022'), (R20, 31, 'with the option to extend for one additional year'),
+    (R20, 12, 'will comply with all laws'),
+    ('2015-03-03_minutes_Minutes_678cc1.pdf', 8, 'I abstain. I do some business with Searle Insurance'),
+    ('2015-11-23_minutes_Minutes_4ac7be.pdf', 77, 'I will abstain. I do some business with Searle'),
+    ('2017-12-05_minutes_Minutes_b40fd2.pdf', 20, 'I have to abstain, only because I do business with Bobby Searle'),
+    (ROOF, 22, 'subject to the adoption of Capital Ordinance No. 3609'), (ROOF, 22, 'is over 35 years old'), (ROOF, 22, 'significant winter storm damage'),
+    (ROOF, 22, 'notified the Purchasing Agent in writing'), (ROOF, 22, 'not to exceed $395,000'),
+    ('2026-04-07_ordinance_BOC_Ord_3609_-_Adopt_3d6cfc.pdf', 1, 'PUBLIC HEARING: APRIL 7, 2026'),
+    ('2025-11-05_resolution_BOC_Resolutions_-_11-5-25_6cee55.pdf', 7, 'not to exceed $100,000.00 for the year'),
+    ('2011-09-06_minutes_Minutes_11e957.pdf', 149, 'Has your municipality adopted a pay-to-play ordinance'),
+    ('2012-09-18_minutes_Minutes_25af1c.pdf', 41, 'Has your municipality adopted a pay-to-play ordinance'),
+    ('2013-11-07_minutes_Minutes_421ac4.pdf', 89, 'Has your municipality adopted a pay-to-play ordinance'),
+    ('undated_financial_2011_Audit_dae8db.pdf', 14, 'Donation from NVERS 100,000.00 58,000.00'), ('undated_financial_2012_Audit_c5f3f8.pdf', 15, 'Donation from NVERS 50,000.00 40,000.00'),
+    ('undated_financial_2013_Audit_daea24.pdf', 15, 'Donation from NVERS 50,000.00 12,326.86'),
+    (SQUAD, 16, '$242, 231.72'), (SQUAD, 16, 'Contract No. 23/24-38'), (SQUAD, 16, 'Contract No.23/24-28'),
+    (NOV26, 35, 'original invoice totaling $242,231.72'), (NOV26, 35, 'reducing the amount due to $159,485.11'),
+    (A22, 91, 'Hurricane Ida Insurance Reimbursements 1,225,304.37'), (A22, 91, 'Hurricane Ida F.E.M.A. Reimbursements 637,218.60'),
+    (A23, 89, 'Hurricane Ida Insurance Reimbursements 1,852,588.83'), (A23, 89, 'Hurricane Ida F.E.M.A. Reimbursements 952,493.05'),
+    (A24, 111, 'Hurricane Ida F.E.M.A. Reimbursements 230,877.25'),
+    (A22, 156, 'F.E.M.A. Hurricane Ida 97.036 637,219'), (A22, 157, 'Findings and Questioned Costs for Federal Awards: - The audit did not disclose any audit findings'),
+    (A23, 154, 'F.E.M.A. Hurricane Ida 97.036 952,493.05'), (A23, 155, 'Findings and Questioned Costs for Federal Awards: - The audit did not disclose any audit findings'),
+    ('2022-03-15_resolution_BOC_Resolutions_-_3-15-22_0bc0d2.pdf', 14, 'twelve (12) months from the date of Major Hurricane Ida'),
+    ('2022-04-19_resolution_BOC_Resolutions_-_4-19-22_b439fd.pdf', 7, 'the Township makes no admissions as to any liability'),
+    ('2022-04-19_resolution_BOC_Resolutions_-_4-19-22_b439fd.pdf', 7, '($22,500.00)'),
+    ('2023-02-07_resolution_BOC_Resolutions_-_2-7-23_aa9698.pdf', 11, 'Raymond Reddin be appointed the Municipal Township Prosecutor'),
+]: quote(*x)
+check('Ida money received', round(1225304.37 + 1852588.83 + 637218.60 + 952493.05 + 230877.25, 2), 4898482.10)
+for no, f, p in (('263-19', R19, 12), ('267-19', R19, 17), ('279-20', R20, 29), ('281-20', R20, 31)):
+    t = page(f, p).lower()
+    check(f'RES {no} silent on gifts', [w for w in ('sworn', 'contribution', 'disclosure') if w in t], [])
+    check(f'RES {no} opponents', q("select count(*) from votes where measure_id=? and vote not in ('AYE','ABSENT')", 'RES ' + no)[0][0], 0)
+    check(f'RES {no} Tucci', q("select vote from votes where measure_id=? and commissioner='TUCCI'", 'RES ' + no), [('AYE',)])
+    check(f'RES {no} sponsor', q("select distinct sponsor from agenda_items where measure_id=? and description like '%Searle%'", 'RES ' + no), [('TUCCI',)])
+
+WIN = "contribution_date between '2018-12-24' and '2022-12-31'"
+check('gifts in the ordinance period', q(f'select count(*),sum(amount) from campaign_contributions where {WIN}')[0], (109, 64025.0))
+TEST = [  # donor pattern, contracts to compare
+ ('SEARLE', (('RES 263-19', '2019-11-07'), ('RES 267-19', '2019-11-07'), ('RES 279-20', '2020-11-17'), ('RES 281-20', '2020-11-17'))),
+ ('GRECO', (('RES 323-21', '2021-11-30'),)), ('IACULLO', (('RES 112-22', '2022-04-05'),)), ('MARTINO', (('RES 112-22', '2022-04-05'),)),
+ ("O'TOOLE", (('RES 296-23', '2023-11-21'),)), ('SCRIVO', (('RES 296-23', '2023-11-21'),)), ('REDDIN', (('RES 38-23', '2023-02-07'),)),
+]
+rows, totals = [], {}
+for pat, awards in TEST:
+    for d, rec, who, emp, amt, n in q(f"select contribution_date,member_key,contributor,employer,amount,row_number from campaign_contributions where {WIN} and upper(contributor) like ? order by 1", f'%{pat}%'):
+        totals[pat] = totals.get(pat, 0) + amt
+        for m, a in awards:
+            gap = (dt.date.fromisoformat(a) - dt.date.fromisoformat(d)).days
+            if gap > 0: rows.append((d, rec, who, emp, amt, n, m, a, gap, 'yes' if gap <= 365 and amt > 300 else 'no'))
+save('gift_limit_test.csv', ['gift_date', 'recipient', 'donor_as_printed', 'employer_as_printed', 'amount', 'elec_row', 'award', 'award_date', 'days_from_gift_to_award', 'over_300_and_within_a_year'], rows)
+check('gift totals tested', totals, {'SEARLE': 2250.0, 'GRECO': 2000.0, 'IACULLO': 1000.0, 'MARTINO': 1000.0, "O'TOOLE": 1000.0, 'SCRIVO': 1000.0, 'REDDIN': 250.0})
+check('awards inside the limit year', sorted({(r[2], r[6], r[8]) for r in rows if r[9] == 'yes'}), sorted([
+    ('C WALTER SEARLE', 'RES 263-19', 253), ('C WALTER SEARLE', 'RES 267-19', 253), ('ROBERT SEARLE', 'RES 263-19', 253), ('ROBERT SEARLE', 'RES 267-19', 253),
+    ('C WALTER SEARLE', 'RES 279-20', 265), ('C WALTER SEARLE', 'RES 281-20', 265)]))
+check('Reddin gap', [r[8] for r in rows if 'REDDIN' in r[2]], [106])
+
+rows = []
+for d, m, desc in q("select distinct meeting_date,measure_id,description from agenda_items where description like '%Searle%' order by 1,2"):
+    v = dict(q('select commissioner,vote from votes where measure_id=? and meeting_date=?', m, d))
+    rows.append((d, m, flat(desc), v.get('TUCCI', ''), v.get('PETRACCO', ''), v.get('EVANS', ''), v.get('SCARPELLI', ''), v.get('KELLY', '')))
+save('insurance_agency_votes.csv', ['date', 'measure', 'agenda_words', 'tucci', 'petracco', 'evans', 'scarpelli', 'kelly'], rows)
+check('agency awards', len({r[:2] for r in rows}), 30)
+def tally(rs):
+    c = {}
+    for r in rs: c[r[4]] = c.get(r[4], 0) + 1
+    return c
+check('Petracco to 2017', tally(r for r in rows if r[0] < '2018'), {'': 1, 'ABSTAIN': 7, 'ABSENT': 1, 'AYE': 4})
+check('Petracco from 2018', tally(r for r in rows if r[0] > '2018'), {'AYE': 12, 'ABSENT': 2, '': 3})
+check('Searle gifts to Petracco', q("select contribution_date,amount,row_number from campaign_contributions where member_key='PETRACCO' and upper(contributor) like '%SEARLE%' order by 1"), [('2018-01-05', 500.0, 488), ('2023-10-19', 500.0, 458), ('2024-03-28', 200.0, 457)])
+check('Petracco gifts on 2023-10-19', q("select count(*) from campaign_contributions where member_key='PETRACCO' and contribution_date='2023-10-19'")[0][0], 38)
+
+ROOFER = "upper(vendor) like 'GABRIELE%ROOF%'"
+check('roof order', q("select meeting_date,amount from payments where po_number='26-01296'"), [('2026-05-05', 393000.0)])
+check('regular roof order, 2026', paid(f"{ROOFER} and po_number='26-00025'"), 88450.0)
+check('roof votes on file', q("select count(*) from votes where measure_id in ('RES 58-26','ORD 3609','RES 322-26')")[0][0], 0)
+check('roofer gift', q("select contribution_date,member_key,amount from campaign_contributions where upper(contributor) like 'GABRIELE ROOF%'"), [('2016-02-12', 'TUCCI', 500.0)])
+check('Murray paid', q("select count(*) from payments where upper(vendor) like '%MURRAY CONTR%' or upper(vendor) like '%MURRAY PAV%'")[0][0], 0)
+
+rows = []
+for f, p, t in q("select source_file,page_number,text from pages where text like '%Pay%Play Ordinance%' order by 1,2"):
+    m = re.search(r"Township.{0,6}s? Local (?:Unit )?Pay.{0,3}to.{0,3}Play Ordinance( adopted by (?:a )?referendum)?", flat(t), re.I)
+    if m and not f.startswith('2018-12-04'):
+        d = f[:10]
+        rows.append((d, 'before adoption' if d < '2018-12-04' else 'in force' if d < '2024-01-16' else 'after repeal', 'yes' if m[1] else 'no', f, p))
+save('gift_ordinance_citations.csv', ['date', 'period', 'says_adopted_by_referendum', 'source', 'page'], rows)
+when = lambda k: sorted({r[0] for r in rows if r[1] == k})
+check('cited before adoption', (len(when('before adoption')), when('before adoption')[0], when('before adoption')[-1]), (6, '2015-05-19', '2018-01-16'))
+check('cited after repeal', (len(when('after repeal')), when('after repeal')[0], when('after repeal')[-1]), (17, '2024-05-21', '2026-11-05'))
+
+rows = q("""select contribution_date,member_key,contributor,amount,row_number from campaign_contributions where upper(contributor) like '%PBA%' or upper(contributor) like '%FMBA%'
+ or upper(contributor) like '%IBEW%' or upper(contributor) like '%STEAMFITTERS%' or upper(contributor)='196 PAC' order by 1""")
+save('union_gifts.csv', ['date', 'recipient', 'contributor_as_printed', 'amount', 'elec_row'], rows)
+check('union gifts', (sum(r[3] for r in rows), sum(r[3] for r in rows if r[1] == 'PETRACCO')), (9150.0, 5600.0))
+for m, d, n in (('RES 163-15', '2015-05-19', 4), ('RES 201-23', '2023-09-05', 5), ('RES 229-23', '2023-10-03', 4), ('RES 116-22', '2022-04-19', None)):
+    got = q("select count(*) from votes where measure_id=? and meeting_date=? and vote='AYE'", m, d)[0][0]
+    if n: check(f'yes votes on {m}', got, n)
+with open(os.path.join(HERE, 'data', 'fema_ida_projects.csv'), newline='') as f:
+    r = list(csv.DictReader(f))
+    check('FEMA Ida table', (len(r), round(sum(float(x['project_amount']) for x in r), 2), round(sum(float(x['federal_share']) for x in r), 2)), (11, 2657224.27, 2404043.39))
 
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))

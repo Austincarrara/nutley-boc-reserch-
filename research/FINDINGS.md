@@ -1,6 +1,6 @@
 # Nutley Board of Commissioners: new findings
 
-Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md). Family, job and business links found outside the Township record are in [CONNECTIONS.md](CONNECTIONS.md).
+Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md). Family, job and business links found outside the Township record are in [CONNECTIONS.md](CONNECTIONS.md). Gift limits, emergency work and outside rulings are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md).
 
 ## Short version
 
@@ -41,6 +41,20 @@ Details and sources for these are in [CONNECTIONS.md](CONNECTIONS.md). G and H a
 | I | The Township's Purchasing Agent and Fire Chief are married; the record of the hire doesn't say so | $1,500 a month | On the record |
 | J | Tucci drew a full State pension while managing Belleville | $51,074 a year | Dates on the record; whether allowed is unknown |
 
+### Added in the fourth review
+
+Details and sources for these are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md). K is the one to look at first.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| K | An insurance agency gave Tucci more than Nutley's own $300 limit, then won Township awards within a year, twice | $2,250 in gifts; awards of up to $50,000 a year | Strong lead |
+| L | The Board was told the gift-limit ordinance didn't cover a contract type that its text does cover | | On the record |
+| M | Petracco abstained seven times on that agency over a business tie, then voted yes 12 times | $1,200 in gifts | On the record |
+| N | A $395,000 emergency roof contract skipped bidding, though its money came from an ordinance that came up for adoption 35 days later | $393,000 paid | Strong question |
+| O | Contracts cite a gift-limit ordinance that didn't exist before December 2018 and has been repealed | | On the record |
+| P | The Township said in 2010 that the rescue squad had no audits and needed none | $131,527 later lost | On the record |
+| Q | Insurance and federal money covered much of the Storm Ida work, and auditors reported no findings on the federal part. This weakens finding 2 | $4,898,482 | On the record |
+
 ## 1. Gifts during a no-bid contract
 
 - **Contract.** RES 323-23 (December 19, 2023) hired Iacullo, Martino & Reinitz for tax appeals as "a non-fair and open contract", up to $42,000, "from January 1, 2024 through December 31, 2024". It says "the contract will prohibit them from making any reportable contributions through the term of the contract" (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.9). All five members voted yes, Tucci included.
@@ -64,7 +78,7 @@ Details and sources for these are in [CONNECTIONS.md](CONNECTIONS.md). G and H a
 
 - No agenda, resolution or minutes page from September 2021 through 2022 names Gingerelli's firm. The others are named only for different contracts, with one exception: RES 204-22 (July 19, 2022) is a $61,110 change order to an Advanced Mechanical contract "due to Hurricane Ida". I found no award of that contract.
 - Five more orders from the same months may be storm work ($429,475.69; `data/storm_ida_orders.csv`). One went to First Call Environmental, which was named aloud on October 5, 2021, with no price.
-- **Against.** Emergency work can lawfully skip bidding (N.J.S.A. 40A:11-6). The bill lists don't say what each order was for; the tie to the storm rests on the order numbers, dates and RES 204-22. The Board did publish the storm bond ordinances ($5.7 million and $1.05 million).
+- **Against.** Emergency work can lawfully skip bidding (N.J.S.A. 40A:11-6). The bill lists don't say what each order was for; the tie to the storm rests on the order numbers, dates and RES 204-22. The Board did publish the storm bond ordinances ($5.7 million and $1.05 million). Auditors tested the federal storm money for 2022 and 2023 and reported no findings ([details](GIFT_LIMITS_AND_OVERSIGHT.md#q-storm-ida-where-the-money-came-from)).
 - **Contrast.** For other emergencies the Board named the firm and a cap: Caravella Demolition ($175,000, RES 200-21) and Sanzari ($100,000, RES 326-22).
 - **`[LEAD-UNVERIFIED]`** A David Scheidel sat on the Zoning Board during this work, and Advanced Mechanical's website names a Dave Scheidel as president. This is a name match only, and the Zoning Board doesn't award contracts.
 
@@ -155,7 +169,7 @@ These are covered elsewhere, so I didn't repeat them: 777 Bloomfield Avenue (`re
 
 ## Records to request
 
-Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request).
+Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), and six in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md#records-to-request).
 
 1. Iacullo, Martino & Reinitz: the certification for RES 323-23, the signed contract and the ownership disclosure.
 2. Storm Ida: written emergency notices, contracts, quotes and vouchers for the ten orders in `data/storm_ida_orders.csv`.
