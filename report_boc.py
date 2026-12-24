@@ -2400,7 +2400,9 @@ def sellers_section(conn: sqlite3.Connection) -> str:
     return ("\n### 6.18 Who sells to whom, and who owns the businesses\n\n"
             f"The full account is a report of its own, [{FILE}]({FILE}), with every deed, owner, payment total and vote cited. "
             "The section numbers below are that report's. Owners and officers are named only in the role a public record gives "
-            "them.\n\n" + text)
+            "them.\n\n" + text
+            + "\n\nAppointments, recurring firms, members' votes on firms they had ties to, and the evidence for and against an "
+              "\"inner circle\" are in [connections.md](connections.md).\n")
 
 
 def _seated(conn: sqlite3.Connection) -> dict[str, tuple[str | None, str | None]]:
@@ -3692,6 +3694,10 @@ def build(since: str, today: str) -> Path:
     rows.row_factory = sqlite3.Row
     try:
         build_business(rows, today)
+        rows.row_factory = None
+        if _has(rows, "recurring_names") and rows.execute("SELECT 1 FROM recurring_names LIMIT 1").fetchone():
+            from report_connections import build as build_connections
+            build_connections(rows)
     finally:
         rows.close()
     return path

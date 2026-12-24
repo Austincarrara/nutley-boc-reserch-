@@ -366,6 +366,23 @@ vendor_totals(vendor, kind, sells, payments, paid, first_payment, last_payment, 
   -- the firms the Township paid most on the bill lists (2016 on), all spellings of a name together. kind: seller |
   -- property (the 777 Bloomfield purchase) | refund | lien (tax-lien buyers: not sales). Use it for "who does the
   -- Township buy from" and "how much was X paid"; for one bill list or a firm not listed here use payments.
+appointments(post, person, appointed_by, start, ends, measure_id, meeting_date, ayes, nays, abstentions, source_file,
+        page_number, quote, note, checked)
+  -- who was put in which public post and by whom, 2008 on. ayes NULL = no recorded vote found.
+recurring_names(name, kind, does, owners, payments, paid, measures, ayes, nays, abstentions, abstained, gifts, given,
+        given_to, gift_rows)
+  -- firms and nonprofits in several kinds of record: bill-list payments, the Board's votes on measures naming them, and
+  -- ELEC gifts given in the firm's name or by people listing it as employer. An outright match on names.
+named_person_gifts(person, basis, post, member_key, gift_date, amount, elec_employer, elec_town, sheet_row)
+  -- ELEC gifts whose giver has the same name as an appointed official or a business owner. A name match only: say so, and
+  -- give elec_employer, which may support or contradict it.
+land_use_items(source_file, page_number, vote_no, meeting_date, matter_id, matter, kind, decision, tally, note)
+land_use_votes(source_file, page_number, vote_no, meeting_date, member, answer)
+  -- every recorded Planning Board vote since 2018. Join on source_file and vote_no.
+land_use_appearances(matter_id, role, person, firm, source_file, page_number, quote, checked)
+  -- who appeared for the applicant or the Township. Join land_use_items on matter_id.
+zoning_entries(source_file, page_number, entry_no, meeting_date, outcome, yes, no, mover, seconder, recused, names)
+  -- Zoning Board applications 2016 on: outcome and tally, not each member's answer. names = professionals named.
 disclosure_statements(fds_id TEXT, year_of_service INT, filed_on TEXT, certified_on TEXT, filer TEXT, member_key TEXT,
         file_name TEXT, sha256 TEXT, page_start INT, page_end INT, spouse_name TEXT)
 disclosure_positions(fds_id TEXT, line_no INT, entity TEXT, agency TEXT, position TEXT, term_expires TEXT, page_number INT)
@@ -402,6 +419,10 @@ def connect(path: Path | None = None) -> sqlite3.Connection:
     conn.executescript(NOTICES_SCHEMA)
     from boc_business import SCHEMA as BUSINESS_SCHEMA   # who sells to whom, and who owns the businesses
     conn.executescript(BUSINESS_SCHEMA)
+    from boc_landuse import SCHEMA as LANDUSE_SCHEMA         # how the Planning and Zoning Boards decided
+    conn.executescript(LANDUSE_SCHEMA)
+    from boc_connections import SCHEMA as CONNECTIONS_SCHEMA  # appointments, recurring names, gifts by named people
+    conn.executescript(CONNECTIONS_SCHEMA)
     _migrate(conn)
     return conn
 
@@ -544,6 +565,8 @@ MIXED_TABLES = {
     "campaign_vendor_matches": "ELEC contributors matched to Township bill lists",
     "property_deals": "each row's source_kind says which",
     "business_owners": "each row's source_kind says which",
+    "recurring_names": "Township payments and votes beside ELEC gifts",
+    "named_person_gifts": "ELEC givers matched by name to officials and business owners",
 }
 _STATE_LAW = re.compile(r"^(?:N\.J\.S\.A\.|N\.J\.A\.C\.|N\.J\. Const|Local Finance Board)")
 

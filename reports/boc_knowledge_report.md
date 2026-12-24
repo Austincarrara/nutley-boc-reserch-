@@ -1,6 +1,6 @@
 # Nutley Board of Commissioners: knowledge report
 
-Built 2026-12-24T03:24 from `data/boc.sqlite3`. Every figure is a count from the database; every row names its file and page; every quotation is verbatim. Where the record is silent the report says so. Full lists are in the CSV files beside this report.
+Built 2026-12-24T03:40 from `data/boc.sqlite3`. Every figure is a count from the database; every row names its file and page; every quotation is verbatim. Where the record is silent the report says so. Full lists are in the CSV files beside this report.
 
 Contents: 1 What the database holds · 2 The commissioners · 3 Mayors and directors · 4 How the Board votes · 5 Ordinances · 6 Money, contracts and interests · 7 Changes after 2026-11-05 · 8 Inconsistencies in the Township's documents · 9 Records not online (OPRA) · 10 NJ law (verbatim) · 11 Asking the agent
 
@@ -2426,6 +2426,9 @@ The full account is a report of its own, [who_sells_to_whom.md](who_sells_to_who
 5. **112 firms sold the Township $90,043,671.15 of goods and services** on the bill lists since 2016. The six largest: F. Basso Jr. Rubbish Removal, Inc. $13,946,443.01 (rubbish and recycling collection); Public Service Electric & Gas $6,374,529.83 (electricity and gas); National Fuel Oil, Inc. $3,517,628.22 (gasoline and diesel for Township vehicles, bought under a State contract); Delta Dental of New Jersey, Inc. $3,480,104.24 (employee dental insurance); Advanced Mechanical Corp. $3,244,277.38 (plumbing, heating, air conditioning and refrigeration); Inglesino firm $2,910,500.29 (legal counsel, mostly on redevelopment) (section 6).
 6. **Who owns or runs the firm is on record for 29 of those 112, including 14 of the 15 paid the most.** No name could be confirmed for F. Basso Jr. The Township holds signed ownership statements from bidders but doesn't post them (section 11).
 7. **The commissioners' own businesses:** no payment to Nutley Pool and Spa, Petracco and Sons Deli or PricewaterhouseCoopers is on the bill lists. The Township paid NECHN $170,000. Commissioner Tucci once ran that nonprofit, and abstained or was absent on each of its contracts since 2012 (section 8).
+
+
+Appointments, recurring firms, members' votes on firms they had ties to, and the evidence for and against an "inner circle" are in [connections.md](connections.md).
 
 
 ## 7. What changed after the 2026-11-05 meeting

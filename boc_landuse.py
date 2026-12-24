@@ -79,7 +79,7 @@ _DECIDED = re.compile(r"(?is)(?:vari\s*ance|application|motion|appeal|request|in
                       r"resolution|site\s+plan|seconded)[^.]{0,120}?(granted|approved|passed|denied|rejected|defeated)"
                       r"[^.]{0,50}?" + _N)
 _PUT_OFF = re.compile(r"(?i)\badjourn|\bto\s+carry\s+this|carried\s+to\s+the|move\s+this\s+case\s+to|continued?\s+to\s+the")
-_VOTED = re.compile(r"(?is)voted\s+in\s+favor\s*of\s*the\s*application\.\s*Board\s+members?\s+(.{3,80}?)\s+voted\s+no")
+_VOTED = re.compile(r"(?is)voted\s*in\s*favor\s*of\s*the\s*application\.\s*Board\s*members?\s+(.{3,80}?)\s*voted\s*no")
 _MOVED = re.compile(r"(?is)(?:made|moved)\s+by\s+(.{4,40}?)\s*(?:,|and)?\s*(?:was\s+|is\s+)?seconded\s+by\s+(.{4,40}?)[.,;\n]")
 _RECUSED = re.compile(r"([A-Z][\w.'’]+(?:\s+[A-Z][\w.'’]+){0,3})\s+(?:has\s+|is\s+|was\s+|also\s+)?recus(?:ed|es|ing)\b", re.S)
 
@@ -132,6 +132,8 @@ def _outcome(head: str, body: str) -> tuple[str | None, int | None, int | None]:
     if found:
         m = found[-1]
         return ("denied" if m.group(1).lower() in ("denied", "rejected", "defeated") else "approved"), _num(m.group(2)), _num(m.group(3))
+    if re.search(r"(?i)members?\s*voting\s*in\s*favor\s*of\s*the\s*(?:variance|application)\s*were", body):
+        return "approved", None, None                               # the members are named, no tally is printed
     if _PUT_OFF.search(body):
         return "put off", None, None
     if re.search(r"(?i)withdr[ae]w", body):

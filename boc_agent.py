@@ -544,6 +544,35 @@ def business_sql(q: str, years: list[str]) -> list[tuple[str, tuple]]:
              "LIMIT 40", ())]
 
 
+# Ties between people, firms and posts (boc_connections.py, boc_landuse.py)
+_CONNECTION_WORDS = re.compile(
+    r"(?i)\binner\s+circle|\bconnect(?:ed|ions?)\b|\bties?\b|\btied\b|\brelationships?\b|\bappoint(?:ed|ments?|ees?|s)?\b|"
+    r"\bbenefit\w*|\brecurring\b|\b(?:planning|zoning)\s+board\b[^?]*\bvot\w+|\bfavou?rs?\b|\bdo(?:es|ing)?\s+business\s+with\b")
+
+
+def connection_sql(q: str) -> list[tuple[str, tuple]]:
+    """Appointments, recurring firms, land-use votes and gifts by named people, for the names a question gives; with none
+    given, the firms ranked by what they were paid and the appointments to the legal posts."""
+    appt = ("SELECT post, person, appointed_by, start, ends, measure_id, ayes, nays, abstentions, quote, source_file, page_number, "
+            "note FROM appointments")
+    rec = "SELECT name, kind, does, owners, payments, paid, measures, ayes, nays, abstentions, abstained, gifts, given, given_to FROM recurring_names"
+    out: list[tuple[str, tuple]] = []
+    for t in business_terms(q):
+        p = f"%{t}%"
+        out.append((f"{appt} WHERE person LIKE ? OR post LIKE ? ORDER BY start LIMIT 40", (p, p)))
+        out.append((f"{rec} WHERE name LIKE ? OR owners LIKE ? ORDER BY paid DESC", (p, p)))
+        out.append(("SELECT person, basis, post, member_key, gift_date, amount, elec_employer, elec_town, sheet_row, 'match on the name "
+                    "only' AS match_basis FROM named_person_gifts WHERE person LIKE ? OR post LIKE ? ORDER BY gift_date LIMIT 40", (p, p)))
+        out.append(("SELECT a.firm, a.person, a.role, i.meeting_date, i.matter, i.decision, i.tally, i.source_file, i.page_number FROM "
+                    "land_use_appearances a JOIN land_use_items i ON i.matter_id = a.matter_id WHERE a.firm LIKE ? OR a.person LIKE ? "
+                    "ORDER BY i.meeting_date LIMIT 40", (p, p)))
+    if out:
+        return out
+    return [(f"{rec} ORDER BY paid DESC", ()),
+            (f"{appt} WHERE post IN ('Township Attorney', 'Municipal Court Judge', 'Municipal Prosecutor', 'Public Defender') "
+             "ORDER BY post, start", ())]
+
+
 # What a meeting named by its date took up ('What ordinances were introduced at the November 5, 2026 meeting?')
 _MEETING_WORDS = re.compile(r"(?i)\b(?:meeting|agenda|introduc\w*|adopt\w*|pass(?:ed)?|approv\w*|happen\w*|"
                             r"discuss\w*|took\s+up|consider\w*|voted\s+on|on\s+the\s+table)\b")
@@ -884,6 +913,8 @@ def template_sql(question: str) -> list[tuple[str, tuple]]:
         out += notices_sql(q, years)
     if _BUSINESS_WORDS.search(q) and not (res or ords):
         out += business_sql(q, years)
+    if _CONNECTION_WORDS.search(q) and not (res or ords):
+        out += connection_sql(q)
     if not profile and _ROSTER_WORDS.search(q):
         out += roster_sql(names, years)
     if names and re.search(r"abstain|abstention|recus|exception|bill\s*list|\bbills?\b|\bitems?\b|\bnays?\b|"
@@ -1417,6 +1448,10 @@ Rules:
   State's list of deeds, a company's website, or a Township document). Name a person only in the business role the row
   gives, with the percentage when there is one (an officer or founder is an owner only if a row says so). Point out shared
   names, owners and addresses and say what each match rests on: the name alone, or a record that states the tie.
+- Connections (appointments, recurring_names, named_person_gifts, land_use_*, zoning_entries): state each tie with the record
+  behind it, what the firm was paid, how each member voted and who stepped aside. Give the facts for and against a claimed
+  pattern, and the base rate: nearly every vote is a yes, so a yes alone shows nothing about one firm. A named_person_gifts row
+  matches a name only.
 - Local Finance Board advisory opinions (source_file 'Local Finance Board Advisory Opinion 07-009') are the State
   board's answers to other officials' questions, published without names. They show how the board read the Local
   Government Ethics Law on those facts. They are not about Nutley or its commissioners: say so whenever you use one.

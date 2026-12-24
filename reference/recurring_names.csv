@@ -1,0 +1,30 @@
+name,kind,vendor,owner_like,gift_words,measure_words,does
+Inglesino firm,lawyers,Inglesino firm,Inglesino,ingles[il]?no,ingles[il]?no,redevelopment and litigation counsel
+A.J.M. Contractors,contractor,A.J.M. Contractors,A.J.M.,\ba\.?\s?j\.?\s?m\.?\b,\bA\.?\s?J\.?\s?M\b,road and construction work
+Viridian Environmental Consultants,consultant,Viridian,Viridian,viridian,viridian,environmental consulting
+Piro Zinna Cifelli,lawyers,Law firm of Piro,Piro,"piro,? zinna","piro,?\s+zinna",law firm of a former Township Attorney
+DMR Architects,consultant,DMR,DMR,\bdmr\b,\bDMR\b,redevelopment planner
+Pennoni Associates,engineer,Pennoni,Pennoni,pen+oni,pen+oni,Township and board engineer
+Millennium Strategies,consultant,Millennium,Millennium,mill?enn?ium strat,mill?enn?ium strat,grant consultant
+Nisivoccia,accountants,Nisivoccia,Nisivoccia,nisivo,nisivo,Township auditor
+Scarinci & Hollenbeck,lawyers,Scarinci,Scarinci,scarinci,scarinci,law firm
+O'Toole Scrivo,lawyers,O'Toole,O'Toole,o'?\s?toole,o.?toole,outside counsel
+Antonelli Kantor Rivera,lawyers,Antonelli,Antonelli,antonelli,antonelli,labor counsel
+Bruno and Ferraro,lawyers,key:BRUNO*FERRARO*,Bruno,bruno (and|&) ferraro,bruno (and|&) ferraro,law firm of the Township Attorney
+Gaccione Pomaco,lawyers,Gaccione,Gaccione,gaccione pomaco,gaccione,Zoning Board attorney's firm; also appears for applicants
+C. Walter Searle Agency,insurance,key:*SEARLE*,Searle,searle,searle,insurance broker
+Advanced Mechanical Corp.,contractor,Advanced Mechanical,Advanced Mechanical,advanced mechanical,advanced mechanical,heating and mechanical work
+D&L Paving,contractor,D&L,D&L,\bd\s?&\s?l\b,\bD\s?&\s?L\b,paving
+Cifelli & Son,contractor,Cifelli,Cifelli,cifelli (&|and) son|cifelli general,cifelli (&|and) son|cifelli general,construction
+D.L.S. Contracting,contractor,D.L.S.,D.L.S.,\bd\.?\s?l\.?\s?s\b,\bD\.?\s?L\.?\s?S\b,construction
+F. Basso Jr.,contractor,F. Basso,F. Basso,basso,basso,rubbish removal
+Turnout Uniforms,supplier,Turnout Uniforms,Turnout,turn\s?-?out uniform,turn\s?-?out uniform,police uniforms
+Gabriele Roofing,contractor,Gabriele,Gabriele,gabriele roofing|frank gabriele,gabriele,roofing
+Dassa Haines Architectural Group,architects,Dassa Haines,Dassa,dassa,dassa,architect for the Township and for applicants
+NECHN,nonprofit,Northwest Essex,Northwest Essex,northwest essex,northwest essex|nechn,health services
+Nutley Family Service Bureau,nonprofit,Nutley Family Service,Nutley Family,family service bureau,family service,social services
+777 Nutley / 413 Nutley,property,777 Nutley,777 Nutley,\b(777|413) nutley|grogan|canella|\bgambino,"\b(777|413) nutley|777.{0,8}bloomfield",sold 777 Bloomfield Avenue to the Township
+Diamond Spring,property,,Diamond Spring,diamond spring|grogan|canella,diamond spring,owned 116 Harrison Street
+PB Nutclif / Prism,property,PB Nutclif,PB Nutclif,nutclif|prism capital,nutclif|prism capital,owner of the former Roche site
+Nutley Park ShopRite,property,Nutley Park ShopRite,ShopRite,shop\s?rite,shop\s?rite|brancato,supermarket and liquor licence
+Ricci Planning,consultant,key:*RICCI*PLANN*,Ricci,ricci (planning|assoc),ricci,planner for the Township and its boards
