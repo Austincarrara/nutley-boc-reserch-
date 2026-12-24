@@ -1,6 +1,6 @@
 # Nutley Board of Commissioners: new findings
 
-Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md).
+Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md). Family, job and business links found outside the Township record are in [CONNECTIONS.md](CONNECTIONS.md).
 
 ## Short version
 
@@ -29,6 +29,17 @@ Details and sources for these are in [ORGANIZATIONS.md](ORGANIZATIONS.md). I'd p
 | D | A youth football booster club was paid 123 times with no agreement found; the IRS lists its exemption as revoked in 2014 | $259,075 | Strong question |
 | E | A commissioner's civic association was run by people whose names match that commissioner's staff | small | Strong on names |
 | F | The Township Attorney's firm did free work for a foundation Tucci started; Tucci then voted on that attorney's contracts | $15,000 a year | On the record |
+
+### Added in the third review
+
+Details and sources for these are in [CONNECTIONS.md](CONNECTIONS.md). G and H are the ones to look at first.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| G | Tucci's brother chaired the regional sewer commission the Township pays. A law firm that works for the commission gave only to Tucci | $31,240,366 paid from 2016 to the change of chair; $3,800 in gifts | On the record |
+| H | A Gerard Tucci bought a 2020 Parks vehicle at sealed bid; an older truck with no bids brought more as scrap | $200 against $425 | Name match |
+| I | The Township's Purchasing Agent and Fire Chief are married; the record of the hire doesn't say so | $1,500 a month | On the record |
+| J | Tucci drew a full State pension while managing Belleville | $51,074 a year | Dates on the record; whether allowed is unknown |
 
 ## 1. Gifts during a no-bid contract
 
@@ -140,7 +151,7 @@ Overtime rose from $966,040 (2019) to $1,649,617 (2025), and from 4.9% to 7.0% o
 
 ## Already in the repo
 
-These are covered elsewhere, so I didn't repeat them: 777 Bloomfield Avenue and Tucci's brother (`reports/connection_explorer_review.md`), the school board overlaps (`reports/cross_board_audit/`), and donor and ownership links (`reports/ownership_links.md`).
+These are covered elsewhere, so I didn't repeat them: 777 Bloomfield Avenue (`reports/connection_explorer_review.md`; [CONNECTIONS.md](CONNECTIONS.md#2-gerard-tucci) adds the pages that name the brother), the school board overlaps (`reports/cross_board_audit/`), and donor and ownership links (`reports/ownership_links.md`).
 
 ## Records to request
 

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Rebuild research/data/*.csv from the Nutley database and recheck FINDINGS.md.
+"""Rebuild research/data/*.csv from the Nutley database and recheck the reports.
 
 Usage: python3 research/build_research.py [path/to/boc.sqlite3]
 
-Opens the database read-only. The main quotations, votes and totals used in FINDINGS.md
-and ORGANIZATIONS.md are listed below; the script exits with status 1 if any of them no
-longer matches. It does not rebuild three hand-made tables: organizations.csv (from IRS
-files), shared_officers.csv and rescue_squad_timeline.csv. It does recheck the Township
-page and words given in the last two.
+Opens the database read-only. The main quotations, votes and totals used in FINDINGS.md,
+ORGANIZATIONS.md and CONNECTIONS.md are listed below; the script exits with status 1 if
+any of them no longer matches. It does not rebuild five hand-made tables:
+organizations.csv (from IRS files), shared_officers.csv, rescue_squad_timeline.csv,
+connections.csv and sewer_commission_shared_firms.csv. It does recheck the Township page
+and words given in the second and third. It cannot recheck outside websites.
 """
 import csv, datetime as dt, os, re, sqlite3, sys
 
@@ -292,6 +293,74 @@ check('Bruno firm paid', paid("upper(vendor) like '%BRUNO%FERRARO%'"), 14271.0)
 check('Geltrude gifts before the hire', dict(q("select member_key,sum(amount) from campaign_contributions where (upper(contributor) like '%GELTRUDE%' or upper(employer) like '%GELTRUDE%') and contribution_date<'2020-07-09' group by 1")), {'EVANS': 1150.0, 'KELLY': 4000.0, 'TUCCI': 250.0})
 for m, d, want in (('RES 60-22', '2022-02-15', 'AYE'), ('RES 37-23', '2023-02-07', 'AYE'), ('RES 170-26', '2026-07-07', 'AYE'), ('RES 300-24', '2024-10-15', 'AYE'), ('RES 283-25', '2025-10-21', 'AYE'), ('RES 285-26', '2026-10-20', 'AYE')):
     check(f'Tucci on {m}', q("select distinct vote from votes where commissioner='TUCCI' and measure_id=? and meeting_date=?", m, d), [(want,)])
+
+# ---------- CONNECTIONS.md ----------
+C = [
+ ('2016-05-17_minutes_Minutes_22cd74.pdf', 62, "they're both my brothers, Gerard and Tommy"),
+ ('2012-02-07_minutes_Minutes_41e94f.pdf', 10, 'I have two wingmen: my brothers. Gerard'),
+ ('2012-02-07_minutes_Minutes_41e94f.pdf', 10, 'And my brother Tom.'),
+ ('2012-02-07_minutes_Minutes_41e94f.pdf', 9, 'Gerard'),
+ ('2012-05-15_minutes_Minutes_02b658.pdf', 68, "He's not only my brother and my partner, but he's also my friend"),
+ ('2017-03-21_minutes_Minutes_46b8eb.pdf', 9, 'a credit that we got because of an error -- an internal error that was made at Passaic Valley'),
+ ('2020-03-03_resolution_Resolutions_8365c2.pdf', 7, 'duly desires to become a member of the North Jersey Wastewater Cooperative Pricing System'),
+ ('2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf', 2, 'Mr. Gerard Tucci as the representative for the owners'),
+ ('2025-09-16_minutes_BOC_Minutes_-_9-16-25_c9bd55.pdf', 49, 'I have a brother who is part of an investment group who actually purchased that property, along with 800 Bloomfield Avenue'),
+ ('2025-09-16_minutes_BOC_Minutes_-_9-16-25_c9bd55.pdf', 48, 'I have no interest whatsoever in that building'),
+ ('2026-03-03_resolution_BOC_Resolutions_-_3-3-26_82acd2.pdf', 19, '2020 CAN-AM Defender -- VIN 3JBUBAX41LK000082 $200.00'),
+ ('2026-02-03_minutes_BOC_Minutes_-_2-3-26_5c4fde.pdf', 17, '5,337 miles'),
+ ('2025-11-05_resolution_BOC_Resolutions_-_11-5-25_6cee55.pdf', 2, 'Defender'),
+ ('2026-05-19_resolution_BOC_Resolutions_-_5-19-26_605ab6.pdf', 13, 'with no bid on said vehicle'),
+ ('2026-05-19_resolution_BOC_Resolutions_-_5-19-26_605ab6.pdf', 13, '$425.00'),
+ ('2025-09-16_resolution_BOC_Resolutions_-_9-16-25_54d426.pdf', 4, 'through a non-fair and non-open contract'),
+ ('2025-09-16_resolution_BOC_Resolutions_-_9-16-25_54d426.pdf', 4, 'in the previous one year'),
+ ('2025-09-16_minutes_BOC_Minutes_-_9-16-25_c9bd55.pdf', 34, 'over $100,000'),
+ ('2018-09-18_minutes_Minutes_e50ccc.pdf', 70, "JIF meeting today, of which I'm the chairman"),
+ ('2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf', 27, 'No. 338-23'),
+ ('undated_township_page_commissioner-dr-joseph-p-scarpelli.html', 1, 'Executive Secretary to the Essex County Mental Health Advisory Board'),
+ ('undated_public_notice_Public_Notices_Contracts_Awarded_-_December_1_2026_Meeting_20261201_CONTRACT_AD_e8a830.pdf', 1, 'Paid by the Suburban Metro Joint Insurance Fund'),
+]
+for x in C: quote(*x)
+for d, want in (('2024-04-02', ('3/1/24', '3/12/24')), ('2024-12-17', ('11/14/24',)), ('2025-01-07', ('12/3/24', '12/4/24')), ('2025-02-04', ('1/28/25', '1/29/25'))):
+    src = q("select distinct source_file from pages where source_file like ?", d + '_report_Shade_Tree%')
+    days = {m for (s,) in src for (t,) in q('select text from pages where source_file=? and page_number=2', s) for l in t.splitlines() if '800 Bloomfield' in l for m in re.findall(r'\d+/\d+/\d\d', l)[:1]}
+    check(f'tree work at 800 Bloomfield, report of {d}', days, set(want))
+
+SEWER = "upper(vendor) like 'PASSAIC VALLEY SE%'"
+rows = q(f'select meeting_date,vendor,po_number,amount,source_file,page_number from payments where {SEWER} order by meeting_date,po_number')
+save('sewer_commission_payments.csv', ['date', 'vendor_as_printed', 'po_number', 'amount', 'source', 'page'], rows)
+check('sewer commission, all', (len(rows), round(sum(r[3] for r in rows), 2)), (54, 38667270.84))
+check('sewer commission to May 2025', paid(f"{SEWER} and meeting_date<'2025-05-07'"), 31240366.16)
+orders = {r[2] for r in rows}
+hits = [x for x in q("select meeting_date,raw_text from vote_exceptions where upper(commissioner) like '%TUCCI%'") if any(o in (x[1] or '') for o in orders)]
+check('Tucci exceptions on sewer orders', hits, [])
+
+rows = q("select contribution_date,recipient,contributor,employer,amount,row_number from campaign_contributions where upper(employer) like '%BELLEVILLE%' order by 1,2")
+save('belleville_employer_gifts.csv', ['date', 'recipient', 'contributor_as_printed', 'employer_as_printed', 'amount', 'elec_row'], rows)
+check('Belleville gifts', (len(rows), sum(r[4] for r in rows)), (19, 4535.0))
+bell = {}
+for r in rows: bell[r[1].split(',')[0]] = bell.get(r[1].split(',')[0], 0) + r[4]
+check('Belleville gifts by recipient', bell, {'KELLY': 2410.0, 'TUCCI': 1250.0, 'PETRACCO': 625.0, 'SCARPELLI': 250.0})
+check('Minichini gifts', sum(r[4] for r in rows if 'MIN' in r[2] and 'CHINI' in r[2]), 2710.0)
+
+rows = q("select meeting_date,measure_id,sponsor,description,source_file,page_number from agenda_items where description like '%Searle%' and (description like '%isk%anager%') order by 1")
+save('risk_manager_awards.csv', ['date', 'measure', 'sponsor', 'agenda_words', 'source', 'page'], [(*r[:3], flat(r[3]), *r[4:]) for r in rows])
+check('risk manager awards', (len(rows), {r[2] for r in rows}), (13, {'TUCCI'}))
+check('Searle gifts to Tucci', q("select count(*),sum(amount) from campaign_contributions where member_key='TUCCI' and (upper(contributor) like '%SEARLE%' or upper(employer) like '%SEARLE%')")[0], (11, 7000.0))
+check('insurance fund', paid("upper(vendor) like 'SUB%JIF%' or upper(vendor) like 'SUB%JOINT INS%'"), 15421307.13)
+check('Chasan gifts', q("select recipient,contribution_date,amount from campaign_contributions where upper(contributor) like '%CHASAN%' or upper(employer) like '%CHASAN%' order by 2"), [('TUCCI, MAURO G', '2020-04-07', 1800.0), ('TUCCI, MAURO G', '2024-06-04', 2000.0)])
+check('Chasan paid by Township', q("select count(*) from payments where upper(vendor) like '%CHASAN%'")[0][0], 0)
+check('Canova gift', q("select recipient,contribution_date,amount from campaign_contributions where upper(contributor)='MARCO CANOVA'"), [('TUCCI, MAURO G', '2019-02-27', 700.0)])
+check('Cafone gifts to Petracco', q("select contribution_date,amount from campaign_contributions where member_key='PETRACCO' and upper(contributor) in ('DENISE CAFONE','PAUL CAFONE') order by 1"), [('2024-03-28', 1000.0), ('2025-09-16', 100.0)])
+check('Dynamic Municipal paid', paid("upper(vendor) like 'DYNAMIC MUN%'"), 20250.0)
+check('Bartlett paid', paid("upper(vendor) like '%DEYANIRA%'"), 14980.0)
+check("O'Toole Scrivo paid", paid("upper(vendor) like '%TOOLE%'"), 276612.50)
+check('Artistic Fence paid', paid("upper(vendor) like '%ARTISTIC FENCE%'"), 32076.77)
+check('Motorcycle Mall, Parks 2020', q("select amount from payments where po_number in ('20-01753','20-02851') and parks_property=amount order by 1"), [(10208.86,), (21170.11,)])
+for m, d, who, want in (('RES 58-20', '2020-03-03', 'TUCCI', 'AYE'), ('RES 26-26', '2026-02-03', 'TUCCI', 'AYE'), ('RES 142-17', '2017-06-20', 'SCARPELLI', 'AYE'), ('RES 230-17', '2017-10-17', 'SCARPELLI', 'AYE'), ('RES 142-23', '2023-06-20', 'SCARPELLI', 'AYE'), ('RES 163-26', '2026-07-07', 'SCARPELLI', 'AYE'), ('RES 305-25', '2025-11-17', 'SCARPELLI', 'AYE'), ('RES 338-23', '2023-12-19', 'SCARPELLI', 'AYE')):
+    check(f'{who} on {m}', q('select distinct vote from votes where commissioner=? and measure_id=? and meeting_date=?', who, m, d), [(want,)])
+for m, d in (('RES 247-25', '2025-09-16'), ('RES 275-26', '2026-10-20'), ('RES 69-25', '2025-03-04'), ('RES 21-26', '2026-02-03')):
+    check(f'5-0 on {m}', q('select count(distinct commissioner),min(vote),max(vote) from votes where measure_id=? and meeting_date=?', m, d), [(5, 'AYE', 'AYE')])
+check('RES 43-26 has no recorded vote', q("select count(*) from votes where measure_id='RES 43-26'")[0][0], 0)
 
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))
