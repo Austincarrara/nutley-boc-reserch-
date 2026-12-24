@@ -328,7 +328,13 @@ def _names_report(conn: sqlite3.Connection) -> str:
             and any(r["capacity"] == "paid by the Township" for r in v)]
     out.append(f"\n## 3. Donors the Township paid by name ({len(paid)})\n\nPeople paid $1,000 or more in all. The bill lists give no reason. "
                "Amounts paid each June and December fit the Township Code's refund of Medicare premiums to retired employees, \"semiannually\" "
-               "(§ 127-32, `2022-09-06_ordinance_BOC_Ord_3496_Adopt_eb698e.pdf` p.10). A payment here isn't a contract unless a resolution says so.\n")
+               "(§ 127-32, `2022-09-06_ordinance_BOC_Ord_3496_Adopt_eb698e.pdf` p.10). A payment here isn't a contract unless a resolution says so.\n\n"
+               "Isaac Moradi (also printed \"Morad\"), Robert Rothman and Dianne Clemente were most likely being repaid tax liens, not paid for work. "
+               "An investor pays an owner's overdue tax bill at the Township's tax sale; when the owner settles, the money passes through the Township. "
+               "The bill lists print these three beside tax-lien funds and charge them to Revenue & Finance (`2016-02-16_bill_list_Bill_List_a416fe.pdf` p.2, "
+               "`2016-11-01_bill_list_Bill_List_94d494.pdf` p.2, `2020-03-03_bill_list_Bill_List_ac4515.pdf` p.2). The audits carry an account "
+               "for it, \"Redemption of Outside Liens\" (`undated_financial_2016_Audit_7c8325.pdf` p.83). That's a reading of the pattern: no page says it "
+               "of these three by name.\n")
     out.append(table(["Person", "Gifts", "Paid", "Sources"],
                      [[name(v), given(v), *line(v, lambda c: c == "campaign donor", lambda c: c == "paid by the Township")[2:]] for v in paid]))
     own = [v for v in everyone.values() if not sitting(v) and any(r["capacity"] == "business principal" for r in v)

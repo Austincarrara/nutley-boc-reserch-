@@ -195,6 +195,17 @@ def probably(key: str, counts: Counter, by_last: dict[str, set[str]], by_first: 
     return max(short or typo, key=lambda k: counts[k], default="")
 
 
+def applicants(printed: str) -> list[str]:
+    """The people in an applicant line: 'Mr. & Mrs. John and Jessica Nugent' is two; a lawyer, a firm or 'Mr. and Mrs. Sen' is none."""
+    if re.search(r"(?i)\bEsq\b|\bLLC|\bInc\b|\bCorp|Realty|Propert|Associates|Church|School|Bureau", printed):
+        return []
+    plain = re.sub(r"(?i)\b(?:Mrs?|Ms|Dr|Rev|Reverend)\b\.?", " ", printed)
+    parts = [re.sub(r"\s+", " ", p).strip(" ,&") for p in re.split(r"(?i)\s+and\s+|&|/|,", plain)]
+    parts = [p for p in parts if p]
+    last = parts[-1].split()[-1] if parts else ""
+    return [name for p in parts if (name := full_name(p if " " in p else f"{p} {last}")) and len(name.split()) > 1]
+
+
 def people_in_records(conn: sqlite3.Connection, person_key, known: Counter | None = None) -> list[dict]:
     """One row for each person and capacity: the first page that states it, how many meetings or files do, and the dates they span. ``known``:
     people already in the index, against whom misspellings are checked too."""
@@ -225,6 +236,12 @@ def people_in_records(conn: sqlite3.Connection, person_key, known: Counter | Non
         for name, title, src, page, year in conn.execute("SELECT name, title, source_file, page_number, audit_year FROM audit_officials"):
             if full_name(re.sub(r"^Dr\.? ", "", name)):
                 add(re.sub(r"^Dr\.? ", "", name), "Township officer or employee", re.split(r" There is ", title or "")[0], src, page, f"{year}-12-31")
+    if "zoning_entries" in have:
+        for names, src, page, day, outcome, address in conn.execute(
+                "SELECT applicant, source_file, page_number, meeting_date, outcome, address FROM zoning_entries WHERE applicant IS NOT NULL UNION ALL "
+                "SELECT client, source_file, page_number, meeting_date, outcome, address FROM zoning_entries WHERE client IS NOT NULL"):
+            for name in applicants(names):
+                add(name, "named as land-use applicant", "", src, page, day)
     if "township_roster" in have:
         for name, position, years, src, year in conn.execute("SELECT name, position, years, source_file, first_year FROM township_roster"):
             add(re.sub(r"^Dr\.? ", "", name), "commissioner or mayor (roster since 1912)", f"{years or ''}".strip(), src, 1, f"{year}-01-01" if year else None)

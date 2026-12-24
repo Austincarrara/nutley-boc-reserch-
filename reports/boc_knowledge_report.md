@@ -1,6 +1,6 @@
 # Nutley Board of Commissioners: knowledge report
 
-Built 2026-12-24T04:29 from `data/boc.sqlite3`. Every figure is a count from the database; every row names its file and page; every quotation is verbatim. Where the record is silent the report says so. Full lists are in the CSV files beside this report.
+Built 2026-12-24T05:07 from `data/boc.sqlite3`. Every figure is a count from the database; every row names its file and page; every quotation is verbatim. Where the record is silent the report says so. Full lists are in the CSV files beside this report.
 
 Contents: 1 What the database holds · 2 The commissioners · 3 Mayors and directors · 4 How the Board votes · 5 Ordinances · 6 Money, contracts and interests · 7 Changes after 2026-11-05 · 8 Inconsistencies in the Township's documents · 9 Records not online (OPRA) · 10 NJ law (verbatim) · 11 Asking the agent
 

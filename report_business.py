@@ -376,7 +376,8 @@ def _bloomfield(conn: sqlite3.Connection) -> list[str]:
         x, y = outcome(conn, "RES 83-21"), outcome(conn, "RES 299-21")
         out.append("\n**About two years before the investors bought it,** the Board had looked at taking the site itself. "
                    f"RES 83-21, passed {x.tally} on {day(x.on)}, asked the Planning Board to study 777 and 800 Bloomfield "
-                   f"Avenue and three nearby lots {a}. RES 299-21, passed {y.tally} on {day(y.on)}, covered the corner lot and "
+                   f"Avenue and three nearby lots {a}. Mayor Tucci, who read both resolutions into the record, moved them "
+                   f"({cite(_file(conn, '1c5978'), 63)}; {cite(_file(conn, '6864d8'), 46)}). RES 299-21, passed {y.tally} on {day(y.on)}, covered the corner lot and "
                    f"much of the Roche campus: {b}. No outcome was found online.\n")
     return out
 

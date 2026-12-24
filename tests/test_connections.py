@@ -64,6 +64,34 @@ def test_zoning_outcomes_survive_missing_spaces():
     assert [(e.outcome, e.yes, e.no) for e in seen] == [("approved", None, 2), ("approved", None, None), ("approved", 6, 1)]
 
 
+def _one(text: str) -> bl.Entry:
+    return bl.read_zoning([(1, text)])[0]
+
+
+def test_a_street_range_or_an_impossible_count_is_not_a_tally():
+    e = _one("No. 1 434-438 Centre Street APPROVED 5-2\nApplicant: Mr. Frank Oliver, 434 Centre Street\nApplication: to build\n")
+    assert (e.outcome, e.yes, e.no, e.address) == ("approved", 5, 2, "434-438 Centre Street")
+    e = _one("No. 1: 27 Pauline Drive\nApplicant: Mr. Example\nApplication: x\nThe motion was granted by a vote of z-o.")
+    assert (e.outcome, e.yes, e.no) == ("approved", 7, 0)               # the scan's old-style 7
+
+
+def test_a_case_with_one_request_granted_and_one_refused_is_approved_in_part():
+    e = _one("No. 2: 789 Bloomfield Avenue\nApplicant: Khristopher Reina, 789 BloomfieldAvenue\nApplication: a terrace\n"
+             "A motion to grant the terrace was seconded by GregoryTolveand waspassed byavote of6-1. A motion to denythe mural is "
+             "made because it is not consistent with other signs.The motion to deny waspassed bya vote of7-0.")
+    assert (e.outcome, e.yes, e.no, e.applicant) == ("approved in part", 6, 1, "Khristopher Reina")
+
+
+def test_applicants_clients_and_lawyers_are_told_apart():
+    e = _one("No. 1: 40 Rhoda Avenue - Approved 7-0\nApplicant: Mr. Thomas DiBiasi Esq.,345 Centre Street, Nutley\n"
+             "Application: Your request, on behalf of your client, Edward Aversa, at the above premises\n")
+    assert (e.applicant, e.client) == ("Mr. Thomas DiBiasi, Esq.", "Edward Aversa")
+    from boc_names import applicants
+    assert applicants(e.applicant) == [] and applicants(e.client) == ["Edward Aversa"]
+    assert applicants("Mr. & Mrs. John and Jessica Nugent") == ["John Nugent", "Jessica Nugent"]
+    assert applicants("Mr. and Mrs. Sen") == applicants("Summit Properties, LLC") == []
+
+
 def test_every_planning_vote_and_appearance_in_the_reference_files_is_well_formed():
     votes = bl._csv("planning_votes.csv", bl.REFERENCE)
     matters = {r["matter_id"] for r in votes}

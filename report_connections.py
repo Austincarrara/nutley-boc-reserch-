@@ -6,6 +6,9 @@ import sqlite3
 from collections import Counter, defaultdict
 
 from boc_db import readonly_conn
+from boc_landuse import ZB_MEMBERS
+from boc_names import applicants
+from boc_ownership import person_key
 from report_boc import OUT_DIR, cite, table, write_csv
 
 FILE = "connections.md"
@@ -47,12 +50,41 @@ def figures(conn: sqlite3.Connection) -> dict:
     f["appt_votes"] = one("SELECT COUNT(*), SUM(nays), SUM(abstentions) FROM (SELECT DISTINCT measure_id, nays, abstentions "
                           "FROM appointments WHERE ayes IS NOT NULL)")
     f["zoning"] = Counter()
-    for outcome, names in conn.execute("SELECT outcome, names FROM zoning_entries WHERE outcome IN ('approved', 'denied')"):
+    for outcome, names in conn.execute("SELECT outcome, names FROM zoning_entries WHERE outcome IN ('approved', 'approved in part', 'denied')"):
+        outcome = outcome.replace(" in part", "")
         f["zoning"][("named" if names and any(x in names for x in ("DiBiasi", "Gaccione", "Gonchar", "Inglesino", "Mascera"))
                      else "none", outcome)] += 1
     f["pb"] = dict(conn.execute("SELECT answer, COUNT(*) FROM land_use_votes GROUP BY 1").fetchall())
     f["pb_items"] = one("SELECT COUNT(*) FROM land_use_items")[0]
     return f
+
+
+def zoning_applicants(conn: sqlite3.Connection) -> tuple[Counter, list[tuple], list[tuple]]:
+    """Decided Zoning Board cases by whether the applicant shares a full name with a campaign donor: the counts, the donors' cases,
+    and the cases of people who later sat on that board. Lawyers applying for a client are left out."""
+    gifts: dict[str, list[tuple]] = defaultdict(list)
+    for who, amount, to, day, row in conn.execute("SELECT contributor, amount, recipient, contribution_date, row_number FROM "
+                                                  "campaign_contributions ORDER BY contribution_date"):
+        if key := person_key(who):
+            gifts[key].append((to.split(",")[0], amount, day, row))
+    lawyers = {r[0] for r in conn.execute("SELECT person_key FROM people_names WHERE capacity LIKE '%lawyer%'")}
+    seats = {person_key(m): m for m in ZB_MEMBERS}
+    n, donors, members = Counter(), [], []
+    for day, applicant, client, address, outcome, yes, no, src, page in conn.execute(
+            "SELECT meeting_date, applicant, client, address, outcome, yes, no, source_file, page_number FROM zoning_entries WHERE outcome IN "
+            "('approved', 'approved in part', 'denied') ORDER BY meeting_date, entry_no"):
+        keys = {person_key(x) for part in (applicant, client) if part for x in applicants(part)} - lawyers
+        gave = [g for k in sorted(keys) for g in gifts.get(k, [])]
+        n["donor" if gave else "other", outcome] += 1
+        votes = f"{yes}–{no}" if yes is not None else f"{no} against" if no is not None else "not printed"
+        case = (day, applicant, address, outcome, votes, cite(src, page))
+        if gave:
+            donors.append((*case[:5], "; ".join(f"{to.title()} {usd(a)} {d} (row {r})" for to, a, d, r in gave), case[5]))
+        for m in {seats[k] for k in keys if k in seats}:
+            first = conn.execute("SELECT MIN(f.meeting_date) FROM pages p JOIN processed_files f USING (source_file) WHERE p.page_number = 1 AND "
+                                 "p.source_file LIKE '%Zoning%minutes%' AND p.text LIKE ?", (f"%{m.split()[-1]}%",)).fetchone()[0]
+            members.append((*case[:5], first, case[5]))
+    return n, donors, members
 
 
 def _share(yes: int, *others: int) -> str:
@@ -163,6 +195,17 @@ def build(conn: sqlite3.Connection) -> None:
             "land_use_items i JOIN land_use_votes v ON v.source_file = i.source_file AND v.vote_no = i.vote_no WHERE v.answer = 'NO' "
             "GROUP BY i.source_file, i.vote_no ORDER BY 1")]))
     out.append("\nThe Zoning Board's minutes print a tally, not each member's answer, so its members can't be compared this way.\n")
+    za, zd, zm = zoning_applicants(conn)
+    won = {g: za[g, "approved"] + za[g, "approved in part"] for g in ("donor", "other")}
+    out.append("\n### 4.1 Donors and future members who applied to the Zoning Board\n")
+    out.append(f"**Applicants who share a name with a campaign donor won {won['donor']} of {won['donor'] + za['donor', 'denied']} decided cases since "
+               f"2016. Everyone else won {won['other']} of {won['other'] + za['other', 'denied']} ({_share(won['other'], za['other', 'denied'])}).** "
+               "The board approves nearly everything, so a donor's approval says little on its own. The match is on first and last name only, and "
+               f"many gifts came years before or after the case. Lawyers applying for clients are left out. Gifts are from {ELEC}.\n")
+    out.append(table(["Decided", "Applicant", "Property", "Decision", "Vote", "Gifts under that name", "Source"], zd))
+    out.append("\nThese applicants share a name with someone who sat on the board. The date shows when that name first appears on page 1 of the "
+               "board's minutes, where attendance is listed:\n")
+    out.append(table(["Decided", "Applicant", "Property", "Decision", "Vote", "First listed at a meeting", "Source"], zm))
     out.append("## 5. Gifts from people who share a name with an official or an owner\n")
     out.append(f"From {ELEC}. **Each row is a match on a name, not proof of identity.** The employer ELEC prints can support it or "
                "count against it. Officials are listed by post.\n")

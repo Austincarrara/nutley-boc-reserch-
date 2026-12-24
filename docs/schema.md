@@ -1205,7 +1205,7 @@ Applicants, lawyers and experts who appeared. Provenance: official Township reco
 
 ### `zoning_entries`
 
-Zoning Board decisions. Provenance: official Township record.
+Zoning Board decisions, with the applicant and the client of a lawyer who applied. Provenance: official Township record.
 
 | Column | Type | Note |
 |---|---|---|
@@ -1220,6 +1220,9 @@ Zoning Board decisions. Provenance: official Township record.
 | `seconder` | TEXT |  |
 | `recused` | TEXT |  |
 | `names` | TEXT |  |
+| `applicant` | TEXT |  |
+| `address` | TEXT |  |
+| `client` | TEXT |  |
 
 ### `board_mentions`
 

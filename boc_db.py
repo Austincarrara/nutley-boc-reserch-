@@ -405,8 +405,10 @@ land_use_votes(source_file, page_number, vote_no, meeting_date, member, answer)
   -- every recorded Planning Board vote since 2018. Join on source_file and vote_no.
 land_use_appearances(matter_id, role, person, firm, source_file, page_number, quote, checked)
   -- who appeared for the applicant or the Township. Join land_use_items on matter_id.
-zoning_entries(source_file, page_number, entry_no, meeting_date, outcome, yes, no, mover, seconder, recused, names)
-  -- Zoning Board applications 2016 on: outcome and tally, not each member's answer. names = professionals named.
+zoning_entries(source_file, page_number, entry_no, meeting_date, outcome, yes, no, mover, seconder, recused, names,
+               applicant, address, client)
+  -- Zoning Board applications 2016 on: outcome and tally, not each member's answer. names = professionals named. applicant as printed (a lawyer
+  -- has ", Esq."); client = who the lawyer applied for. outcome can be 'approved in part'. One property can have several rows (put off, then decided).
 disclosure_statements(fds_id TEXT, year_of_service INT, filed_on TEXT, certified_on TEXT, filer TEXT, member_key TEXT,
         file_name TEXT, sha256 TEXT, page_start INT, page_end INT, spouse_name TEXT)
 disclosure_positions(fds_id TEXT, line_no INT, entity TEXT, agency TEXT, position TEXT, term_expires TEXT, page_number INT)

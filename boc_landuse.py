@@ -49,6 +49,7 @@ CREATE TABLE IF NOT EXISTS land_use_appearances (
 CREATE TABLE IF NOT EXISTS zoning_entries (
     source_file TEXT NOT NULL, page_number INTEGER NOT NULL, entry_no INTEGER NOT NULL, meeting_date TEXT NOT NULL,
     outcome TEXT, yes INTEGER, no INTEGER, mover TEXT, seconder TEXT, recused TEXT, names TEXT,
+    applicant TEXT, address TEXT, client TEXT,
     PRIMARY KEY (source_file, entry_no));
 """
 
@@ -68,24 +69,36 @@ PROFESSIONALS = {
 _PRO = {k: re.compile(v, re.I) for k, v in PROFESSIONALS.items()}
 
 _ITEM = re.compile(r"(?m)^\W{0,4}N\s?[o0O]\s?[.·•:]?\s*(\d{1,2}|r|l|z|I)\s?[:.\s]\s*(.{4,110})$")
-_N = r"([\dOolIzr]{1,2})\s*[-–—~]+\s*([\dOolIzr]{1,2})"
+_N = r"(?<![\dA-Za-z])([\dOolIzr])\s*[-–—~]+\s*([\dOolIzr])(?![\dA-Za-z])"
+_NB = _N.replace(r"(?<![\dA-Za-z])", r"(?<!\d)").replace("(?![", "[oO]?(?![")                    # in running text the scan drops spaces: 'avoteof7-0'
 _HEAD = [
     ("denied", re.compile(r"(?i)\b(?:[dDI]\)?enied|denied)\b")),
     ("approved", re.compile(r"(?i)\ba[pn][pnr]?[ro]{1,3}[rvu][-\s]?e[-\s]?[dt]\b|\bapproved|\bgranted")),
     ("put off", re.compile(r"(?i)\badjour\w*|\bcarried|\bcontinued|\bpostponed|\btabled|\bremanded|not in attendance")),
     ("withdrawn", re.compile(r"(?i)\bwithdr[ae]wn?\b")), ("dismissed", re.compile(r"(?i)\bdismissed"))]
-_DENY = re.compile(r"(?is)motion\s+to\s+deny[^.]{0,200}\..{0,80}?(?:approved|passed|carried|granted)[^.]{0,40}?" + _N)
+_DENY = re.compile(r"(?is)motion\s+to\s+deny[^.]{0,200}\..{0,80}?(?:approved|passed|carried|granted)[^.]{0,40}?" + _NB)
 _DECIDED = re.compile(r"(?is)(?:vari\s*ance|application|motion|appeal|request|interpretation|extension|approval|certificate|"
                       r"resolution|site\s+plan|seconded)[^.]{0,120}?(granted|approved|passed|denied|rejected|defeated)"
-                      r"[^.]{0,50}?" + _N)
+                      r"[^.]{0,50}?" + _NB)
 _PUT_OFF = re.compile(r"(?i)\badjourn|\bto\s+carry\s+this|carried\s+to\s+the|move\s+this\s+case\s+to|continued?\s+to\s+the")
 _VOTED = re.compile(r"(?is)voted\s*in\s*favor\s*of\s*the\s*application\.\s*Board\s*members?\s+(.{3,80}?)\s*voted\s*no")
 _MOVED = re.compile(r"(?is)(?:made|moved)\s+by\s+(.{4,40}?)\s*(?:,|and)?\s*(?:was\s+|is\s+)?seconded\s+by\s+(.{4,40}?)[.,;\n]")
 _RECUSED = re.compile(r"([A-Z][\w.'’]+(?:\s+[A-Z][\w.'’]+){0,3})\s+(?:has\s+|is\s+|was\s+|also\s+)?recus(?:ed|es|ing)\b", re.S)
 
 
+_APPLICANT = re.compile(r"(?is)(?:\bA|[\\,.{]{1,3})pp[l1I]icants?\s?[:;.]\s*(.{4,170}?)(?=\bB[l1I]ock|App[l1I]ication|Avplication|"
+                        r"Appearances?|Letter\s?of|Your\s+request|\bwalls\b|\n\s*\n)")
+# where the applicant's name ends and an address, a role or a law firm begins
+_NAME_ENDS = re.compile(r"\s*(?:,?\s*\d|,\s*(?:Esq|Nut[l1]ey|[\dloOrzBt]{1,4}\s)|\|)")
+_CLIENT = re.compile(r"(?is)(?:on\s*behalf\s*of\s*(?:your\s*(?:client|application),?\s*)?)\W{0,3}(.{4,70}?)\s*(?:,|\bat\s*the\b|\bfor\s*a\b|\|"
+                     r"|\bApp[l1I]ication|\bto\s+[a-z])")
+
+
 class Entry(BaseModel):
     page: int
+    applicant: str | None = None
+    address: str | None = None
+    client: str | None = None
     outcome: str | None
     yes: int | None = None
     no: int | None = None
@@ -96,7 +109,7 @@ class Entry(BaseModel):
 
 
 def _num(s: str) -> int:
-    return int(s.translate(str.maketrans("OolIrz", "001112")))
+    return int(s.translate(str.maketrans("OolIrz", "001117")))      # the scans print an old-style 7 as 'z' (seen on the pages)
 
 
 def zoning_member(raw: str) -> str | None:
@@ -113,25 +126,36 @@ def zoning_member(raw: str) -> str | None:
     return "Theresa Sullivan Duva" if m == "Theresa Duva" else m
 
 
+def _tally(m: re.Match | None) -> tuple[int, int] | None:
+    """A printed tally, if seven or fewer members could have cast it ('434-438' is a street address)."""
+    if m is None:
+        return None
+    yes, no = _num(m.group(m.lastindex - 1)), _num(m.group(m.lastindex))
+    return (yes, no) if 3 <= yes + no <= 7 else None
+
+
 def _outcome(head: str, body: str) -> tuple[str | None, int | None, int | None]:
-    tally = re.search(_N, head)
-    votes = (_num(tally.group(1)), _num(tally.group(2))) if tally else (None, None)
+    none = (None, None)
+    results = [(m, _tally(m)) for m in _DECIDED.finditer(body)
+               if not re.search(r"(?i)adjourn|carry|carried\s+to|withdraw", m.group(0))]
+    refused = _DENY.search(body)
     for word, rx in _HEAD:
-        if rx.search(head):
-            if word in ("approved", "denied") and votes[0] is None:
-                last = list(_DECIDED.finditer(body))
-                if last:
-                    votes = (_num(last[-1].group(2)), _num(last[-1].group(3)))
-            return word, *(votes if word in ("approved", "denied") else (None, None))
-    if (m := _DENY.search(body)) is not None:
-        return "denied", _num(m.group(1)), _num(m.group(2))
+        if (hit := rx.search(head)) is not None:
+            votes = _tally(re.search(_N, head[hit.end():]))
+            if votes is None and word in ("approved", "denied"):
+                votes = next((t for _, t in reversed(results) if t), None)
+            return word, *((votes or none) if word in ("approved", "denied") else none)
+    granted = [t for m, t in results if t and m.group(1).lower() in ("granted", "approved", "passed")
+               and not re.search(r"(?is)motion\s+to\s*deny", body[max(0, m.start() - 160): m.end()])]
+    if refused is not None:                                         # one request in the case can be granted and another refused
+        return ("approved in part", *granted[0]) if granted else ("denied", *(_tally(refused) or none))
     if (m := _VOTED.search(body)) is not None:
         against = len(re.findall(r",|\band\b", m.group(1))) + 1
         return "approved", None, against
-    found = [m for m in _DECIDED.finditer(body) if not re.search(r"(?i)adjourn|carry|carried\s+to|withdraw", m.group(0))]
+    found = [(m, t) for m, t in results if t]
     if found:
-        m = found[-1]
-        return ("denied" if m.group(1).lower() in ("denied", "rejected", "defeated") else "approved"), _num(m.group(2)), _num(m.group(3))
+        m, t = found[-1]
+        return ("denied" if m.group(1).lower() in ("denied", "rejected", "defeated") else "approved"), *t
     if re.search(r"(?i)members?\s*voting\s*in\s*favor\s*of\s*the\s*(?:variance|application)\s*were", body):
         return "approved", None, None                               # the members are named, no tally is printed
     if _PUT_OFF.search(body):
@@ -139,6 +163,34 @@ def _outcome(head: str, body: str) -> tuple[str | None, int | None, int | None]:
     if re.search(r"(?i)withdr[ae]w", body):
         return "withdrawn", None, None
     return None, None, None
+
+
+def _spaced(s: str) -> str:
+    """'Mr.and Mrs.MichaelWeseloh' as 'Mr. and Mrs. Michael Weseloh': the scans drop spaces, never inside Mc/Mac/De names."""
+    s = re.sub(r"\s+", " ", s).strip(" ,.|;")
+    s = re.sub(r"\b(Mrs?|Ms|Dr)\.?(?=[A-Z&a])", r"\1. ", s)
+    return re.sub(r"\s+", " ", re.sub(r"(?<!\bMc)(?<!\bMac)(?<!\bDe)(?<!\bDi)(?<!\bDa)(?<!\bLa)(?<!\bLo)(?<!\bLe)(?<=[a-z])(?=[A-Z][a-z])",
+                                       " ", s)).strip()
+
+
+def _who_applied(head: str, body: str) -> tuple[str | None, str | None, str | None]:
+    """The applicant, the property and the client a lawyer applied for, as printed."""
+    m = _APPLICANT.search(body[:900])
+    applicant = client = None
+    if m:
+        end = _NAME_ENDS.search(m.group(1))
+        applicant = _spaced(m.group(1)[: end.start()] if end else m.group(1)) or None
+        if applicant and end and re.match(r"\s*,?\s*Esq", m.group(1)[end.start():]):
+            applicant += ", Esq."                                   # the lawyer is printed as the applicant
+        elif applicant:
+            applicant = re.sub(r"\s+Esq\.?$", ", Esq.", applicant)
+    if (c := _CLIENT.search(re.split(r"(?i)appearances?\s?:", body[:1200])[0])) is not None and re.match(r"[A-Z\d]", c.group(1)):
+        client = _spaced(re.sub(r"\(.*", "", c.group(1)))
+        if applicant and re.sub(r"\W|Mrs?|Ms", "", client).lower() in re.sub(r"\W|Mrs?|Ms", "", applicant).lower():
+            client = None                                           # people applying for themselves
+    glued = re.search(r"(?i)approved|denied|carried|adjourned|continued|withdrawn|dismissed", head)
+    cut = min([h.start() for _, rx in _HEAD if (h := rx.search(head))] + [glued.start() if glued else len(head)])
+    return applicant, _spaced(re.sub(r"[\s~–—-]+(?:CARRIED)?$", "", head[:cut])) or None, client
 
 
 def read_zoning(pages: list[tuple[int, str]]) -> list[Entry]:
@@ -154,7 +206,8 @@ def read_zoning(pages: list[tuple[int, str]]) -> list[Entry]:
         outcome, yes, no = _outcome(m.group(2), body)
         moved = list(_MOVED.finditer(body))
         recused = {z for r in _RECUSED.finditer(body) if (z := zoning_member(r.group(1)))}
-        out.append(Entry(page=[p for o, p in marks if o <= m.start()][-1], outcome=outcome, yes=yes, no=no,
+        applicant, address, client = _who_applied(m.group(2), body)
+        out.append(Entry(applicant=applicant, address=address, client=client, page=[p for o, p in marks if o <= m.start()][-1], outcome=outcome, yes=yes, no=no,
                          mover=zoning_member(moved[-1].group(1)) if moved else None,
                          seconder=zoning_member(moved[-1].group(2)) if moved else None, recused=sorted(recused),
                          names=[k for k, rx in _PRO.items() if rx.search(body)]))
@@ -219,9 +272,9 @@ def rebuild(conn: sqlite3.Connection, folder: Path = REFERENCE) -> dict[str, int
             continue
         for i, e in enumerate(read_zoning([(r[0], r[1]) for r in pages_of(src)]), 1):
             n["zoning_entries"] += 1
-            conn.execute("INSERT INTO zoning_entries VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            conn.execute("INSERT INTO zoning_entries VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                          (src, e.page, i, day, e.outcome, e.yes, e.no, e.mover, e.seconder, "; ".join(e.recused) or None,
-                          "; ".join(e.names) or None))
+                          "; ".join(e.names) or None, e.applicant, e.address, e.client))
     conn.commit()
     return n
 

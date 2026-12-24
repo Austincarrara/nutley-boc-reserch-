@@ -62,7 +62,7 @@ GROUPS: tuple[tuple[str, dict[str, str]], ...] = (
     ("Land-use boards", {
         "pb_meetings": "Planning Board meetings.", "pb_member_records": "Attendance and votes there of the Mayor and the commissioner member.",
         "land_use_items": "Planning Board and Zoning Board matters and outcomes.", "land_use_votes": "Each board member's vote.",
-        "land_use_appearances": "Applicants, lawyers and experts who appeared.", "zoning_entries": "Zoning Board decisions.",
+        "land_use_appearances": "Applicants, lawyers and experts who appeared.", "zoning_entries": "Zoning Board decisions, with the applicant and the client of a lawyer who applied.",
         "board_mentions": "Where other boards' records mention the commissioners."}),
     ("Law", {
         "law_sources": "Where the law text came from.", "law_sections": "New Jersey statutes and rules.", "law_history": "When each was enacted or amended.",
