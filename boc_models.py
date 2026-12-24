@@ -118,11 +118,12 @@ class VoteRecord(BaseModel):
     measure_match: str = Field(
         default="",
         description="How measure_id was determined: certified_record, spoken, spoken_not_on_agenda, agenda_match, "
-                    "text_match, ordinance_file_match, after_hearing, minutes_record, procedural, unidentified",
+                    "text_match, ordinance_file_match, after_hearing, only_one_left, read_by_hand, minutes_record, "
+                    "printed_in_notice, procedural, unidentified",
     )
     vote_basis: str = Field(
         default="",
-        description="Evidence for the vote: certified_grid | transcript | minutes_summary",
+        description="Evidence for the vote: certified_grid | transcript | minutes_summary | legal_notice",
     )
 
     @field_validator("commissioner")

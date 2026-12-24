@@ -53,12 +53,44 @@ CREATE TABLE IF NOT EXISTS votes (
     action          TEXT NOT NULL DEFAULT '',   -- introduction | adoption | approval | ''
     roll_call_seq   INTEGER NOT NULL,
     measure_match   TEXT NOT NULL DEFAULT '',
-    vote_basis      TEXT NOT NULL DEFAULT '',   -- certified_grid | transcript | minutes_summary
+    vote_basis      TEXT NOT NULL DEFAULT '',   -- certified_grid | transcript | minutes_summary | legal_notice
     UNIQUE (source_file, roll_call_seq, measure_id, commissioner)
 );
 CREATE INDEX IF NOT EXISTS ix_votes_measure ON votes(measure_id);
 CREATE INDEX IF NOT EXISTS ix_votes_date ON votes(meeting_date);
 CREATE INDEX IF NOT EXISTS ix_votes_commissioner ON votes(commissioner);
+
+-- The answers the minutes record for votes whose signed form is on file. The votes table keeps the form's row; this
+-- keeps the answer as spoken (or as the typed minutes give it) with its own page, so that both can be cited.
+CREATE TABLE IF NOT EXISTS spoken_votes (
+    source_file   TEXT NOT NULL,
+    page_number   INTEGER NOT NULL,
+    meeting_date  TEXT,
+    measure_id    TEXT NOT NULL,
+    roll_call_seq INTEGER NOT NULL,
+    commissioner  TEXT NOT NULL,
+    vote          TEXT NOT NULL CHECK (vote IN ('AYE','NAY','ABSTAIN','ABSENT')),
+    action        TEXT NOT NULL DEFAULT '',
+    vote_basis    TEXT NOT NULL DEFAULT '',   -- transcript | minutes_summary
+    UNIQUE (source_file, roll_call_seq, measure_id, commissioner)
+);
+CREATE INDEX IF NOT EXISTS ix_spoken_measure ON spoken_votes(measure_id, meeting_date);
+
+-- What was said and written at each NAY and ABSTAIN (boc_words.py).
+CREATE TABLE IF NOT EXISTS vote_words (
+    meeting_date  TEXT NOT NULL,
+    measure_id    TEXT NOT NULL,
+    commissioner  TEXT NOT NULL,
+    vote          TEXT NOT NULL CHECK (vote IN ('NAY', 'ABSTAIN')),
+    kind          TEXT NOT NULL CHECK (kind IN ('answer', 'said before', 'said to the member', 'minutes', 'form')),
+    speaker       TEXT NOT NULL,
+    words         TEXT NOT NULL,
+    reason        INTEGER NOT NULL DEFAULT 0,  -- 1: the words say why
+    source_file   TEXT NOT NULL,
+    page_number   INTEGER NOT NULL,
+    UNIQUE (meeting_date, measure_id, commissioner, kind, source_file, page_number, words)
+);
+CREATE INDEX IF NOT EXISTS ix_vote_words ON vote_words(meeting_date, measure_id, commissioner);
 
 -- Roll-call responses that could not be normalized, and conflicts between sources.
 -- Nothing here is ever guessed into the votes table.
@@ -71,7 +103,7 @@ CREATE TABLE IF NOT EXISTS vote_exceptions (
     commissioner  TEXT,
     raw_text      TEXT NOT NULL,
     reason        TEXT NOT NULL,     -- see SCHEMA_FOR_PROMPT for the full list of reasons
-    basis         TEXT NOT NULL DEFAULT ''   -- certified_grid | minutes: which reader raised it
+    basis         TEXT NOT NULL DEFAULT ''   -- certified_grid | minutes | legal_notice: which reader raised it
 );
 CREATE INDEX IF NOT EXISTS ix_vote_exc_date ON vote_exceptions(meeting_date);
 
@@ -94,6 +126,16 @@ CREATE TABLE IF NOT EXISTS document_copies (
     similarity  REAL NOT NULL,
     rule        TEXT NOT NULL
 );
+
+-- pages of one meeting's transcript that are an earlier meeting's transcript again (see boc_dedupe.py); nothing is read from them
+CREATE TABLE IF NOT EXISTS repeated_pages (
+    source_file TEXT NOT NULL,
+    page_number INTEGER NOT NULL,
+    same_as     TEXT NOT NULL,
+    same_page   INTEGER NOT NULL,
+    similarity  REAL NOT NULL,
+    PRIMARY KEY (source_file, page_number)
+);
 """
 
 # Schema text given to the LLM when it writes SQL.
@@ -110,7 +152,9 @@ votes(source_file TEXT, page_number INT, meeting_date TEXT 'YYYY-MM-DD', measure
   -- vote_basis (strongest first): 'certified_grid' (X marked on the clerk-certified Record of Vote),
   --   'transcript' (the member's own spoken response in the court-reporter transcript), or
   --   'minutes_summary' (typed minutes 2008-2012: e.g. 'All ayes on a roll call vote. Commissioner Evans
-  --   "NAY"'; AYE is derived from 'All ayes' + the attendance roll call).
+  --   "NAY"'; AYE is derived from 'All ayes' + the attendance roll call), or 'legal_notice' (the roll call the Clerk's
+  --   published notice of an ordinance's final adoption prints; stored only where no minutes or signed form of that
+  --   vote is online, so say that it comes from the notice).
   -- action: 'introduction' (ordinance first reading), 'adoption' (ordinance final passage, or a resolution
   --   adopted), 'approval' (minutes, bills, etc.), 'tabled', or ''.
   -- measure_id formats: 'RES 275-26' (resolution number-yy; letters allowed: 'RES 91A-08'), 'ORD 3626'
@@ -130,13 +174,25 @@ votes(source_file TEXT, page_number INT, meeting_date TEXT 'YYYY-MM-DD', measure
   --   introduction or adoption), 'after_hearing' (a bare motion right after the ordinance's hearing closed),
   --   'only_one_left' (the one ordinance on the agenda not voted on otherwise, for the one unnamed hearing and
   --   vote), 'read_by_hand' (tied to its measure by reading the page: reference/roll_call_labels.csv says why),
-  --   'minutes_record' (number printed in typed minutes), 'procedural', or 'unidentified'.
+  --   'minutes_record' (number printed in typed minutes), 'printed_in_notice', 'procedural', or 'unidentified'.
   -- Each roll call is recorded once: a transcript roll call is not stored when a certified record exists
   --   for the same meeting_date + measure_id (a disagreement is logged as a source_conflict exception).
+  -- 'MOTION <date>': a motion the Board voted on that had no resolution number (measure_summary says what it was).
   -- A resolution number can be printed on two different measures (e.g. 'RES 264-12' on Oct 2 and Nov 8,
   --   2012): always group by (meeting_date, measure_id), never by measure_id alone.
+spoken_votes(source_file TEXT, page_number INT, meeting_date TEXT, measure_id TEXT, roll_call_seq INT, commissioner TEXT,
+      vote TEXT, action TEXT, vote_basis TEXT 'transcript'|'minutes_summary')
+  -- the same votes as the minutes record them, for measures whose signed form is on file (votes has the form's row).
+  --   Use it to cite the page of the minutes where a member answered. NEVER add it to votes in a count or tally.
+vote_words(meeting_date TEXT, measure_id TEXT, commissioner TEXT, vote TEXT 'NAY'|'ABSTAIN', kind TEXT, speaker TEXT,
+      words TEXT, reason INT, source_file TEXT, page_number INT)
+  -- WHY a member abstained or voted against, where the record says: verbatim words. kind: 'answer' (the member's
+  --   answer to the roll call), 'said before' (the member, earlier at the meeting), 'said to the member' (somebody else,
+  --   e.g. 'You have to abstain to that'), 'minutes' (the clerk's sentence in typed minutes), 'form' (typed on the
+  --   signed form). reason = 1 when the words give a reason. No row, or only 'I abstain.': the records online give no
+  --   reason; say so, and never supply one.
 vote_exceptions(source_file TEXT, page_number INT, meeting_date TEXT, measure_id TEXT,
-      commissioner TEXT, raw_text TEXT, reason TEXT, basis TEXT 'certified_grid'|'minutes')
+      commissioner TEXT, raw_text TEXT, reason TEXT, basis TEXT 'certified_grid'|'minutes'|'legal_notice')
   -- what could NOT be normalized into votes, and conflicts between sources. Never counted in votes.
   --   Use it to say a vote is uncertain or unrecorded instead of guessing.
   -- reason: 'unrecognized_response', 'no_response', 'speaker_mismatch' (reply labeled with a different
@@ -145,17 +201,25 @@ vote_exceptions(source_file TEXT, page_number INT, meeting_date TEXT, measure_id
   --   part of it; raw_text is the member's words, e.g. 'Aye, with the exception of Item Number 25-00890,
   --   which I abstain on.' -- for bill lists, item numbers are bill-list PO numbers),
   --   'partial_exception' (as partial_abstention, but the member excepted part of the measure without
-  --   saying how: 'With the exception of December 20th, aye.'),
+  --   saying how: 'With the exception of December 20th, aye.'), 'partial_nay' (AYE on the measure, but NO on the part
+  --   named: 'Yes, on all but Purchase Order 1300. I vote no on that.'; include these when asked who voted no),
   --   'vote_corrected' (the member answered, was queried or caught the slip, and answered differently; the
   --   corrected answer is in votes and raw_text quotes both answers), 'superseded_by_revote' (the Board took the
   --   roll call again; the first answers, quoted here, no longer stand and the revote is in votes),
-  --   'source_conflict' (transcript vs certified grid disagree; raw_text shows both), 'clerk_note' (what the
+  --   'source_conflict' (two records of the vote disagree: transcript, signed form or the Clerk's notice; raw_text
+  --   shows both), 'notice_only' (the transcript records no answer from this member; the Clerk's adoption notice
+  --   prints the one quoted), 'clerk_note' (what the
   --   clerk typed beside the member's mark on the signed form: 'ABSTAINED DUE TO CONFLICT', 'Via Phone',
   --   'Exited at 7:50 PM', 'Stepped Away'; quote it when asked why a member abstained or was absent),
   --   'superseded_by_revote' (an answer given before the vote was stopped and taken again), 'grid_unreadable',
-  --   'grid_blank' (certified form posted with no marks), 'grid_unassigned' (grid whose number could not be
+  --   'grid_blank' (certified form posted with no marks), 'grid_incomplete' (form filled in for one member only and
+  --   posted before the vote was certified: 'ABSTAIN' typed for the member it appoints, 2024-05-21; it shows how no
+  --   one voted, so say the vote is not online), 'grid_unassigned' (grid whose number could not be
   --   read), 'grid_number_unconfirmed', 'grid_column_ambiguous', 'grid_column_blank',
-  --   'grid_column_unidentified', 'grid_conflict' (two copies of a form disagree),
+  --   'grid_column_unidentified', 'grid_column_missing' (the form has no column for a member who sat that day),
+  --   'grid_of_older_form' (the vote table is left over from another year's resolution, its member names included, and
+  --   is not this one's vote), 'form_peculiar' (what is odd on the paper of a form read by eye: a name printed twice,
+  --   marks typed off their boxes), 'grid_conflict' (two copies of a form disagree),
   --   'duplicate_measure_number' (same number used at two meetings), 'number_conflict',
   --   'certification_date_conflict' (certification line names a date that is not a meeting),
   --   'summary_unattributed' (typed minutes give an outcome without saying who voted how),
@@ -190,6 +254,22 @@ document_copies(source_file TEXT, same_as TEXT, similarity REAL, rule TEXT 'iden
   -- a posted file that repeats another posted file (re-posted packet, an 'Adopt' file identical to the 'Intro'
   --   file). Its votes, agenda items and chunks are not counted again; an 'Adopt' copy that repeats the
   --   'Intro' text is not evidence of adoption.
+repeated_pages(source_file TEXT, page_number INT, same_as TEXT, same_page INT, similarity REAL)
+  -- pages of a posted transcript that are an EARLIER meeting's transcript again (the 2013-08-06 file, p.30-61, is the
+  --   2013-04-25 transcript). Nothing on such a page was said or voted at the later meeting: never quote it for that date.
+ordinance_notices(source_file TEXT, page_number INT, ord_no TEXT '3627', printed_no TEXT, step TEXT 'introduction'|'adoption',
+      meeting_date TEXT, hearing_date TEXT, posted_in TEXT, posted_on TEXT, title TEXT, words TEXT, votes TEXT, vote_page INT,
+      bound INT, note TEXT)
+  -- the Clerk's published legal notices of ordinances (2021 on, plus the copies bound in the 2011-2014 minutes,
+  --   bound = 1). words is the notice's own statement: quote it. votes is the roll call an adoption notice prints.
+  --   note says so when the notice misprints a number or a date.
+contract_notices(source_file TEXT, page_number INT, measure_id TEXT 'RES 363-26', printed_id TEXT, meeting_date TEXT,
+      kind TEXT 'contract'|'change order'|'extension'|'amendment'|'agreement'|'sale'|'resolution', process TEXT
+      'fair and open'|'non-fair and open'|'cooperative'|'emergency'|'', award_type TEXT, awarded_to TEXT, term TEXT, work TEXT,
+      amount_words TEXT, amount REAL, original_measure TEXT, order_no INT, posted_in TEXT, posted_on TEXT, note TEXT)
+  -- contracts, extensions, agreements and change orders as the Clerk advertised them (2021 on). amount is NULL when the
+  --   notice prints a rate, several figures or none. Not every contract of those years has a notice on file, so never
+  --   read a missing row as 'not awarded' or 'not advertised'.
 meetings(meeting_key TEXT, source TEXT, meeting_date TEXT, title TEXT, cancelled INT, location TEXT, doc_count INT)
   -- every Board meeting listed on the Township portal/archive (including special meetings).
 media_links(url TEXT, source TEXT, meeting_date TEXT, meeting_id TEXT, kind TEXT 'video'|..., title TEXT)
@@ -217,6 +297,8 @@ payments(source_file TEXT, page_number INT, line_no INT, meeting_date TEXT, po_n
   -- one row per payment line on a bill list the Board approved ('Move the bills.'): purchase order, vendor as
   --   printed, line total and the department columns. Group a vendor's spellings with vendor_key (letters and
   --   digits only, e.g. '777NUTLEYLLC'). raw_line is the line word for word. Bill lists start in 2016.
+  -- check_note 'pulled: ...' or 'corrected: ...' marks a line the Board took off the list or corrected at a meeting:
+  --   amount is then what stood after it (0 for a pulled item) and raw_line what the list prints.
   -- A total is only as good as its list: JOIN bill_lists USING (source_file) and say when status is not
   --   'reconciled' (2016-2018 scans whose OCR splits vendors from amounts).
 bill_lists(source_file TEXT, meeting_date TEXT, list_date TEXT, line_count INT, parsed_total REAL,
@@ -262,6 +344,28 @@ campaign_vendor_matches(match_basis TEXT, name_key TEXT, contributor_names TEXT,
   --   document the USER supplied (document_type 'outside_record'). Not a Township record and not checked against
   --   ELEC: say "according to the ELEC summary the user supplied" whenever you use it. Totals are ELEC's online
   --   summary figures; $0.00 often means a paper filing, not no money. There are no individual donors here.
+property_deals(deal, event_date, recorded, kind, seller, seller_signed_by, buyer, property, block_lot, price, measures,
+        source_kind, source, page_number, quote, note, checked)
+  -- who sold which property to whom, for how much. kind: township_buys | township_sells | township_releases (a street
+  -- given up, no price) | earlier_sale (how the Township's seller had bought it) | private_sale (between private parties;
+  -- the Board approved a plan, tax exemption or agreement for it) | lease (seller = landlord, buyer = tenant).
+  -- event_date is the deed's date, YYYY, YYYY-MM or YYYY-MM-DD. measures lists the Board's 'ORD n;RES n-yy', join to
+  -- votes.measure_id with instr(measures, measure_id). source_kind county_register and state_sales_file are OUTSIDE
+  -- records: cite them as 'source' in words, never as a source_file.
+deal_quotes(deal, said_on, speaker, about, source_file, page_number, quote, checked)
+  -- what members and resolutions said about a deal, verbatim.
+business_owners(business, deal, name, role, percent, as_of, source_kind, source, url, page_number, quote, note, checked)
+  -- who owns or runs a business, exactly as one public record states it, on that date. name '' = the record names nobody.
+  -- An officer, founder or manager is not necessarily an owner: repeat the role. source_kind company_statement and press
+  -- are web pages (url). The same name in two rows is not proof of the same person unless the note says so.
+licence_transfers(meeting_date, measure_id, licence_no, kind, seller, seller_trade_name, buyer, buyer_trade_name,
+        premises, effective, source_file, page_number, quote, note, checked)
+  -- liquor licences the Board let change hands; no price is stated and the people behind the companies aren't named.
+vendor_totals(vendor, kind, sells, payments, paid, first_payment, last_payment, measure_id, source_file, page_number,
+        quote, note, checked)
+  -- the firms the Township paid most on the bill lists (2016 on), all spellings of a name together. kind: seller |
+  -- property (the 777 Bloomfield purchase) | refund | lien (tax-lien buyers: not sales). Use it for "who does the
+  -- Township buy from" and "how much was X paid"; for one bill list or a firm not listed here use payments.
 """.strip()
 
 
@@ -281,6 +385,10 @@ def connect(path: Path | None = None) -> sqlite3.Connection:
     conn.executescript(PAYMENTS_SCHEMA)
     from boc_campaign import CAMPAIGN_SCHEMA   # outside record: ELEC summaries the user supplied
     conn.executescript(CAMPAIGN_SCHEMA)
+    from boc_notices import SCHEMA as NOTICES_SCHEMA   # the Clerk's legal notices of ordinances and contracts
+    conn.executescript(NOTICES_SCHEMA)
+    from boc_business import SCHEMA as BUSINESS_SCHEMA   # who sells to whom, and who owns the businesses
+    conn.executescript(BUSINESS_SCHEMA)
     _migrate(conn)
     return conn
 

@@ -10,6 +10,7 @@ Every row keeps ``source_file``, ``page_number`` and the verbatim ``raw_line`` i
 """
 from __future__ import annotations
 
+import csv
 import datetime as dt
 import difflib
 import logging
@@ -291,7 +292,47 @@ def store_bill_list(conn: sqlite3.Connection, source_file: str, meeting_date: dt
         + ", ".join(DEPARTMENT_FIELDS) + ", check_note, raw_line) VALUES (" + ",".join("?" * (10 + len(DEPARTMENT_FIELDS))) + ")",
         [(source_file, p.page_number, p.line_no, md, p.po_number, p.vendor, vendor_key(p.vendor), p.amount,
           *[p.by_department.get(f) for f in DEPARTMENT_FIELDS], p.check_note, p.raw_line) for p in bl.lines])
+    apply_corrections(conn, bill_list=source_file)
     return len(bl.lines)
+
+
+CORRECTIONS = Path(__file__).resolve().parent / "reference" / "bill_list_corrections.csv"
+
+
+class ListCorrection(BaseModel):
+    """A line of a bill list that the Board took off or corrected at a meeting, with the words that say so."""
+    bill_list: str
+    po_number: str
+    printed: float
+    approved: float              # 0 for an item taken off the list
+    minutes_file: str
+    page_number: int
+    words: str
+    note: str = ""
+
+
+def corrections(path: Path = CORRECTIONS) -> list[ListCorrection]:
+    with path.open(encoding="utf-8", newline="") as f:
+        return [ListCorrection(**row) for row in csv.DictReader(f)]
+
+
+def apply_corrections(conn: sqlite3.Connection, path: Path = CORRECTIONS, bill_list: str | None = None) -> dict[str, int]:
+    """Set each corrected line's amount (of one list, or of all) to what stood after the meeting, and say so in
+    ``check_note``. ``raw_line`` keeps what the list prints, and ``bill_lists`` keeps the list's own totals."""
+    stats = {"corrected": 0, "line_not_found": 0}
+    for c in corrections(path):
+        if bill_list not in (None, c.bill_list):
+            continue
+        kind = "pulled" if c.approved == 0 else "corrected"
+        note = f"{kind}: {c.note or 'at the meeting'} ({c.minutes_file} p.{c.page_number}); the list prints {c.printed:,.2f}"
+        by = ", ".join(f"{f} = CASE WHEN {f} IS NULL THEN NULL ELSE ? END" for f in DEPARTMENT_FIELDS)
+        n = conn.execute(f"UPDATE payments SET amount = ?, check_note = ?, {by} WHERE source_file = ? AND po_number = ? "
+                         "AND ABS(amount - ?) < 0.005",
+                         (c.approved, note, *[c.approved] * len(DEPARTMENT_FIELDS), c.bill_list, c.po_number, c.printed)).rowcount
+        n = n or conn.execute("SELECT COUNT(*) FROM payments WHERE source_file = ? AND po_number = ? AND check_note = ?",
+                              (c.bill_list, c.po_number, note)).fetchone()[0]
+        stats["corrected" if n else "line_not_found"] += 1
+    return stats
 
 
 def rebuild(conn: sqlite3.Connection, pdf_dir: Path, only: Sequence[str] = ()) -> dict[str, int]:
@@ -318,11 +359,16 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Rebuild the payments ledger from ingested bill lists")
     ap.add_argument("--rebuild", action="store_true")
     ap.add_argument("--file", type=Path, help="parse one bill list and print it")
+    ap.add_argument("--corrections", action="store_true", help="apply reference/bill_list_corrections.csv to the stored lines")
     ap.add_argument("--reread", nargs="+", metavar="SOURCE_FILE", help="re-read only these stored bill lists")
     args = ap.parse_args()
     if args.file:
         bl = parse_bill_list(args.file)
         print(json.dumps({"date": str(bl.list_date), "lines": len(bl.lines), "parsed": bl.parsed_total,
                           "stated": bl.stated_total, "status": bl.status}, indent=1))
+    elif args.corrections:
+        db = connect()
+        print(apply_corrections(db))
+        db.commit()
     elif args.rebuild or args.reread:
         print(rebuild(connect(), Path(get_settings().pdf_dir), args.reread or ()))

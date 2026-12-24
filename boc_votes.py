@@ -22,8 +22,10 @@ import csv
 import datetime as dt
 import difflib
 import logging
+import os
 import re
 import sqlite3
+from collections import Counter
 from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import dataclass, field
 from dataclasses import replace as dc_replace
@@ -72,11 +74,18 @@ def surname(text: str) -> str:
     return toks[-1] if toks else ""
 
 
+def _former_member(name: str, roster: set[str]) -> str:
+    """The commissioner of another Board than this one whom a column header names, or ''."""
+    got = difflib.get_close_matches(name.lstrip("?"), sorted(set(ALL_KEYS) - set(roster)), n=1, cutoff=0.8)
+    return got[0] if got else ""
+
+
 def resolve_grid_columns(cols: list[str], roster: set[str], exact: bool) -> list[str]:
     """Member for each column header read from a Record of Vote table. An OCR'd name close to a possible
     member is that member; when exactly one header is unreadable and exactly one member of the sitting
-    Board (``exact``) is otherwise unaccounted for, that column is theirs. A header still unknown, or two
-    columns read as the same member, become '?<text>': reported, never stored as a member's vote."""
+    Board (``exact``) is otherwise unaccounted for, that column is theirs -- unless it can be read as somebody who
+    sat on another Board. A header still unknown, or two columns read as the same member, become '?<text>':
+    reported, never stored as a member's vote."""
     if not roster:
         return cols
     out = []
@@ -97,7 +106,7 @@ def resolve_grid_columns(cols: list[str], roster: set[str], exact: bool) -> list
     out = [("?" + c if c in dup else c) for c in out]
     unknown = [i for i, c in enumerate(out) if c and c not in roster]
     missing = roster - {c for c in out if c in roster}
-    if exact and len(unknown) == 1 and len(missing) == 1:
+    if exact and len(unknown) == 1 and len(missing) == 1 and not _former_member(out[unknown[0]], roster):
         out[unknown[0]] = next(iter(missing))
     return [c if not c or c in roster or c.startswith("?") else "?" + c for c in out]
 
@@ -152,9 +161,10 @@ _ORD_ITEM = re.compile(r"^(?:BOND?\s+)?ORDINANCE\s+NO\.?\s*(\d{3,5}[A-Z]?)\b\s*"
                        r"|(?:COMMIS+IONERS?|MAYOR|DEPUTY\s+MAYOR|BOARD\s+OF)\b)(?:[/:]|[I|l](?=\s))?\s*(.*)$", re.I)
 # the first words of an ordinance's title; lines before them are the sponsor's, run on from the item line:
 # 'ORDINANCE NO. 3536 / MAYOR JOSEPH P. SCARPELLI AND COMMISSIONER' + 'THOMAS J. EVANS ON BEHALF OF THE BOARD OF
-# COMMISSIONERS' + 'AN ORDINANCE OF THE BOARD ...' (2023-12-19)
-_ORD_TITLE_START = re.compile(r"^[\"“']?\s*(?:AN?\s+(?:BOND\s+|CAPITAL\s+)?ORDINANCE|(?:BOND\s+|CAPITAL\s+)?ORDINANCE\b|A\s+BOND\b)",
-                              re.I)
+# COMMISSIONERS' + 'AN ORDINANCE OF THE BOARD ...' (2023-12-19). Two titles are a sentence about the Board: 'THE BOARD
+# OF COMMISSIONERS BELIEVES IT IS IN ...' (3368), 'The Board of Commissioners for the Township of Nutley adopted' (3467)
+_ORD_TITLE_START = re.compile(r"^[\"“']?\s*(?:AN?\s+(?:BOND\s+|CAPITAL\s+)?ORDINANCE|(?:BOND\s+|CAPITAL\s+)?ORDINANCE\b|A\s+BOND\b"
+                              r"|THE\s+BOARD\s+OF\s+COMMISSIONERS\s+(?:BELIEVES|FOR\s+THE\s+TOWNSHIP)\b)", re.I)
 _SPONSOR_RUN_ON = re.compile(r"\b(?:COMMIS+IONERS?|MAYOR|ON\s+BEHALF|BOARD)\b", re.I)
 # the sponsor first, as the agendas printed it until 2019: 'Commissioner Evans/Bond Ordinance No. 3171', 'Mayor
 # Petracco AND Commissioner Evans/Ordinance No. 3232', 'COMMISSIONER THOMAS J. EVANS/ ORDINANCE NO. 3416', 'BOARD OF
@@ -185,6 +195,12 @@ _RES_LINE_SPONSOR_FIRST = re.compile(
 # (2021-08-17 p.2), 'Final Adoption of the 2022 Municipal Budget as amended, Resolution No. 141-22' (2022-05-03 p.2)
 _RES_LABEL_AT_END = re.compile(r"(?i)^(?P<desc>(?!No\.)[A-Z][^/]{8,}?\bbudget\b[^/]*?)[,;]?\s+Resolution\s+(?:No\.?|#|Number)\s*"
                                r"(?P<n>\d{1,3}[A-Z]?)\s*-\s*(?P<y>\d{2})\s*\.?$")
+# the 2016-2019 agendas' budget introductions, printed between the ordinances with the number last: '2016 BUDGET
+# INTRODUCTION/RESOLUTION NO. 100-16' (2016-04-19 p.2), '2018 BUDGET INTRODUCTION/COMMISSIONER THOMAS J. EVANS
+# /RESOLUTION NO. 75-18' (2018-03-20), '... / COMMISSIONER THOMAS J. EVAIIS / RESOLUTION NO. 100.19' (2019-04-02)
+_BUDGET_INTRO_LABEL = re.compile(
+    r"(?i)^(?P<desc>(?:19|20)\d\d\s+(?:MUNICIPAL\s+)?BUDGET\s+INTRODUCTION)\s*/\s*(?:(?P<who>(?:COMMISSIONER|MAYOR|DEPUTY\s+"
+    r"MAYOR)\b[^/]{1,60}?)\s*/\s*)?RESOLUTION\s*(?:NO\.?|#|NUMBER)\s*(?P<n>\d{1,3}[A-Z]?)\s*[-.]\s*(?P<y>\d{2})\s*$")
 _MEMBER_NAMED = re.compile(r"(?i)\b(?:COMMISSIONER|MAYOR)\s+((?:[A-Z][A-Za-z.']*\s+){0,3}[A-Z][A-Za-z']+(?:,\s*I{1,3})?)")
 _INTRODUCED_BY = re.compile(r"(?i)\bIntroduc\w*\s+by\s+(.+)$")
 # a line that only names sponsors: 'COMMISSIONER THOMAS J. EVANS' (2025-04-01), 'Mayor Mauro G. Tucci & Commissioner
@@ -214,7 +230,7 @@ def _labelled_resolutions(lines: list[tuple[int, str]]) -> tuple[dict[int, Agend
     Nutley High School Varsity Softball Team"'). The sponsor is the one the line names, or a sponsor heading printed
     directly over the run of such lines -- never the roll call's last name."""
     def kind(ln: str) -> str:
-        if _RES_LINE_ANY.match(ln) or _RES_LINE_SPONSOR_FIRST.match(ln) or _RES_LABEL_AT_END.match(ln):
+        if any(rx.match(ln) for rx in (_RES_LINE_ANY, _RES_LINE_SPONSOR_FIRST, _RES_LABEL_AT_END, _BUDGET_INTRO_LABEL)):
             return "label"
         if (_RES_ITEM.match(ln) or _ORD_ITEM.match(ln) or _ORD_ITEM_SPONSOR_FIRST.match(ln) or _SECTION.match(ln)
                 or _ORD_SECTION_BARE.match(ln) or _RES_SECTION_BARE.match(ln) or _ROLL_LINE.match(ln)
@@ -250,7 +266,7 @@ def _labelled_resolutions(lines: list[tuple[int, str]]) -> tuple[dict[int, Agend
             continue
         m = _RES_LINE_ANY.match(ln)
         sf = None if m else _RES_LINE_SPONSOR_FIRST.match(ln)
-        end = None if m or sf else _RES_LABEL_AT_END.match(ln)
+        end = None if m or sf else _RES_LABEL_AT_END.match(ln) or _BUDGET_INTRO_LABEL.match(ln)
         if m:
             mid, rest = res_id(m.group(1), m.group(2)), m.group(3).strip(" /:")
         elif sf:
@@ -264,7 +280,8 @@ def _labelled_resolutions(lines: list[tuple[int, str]]) -> tuple[dict[int, Agend
             if rest or not before.rstrip().endswith(",") or not re.search(r"(?i)\bbudget\b", before):
                 continue
             rest = before.rstrip(" ,")
-        sponsor = _sponsor_names(sf.group("who")) if sf else run_sponsor
+        by_name = (sf or end).groupdict().get("who") if sf or end else None
+        sponsor = _sponsor_names(by_name) if by_name else run_sponsor
         by = _INTRODUCED_BY.search(rest)
         if by:
             sponsor = _sponsor_names(by.group(1))
@@ -316,7 +333,19 @@ def _sponsor_names(text: str) -> str:
     text = re.split(r"(?i)\bON\s+BEHALF\b", text)[0]      # 'MAYOR MAURO G. TUCCI ON BEHALF OF THE BOARD OF'
     text = re.sub(r"\([^)]*\)?", " ", text)                    # '(TABLED)', '(J. Cocchiola Introduced on January 17, 2012)'
     names = (surname(x) for x in re.split(r"\bAND\b|ALONG WITH|&", text, flags=re.I))
-    return ", ".join(n for n in names if n and n not in {"COMMISSIONERS", "COMMISSIONER", "MAYOR", "BOARD"})
+    return ", ".join(_sponsor(n) for n in names if n and n not in {"COMMISSIONERS", "COMMISSIONER", "MAYOR", "BOARD"})
+
+
+# a sponsor whose surname the agenda left out or put on the next line: 'COMMISSIONER THOMAS J.' (2025-07-01)
+_GIVEN_NAMES = {"THOMAS": "EVANS", "MAURO": "TUCCI", "ALPHONSE": "PETRACCO", "STEVEN": "ROGERS", "JOANNE": "COCCHIOLA",
+                "JOSEPH": "SCARPELLI"}
+
+
+def _sponsor(name: str) -> str:
+    """A sponsor's surname as the members spell it: 'Petraco' (2020-02-04), 'Petrraco' (2012-01-17) and 'Evaiis'
+    (2019-04-02) as printed on the agendas."""
+    member = snap_member(name, cutoff=0.7)
+    return member if member in ALL_KEYS else _GIVEN_NAMES.get(name, name)
 
 
 def res_id(num: str, yy: str) -> str:
@@ -327,7 +356,7 @@ def res_id(num: str, yy: str) -> str:
 
 _BULLETS = re.compile("^[\\s\ue000-\uf8ff\u2756\u2022\u25aa\u27a2\u00b7]+")
 _SLASHED_NUMBER = re.compile(r"(?i)^((?:Resolution\s+)?No\.?\s*\d{1,3})/(\d{2})(?=\s*/)")
-_SMUDGED_ITEM = re.compile(r"^\W{0,2}N?[oO0]\W{1,4}(\d[\dIl.,~\s]{0,7}[A-Z]?)\s*-\s*([\dIl][~.\s]{0,2}\d)\s*(?=/)")
+_SMUDGED_ITEM = re.compile(r"^\W{0,2}N?[oO0]\W{1,4}(\d[\dIl.,~\s]{0,7}[A-Z]?)\s*-\s*([\dIlL][~.\s]{0,2}\d)\s*(?=/)")
 # an item that starts in the middle of a line, after the note or heading before it: '(TABLED) No. 83-26 / Authorize and
 # approve 2025 appropriation reserves' (2026-04-07 p.3), 'Public Hearing: No. 100-16 / Budget Adoption' (2016-05-17
 # p.2). ('Amend Resolution No. 99-15 to ...' and 'Raffle License No. 3-10/Nutley Music Boosters' name another number.)
@@ -362,6 +391,13 @@ def _clean_sponsor_heading(ln: str) -> str:
     return f"{title} {m.group(3).title()}: ({''.join(re.findall(r'[0-9]', ln))})" if m else ln
 
 
+def _broken_resolutions_heading(ln: str) -> bool:
+    """'ESO UTIONS: \u00b7 \u00b7 \u00b7' (2015-11-23_minutes_Minutes_4ac7be.pdf p.97)."""
+    letters = re.sub(r"[^A-Za-z]", "", ln)
+    return (":" in ln and len(ln) < 40 and letters.isupper() and 9 <= len(letters) <= 11 and letters != "RESOLUTIONS"
+            and difflib.SequenceMatcher(None, letters, "RESOLUTIONS").ratio() >= 0.85)
+
+
 def parse_agenda(pages: list[PageText]) -> list[AgendaItem]:
     lines: list[tuple[int, str]] = []
     for p in pages:
@@ -383,8 +419,13 @@ def parse_agenda(pages: list[PageText]) -> list[AgendaItem]:
     # Permit Renewal ...' (2018-02-20 p.3), 'Resolution 185-21/ Rescind Resolution No. 173-21' (2021-08-03 p.2)
     years = [m.group(2) for _, ln in lines if (m := _RES_ITEM.match(ln))]
     year = max(set(years), key=years.count) if years else ""
-    lines = [(pg, f"No. {m.group(1)}-{year} / {ln[m.end():]}") if (m := _BARE_ITEM.match(ln)) and m.group(2) == year
-             else (pg, ln) for pg, ln in lines]
+    said = ""                    # the last line with words on it
+    for k, (pg, ln) in enumerate(lines):
+        # (not '... Opened on August 12,' + '20-15/Authorize Rebid for Said Project', the year 2015 split by the scan,
+        # 2015-08-18_minutes_Minutes_8459d9.pdf p.22)
+        if (m := _BARE_ITEM.match(ln)) and m.group(2) == year and not said.endswith(","):
+            lines[k] = (pg, f"No. {m.group(1)}-{year} / {ln[m.end():]}")
+        said = ln if re.search(r"\w", ln) else said
 
     items: list[AgendaItem] = []
     section = ""
@@ -416,6 +457,10 @@ def parse_agenda(pages: list[PageText]) -> list[AgendaItem]:
         if re.match(r"(?i)MEETING\s+OPEN(?:ED)?\s+TO\s+THE\s+PUBLIC\b", ln):      # '... (5 MINUTES):'
             flush()
             section = ""
+            continue
+        if _broken_resolutions_heading(ln):
+            flush()
+            section = "resolution"
             continue
         if (_SECTION.match(ln) or _ORD_SECTION_BARE.match(ln) or _RES_SECTION_BARE.match(ln)) and not _ORD_ITEM.match(ln):
             flush()
@@ -484,6 +529,8 @@ def parse_agenda(pages: list[PageText]) -> list[AgendaItem]:
 # ---------------------------------------------------------------------------
 
 GRID_TRIGGER = re.compile(r"Record of|Absent\s*/\s*Excused|Not Voting", re.I)
+# The words of the vote table itself: 'Absent/Excused' alone is also said at roll calls and printed in the adoption notices
+_GRID_ON_PAGE = re.compile(r"Record\s*of\s*Vote|\bNot\s+Voting\b", re.I)
 INK_THRESHOLD = 0.0025
 
 
@@ -560,20 +607,26 @@ def _longest_span(mask: np.ndarray) -> tuple[int, int] | None:
     return int(starts[i]), int(ends[i]) - 1
 
 
-_MEMBER_HEADER = re.compile(r"commiss|mayor", re.I)
+_MEMBER_HEADER = re.compile(r"commiss|\bmay[eo]r\b", re.I)
 
 
-def _headed_by_member(text: str) -> bool:
+def _headed_by_member(text: str, roster: frozenset[str] | set[str] = frozenset()) -> bool:
     """Whether a column's heading is a member's: 'Commissioner' or 'Mayor' as printed, or as the scans' heavy or thin
-    type is misread ('Conunissioner Evans', 'Cormnissioner Tucci', 'Comiussio ner Evans': 2010-2012 forms)."""
+    type is misread ('Conunissioner Evans', 'Cormnissioner Tucci', 'Comiussio ner Evans': 2010-2012 forms); or it
+    holds the surname of someone on the Board, whatever became of the title ('Ivkayor John V. Kelly, IIT (Via Zoom)',
+    2026-05-19: the Mayor's column had been left out of eight forms)."""
     if _MEMBER_HEADER.search(text):
         return True
     words = re.findall(r"[A-Za-z]+", text.lower())
-    return any(len(w) >= 8 and difflib.SequenceMatcher(None, w, "commissioner").ratio() >= 0.7
-               for w in words + [a + b for a, b in zip(words, words[1:])])
+    if any(len(w) >= 8 and difflib.SequenceMatcher(None, w, "commissioner").ratio() >= 0.7
+           for w in words + [a + b for a, b in zip(words, words[1:])]):
+        return True
+    names = [n.lower() for n in roster]
+    return any(len(w) >= 4 and difflib.get_close_matches(w, names, n=1, cutoff=0.8) for w in words)
 
 
-def _outer_borders(image, dark: np.ndarray, hl: list[int], vl: list[int]) -> list[int]:
+def _outer_borders(image, dark: np.ndarray, hl: list[int], vl: list[int],
+                   roster: frozenset[str] | set[str] = frozenset()) -> list[int]:
     """Add a table's outer border where it was printed too faintly to be found as a ruled line.
 
     On the 2012-2014 forms the left border is broken (later ones by a hole punch), so the first column found was a
@@ -594,13 +647,32 @@ def _outer_borders(image, dark: np.ndarray, hl: list[int], vl: list[int]) -> lis
 
     def headed_by_member(x0: int, x1: int) -> bool:
         cell = image.crop((x0 + 6, hl[0] + 6, max(x0 + 7, x1 - 6), max(hl[0] + 7, hl[1] - 6)))
-        return _headed_by_member(pytesseract.image_to_string(cell, config="--psm 6"))
+        return _headed_by_member(pytesseract.image_to_string(cell, config="--psm 6"), roster)
 
     out = list(vl)
     if out[0] - left > 40 and headed_by_member(out[0], out[1]):
         out.insert(0, left)
     if right - out[-1] > 40 and headed_by_member(out[-1], right):
         out.append(right)
+    return out
+
+
+def _lost_lines(band: np.ndarray, vl: list[int]) -> list[int]:
+    """The columns' ruled lines with one that the scan broke put back. A hole punch or the clerk's signature through
+    the line right of the row labels had left that line out, so 'Commissioner Rogers' and his mark were read as part
+    of the labels (2013-02-05 p.81, 2013-06-04 p.77, 2014-08-05 p.211, 2014-11-25 p.75). The members' columns are
+    of one width: a gap of nearly two of them holds a line, which stands where its longest traces are."""
+    if len(vl) < 5:
+        return vl
+    wide = float(np.median(np.diff(vl)[1:]))
+    out = [vl[0]]
+    for a, b in zip(vl, vl[1:]):
+        if 1.7 * wide < b - a < 2.6 * wide:
+            near = int(b - wide)
+            lo, hi = max(a + 10, near - int(0.2 * wide)), min(b - 10, near + int(0.2 * wide))
+            runs = _longest_run(band.T[lo:hi])
+            out.append(lo + int(np.argmax(runs)) if runs.max() > 0.25 * band.shape[0] else near)
+        out.append(b)
     return out
 
 
@@ -618,6 +690,7 @@ def _label_value(text: str) -> VoteValue | None:
 
 
 _VOTE_ROWS = (VoteValue.AYE, VoteValue.NAY, VoteValue.ABSTAIN, VoteValue.ABSENT)      # as the forms print them
+_ROW_LABELS = dict(zip(_VOTE_ROWS, ("Yes", "No", "Not Voting", "Absent/Excused")))
 
 
 def _ruled_rows(dark: np.ndarray) -> list[list[int]]:
@@ -638,26 +711,34 @@ def _ruled_rows(dark: np.ndarray) -> list[list[int]]:
     return [q for q in seqs if len(q) >= 5]
 
 
-def _vote_rows(seqs: list[list[int]], height: int) -> Iterator[tuple[list[int], bool]]:
-    """The lines a vote table may stand on, most likely first, and whether they must prove it by their row labels.
+def _vote_rows(seqs: list[list[int]], height: int) -> Iterator[tuple[list[int], bool, bool]]:
+    """The lines a vote table may stand on, most likely first; whether they must prove it by their row labels, and
+    whether the last of those must read Absent/Excused.
 
-    Each run of lines as found, the lowest first. Then any six lines in a row: a table just above (a raffle list, a
-    budget transfer, the licences on 2026-06-16 p.13) or a rule of the page heading runs on into the vote table's
-    lines. Then five lines with the outer one put back that the scan lost: the bottom rule cut off at the foot of
-    the page (2010-09-07 p.42) or a faint top rule (2021-04-20 p.1)."""
+    Each run of lines as found, the lowest first. A run of just five may be a table whose bottom rule the scan lost:
+    the row below it is part of the table when it is labelled Absent/Excused. (67 forms of 2010-2013 had been read
+    without that row, and the members marked absent in it reported as columns left blank.) Then any six lines in a
+    row: a table just above (a raffle list, a budget transfer, the licences on 2026-06-16 p.13) or a rule of the page
+    heading runs on into the vote table's lines. Then five lines with the outer one put back that the scan lost: the
+    bottom rule cut off at the foot of the page (2010-09-07 p.42) or a faint top rule (2021-04-20 p.1)."""
+    def with_bottom(five: list[int]) -> list[int] | None:
+        row = int(np.median(np.diff(five[1:])))
+        return five + [min(height - 1, five[-1] + row)] if five[-1] + row // 2 < height else None
+
     for hl in reversed(seqs):
-        yield hl, False
+        if len(hl) == 5 and (six := with_bottom(hl)):
+            yield six, True, True
+        yield hl, False, False
     for hl in reversed(seqs):
         if len(hl) > 6:
             for k in range(len(hl) - 6, -1, -1):
-                yield hl[k:k + 6], True
+                yield hl[k:k + 6], True, False
     for hl in reversed(seqs):
         for five in ([hl] if len(hl) == 5 else [hl[-5:], hl[:5]]):
-            row = int(np.median(np.diff(five[1:])))
-            if five[-1] + row // 2 < height:
-                yield five + [min(height - 1, five[-1] + row)], True
+            if six := with_bottom(five):
+                yield six, True, False
             row = int(np.median(np.diff(five)))
-            yield [max(0, five[0] - int(1.6 * row))] + five, True
+            yield [max(0, five[0] - int(1.6 * row))] + five, True, False
 
 
 # What the clerk types beside a member's mark: 'Via Phone', 'Exited at 7:50 PM', 'ABSTAINED DUE TO CONFLICT', 'RECUSED',
@@ -706,10 +787,29 @@ def _noted_vote(value: VoteValue, note: str) -> VoteValue:
     return value
 
 
+def _off_centre_mark(dark: np.ndarray, x0: int, x1: int, rows: list[tuple[int, int]]) -> int | None:
+    """The one row of a member's column with an X typed off the middle of its cell, where the usual look at the middle
+    finds nothing (Mayor Cocchiola's stands against the left border, 2010-11-23 p.217 and 218)."""
+    found = []
+    for i, (y0, y1) in enumerate(rows):
+        cell = dark[y0 + 7: y1 - 6, x0 + 7: x1 - 7]
+        if not cell.size:
+            continue
+        ink = _runs(np.where(cell.any(axis=0))[0], gap=3)
+        for c in ink:                                               # the centres of the runs of inked columns
+            part = cell[:, max(0, c - 14): c + 15]
+            high = np.where(part.any(axis=1))[0]
+            if part.sum() >= 60 and len(high) and high[-1] - high[0] >= 10:
+                found.append(i)
+                break
+    return found[0] if len(found) == 1 else None
+
+
 def _read_table(image, dark: np.ndarray, hl: list[int], proved: bool, roster: set[str], page_number: int,
-                exact_roster: bool) -> GridRead | None:
+                exact_roster: bool, last_row: bool = False) -> GridRead | None:
     """The vote table standing on the ruled lines ``hl``, or None when they are not a vote table's. ``proved``: at
-    least two row labels must read as the form's own, in its order, and none as anything else."""
+    least two row labels must read as the form's own, in its order, and none as anything else; ``last_row``: the last
+    of them must read Absent/Excused."""
     import pytesseract
 
     H, W = dark.shape
@@ -718,7 +818,7 @@ def _read_table(image, dark: np.ndarray, hl: list[int], proved: bool, roster: se
     vl = _runs(np.where(_longest_run(band.T) > 0.8 * (bot - top))[0], gap=max(3, W // 400))
     if proved and not 5 <= len(vl) <= 9:
         return None
-    vl = _outer_borders(image, dark, hl, vl)
+    vl = _lost_lines(band, _outer_borders(image, dark, hl, vl, roster))
     if len(vl) < 3:
         return None
 
@@ -734,6 +834,8 @@ def _read_table(image, dark: np.ndarray, hl: list[int], proved: bool, roster: se
     if proved:
         if len(known) < 2 or len(row_values) != 4 or any(v and v != w for v, w in zip(row_values, _VOTE_ROWS)):
             return None
+        if last_row and row_values[-1] is None:
+            return None
         row_values = list(_VOTE_ROWS)
     elif len(known) < 2:
         if len(hl) - 2 != 4:
@@ -745,7 +847,7 @@ def _read_table(image, dark: np.ndarray, hl: list[int], proved: bool, roster: se
     cols: list[str] = []
     for c in range(1, len(vl) - 1):
         txt = pytesseract.image_to_string(crop(vl[c], hl[0], vl[c + 1], hl[1]), config="--psm 6")
-        cols.append((surname(txt.replace("\n", " ")) or "?") if _headed_by_member(txt) else "")
+        cols.append((surname(txt.replace("\n", " ")) or "?") if _headed_by_member(txt, roster) else "")
     if sum(1 for c in cols if c) < 3:
         return None
     cols = resolve_grid_columns(cols, roster, exact_roster)
@@ -769,6 +871,12 @@ def _read_table(image, dark: np.ndarray, hl: list[int], proved: bool, roster: se
                     value = _noted_vote(value, note)
                 vals.append(value)
         marks[name] = vals
+    if sum(1 for v in marks.values() if len(v) == 1) >= 3:
+        for ci, name in enumerate(cols, start=1):
+            if name and not marks[name]:
+                row = _off_centre_mark(dark, vl[ci], vl[ci + 1], list(zip(hl[1:], hl[2:])))
+                if row is not None and row_values[row]:
+                    marks[name] = [row_values[row]]
     return GridRead(page_number, [c for c in cols if c], marks, not any(marks.values()), notes)
 
 
@@ -801,8 +909,8 @@ def read_vote_grid(image, roster: set[str] | None = None, page_number: int = 0,
     for turned in (False, True):
         gray = np.asarray(image.convert("L"))
         dark = gray < _ink_threshold(gray)
-        for hl, proved in _vote_rows(_ruled_rows(dark), dark.shape[0]):
-            grid = _read_table(image, dark, hl, proved, roster or set(), page_number, exact_roster)
+        for hl, proved, last_row in _vote_rows(_ruled_rows(dark), dark.shape[0]):
+            grid = _read_table(image, dark, hl, proved, roster or set(), page_number, exact_roster, last_row)
             if grid is not None:
                 return grid
         if turned or (image := _levelled(image, dark)) is None:
@@ -903,11 +1011,24 @@ def ordinance_adopted_date(text: str) -> dt.date | None:
     return parse_certification_date(head, _ORD_ADOPTED)
 
 
+_CERT_LEAD = re.compile(r"(?i)hereby\s+certif|\bforegoing\b|\btru\w{0,2}\W{0,3}co\W?p?\W?y\b")
+
+
 def parse_certification_date(text: str, pattern: re.Pattern[str] | None = None) -> dt.date | None:
-    """'... at a regular meeting held October 6. 2026' -> date(2026, 10, 6)."""
+    """'I, ... do hereby certify that the foregoing is a true copy of a resolution adopted ... at a regular meeting
+    held October 6. 2026' -> date(2026, 10, 6). A meeting the resolution itself cites is never the certification's:
+    RES 23-13 (Jan 15, 2013), whose own date is unreadable, renews a contract awarded 'at a meeting held May 4,
+    2010', and had been read as voted by the Board of 2010."""
     rx = pattern or _CERT_DATE
     # a filled-in blank the scan reads with its rule: 'meeting held __ M_ar_c_h_1_3 ,~2_0_1_7 __' (RES 69-17, 2017)
-    m = rx.search(text) or rx.search(re.sub(r"[_~]+", "", text))
+    m = None
+    for t in (text, re.sub(r"[_~]+", "", text)):
+        found = list(rx.finditer(t))
+        if pattern is None and _CERT_LEAD.search(t):
+            found = [f for f in found if _CERT_LEAD.search(t[max(0, f.start() - 260): f.start()])][-1:]
+        if found:
+            m = found[0]
+            break
     if not m:
         return None
     month = difflib.get_close_matches(m.group(1).lower(), list(_MONTHS), n=1, cutoff=0.7)
@@ -1221,6 +1342,7 @@ def parse_certified_document(
     from pdf2image import convert_from_path
 
     res = CertifiedResult()
+    by_eye = forms_read_by_eye().get(pdf_path.name, {})
     pm, res.titles = page_measure or page_measures(pages, doc_type, year, attachments=attachments, known=known,
                                                    packet_date=meeting_date)
     form_line: dict[int, str] = {}          # page -> the "Seconded by" line of the form it belongs to
@@ -1231,6 +1353,9 @@ def parse_certified_document(
         if line:
             form_line[p.page_number] = re.sub(r"\s+", " ", line).strip(" :_-")[-70:]
     for p in pages:
+        if p.page_number in by_eye:
+            _store_form_read_by_eye(res, p.page_number, by_eye[p.page_number], meeting_date)
+            continue
         if render is not None and p.page_number not in render:
             continue
         current = pm.get(p.page_number)
@@ -1238,6 +1363,11 @@ def parse_certified_document(
             parse_certification_date(p.text), bool(_CERT_CONTINUED.search(p.text)))
         if cert and meeting_date and abs((cert - meeting_date).days) > 5 * 366:
             cert = None                     # misread: 'October 18, 1011' (2012-04-03 p.162)
+        certified = cert
+        if cert and meeting_date and current and (yy := re.search(r"-(\d\d)$", current)) and (
+                cert.year % 100 != int(yy[1]) == meeting_date.year % 100):
+            cert = None                     # a year mistyped, or an older form's page: this form's number is of the packet's year
+        other_year = certified if certified != cert else None
         if roster is None:                  # the Board that certified this page (its own date, else the packet's)
             page_roster, exact = grid_roster(cert or meeting_date)
         else:
@@ -1246,7 +1376,7 @@ def parse_certified_document(
                                  last_page=p.page_number, grayscale=True)
         grid = read_vote_grid(imgs[0], page_roster, p.page_number, exact) if imgs else None
         if grid is None:
-            if GRID_TRIGGER.search(p.text):
+            if _GRID_ON_PAGE.search(p.text):
                 res.exceptions.append(Exception_(p.page_number, current, None,
                                                  "Record of Vote table not readable", "grid_unreadable"))
             continue
@@ -1256,16 +1386,38 @@ def parse_certified_document(
                                              "Vote grid found but measure number not identified" + seen,
                                              "grid_unassigned"))
             continue
+        if exact and (gone := sorted({k for n in grid.marks if n.startswith("?") and (k := _former_member(n, page_roster))})):
+            # RES 130-21 (2021-06-01 p.14) ends with the last page of a resolution of 2019, vote table and all
+            dated = f", certified {certified:%B} {certified.day}, {certified.year}" if certified else ""
+            res.exceptions.append(Exception_(
+                p.page_number, current, None, f"The vote table is an older form's{dated}: it has a column for "
+                f"{', '.join(gone)}, who did not sit on this Board. It does not record this vote.", "grid_of_older_form"))
+            continue
         if cert:
             res.cert_dates[current] = cert
             if continued:
                 res.continued.add(current)
+        elif other_year and meeting_date:
+            res.exceptions.append(Exception_(
+                p.page_number, current, None, f"Certification line says {other_year:%B} {other_year.day}, {other_year.year}, "
+                f"but the form's number is of {meeting_date.year}; using the packet's meeting date {meeting_date.isoformat()}",
+                "certification_date_conflict"))
         elif doc_type == DocumentType.ORDINANCE and (adopted := ordinance_adopted_date(p.text)):
             res.cert_dates[current] = adopted        # final passage at a continued meeting
             res.continued.add(current)
         if grid.blank:
             res.exceptions.append(Exception_(p.page_number, current, None,
                                              "Record of Vote table is blank (posted before certification)", "grid_blank"))
+            continue
+        marked = {n: vals for n, vals in grid.marks.items() if vals}
+        if len(marked) < 3 and len(grid.marks) - len(marked) >= 3:
+            # filled in ahead of the vote for one member only ('ABSTAIN' for the member a resolution appoints, 2024-05-21;
+            # 'Via Zoom teleconference', 2025-09-16 p.17): no record of how anyone voted
+            typed = "; ".join(f"{n.lstrip('?')}: " + (f"'{grid.notes[n]}' " if n in grid.notes else "")
+                              + f"in the row {_ROW_LABELS[vals[0]]}" for n, vals in marked.items())
+            res.exceptions.append(Exception_(p.page_number, current, None, "Record of Vote table filled in for "
+                                             f"{typed}; every other column is blank (posted before certification)",
+                                             "grid_incomplete"))
             continue
         for name, note in grid.notes.items():
             res.exceptions.append(Exception_(p.page_number, current, name.lstrip("?"), note, "clerk_note"))
@@ -1285,9 +1437,49 @@ def parse_certified_document(
                 res.exceptions.append(Exception_(p.page_number, current, name,
                                                  f"{len(vals)} marks in column: {[v.value for v in vals]}",
                                                  "grid_column_ambiguous" if vals else "grid_column_blank"))
+        if exact and not any(n.startswith("?") for n in grid.marks):
+            for name in sorted(page_roster - set(grid.marks)):
+                res.exceptions.append(Exception_(p.page_number, current, name,
+                                                 "no column read for this member in the Record of Vote table",
+                                                 "grid_column_missing"))
     if page_measure is None:
         _merge_repeated_forms(res)
     return res
+
+
+# Signed vote tables the reader cannot read, or that are not laid out as the Clerk's usual form (the state's budget
+# notice), read from the page's picture: one row each, with each member's mark as "ROGERS AYE; TUCCI ABSENT; ...", what
+# is typed beside a mark as "PETRACCO: Exit at 10:16 PM; ...", and what is peculiar about the form.
+FORMS_READ_BY_EYE = Path(__file__).resolve().parent / "reference" / "signed_forms_read_by_eye.csv"
+
+
+@lru_cache(maxsize=4)
+def forms_read_by_eye(path: Path = FORMS_READ_BY_EYE) -> dict[str, dict[int, dict[str, str]]]:
+    """reference/signed_forms_read_by_eye.csv by source file and page."""
+    out: dict[str, dict[int, dict[str, str]]] = {}
+    if path.exists():
+        with path.open(encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                out.setdefault(row["source_file"], {})[int(row["page_number"])] = row
+    return out
+
+
+def _store_form_read_by_eye(res: CertifiedResult, page: int, row: Mapping[str, str], packet: dt.date | None) -> None:
+    """The marks of a form in reference/signed_forms_read_by_eye.csv, as parse_certified_document stores the others."""
+    mid, day = row["measure_id"], dt.date.fromisoformat(row["meeting_date"])
+    if packet and day != packet:
+        res.cert_dates[mid] = day
+        res.continued.add(mid)
+    if row["title"]:
+        res.titles.setdefault(mid, row["title"])
+    for part in filter(None, (x.strip() for x in row["marks"].split(";"))):
+        name, value = part.rsplit(" ", 1)
+        res.votes.append(CertifiedVote(mid, page, name, VoteValue(value)))
+    for part in filter(None, (x.strip() for x in row["typed"].split(";"))):
+        name, note = part.split(": ", 1)
+        res.exceptions.append(Exception_(page, mid, name, note, "clerk_note"))
+    if row["peculiar"]:
+        res.exceptions.append(Exception_(page, mid, None, row["peculiar"], "form_peculiar"))
 
 
 def _merge_repeated_forms(res: CertifiedResult) -> None:
@@ -1735,8 +1927,10 @@ class RollEntry:
     full: str = ""        # the whole reply when raw (what is quoted) is cut at 300 characters
     uncalled: bool = False  # a reply whose call the reporter did not take down
     corrected: str = ""   # the member's first answer, when the member then gave a different one
+    part: str = ""        # words said later in the roll call that abstain on a part of what is voted on
     same_as: str = ""     # 'I'll vote the same way': the member whose vote this repeats
     out_of_turn: bool = False  # called before their turn; the clerk apologised and called them again in turn
+    at: int = -1          # index of the turn that holds the answer (of the call, when there is none)
 
 
 @dataclass
@@ -1747,6 +1941,8 @@ class RollCall:
     window_page: int
     page: int
     attendance: bool
+    start: int = -1       # index of the turn it begins with, and of the first turn after it
+    end: int = -1
 
 
 _SPLIT_MEMBER = re.compile(r"^(COMMISSIONER|MAYOR|DEPUTY MAYOR) ([A-Z][A-Z'-]*(?: [A-Z'-]+)+)$")
@@ -1811,7 +2007,12 @@ _MARGIN_BEFORE_LABEL = re.compile(
     r"^\W*(?:\w{1,2}\W+){0,2}?(?:\d{1,2}\s+)?(?:[IlrLJ]\s+)?(?=(?:MADAM CLERK|THE CLERK)\s*:\s*(?:Deputy\s+)?"
     r"(?:Commissioner|Mayor)\b|(?:COMMISSIONER|(?:DEPUTY )?MAYOR) [A-Z'-]+\s*:\s*[\"\u201c]?(?:Aye|Yes|No|Nay|Abstain)\b)")
 # 'MADAM CLER!,: Commissioner Tucci?', 'MADAM CL: ;::RK: Commissioner Evans?' (2014-11-25 p.28)
-_GARBLED_CLERK = re.compile(r"^\s*\S{3,8}\s+CL(?:ER\S{0,3}|:\s*;::RK)\s*:(?=\s*(?:Commissioner|(?:Deputy\s+)?Mayor)\b)")
+_GARBLED_CLERK = re.compile(r"^\s*\S{3,8}\s+CL(?:ER\S{0,3}|[^\sA-Za-z]{0,3}\s?[^\sA-Za-z]{0,4}RK)\s*:(?=\s*(?:Commissioner|(?:Deputy\s+)?Mayor)\b)")
+# The clerk's label and call run into the turn before: 'COMMISSIONER EVANS: Second. MADAM C LERK: Commissioner Scarpelli?'
+# (2009-01-20 p.42), 'Aye. / 25 MADAM CLERK: Corrunissioner Scarpelli?' (2014-06-10 p.14), "Abstain. MADAM CLERK'
+# Commissioner Tucci?" (2014-10-07 p.45), "Second. MADk'1 CLERK: Corrunissioner Rogers?" (2014-11-25 p.38)
+_CLERK_RUN_IN = re.compile(r"^(?P<said>.*?\S)[\s/|]+(?:\d{1,2}\s+)?(?:M\S{2,8}|THE|\S{2,4}ADA\S{0,4})\s+C\s?LERK\s?[:.;']\s*"
+                           r"(?P<call>[^?]{4,40}\?\W{0,6})$", re.S)
 
 
 def _mend_title(m: re.Match) -> str:
@@ -1848,15 +2049,97 @@ def to_turns(pages: list[PageText]) -> list[Turn]:
                 turns[-1].text += " " + ln.strip()
             else:
                 turns.append(Turn("", ln.strip(), p.page_number))
-    return _split_run_in_answers(turns)
+    return _split_run_in_answers(_mend_calls(_split_clerk_labels(turns)))
+
+
+def _split_clerk_labels(turns: list[Turn]) -> list[Turn]:
+    """Give the clerk's call its own turn where her label was run into a member's (see _CLERK_RUN_IN)."""
+    out: list[Turn] = []
+    for t in turns:
+        m = _CLERK_RUN_IN.match(t.text) if _MEMBER.match(t.speaker) and "LERK" in t.text else None
+        if m:
+            out += [Turn(t.speaker, m.group("said"), t.page), Turn("MADAM CLERK", m.group("call").strip(), t.page)]
+        else:
+            out.append(t)
+    return out
+
+
+# The foot of one page and the head of the next, left in the text between a clerk's call and the answer: the
+# reporter's name, telephone and slogan, the running header, the page number
+_PAGE_MARKS = re.compile(
+    r"(?i)\bVe\S{3,8}/\s?NJ\s+Rep\S+\s+Company\b|\b(?:800|973)\s?-\s?[\dt]{2,4}[\s\d-]{4,10}|\bFlorham\b\W*(?:ury\b)?"
+    r"|\b(?:Township\s+of\s?Nutley|(?:Nutley\s+(?:Twp\.?\s+)?)?Board\s+of\s+Commissioners)\b(?:\s+Public\s+Meeting\b)?"
+    r"|\bPage\b|\bConference\s+Session\b|\"\s*Whe\s?n\s+every\s+word\s+count\s?s\s*\"|[(\[]\s*sic\s*[)\]]"
+    r"|\b(?:Thank\s+you|Excuse\s+me)\b|\bCommiss(?:ioner)?\s*--")
+
+
+def _only_page_marks(text: str) -> bool:
+    """True when nothing is left of the text but scan marks, once a page's foot and head are taken out."""
+    return re.search(r"[^\W\d_]{3,}", _PAGE_MARKS.sub(" ", text)) is None
+
+
+def _garbled_call(text: str, surname_: str) -> bool:
+    """True if the text is the clerk's call of this member as a scan garbled it: the title and the name, in broken or
+    wrong letters, and nothing else ('Corrmissioner ';'\u00b7Jcci?', 'Commission e r Evans?', 'Cammi Evans?', 'Commissioner
+    Eva --- ?', 'Commissiener Scarpelli? f'). A question to the member has words of its own and is none."""
+    head, _, tail = _PAGE_MARKS.sub(" ", text).partition("?")
+    if len(head) > 45 or re.search(r"[^\W\d_]{4,}", tail) or re.search(r"(?i)\b(?:by|from|second\w*|motion|are|is|was|did)\b", head):
+        return False
+    said = re.sub(r"[^a-z]", "", head.lower())
+    for title in ("commissioner", "mayor", "deputymayor"):
+        want = title + surname_.lower()
+        same = sum(b.size for b in difflib.SequenceMatcher(None, said, want, autojunk=False).get_matching_blocks())
+        if len(said) - same <= 4 and same >= max(8, 0.5 * len(want)):
+            return True
+    return False
+
+
+def _mend_calls(turns: list[Turn]) -> list[Turn]:
+    """Take a page's foot and head out of a clerk's call the page turn cut from its answer: 'MADAM CLERK: Commissioner
+    Petracco? --- ------' 'COMMISSIONER PETRACCO: Abstain (indiscernible).' (Ordinance 3156, 2011-01-04 p.26-27),
+    'Mayor Cocchiola? Ve1itext/NJ Rep01iing Company', 'Commissioner 800-227 -8440 973-410-4040 Scarpelli?'. Only where
+    the member called answers next; about 60 answers were lost to these marks. A call the scan garbled is put right in the
+    same way, by the member who answers it (see _garbled_call)."""
+    for t, nxt in zip(turns, turns[1:]):
+        nm = _MEMBER.match(nxt.speaker)
+        if not nm or _MEMBER.match(t.speaker) or classify_response(nxt.text) is None:
+            continue
+        who, call = snap_member(nm.group(1)), _is_call(t)
+        called = snap_member(call.group(2).upper()) if call else ""
+        if called in ALL_KEYS:
+            # 'MADAM CLERK: Commissioner Scarpelli?' 'COMMISSIONER SCAR-L: - -Aye ---' (2014-02-18 p.14)
+            if who not in ALL_KEYS and len(os.path.commonprefix([who, called])) >= 3:
+                nxt.speaker = f"{nxt.speaker[: nm.start(1)]}{called}"
+            continue
+        # the last sentence: 'By Commissioner Evans. r Commissioner Sca pelli?' (2012-03-20 p.6)
+        cut = max((x.end() for x in re.finditer(r"[.!]\s+(?:[a-z]\s+)?(?=C|Mayor|Deputy)", t.text)), default=0)
+        if who in ALL_KEYS and (_garbled_call(t.text, who) or cut and _garbled_call(t.text[cut:], who)):
+            title = "Mayor" if nxt.speaker.startswith("MAYOR") else "Commissioner"
+            before = "" if _garbled_call(t.text, who) else t.text[:cut]
+            t.speaker, t.text = "MADAM CLERK", f"{before}{title} {who.title()}?"
+            continue
+        if call or "CLERK" not in t.speaker:
+            continue
+        names = "|".join(re.escape(w) for w in dict.fromkeys((nm.group(1), who)))
+        calls = list(re.finditer(rf"(?i)\b(?P<title>{_COMMISSIONER_OCR}|Deputy\s+Mayor|Mayor)\b(?P<mid>[^?]{{0,90}}?)\s(?P<who>{names})\b"
+                                 r"\s*[?.]{0,3}", t.text))
+        if calls and _only_page_marks(calls[-1].group("mid")) and _only_page_marks(t.text[calls[-1].end():]):
+            m = calls[-1]
+            mended = f"{t.text[:m.start()]}{m.group('title')} {m.group('who')}?"
+            if _is_call(Turn(t.speaker, mended, t.page)):       # (not 'That's seconded by Deputy Mayor Evans.')
+                t.text = mended
+    return turns
 
 
 # A member's answer run into the clerk's call, because it was printed before the member's label or the scan
 # garbled the label: 'MADAM CLERK: Mayor Petracco? "AYE.' 'MAYOR PETRACCO: II (Pause)' (2013-04-25 p.15);
 # 'MADAM CLERK: Commissioner Rogers? COMMISSION3:R ROGERS: Aye.' (2014-11-25 p.3);
 # 'Commissioner Tucci? Aye. COMMISSIOclZR TUCCI: MA8AM CLERK: Commissioner Evans? Aye .' (2014-11-25 p.29)
-_CALL_Q = re.compile(r"\b(" + _COMMISSIONER_OCR + r"|Deputy Mayor|Mayor)\s+(?:\d{1,2}\s+)?([A-Z][A-Za-z'-]+)\s*\?")
-_RUN_IN_LABEL = re.compile(r"(?:[^\s?]{2,14}\s+)?([A-Z][A-Z'-]{2,})\s*:")
+# (2017-06-26 p.29 prints the label in small letters: 'MADAM CLERK: Commissioner Petracco? Commissioner Petracco: Aye.';
+# 2022-09-06 p.15 the call without its question mark: 'MADAM CLERK: Commissioner Evans. Evans. COMMISSIONER EVANS: Aye.')
+_CALL_Q = re.compile(r"\b(" + _COMMISSIONER_OCR + r"|Deputy Mayor|Mayor)\s+(?:\d{1,2}\s+)?([A-Z][A-Za-z'-]+)\s*"
+                     r"(?:\?|\.(?=\s+(?:[A-Z][A-Za-z'-]+\.\s+)?(?:COMMISSIONER|(?:DEPUTY )?MAYOR)\s+[A-Z'-]+\s*:))")
+_RUN_IN_LABEL = re.compile(r"(?:[^\s?]{2,14}\s+)?([A-Z](?:[A-Z'-]{2,}|[a-z'-]{2,}))\s*:")
 _RUN_IN_VOTE = re.compile(r"(?i)(?:aye|yes|yea|no|nay|abstain|present|here)")
 # what is left of a member's label turn whose answer was run into the clerk's call: '', 'II (Pause)', 'I'
 _EMPTY_LABEL_TEXT = re.compile(r"[\s\"\u201c\u201d'.,!|Il\d]*")
@@ -1866,9 +2149,15 @@ def _run_in_answer(seg: str, name: str) -> str | None:
     """The answer in the text between a clerk's call and the next call (or the end of the turn), when that text
     is nothing but the answer, the called member's label and the clerk's label; else None."""
     def drop(m: re.Match) -> str:
-        return " " if m.group(1) == "CLERK" or _same_member(m.group(1), name) else m.group(0)
+        return " " if m.group(1).upper() == "CLERK" or _same_member(m.group(1).upper(), name) else m.group(0)
     # ('Commissioner Tucci? 7 "AYE". (Via Telephone' with 'Conference)' on the next line: 2013-04-25 p.4)
+    # the label in letters the scan garbled: 'Commissioner Scarpelli? CO!".:'-:IISSIONER SCARPE\ufffdLI: Aye.' (2014-11-25 p.34)
+    gm = re.fullmatch(r"\s*(?P<label>\S[^?]{6,40}):\s*(?P<said>[A-Za-z]{2,7})\W*", seg)
+    if gm and _RUN_IN_VOTE.fullmatch(gm.group("said")) and difflib.SequenceMatcher(
+            None, re.sub(r"[^a-z]", "", gm.group("label").lower()), "commissioner" + name.lower(), autojunk=False).ratio() >= 0.7:
+        return gm.group("said") + "."
     s = re.sub(r"\([^)]*(?:\)|$)", " ", _RUN_IN_LABEL.sub(drop, seg))
+    s = re.sub(rf"(?i)^\s*{re.escape(name)}[.?]", " ", s)                  # the name called twice
     s = re.sub(r"(?<!\S)" + _SCAN_MARKS + r"(?!\S)", " ", s)
     s = re.sub(r"\s+", " ", s).strip()
     core = re.sub(r"[\s\"\u201c\u201d'.,!]+", " ", s).strip()
@@ -1883,9 +2172,24 @@ def _is_scan_tail(tail: str) -> bool:
             and not any(re.sub(r"[^a-z]", "", x.lower()) in ("aye", "yes", "yea", "no", "nay", "here") for x in toks))
 
 
+# The clerk's next call run into a member's answer: 'COMMISSIONER TUCCI: Aye. MS. ROSARI-0: Mayor Cocchiola?' (2009-02-03
+# p.82), 'COMMISSIONER TUCCI: Aye. THE CLER K : Mayor Scarpelli.' (2022-09-06 p.15)
+_CALL_RUN_IN = re.compile(r"^(?P<said>\W*(?i:aye|yes|no|nay|abstain)\W{1,4})(?P<who>(?:MADAM|THE)\s+C\s?L\s?E\s?R\s?K|"
+                          r"M[SR]S?\.?\s+[A-Z][A-Z0-9'-]+)\s*:\s*(?P<call>(?:Commissioner|(?:Deputy\s+)?Mayor)\s+"
+                          r"[A-Z][A-Za-z'-]+\s*[?.]*)\s*$")
+
+
 def _split_run_in_answers(turns: list[Turn]) -> list[Turn]:
     """Give each answer run into a clerk's call its own turn, under the member called, and drop the member's
-    empty label turn that follows it."""
+    empty label turn that follows it; and give a clerk's call run into a member's answer its own turn."""
+    parted: list[Turn] = []
+    for t in turns:
+        m = _CALL_RUN_IN.match(t.text) if _MEMBER.match(t.speaker) else None
+        if m:
+            parted += [Turn(t.speaker, m.group("said").strip(), t.page), Turn("THE CLERK", m.group("call"), t.page)]
+        else:
+            parted.append(t)
+    turns = parted
     out: list[Turn] = []
     k = 0
     while k < len(turns):
@@ -2000,16 +2304,19 @@ _AFFIRMING_WORDS = {"here", "present", "absolutely", "gladly", "certainly", "def
 # A vote stated in the member's own words after remarks. Adverbs may come between the words ('I very happily vote yes',
 # 'I vote proudly yes', 'I gladly, gladly, vote yes'); intentions count when stated as the vote ('I'm going to vote
 # aye, but ...', 'I too will be voting aye'), as do 'it's my privilege to vote yes', 'I say aye' and 'I'm an Aye'.
-_VOTE_ADV = (r"(?:(?:very|so|again|also|too|just|really|most|truly|absolutely|wholeheartedly|gladly|happily|proudly|"
-             r"reluctantly|enthusiastically|certainly|definitely|do|still|hereby|once)\s+)")
+# ('So I vote -- gladly, vote yes.', 2022-02-15 p.64; 'I very proudly by vote aye', 2012-04-03 p.41; 'So I vote very, very
+# proudly aye.', 2015-09-01 p.16; "it's certainly an honor for me to vote yes", 2015-05-05 p.21; 'So I too say Aye.' and 'So
+# I proudy vote Aye.', 2023-04-18 p.6 and 8; 'I get an aye as well.', 2013-07-02 p.10)
+_VOTE_ADV = (r"(?:(?:very|so|again|also|too|just|really|most|truly|absolutely|wholeheartedly|gladly|happily|proudl?y|"
+             r"reluctantly|enthusiastically|certainly|definitely|do|still|hereby|once|by)\s+)")
 _VOTE_WORD = r"(aye|yes|yea|no|nay)\b"
 _STATED_VOTE = re.compile(
-    r"\bi\s+" + _VOTE_ADV + r"{0,4}vote\s+" + _VOTE_ADV + r"{0,2}" + _VOTE_WORD
+    r"\bi\s+" + _VOTE_ADV + r"{0,4}vote\s+(?:" + _VOTE_ADV + r"{1,3}vote\s+)?" + _VOTE_ADV + r"{0,4}" + _VOTE_WORD
     + r"|\b(?:i'm|i\s+am|i\s+will|i'll|i\s+too\s+will)\s+" + _VOTE_ADV + r"{0,3}(?:going\s+to\s+)?(?:be\s+)?"
       r"vot(?:e|ing)\s+" + _VOTE_ADV + r"{0,2}" + _VOTE_WORD
-    + r"|\b(?:proud|privilege|pleasure|honou?red|happy|pleased|glad|delighted)\s+to\s+vote\s+" + _VOTE_WORD
+    + r"|\b(?:proud|privilege|pleasure|honou?r|honou?red|happy|pleased|glad|delighted)\s+(?:for\s+me\s+)?to\s+vote\s+" + _VOTE_WORD
     + r"|\bi(?:'d|\s+would)\s+(?:just\s+)?like\s+to\s+vote\s+" + _VOTE_WORD
-    + r"|\b(?:i\s+said|i\s+say|my\s+vote\s+is|i'm\s+an?|i\s+am\s+an?)\s+" + _VOTE_WORD)
+    + r"|\b(?:i\s+said|i\s+(?:(?:too|also)\s+)?say|i\s+get\s+an|my\s+vote\s+is|i'm\s+an?|i\s+am\s+an?)\s+" + _VOTE_WORD)
 _STATED_ABSTAIN = re.compile(
     r"\bi\s+(?:(?:only|just|also|simply|should|must|shall|will|have\s+to|need\s+to)\s+){0,2}(?:abstain|recuse)\b"
     r"|\bi(?:'m|\s+am)\s+(?:(?:just|also|simply|still|now|really|only)\s+)?(?:going\s+to\s+)?(?:have\s+to\s+)?"
@@ -2093,18 +2400,63 @@ def same_turn_correction(text: str) -> VoteValue | None:
     return last if last != first else None
 
 
+# The reporter's note before a reply ('(Inaudible.)Aye', 2016-11-21 p.23; '(Indiscernible - 7:22:48 ) Mr. Biondi ... And I
+# vote yes.', 2013-08-06 p.6), and what a scan leaves around a short one: 'e\u00b7 Aye.' (2009-03-03 p.13), 'A ye .e'
+# (2010-01-26 p.49), '- -Aye ---------' (2014-02-18 p.14), 'Absolutely, aye. I! ll' (2014-10-07 p.19), "So I' d just
+# like to vote yes" (2009-04-20 p.15)
+_NOTE_FIRST = re.compile(r"^\s*\([^()]{0,80}\)[\s.,]*(?=[A-Za-z\"'\u201c])")
+_SCAN_TAIL = re.compile(r"(?<=[.!?])(?:\s+(?:[Il1|!i]{1,3}))(?:\s*[Il1|!i]{1,3})*\s*$|(?<=[a-z])\s*-{4,}\s*$")
+_SCAN_AYE = re.compile(r"(?i)^\W*(?:[a-z]\W+)?a ?y ?e\s?[.,!]*\s?[a-z]?\W*$")
+_SPLIT_CONTRACTION = re.compile(r"(?i)\b(I)'\s+(d|m|ll|ve)\b")
+
+
+def _mend_reply(text: str) -> str:
+    """A member's reply without the reporter's note before it and the marks a scan left around it."""
+    raw = _NOTE_FIRST.sub("", text.strip(), count=1)
+    raw = _SPLIT_CONTRACTION.sub(r"\1'\2", _SCAN_TAIL.sub("", raw)).strip()
+    return "Aye." if len(raw) <= 12 and _SCAN_AYE.match(raw) else raw
+
+
+# The vote as a sentence of its own that opens or closes a reply: 'Absolutely, yes. Congratulations to everyone.'
+# (2016-01-19 p.15), '... I've been told by counsel I have no conflict. Yes.' (2010-04-06 p.24), 'No, this was in Tom's
+# River. Aye.' (2019-11-07 p.7), 'It was 299, not 229. But aye.' (2023-12-19 p.25)
+_LEAD_INS = {"but", "so", "then", "well", "with", "that", "again", "all", "right", "for", "me"}
+
+
+def _sentence_vote(raw: str) -> VoteValue | None:
+    """AYE when the first or the last sentence of the reply is nothing but the vote, and nothing else in the reply
+    states another ('No. Aye.', 'I abstain ... Yes.' are left for review)."""
+    said = [re.sub(r"[^a-z' ]", " ", x.lower()).split() for x in re.split(r"(?<=[.!?])\s+", raw)]
+    said = [x for x in said if x]
+    if len(said) < 2:
+        return None
+
+    def bare(words: list[str]) -> bool:
+        lead = set(words[:-1]) - ({"it"} if set(words[:-1]) & _AFFIRMING_WORDS else set())     # a margin mark read as 'it'
+        return words[-1] in ("aye", "yes", "yea") and lead <= _AFFIRMING_WORDS | _LEAD_INS
+
+    opens = bare(said[0]) and set(said[0][:-1]) & _AFFIRMING_WORDS - {"okay", "ok", "oh", "sorry", "i'm", "and"}
+    if not (opens or bare(said[-1])):
+        return None
+    if any(set(x) <= {"no", "nay", "not", "i", "abstain", "vote"} and set(x) & {"no", "nay", "abstain"} for x in said):
+        return None
+    return VoteValue.AYE if _stated_votes(raw)[0] <= {VoteValue.AYE} else None
+
+
 def classify_response(text: str) -> VoteValue | str | None:
     """Return a VoteValue, 'ATTENDANCE' for here/present, or None if unrecognized.
 
     Bracketed reporter notes such as "(No audible response)" are never votes.
     """
-    raw = text.strip()
+    raw = _mend_reply(text)
     if not raw or raw[0] in "([{":
         return None
+    if _NOTE_FIRST.match(text) and _yes_then_talk(raw):     # '(Inaudible.) Yes, I am. This is a public hearing.'
+        raw = re.sub(r"(?i)^\W*(?:yes|yeah|yep|okay|ok|sure)\b\W*", "", raw)      # (2012-10-02 p.14) answers someone
     # The reporter's notes after the reply are not part of it: 'Happy holidays. Aye. (Whereupon, the meeting was
     # adjourned.) C E R T I F I C A T I O N ...', 'The flu shot didn't hurt that much. Aye. (Pause)'.
     raw = re.split(r"(?i)\((?:whereupon|meeting\s+(?:was\s+)?adjourned|end\s+of\s+(?:the\s+)?(?:recording|audio))"
-                   r"|C\s?E\s?R\s?T\s?I\s?F\s?I\s?C\s?A\s?T\s?I\s?O\s?N", raw)[0]
+                   r"|(?-i:C\s?E\s?R\s?T\s?I\s?F\s?I\s?C\s?A\s?T\s?I\s?O\s?N)", raw)[0]
     raw = re.sub(r"(?:\s*\([^()]{0,60}\)[.,]?)+\s*$", "", raw).strip()
     if not raw:
         return None
@@ -2122,9 +2474,14 @@ def classify_response(text: str) -> VoteValue | str | None:
     words = set(t.split())
     # the member naming themself: 'Commissioner Tucci is no, yes.' (confirming the clerk's 'you're voting no,
     # correct?', 2019-02-19 p.39)
-    sm = re.match(r"(?:deputy mayor|mayor|commissioner) [a-z'-]+ (?:is|votes?|says?) (aye|yes|yea|no|nay)\b", t)
+    # ('Commissioner Tucci, aye.', 2022-10-04 p.52)
+    sm = (re.match(r"(?:deputy mayor|mayor|commissioner) [a-z'-]+ (?:is|votes?|says?) (aye|yes|yea|no|nay)\b", t)
+          or re.match(r"(?i)\W*(?:deputy mayor|mayor|commissioner) [a-z'-]+, (aye|nay)\b", raw))
     if sm:
-        return VoteValue.NAY if sm.group(1) in ("no", "nay") else VoteValue.AYE
+        return VoteValue.NAY if sm.group(1).lower() in ("no", "nay") else VoteValue.AYE
+    # 'All except for November 7th.' (Petracco on a list of minutes, 2025-02-18 p.5): aye for the rest
+    if len(raw) <= 80 and re.match(r"(?i)\W*all\s+(?:of\s+them\s+)?(?:but|except)\b", raw) and not words & {"no", "nay", "abstain"}:
+        return VoteValue.AYE
     # ('Voting no.', Commissioner Rogers confirming his vote on Ordinance 3223, 2012-11-20 p.9)
     if re.match(r"^(aye+|yes|yea|i vote yes|vote yes|approve|voting (?:aye|yes|yea))\b", first):  # 'Ayee.': a slip
         if (words & {"nay"} or re.search(r"\bi vote no\b", t)) and not _PARTIAL_EXCEPT.search(raw):
@@ -2137,7 +2494,7 @@ def classify_response(text: str) -> VoteValue | str | None:
             # "No, ... aye" is ambiguous: never guess a NAY. A vote stated for all of the measure but part of it
             # stands: 'No --yes on all except the Huddle is a "no".' (2017-06-20 p.45)
             whole = _stated_votes(raw)[1]
-            return next(iter(whole)) if len(whole) == 1 and _PARTIAL_EXCEPT.search(raw) else None
+            return next(iter(whole)) if len(whole) == 1 and _PARTIAL_EXCEPT.search(raw) else _sentence_vote(raw)
         return VoteValue.NAY
     if re.match(r"^(abstain|i abstain|abstaining|recuse|i recuse|i'?ll abstain|i will abstain|i'?m going to abstain|i'?m abstaining)", first):
         # 'I'll abstain on that one. Aye.' (the executive minutes of one meeting, 2022-11-14 p.5): an abstention on
@@ -2187,6 +2544,11 @@ def classify_response(text: str) -> VoteValue | str | None:
                 last in ("aye", "yes", "yea", "i vote yes", "i vote aye")
                 or (last_words[-1:] == ["aye"] and len(last_words) <= 3 and set(last_words[:-1]) <= _AFFIRMING_WORDS)):
             return VoteValue.AYE
+    if (v := _sentence_vote(raw)) is not None:
+        return v
+    # 'Again with the exception -- Aye with the exception of September 5th and September 11th.' (2017-10-03 p.13)
+    if re.search(r"(?i)(?:--|\u2014|[.])\s*aye,?\s+with\s+the\s+exception\b", raw) and not words & {"no", "nay", "abstain"}:
+        return VoteValue.AYE
     # One 'Aye.' standing alone inside the reply, the member then reading on: 'Okay? Aye. WHEREAS, ...',
     # 'The -- my next -- aye. My next resolution is ...', 'Okay. "Aye". One twelve -- number 112-14, we're pulling ...'
     raw_pieces = re.split(r"(?<=[.!?])\s+|--|\u2014", raw)
@@ -2317,6 +2679,25 @@ def _embedded_call(turns: list[Turn], i: int) -> re.Match | None:
     return None
 
 
+def _mislabelled_call(turns: list[Turn], i: int) -> re.Match | None:
+    """A call inside a roll call that the reporter put under a member's name, or that the Mayor made: 'COMMISSIONER
+    EVANS: Commissioner Tucci.' 'COMMISSIONER TUCCI: Aye.' (2015-11-23 p.81), 'MAYOR TUCCI: Commissioner Scarpelli?'
+    'COMMISSIONER SCARPELLI: ... and I proudly vote aye.' (2022-02-15 p.65). The turn is nothing but the call, and the
+    member named answers next with a vote."""
+    t = turns[i]
+    if not _MEMBER.match(t.speaker) or i + 1 >= len(turns) or not (m := _CALL_ONLY.match(t.text)):
+        return None
+    nm = _MEMBER.match(turns[i + 1].speaker)
+    if nm and _same_member(nm.group(1), m.group(2).upper()) and not _yes_then_talk(turns[i + 1].text) \
+            and isinstance(classify_response(turns[i + 1].text), VoteValue):
+        return m
+    return None
+
+
+# A vote as a sentence of its own, and then the next business: 'MAYOR PETRACCO: Aye. We will move on to resolutions'
+_VOTE_THEN_ON = re.compile(r"(?i)^\W*(?:aye|nay)\b[\"'\u201d\u2019]?\s?[.!][\"'\u201d\u2019]?\s+\S")
+
+
 def _yes_then_talk(text: str) -> bool:
     """A turn that opens with 'Yes' and goes on to something other than a vote: 'Public hearings from Mr. Tucci.'
     'COMMISSIONER TUCCI: Yes, this is an ordinance to fix the salary of a newly created position ...' (2012-10-16
@@ -2358,9 +2739,14 @@ def _resume_after_debate(turns: list[Turn], i: int, called: list[str], limit: in
     return None
 
 
+# ('COMMISSIONER ROGERS: Aye. Commissioner Tucci?' 'COMMISSIONER TUCCI: Aye.', 2015-07-21 p.19: the clerk's call, without
+# her label)
+_ENDS_IN_CALL = re.compile(r"(?:^|[.!?]\s+)(?:Commissioner|(?:Deputy\s+)?Mayor)\s+[A-Z][a-z]+\s*\?\s*$")
+
+
 def _is_question(t: Turn) -> bool:
     """A member's question during a roll call ('Could you read that again, Mayor?'), not the clerk calling a name."""
-    return t.text.rstrip().endswith("?") and not _is_call(t)
+    return t.text.rstrip().endswith("?") and not _is_call(t) and not _ENDS_IN_CALL.search(t.text)
 
 
 def _resume_index(turns: list[Turn], i: int, called: list[str], limit: int = 6) -> int | None:
@@ -2462,6 +2848,19 @@ _SAME_WAY = re.compile(r"(?i)^\W*(?:and\s+)?(?:(?:i'?ll|i\s+will|i'?m\s+going\s+
 _VOTE_QUERY = re.compile(r"(?i)\b(?:was|is)\s+that\s+(?:an?\s+)?(aye|yes|yea|no|nay|abstain\w*)\b[^?]{0,40}\?")
 
 
+# A member who has voted takes the vote back in so many words: 'Okay. I will abstain.' (2014-10-07 p.41, after counsel's
+# 'Commissioner, you have to abstain on all of them.'); 'Excuse me. I'm absent/excused.' (p.49, of the minutes of a
+# meeting the member had missed). Unlike a bare 'No.', these answer no other question.
+_NOW_ABSTAINS = re.compile(r"(?i)^\W*(?:(?:okay|ok|oh|yes|yeah|all\s+right|alright|excuse\s+me|(?:i'?m\s+)?sorry)\W+)*"
+                           r"(?:i(?:'ll|\s+will|\s+have\s+to|\s+need\s+to|\s+must|'m\s+going\s+to|\s+am\s+going\s+to)?\s+)?abstain\b")
+_NOW_ABSENT = re.compile(r"(?i)^\W*(?:(?:okay|ok|oh|excuse\s+me|(?:i'?m\s+)?sorry)\W+)*i(?:'m|\s+am|\s+was)\s+absent"
+                         r"(?:\W+(?:and\s+)?excused)?\W*$")
+# the part of a motion that the abstention is for: 'Abstain on the meeting that you were not present with.' /
+# 'For July 19, 2016.' (2016-09-06 p.19, a motion to approve the minutes of three sessions)
+_FOR_A_PART = re.compile(r"(?i)\b(?:on|for)\s+(?:the\s+(?:meeting|minutes|one|item)s?\s+(?:that|of|for|you|when|where)\b|(?:the\s+)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|"
+                         r"oct|nov|dec)[a-z]*\.?\s+\d|(?:that|item|p\.?\s?o\.?)\s+(?:one|item|number|no\b))")
+
+
 def _late_vote(text: str) -> VoteValue | None:
     m = _LATE_VOTE.match(text)
     if not m:
@@ -2473,7 +2872,25 @@ def _late_vote(text: str) -> VoteValue | None:
     return VoteValue.AYE if w in ("aye", "yes", "yea") else VoteValue.ABSTAIN if w == "abstain" else VoteValue.NAY
 
 
-def _vote_after_remark(entries: list[RollEntry], t: Turn, prev: Turn | None = None) -> bool:
+def _takes_back(ex: RollEntry, first: object, t: Turn, prev: Turn | None, at: int) -> bool:
+    """A member who has voted yes or no then abstains, or asks to be put down as absent, in so many words: the later
+    answer is the vote and the first is kept in ``corrected``; where it is for a part of the motion, the vote stands and
+    the words are kept in ``part``. True if the entry was updated."""
+    absent = _NOW_ABSENT.match(t.text)
+    if first not in (VoteValue.AYE, VoteValue.NAY) or not (absent or _NOW_ABSTAINS.match(t.text)):
+        return False
+    if _FOR_A_PART.search(t.text) or prev is not None and _FOR_A_PART.search(prev.text):
+        said = " \u2026 ".join(filter(None, [f"{prev.speaker}: {_spaces(prev.text)[:200]}" if prev else "", _spaces(t.text)[:200]]))
+        if said not in ex.part:
+            ex.part = " \u2026 ".join(filter(None, [ex.part, said]))
+        return True
+    ex.corrected = ex.corrected or ex.raw
+    ex.raw, ex.full, ex.page, ex.at = t.text[:300], t.text, t.page, at
+    ex.value, ex.issue = (VoteValue.ABSENT if absent else VoteValue.ABSTAIN), ""
+    return True
+
+
+def _vote_after_remark(entries: list[RollEntry], t: Turn, prev: Turn | None = None, at: int = -1) -> bool:
     """'COMMISSIONER KELLY: Could you read that again?' ... 'COMMISSIONER KELLY: Aye.': the bare vote a member
     gives after a remark replaces the unreadable first reply. A member who had answered and, prompted by the clerk
     or another member, answers differently corrects the vote: 'COMMISSIONER ROGERS: Aye.' 'THE CLERK: No?'
@@ -2489,13 +2906,16 @@ def _vote_after_remark(entries: list[RollEntry], t: Turn, prev: Turn | None = No
     if isinstance(first, VoteValue):
         late = _late_vote(t.text)
         prompted = prev is not None and _VOTE_PROMPT.match(prev.text) is not None
+        if _takes_back(ex, first, t, prev, at):
+            return True
         if late is None or late == first or not (prompted or _SELF_CORRECTION.search(t.text)):
             return False
         ex.corrected = ex.corrected or ex.raw
-        ex.raw, ex.full, ex.page, ex.value = t.text[:300], t.text, t.page, late
+        ex.raw, ex.full, ex.page, ex.value, ex.at = t.text[:300], t.text, t.page, late, at
         return True
     if _BARE_VOTE.match(t.text):
-        ex.raw, ex.full, ex.page, ex.issue = t.text[:300], t.text, t.page, ""   # back in the room: the vote replaces 'stepped out'
+        # back in the room: the vote replaces 'stepped out'
+        ex.raw, ex.full, ex.page, ex.issue, ex.at = t.text[:300], t.text, t.page, "", at
         return True
     late = _late_vote(t.text)
     asked = _VOTE_QUERY.search(prev.text) if prev is not None else None
@@ -2515,9 +2935,12 @@ def _vote_after_remark(entries: list[RollEntry], t: Turn, prev: Turn | None = No
         late = said if isinstance(said, VoteValue) and said != VoteValue.ABSENT else None
     if late is None:
         return False
-    ex.raw, ex.full, ex.page, ex.issue, ex.value = t.text[:300], t.text, t.page, "", late
+    ex.raw, ex.full, ex.page, ex.issue, ex.value, ex.at = t.text[:300], t.text, t.page, "", late, at
     return True
 
+
+# words of substance before the first name called (not 'Okay.', 'Thank you, Mayor.')
+_LEAD_WORDS = re.compile(r"(?i)\b(?!okay\b|thank\b|sorry\b|right\b|commissioner\b|mayor\b|madam\b|sir\b)[a-z]{4,}")
 
 # a new motion, or its second, on the floor
 _MOVED_ANEW = re.compile(r"(?im)\bI(?:'ll|\s+will|\s+would\s+like\s+to)?\s+(?:also\s+)?move\b|\bso\s+moved?\b|"
@@ -2530,9 +2953,14 @@ def _resumes(prev: RollCall, call: RollCall) -> bool:
     is it '23 or '22?' (2021-12-21 p.28); 'The second ordinance was --' (2023-07-06 p.11)."""
     if prev.attendance or call.attendance:
         return False
-    called, now = ({snap_member(e.name) for e in rc.entries} for rc in (prev, call))
-    return (not called & now and 3 <= len(called | now) <= 5 and not _MOVED_ANEW.search(call.window)
-            and any(isinstance(e.value, VoteValue) for e in prev.entries))
+    said, again = ({snap_member(e.name): e.value for e in rc.entries} for rc in (prev, call))
+    if not call.window.strip():
+        # Not a word in between: the clerk called a member twice, and went on ('Commissioner Tucci?' 'Aye.' 'Commissioner
+        # Tucci?' 'She didn't hear you.' 'Aye, I said.' 'Oh, I'm sorry. Commissioner Evans?', 2019-03-05 p.143), or took the
+        # roll call from the top ('I apologize. Commissioner Rogers?', 2013-07-16 p.9). The answers are the same.
+        return all(None in (said[who], again[who]) or said[who] == again[who] for who in said.keys() & again.keys())
+    return (not said.keys() & again.keys() and 3 <= len(said.keys() | again.keys()) <= 5
+            and not _MOVED_ANEW.search(call.window) and any(isinstance(v, VoteValue) for v in said.values()))
 
 
 def _take_up_again(prev: RollCall, call: RollCall) -> None:
@@ -2548,7 +2976,105 @@ def _take_up_again(prev: RollCall, call: RollCall) -> None:
                     e.full, e.raw, e.value = f"{e.full or e.raw} ... {text}", text[:300], value
                     e.page, e.issue = call.window_page, ""
                     break
-    prev.entries.extend(call.entries)
+    for e in call.entries:
+        first = next((x for x in prev.entries if snap_member(x.name) == snap_member(e.name)), None)
+        if first is None:
+            prev.entries.append(e)
+        elif first.value is None and e.value is not None:
+            prev.entries[prev.entries.index(first)] = e
+    prev.end = call.end
+
+
+# A vote said outright: 'aye' has no other use at these meetings, 'yes' has many
+_OUTRIGHT = re.compile(r"(?i)\bayes?\b|\bi\s+(?:[a-z]+\s+){0,3}vote\s+(?:yes|no|nay)\b|\babstain(?:ing)?\b|\brecus(?:e|ing)\b")
+# the clerk asking a member for the vote: "Commissioner Tucci? I'm not sure if I called your name", 'Commissioner Rogers,
+# you said yes?', 'Commissioner Evans, for the record, that is an aye?', 'Mayor, is that -- I need your vote.'
+_ASKS_FOR_VOTE = re.compile(r"(?i)\byour\s+(?:vote|name)\b|\bskip(?:ped)?\s+you\b|\byou\s+(?:said|say|voted?)\b|"
+                            r"\bthat(?:'s|\s+is|\s+was)?\s+an?\s+(?:aye|yes)\b")
+# ('COMMISSIONER TUCCI: Yes.' 'MAYOR COCCHIOLA: And you vote yes.', 2009-03-31 p.94)
+_CONFIRMS_VOTE = re.compile(r"(?i)^\W*(?:okay\W+)?(?:(?:and|so)\s+)?(?:you\s+vote|that(?:'s|\s+is|\s+was)\s+an?)\W+(?:yes|aye)\b")
+# What ends the time in which a vote can still be given: another motion, a vote by voice, the next reading
+_ANEW = re.compile("|".join([_NEW_MOTION.pattern.removeprefix("(?i)"), _ROLL_BREAK.pattern.removeprefix("(?i)"),
+                             r"\bmotion\b|\bin\s+favou?r\b|\badjourn"]), re.I)
+
+
+def _claim_stray_votes(turns: list[Turn], calls: list[RollCall]) -> None:
+    """Give a vote a member said outright, but no roll call took up, to the roll call it was said in: one without a vote
+    from that member, going on at the time ('COMMISSIONER KELLY: I would like to see it.' 'THE CLERK: Sure.' 'COMMISSIONER
+    KELLY: Okay. I'm going to abstain.', 2020-10-06 p.106), just ended with no new motion since ('MAYOR PETRACCO: I
+    abstain.' after the clerk's last call, 2012-07-03 p.10), or about to begin, once the motion was made ('COMMISSIONER
+    TUCCI: Second.' 'COMMISSIONER SCARPELLI: Aye.' 'MS. ROSARIO: Commissioner Petracco?', 2009-02-03 p.46)."""
+    taken = {e.at for rc in calls for e in rc.entries if e.at >= 0 and e.issue != "speaker_mismatch"}
+    votes = [rc for rc in calls if not rc.attendance]
+    # whom the clerk calls after whom at this meeting
+    order: dict[str, Counter[str]] = {}
+    for rc in votes:
+        for a, b in zip(rc.entries, rc.entries[1:]):
+            order.setdefault(snap_member(a.name), Counter())[snap_member(b.name)] += 1
+
+    def precedes(who: str, rc: RollCall) -> bool:
+        nxt = order.get(who, Counter()).most_common(1)
+        return bool(nxt) and nxt[0][1] >= 3 and nxt[0][0] == snap_member(rc.entries[0].name)
+
+    def lacks(rc: RollCall, who: str) -> bool:
+        voted = {snap_member(e.name) for e in rc.entries if isinstance(e.value, VoteValue)}
+        return who not in voted and len(voted) < 5
+
+    for i, t in enumerate(turns):
+        nm = _MEMBER.match(t.speaker)
+        who = snap_member(nm.group(1)) if nm else ""
+        if who not in ALL_KEYS or i in taken:
+            continue
+        if _NOW_ABSTAINS.match(t.text) or _NOW_ABSENT.match(t.text):
+            # 'MAYOR PETRACCO: I vote yes for all of them, except for --' 'MR. GENITEMPO: Commissioner, you have to abstain on
+            # all of them.' 'MAYOR PETRACCO: Yeah.' ... 'Okay. I will abstain.' (2014-10-07 p.41)
+            rc = next((r for r in reversed(votes) if r.start <= i and (i < r.end or i - r.end <= 6 and not any(
+                _ANEW.search(x.text) for x in turns[r.end: i]))), None)
+            ex = next((e for e in rc.entries if snap_member(e.name) == who and e.at < i), None) if rc else None
+            if ex and _takes_back(ex, ex.value, t, turns[i - 1] if i else None, i):
+                continue
+        value = classify_response(t.text)
+        asked = (i > 0 and not _MEMBER.match(turns[i - 1].speaker) and _ASKS_FOR_VOTE.search(turns[i - 1].text)
+                 or i + 1 < len(turns) and _CONFIRMS_VOTE.search(turns[i + 1].text))
+        if not isinstance(value, VoteValue) or value == VoteValue.ABSENT or not (_OUTRIGHT.search(t.text) or asked):
+            continue
+        rc = next((r for r in votes if r.start <= i < r.end), None)
+        if rc is None:
+            said = _OUTRIGHT.search(t.text)
+            own = t.text[: said.start()] if said else ""
+            before = next((r for r in reversed(votes) if r.end <= i), None)
+            unanswered = before is not None and before.entries[-1].value is None and _same_member(before.entries[-1].name, who)
+            if before and lacks(before, who) and not _ANEW.search(own) and (
+                    # (called last, and heard after the next motion: 'MADAM CLERK: Mayor Tucci.' 'COMMISSIONER SCARPELLI:
+                    # Sorry.' 'COMMISSIONER PETRACCO: Second.' 'MAYOR TUCCI: Aye.', 2021-04-20 p.21)
+                    unanswered and i - before.end <= 3
+                    or i - before.end <= 6 and not any(_ANEW.search(x.text) for x in turns[before.end: i])):
+                rc = before
+            after = next((r for r in votes if r.start > i), None)
+            # (the motion just made, or this member just called)
+            moved = _NEW_MOTION.search(own + " " + " ".join(x.text for x in turns[max(0, i - 2): i])) or any(
+                (c := _is_call(x)) and _same_member(c.group(2).upper(), who) for x in turns[max(0, i - 8): i])
+            # nothing in between but who seconded: 'THE CLERK: Okay. I'm sorry. This was seconded by -- did you second?'
+            # or the clerk goes on with the member she always calls next: 'COMMISSIONER EVANS: Aye.' 'MADAM CLERK: Commissioner
+            # Scarpelli?' (2015-02-03 p.30); 'Commissioner Rogers, you said yes?' 'Yes.' 'Okay.' (2017-12-05 p.31)
+            between = turns[i + 1: after.start] if after else []
+            if rc is None and after and after.start - i <= 5 and (
+                    moved and all(len(x.text) <= 80 and re.search(r"(?i)\bsecond(?:ed)?\b", x.text) for x in between)
+                    or precedes(who, after) and not any(_ANEW.search(x.text) for x in between)):
+                rc = after
+        if rc is None or not lacks(rc, who):
+            continue
+        # 'MADAM CLERK: Commissioner Rogers?' 'COMMISSIONER TUCCI: Aye.' (2015-07-07 p.27, Tucci having left): the answer
+        # of the member called, under the wrong name, unless that member is heard as well
+        called = _is_call(turns[i - 1]) if i else None
+        if called and not _same_member(called.group(2).upper(), who) and not any(
+                _same_member(called.group(2).upper(), e.name) and isinstance(e.value, VoteValue) for e in rc.entries) and not any(
+                _MEMBER.match(x.speaker) and _same_member(_MEMBER.match(x.speaker).group(1), called.group(2).upper())
+                and isinstance(classify_response(x.text), VoteValue) for x in turns[i + 1: max(rc.end, i + 1) + 1]):
+            continue
+        rc.entries[:] = [e for e in rc.entries if snap_member(e.name) != who]
+        new = RollEntry(nm.group(1), t.text[:300], value, t.page, full=t.text, uncalled=True, at=i)
+        rc.entries.insert(sum(e.at < i for e in rc.entries), new)
 
 
 def parse_transcript_rollcalls(pages: list[PageText]) -> list[RollCall]:
@@ -2567,26 +3093,29 @@ def parse_transcript_rollcalls(pages: list[PageText]) -> list[RollCall]:
         entries: list[RollEntry] = []
         if in_turn:
             entries.append(RollEntry(_MEMBER.match(turns[i].speaker).group(1), turns[i].text[:300], None, turns[i].page,
-                                     full=turns[i].text, uncalled=True))
+                                     full=turns[i].text, uncalled=True, at=i))
             i += 1
         while i < len(turns):
-            m = (_is_call(turns[i]) or (_embedded_call(turns, i) if i == start else None)
+            m = (_is_call(turns[i]) or (_embedded_call(turns, i) if i == start else _mislabelled_call(turns, i))
                  or _unheard_call(turns, i))
             if not m:
                 um = _MEMBER.match(turns[i].speaker)
                 nxt_call = i + 1 < len(turns) and _is_call(turns[i + 1])
                 after_question = _is_question(turns[i - 1])
-                if entries and _vote_after_remark(entries, turns[i], turns[i - 1] if i else None):
+                if entries and _vote_after_remark(entries, turns[i], turns[i - 1] if i else None, i):
                     i += 1
                     continue
                 # a member's reply whose call the reporter did not take down, inside the roll call
                 # (never an answer to a question just asked: 'Could you read that again, Mayor?' 'No.')
                 if (entries and um and not after_question
                         and not any(_same_member(um.group(1), e.name) for e in entries)
-                        and (_BARE_VOTE.match(turns[i].text) or (len(turns[i].text) <= 40 and nxt_call))
+                        and (_BARE_VOTE.match(turns[i].text) or (len(turns[i].text) <= 40 and nxt_call)
+                             # the presiding member, last to vote, goes on with the agenda: 'Aye. We will move on
+                             # to resolutions, Commissioner Rogers.' (2012-07-03 p.6; the call was lost to the scan)
+                             or (len(entries) >= 3 and _VOTE_THEN_ON.match(turns[i].text)))
                         and classify_response(turns[i].text) is not None):
                     entries.append(RollEntry(um.group(1), turns[i].text[:300], None, turns[i].page, full=turns[i].text,
-                                             uncalled=True))
+                                             uncalled=True, at=i))
                     i += 1
                     continue
                 # an exchange in the middle of the roll call: resume at the clerk's next call
@@ -2603,7 +3132,7 @@ def parse_transcript_rollcalls(pages: list[PageText]) -> list[RollCall]:
                     j = _resume_after_debate(turns, i, answered)
                 if j is not None:
                     for k in range(i, j):
-                        _vote_after_remark(entries, turns[k], turns[k - 1] if k else None)
+                        _vote_after_remark(entries, turns[k], turns[k - 1] if k else None, k)
                     i = j
                     continue
                 break
@@ -2633,7 +3162,7 @@ def parse_transcript_rollcalls(pages: list[PageText]) -> list[RollCall]:
             after = turns[i + 2] if i + 2 < len(turns) else None
             am = _MEMBER.match(after.speaker) if after else None
             if nxt and nm and _same_member(nm.group(1), name):
-                entries.append(RollEntry(name, nxt.text[:300], None, nxt.page, full=nxt.text))
+                entries.append(RollEntry(name, nxt.text[:300], None, nxt.page, full=nxt.text, at=i + 1))
                 i += 2
                 if len(entries) >= 3 and _READING.search(nxt.text, 3) and classify_response(nxt.text) is not None:
                     break
@@ -2641,17 +3170,17 @@ def parse_transcript_rollcalls(pages: list[PageText]) -> list[RollCall]:
                   and classify_response(nxt.text) is None and isinstance(classify_response(after.text), VoteValue)):
                 # another member speaks before the one called answers: 'THE CLERK: Commissioner Petracco?
                 # COMMISSIONER TUCCI: My daughter's birthday. COMMISSIONER PETRACCO: Aye.' (2019-05-07 p.85)
-                entries.append(RollEntry(name, after.text[:300], None, after.page, full=after.text))
+                entries.append(RollEntry(name, after.text[:300], None, after.page, full=after.text, at=i + 2))
                 i += 3
             elif nxt and nm:
                 # The transcript attributes the reply to a different member than the one called; when that
                 # member says the one called stepped out or left, the one called cast no vote: ABSENT.
                 issue = "stepped_out" if _STEPPED_OUT.search(nxt.text[:200]) else "speaker_mismatch"
-                entries.append(RollEntry(name, f"{nxt.speaker}: {nxt.text[:200]}", None, nxt.page, issue))
+                entries.append(RollEntry(name, f"{nxt.speaker}: {nxt.text[:200]}", None, nxt.page, issue, at=i))
                 i += 2
             else:
                 trailing = t.text[m.end():].strip()
-                entries.append(RollEntry(name, trailing or "(no response recorded)", None, t.page, "no_response"))
+                entries.append(RollEntry(name, trailing or "(no response recorded)", None, t.page, "no_response", at=i))
                 i += 1
         if len(entries) < 2:
             continue
@@ -2692,12 +3221,15 @@ def parse_transcript_rollcalls(pages: list[PageText]) -> list[RollCall]:
         window_turns = turns[window_start:start]
         window = (carry + "\n" if carry else "") + "\n".join(
             f"{w.speaker}: {w.text}" if w.speaker else w.text for w in window_turns)
-        em = _embedded_call(turns, start) if not _is_call(turns[start]) else None
-        if em:      # the reading the clerk's call was run into is part of what was voted on
-            window += f"\n{turns[start].speaker}: {turns[start].text[:em.start()]}"
+        # What was said in the turn of the first call, before the name, is part of what was voted on: the reading the call was
+        # run into, or the clerk's own words ('Okay, the resolution 153-14 was introduced by Mayor Alphonse Petracco,
+        # seconded by Commissioner Joseph Scarpelli. I'm going to read you the roll call. Commissioner Rogers?', 2014-06-17 p.26)
+        em = _is_call(turns[start]) or _embedded_call(turns, start)
+        if em and not in_turn and _LEAD_WORDS.search(lead := turns[start].text[:em.start()]):
+            window += f"\n{turns[start].speaker}: {lead}"
         found += 1
         call = RollCall(found, entries, window, window_turns[0].page if window_turns else turns[start].page,
-                        turns[start].page, attendance)
+                        turns[start].page, attendance, start, i)
         if calls and _resumes(calls[-1], call):
             _take_up_again(calls[-1], call)
         else:
@@ -2716,6 +3248,7 @@ def parse_transcript_rollcalls(pages: list[PageText]) -> list[RollCall]:
             # Petracco?' 'COMMISSIONER EVANS: BE IT RESOLVED ... refund overpayment of the property taxes', 2013-01-15)
             carry = f"{last.speaker}: {last.text}"
         window_start = i
+    _claim_stray_votes(turns, calls)
     return calls
 
 
@@ -2726,6 +3259,9 @@ def parse_transcript_rollcalls(pages: list[PageText]) -> list[RollCall]:
 # A motion that can only be procedural, said as the motion itself ('Move the bills.', 'Motion to adjourn.').
 _PROCEDURAL_MOTION = re.compile(r"(?i)\b(?:i\s+)?(?:move|motion\s+(?:to|for))\s+(?:to\s+)?(?:approve\s+|accept\s+|pay\s+)?"
                                 r"(?:the\s+)?(?:bills|bill\s+list|minutes|adjourn|continue\s+(?:the|this)\s+meeting)\b")
+
+
+_PUBLIC_COMMENT_CLOSED = re.compile(r"(?i)\bclose\s+(?:the\s+)?public\s+(?:comments?|portion)\b(?!.*\bresol)", re.S)
 
 
 _CLOSED_SESSION_ITEM = re.compile(r"executive|closed\s+session|private\s+session", re.I)
@@ -2869,19 +3405,24 @@ def _mover(window: str) -> str:
 _ACTED_ON = re.compile(r"(?i)[^.?!]{0,80}?\b(?:is|be)\b,?\s+(?:and\s+is\s+)?hereby,?\s+(?:rescinded|repealed|amended|modified"
                        r"|corrected|revised)\b|,?\s*(?:which\s+was\s+)?adopted\s+(?:on\s+)?(?:January|February|March|April|May"
                        r"|June|July|August|September|October|November|December)\b")
-_SET_ASIDE = re.compile(r"(?i)[^.?!]{0,50}?\b(?:tabled|tabling|withdrawn|withdrawing|pulled|pulling|deferred|deferring"
+# ('140-21, relating to the Nutley Volunteer Rescue Squad is tabled this evening', 2021-06-15 p.11)
+_SET_ASIDE = re.compile(r"(?i)[^.?!]{0,70}?\b(?:tabled|tabling|withdrawn|withdrawing|pulled|pulling|deferred|deferring"
                         r"|postponed|postponing)\b(?![^.?!]*\b(?:untabled|off the table)\b)")
 # A resolution set aside before its number is read ('I'm going to pull this Resolution 253-19', 2019-10-15 p.44), or
 # put off to a later agenda right after it ('My first resolution, 140-21 ... It should be on ... the agenda for the
 # next meeting. My next resolution, 141-21', 2021-06-15 p.12).
+# ('I'm going to pull Resolutions 25-22 and 26-22. With your permission, Mayor?', then the text of No. 28-22, 2022-01-18 p.25)
 _SET_ASIDE_BEFORE = re.compile(r"(?i)\b(?:pull(?:ing)?|tabl(?:e|ing)|withdraw(?:ing)?|defer(?:ring)?|postpon(?:e|ing)|hold(?:ing)?)"
-                               r"\s+(?:this\s+|the\s+|that\s+)?(?:resolution\s+)?(?:number\s+|no\.?\s*)?$")
+                               r"\s+(?:this\s+|the\s+|that\s+|these\s+)?(?:resolutions?\s+)?(?:numbers?\s+|nos?\.?\s*)?"
+                               r"(?:\d{1,3}(?:\s*-\s*\d{2})?\s*(?:,\s*and|,|and|&)\s*)*$")
 # ... or said right after it, up to a comma or two away: '180-21, which is a change order for CME Associates, I'm going
 # to table that for this evening ... Next resolution.' (2021-08-03 p.15), 'Resolutions Number 245-25 and 346-25, we'll
-# hold those.' (2025-12-02 p.34), 'Resolution number 260-14 is not on the agenda for this evening.' (2014-11-06 p.10)
+# hold those.' (2025-12-02 p.34), 'Resolution number 260-14 is not on the agenda for this evening.' (2014-11-06 p.10),
+# 'Resolution No. 25-13 addressing legislation has been moved to the next meeting.' (2013-01-15 p.24), 'Resolution 221-14 is
+# not required tonight and will not be read. Next Resolution.' (2014-09-16 p.27, before No. 224-14)
 _LAID_BY = re.compile(r"(?i)[^.?!]{0,110}?\b(?:(?:(?:I'm|I\s+am|we're|we\s+are)\s+going\s+to|I'll|I\s+will|we'll|we\s+will)\s+"
                       r"(?:table|hold|pull|withdraw|defer|postpone)\s+(?:that|those|this|it|them)\b"
-                      r"|is\s+not\s+on\s+the\s+agenda\b)")
+                      r"|is\s+not\s+(?:on\s+the\s+agenda|required|needed|necessary)\b|will\s+not\s+be\s+(?:read|introduced|offered)\b|(?:has|have)\s+been\s+(?:moved|carried|put\s+off)\s+to\s+(?:the|our)\s+next\s+meeting\b)")
 # ... or named by its subject only: 'I have deferred my resolution this evening that's listed concerning broadcasting of our
 # commission meetings so that the Commissioners have ample time to discuss this' (2014-04-01 p.26, before the raffle licences)
 _DEFERRED_SENTENCE = re.compile(r"(?i)(?<![^\s])[^.?!]{0,120}\b(?:have|has|had|'ve)\s+(?:deferred|tabled|postponed|pulled|withdrawn)\s+"
@@ -2911,13 +3452,18 @@ def _spoken_resolutions(w: str, yy: str) -> list[str]:
             continue
         if _OTHER_SERIES.search(w[max(0, m.start(2) - 80):m.start(2)]):
             continue
-        if _LAID_BY.match(w[m.end():m.end() + 150]):
+        if _LAID_BY.match(w[m.end():m.end() + 150]) or _SET_ASIDE_BEFORE.search(w[max(0, m.start(2) - 60):m.start(2)]):
             continue
         a, b, y = int(m.group(2)), int(m.group(5)), m.group(6)
         if m.group(4).lower() in ("through", "thru", "to") and 0 < b - a <= 30:
             out += [f"RES {n}-{y}" for n in range(a, b + 1)]
         else:
             out += [f"RES {a}-{y}", f"RES {b}-{y}"]
+    # 'I have four resolutions. 120, 121, 122, 123-18.' (2018-05-01 p.25), the year said once for them all
+    for m in re.finditer(rf"\b((?:\d{{1,3}}\s*,\s*)+)(?:and\s+)?(\d{{1,3}})-({yy})\b", w):
+        run = [int(n) for n in re.findall(r"\d+", m.group(1))] + [int(m.group(2))]
+        if run == list(range(run[0], run[0] + len(run))):
+            out += [f"RES {n}-{m.group(3)}" for n in run if f"RES {n}-{m.group(3)}" not in out]
     single = re.compile(r"(\b\w+\s+)?(?:resolution\s+)?(?:number\s+|no\.?\s*)?\b(\d{1,3})-(%s)\b" % yy, re.I)
     singles = list(single.finditer(w))
     for k, m in enumerate(singles):
@@ -2929,7 +3475,7 @@ def _spoken_resolutions(w: str, yy: str) -> list[str]:
             continue
         # up to the next number read (or 400 characters): where a put-off to the next meeting would be said
         upto = min(singles[k + 1].start() if k + 1 < len(singles) else len(w), m.end() + 400)
-        if (_SET_ASIDE.match(w[m.end():m.end() + 80]) or _LAID_BY.match(w[m.end():m.end() + 150]) or _ACTED_ON.match(w[m.end():m.end() + 120])
+        if (_SET_ASIDE.match(w[m.end():m.end() + 100]) or _LAID_BY.match(w[m.end():m.end() + 150]) or _ACTED_ON.match(w[m.end():m.end() + 120])
                 or _SET_ASIDE_BEFORE.search(w[max(0, m.start(2) - 60):m.start(2)])
                 or (k + 1 < len(singles) and _PUT_OFF.search(w, m.end(), upto))
                 or _OTHER_SERIES.search(w[max(0, m.start(2) - 80):m.start(2)])):
@@ -2938,6 +3484,55 @@ def _spoken_resolutions(w: str, yy: str) -> list[str]:
         if rid not in out:
             out.append(rid)
     return out
+
+
+# Someone who is neither on the Board, nor its clerk, nor the Township's attorney: 'MS. LANDRY:', 'Mr. Moore:' (run into the line
+# before, 2022-10-18 p.9). (Members are printed so at times: 'MR. ROGERS: Resolution 215-13 on behalf of Commissioner Evans.')
+_FROM_THE_FLOOR = re.compile(r"\bM(?:R|S|RS)\.?\s(?!(?:%s|HARKINS|GENITEMPO|BRUNO)\b)[A-Z][A-Z'-]+\s*:"
+                             r"|\bM(?:r|s|rs)\.?\s(?!(?i:%s|harkins|genitempo|bruno)\b)[A-Z][a-z'-]+\s*:" % (("|".join(sorted(ALL_KEYS)),) * 2))
+_ANY_LABEL = re.compile(r"\b(?:CLERK|(?:MAYOR|COMMISSIONER)\s[A-Z][A-Z'-]+|M(?:R|S|RS|r|s|rs)\.?\s[A-Z][A-Za-z'-]+)\s*:"
+                        r"|\b[A-Z][a-z]+\s[A-Z][A-Za-z'-]+,\s\d{1,4}\s[A-Z][^:\n]{3,40}:")      # 'Rory Moore, 111 Passaic Avenue:'
+
+
+def _said_in_passing(w: str, spoken: list[str], items: dict[str, AgendaItem]) -> set[str]:
+    """Of the resolution numbers said before a vote, those that are not what was moved.
+
+    Asked about from the floor, and not said again once the public was done: on 2022-10-18 a resident asked about Nos.
+    280-22 and 275-22 (p.9-10); the motion that followed was No. 278-22's, and the other two were moved later that night.
+
+    Said by a member going over the evening's items, before a motion to go into closed session or to close the public
+    comment: 'I have the next resolution, which is 338-16 ... Make a motion to go to public. -- Go to executive.'
+    (2016-12-20 p.7-9). A closed-session resolution of that number, or a resolution read after it, is what was moved."""
+    if not spoken:
+        return set()
+    at = {s: [m.start() for m in re.finditer(rf"\b{s[4:].replace('-', chr(92) + 's*-' + chr(92) + 's*')}\b", w)] for s in spoken}
+    out: set[str] = set()
+    labels = list(_ANY_LABEL.finditer(w))
+    floor = [m for m in _FROM_THE_FLOOR.finditer(w)]
+    floor += [m for m in labels if "," in m.group(0)]
+    if floor:
+        last = max(m.start() for m in floor)
+        done = next((m.start() for m in labels if m.start() > last), len(w))
+        for s, ps in at.items():
+            who = max((m.start() for m in labels if ps and m.start() < ps[0]), default=-1)
+            if ps and who in {m.start() for m in floor} and ps[-1] < done + 60:
+                out.add(s)
+    proc = max(_procedural_hits(w), default=None)
+    if proc is not None and proc[1] in ("EXEC SESSION", "PUBLIC COMMENT") and len(w) - proc[0] < 700:
+        for s, ps in at.items():
+            if not ps or proc[0] - ps[-1] < 1500 or _CLOSED_SESSION_ITEM.search(items[s].description if s in items else ""):
+                continue
+            read = _READS_RESOLUTION.search(w, ps[-1])
+            if read is None or proc[1] == "EXEC SESSION" and _CLOSED_SESSION_TEXT.search(w, read.start()):
+                out.add(s)
+    return out
+
+
+def _numbers_moved(w: str, yy: str, items: dict[str, AgendaItem]) -> list[str]:
+    """The resolution numbers read aloud before a vote that can be what was moved."""
+    spoken = _spoken_resolutions(w, yy)
+    passing = _said_in_passing(w, spoken, items)
+    return [s for s in spoken if s not in passing]
 
 
 # Between the words: spaces, or a rule the scan left ('COMMISSIONER EVANS: Close the --------------------------- Public
@@ -3021,6 +3616,8 @@ _ORD_REFERENCE_CONTEXT = re.compile(
 _BUDGET_AMENDMENT = re.compile(r"\s*amend\w*\s+(?:the\s+)?introduced\b.*\bbudget\b", re.I)
 _PARTIAL_ABSTAIN = re.compile(r"\b(?:abstain\w*|recus\w*)\b", re.I)
 # 'With the exception of December 20th, aye.': part of the measure is excepted without saying how
+# '... with the exception of Item 18-01934, which I'm voting no on'; 'Yes on all except Huddle which I'll vote "no"'
+_PART_NO = re.compile(r"(?i)\bvot(?:e|ed|ing)\s+[\"'\u201c]?no(?:t\s+in\s+favor)?\b|\bno\s+on\b|\bis\s+a\s+[\"'\u201c]?no\b")
 _PARTIAL_EXCEPT = re.compile(r"\bexcept(?:ion|ing)?\b|\bother\s+than\b|\ball\s+but\b|\bon\s+(?:all\s+)?the\s+rest\b", re.I)
 _BARE_ORD_NUMBER = re.compile(r"\b(?:number|no\.?|#)\s*(\d{4})(?![0-9A-Za-z])", re.I)
 # A motion with no measure named: "I'll move it." / "So moved." / "Move to adopt." / "Motion."
@@ -3427,8 +4024,29 @@ def _intro_slip_in_turn(window: str) -> tuple[int, int] | None:
     return at, at + len(last.group(0))
 
 
+def _resolution_called_ordinance(window: str) -> tuple[int, int] | None:
+    """The span of 'move the ordinance' said at the end of a resolution's reading, in the same turn and with no ordinance's
+    title or number since: 'Now, therefore, be it resolved ... that DRS Imaging ... be awarded a contract for the scanning
+    and archiving of Code Enforcement Documents ... I want to move the ordinance.' (2018-04-03 p.33, Resolution 88-18)."""
+    slip = None
+    for slip in _ORD_MOVED.finditer(window):
+        pass
+    read = None
+    for read in re.finditer(r"(?i)\bbe\s+it\s+(?:further\s+)?resolved\b", window[:slip.start()] if slip else ""):
+        pass
+    if read is None or slip is None:
+        return None
+    between = window[read.end():slip.start()]
+    if (_SPEAKER_TURN.search(between) or _ORD_TITLE_READ.search(between) or _ordinance_mentions_at(between)
+            or _RES_MOTION.search(window, slip.end())):
+        return None
+    return slip.start(), slip.end()
+
+
 def _motion_object(window: str) -> str | None:
     """'resolution' or 'ordinance': whichever kind of motion was made last in the window."""
+    if _resolution_called_ordinance(window):
+        return "resolution"
     slips = [(m.start(), m.end()) for m in _ORD_FORMULA_CLOSED.finditer(window)]
     in_turn = _intro_slip_in_turn(window)
     if in_turn:
@@ -3788,6 +4406,46 @@ def _description_tokens(description: str) -> set[str]:
     return (at - _MEMBER_NAME_TOKENS) or at
 
 
+# A permit, raffle or street-fair request the clerk reads out and the Board approves in two words: 'The Nutley Elks Lodge #1290
+# has submitted an application for a Social Affair Permit ... Need a motion.' 'Move it.' 'Second.' (2017-01-17 p.4). It is an
+# item of the communications, whether or not that word is said again: of the 246 votes read this way that are identified
+# otherwise, all 246 are COMMUNICATIONS.
+_REQUEST_READ = re.compile(r"(?i)\b(?:applications?|petition(?:s|ers)?|permits?|letters?|request(?:s|ed|ing)?|seeking|looking\s+to"
+                           r"|permission|asking\s+for|submitted)\b")
+_REQUEST_FOR = re.compile(r"(?i)\b(?:social\s+(?:affairs?|fair)|cater\w*|raffles?|50[-/ ]{0,2}50|tricky\s+tray|extend\w*|extension"
+                          r"|premises?|street\s+fair|garage\s+sale|block\s+part(?:y|ies)|solicit\w*|sunday\s+letter|event|parades?"
+                          r"|procession|pull\s+tabs?|car\s+sale|religious\s+service)\b")
+# 'Okay. Motion by Commissioner Tucci, seconded by Commissioner Evans.' (2014-08-05 p.87), 'So Commissioner Evans is the
+# second, and Commissioner Tucci moved. Is that correct?' (2019-02-05 p.18): the clerk on who moved, not on what
+_WHO_MOVED = re.compile(r"(?i)^\W*(?:(?:okay|so|sure|thank\s+you)\W+)*(?:(?:motion|moved)\s+by\b|commissioner\s+\w+\s+is\s+the\s+second\b)")
+_NOT_A_REQUEST = re.compile(r"(?i)\b(?:resolutions?|resolved|whereas|ordinances?|bills?|minutes|hearing|adjourn\w*|executive|bids?"
+                            r"|contract)\b")
+
+
+def _application_read(window: str) -> str:
+    """What the clerk read, when it is a request put to the Board and nothing else came before the vote; '' otherwise."""
+    turns = re.split(r"\n(?=[A-Z][A-Za-z.' ]{2,40}:)", window)
+    for k in range(len(turns) - 1, -1, -1):
+        speaker, _, said = turns[k].partition(":")
+        if "CLERK" in speaker and len(said) > 60 and not _WHO_MOVED.match(said):
+            after = " ".join(turns[k + 1:])
+            asks = _REQUEST_READ.search(said) and _REQUEST_FOR.search(said) and not _NOT_A_REQUEST.search(said)
+            return said if asks and len(after) < 700 and not _NOT_A_REQUEST.search(after) else ""
+    return ""
+
+
+# The closed-session resolution (N.J.S.A. 10:4-13), which the clerk reads out before the roll call: 'Whereas, Section 8 of the
+# Open Public Meetings Act ... permits the exclusion of the public ... Be it further resolved that the time when such discussion
+# may be disclosed to the public shall be when and as such disclosure may be made without adversely affecting the Township'
+_CLOSED_SESSION_READ = re.compile(r"(?i)\b(?:discussions?|disclosures?)\s+(?:may|can|will|shall)\s+be\s+(?:disclosed|made)\b")
+
+
+def _closed_session_read(window: str) -> bool:
+    """Whether the closed-session resolution is the last thing read before the roll call."""
+    read = list(_CLOSED_SESSION_READ.finditer(window, max(0, len(window) - 900)))
+    return bool(read) and not _MOVED_ANEW.search(window, read[-1].end())
+
+
 def _agenda_words_read(description: str, window: str) -> bool:
     """Whether the distinctive words of the agenda's description of a resolution (a vendor, a subject: 'Topology',
     'Liquor', 'Plenary') are in what was read before the vote: two of them, or one when the description has no more
@@ -3900,7 +4558,7 @@ def text_claims(calls: list[RollCall], agenda: list[AgendaItem], measure_texts: 
         hit = measure_texts.match(rc.window, set(), set())
         if hit is None:
             continue
-        spoken = set(_spoken_resolutions(rc.window, yy))
+        spoken = set(_numbers_moved(rc.window, yy, by_id))
         if spoken and hit[0] not in spoken:
             continue
         if hit[0] in by_id and not _agenda_words_read(by_id[hit[0]].description, rc.window):
@@ -3965,7 +4623,8 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
                       heard_closed: frozenset[str] = frozenset(),
                       misnumbered: frozenset[str] = frozenset(),
                       renumbered: dict[str, str] | None = None,
-                      heard_elsewhere: frozenset[str] = frozenset()) -> list[MeasureMatch]:
+                      heard_elsewhere: frozenset[str] = frozenset(),
+                      own_text: str | None = None) -> list[MeasureMatch]:
     """closed_ordinance: the ordinance whose public hearing was closed (or which was amended) by the previous
     roll call; a bare 'I'll move it. -- Second.' right after that is the vote on the ordinance itself.
     ordinance_ok: whether an ordinance number read aloud can be on the floor at this meeting (see
@@ -3988,6 +4647,7 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
     (misnumbered_agenda); they vouch for no reading, and the forms' text decides.
     renumbered: for a misnumbered item, the signed form that carries its description (renumbered_agenda); a reading
     that matches the description is that form's.
+    own_text: the resolution whose own text this reading carries (text_claims).
     """
     w = rc.window
     tail = w[-900:]
@@ -4191,7 +4851,7 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
 
     # An ordinance moved without its number: the agenda ordinance whose title was read, else unidentified
     # (never the resolution list, and never the previous ordinance once it has been voted on).
-    o_end = max((m.end() for m in _ORD_MOVED.finditer(w)), default=-1)
+    o_end = -1 if _resolution_called_ordinance(w) else max((m.end() for m in _ORD_MOVED.finditer(w)), default=-1)
     r_end = max((m.end() for rx in (_RES_MOTION, re.compile(r"\bresolution\b", re.I)) for m in rx.finditer(w)),
                 default=-1)
     p_end = max((m.end() for _, rx in _PROCEDURAL for m in rx.finditer(w)), default=-1)
@@ -4239,7 +4899,7 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
     hearing_last = _hearing_moved_last(w)
 
     # Resolutions read aloud.
-    spoken = [s for s in _spoken_resolutions(w, yy) if s not in used and not hearing_last]
+    spoken = [s for s in _numbers_moved(w, yy, by_id) if s not in used and not hearing_last]
     if spoken and _TABLE_RESOLUTION.search(w[-400:]):
         return [MeasureMatch(spoken[-1], f"Motion to table Resolution {spoken[-1].split()[-1]}"
                              + (f": {by_id[spoken[-1]].description}" if spoken[-1] in by_id else ""), "tabled", "spoken")]
@@ -4304,14 +4964,17 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
     # An explicit procedural motion just before the vote ('Move the bills.') decides it, however well the talk
     # before it matches an agenda item: on 2024-03-05 a resident spoke about cancer screening, then 'Move the
     # bills.' -- that roll call is the bills, not Resolution 54-24 (Multiple Myeloma Awareness Month).
-    explicit_procedural = bool(_PROCEDURAL_MOTION.search(w[-300:]))
+    # Nor is the motion that closes the public's turn at the microphone the resolution a resident asked about in it: 'could I
+    # have a motion to close the public comments. COMMISSIONER TUCCI: So moved.' (2017-02-07 p.20) is not No. 32-17.
+    explicit_procedural = bool(_PROCEDURAL_MOTION.search(w[-300:]) or _PUBLIC_COMMENT_CLOSED.search(w[-220:]))
     # Likewise a motion to go into executive session: what is announced for after it does not make the vote that
     # item. On 2022-04-05: 'we do require an executive session this evening. Upon return from the executive session
     # we will have our budget introduction ... I'll entertain that motion.' -- not Resolution 100-22 (2022 Municipal
     # Budget Introduction). Only an agenda item for the closed session itself may then match.
     hits = _procedural_hits(w)
     last_proc = max(hits, default=None)
-    exec_motion = last_proc is not None and last_proc[1] == "EXEC SESSION" and len(w) - last_proc[0] < 400
+    exec_motion = (last_proc is not None and last_proc[1] == "EXEC SESSION" and len(w) - last_proc[0] < 400
+                   or _closed_session_read(w))
     # The clerk reading the correspondence is the communications vote, however closely a letter's words match a
     # resolution's: 'Let's do correspondence, Madam Clerk. ... One is for the VFW Post 493. They have submitted a
     # letter requesting permission to hold a pull tab raffle ... I need a motion.' (2019-09-17 p.15) -- not
@@ -4350,7 +5013,10 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
         if len(mayor_items) == 1:
             return [MeasureMatch(mayor_items[0].measure_id, mayor_items[0].description, "adoption", "agenda_match")]
     motion_amounts = frozenset(_amounts(_motion_turn(w)))
-    consolidated = _consolidated_by_amounts(w, motion_amounts, pending)
+    # (amounts read without the sign count too: 'Mainiero's Sport Shop ... not to exceed 17, 932; Metuchen Center ... 12,524',
+    # one vote on the six recreation contracts Nos. 241-13 to 246-13, 2013-10-15 p.16)
+    consolidated = (_consolidated_by_amounts(w, frozenset(_figures_said(_motion_turn(w))), pending)
+                    or _consolidated_by_amounts(w, motion_amounts, pending))
     if consolidated and not explicit_procedural and not correspondence and not hearing_last:
         return [MeasureMatch(a.measure_id, a.description, "adoption", "agenda_match") for a in consolidated]
     scored = _agenda_scores(wt, mover, pending + reused, next_for_mover, motion_amounts)
@@ -4367,6 +5033,13 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
     if not explicit_procedural and not correspondence and not hearing_last and not claimed_elsewhere and scored and scored[0][0] >= 0.6 and (
             len(scored) == 1 or scored[0][0] - scored[1][0] >= 0.15):
         a = scored[0][1]
+        if a in reused and measure_texts is not None and measure_texts.score(w, a.measure_id) >= MeasureTexts.MIN_SHARED:
+            # this meeting's own signed form carries the number too, and its text was read: the $350,112 Green Acres loan
+            # and grant for Father Glotzbach Park is No. 52-17 (2017-02-21 packet p.6-7), though the closed-session
+            # resolution of two weeks before was signed with the same number (2017-02-07 packet p.23)
+            return [MeasureMatch(a.measure_id, a.description, "adoption", "text_match")]
+        if own_text and own_text != a.measure_id and _text_over_line(w, own_text, a, by_id, used, measure_texts):
+            return [MeasureMatch(own_text, by_id[own_text].description, "adoption", "text_match")]
         if a in reused:
             # the reading is this agenda item, whose printed number belongs to another resolution: say what was read
             # and leave the number open, rather than give the vote the next-best item's number
@@ -4395,7 +5068,11 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
     # executive session is itself a numbered resolution, so that one may match.)
     procedural_motion = (last_proc is not None and len(w) - last_proc[0] < 400 and last_proc[1] != "EXEC SESSION"
                          or correspondence)
-    if measure_texts is not None and obj != "ordinance" and not procedural_motion and not explicit_procedural:
+    # (A motion that ends 'to adopt the ordinance as amended' is still a resolution where most of a signed form's own words
+    # were read: No. 313-15, accepting the Planning Board's changes to the Roche redevelopment plan, 2015-10-27 p.3-4.)
+    whole_form = own_text is not None and measure_texts is not None and (
+        measure_texts.score(w, own_text) >= max(60, len(measure_texts.shingles[own_text]) / 2))
+    if measure_texts is not None and (obj != "ordinance" or whole_form) and not procedural_motion and not explicit_procedural:
         hit = measure_texts.match(w, used, spoken_elsewhere)   # a number read aloud at another vote is that vote's
         if hit is None and not exec_motion:     # not the closed-session motion, whatever amounts were reported
             own = (measure_texts.match_amount(w, used, spoken_elsewhere)
@@ -4424,6 +5101,8 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
             best = (start, mid)
     if best and len(w) - best[0] < 2500:
         return [MeasureMatch(best[1], _first_sentence(w[best[0]:]), "approval", "procedural")]
+    if application := _application_read(w):
+        return [MeasureMatch("COMMUNICATIONS", _first_sentence(application), "approval", "procedural")]
 
     date = meeting_date.isoformat() if meeting_date else "unknown"
     # Best available description: the operative 'resolved ... that ...' clause, if one was read.
@@ -4443,6 +5122,21 @@ def identify_measures(rc: RollCall, agenda: list[AgendaItem], used: set[str],
 # No. 357-16, not to adopt it, so the vote is not filed under that resolution's own number. ('Resolution 315-16,
 # rescind resolution number 289-16 ... So moved.', 2016-12-06 p.34, moves No. 315-16 and is left as it is.)
 _RESCIND = re.compile(r"(?i)\brescind\w*\s+(?:of\s+)?(?:the\s+)?resolution\s+(?:no\.?\s*|number\s+)?(\d{1,3})\s*-\s*(\d{2})\b")
+
+
+def _text_over_line(w: str, own: str, line: AgendaItem, by_id: dict[str, AgendaItem], used: set[str],
+                    texts: MeasureTexts | None) -> bool:
+    """Whether the resolution whose own text was read is the vote, rather than the agenda line whose words were heard: the
+    line's own form was not read, nor the dollar amount it gives, and two or more of the other's own words were. On
+    2023-12-19 (p.53) the text of No. 330-23, engineering by Pennoni Associates, has every word of '2023 Budget Transfer /
+    Department of Public Works / Total: $20,000' (No. 336-23) but the amount."""
+    if texts is None or own in used or own not in by_id or line.item_type != "resolution":
+        return False
+    amounts = _amounts(line.description)
+    words = _description_tokens(by_id[own].description) - _GENERIC_AGENDA_WORDS
+    return (bool(amounts) and not amounts & _figures_said(w[-4000:]) and len(words & _tokens(w[-4000:])) >= 2
+            and len(texts.shingles.get(line.measure_id, ())) >= MeasureTexts.MIN_SHARED
+            and texts.score(w, line.measure_id) < MeasureTexts.MIN_SHARED)
 
 
 def _rescind_motion(window: str, matches: list[MeasureMatch]) -> list[MeasureMatch]:
@@ -4667,14 +5361,28 @@ def build_transcript_votes(
     excs: list[Exception_] = []
     roster: set[str] = set()
     taken: set[str] = set()
+    base = 0
     for d, seg in split_sittings(pages, meeting_date, title):
         # A later sitting is the meeting continued (1-60 days on): its resolutions are the same packet's, less those
         # voted on already. On 2017-03-13, the meeting of March 7 continued, Resolution 69-17 (the PBA settlement)
         # was moved by its number, which the agenda had misprinted; only the packet has it.
-        texts = measure_texts if d == meeting_date or measure_texts is None else measure_texts.without(taken)
+        # Nor are the agenda's lines for them: the raffle licence for Nutley Unico voted on 2010-03-23 (p.159) is not No.
+        # 76-10, the one on the agenda of March 16, voted on that night (p.72).
+        later = d != meeting_date
+        texts = measure_texts if not later or measure_texts is None else measure_texts.without(taken)
+        items = [a for a in agenda if a.measure_id not in taken] if later else agenda
         files = (ordinance_files or {}).get(d.isoformat(), []) if d else []
-        led = _build_transcript_sitting(source_file, seg, d, agenda, texts, adopted_before, ordinance_ok, files)
-        taken |= {v.measure_id for v in led.votes if v.measure_id.startswith("RES ")}
+        led = _build_transcript_sitting(source_file, seg, d, items, texts, adopted_before, ordinance_ok, files)
+        taken |= {v.measure_id for v in led.votes if v.measure_id.startswith("RES ") and v.action != "tabled"}
+        # Each sitting counts its roll calls from 1; in the file the later sittings' go on from the next hundred. The
+        # second roll call of 2012-01-17 (p.4, the Mayor abstaining) and the second of January 25 (p.82), in one file
+        # and both on a request to the Clerk, are two votes.
+        if base:
+            led = TranscriptLedger(
+                [v.model_copy(update={"roll_call_seq": v.roll_call_seq + base}) for v in led.votes],
+                [dc_replace(e, roll_call_seq=e.roll_call_seq + base) if e.roll_call_seq else e for e in led.exceptions],
+                led.roster)
+        base = 100 * (1 + max([base] + [v.roll_call_seq for v in led.votes]) // 100)
         votes += led.votes
         roster |= led.roster
         excs += [e if d == meeting_date else
@@ -4684,7 +5392,9 @@ def build_transcript_votes(
 
 
 _PRESENT_REPLY = re.compile(r"(?i)^\W*(?:here|present|yes)\b")
-_REVOTE = re.compile(r"(?i)\bre-?vote\b|\bcall\s+the\s+roll\s+again\b|\bredo\s+the\s+vote\b")
+# ('So, I correct that to $1,165,038. So move. -- You want to just take the roll again? MADAM CLERK: Roll again?', 2017-04-04
+# p.55, on Resolution 92-17, though Commissioner Rogers had already said 'Resolution 87-17', the next one)
+_REVOTE = re.compile(r"(?i)\bre-?vote\b|\b(?:(?:call|take)\s+the\s+)?roll\s+again\b|\bredo\s+the\s+vote\b")
 
 
 def _is_revote(window: str) -> bool:
@@ -4777,6 +5487,7 @@ def labels_for(source_file: str, calls: list[RollCall], items: list[AgendaItem],
                path: Path = ROLL_CALL_LABELS) -> dict[int, list[MeasureMatch]]:
     """{roll call: its measure}, for the file's roll calls in reference/roll_call_labels.csv. A row holds the page
     of the vote and words said just before it or in its answers; it is used only if exactly one roll call fits both.
+    Several rows for one roll call are the several measures it was a vote on.
     (``calls`` are one sitting's: a row for a page outside it belongs to the file's other sitting.)"""
     out: dict[int, list[MeasureMatch]] = {}
     before = {rc.seq: _spaces(rc.window) for rc in calls}
@@ -4794,7 +5505,7 @@ def labels_for(source_file: str, calls: list[RollCall], items: list[AgendaItem],
         summary = _label_summary(mid, row["summary"], items)
         if mid.startswith("ORD ") and action and not row["summary"]:
             summary += f" ({action})"
-        out[fits[0]] = [MeasureMatch(mid, summary, action, "read_by_hand")]
+        out.setdefault(fits[0], []).append(MeasureMatch(mid, summary, action, "read_by_hand"))
     return out
 
 
@@ -4838,13 +5549,156 @@ def the_ordinance_left(read: list[tuple[RollCall, list[MeasureMatch]]], items: l
             vote: [MeasureMatch(mid, f"{item.description} (adoption)", "adoption", "only_one_left")]}
 
 
+def the_introduction_left(read: list[tuple[RollCall, list[MeasureMatch]]], items: list[AgendaItem]
+                          ) -> dict[int, list[MeasureMatch]]:
+    """The one ordinance on the agenda for introduction that no vote names, where one unnamed vote moved an ordinance 'to a
+    second reading' and some of the ordinance's own words, or its number, were read: 'An ordinance authorizing a special
+    emergency appropriation ... for the costs of the revaluation, 3419' (2019-04-16 p.25)."""
+    due = {a.measure_id: a for a in items if a.item_type == "ordinance_intro" and not _PUT_OFF_ON_AGENDA.match(a.description)}
+    for _, found in read:
+        for mm in found:
+            due.pop(mm.measure_id, None)
+    moved = {rc.seq: _motion_turn(rc.window) for rc, found in read if len(found) == 1
+             and found[0].measure_id.startswith("UNIDENTIFIED") and _ORD_INTRO_FORMULA.search(_motion_turn(rc.window))}
+    if len(due) != 1 or len(moved) != 1:
+        return {}
+    (mid, item), = due.items()
+    (seq, turn), = moved.items()
+    number = mid.split()[-1]
+    own = _tokens(item.description) - _GENERIC_AGENDA_WORDS
+    if not (re.search(rf"(?<!\d){number[:2]}\W{{0,2}}{number[2:]}(?!\d)", turn) or len(own & _tokens(turn)) >= max(2, len(own) / 3)):
+        return {}
+    return {seq: [MeasureMatch(mid, f"{item.description} (introduction)", "introduction", "only_one_left")]}
+
+
+# 'Make a motion we close.' (2016-07-05 p.17), 'I make a motion that we close tonight's session.' (2018-03-20 p.87), 'There's no
+# further business this evening.' (2025-11-05 p.60); not 'close the public hearing'
+_MOVES_TO_CLOSE = re.compile(r"(?i)\b(?:motion|moves?|need)\b[^.?!]{0,40}\bclose\b(?!\s+(?:the\s+|this\s+)?(?:public|hearing))"
+                             r"|\b(?:close|adjourn)\s+(?:the|this|tonight'?s)\s+(?:regular\s+)?(?:portion\s+of\s+the\s+)?(?:meeting|session)\b"
+                             r"|\bno\s+(?:further|other)\s+business\b")
+_MEETING_ENDED = re.compile(r"(?i)\bmeeting\s+(?:was\s+)?(?:adjourned|concluded|closed)\b|\bend\s+of\s+recording\b|\bproceedings?\s+concluded\b")
+
+
+def the_meeting_closed(read: list[tuple[RollCall, list[MeasureMatch]]]) -> dict[int, list[MeasureMatch]]:
+    """The unnamed vote that ends the meeting: a motion 'to close' that no other vote follows before the recording's
+    end ('Anybody else want to address the Board of Commissioners this evening? Seeing none. -- Move that we close.',
+    2017-08-01 p.20, the last words of the night), or the last vote, where the transcript prints 'Meeting adjourned at
+    8:11 p.m.' in its last answer (2013-02-19 p.30)."""
+    out: dict[int, list[MeasureMatch]] = {}
+    for k, (rc, found) in enumerate(read):
+        if len(found) != 1 or not found[0].measure_id.startswith("UNIDENTIFIED"):
+            continue
+        # (a workshop's transcript can be bound after the public meeting's, 2019-09-03 p.45)
+        if k + 1 < len(read) and not _MEETING_ENDED.search(read[k + 1][0].window[:200]):
+            continue
+        said = " ".join(e.full or e.raw for e in rc.entries[-1:])
+        if _MOVES_TO_CLOSE.search(rc.window[-900:]) or _MEETING_ENDED.search(said):
+            out[rc.seq] = [MeasureMatch("ADJOURN", "Motion to close the meeting", "approval", "procedural")]
+    return out
+
+
+# Resolutions passed at nearly every meeting in the same words ('WHEREAS, raffle applications have been received ... the
+# aforementioned licenses are approved'): read without the number, nothing but its kind tells such a one from the night's others
+_KINDS = tuple((name, re.compile(rx, re.I)) for name, rx in (
+    ("raffle licences", r"\braffles?\b"),
+    ("recreation refunds", r"\brefund.{0,80}\brecreation"),
+    # (within the year's budget, N.J.S.A. 40A:4-58, or of last year's reserves, 40A:4-59: the agendas print either as 'Budget Transfer')
+    ("transfers", r"40A:?\s*4\s*-\s*5[89]|budget\s+transfers?|transfers?\s+(?:of\s+)?appropriations?|appropriation\s+reserves?"
+                  r"|appropriations?\s+of\s+reserves?"),
+    ("water refunds", r"\brefund.{0,80}(?:water|utility)\s*(?:and\s+sewer\s+)?charges?"),
+    ("tax refunds", r"\brefund.{0,80}(?:propert(?:y|ies)\s+tax|tax\s+(?:charges|payments|court)|\btaxes)"),
+    ("tree permits", r"tree\s+(?:removal\s+)?permit"),
+    ("holidays", r"paid\s+holidays|holiday\s+schedule"),
+    ("vehicle sales", r"abandoned\s+vehicles?|auction\s+of\s+vehicles?|vehicles?\s+auction"),
+    ("honorees", r"\bsalute\s+and\s+congratulate")))
+
+
+def _kind(text: str) -> str | None:
+    words = _spaces(text)
+    return next((name for name, rx in _KINDS if rx.search(words)), None)
+
+
+def _figures_said(text: str) -> set[str]:
+    """Dollar figures of $100 or more as a transcript prints them, with the sign or without ('for total of 57, 000',
+    'to a total amount of $1.5 million', '$151,e600'), in the form _amounts gives them."""
+    out = _amounts(re.sub(r",\s?e?(?=\d{3}\b)", ",", text))
+    for whole, cents in re.findall(r"(?<![\d.,-])(\d{1,3}(?:,\s?\d{3})+)(?:\.(\d{2}))?(?![\d-])", text):
+        n = re.sub(r"\D", "", whole)
+        out.add(n if not cents or cents == "00" else f"{n}.{cents}")
+    return out | {str(round(float(m) * 1_000_000)) for m in re.findall(r"\$\s?(\d+(?:\.\d+)?)\s+million", text)}
+
+
+def _form_figures(text: str) -> set[str]:
+    """Every amount of $100 or more in a signed form's own words, with those of a list's columns, which print no dollar sign
+    ('25 Florence Street ... 120.00/2023', No. 13-23)."""
+    start = _FORM_BODY_START.search(text)
+    if not start:
+        return set()
+    end = _FORM_BODY_END.search(text, start.end())
+    body = text[start.start(): end.start() if end else len(text)]
+    columns = re.findall(r"(?<![\d.,$-])(\d{1,3}(?:,\d{3})+|\d{3,6})\.(\d{2})(?!\d)", body)
+    return _figures_said(body) | {n.replace(",", "") + ("" if cents == "00" else f".{cents}") for n, cents in columns}
+
+
+def the_resolutions_left(read: list[tuple[RollCall, list[MeasureMatch]]], agenda: list[AgendaItem],
+                         texts: MeasureTexts | None, done: frozenset[str]) -> dict[int, list[MeasureMatch]]:
+    """A standard resolution read without its number (_KINDS), when it is the one such reading of the sitting not yet tied
+    to a resolution and one resolution of its kind has no vote: the raffle licences of 2018-10-16 (p.62), 'I move the
+    resolution', are No. 234-18. Of 488 readings whose number is known some other way, 486 are the one resolution of their
+    kind that night; the other two are a single vote on two resolutions, and a number another member said in passing
+    (2012-08-07 p.16). Several of a kind are told apart by their totals (three transfers of 2009 reserves on 2010-03-16,
+    'for total of 57, 000' being No. 81-10, $57,000.00). The last one left must share an amount with the reading, where both
+    give any: a list of refunds is read out item by item, without its total.
+    A parade's honorees, each with a resolution of their own, are read and voted on together ('I so proudly move this
+    resolution', 2019-02-05 p.25: Nos. 40-19 to 44-19)."""
+    forms = texts.text if texts else {}
+    lines = {a.measure_id: a.description for a in reversed(agenda) if a.item_type == "resolution"}
+    taken = {mm.measure_id for _, found in read for mm in found} | done
+    free: dict[str, dict[str, tuple[set[str], set[str]]]] = {}     # kind -> resolution -> its totals, all its amounts
+    for mid in sorted({*lines, *(m for m in forms if m.startswith("RES "))} - taken,
+                      key=lambda m: (int(re.search(r"\d+", m).group()), m)):
+        line, form = lines.get(mid, ""), forms.get(mid, "")
+        if not _PUT_OFF_ON_AGENDA.match(line) and (kind := _kind(line or _form_body(form)[:1500])):
+            listed, printed = _figures_said(line), _form_figures(form)
+            free.setdefault(kind, {})[mid] = ({max(x, key=float) for x in (listed, printed) if x}, listed | printed)
+    unread: dict[str, dict[int, set[str]]] = {}
+    for rc, found in read:
+        turn = _motion_turn(rc.window)
+        if (len(found) == 1 and found[0].measure_id.startswith("UNIDENTIFIED") and re.search(r"resol", turn, re.I)
+                and (kind := _kind(turn))):
+            unread.setdefault(kind, {})[rc.seq] = _figures_said(turn)
+    out: dict[int, list[str]] = {}
+    for kind, calls in unread.items():
+        left = dict(free.get(kind, {}))
+        if kind == "honorees":
+            if len(calls) == 1 and left:
+                out[next(iter(calls))] = list(left)
+            continue
+        while True:                    # a reading that carries the total of one resolution left, and of no other
+            sure = {seq: fits[0] for seq, said in calls.items()
+                    if len(fits := [m for m, (totals, _) in left.items() if totals & said]) == 1}
+            sure = {seq: m for seq, m in sure.items() if list(sure.values()).count(m) == 1}
+            if not sure:
+                break
+            for seq, m in sure.items():
+                out[seq] = [m]
+                del calls[seq], left[m]
+        if len(calls) == 1 and len(left) == 1:
+            (seq, said), = calls.items()
+            (mid, (_, amounts)), = left.items()
+            if not (said and amounts) or said & amounts:
+                out[seq] = [mid]
+    return {seq: [MeasureMatch(m, lines.get(m) or _resolution_title(forms.get(m, m)), "adoption", "only_one_left") for m in ms]
+            for seq, ms in out.items()}
+
+
 def _build_transcript_sitting(
     source_file: str, pages: list[PageText], meeting_date: dt.date | None, agenda: list[AgendaItem],
     measure_texts: MeasureTexts | None = None, adopted_before: frozenset[str] = frozenset(),
     ordinance_ok: Callable[[str], bool] | None = None, ordinance_files: list[AgendaItem] | None = None,
 ) -> TranscriptLedger:
-    """One sitting's votes. Where reading it leaves one ordinance for the one unnamed hearing and vote, the sitting is
-    read again with that settled."""
+    """One sitting's votes. Where reading it leaves one ordinance for the one unnamed hearing and vote, or one resolution
+    of a standard kind for the one unnamed reading of that kind, the sitting is read again with that settled."""
     items = [*agenda, *(ordinance_files or [])]
     settled = labels_for(source_file, parse_transcript_rollcalls(pages), items)
 
@@ -4852,7 +5706,8 @@ def _build_transcript_sitting(
         return _read_sitting(source_file, pages, meeting_date, agenda, measure_texts, adopted_before, ordinance_ok,
                              ordinance_files, settled)
     ledger, found = read()
-    left = the_ordinance_left(found, items)
+    left = (the_meeting_closed(found) | the_ordinance_left(found, items) | the_introduction_left(found, items)
+            | the_resolutions_left(found, agenda, measure_texts, adopted_before))
     if left:
         settled = {**left, **settled}
         ledger, _ = read()
@@ -4865,7 +5720,7 @@ def _read_sitting(
     ordinance_files: list[AgendaItem] | None, settled: Mapping[int, list[MeasureMatch]],
 ) -> tuple[TranscriptLedger, list[tuple[RollCall, list[MeasureMatch]]]]:
     """A sitting's votes, and each roll call with the measures found for it. ``settled``: roll calls whose measure is
-    known already (labels_for, the_ordinance_left)."""
+    known already (labels_for, the_ordinance_left, the_introduction_left, the_resolutions_left)."""
     calls = parse_transcript_rollcalls(pages)
     for rc in calls:               # the reporter's spelling ('RODGERS', 'SCARPELI') -> the member
         for e in rc.entries:
@@ -4910,7 +5765,8 @@ def _read_sitting(
     closed_together: tuple[str, ...] = ()     # ordinances whose hearing the last roll call closed together
     heard_closed: set[str] = set()            # ordinances whose hearing a roll call at this sitting has closed
     yy = f"{meeting_date.year % 100:02d}" if meeting_date else r"\d{2}"
-    spoken_at = {rc.seq: set(_spoken_resolutions(rc.window, yy)) for rc in calls} if measure_texts else {}
+    lines = {a.measure_id: a for a in agenda}
+    spoken_at = {rc.seq: set(_numbers_moved(rc.window, yy, lines)) for rc in calls} if measure_texts else {}
     # a number said at a roll call claims it, unless what was read there is another resolution's text
     spoken_all = {r for rc in calls if rc.seq in spoken_at
                   for r in spoken_at[rc.seq] - _said_not_read(rc.window, spoken_at[rc.seq], measure_texts)}
@@ -4975,7 +5831,7 @@ def _read_sitting(
                     spoken_all - spoken_at.get(rc.seq, set()), ok, number_reused,
                     frozenset(m for q, m in claims.items() if q != rc.seq) - {claims.get(rc.seq)},
                     allowed(ordinance_files), closed_together, frozenset(heard_closed), misnumbered, renumbered,
-                    frozenset(n for n, q in closes_at.items() if q != rc.seq))
+                    frozenset(n for n, q in closes_at.items() if q != rc.seq), claims.get(rc.seq))
 
             if rc.seq in settled:
                 matches = list(settled[rc.seq])
@@ -5034,6 +5890,9 @@ def _read_sitting(
                     # measure excepted
                     if not e.corrected:
                         excs.append(Exception_(e.page, mm.measure_id, e.name, e.raw.strip(), "vote_corrected"))
+                elif e.value in (VoteValue.AYE, VoteValue.NAY) and e.part:
+                    excs.append(Exception_(e.page, mm.measure_id, e.name, f"{e.raw.strip()} \u2026 {e.part}"[:600],
+                                           "partial_abstention", roll_call_seq=rc.seq))
                 elif e.value in (VoteValue.AYE, VoteValue.NAY) and _PARTIAL_ABSTAIN.search(said):
                     # 'Aye, with the exception of Item Number 25-00890, which I abstain on.' The vote on the
                     # measure stands; the abstention on part of it is kept, word for word, as an exception.
@@ -5042,8 +5901,10 @@ def _read_sitting(
                 elif e.value in (VoteValue.AYE, VoteValue.NAY) and (_PARTIAL_EXCEPT.search(said)
                                                                     or mixed_stated_votes(said)):
                     # 'With the exception of December 20th, aye.': the member excepted part of the measure
-                    # without saying whether that part was an abstention or a no.
-                    excs.append(Exception_(e.page, mm.measure_id, e.name, e.raw, "partial_exception",
+                    # without saying whether that part was an abstention or a no; 'Yes, on all but Purchase Order
+                    # 1300. I vote no on that.' (2013-03-05 p.4) says so.
+                    excs.append(Exception_(e.page, mm.measure_id, e.name, e.raw,
+                                           "partial_nay" if e.value is VoteValue.AYE and _PART_NO.search(said) else "partial_exception",
                                            roll_call_seq=rc.seq))
             # Members not captured on this roll call: ABSENT only when the record shows them away at this point
             # (absent at attendance, or said to have left). Otherwise the record is silent -> exception, not a guess.
@@ -5132,14 +5993,60 @@ def store_agenda(conn: sqlite3.Connection, source_file: str, meeting_date: dt.da
     )
 
 
+def bound_agenda(pages: list[PageText], meeting_date: dt.date | None) -> list[AgendaItem]:
+    """The items of the final agenda filed with a meeting's minutes (October 2014 to March 2016), [] if none is.
+
+    It lists what was added after the agenda was posted online: 'No. 268-15/Establish Guidelines for Recording of Board
+    Meetings by Private Citizens' (2015-09-15_minutes_Minutes_f09438.pdf p.51) is on no posted agenda. It is the page
+    headed AGENDA ('AGEEN DDA', 'AGE DA' in a scan) that prints the meeting's own date, and the pages after it down to
+    the ADJOURNMENT heading."""
+    if not meeting_date:
+        return []
+    day = re.compile(rf"(?i)\b{meeting_date:%B}\s+{meeting_date.day}\s*,\s*{meeting_date.year}\b")
+    for i, page in enumerate(pages):
+        head = re.sub(r"[^A-Za-z]", "", page.text[:60]).upper()
+        if not (head.startswith("AGE") and re.search(r"(?i)\bROLL\s+CALL\b", page.text)
+                and re.search(r"(?i)\bopen\s+public\s+meeting", page.text) and day.search(page.text[:900])):
+            continue
+        for n, last in enumerate(pages[i:i + 6], 1):
+            if re.search(r"(?im)^\W*ADJOURNMENT\b", last.text):
+                return agenda_year_typos(parse_agenda(pages[i:i + n]), meeting_date)
+    return []
+
+
+def store_bound_agenda(conn: sqlite3.Connection, source_file: str, meeting_date: dt.date | None, pages: list[PageText]) -> int:
+    """Store the items of the final agenda filed with the minutes (bound_agenda) that the day's posted agendas lack, or
+    print with another subject: No. 332-15 was posted for 2015-11-23 as the Advanced Mechanical change order; the final
+    agenda has 'Authorize Corrective Action Plan for Audit Year 2014', which is what was signed under that number (the
+    change order was passed on 2015-12-15 as No. 376-15). The posted agendas must be stored first."""
+    conn.execute("DELETE FROM agenda_items WHERE source_file = ?", (source_file,))
+    final = bound_agenda(pages, meeting_date)
+    if not final:
+        return 0
+    posted = {(a.measure_id, a.item_type): _tokens(a.description) for a in load_agenda(conn, meeting_date)}
+
+    def new(a: AgendaItem) -> bool:
+        was, now = posted.get((a.measure_id, a.item_type)), _tokens(a.description)
+        return was is None or bool(was and now) and len(was & now) < 0.3 * min(len(was), len(now))
+    rows = [a for a in final if new(a)]
+    store_agenda(conn, source_file, meeting_date, rows)
+    return len(rows)
+
+
 def load_agenda(conn: sqlite3.Connection, meeting_date: dt.date | None) -> list[AgendaItem]:
+    """The day's agenda items: the posted agendas', and those only the final agenda filed with the minutes has
+    (store_bound_agenda), whose line stands where the two print a number with different subjects."""
     if not meeting_date:
         return []
     rows = conn.execute(
-        "SELECT measure_id, item_type, sponsor, description, page_number FROM agenda_items "
-        "WHERE meeting_date = ? ORDER BY rowid", (meeting_date.isoformat(),)).fetchall()
+        "SELECT a.measure_id, a.item_type, a.sponsor, a.description, a.page_number, COALESCE(f.document_type, '') = 'minutes' "
+        "FROM agenda_items a LEFT JOIN processed_files f ON f.source_file = a.source_file "
+        "WHERE a.meeting_date = ? ORDER BY a.rowid", (meeting_date.isoformat(),)).fetchall()
+    final = {(r[0], r[1]) for r in rows if r[5]}
     out = []
-    for mid, kind, sponsor, description, page in rows:
+    for mid, kind, sponsor, description, page, bound in rows:
+        if (mid, kind) in final and not bound:
+            continue
         *_, description = _SECOND_ITEM.split(description) if (two := _SECOND_ITEM.search(description)) else (description,)
         out.append(AgendaItem(mid, kind, sponsor or "", description, int(two.group(1)) if two and two.group(1) else page))
     return out
@@ -5322,6 +6229,7 @@ def store_transcript(conn: sqlite3.Connection, source_file: str, meeting_date: d
     (recording a source_conflict exception if they disagree)."""
     conn.execute("DELETE FROM votes WHERE source_file = ? AND vote_basis != 'certified_grid'", (source_file,))
     conn.execute("DELETE FROM vote_exceptions WHERE source_file = ? AND basis != 'certified_grid'", (source_file,))
+    conn.execute("DELETE FROM spoken_votes WHERE source_file = ?", (source_file,))
     certified: dict[tuple[str, str, str], str] = {}
     days = {d for d in [meeting_date] + [v.meeting_date for v in ledger.votes] if d}
     for d in days:
@@ -5374,8 +6282,13 @@ def store_transcript(conn: sqlite3.Connection, source_file: str, meeting_date: d
                              (source_file, v.page_number, day, v.measure_id, v.commissioner,
                               f"{v.vote_basis or 'transcript'}={v.vote.value} certified={cv}", "source_conflict"))
             # The signed form's mark stands; a member whose column it left blank or unreadable (2024-06-18
-            # RES 164-24 marks only Tucci, absent) keeps the answer the transcript records.
+            # RES 164-24 marks only Tucci, absent) keeps the answer the transcript records. The answer itself is
+            # kept beside the form's row, with its page.
             if cv:
+                conn.execute("INSERT OR REPLACE INTO spoken_votes (source_file, page_number, meeting_date, measure_id, "
+                             "roll_call_seq, commissioner, vote, action, vote_basis) VALUES (?,?,?,?,?,?,?,?,?)",
+                             (source_file, v.page_number, day, v.measure_id, v.roll_call_seq, v.commissioner, v.vote.value,
+                              v.action, v.vote_basis or "transcript"))
                 continue
         conn.execute(
             "INSERT OR REPLACE INTO votes (source_file, page_number, meeting_date, measure_id, measure_summary,"
@@ -5763,9 +6676,11 @@ def _number_above_label(text: str, yys: set[str]) -> tuple[str | None, bool]:
 
 
 def certified_attachment_start(pages: list[PageText]) -> int | None:
-    """Index of the first page of certified resolutions/ordinances filed after the minutes text."""
+    """Index of the first page of certified resolutions/ordinances filed after the minutes text; 0 for a packet
+    posted as minutes that is nothing but forms (the reorganization of 2024-05-21, whose first form, the Mayor's
+    appointment by Resolution 116-24, had been passed over)."""
     for i, p in enumerate(pages):
-        if i and _is_attachment_page(p):
+        if _is_attachment_page(p):
             return i
     return None
 

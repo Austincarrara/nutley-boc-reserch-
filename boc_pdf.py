@@ -131,9 +131,21 @@ def second_column_at(words: list[dict]) -> float | None:
     return None
 
 
+def _blacked_out(page) -> list[dict]:
+    """Where the publisher blacked text out with thick black pen strokes laid over the page (Ink annotations 8 points wide
+    or more): bidders' identification numbers in the 'Bid tally - Tree Removal Services' file, p.3-13. The text layer
+    still holds what is under them. It was withheld, so it is not read."""
+    return [a for a in page.annots if "Ink" in str(a["data"].get("Subtype")) and list(a["data"].get("C") or [1]) in ([0], [0, 0, 0])
+            and float((a["data"].get("BS") or {}).get("W", 1)) >= 8]
+
+
 def page_text(page) -> tuple[str, int]:
     """Text of one pdfplumber page with the text layer repaired (``text_layer_fixes``); returns (text, repairs).
-    A sheet with two transcript pages side by side is read one page after the other."""
+    A sheet with two transcript pages side by side is read one page after the other; what is blacked out is left out."""
+    if covers := _blacked_out(page):
+        page = page.filter(lambda o: o["object_type"] != "char" or not any(
+            a["x0"] <= (o["x0"] + o["x1"]) / 2 <= a["x1"] and a["top"] <= (o["top"] + o["bottom"]) / 2 <= a["bottom"]
+            for a in covers))
     split = second_column_at(page.extract_words())
     if split is not None:
         halves = [page.crop((page.bbox[0], page.bbox[1], split, page.bbox[3])),

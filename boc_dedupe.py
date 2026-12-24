@@ -20,6 +20,10 @@ This module compares stored text and keeps one copy. Both rules are deliberately
                      of their words (salary ordinances for different years), and two transcripts of
                      one date are different sessions.
 
+Part of a transcript can also be another meeting's (:func:`find_repeated_pages`): the reporter's file for August 6,
+2013 breaks off in mid-sentence on page 29 and goes on with the last pages of April 25, 2013, 'MAYOR PETRACCO' written
+over with 'DEPUTY MAYOR EVANS'. Votes, search chunks and law citations are not read from such pages.
+
 A copy keeps its pages (the record of what was posted) and its ordinance header (the posting date),
 but its search chunks, agenda items and law citations are removed so that search results and counts
 see one copy. Certified vote grids read from two copies of the same form are reconciled separately by
@@ -50,6 +54,14 @@ CREATE TABLE IF NOT EXISTS document_copies (
     same_as     TEXT NOT NULL,      -- the copy kept for search and counts
     similarity  REAL NOT NULL,      -- 5-word-shingle Jaccard (1.0 for identical text)
     rule        TEXT NOT NULL       -- identical_text | same_packet_ocr
+);
+CREATE TABLE IF NOT EXISTS repeated_pages (
+    source_file TEXT NOT NULL,      -- a transcript some of whose pages are an earlier meeting's transcript again
+    page_number INTEGER NOT NULL,
+    same_as     TEXT NOT NULL,      -- the earlier meeting's transcript
+    same_page   INTEGER NOT NULL,   -- its page with most of the words
+    similarity  REAL NOT NULL,      -- share of the page's 6-word runs that are on that page or the ones beside it
+    PRIMARY KEY (source_file, page_number)
 );
 """
 
@@ -130,6 +142,76 @@ def find_copies(conn: sqlite3.Connection) -> list[tuple[str, str, float, str]]:
     return sorted(out)
 
 
+# a line said by someone in a court reporter's transcript: 'MADAM CLERK:', 'COMMISSIONER TUCCI:', 'MR. EVANS:'
+_SPOKEN = re.compile(r"(?:COMMISSIONERS?|MAYOR|CLERK|SPEAKER|MR|MS|MRS)\.?\s*[A-Z'\- ]{0,22}[:;]")
+_MIN_REPEAT = 6             # pages in a row; the same resolutions are read aloud at every reorganization meeting
+_MIN_SPOKEN = 5             # of them with people speaking: a packet of signed forms can be filed with two meetings
+
+
+def _runs(text: str, n: int = 6) -> set[int]:
+    words = _WORD.findall(text.lower())
+    return {hash(tuple(words[i:i + n])) for i in range(max(0, len(words) - n + 1))}
+
+
+def find_repeated_pages(conn: sqlite3.Connection) -> list[tuple[str, int, str, int, float]]:
+    """Pages of one meeting's transcript that are an earlier meeting's transcript again: (file, page, the earlier file,
+    its page, share of the words). Six pages or more in a row, in the same order, with people speaking on five."""
+    files = conn.execute(
+        "SELECT source_file, meeting_date FROM processed_files WHERE document_type = 'minutes' AND doc_format = 'transcript' "
+        "AND meeting_date IS NOT NULL AND source_file NOT IN (SELECT source_file FROM document_copies) "
+        "ORDER BY meeting_date, source_file").fetchall()
+    day = {r[0]: r[1] for r in files}
+    spoken: dict[tuple[str, int], set[int]] = {}
+    index: dict[int, list[tuple[str, int]]] = defaultdict(list)
+    for src in day:
+        for page, text in conn.execute("SELECT page_number, text FROM pages WHERE source_file = ?", (src,)):
+            if len(_SPOKEN.findall(text)) >= 3 and len(runs := _runs(text)) >= 30:
+                spoken[(src, page)] = runs
+                for g in runs:
+                    index[g].append((src, page))
+    # pages most of whose words an earlier meeting's page has, by pair of files
+    pairs: dict[tuple[str, str], list[tuple[int, int]]] = defaultdict(list)
+    for (src, page), runs in spoken.items():
+        hits: dict[str, dict[int, int]] = defaultdict(lambda: defaultdict(int))
+        for g in runs:
+            for f, q in index[g] if len(index[g]) <= 12 else ():       # words said at every meeting say nothing
+                if day[f] < day[src]:
+                    hits[f][q] += 1
+        for f, on in hits.items():
+            if sum(on.values()) >= 0.5 * len(runs):
+                pairs[(src, f)].append((page, max(on, key=lambda q: on[q])))
+    out: list[tuple[str, int, str, int, float]] = []
+    for (src, f), found in pairs.items():
+        if len(found) < _MIN_SPOKEN:
+            continue
+        shift = sorted(q - p for p, q in found)[len(found) // 2]       # how far apart the two files' pages are
+        near = {p for p, q in found if abs(q - p - shift) <= 2}
+        own = {n: _runs(t) for n, t in conn.execute("SELECT page_number, text FROM pages WHERE source_file = ?", (src,))}
+        theirs = {n: _runs(t) for n, t in conn.execute("SELECT page_number, text FROM pages WHERE source_file = ?", (f,))}
+
+        def share(p: int) -> float:
+            beside = set().union(*(theirs.get(p + shift + k, set()) for k in (-2, -1, 0, 1, 2)))
+            return len(own.get(p, set()) & beside) / max(1, len(own.get(p, set())))
+
+        run: list[int] = []
+        for p in [*(p for p in sorted(own) if share(p) >= 0.6), max(own) + 9]:
+            if run and p - run[-1] <= 3:                                # a badly scanned page between two of them
+                run += [n for n in range(run[-1] + 1, p + 1) if n in own]
+                continue
+            if len(run) >= _MIN_REPEAT and len(near & set(run)) >= _MIN_SPOKEN:
+                out += [(src, n, f, max((n + shift + k for k in (0, -1, 1, -2, 2)),
+                                        key=lambda q: len(own[n] & theirs.get(q, set()))), round(share(n), 2)) for n in run]
+            run = [p]
+    return sorted(out)
+
+
+def pages_repeated(conn: sqlite3.Connection, src: str) -> set[int]:
+    """The page numbers of a file that repeat another meeting's transcript (empty before the first run)."""
+    if not conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'repeated_pages'").fetchone():
+        return set()
+    return {r[0] for r in conn.execute("SELECT page_number FROM repeated_pages WHERE source_file = ?", (src,))}
+
+
 def mark_copies(conn: sqlite3.Connection, copies: list[tuple[str, str, float, str]]) -> dict[str, int]:
     """Record copies and remove their duplicate search chunks, agenda items and law citations."""
     from boc_rag import delete_chunks, init_fts  # chunk tables and the vector-store tombstones
@@ -150,6 +232,7 @@ def mark_copies(conn: sqlite3.Connection, copies: list[tuple[str, str, float, st
             stats["minutes_votes_removed"] += conn.execute(
                 "DELETE FROM votes WHERE source_file = ? AND vote_basis <> 'certified_grid'", (src,)).rowcount
             conn.execute("DELETE FROM vote_exceptions WHERE source_file = ?", (src,))
+            conn.execute("DELETE FROM spoken_votes WHERE source_file = ?", (src,))
         ids = delete_chunks(conn, src)
         conn.executemany("INSERT OR IGNORE INTO chunk_tombstones (chunk_id) VALUES (?)", [(i,) for i in ids])
         stats["chunks_removed"] += len(ids)
@@ -159,6 +242,16 @@ def mark_copies(conn: sqlite3.Connection, copies: list[tuple[str, str, float, st
             stats["citations_removed"] += conn.execute(
                 "DELETE FROM law_citations WHERE source_file = ?", (src,)).rowcount
     return stats
+
+
+def mark_repeated_pages(conn: sqlite3.Connection, found: list[tuple[str, int, str, int, float]]) -> tuple[int, list[str]]:
+    """Record the pages that repeat another meeting's transcript: how many, and the files whose list changed."""
+    conn.executescript(SCHEMA)
+    before = {tuple(r) for r in conn.execute("SELECT source_file, page_number, same_as FROM repeated_pages")}
+    conn.execute("DELETE FROM repeated_pages")
+    conn.executemany("INSERT INTO repeated_pages (source_file, page_number, same_as, same_page, similarity) "
+                     "VALUES (?,?,?,?,?)", found)
+    return len(found), sorted({s for s, *_ in before ^ {(s, p, f) for s, p, f, *_ in found}})
 
 
 def copy_files(conn: sqlite3.Connection) -> set[str]:
@@ -228,11 +321,14 @@ def run(conn: sqlite3.Connection, rebuild_dates: bool = True) -> dict:
     """Mark copies, reconcile certified readings, and (by default) recompute minutes votes on the dates
     whose certified record changed, so transcript-vs-certified checks see one reading."""
     stats: dict = mark_copies(conn, find_copies(conn))
+    stats["repeated_pages"], changed = mark_repeated_pages(conn, find_repeated_pages(conn))
     stats.update({f"votes_{k}": v for k, v in dedupe_certified_votes(conn).items()})
     conn.commit()
     if rebuild_dates:
-        from boc_ingest import rebuild_minutes_votes  # late import: boc_ingest imports this module
+        from boc_ingest import rebuild_minutes_votes, reindex_file  # late import: boc_ingest imports this module
 
+        for src in changed:
+            stats["votes_dates"] = sorted({*stats["votes_dates"], reindex_file(conn, src)})
         for d in stats["votes_dates"]:
             rebuild_minutes_votes(conn, dt.date.fromisoformat(d))
         conn.commit()

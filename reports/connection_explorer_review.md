@@ -94,9 +94,13 @@ dependent child of a local government officer or employee residing in the same h
 "indirect … personal involvement" is a judgment for the Local Finance Board, which administers the law
 (N.J.S.A. 40A:9-22.3(a)). The records show what he did, not whether the law required it.
 
-**Not in Board of Commissioners records:** the explorer's Planning Board disclosure that 777 Nutley, LLC is
-owned 25% each by Gerard Tucci, Grogan, Canella and Gambino. The Board records never name Tucci's brother.
-The only "Gerard Tucci" in them is RES 43-26 (2026-03-03, Tucci's agenda section): "Gerard Tucci… was the
+**Ownership (corrected 2026-12-23).** The explorer says 777 Nutley, LLC is owned 25% each by Gerard Tucci,
+Grogan, Canella and Gambino. This review first listed that as not checked. The Planning Board application
+confirms it (`2025-08-27_planning_board_Planning_Board_attachment_777-789_Bloomfield_Avenue_5ad221.pdf` p.2),
+and Gerard Tucci signed the Dec 1, 2025 deed as Managing Member of both sellers (Essex County Register,
+instrument 2026000770). No record opened says which of the four is Commissioner Tucci's brother. The full
+account is in `who_sells_to_whom.md`, section 2.1.
+A Gerard Tucci is also named in RES 43-26 (2026-03-03, Tucci's agenda section): "Gerard Tucci… was the
 high bidder" for a surplus "2020 CAN-AM Defender" at "$200.00"
 (`2026-03-03_resolution_BOC_Resolutions_-_3-3-26_82acd2.pdf` p.19). Its vote form was posted blank and no
 minutes for that meeting are online, so the vote on it is unknown.

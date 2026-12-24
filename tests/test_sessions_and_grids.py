@@ -157,7 +157,7 @@ def test_a_form_whose_header_is_a_page_before_its_vote_grid_is_dated_by_the_head
                             commissioner TEXT, vote_basis TEXT);
         CREATE TABLE pages (source_file TEXT, page_number INTEGER, text TEXT);
         CREATE TABLE agenda_items (meeting_date TEXT, measure_id TEXT);
-        CREATE TABLE vote_exceptions (source_file TEXT, measure_id TEXT, reason TEXT);""")
+        CREATE TABLE vote_exceptions (source_file TEXT, meeting_date TEXT, measure_id TEXT, reason TEXT, basis TEXT);""")
     head = ("BOARD OF COMMISSIONERS Resolution Introduced by: Date: March 13, 2017 Commissioner Alphonse Petracco "
             "Continued from March 7, 2017 Meeting Seconded by: Commissioner Mauro G. Tucci No. {} SETTLEMENT AGREEMENT")
     grid = ("IT IS HEREBY AGREED ... adopted by the Board of Commissioners at a regular meeting held __ M_ar_c_h_1_3 "

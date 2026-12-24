@@ -49,7 +49,13 @@ the records do not answer a question, the agent says so.
    `No. 145-2]`, `Now 59-19` for 259-19) is taken only when the meeting's agenda or minutes name it
    or it sits next to a confirmed number; otherwise the grid is reported (`grid_unassigned`, quoting
    the form's number line) and credited to no resolution. A form filed twice in one packet is
-   stored once; copies marked differently are reported (`grid_conflict`).
+   stored once; copies marked differently are reported (`grid_conflict`). The reader puts back a
+   table's bottom rule when the scan lost it (the "Absent/Excused" row is the last one), counts a mark
+   typed off the centre of its box, and reads a member's column headed by first name or an OCR slip. A
+   table left over from an older form, its member names included (RES 130-21), is not this
+   resolution's vote (`grid_of_older_form`). The 28 forms no reader can take in (faint scans, votes
+   typed on the State's budget sheet) were read by eye: `reference/signed_forms_read_by_eye.csv` gives
+   each one's file, page and marks.
 2. **`transcript`** - the member's own spoken answer to the clerk's roll call in the court-reporter
    transcript. The parser handles reporter typos (`COMMISIONER TUCCI`), spellings (`RODGERS`),
    replies with no transcribed call, remarks in the middle of a roll call ("Could you read that
@@ -368,7 +374,12 @@ certain stays `UNIDENTIFIED`. Further rules, each from a case found in the trans
   into an earlier meeting's file counts as posted. The same section lists Board meetings announced by a
   Sunshine notice on the Township's News page that are missing from the calendar, quoting each notice.
 * Resolution and ordinance PDFs are often posted **before certification** (blank vote grid,
-  `grid_blank`); the weekly sync re-checks recent files and re-ingests a replaced file.
+  `grid_blank`); the weekly sync re-checks recent files and re-ingests a replaced file. A form filled in for
+  one member only (`grid_incomplete`: "ABSTAIN" typed ahead for the member a May 21, 2024 resolution appoints)
+  shows how no one voted, so no vote is stored from it.
+* A posted transcript can go on with another meeting's pages: the August 6, 2013 file is, from p.30, the
+  April 25, 2013 transcript with the presiding member's name changed. `boc_dedupe.find_repeated_pages` finds
+  such runs (six pages or more), the `repeated_pages` table lists them, and nothing is read from them.
 * Votes are recorded only from what the documents show. `vote_exceptions` lists every response that
   was unreadable, every member present but not captured, and every source conflict.
 * A transcript roll call whose measure cannot be identified is stored as `UNIDENTIFIED <date>#<n>`.

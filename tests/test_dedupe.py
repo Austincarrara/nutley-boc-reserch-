@@ -136,3 +136,16 @@ def test_roll_calls_read_from_a_second_copy_of_the_minutes_are_not_counted_twice
     stats = boc_dedupe.mark_copies(conn, boc_dedupe.find_copies(conn))
     assert stats["minutes_votes_removed"] == 1
     assert conn.execute("SELECT source_file FROM votes").fetchall() == [("2010-02-02_minutes_Minutes_3f.pdf",)]
+
+
+def test_what_a_file_blacks_out_is_not_read():
+    """The bid tally for tree removal (posted by the Township) covers numbers with black pen strokes 24 points wide; its text
+    layer still holds them. A signature's thin stroke or a highlighter covers nothing."""
+    from boc_pdf import _blacked_out
+
+    class Page:
+        def __init__(self, *annots):
+            self.annots = [{"x0": 0, "x1": 9, "top": 0, "bottom": 9, "data": a} for a in annots]
+    ink = {"Subtype": "/'Ink'", "C": [0, 0, 0], "BS": {"W": 24}}
+    assert len(_blacked_out(Page(ink))) == 1
+    assert not _blacked_out(Page({**ink, "BS": {"W": 1}}, {**ink, "C": [1, 0.9, 0.4]}, {**ink, "Subtype": "/'Link'"}, {"Subtype": "/'Ink'"}))
