@@ -68,7 +68,7 @@ State rules require a "User-Friendly Budget" section covering staff costs, healt
 **Why it matters.** This is the version meant for people who won't read the full budget. In three straight years it overstated total staff cost by roughly $12 million to $13 million.
 
 **Facts against.**
-- **The adopted budgets used the right amounts.** The 2025 budget carries $11,668,064.00 for health insurance, so the dropped digit didn't change what was spent or taxed.
+- **The adopted budgets used the right amounts.** The 2025 budget estimated $11,668,064.00 for health insurance and budgeted $10,193,064.00 after employees' share (corrected in the twenty-first review), so the dropped digit didn't change what was spent or taxed.
 - The mistakes run in both directions, which looks more like carelessness than a plan.
 - The pension columns may include something the form doesn't explain. I can't rebuild how they were made.
 
@@ -123,7 +123,7 @@ I compared 519 awards that had a stated limit with what was paid, then traced th
 
 ## Checked, and it looks normal
 
-- **Health insurance outside the spending cap.** The 2026 amount, $3,030,402, matches the State's formula.
+- **Health insurance outside the spending cap.** The 2026 amount, $3,030,402, matches the State's formula. A separate question, whether unspent health money should be subtracted under the *tax* cap, is finding SSSS in [HEALTH_COSTS_AND_AMBULANCE_BILLING.md](HEALTH_COSTS_AND_AMBULANCE_BILLING.md).
 - **Most large contracts.** The Banker Group, Nisivoccia, Millennium, Hendricks and Advanced Mechanical all stayed inside their limits once voted increases are counted. One Banker Group increase (RES 72-26) was voted after the contract had ended.
 - **The legal debt limit.** Every source agrees the Township is far below it.
 

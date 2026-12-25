@@ -31,6 +31,8 @@ A shared name is not proof of a shared person. Rows marked `[LEAD-UNVERIFIED]` r
 
 **For the Board.** It had asked for the squad's records and been refused. The Township Attorney said in August 2020, "they decided they weren't going to give us the documents". The squad's own audit found the loss.
 
+**The billing firm.** The Township kept the squad's ambulance billing firm in 2021 and still pays its successor. I found no vote after the contract ended in May 2022 ([QQQQ](HEALTH_COSTS_AND_AMBULANCE_BILLING.md)).
+
 **Questions**
 
 - Does the Township now own any claim to repayment or insurance, since it received the squad's assets?

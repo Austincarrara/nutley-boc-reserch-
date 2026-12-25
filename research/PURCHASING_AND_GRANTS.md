@@ -81,6 +81,7 @@ Researched December 24, 2026. This is the seventh review, after [FINDINGS.md](FI
 | Water | 2 | $160,540.02 |
 | Revenue and Finance | 1 | $87,967.39 |
 
+- **What this test misses.** It looks at single large orders. Vendors paid through many small ones are in [UUUU](HEALTH_COSTS_AND_AMBULANCE_BILLING.md).
 - **The likely innocent reason.** Each fall from 2017 to 2024 the Board let staff buy from "any approved New Jersey State Contract Vendor" without naming one. In 2015 it had listed every vendor and contract number (RES 343-15). So the public lost the list, not necessarily the rule (`data/state_contract_resolutions.csv`).
 - **Ocean Computer Group.** It has been paid $1,928,060.18 since 2016. Eleven orders, $1,009,838.85, are on this list. The first resolution I found naming it is from July 2026. Dell lists Ocean as a seller under a State contract, which may explain all of it. I found no gifts from the firm.
 - **Cifelli & Son, order 25-00886.** Public Works paid $199,093.50 on July 1, 2025. The Board names Cifelli's other jobs, but I found no vote for this one. It may be county co-op curb work. The firm was also a subcontractor on Township road jobs around then: see [III](OVERLAP_MAP.md#iii-the-losing-bidder-that-became-the-subcontractor).

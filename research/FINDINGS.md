@@ -237,6 +237,19 @@ This review checked every source the older repo cites and followed the new ones.
 | OOOO | Seven of 12 current Planning Board names have been on party committee ballots | | Medium; background only |
 | PPPP | The signed 2026 uniform contract gives a different reason than the one read aloud and voted on | $168,500 limit | Strong on the wording; small in effect |
 
+### Added in the twenty-first review
+
+Details, facts against and sources are in [HEALTH_COSTS_AND_AMBULANCE_BILLING.md](HEALTH_COSTS_AND_AMBULANCE_BILLING.md).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| QQQQ | The ambulance billing contract ended May 4, 2022. Payments went on, to a company no vote names | $291,578.50 | Strong on the gap; an older allegation about the firm is one person's word, and was denied |
+| RRRR | Employee health insurance was over-budgeted ten years running, and the leftovers were moved to other uses | about $7,755,873 | Strong; from the audits |
+| SSSS | The tax-cap worksheet never subtracts unspent health money, which the law seems to require | $1,209,191 claimed in 2025 | Strong on the figures; the State must confirm the reading |
+| TTTT | Three commissioners have Township health coverage. The 2025 form shows them paying $148.57 toward $103,896 | $3,416.91 short, if right | Medium; may be a form error |
+| UUUU | Vendors that pass the bid limit only when small orders are added up | fuel oil: $3,503,021.06 | Weak alone; probably State contracts |
+| VVVV | The yearly bank plan has a vote on file for three of the last ten years | | Weak; may be unposted |
+
 ## 1. Gifts during a no-bid contract
 
 - **Contract.** RES 323-23 (December 19, 2023) hired Iacullo, Martino & Reinitz for tax appeals as "a non-fair and open contract", up to $42,000, "from January 1, 2024 through December 31, 2024". It says "the contract will prohibit them from making any reportable contributions through the term of the contract" (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.9). All five members voted yes, Tucci included.

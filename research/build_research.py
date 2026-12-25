@@ -8,7 +8,7 @@ ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTI
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
 PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md,
 PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md, NOTICES_RATES_AND_PRICES.md, EARLIER_RESEARCH_REVIEW.md,
-DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md and PARTY_COMMITTEES_AND_SOURCES.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild eighteen hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
+DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md and HEALTH_COSTS_AND_AMBULANCE_BILLING.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild eighteen hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
 IRS filings), rescue_plan_projects.csv (from Treasury), state_contaminated_sites.csv (from the State's map layer), rescue_plan_reclassified.csv (checked below), earlier_claims_checked.csv, public_building_permits.csv (from the State's permit data), water_violations.csv and epa_water_orders.csv (from EPA)
@@ -16,7 +16,7 @@ party_committee_overlap.csv (from election results), older_repo_sources_checked.
 and water_report_lead_limit.csv (read from the Township's yearly water reports). It does recheck the Township
 page and words given in the second and third. It cannot recheck outside websites.
 """
-import csv, datetime as dt, os, random, re, sqlite3, sys
+import csv, datetime as dt, os, random, re, shutil, sqlite3, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'data', 'boc.sqlite3')
@@ -1935,6 +1935,124 @@ with open(os.path.join(HERE, '..', 'reference', 'board_rosters.csv'), newline=''
 check('Planning Board names and party ballots', (len(_pb), len([r for r in PC if 'Planning Board' in r['public_role'] and 'until December 2025' not in r['public_role']])), (12, 7))
 with open(os.path.join(HERE, 'data', 'older_repo_sources_checked.csv'), newline='') as f: OS = [r['result'] for r in csv.DictReader(f)]
 check('older repo sources', [OS.count(k) for k in ('Already on file', 'Already used', 'New and checked', 'Not opened', 'Gone')], [30, 2, 12, 4, 1])
+
+# ---------- twenty-first review: HEALTH_COSTS_AND_AMBULANCE_BILLING.md ----------
+# QQQQ ambulance billing
+J20 = '2020-07-21_minutes_Minutes_c07e39.pdf'
+quote(J20, 35, 'We were being quoted 6 to 7 percent'); quote(J20, 35, 'Commissioner Petracco called our chief, furious')
+quote(J20, 36, 'does so much for the town, and this is an election year, and that we could not switch billing providers')
+quote(J20, 36, 'this billing agency finally did come down to 9 percent'); quote(J20, 41, 'stop making things up because you want to smear me')
+quote(J20, 41, 'bring the person that I said it to and bring them to the meeting'); quote(J20, 43, "But you're also an employee, right?")
+A21, M21 = '2021-04-06_resolution_BOC_Resolutions_-_4-6-21_329f5a.pdf', '2021-05-04_resolution_BOC_Resolutions_-_5-4-21_f917d0.pdf'
+quote(A21, 12, 'is currently utilizing Revenue Guard'); quote(A21, 12, 'replies to this RFP are due in Municipal Clerk\'s Office on April 7, 2021')
+quote(M21, 4, 'as a non-fair and open contract'); quote(M21, 4, 'is May 4, 2021 through May 4, 2022 and may be extended as approved by this governing body')
+quote(M21, 5, 'Amount: $75,000.00')
+check('billing measures since 2021', sorted({m for m, in q("select measure_id from agenda_items where meeting_date>='2021-01-01' and (lower(description) like '%ambulance%billing%' or lower(description) like '%revenue guard%' or lower(description) like '%coronis%' or lower(description) like '%ems billing%')")}), ['RES 111-21', 'RES 67-21', 'RES 78-21'])
+check('billing firm not named outside bill lists after May 2021', q("select count(*) from pages where source_file>'2021-05-05' and source_file<'2027' and source_file not like '%ill_%ist%' and (lower(text) like '%coronis%' or lower(text) like '%revenue guard%')"), [(0,)])
+check('no gift from the billing firm', q("select count(*) from campaign_contributions where upper(coalesce(employer,'')||' '||contributor) like '%REVENUE GUARD%' or upper(coalesce(employer,'')||' '||contributor) like '%CORONIS%'"), [(0,)])
+_co = dict(q("select substr(meeting_date,1,4),round(sum(amount),2) from payments where upper(vendor) like '%CORONIS%' group by 1"))
+check('billing firm paid', round(sum(_co.values()), 2), 320025.60)
+check('billing firm paid after May 4, 2022', paid("upper(vendor) like '%CORONIS%' and meeting_date>'2022-05-04'"), 291578.50)
+check('competitive contracting list', 'n. Emergency medical billing services' in law('N.J.S.A. 40A:11-4.1'), True)
+check('contract length', 'shall be awarded for a period not to exceed 24 consecutive months' in law('N.J.S.A. 40A:11-15'), True)
+# The database skips some sideways audit pages. Where the PDFs are present (data/pdfs, not in git), read those pages directly.
+def audit_pdf(y):
+    f = os.path.join(os.path.dirname(os.path.abspath(DB)), 'pdfs', AUD[y])
+    if not os.path.exists(f) or not shutil.which('pdftotext'): return None
+    return subprocess.run(['pdftotext', '-layout', f, '-'], capture_output=True, text=True).stdout
+APDF = {y: audit_pdf(y) for y in range(2016, 2026)}
+if None in APDF.values(): print('note: audit PDFs not present, so the figures on sideways audit pages were not rechecked')
+def in_audit(y, label, *amounts):   # every amount is printed on one line that starts with the label
+    if APDF[y] is not None:
+        check(f'{label} {y}', any(label in l and all(f'{a:,.2f}' in l for a in amounts) for l in APDF[y].split('\n')), True)
+_ems = {2021: 246605.28, 2022: 718832.92, 2023: 727916.87, 2024: 746283.07, 2025: 735389.31}
+for y, v in _ems.items(): in_audit(y, 'Emergency Management Services Transportation Billing', v)
+save('ambulance_billing.csv', ['year', 'ambulance_income_in_audit', 'paid_to_billing_firm', 'paid_as_percent_of_income', 'vote_found_naming_the_firm'],
+     [(y, f'{_ems[y]:.2f}' if y in _ems else 'not audited yet', f"{_co[str(y)]:.2f}", f'{100*_co[str(y)]/_ems[y]:.1f}' if y in _ems else '', 'RES 78-21 and RES 111-21 (as Revenue Guard)' if y == 2021 else 'none') for y in range(2021, 2027)])
+check('2022-2025 rate', (round(sum(_co[str(y)] for y in range(2022, 2026)), 2), round(100*sum(_co[str(y)] for y in range(2022, 2026))/sum(_ems[y] for y in range(2022, 2026)), 1)), (249975.50, 8.5))
+
+# RRRR and SSSS health insurance budget: the audits' Group Insurance lines
+def _gi(y):  # (adopted, modified, charged, reserved) rows, then the prior year's (opening, after transfers, paid, lapsed) rows
+    out = []
+    for t, in q('select text from pages where source_file=? order by page_number', AUD[y]):
+        for m in re.finditer(r'Group Insurance Plan for Employees(?: \(P\. ?L\. ?2007, C\. ?62\))?((?:\s+[\d,]+\.\d\d)+)', t): out.append([num(x) for x in m.group(1).split()])
+    return out
+HB = {2016: (7006400.00, 6921700.00, 204399.20, 23105.50), 2017: (7387857.00, 7356707.00, 667915.59, 34165.40), 2018: (7387857.00, 7324657.00, 834866.28, 33468.41),
+      2019: (6758375.00, 6687375.00, 1097852.62, 30320.80), 2020: (6626261.00, 6460261.00, 1243644.10, 49510.70), 2021: (6312000.00, 6075500.00, 476729.30, 29651.40),
+      2022: (6527493.00, 6366493.00, 137363.67, 129626.90), 2023: (8017910.00, 7971385.15, 478399.79, 28000.00), 2024: (8652769.60, 8397159.60, 802928.66, 213495.23)}
+_all = {y: {v for row in _gi(y) for v in row} for y in range(2017, 2026)}
+GI = 'Group Insurance Plan for Employees'
+for y, (a, b, c, d) in HB.items():   # 2016, 2023 and 2024 are sums of the lines inside and outside the spending cap
+    if y in range(2017, 2023): in_audit(y, GI, a, b)
+    if y in range(2016, 2024): check(f'health reserve {y}', (c in _all[y + 1], d in _all[y + 1]), (True, True))
+in_audit(2016, GI, 6891481.00, 6806781.00); in_audit(2023, GI, 7107968.00, 7061443.15); in_audit(2023, GI, 909942.00)
+in_audit(2024, GI, 8380160.60, 8124550.60); in_audit(2024, GI, 272609.00); in_audit(2025, GI, 9925764.00, 9428330.68, 751810.35)
+check('2024 reserves', all(v in _all[2025] for v in (624505.04, 178423.62, 35075.03, 178420.20)), True)
+check('2024 sums', (round(8380160.60 + 272609, 2), round(8124550.60 + 272609, 2), round(624505.04 + 178423.62, 2), round(35075.03 + 178420.20, 2)), HB[2024])
+_final = {y: round(b - c + d, 2) for y, (a, b, c, d) in HB.items()}; _final[2025] = round(9428330.68 - 770000, 2)
+_adopt = {y: v[0] for y, v in HB.items()}; _adopt[2025] = 9925764.00
+_left = {y: round(_adopt[y] - _final[y], 2) for y in _adopt}
+check('left over in 2025', _left[2025], 1267433.32); check('left over 2016-2025', round(sum(_left.values()), 2), 7755873.04)
+check('2025 leftover beats the levy rise', _left[2025] > 1047990.92, True)
+S26 = '2026-04-21_resolution_BOC_Resolutions_-_4-21-26_e29a85.pdf'
+quote(S26, 2, 'Group Insurance Plans O/E 5-01- -526-200 770,000.00'); quote(S26, 1, '750,000.00')
+for src, p, w in (('2025-11-05_resolution', 12, '$150,000.00'), ('2025-12-02_resolution', 6, '90,000.00'), ('2025-12-16_resolution', 19, '$89,000.00'), ('2025-12-31_resolution', 1, '$168,433.32')):
+    f = _one('select source_file from pages where source_file like ? order by source_file limit 1', src + '%'); quote(f, p, w)
+check('2025 in-year moves', (round(150000 + 90000 + 89000 + 168433.32, 2), round(9925764.00 - 9428330.68, 2)), (497433.32, 497433.32))
+M17 = '2017-03-10_minutes_Minutes_911e62.pdf'
+quote(M17, 18, 'group insurance increase $466,000'); quote(M17, 19, 'The rate actually came down'); quote(M17, 19, "there's also an anticipation in the event that someone has a child")
+quote('2025-05-06_minutes_BOC_Minutes_-_5-6-25_c1dd0a.pdf', 59, 'You had extraordinary increases in health insurance')
+_ex = {2023: 1247833, 2024: 432967, 2025: 1209191, 2026: 3224489}
+for y, base, rate in ((2023, 6366493.00, .196), (2024, 8017910.00, .054), (2025, 8397159.60, .144), (2026, 9428330.68, .342)): check(f'cap formula {y}', round(base * rate), _ex[y])
+CAPS = {2022: ('Certified_Municipal', 23), 2023: ('Adopted_Municipal', 21), 2024: ('Adopted_Municipal', 25), 2025: ('Adopted_Municipal', 18), 2026: ('Adopted_Municipal', 12)}
+_cancel = {2021: 64883.89, 2022: 2337.57, 2023: 4605.81, 2024: 3523.18, 2025: 0.51}; _ded = {2022: 64884, 2023: 2337, 2024: 4605, 2025: 4030, 2026: 1}
+for y, (kind, p) in CAPS.items():
+    f = next(x for x, in q("select distinct source_file from pages where source_file like ? and source_file not like '%Presentation%'", f'undated_financial_{y}_{kind}_Budget%'))
+    quote(f, p, f'{_ded[y]:,}.00')
+    if y in _ex: quote(f, p, f'{_ex[y]:,}.00')
+for y, v in _cancel.items(): in_audit(y, 'Total Municipal Debt Service Excluded from "CAPS"', v)
+quote(FIN(2025, 'Adopted_Municipal_Budget_b%'), 17, '11,668,064'); quote(FIN(2025, 'Adopted_Municipal_Budget_b%'), 17, '10,193,064')
+check('unspent exclusions law', 'Any cancelled or unexpended appropriation for any exclusion' in law('N.J.S.A. 40A:4-45.45'), True)
+quote(FIN(2026, 'Adopted_Municipal_Budget_7%'), 11, '1,900,898')
+check('levy cap law wording', 'actual increase in total health care costs' in law('N.J.S.A. 40A:4-45.45'), True)
+quote('2026-05-08_news_22772.html', 1, 'The most significant factor driving the cost increase')
+quote(M17, 18, 'Medicare went up 25 percent')
+check('2025 line rise and cost rise', (round(_adopt[2025] - _adopt[2024], 2), round(_final[2025] - _final[2024], 2)), (1272994.40, 850604.51))
+check('future room if deducted', 1900898 - (1209191 - 1), 691708)
+save('health_insurance_budget.csv', ['year', 'adopted_budget', 'final_cost', 'not_needed', 'percent_not_needed', 'tax_cap_exclusion_claimed', 'next_year_worksheet_deduction', 'debt_service_cancelled_that_year'],
+     [(y, f'{_adopt[y]:.2f}', f'{_final[y]:.2f}', f'{_left[y]:.2f}', f'{100*_left[y]/_adopt[y]:.1f}', _ex.get(y, 182265 if y == 2022 else ''), _ded.get(y + 1, ''), _cancel.get(y, '')) for y in sorted(_adopt)])
+
+# TTTT elected officials' coverage
+quote(UF(2026), 10, '($4,823.62)'); quote(UF(2026), 10, '$135,733.94'); quote(UF(2026), 9, '$11,750.00'); quote(UF(2025), 10, '($148.57)'); quote(UF(2025), 10, '$103,747.43'); quote(UF(2025), 9, '$65,560.00'); quote(UF(2024), 9, '$86,138.47'); quote(UF(2024), 8, '$65,560.00')
+_band = lambda s, m, f: round(round(s * .045, 2) + round(m * .035, 2) + round(f * .03, 2), 2)
+EC = [(2021, 11270.64, 22541.28, 31445.04, 2239.47), (2024, 15405.84, 30811.56, 42982.20, 3061.13), (2025, 17944.00, 35888.00, 50064.00, 148.57), (2026, 24275.88, 48551.88, 67729.80, 4823.62)]
+check('lowest band', [_band(*r[1:4]) for r in EC], [2239.47, 3061.13, 3565.48, 4823.62])
+check('one pay period of 24', round(3565.48 / 24, 2), 148.56)
+check('officials share', round(100 * 4823.62 / (24275.88 + 48551.88 + 67729.80), 1), 3.4); check('employees share', round(100 * 2531011.31 / (1505104.56 + 695262.72 + 2136282.72 + 5079735.00), 1), 26.9)
+_l = law('N.J.S.A. 52:14-17.26'); check('35 hours or covered since 2010', ('full-time appointive or elective officer whose hours of work are fixed at 35 or more per week' in _l, 'on that effective date and continuously thereafter' in _l), (True, True))
+_c = law('N.J.S.A. 52:14-17.28c'); check('contribution bands', all(w in _c for w in ('less than $25,000 shall pay 3 percent', 'less than $20,000 shall pay 4.5 percent', 'less than $25,000 shall pay 3.5 percent')), True)
+check('in office since 2008', sorted({p for p, in q("select person from member_offices where start_date<='2010-05-21' and person in (select person from member_offices where end_date is null)")}), ['Alphonse Petracco', 'Joseph P. Scarpelli', 'Mauro G. Tucci', 'Thomas J. Evans'])
+quote(M17, 19, 'the part-timers are still receiving benefits here'); quote(M17, 24, 'We never set the')
+save('elected_officials_health_coverage.csv', ['budget_year', 'officials_covered', 'total_premium', 'paid_by_officials', 'paid_by_township', 'share_paid_by_officials_percent', 'lowest_State_band_would_be'],
+     [(y, 3, f'{s+m+f:.2f}', f'{c:.2f}', f'{s+m+f-c:.2f}', f'{100*c/(s+m+f):.1f}', f'{_band(s, m, f):.2f}') for y, s, m, f, c in EC])
+
+# UUUU vendors over the State bid limit only when small orders are added up
+_lim = lambda y: 53000 if y >= 2026 else 44000 if y >= 2021 else 40000
+rows = []
+for name, pat in (('National Fuel Oil', '%NATIONAL FUEL%'), ('Coronis Health RCM (ambulance billing)', '%CORONIS%'), ('Setcon Industries', '%SETCON%'), ('Viola Brothers', '%VIOLA BRO%'), ('Morton Salt', '%MORTON SALT%')):
+    ys = q("select cast(substr(meeting_date,1,4) as int),round(sum(amount),2),count(*) from payments where upper(vendor) like ? and meeting_date>='2016' group by 1", pat)
+    big = _one("select max(s) from (select sum(amount) s from payments where upper(vendor) like ? and meeting_date>='2016' group by po_number)", pat)
+    check(f'{name} on an agenda', _one('select count(*) from agenda_items where upper(description) like ?', pat), 0)
+    over = [y for y, a, n in ys if a > _lim(y)]
+    rows.append((name, f'{sum(a for y, a, n in ys):.2f}', sum(n for y, a, n in ys), f'{big:.2f}', len(over), f'{max(a for y, a, n in ys):.2f}'))
+save('small_orders_large_totals.csv', ['vendor', 'paid_2016_2026', 'payments', 'largest_single_order', 'years_over_State_bid_limit', 'highest_year'], rows)
+check('fuel', (rows[0][1], rows[0][2], rows[0][4], rows[0][3]), ('3503021.06', 645, 11, '27315.94'))
+quote('2015-12-01_minutes_Minutes_413703.pdf', 64, 'National Fuel')
+
+# VVVV yearly bank plan
+check('bank plan law', 'shall be approved annually by majority vote of the governing body' in law('N.J.S.A. 40A:5-14'), True)
+_bp = sorted({s[:4] for s, in q("select distinct source_file from pages where source_file>='2016-06' and source_file<'2027' and (lower(text) like '%cash management plan%' or lower(text) like '%bank depositories%' or lower(text) like '%designate as a depository%')")})
+check('bank plan years found', _bp, ['2020', '2024', '2026'])
 
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))
