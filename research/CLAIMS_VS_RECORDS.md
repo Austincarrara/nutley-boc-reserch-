@@ -117,8 +117,12 @@ On April 7, 2026 the Township paid the police and fire pension system $721,172.3
 | July 7, 2026 | The data center decision doesn't come to the commissioners (Township planner) | **Left something out** | They must sign an agreement and review the site plan first |
 | October 20, 2026 | The generator's delays were "unforeseen" (RES 278-26) | **Doubtful** | The Township paid for tests of the tank area there in January 2023 |
 | October 20, 2026 | "These are all grant funds" (Tucci, on the generator) | **Held up then, not since** | Local money replaced $108,700 of it on December 3, 2026 |
+| 2026 budget slides, p.12 | "Nutley's net debt dropped by $3.6 million in 2025 alone" | **Contradicted by the audits** | Up $7,965,498. The slides match the sworn debt statements, but the 2024 one counted debt the audit doesn't |
+| May 6, 2025 | Debt is "less than $15 million" (Evans) | **Held up** | $13,637,790 in the audit. But it doesn't fit the $25.4 million the Township had sworn to in January |
+| May 1, 2018 | "80 percent of it is fully funded. There is another 20 percent that we will fund over time" (Evans, on unused leave pay) | **Held up then, not since** | 31% at the end of 2025 |
+| 2026 budget slides, p.14 | The 777 building note costs "~2.5%" | **Doesn't add up** | $340,104 on $8,000,000 is 4.25% |
 
-The housing, water and budget-slide rows were added in the twelfth review. Details are in [HOUSING_SEWER_AND_TRUST_FUNDS.md](HOUSING_SEWER_AND_TRUST_FUNDS.md). The ORD 3535 row was added in the thirteenth. Details are in [PARK_LAND_AND_EARLY_AWARDS.md](PARK_LAND_AND_EARLY_AWARDS.md). The last seven rows were added in the fifteenth. Details are in [SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md).
+The housing, water and budget-slide rows were added in the twelfth review. Details are in [HOUSING_SEWER_AND_TRUST_FUNDS.md](HOUSING_SEWER_AND_TRUST_FUNDS.md). The ORD 3535 row was added in the thirteenth. Details are in [PARK_LAND_AND_EARLY_AWARDS.md](PARK_LAND_AND_EARLY_AWARDS.md). The seven rows from August 7, 2018 to October 20, 2026 were added in the fifteenth. Details are in [SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md). The last four rows were added in the eighteenth. Details are in [DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md).
 
 Two more claims checked out: the Township did receive $4,500,000 for the Ciccolini site (2025 audit p.89), and the chambers project needed no bonds. The quoted words and pages are in `data/claims_checked.csv`.
 

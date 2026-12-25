@@ -1,6 +1,6 @@
 # Action plan: what to do next
 
-Written December 25, 2026. This turns the seventeen reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
+Written December 25, 2026. This turns the eighteen reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
 
 ## Before December 31, 2026
 
@@ -10,12 +10,14 @@ Written December 25, 2026. This turns the seventeen reviews in this folder into 
 
 A second fair question: *"Did the new water and sewer rates pass on December 15, and where is the notice?"*
 
-Letter 9 asks for the same papers in writing. The answers may be perfectly good.
+A third, if there is time: *"Your slides say net debt was $25.4 million at the end of 2024. The audit says $13.6 million. Which is right?"*
+
+Letter 9 asks for the rescue-money papers in writing, and Letter 11 for the debt papers. The answers may be perfectly good.
 
 ## What I recommend
 
 1. **Send Letters 1 and 9 first.** Letter 1 asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it. Letter 9 is about the December 31 deadline above.
-2. **Send Letters 2 to 5, then Letters 8 and 10, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
+2. **Send Letters 2 to 5, then Letters 8, 10 and 11, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
 3. **Ask the State what only the State can answer** (Letters 6 and 7).
 4. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
 5. **When a reply comes, add it to this project** and update the matching report, whichever way it points.
@@ -36,6 +38,7 @@ I ranked these by three things: how solid the records are, how much public money
 | 8 | $9,045,000 of leftover budget money was moved after the period State law gives ([HH](CLAIMS_VS_RECORDS.md)) | A written answer from the State | The State allows late transfers | It should have gone back to surplus |
 | 9 | A losing bidder on the Bloomfield Avenue job became the winner's subcontractor ([III](OVERLAP_MAP.md)) | Bid tables, subcontractor approvals and ownership statements | Ordinary use of a local curb specialist | The bids may not have been independent |
 | 10 | $2.5 million for 777 Bloomfield Avenue was listed before the bond ordinance took effect, and $770,000 of the price isn't on a posted bill list ([XXX, YYY](EARLIER_RESEARCH_REVIEW.md)) | The purchase agreement, payment dates and the April 15, 2025 bill list | The check went out later, and the missing list shows the $770,000 | Money moved ahead of its legal funding, or outside the public bill lists |
+| 11 | Residents were told debt fell $3.6 million in 2025. The audits show it rose about $8 million ([EEEE](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md)) | A corrected 2024 debt statement and the worksheet behind the slide | An early estimate was never replaced | Residents were given the wrong direction on debt |
 
 Also worth asking about later: the data center plan's 30-year rule and whether an agreement for that site exists ([NNN](SPILL_DATA_CENTER_AND_BIDS.md)), the tree contract's "low bidder" claim ([OOO](SPILL_DATA_CENTER_AND_BIDS.md)), the rescue money spent on the Board's own chambers ([X](PURCHASING_AND_GRANTS.md)), the unsigned vote sheet for RES 349-25 ([DD](ABSENCES_AND_ABSTENTIONS.md)), and the storm reserve ([VV](TAX_DEALS_AND_RESERVES.md)). The dates Commissioner Evans joined two hospital boards ([AAAA](EARLIER_RESEARCH_REVIEW.md)) and the school board president's Township job ([BBBB](EARLIER_RESEARCH_REVIEW.md)) are questions for the State's Local Finance Board and School Ethics Commission. Each report ends with its own full list.
 
@@ -83,6 +86,7 @@ These points come from the State's Open Public Records Act, as copied in this pr
 > 2. The political contribution disclosure forms and ownership disclosures filed with them.
 > 3. The proposals the firm submitted for those two contracts.
 > 4. Any letter or notice to the Township about a campaign contribution being refunded, from October 1, 2023 to December 31, 2024.
+> 5. All invoices paid on order 24-00807, and any vote or notice raising the $75,000 limit in Resolution 305-23.
 >
 > If any of these was never filed or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction. Home street addresses may be redacted.
 >
@@ -264,6 +268,32 @@ This is a question, not a records request. It goes to the office that oversees t
 
 ---
 
+## Letter 11: the debt figures, the budget forms and leave pay
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records.
+>
+> 1. Any corrected or amended Annual Debt Statement for 2023 or 2024, and any letters or e-mails with the Division of Local Government Services about them.
+> 2. The worksheet or source used for the net debt chart in the 2026 Adopted Municipal Budget Presentation, pages 12 to 14.
+> 3. The most recent bond rating report from S&P or Moody's.
+> 4. Any corrected User-Friendly Budget for 2023, 2024 or 2025.
+> 5. A list of payments for unused sick and vacation leave from January 1, 2016 to today, by date, job title and amount, with the Chief Financial Officer's certification for each. Please leave out medical information.
+> 6. The number of employees subject to the limits in P.L. 2007, c. 92 and P.L. 2010, c. 3, as reported for each budget year since 2020.
+> 7. The annual accrued sick and vacation liability reports for 2018 through 2025, including the one presented on May 18, 2021.
+> 8. Any final written policy adopted after a review of the leave rules since January 1, 2020.
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+---
+
 ## What to do with the answers
 
 | If you get | Then |
@@ -278,7 +308,7 @@ This is a question, not a records request. It goes to the office that oversees t
 | Question | Office |
 |---|---|
 | Campaign gifts and contractor certifications | Election Law Enforcement Commission (ELEC) |
-| Budgets, contracts and funds certificates | Division of Local Government Services |
+| Budgets, debt statements, contracts and funds certificates | Division of Local Government Services |
 | Park land and park grants | Department of Environmental Protection, Green Acres |
 | Federal rescue money | The Township's auditor first, then the U.S. Treasury's Office of Inspector General |
 | Affordable housing money | Division of Local Planning Services, Department of Community Affairs |

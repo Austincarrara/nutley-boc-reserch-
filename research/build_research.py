@@ -7,7 +7,8 @@ Opens the database read-only. The main quotations, votes and totals used in FIND
 ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTIFICATIONS.md,
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
 PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md,
-PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md, NOTICES_RATES_AND_PRICES.md and EARLIER_RESEARCH_REVIEW.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild twelve hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
+PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md, NOTICES_RATES_AND_PRICES.md, EARLIER_RESEARCH_REVIEW.md and
+DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild twelve hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
 IRS filings), rescue_plan_projects.csv (from Treasury), state_contaminated_sites.csv (from the State's map layer), rescue_plan_reclassified.csv (checked below) and earlier_claims_checked.csv. It does recheck the Township
@@ -1762,6 +1763,113 @@ check('votes after retiring', _k, {'2025-10-29': 1, '2025-11-06': 3, '2025-11-12
 for p in (24, 36):
     check(f'Tucci abstains p.{p}', bool(re.search(r'TUCCI: Abstain', page(_J, p))), True)
 check('ORD 3566 is parking meters', bool(q("select 1 from agenda_items where measure_id='ORD 3566' and lower(description) like '%parking%' limit 1")), True)
+
+# ---------- eighteenth review: DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md ----------
+FIN = lambda y, tail: _one("select source_file from pages where source_file like ? order by source_file limit 1", f'undated_financial_{y}_{tail}')
+num = lambda s: float(s.replace(',', ''))
+SL = FIN(2026, 'Adopted_Municipal_Budget_Presentation%')
+quote(SL, 12, "net debt dropped by $3.6 million")
+quote(SL, 12, 'from $25.4M to $21.8M')
+quote(SL, 13, 'Debt reduced by $3.6M in one year')
+quote(SL, 13, 'from $25.4M in 2024')
+quote(SL, 14, '~2.5%'); quote(SL, 14, '$340,104')
+check('interest rate on the 777 note', round(340104.37 / 8000000 * 100, 2), 4.25)
+quote('2026-05-08_news_22772.html', 1, 'has decreased year-over-year by approximately $3 million')
+# sworn statement (page 1) against the audit
+DEBT = {2020: ('14,209,023.88', 57, '14,209,024'), 2021: ('20,697,688.27', 57, '20,493,159'), 2022: ('15,754,995.20', 57, '15,701,800'),
+        2023: ('15,768,418.20', 54, '12,966,481'), 2024: ('25,432,159.52', 54, '13,637,790'), 2025: ('21,787,325.36', 53, '21,603,288')}
+_r = []
+for y, (st, ap, au) in DEBT.items():
+    f = FIN(y, 'Annual_Debt_Statement%'); quote(f, 1, st); quote(AUD[y], ap, au)
+    _r.append((y, f'{num(st):.2f}', f'{num(au):.0f}', f'{num(st) - num(au):.2f}', f, 1, AUD[y], ap))
+save('net_debt_by_source.csv', ['december_31', 'sworn_statement_net_debt', 'audit_net_debt', 'difference', 'statement_file', 'statement_page', 'audit_file', 'audit_page'], _r)
+check('audit rise in 2025', num(DEBT[2025][2]) - num(DEBT[2024][2]), 7965498.0)
+check('statement fall in 2025', round(num(DEBT[2024][0]) - num(DEBT[2025][0]), 2), 3644834.16)
+A24 = FIN(2024, 'Annual_Debt_Statement%')
+quote(A24, 1, '3,565,736.40'); quote(A24, 1, '21,866,423.12'); quote(A24, 1, '1/13/2025')
+quote(A24, 4, 'Deficit in Revenues (Line 7 minus Line 1) $437,713.26')
+quote(A24, 5, 'Acquisition of Land and Buildings and Structures Thereon $8,000,000.00')
+check('utility debt counted', round(178286.82 * 20, 2), 3565736.40)
+check('utility share of the drop', round(3565736.40 / 3644834.16 * 100), 98)
+check('general debt change', round(21866423.12 - 21787325.36, 2), 79097.76)
+quote(AUD[2024], 55, '382,111')
+for y, p in ((2023, 55), (2024, 55), (2025, 54)):
+    quote(AUD[y], p, 'in agreement with the Annual Debt Statement')
+check('law: debt statement date', 'under oath, as of the last day of the preceding fiscal year' in law('N.J.S.A. 40A:2-40'), True)
+check('ORD 3574 adopted', q("select distinct meeting_date from votes where measure_id='ORD 3574' order by 1")[-1][0], '2025-01-07')
+quote('2025-05-06_minutes_BOC_Minutes_-_5-6-25_c1dd0a.pdf', 48, "That's less than $15 million")
+# the plain-language budget forms
+UF = lambda y: FIN(y, 'Adopted_User%')
+ERR = [(2023, 8, '17,710,110.33', 'Pensions on the staffing page', '5,656,356.00', 'Pension lines in the adopted budget'),
+       (2024, 8, '19,016,334.84', 'Pensions on the staffing page', '5,930,790.00', 'Pension lines in the adopted budget'),
+       (2025, 9, '18,650,169.50', 'Pensions on the staffing page', '5,825,370.00', 'Pension lines in the adopted budget'),
+       (2025, 16, '35,432,185.94', 'Net debt', '13,637,790.00', '2024 audit p.54'),
+       (2025, 10, '226,044.00', 'Health cost for 63 retired couples', '2,260,944.00', '2026 form p.10'),
+       (2021, 8, '25,234,434.71', 'Total staff cost', '32,821,822.71', 'Sum of the columns on the same page'),
+       (2016, 10, '3,620,435.47', 'Unused leave owed', '1,936,673.88', 'Sum of the two funds on the same page')]
+_r = []
+for y, p, got, what, should, src in ERR:
+    quote(UF(y), p, got); _r.append((y, UF(y), p, what, f'{num(got):.2f}', f'{num(should):.2f}', f'{num(got) - num(should):.2f}', src))
+_r.append((2023, UF(2023), 10, 'Money set aside for unused leave (read from the page image)', '1698012.75', '1048012.75', '650000.00', '2022 audit p.34'))
+save('budget_form_errors.csv', ['budget_year', 'form', 'page', 'item', 'printed', 'other_record', 'difference', 'where_the_other_figure_is'], _r)
+quote(UF(2026), 9, '6,351,075.00'); quote(UF(2025), 10, '3,588.00'); quote(UF(2026), 10, '35,888.00'); quote(UF(2025), 16, '1,175.47')
+quote(UF(2018), 8, '4,093,287.00')
+check('2021 base pay left out', round(num('3,360,734.00') + num('4,226,654.00'), 2), 7587388.0)
+for w in ('3,360,734.00', '4,226,654.00'): quote(UF(2021), 8, w)
+check('2016 two funds', round(num('1,683,761.59') + num('252,912.29'), 2), 1936673.88)
+for w in ('4,443,047.00', '1,487,743.00'): check('2024 pension line ' + w, any(w in page(FIN(2024, 'Adopted_Municipal_Budget%'), p) for p in (67, 68)), True)
+for w in ('4,047,885.00', '1,382,760.00', '47,599.00', '178,112.00'): check('2023 pension line ' + w, any(w in page(FIN(2024, 'Adopted_Municipal_Budget%'), p) for p in (67, 68)), True)
+check('2023 pension lines', 4047885 + 1382760 + 47599 + 178112, 5656356)
+check('2024 pension lines', 4443047 + 1487743, 5930790)
+B25 = '%s' % FIN(2025, 'Adopted_Municipal_Budget_b%')
+for w in ('4,365,072.00', '1,460,298.00'): quote(B25, 59, w)
+quote(B25, 17, '11,668,064.00')
+for y, p in ((2024, 16), (2025, 18), (2026, 18)): quote(UF(y), p, 'Amount Paid Total $0.00')
+for y, amt in ((2024, 79103.29), (2025, 58053.88), (2026, 79098.87)):
+    check(f'Bloomfield {y}', paid("upper(vendor)='TOWNSHIP OF BLOOMFIELD' and meeting_date like ?", f'{y}%'), amt)
+quote(UF(2025), 11, '12,060.53'); quote(UF(2025), 11, '137,880.97'); quote(UF(2024), 10, '1,068.50'); quote(UF(2024), 10, '7,639.50')
+for y, t, p in ((2009, 'Adopted_Municipal%', 10), (2010, 'Adopted_Municipal%', 9), (2011, 'Introduced_Municipal%', 9)): quote(FIN(y, t), p, '2,016,510.12')
+for y, t, p in ((2012, 'Adopted_Municipal_Budget_e%', 12), (2013, 'Adopted_Municipal%', 11), (2014, 'Adopted_Municipal%', 10)): quote(FIN(y, t), p, '2,341,691.43')
+# unused leave: owed, set aside, paid out
+LEAVE = {2016: (70, '2,140,920', 31, '1,931,478.14', 97, '170,942.48'), 2017: (71, '2,033,010', 32, '1,620,194.99', 99, '311,283.15'),
+         2018: (71, '2,134,660', 32, '2,023,936.18', 103, '196,258.81'), 2019: (72, '1,887,905', 33, '1,738,315.08', 106, '541,621.10'),
+         2020: (73, '2,237,760', 34, '1,505,120.13', 108, '233,194.95'), 2021: (74, '2,722,230', 34, '1,655,230.42', 109, '406,889.71'),
+         2022: (74, '2,482,020', 34, '1,048,012.75', 107, '607,217.67'), 2023: (71, '2,771,955', 31, '1,098,794.01', 104, '449,218.74'),
+         2024: (71, '2,462,041', 32, '1,288,610.99', 106, '310,183.02'), 2025: (70, '2,895,225', 31, '896,005.58', 105, '792,605.41')}
+_r, _out = [], 0
+for y, (p1, owed, p2, res, p3, out) in LEAVE.items():
+    quote(AUD[y], p1, owed)
+    for p, w in ((p2, res), (p3, out)):
+        t = either(y, p); check(f'leave {y} p.{p}', w in t or w in t.replace(' ', ''), True)
+    _out += num(out); _r.append((y, f'{num(owed):.0f}', p1, f'{num(res):.2f}', p2, f'{num(res) / num(owed) * 100:.0f}', f'{num(out):.2f}', p3, AUD[y]))
+save('unused_leave_owed_and_reserved.csv', ['december_31', 'owed', 'owed_page', 'set_aside', 'set_aside_page', 'percent_covered', 'paid_out', 'paid_out_page', 'audit'], _r)
+check('leave paid out in ten years', round(_out, 2), 4019415.04)
+check('leave covered', [x[5] for x in _r], ['90', '80', '95', '92', '67', '61', '42', '40', '52', '31'])
+check('leave rise in 2025', round((2895224.63 / 2462041.21 - 1) * 100), 18)
+quote('2018-05-01_minutes_Minutes_bc0a0d.pdf', 15, '80 percent of it is fully funded. There is another 20 percent that we will fund over time')
+quote('2018-09-04_minutes_Minutes_8fb05d.pdf', 4, "has since been struck. And it's back to the way that I believe it should have been from the beginning")
+for y, p in ((2020, 164), (2021, 165), (2022, 163)): quote(AUD[y], p, 'are in accordance with New Jersey statutes regarding unused sick and vacation leave')
+CAP = [('ORD 3385', '2018-06-19', '2018-06-19_ordinance_Ord_3385_Adopt_bc7fc8.pdf', 8, 'shall be capped at the level that is "in the bank" as of May 1, 2012', 'All non-union staff; those over $15,000 held at their May 1, 2012 level'),
+       ('ORD 3393', '2018-10-02', '2018-10-02_ordinance_Ord_3393_Adopt_b7e5ea.pdf', 1, 'All non-union employees hired on or after May 21, 2010, shall have a cap of $15,000', 'Non-union staff hired on or after May 21, 2010'),
+       ('ORD 3421', '2019-07-16', '2019-07-16_ordinance_Ord_3421_Adopt_7cb2b7.pdf', 1, 'Effective March 22, 2010, all non-union employees with $15,000 or less in accrued sick leave', 'Non-union staff with $15,000 or less on March 22, 2010'),
+       ('ORD 3431', '2020-01-02', '2020-01-02_ordinance_Ord_3431_Adopt_9f13ae.pdf', 8, 'will be capped at $15,000.00 for employees hired after May 21, 2010', 'Employees hired after May 21, 2010')]
+_r = []
+for m, d, f, p, words, who in CAP:
+    quote(f, p, words); vv = dict(q('select commissioner,vote from votes where measure_id=? and meeting_date=?', m, d))
+    _r.append((m, d, who, sum(x == 'AYE' for x in vv.values()), ', '.join(k.title() for k, x in sorted(vv.items()) if x == 'ABSENT'), f, p))
+    check('no 2007 law in ' + m, any(re.search(r'2007, ?c\. ?92', flat(t)) for t, in q('select text from pages where source_file=?', f)), False)
+save('sick_pay_cap_ordinances.csv', ['ordinance', 'adopted', 'who_the_limit_covers', 'ayes', 'absent', 'source', 'page'], _r)
+check('law: 2007 limit covers department heads', 'department heads' in law('N.J.A.C. 5:30-15.6'), True)
+check('law: payouts by contract or ordinance', 'A provision in a local ordinance or enabling resolution' in law('N.J.A.C. 5:30-15.4'), True)
+check('law: count of limited staff', 'that are subject to restrictions on accumulated absence compensation' in law('N.J.A.C. 5:30-15.3'), True)
+# contracts past their limits
+TOP = {'RES 133-17': 50000, 'RES 196-18': 50000, 'RES 15-19': 64200, 'RES 111-19': 1900, 'RES 152-19': 50000, 'RES 224-19': 23000, 'RES 181-20': 50000, 'RES 293-21': 50000}
+_t, _a = paid("upper(vendor) like '%TOPOLOGY%'"), paid("po_number='24-00807' and upper(vendor) like '%ANTONELLI%'")
+check('Topology', (sum(TOP.values()), _t, round(_t - sum(TOP.values()), 2)), (339100, 349452.15, 10352.15))
+check('labor firm order', (_a, round(_a - 75000, 2)), (79782.5, 4782.5))
+save('contracts_over_cap.csv', ['firm', 'orders', 'limits_voted', 'limit_total', 'paid', 'over', 'likely_innocent_answer'],
+     [('Antonelli, Kantor and Rivera', '24-00807', 'RES 305-23', '75000.00', f'{_a:.2f}', f'{_a - 75000:.2f}', 'Some bills may belong to the earlier contract, which ended $11,545.00 under its limit'),
+      ('Topology LLC', 'all orders since 2017', '; '.join(TOP), f'{sum(TOP.values()):.2f}', f'{_t:.2f}', f'{_t - sum(TOP.values()):.2f}', 'Developer escrow money may sit outside the limit')])
 
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))

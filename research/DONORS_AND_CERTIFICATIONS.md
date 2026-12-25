@@ -33,6 +33,8 @@ ELEC lists the giver as the firm itself (type "BUSINESS/CORP"), not one of its l
 
 The October 2024 resolution also cites a firm "proposal dated December 1, 2024", 47 days in the future. That may mean an old form was edited without a new certification in hand.
 
+**Added in the eighteenth review.** The second contract was also paid past its limit: $79,782.50 on order 24-00807 against $75,000. I found no vote raising it. Some of those bills may belong to the first contract, which ended $11,545.00 under its limit ([HHHH](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md)).
+
 **What is new here.** The repo's older table of 32 gifts to check (`reports/boc_knowledge_report.md`) already lists these gifts by timing, along with O'Toole Scrivo's in S. It doesn't compare them with what the firms certified.
 
 **Against**
