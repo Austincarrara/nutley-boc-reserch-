@@ -1,6 +1,6 @@
 # Nutley Board of Commissioners: new findings
 
-Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md). Family, job and business links found outside the Township record are in [CONNECTIONS.md](CONNECTIONS.md). Gift limits, emergency work and outside rulings are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md). Large donors, gift certifications and a list of emergency contracts are in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md). Rescue-plan money, large orders and staff changes are in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md). Absences and abstentions are in [ABSENCES_AND_ABSTENTIONS.md](ABSENCES_AND_ABSTENTIONS.md). Public statements tested against the records are in [CLAIMS_VS_RECORDS.md](CLAIMS_VS_RECORDS.md). A map of who appears in more than one record, and road bidding, is in [OVERLAP_MAP.md](OVERLAP_MAP.md). **What to do next, with draft request letters, is in [ACTION_PLAN.md](ACTION_PLAN.md).**
+Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md). Family, job and business links found outside the Township record are in [CONNECTIONS.md](CONNECTIONS.md). Gift limits, emergency work and outside rulings are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md). Large donors, gift certifications and a list of emergency contracts are in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md). Rescue-plan money, large orders and staff changes are in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md). Absences and abstentions are in [ABSENCES_AND_ABSTENTIONS.md](ABSENCES_AND_ABSTENTIONS.md). Public statements tested against the records are in [CLAIMS_VS_RECORDS.md](CLAIMS_VS_RECORDS.md). A map of who appears in more than one record, and road bidding, is in [OVERLAP_MAP.md](OVERLAP_MAP.md). The fuel spill, the data center plan and three sets of bids are in [SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md). **What to do next, with draft request letters, is in [ACTION_PLAN.md](ACTION_PLAN.md).**
 
 ## Short version
 
@@ -165,6 +165,18 @@ This review laid seven kinds of record side by side to see who appears in severa
 | KKK | Lawyers gave most of the money that opened Tucci's 2028 campaign, three weeks after the 2024 election was over | $6,800 of $12,375 | On the record; legal |
 | LLL | Tucci's campaigns reported spending far more than the gifts the public can see | $252,599.35 gap | On the record; needs the full State filings |
 
+### Added in the fifteenth review
+
+This review followed one fuel spill through four years of records, read the data center plan against what residents were told, and checked "low bidder" claims against posted bid sheets. Details, facts against and sources are in [SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md). MMM is urgent: the federal deadline is December 31, 2026.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| MMM | Federal rescue money was moved from a generator to a fuel-spill cleanup whose contract came almost two years after the federal cutoff for new commitments. The amount equals the unpaid generator balance exactly | $108,700 | Strong on the facts; an earlier contract could explain it |
+| NNN | The data center plan can't be changed for 30 years without the owner's consent, and the commissioners get two checkpoints before the Planning Board. I found nobody telling residents about the 30-year rule | — | Strong on the text; the settlement isn't in the posted files I have |
+| OOO | A tree company was called "the low bidder" on four sizes. The posted bids don't show that | $40,000 contract | Strong; it was lowest overall on one of two options |
+| PPP | Promises that groundwater testing would soon end, and that oil-spill results would be shared, weren't followed by a public report | $347,891.84 to the testing firm | Medium |
+| QQQ | Seven firms bid on 2026 electrical work and I found no award | $16,125.00 in small jobs | Weak |
+
 ## 1. Gifts during a no-bid contract
 
 - **Contract.** RES 323-23 (December 19, 2023) hired Iacullo, Martino & Reinitz for tax appeals as "a non-fair and open contract", up to $42,000, "from January 1, 2024 through December 31, 2024". It says "the contract will prohibit them from making any reportable contributions through the term of the contract" (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.9). All five members voted yes, Tucci included.
@@ -188,6 +200,7 @@ Four more firms show a similar pattern, one of them more clearly than this. See 
 | 21-02824 | A. Gingerelli Construction | $290,250.00 |
 | 21-02825 | Cifelli & Son | $345,041.00 |
 
+- Cifelli & Son also has a later order with no vote that I can find: $199,093.50 in July 2025. Together the two come to $544,134.50 ([III](OVERLAP_MAP.md)).
 - No agenda, resolution or minutes page from September 2021 through 2022 names Gingerelli's firm. The others are named only for different contracts, with one exception: RES 204-22 (July 19, 2022) is a $61,110 change order to an Advanced Mechanical contract "due to Hurricane Ida". I found no award of that contract.
 - Five more orders from the same months may be storm work ($429,475.69; `data/storm_ida_orders.csv`). One went to First Call Environmental, which was named aloud on October 5, 2021, with no price.
 - **Against.** Emergency work can lawfully skip bidding (N.J.S.A. 40A:11-6). The bill lists don't say what each order was for; the tie to the storm rests on the order numbers, dates and RES 204-22. The Board did publish the storm bond ordinances ($5.7 million and $1.05 million). Auditors tested the federal storm money for 2022 and 2023 and reported no findings ([details](GIFT_LIMITS_AND_OVERSIGHT.md#q-storm-ida-where-the-money-came-from)).
@@ -286,7 +299,7 @@ These are covered elsewhere, so I didn't repeat them: 777 Bloomfield Avenue (`re
 
 ## Records to request
 
-Eight letters covering the strongest findings are drafted in [ACTION_PLAN.md](ACTION_PLAN.md). Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), six in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md#records-to-request), six in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md#records-to-request), and nine in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md#records-to-request).
+Nine letters covering the strongest findings are drafted in [ACTION_PLAN.md](ACTION_PLAN.md). Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), six in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md#records-to-request), six in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md#records-to-request), and nine in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md#records-to-request).
 
 1. Iacullo, Martino & Reinitz: the certification for RES 323-23, the signed contract and the ownership disclosure.
 2. Storm Ida: written emergency notices, contracts, quotes and vouchers for the ten orders in `data/storm_ida_orders.csv`.

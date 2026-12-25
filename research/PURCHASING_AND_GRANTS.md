@@ -42,7 +42,7 @@ Researched December 24, 2026. This is the seventh review, after [FINDINGS.md](FI
 
 **What the public was told.** The Township said the project was "funded through federal American Rescue Plan allocations" (`2026-11-10_news_23494.html`). By my count, contracts and payments tied to the chambers come to $985,866.24, and about half was to be local money: $299,520.32 for the builder and $184,857.46 for screens and sound. The architect's share may include work on the emergency building.
 
-**Late changes.** Ordinances 3630 and 3631 moved $108,700 of rescue money to a soil cleanup behind the Public Safety Building. They came up on December 3, 2026, 28 days before the federal deadline to spend the money. That cleanup contract dates from October 6, 2026 (RES 263-26), also after the 2024 deadline. The public notices for both meetings said the change was to "Ordinance No. 3534", which is a handicapped-parking ordinance (`2026-11-20_news_23542.html`, `2026-11-23_news_23555.html`). The ordinances themselves name the right one, 3554.
+**Late changes.** Ordinances 3630 and 3631 moved $108,700 of rescue money to a soil cleanup behind the Public Safety Building. They came up on December 3, 2026, 28 days before the federal deadline to spend the money. That cleanup contract dates from October 6, 2026 (RES 263-26), also after the 2024 deadline. The $108,700 is exactly what was left unpaid on the $1,124,000 generator contract. The full timeline is in [MMM](SPILL_DATA_CENTER_AND_BIDS.md). The public notices for both meetings said the change was to "Ordinance No. 3534", which is a handicapped-parking ordinance (`2026-11-20_news_23542.html`, `2026-11-23_news_23555.html`). The ordinances themselves name the right one, 3554.
 
 **Other oddities in the Treasury report** (`data/rescue_plan_projects.csv`)
 - The generator is listed as "Not Started" with $1,015,300 spent.
@@ -54,7 +54,7 @@ Researched December 24, 2026. This is the seventh review, after [FINDINGS.md](FI
 - The plaza did have a contract before the deadline, so rescue money spent there would pass the date test.
 - Treasury lets towns shift leftover money to projects already under contract by the deadline, and to pay for jobs filled by then (FAQ 17.7 and 17.19). The generator and sewer contracts would qualify on date.
 - RES 47-26 may simply have fixed a mistake: ORD 3554 doesn't mention the plaza.
-- The soil work may count as part of the generator job.
+- The soil work may count as part of the generator job. But the Township voted separate money for it (ORD 3625) and hired a different firm.
 - The whole of ORD 3554 still had $760,369.39 unspent at the end of 2025 (2025 audit p.113).
 - The 2025 audit tested this grant and reported no findings (p.157). It covers spending through December 31, 2025, before the builder was paid.
 - The job was publicly bid, and the low bidder won.

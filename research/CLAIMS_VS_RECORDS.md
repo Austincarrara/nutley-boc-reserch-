@@ -110,8 +110,15 @@ On April 7, 2026 the Township paid the police and fire pension system $721,172.3
 | May 6, 2025 | "we're exempt" from new affordable units | **Held up** | The State's tables agree; 85 homes still count as needing repair |
 | 2026 budget slides, p.16 | $500,000 of water and sewer use was absorbed "without increasing the cost to taxpayers" | **Conflicts with p.9** | Listed there among the reasons the budget rose |
 | December 19, 2023 | ORD 3535 is "an ordinance accepting grant monies" for Owens Park, "received" from the State | **Not borne out so far** | No grant money shows as received through 2025. The Board first authorized the State agreement in October 2025 |
+| August 7, 2018 | Two groundwater cases "will be closed" (Tucci) | **Not borne out** | Change orders for one of them ran to March 2022 |
+| December 2 and 16, 2025 | The data center plan allows no "form of housing" (Evans) | **Not quite** | It permits senior and assisted living |
+| December 16, 2025 | Trees Plus "was the low bidder for Items 1 through 4" | **Conflicts with the posted bids** | Lowest overall only if the Township hauls the wood; beaten on some sizes either way |
+| July 7, 2026 | "we retain control over zoning" (Kelly, on the data center site) | **Conflicts with the plan** | No change for 30 years without the owner's consent |
+| July 7, 2026 | The data center decision doesn't come to the commissioners (Township planner) | **Left something out** | They must sign an agreement and review the site plan first |
+| October 20, 2026 | The generator's delays were "unforeseen" (RES 278-26) | **Doubtful** | The Township paid for tests of the tank area there in January 2023 |
+| October 20, 2026 | "These are all grant funds" (Tucci, on the generator) | **Held up then, not since** | Local money replaced $108,700 of it on December 3, 2026 |
 
-The four rows before the last were added in the twelfth review. Details are in [HOUSING_SEWER_AND_TRUST_FUNDS.md](HOUSING_SEWER_AND_TRUST_FUNDS.md). The last row was added in the thirteenth. Details are in [PARK_LAND_AND_EARLY_AWARDS.md](PARK_LAND_AND_EARLY_AWARDS.md).
+The housing, water and budget-slide rows were added in the twelfth review. Details are in [HOUSING_SEWER_AND_TRUST_FUNDS.md](HOUSING_SEWER_AND_TRUST_FUNDS.md). The ORD 3535 row was added in the thirteenth. Details are in [PARK_LAND_AND_EARLY_AWARDS.md](PARK_LAND_AND_EARLY_AWARDS.md). The last seven rows were added in the fifteenth. Details are in [SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md).
 
 Two more claims checked out: the Township did receive $4,500,000 for the Ciccolini site (2025 audit p.89), and the chambers project needed no bonds. The quoted words and pages are in `data/claims_checked.csv`.
 

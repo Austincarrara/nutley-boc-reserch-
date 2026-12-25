@@ -1,10 +1,18 @@
 # Action plan: what to do next
 
-Written December 25, 2026. This turns the fourteen reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
+Written December 25, 2026. This turns the fifteen reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
+
+## Before December 31, 2026
+
+**The Board meets Thursday, December 31 at 9:00 a.m., the same day the federal deadline to spend rescue money falls.** If you go, or can send a question, this one is fair and short:
+
+> "Which contract signed by December 31, 2024 lets the Township use rescue money for the soil cleanup behind the Public Safety Building, and will the $108,700 be spent by today?"
+
+Letter 9 asks for the same papers in writing. The answer may be perfectly good.
 
 ## What I recommend
 
-1. **Send Letter 1 first.** It asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it.
+1. **Send Letters 1 and 9 first.** Letter 1 asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it. Letter 9 is about the December 31 deadline above.
 2. **Send Letters 2 to 5, then Letter 8, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
 3. **Ask the State what only the State can answer** (Letters 6 and 7).
 4. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
@@ -17,15 +25,16 @@ I ranked these by three things: how solid the records are, how much public money
 | | Finding | What would settle it | If it's innocent | If it isn't |
 |---|---|---|---|---|
 | 1 | $250,000 owed to the housing fund for 434–438 Centre Street never shows up ([ZZ](HOUSING_SEWER_AND_TRUST_FUNDS.md)) | Receipt, waiver or court order | A deposit in another account, or a changed deal | Housing money was never collected |
-| 2 | The labor law firm gave Petracco $1,000. Its next $75,000 contract says it gave nothing reportable ([R](DONORS_AND_CERTIFICATIONS.md)) | The signed certification, and any refund | A refund within 60 days, or a listing mistake | The firm's signed certification was wrong |
-| 3 | The $1 million Owens turf job was awarded before the money was voted, and the State grant still showed as unpaid at the end of 2025 ([FFF](PARK_LAND_AND_EARLY_AWARDS.md)) | The funds certificate and the State agreement | An earlier vote I couldn't find | The contract may have lacked legal funding |
-| 4 | Three vehicles appear in both a sale and an insurance claim ([MM](PATTERNS_AND_PRICES.md)) | Sale receipts, titles and the claim file | The sale fell through, or the car was bought back | The claims covered vehicles already sold, or a car the Township then kept |
-| 5 | 200 Metro Boulevard paid $198,692 less than my calculation of its guaranteed minimum over 2023 and 2024 ([TT](TAX_DEALS_AND_RESERVES.md)) | The signed agreement and its payment schedule | A different start date or a land-tax credit | The Township under-billed |
-| 6 | Five orders just after Storm Ida, with no public award found ([2](FINDINGS.md#2-storm-ida-work)) | Emergency notices, contracts and invoices | Valid emergency papers that weren't posted | $2,155,113 spent without the required papers |
-| 7 | $9,045,000 of leftover budget money was moved after the period State law gives ([HH](CLAIMS_VS_RECORDS.md)) | A written answer from the State | The State allows late transfers | It should have gone back to surplus |
-| 8 | A losing bidder on the Bloomfield Avenue job became the winner's subcontractor ([III](OVERLAP_MAP.md)) | Bid tables, subcontractor approvals and ownership statements | Ordinary use of a local curb specialist | The bids may not have been independent |
+| 2 | $108,700 of federal rescue money was moved to a fuel-spill cleanup hired in October 2026, after the federal cutoff for new commitments ([MMM](SPILL_DATA_CENTER_AND_BIDS.md)) | A soil contract or order dated by December 31, 2024 | The work was already part of an older contract | The Township may have to return the money |
+| 3 | The labor law firm gave Petracco $1,000. Its next $75,000 contract says it gave nothing reportable ([R](DONORS_AND_CERTIFICATIONS.md)) | The signed certification, and any refund | A refund within 60 days, or a listing mistake | The firm's signed certification was wrong |
+| 4 | The $1 million Owens turf job was awarded before the money was voted, and the State grant still showed as unpaid at the end of 2025 ([FFF](PARK_LAND_AND_EARLY_AWARDS.md)) | The funds certificate and the State agreement | An earlier vote I couldn't find | The contract may have lacked legal funding |
+| 5 | Three vehicles appear in both a sale and an insurance claim ([MM](PATTERNS_AND_PRICES.md)) | Sale receipts, titles and the claim file | The sale fell through, or the car was bought back | The claims covered vehicles already sold, or a car the Township then kept |
+| 6 | 200 Metro Boulevard paid $198,692 less than my calculation of its guaranteed minimum over 2023 and 2024 ([TT](TAX_DEALS_AND_RESERVES.md)) | The signed agreement and its payment schedule | A different start date or a land-tax credit | The Township under-billed |
+| 7 | Five orders just after Storm Ida, with no public award found ([2](FINDINGS.md#2-storm-ida-work)) | Emergency notices, contracts and invoices | Valid emergency papers that weren't posted | $2,155,113 spent without the required papers |
+| 8 | $9,045,000 of leftover budget money was moved after the period State law gives ([HH](CLAIMS_VS_RECORDS.md)) | A written answer from the State | The State allows late transfers | It should have gone back to surplus |
+| 9 | A losing bidder on the Bloomfield Avenue job became the winner's subcontractor ([III](OVERLAP_MAP.md)) | Bid tables, subcontractor approvals and ownership statements | Ordinary use of a local curb specialist | The bids may not have been independent |
 
-Also worth asking about later: the rescue money spent on the Board's own chambers ([X](PURCHASING_AND_GRANTS.md)), the unsigned vote sheet for RES 349-25 ([DD](ABSENCES_AND_ABSTENTIONS.md)), and the storm reserve ([VV](TAX_DEALS_AND_RESERVES.md)). Each report ends with its own full list.
+Also worth asking about later: the data center plan's 30-year rule and whether an agreement for that site exists ([NNN](SPILL_DATA_CENTER_AND_BIDS.md)), the tree contract's "low bidder" claim ([OOO](SPILL_DATA_CENTER_AND_BIDS.md)), the rescue money spent on the Board's own chambers ([X](PURCHASING_AND_GRANTS.md)), the unsigned vote sheet for RES 349-25 ([DD](ABSENCES_AND_ABSTENTIONS.md)), and the storm reserve ([VV](TAX_DEALS_AND_RESERVES.md)). Each report ends with its own full list.
 
 ## Before you send a request
 
@@ -200,6 +209,30 @@ This is a question, not a records request. It goes to the office that oversees t
 
 ---
 
+## Letter 9: the rescue money, the fuel spill and the data center
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records.
+>
+> 1. Any contract, purchase order or resolution for soil or tank work behind the Public Safety Building that is dated on or before December 31, 2024.
+> 2. Any written advice from the U.S. Treasury, the auditor or a grant consultant about Ordinances 3630 and 3631.
+> 3. All payments to TTI Environmental and Montillo Electric in December 2026, with the account charged for each.
+> 4. The report to the State of the diesel spill at 228 Chestnut Street, and the 2023 findings from Viridian Environmental (order 23-00810).
+> 5. The signed settlement agreement with PB Nutclif Master, LLC authorized by Resolution 190-25, with all exhibits.
+> 6. Any signed redevelopment agreement for the Roche Southside Kingsland Street area.
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+---
+
 ## What to do with the answers
 
 | If you get | Then |
@@ -216,6 +249,7 @@ This is a question, not a records request. It goes to the office that oversees t
 | Campaign gifts and contractor certifications | Election Law Enforcement Commission (ELEC) |
 | Budgets, contracts and funds certificates | Division of Local Government Services |
 | Park land and park grants | Department of Environmental Protection, Green Acres |
+| Federal rescue money | The Township's auditor first, then the U.S. Treasury's Office of Inspector General |
 | Affordable housing money | Division of Local Planning Services, Department of Community Affairs |
 | Insurance claims | The insurer. Tucci chairs the Suburban Metro insurance fund, which the Township belongs to, so ask the insurer too |
 | Bidding concerns, if the papers support them | The State Attorney General, or the U.S. Justice Department's Antitrust Division |

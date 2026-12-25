@@ -7,10 +7,10 @@ Opens the database read-only. The main quotations, votes and totals used in FIND
 ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTIFICATIONS.md,
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
 PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md,
-PARK_LAND_AND_EARLY_AWARDS.md and OVERLAP_MAP.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild ten hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
+PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md and SPILL_DATA_CENTER_AND_BIDS.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild eleven hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
-IRS filings), rescue_plan_projects.csv (from Treasury) and rescue_plan_reclassified.csv (checked below). It does recheck the Township
+IRS filings), rescue_plan_projects.csv (from Treasury), state_contaminated_sites.csv (from the State's map layer) and rescue_plan_reclassified.csv (checked below). It does recheck the Township
 page and words given in the second and third. It cannot recheck outside websites.
 """
 import csv, datetime as dt, os, random, re, sqlite3, sys
@@ -1443,6 +1443,115 @@ for _ in range(5000):
 check('chance does as well at least 1 time in 10', 0.10 < beat / 5000 < 0.30, True)
 check("Tucci's share", (sum(r[4] for r in ALIGN if r[3] == 'TUCCI'), round(100 * 26425 / 53090), round(100 * 166134.09 / 563599.70)), (26425.0, 50, 29))
 check('disclosure forms by year', q('select year_of_service,count(*) from disclosure_statements group by 1'), [(2020, 54), (2021, 1), (2022, 1), (2023, 1), (2024, 1), (2025, 1), (2026, 70)])
+
+# ---------- fifteenth review: SPILL_DATA_CENTER_AND_BIDS.md ----------
+# MMM. the generator, the diesel spill and the federal rescue money
+GEN = q("select meeting_date,amount from payments where po_number='24-04261' order by 1,2")
+check('generator payments', (len(GEN), round(sum(a for _, a in GEN), 2), GEN[0][0], GEN[-1][0]), (7, 1015300.00, '2025-02-18', '2026-02-03'))
+check('unpaid generator balance equals the federal money moved', round(1124000 - 1015300, 2), 108700.0)
+check('ordinance arithmetic', (round(2593645.68 - 2484945.68, 2), 117534 - 8834, 108700 + 16300), (108700.0, 108700, 125000))
+for d, p, w in (('2023-01-03_resolution', 7, '228 Chestnut Street'), ('2024-05-21_resolution', 5, '1,124,000'), ('2024-05-21_resolution', 5, 'upon adoption of the 2024 Municipal Budget'), ('2026-09-01_ordinance_BOC_Ord_3625', 1, 'remediate diesel fuel contaminated soil behind the Public Safety Building'),
+                ('2026-10-06_resolution', 8, 'for the sum not to exceed $120,820.00'), ('2026-10-06_resolution', 8, 'C-04-55-366-401'), ('2026-10-20_resolution', 8, 'given a series of unforeseen delays'), ('2026-10-20_resolution', 8, 'through December 31, 2026'),
+                ('2026-10-20_minutes', 21, 'a spill that occurred years ago'), ('2026-10-20_minutes', 21, 'These are all grant funds'), ('2026-10-20_minutes', 21, 'This is not another'),
+                ('2026-12-03_ordinance_BOC_Ord_3630', 1, 'to the extent of $2,484,945.68'), ('2026-12-03_ordinance_BOC_Ord_3630', 1, 'to the extent of $117,534'), ('2026-12-03_ordinance_BOC_Ord_3630', 1, 'to the extent of $2,593,645.68'),
+                ('2026-12-03_ordinance_BOC_Ord_3631', 1, 'to the extent of $108,700, from the proceeds of a grant received by the Township from the American Rescue Plan Act'), ('2026-12-03_ordinance_BOC_Ord_3631', 1, 'to the extent of $16,300')): packet(d, p, w)
+check('testing firm paid for the 2023 tank order', q("select meeting_date,amount from payments where po_number='23-00810' order by 1"), [('2023-04-04', 16964.54), ('2024-03-19', 4486.74)])
+TTI = q("select meeting_date,po_number,amount from payments where replace(upper(vendor),' ','') like '%TTIENV%' order by 1,2")
+check('soil firm paid so far', (len(TTI), round(sum(a for *_, a in TTI), 2), TTI[-1][0]), (4, 11561.29, '2026-12-01'))
+check('generator votes on file', q("select measure_id,meeting_date,count(*) from votes where measure_id in ('RES 136-24','RES 263-26','RES 278-26','ORD 3554') and vote='AYE' group by 1,2 order by 2"), [('RES 263-26', '2026-10-06', 5), ('RES 278-26', '2026-10-20', 5)])   # the posted copies of RES 136-24 and ORD 3554 have empty vote tables
+packet('2026-12-15_agenda', 6, 'December 31')
+check('no votes on file for the December 3 ordinances', q("select count(*) from votes where measure_id in ('ORD 3630','ORD 3631') and meeting_date='2026-12-03'")[0][0], 0)
+save('generator_spill_timeline.csv', ['date', 'event', 'amount', 'source_file_starts', 'page'], [
+    ('2023-01-03', 'RES 5-23: firm hired without bidding to investigate a fuel tank area behind the Public Safety Building', 35000.00, '2023-01-03_resolution', 7),
+    ('2023-02-02', 'State contaminated-site list: status date for the Public Safety Building (outside source)', '', 'State list loaded 2026-12-21', ''),
+    ('2024-05-21', 'RES 136-24: generator contract awarded to Montillo Electric', 1124000.00, '2024-05-21_resolution', 5),
+    ('2024-07-02', 'ORD 3554 adopted: rescue money voted for the generator and three other jobs', 2593645.68, '2024-07-02_ordinance_BOC_Ord_3554', 1),
+    ('2024-12-31', 'Federal deadline to commit rescue money (outside source)', '', 'Treasury FAQ 17.19', ''),
+    ('2026-02-03', 'Seventh and latest generator payment; total paid', 1015300.00, 'payments, order 24-04261', ''),
+    ('2026-09-01', 'ORD 3625 adopted: local money to clean up diesel-contaminated soil', 125000.00, '2026-09-01_ordinance_BOC_Ord_3625', 1),
+    ('2026-10-06', 'RES 263-26: TTI Environmental hired for the soil cleanup, up to', 120820.00, '2026-10-06_resolution', 8),
+    ('2026-10-20', 'RES 278-26: generator contract extended to December 31, 2026', '', '2026-10-20_resolution', 8),
+    ('2026-12-03', 'ORD 3630: rescue money taken off the generator ordinance and replaced with local money', 108700.00, '2026-12-03_ordinance_BOC_Ord_3630', 1),
+    ('2026-12-03', 'ORD 3631: the same amount of rescue money put on the soil cleanup', 108700.00, '2026-12-03_ordinance_BOC_Ord_3631', 1),
+    ('2026-12-31', 'Federal deadline to spend rescue money (outside source)', '', 'Treasury FAQ 17.24', '')])
+
+# NNN. what the data center plan says and what residents were told
+PLAN = '2025-07-01_attachment_Kingsland_Street_Redevelopment_Plan_b25ac3.pdf'
+SAID = [(PLAN, 10, 'no site plan application can be submitted to the Planning Board unless the applicant has been designated as the redeveloper of the subject property and entered into a redevelopment agreement with the Township'),
+        (PLAN, 10, 'shall be submitted to the Board Commissioners by the applicant for review'), (PLAN, 10, 'The Board of Commissioners shall have thirty (30) days to complete its review'),
+        (PLAN, 10, 'shall not be amended for a period of not less than thirty (30) years from the date of approval by the Board of Commissioners without the express consent of the property owner'),
+        (PLAN, 3, 'Procedure for Amending the Approved Plan'), (PLAN, 13, '"Should" means that a developer is encouraged to comply but is not required to do so'), (PLAN, 13, 'A noise study shall be provided as part of any site plan application'),
+        (PLAN, 18, 'a. Data centers. b. Offices. c. Senior and assisted living.'), (PLAN, 18, 'not more than 40% of the Redevelopment Area may be improved as a sub-station'), (PLAN, 20, "Maximum Building Height: 75'-0\""),
+        (PLAN, 23, 'Any stand-by emergency generators utilized should be powered by a non-diesel fuel'), (PLAN, 28, 'A third-party acoustic engineer should conduct a sound study upon completion')]
+for s in SAID: quote(*s)
+check('the plan has no section on amending it', [p for p, t in q('select page_number,text from pages where source_file=?', PLAN) if 'procedure for amending' in flat(t).lower()], [3])
+check('no power or water limit in the plan', [p for p, t in q('select page_number,text from pages where source_file=?', PLAN) if re.search(r'megawatt|\bMW\b|gallons|potable|water (use|usage|demand|consumption)|energy (use|usage) (limit|cap)', flat(t), re.I)], [])
+packet('2022-07-19_attachment_Diamond', 12, 'This Redevelopment Plan may be amended from time to time upon compliance with the requirements of State law')
+packet('2022-10-04_attachment_Franklin_Ave', 13, 'shall be in effect for a period of thirty (30) years')
+LOCK = sorted(f[:10] for f, in q("select distinct source_file from pages where source_file not like 'N.J.S%' and replace(replace(text,char(10),' '),'  ',' ') like '%shall not be amended for a period of not less than thirty%'"))
+check('plans with the owner-consent lock', LOCK, ['2025-07-01', '2025-07-01', '2026-07-01'])
+for d, p, w in (('2025-07-15_resolution', 5, 'subject to the subsequent approval and execution of a redevelopment agreement with the Township'), ('2025-07-15_resolution', 7, 'in a form acceptable to counsel for the Township'), ('2025-07-15_resolution', 8, 'the parties have made modifications to the proposed form of settlement agreement'),
+                ('2025-12-02_minutes', 46, 'It would not allow for any form of housing'), ('2025-12-02_minutes', 46, 'We don\'t have a -- what they call a redeveloper\'s agreement yet on that, which is essential to be able to move forward'), ('2025-12-02_minutes', 46, '65-megawatt facility'), ('2025-12-02_minutes', 47, 'nothing\'s been done on water yet'),
+                ('2025-12-16_minutes', 54, 'We do not have what they call a redeveloper\'s agreement yet'), ('2025-12-16_minutes', 54, 'does not allow any housing on that site of any kind'), ('2025-12-16_minutes', 54, 'he has to be appointed'), ('2026-07-07_minutes', 76, 'It doesn\'t come to the commissioners then? MR. REINER: Correct. It\'s the planning board that makes the decision on all site plan applications'),
+                ('2026-07-07_minutes', 77, 'We do retain control'), ('2026-07-07_minutes', 77, 'we retain control over zoning and amending our zoning code'), ('2025-07-01_minutes', 80, 'data centers is one of those uses'),
+                ('2026-06-03_planning_board_Planning_Board_minutes', 2, 'the Board should adopt this Ordinance'), ('2026-12-02_planning_board_Planning_Board_minutes', 3, 'might put the settlement agreement in jeopardy'), ('2026-09-16_planning_board_Planning_Board_attachment_536-544', 2, 'regulates noise only qualitatively')): packet(d, p, w)
+FAQ = q("select source_file from pages where source_file like '2026-09-25_news_23273%'")[0][0]
+for w in ('The settlement agreement contemplates the construction of a data center or other uses', 'the application will be heard by the planning board', 'The Township has not received an application'): quote(FAQ, 1, w)
+check('FAQ leaves out the agreement and the lock', [w for w in ('redevelopment agreement', 'thirty', '30 years', 'consent') if w in page(FAQ, 1).lower()], [])
+MEET = [(f, p, flat(t)) for f, p, t in q("select source_file,page_number,text from pages where source_file like '%_minutes_BOC%' and source_file>='2025-06-01' and source_file<'2026-13'")]
+check('meetings searched for the lock', (len({f for f, *_ in MEET}), [f[:10] for f, p, t in MEET if re.search(r'consent of the (property )?owner|(owner|developer|Prism)[^.]{0,40}(must|has to|have to) (consent|agree) to (any )?(change|amend)|cannot be amended|not be amended|(thirty|30)[- ]year (period|term|lock|plan)', t, re.I)]), (20, []))
+check('no agreement voted for the south side', q("select measure_id from agenda_items where meeting_date>='2025-07-16' and description like '%edevelopment %greement%' and (description like '%outhside%' or description like '%ata center%' or description like '%275 Kingsland%')"), [])
+check('south side votes', [(m, d, n) for m, d, n in q("select measure_id,meeting_date,count(*) from votes where measure_id in ('RES 141-25','RES 188-25','RES 190-25') and vote='AYE' group by 1,2 order by 2,1")], [('RES 141-25', '2025-06-03', 5), ('RES 188-25', '2025-07-15', 5), ('RES 190-25', '2025-07-15', 5)])
+check('noise ordinance never on a Board agenda since 2024', q("select count(*) from agenda_items where meeting_date>='2024' and description like '%noise%'")[0][0], 0)
+save('data_center_statements.csv', ['date', 'who', 'words', 'source_file_starts', 'page', 'what_the_plan_or_record_says'], [
+    ('2025-12-02', 'Evans', "It would not allow for any form of housing", '2025-12-02_minutes', 46, 'Plan p.18 permits senior and assisted living'),
+    ('2025-12-16', 'Evans', 'he has to be appointed the redeveloper', '2025-12-16_minutes', '54-55', 'RES 188-25 had already named PB Nutclif Master on July 15, 2025, subject to an agreement'),
+    ('2025-12-16', 'Evans', "We do not have what they call a redeveloper's agreement yet", '2025-12-16_minutes', 54, 'Matches plan p.10'),
+    ('2026-07-07', 'Reiner (Township planner)', "Correct. It's the planning board that makes the decision on all site plan applications", '2026-07-07_minutes', 76, 'Plan p.10: the Board must first sign an agreement and gets 30 days to review the site plan'),
+    ('2026-07-07', 'Kelly', 'we retain control over zoning and amending our zoning code', '2026-07-07_minutes', 77, "Plan p.10: no change to the plan for 30 years without the owner's express consent"),
+    ('2026-09-25', 'Township FAQ', 'the application will be heard by the planning board', '2026-09-25_news_23273', 1, 'Does not mention the agreement, the 30-day review or the 30-year rule')])
+
+# OOO. tree work: the claim against the posted bids
+TREES = 'undated_financial_Bid_tally_-_Tree_Removal_Services_162b18.pdf'
+TB = [('Trees Plus', 2, 350, 250, 450, 350, 1400, 1200, 3400, 3200, 50000, 42200), ('Harmony Tree Care', 5, 275, 250, 750, 650, 2400, 2250, 3400, 3100, 82425, 75850),
+      ('Dujets Tree Experts', 8, 325, 325, 395, 395, 1195, 1195, 5200, 5200, 45275, 45275), ('Downes Tree Service', 11, 650, 650, 1550, 1550, 2750, 2750, 1000, 1000, 109150, 109150)]
+save('tree_bids_2025.csv', ['bidder', 'tally_page', *[f'{s}_{o}' for s in ('9_to_15_in', '16_to_23_in', '24_to_35_in', '36_in_and_up') for o in ('contractor_disposal', 'township_disposal')], 'total_contractor_disposal', 'total_township_disposal'], TB)
+low = lambda i: [r[0] for r in TB if r[i] == min(x[i] for x in TB)]
+check('lowest per size, contractor hauls', [low(i) for i in (2, 4, 6, 8, 10)], [['Harmony Tree Care'], ['Dujets Tree Experts'], ['Dujets Tree Experts'], ['Downes Tree Service'], ['Dujets Tree Experts']])
+check('lowest per size, Township hauls', [low(i) for i in (3, 5, 7, 9, 11)], [['Trees Plus', 'Harmony Tree Care'], ['Trees Plus'], ['Dujets Tree Experts'], ['Downes Tree Service'], ['Trees Plus']])
+check('gap in totals', 50000 - 45275, 4725)
+packet('2025-12-16_resolution', 22, 'was the low bidder'); packet('2025-12-16_minutes', 13, 'was the low bidder for Items 1 through 4')
+quote(TREES, 1, 'most competitive unit prices') if 'most competitive unit prices' in page(TREES, 1) else check('bid form rule', any('most competitive unit prices' in page(TREES, p) for p in range(1, 14)), True)
+check('Trees Plus paid', paid("upper(vendor) like 'TREE%PLUS%'"), 86650.00)
+
+# PPP. ground testing that kept being extended, and results never seen
+VIR = q("select meeting_date,amount from payments where replace(upper(vendor),' ','') like '%VIRIDIAN%' or replace(upper(vendor),' ','') like '%VERIDIAN%' order by 1")
+check('testing firm total', (len(VIR), round(sum(a for _, a in VIR), 2), VIR[0][0][:7], VIR[-1][0][:7]), (67, 347891.84, '2016-02', '2025-08'))
+packet('2018-08-07_minutes', 25, 'these two issues will be closed')
+GW = [('2017-04-04', 'RES 80-17', 'Contract, 12 months', 15000.00, 1), ('2017-10-03', 'RES 218-17', 'Change order 1', 299.06, 8), ('2018-05-15', 'RES 128-18', 'Change order printed as 1', 2428.39, 3), ('2018-08-07', 'RES 180-18', 'Change order 3', 2942.50, 9),
+      ('2021-07-06', 'RES 161-21', 'Change order 4', 3000.00, 12), ('2021-09-07', 'RES 218-21', 'Change order 5', 5200.00, 13), ('2022-03-15', 'RES 81-22', 'Change order 6', 4000.00, 16)]
+for d, m, k, a, p in GW: packet(d + '_resolution', p, f'{a:,.2f}')
+packet('2021-09-07_resolution', 13, 'at 228 Chestnut Street through Resolution No. 80-17'); packet('2021-12-21_resolution', 5, 'G-04-172-401-Ord. #3481A'); packet('2023-01-03_resolution', 8, 'G-04-172-401')
+check('groundwater contract growth', (round(sum(r[3] for r in GW[1:]), 2), round(sum(r[3] for r in GW), 2), round(100 * sum(r[3] for r in GW[1:]) / 15000)), (17869.95, 32869.95, 119))
+save('groundwater_change_orders.csv', ['date', 'measure', 'step', 'amount', 'resolution_page'], GW)
+FC = q("select meeting_date,po_number,amount from payments where replace(upper(vendor),' ','') like 'FIRSTCALLENV%' order by 1")
+check('spill cleanup firm', [(d, round(a, 2)) for d, _, a in FC], [('2022-03-01', 216638.90), ('2023-12-05', 8055.77)])
+check('testing near the garage', paid("po_number='22-00738'"), 27800.00)
+check('promise to share results', any('happy to share all of the information' in flat(t) for t, in q("select text from pages where source_file like '2021-11-30_minutes%' and page_number between 84 and 96")), True)
+
+# QQQ. electrical bids with no award found
+EL = 'undated_financial_Bid_tally_-_Electrical_Services_921e77.pdf'
+EB = [('77 Electric', 100, 85, 45), ('DNT Electric', 100, 90, 25), ('TSUJ', 112, 102, 42), ('Montillo Electric', 125, 110, 50), ('Sal Electric', 140, 122, 75), ('Magic Touch', 150, 120.22, 100), ('Sonny Electric', 158.66, 135.61, 60.50)]
+save('electrical_bids_2025.csv', ['bidder', 'first_rate', 'second_rate', 'third_rate'], EB)
+check('DNT paid in 2026', q("select count(*),round(sum(amount),2),max(amount) from payments where replace(upper(vendor),' ','') like 'DNT%' and meeting_date>='2026'"), [(8, 16125.0, 6400.0)])
+check('77 Electric never paid', q("select count(*) from payments where vendor like '77 ELEC%'")[0][0], 0)
+check('no 2026 award found', q("select measure_id from agenda_items where meeting_date between '2025-12-01' and '2026-10-31' and description like '%lectrical%' and (description like '%award%' or description like '%contract%')"), [])
+
+# road jobs against what was paid
+CHEST = q("select meeting_date,amount from payments where po_number='22-02709' order by 1")
+check('Chestnut Street paid against final price', (round(sum(a for _, a in CHEST), 2), round(sum(a for _, a in CHEST) - 645625.35, 2)), (647490.86, 1865.51))
+check('Chestnut Street change orders', (round(614652.50 + 46052.45, 2), round(614652.50 + 46052.45 - 15079.60, 2)), (660704.95, 645625.35))
+check('Cifelli & Son orders with no vote found', (paid("po_number='21-02825'"), paid("po_number='25-00886'"), round(345041 + 199093.5, 2)), (345041.0, 199093.5, 544134.5))
 
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))
