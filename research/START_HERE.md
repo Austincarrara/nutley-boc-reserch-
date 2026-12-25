@@ -1,8 +1,10 @@
 # Start here
 
-This folder holds 27 rounds of research on the Nutley Board of Commissioners: 27 reports, 134 labelled findings and 126 tables. This page says what to read first and how to read it.
+This folder holds 28 rounds of research on the Nutley Board of Commissioners: 29 reports, 139 labelled findings and 138 tables. This page says what to read first and how to read it.
 
-**Nothing here proves that anyone broke a rule.** Most findings show that two records disagree, or that a record is missing. One document can often settle which it is.
+**Want the story instead of a list?** Read [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md). It follows ten episodes from the first vote to the last payment, and says who decided, who came out ahead and who paid.
+
+Most findings show that two records disagree, or that a record is missing. One document can often settle which it is.
 
 ## If you have ten minutes
 
@@ -24,23 +26,25 @@ The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
 | 3 | EEEE | Residents were told debt went down in 2025. The audits show it went up | $7,965,498 | The slides match two sworn State filings, so the mistake may be there | Letter 11 |
 | 4 | BBBBB | State aid applications left out commissioners' health coverage and hotel stays | about $62,000 to $83,000 a year in coverage | Attachments may have disclosed them | Letter 15 |
 | 5 | CCCCC | Residents heard the medical school pays full local tax. The State heard it causes a permanent loss | over $3 million a year | Both can be true | Letter 15 |
-| 6 | WWWW | Five State checklists say audit problems weren't repeated. The audits say they were | about $33,000 at risk in 2017 | "Findings" could be read narrowly | Letter 14 |
-| 7 | XXX | A payment for 777 Bloomfield Avenue was listed before the money was borrowed or the deed signed | $2,500,000 | The agreement may have required a deposit | Letter 10 |
-| 8 | NNNNN | The Township Attorney attended the State pension board meeting on Commissioner Evans's personal pension case. Evans later voted for contracts for that attorney's firm | $210,500 | It may have been Township work, or paid privately and unrelated | Letter 18 |
-| 9 | 1 | Two lawyers gave to Commissioner Tucci's campaign during their firm's no-bid contract | $2,000 | They may own 10% or less of the firm, or the gifts were refunded | Letter 17 |
-| 10 | III | A losing bidder on the Bloomfield Avenue job became the winner's subcontractor | $518,876.50 contract | Using a local curb specialist is ordinary | Letter 8 |
+| 6 | VVVVV | The Board had studied 777 Bloomfield Avenue twice, and Commissioners Tucci and Evans joined a school-space committee, six months before a group including Tucci's brother bought it | $9,800,000 later paid | The building may have been openly for sale, and the studies were public | Letters 10 and 20 |
+| 7 | WWWW | Five State checklists say audit problems weren't repeated. The audits say they were | about $33,000 at risk in 2017 | "Findings" could be read narrowly | Letter 14 |
+| 8 | XXX | A payment for 777 Bloomfield Avenue was listed before the money was borrowed or the deed signed | $2,500,000 | The agreement may have required a deposit | Letter 10 |
+| 9 | NNNNN | The Township Attorney attended the State pension board meeting on Commissioner Evans's personal pension case. Evans later voted for contracts for that attorney's firm | $210,500 | It may have been Township work, or paid privately and unrelated | Letter 18 |
+| 10 | 1 | Two lawyers gave to Commissioner Tucci's campaign during their firm's no-bid contract | $2,000 | They may own 10% or less of the firm, or the gifts were refunded | Letter 17 |
 
 ## How to find anything
 
 - **One finding:** findings B to J have letters only in [FINDINGS.md](FINDINGS.md). For the rest, search the report for the letters. For the grades, open [`data/findings_index.csv`](data/findings_index.csv). GitHub shows it as a table with a search box.
 - **A person or firm:** search this repository on GitHub for the name. Also try a misspelling, because many pages are scans.
-- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 126 tables holds and which report uses it.
+- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 138 tables holds and which report uses it.
 - **A topic:** use the list below.
 
 | Topic | Report |
 |---|---|
+| What happened, step by step, and who came out ahead | [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md) |
 | All findings in one list | [FINDINGS.md](FINDINGS.md) |
 | What to do next, with letters | [ACTION_PLAN.md](ACTION_PLAN.md) |
+| How to read the records and test a suspicion | [HOW_TO_READ_THE_EVIDENCE.md](HOW_TO_READ_THE_EVIDENCE.md) |
 | How far to trust this work | [HOW_RELIABLE_IS_THIS.md](HOW_RELIABLE_IS_THIS.md) |
 | How findings are scored, and which payments I repaired | [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md) |
 | Family, job and business links | [CONNECTIONS.md](CONNECTIONS.md), [OVERLAP_MAP.md](OVERLAP_MAP.md) |
@@ -72,10 +76,10 @@ The index answers several separate questions. Older pages mix them together in w
 | `ordinary_explanation` | How likely is an innocent answer? | Weak, Possible, Likely |
 | `records_posted` | For "not found" claims, what share of the needed records is on file? | 0 to 1 |
 | `chance_it_holds` | How likely is it that no part of the claim needs correcting? | Percent |
-| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 134 |
+| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 139 |
 | `how_steady` | How often it stays in the top 30 when I vary the weights | Percent |
 
-"High" in both means the facts are firm and the question is serious. It doesn't mean wrongdoing. 17 of the 134 findings are in that group. The scores show where to look first, not what is true.
+"High" in both means the facts are firm and the question is serious. 18 of the 139 findings are in that group. The scores show where to look first, not what is true.
 
 | `rests_on` says | It means | The usual way it goes wrong |
 |---|---|---|

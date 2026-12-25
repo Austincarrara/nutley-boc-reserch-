@@ -1,6 +1,6 @@
 # A fuel spill, a data center and three sets of bids
 
-Written December 25, 2026. This is the fifteenth review of the Nutley Board of Commissioners' records. It compares what officials said with ordinances, bid sheets, payments and two State and federal sources. **Nothing here proves a rule was broken.**
+Written December 25, 2026. This is the fifteenth review of the Nutley Board of Commissioners' records. It compares what officials said with ordinances, bid sheets, payments and two State and federal sources.
 
 ## Answer
 

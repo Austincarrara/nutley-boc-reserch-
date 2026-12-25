@@ -1,14 +1,14 @@
 # Weights and data fixes
 
-Written December 25, 2026, as the twenty-sixth review, and rescored in the twenty-seventh. I measured how much each kind of evidence should count, repaired the payment lists, filled some gaps with labelled estimates and rescored every finding. There are now 134.
+Written December 25, 2026, as the twenty-sixth review, and rescored in each review since. I measured how much each kind of evidence should count, repaired the payment lists, filled some gaps with labelled estimates and rescored every finding. There are now 139.
 
 ## Answer
 
 - **The payment data had real holes.** About $12.2 million of payments were missing, and $3.3 million of payroll lines were counted as bills. Both are now fixed in a separate table.
 - **The findings mostly held.** About a dozen published totals moved, nearly all by about 5% or less. One firm's total was 24% too low, because I had missed misspelled versions of its name.
 - **Known schedules can fill some gaps.** School and sewer bills are paid in fixed amounts, so I can work out what two missing bill lists mostly held. That makes an innocent answer to the missing $770,000 for 777 Bloomfield Avenue more likely.
-- **Weights now rank every finding.** Seventeen of 134 score "High" on both scales. Before the weights it was 28 of 127.
-- **The weights aren't a lie detector.** They would not have caught any of my 15 past mistakes. They show where to look first, not what is true.
+- **Weights now rank every finding.** Eighteen of 139 score "High" on both scales. Before the weights it was 28 of 127.
+- **The weights aren't a lie detector.** They would not have caught any of the 15 past mistakes I tested. They show where to look first, not what is true.
 
 ## What I fixed in the data
 
@@ -82,10 +82,10 @@ Each finding gets three numbers, multiplied together:
 
 | Evidence | Weight | Where it comes from |
 |---|---:|---|
-| Printed words, votes and figures | 1.00 | Measured: 117 findings use it, and none failed because a page was misread |
+| Printed words, votes and figures | 1.00 | Measured: 122 findings use it, and none failed because a page was misread |
 | Two names, dates or IDs match | 0.86 | Measured: 2 of 17 needed correcting |
-| My own sums and comparisons | 0.83 | Measured: 7 of 42 |
-| "Not found" | 0.80, then cut again for missing records | Measured: 6 of 31 |
+| My own sums and comparisons | 0.83 | Measured: 7 of 44 |
+| "Not found" | 0.80, then cut again for missing records | Measured: 6 of 32 |
 | Outside records | 0.90 | My judgment. The script can't recheck them |
 | My reading of a law | 0.70 | My judgment. No lawyer or State office has confirmed any |
 
@@ -106,9 +106,9 @@ Each finding gets three numbers, multiplied together:
 
 Rank isn't the same as urgency. Letters 1 and 9 still go first, because one receipt can settle ZZ and a federal deadline falls on December 31.
 
-**How steady is the ranking?** I changed every weight at random 2,000 times. The top 19 stayed in the top 30 at least 98% of the time. Below about rank 25 it is close to a toss-up, so don't read much into small differences there.
+**How steady is the ranking?** I changed every weight at random 2,000 times. The top 20 stayed in the top 30 at least 98% of the time. Below about rank 25 it is close to a toss-up, so don't read much into small differences there.
 
-**Would it have caught my mistakes?** No. I scored each past mistake without letting it count toward its own weight. None of the 15 fell below the middle score. All 15 came from sums, matches or missing records, but 84 of the 134 findings rest on at least one of those. Checking the source is still the only real test.
+**Would it have caught my mistakes?** No. I scored each past mistake without letting it count toward its own weight. None of the 15 fell below the middle score. All 15 came from sums, matches or missing records, but 87 of the 139 findings rest on at least one of those. Checking the source is still the only real test.
 
 ## My errors this round corrected
 

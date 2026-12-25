@@ -1,12 +1,12 @@
 # How reliable is this?
 
-Written December 25, 2026, as the twenty-fifth review, and updated in the twenty-sixth and twenty-seventh. Here I tested my own reading instead of the Township's records. How much each kind of evidence counts is in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). New to this folder? Start with [START_HERE.md](START_HERE.md).
+Written December 25, 2026, as the twenty-fifth review, and updated in each review since. Here I tested my own reading instead of the Township's records. How much each kind of evidence counts is in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). New to this folder? Start with [START_HERE.md](START_HERE.md).
 
 ## Answer
 
 - **Copying figures and votes: reliable.** Almost every payment and every vote sheet I tested matches its page.
 - **Having every payment: it wasn't, and now it nearly is.** About $12.2 million of payments were missing from the data. They are now added back, and 246 of 257 bill lists match their own printed totals.
-- **Working out what they mean: less reliable.** I found at least sixteen mistakes in my own work, fifteen of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
+- **Working out what they mean: less reliable.** I found at least twenty-two mistakes in my own work, sixteen of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
 - **"Not found" is the weakest kind of claim here.** Many recent votes and minutes aren't posted, so it often means only that.
 
 ## What I tested
@@ -65,6 +65,12 @@ So for 2024 and 2026, "I found no vote" or "nobody explained it" is weak evidenc
 | Overtime rose 71% from 2019 to 2025 | 76% | The table I used keeps one payroll on nights with two | Rebuild a series from the pages before trusting a ready-made total |
 | The $1,030,000 garbage cart ordinance looked adopted | A newsletter reports it was rescinded | I trusted a file named "Adopt" | Treat a file name as a clue, not a vote |
 | 10 of 24 meetings in 2024 have minutes (caught before publishing) | 9 | I counted another board's minutes | Match the board as well as the date |
+| The disputed bill for the rescue squad building was a new finding | It was already finding UU | I didn't search my own list first | Check the index before adding a label |
+| Eleven contracts lack the money certificate (caught before publishing) | Seven | My search missed other ways of saying it | Read every exception by eye |
+| Pennoni was paid $89,196.01 less than it was (caught before publishing) | $2,111,407.73 | Scans split its name with a space | Remove spaces before matching any name |
+| The squad's dissolution plan was RES 140-21 (caught before publishing) | RES 195-21 | The agenda's number didn't match the signed copy | Use the signed copy's number |
+| A lawyer said the Board used the threat of condemnation (caught before publishing) | The lawyer was describing Morristown. On Franklin Avenue the Board chose not to have that power | I read one quote without the pages around it | Read the pages before and after a quote |
+| The Township Attorney was Evans's lawyer in the pension case (caught before publishing) | The minutes list the attorney as present and don't say for whom | I filled a gap with a guess | Quote the page, then say what it leaves open |
 
 ## What I left out, and where it is
 

@@ -1,6 +1,6 @@
 # What the Township told the State, checked against its own records
 
-Twenty-second review, December 25, 2026. "Not found" means not found in the posted records. Nothing here proves a rule was broken.
+Twenty-second review, December 25, 2026. "Not found" means not found in the posted records.
 
 ## Answer
 

@@ -1,6 +1,6 @@
 # Nonprofits, clubs and boards: who overlaps with the Board of Commissioners
 
-Researched December 24, 2026. This is the first time the project has used IRS records: 274 organizations, 46 of them with full tax returns on file here. "Not found" means not found in the posted records I searched. Nothing here shows that a rule was broken.
+Researched December 24, 2026. This is the first time the project has used IRS records: 274 organizations, 46 of them with full tax returns on file here. "Not found" means not found in the posted records I searched.
 
 A shared name is not proof of a shared person. Rows marked `[LEAD-UNVERIFIED]` rest on a name alone.
 

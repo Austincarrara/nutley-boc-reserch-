@@ -1,6 +1,6 @@
 # Payroll, cash and approval checks
 
-Researched December 25, 2026, as part of the twenty-seventh review. I rebuilt payroll one pay date at a time, then tested eight years of audited spending against what the Board approved. Nothing here proves a rule was broken.
+Researched December 25, 2026, as part of the twenty-seventh review. I rebuilt payroll one pay date at a time, then tested eight years of audited spending against what the Board approved.
 
 ## Answer
 
@@ -12,7 +12,6 @@ Researched December 25, 2026, as part of the twenty-seventh review. I rebuilt pa
 |---|---|---:|---|
 | PPPPP | Two late-2026 bill lists print a grand total that leaves out a payroll, and two more payrolls appear on no list on file | $2,236,549.71 left out | Strong; probably clerical |
 | QQQQQ | A 2021 bill list is marked approved by telephone, 11 days before the public vote | $3,727,497.62 | Strong on the words; the call isn't explained |
-| RRRRR | A contractor dropped a third of its bill after the Township challenged it. The resolution doesn't say what was wrong | $82,746.61 of $242,231.72 | Strong; the Township caught it |
 | SSSSS | An architect's contract was extended six months after it had ended, and a second was replaced rather than changed | $38,000 and $27,700 | Medium |
 | TTTTT | The 2017 police settlement dropped the Township's claim that officers were overpaid. Nobody said so at the public vote | $86,385 | Strong on the words; the claim was never proven |
 
@@ -89,13 +88,9 @@ Earlier lists with two payrolls added both. The payrolls of August 28 and Septem
 
 **Facts against.** The school payment was $2,588,109.00 of the total, and payroll most of the rest. Both had fixed dates. The public vote may have cured any problem. I can't tell whether the money went out before November 30.
 
-## RRRRR. The rescue squad building bill
+## The rescue squad building bill
 
-- On December 2, 2025 the Board hired Murray Contracting for $242,231.72 through a purchasing co-op, to alter the inside of 119 Chestnut Street (RES 343-25).
-- On July 8, 2026 the Township disputed $82,746.61 of the bill. Murray "agreed to credit the disputed amount".
-- On November 5, 2026 the Board was asked to settle at $159,485.11, which is 34% less (RES 322-26, p.35).
-
-**In fairness, this is the Township doing its job.** The open question is how a price could be a third too high. The resolution doesn't say whether work was dropped, not done, or billed wrongly. I found no payment to Murray and no recorded vote on the settlement.
+I listed this as a new finding, RRRRR, but it was already [finding UU](TAX_DEALS_AND_RESERVES.md#uu-the-rescue-squad-building-at-119-chestnut-street). I have dropped the second label.
 
 ## SSSSS. The architect
 

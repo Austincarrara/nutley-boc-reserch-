@@ -1,6 +1,6 @@
 # Connections in and outside the Township record
 
-Researched December 24, 2026. This adds outside sources to the Township database: Passaic Valley Sewerage Commission agendas and vendor lists, State pension files, federal loan records, news reports and a law firm's website. "None found" means not found in what I searched. Nothing here shows that a rule was broken.
+Researched December 24, 2026. This adds outside sources to the Township database: Passaic Valley Sewerage Commission agendas and vendor lists, State pension files, federal loan records, news reports and a law firm's website. "None found" means not found in what I searched.
 
 `[LEAD-UNVERIFIED]` marks a link that rests only on a matching name or address. The full list of links, with sources and the facts against each, is `data/connections.csv`. Run `python3 research/build_research.py` to recheck the Township quotations, votes and totals. It can't recheck the outside sources.
 

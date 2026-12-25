@@ -1,6 +1,6 @@
 # What officials said, tested against the records
 
-Researched December 24, 2026. This is the ninth review, after [FINDINGS.md](FINDINGS.md) and the reports it links. It treats each public statement as a claim, then checks it against votes, payments, audits and State law. "Not found" means not found in the posted records. Nothing here proves a rule was broken.
+Researched December 24, 2026. This is the ninth review, after [FINDINGS.md](FINDINGS.md) and the reports it links. It treats each public statement as a claim, then checks it against votes, payments, audits and State law. "Not found" means not found in the posted records.
 
 ## Answer
 

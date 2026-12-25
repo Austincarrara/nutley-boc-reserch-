@@ -1,6 +1,6 @@
 # Building permits and drinking water: outside records against the Township's
 
-Nineteenth review, December 25, 2026. It tests what the Township has said against three government databases this project hadn't used: the State's construction permits, the federal drinking-water file and the federal audit library. "Not found" means not found in the posted records. Nothing here proves a rule was broken.
+Nineteenth review, December 25, 2026. It tests what the Township has said against three government databases this project hadn't used: the State's construction permits, the federal drinking-water file and the federal audit library. "Not found" means not found in the posted records.
 
 ## Answer
 

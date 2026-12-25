@@ -1,6 +1,6 @@
 # Rescue-plan money, purchasing and grants
 
-Researched December 24, 2026. This is the seventh review, after [FINDINGS.md](FINDINGS.md), [ORGANIZATIONS.md](ORGANIZATIONS.md), [CONNECTIONS.md](CONNECTIONS.md), [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md) and [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md). "Not found" means not found in the posted records. Nothing here shows that a rule was broken.
+Researched December 24, 2026. This is the seventh review, after [FINDINGS.md](FINDINGS.md), [ORGANIZATIONS.md](ORGANIZATIONS.md), [CONNECTIONS.md](CONNECTIONS.md), [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md) and [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md). "Not found" means not found in the posted records.
 
 ## Short version
 

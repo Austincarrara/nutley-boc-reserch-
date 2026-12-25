@@ -1,6 +1,6 @@
 # The park cell tower, the Owens turf job and contracts signed before the money was voted
 
-Researched December 25, 2026. This is the thirteenth review, after [FINDINGS.md](FINDINGS.md) and the reports it links. It compares records that are rarely read together: rents against lease votes, contract dates against ordinance dates, and grants promised against grants received. "Not found" means not found in the posted records. Nothing here proves a rule was broken. What to do about the findings is in [ACTION_PLAN.md](ACTION_PLAN.md).
+Researched December 25, 2026. This is the thirteenth review, after [FINDINGS.md](FINDINGS.md) and the reports it links. It compares records that are rarely read together: rents against lease votes, contract dates against ordinance dates, and grants promised against grants received. "Not found" means not found in the posted records. What to do about the findings is in [ACTION_PLAN.md](ACTION_PLAN.md).
 
 ## Answer
 

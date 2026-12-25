@@ -2,7 +2,7 @@
 
 Researched December 24, 2026. This is the fourth part of the research, after [FINDINGS.md](FINDINGS.md), [ORGANIZATIONS.md](ORGANIZATIONS.md) and [CONNECTIONS.md](CONNECTIONS.md). It tests campaign gifts against Nutley's own gift-limit law, looks at a 2026 emergency contract, and adds what federal, State and court records say about the Township.
 
-Nothing here proves that a rule was broken. "Not found" means not in the posted records I searched. `python3 research/build_research.py` rechecks the Township quotations, votes and most totals. It can't recheck outside websites.
+"Not found" means not in the posted records I searched. `python3 research/build_research.py` rechecks the Township quotations, votes and most totals. It can't recheck outside websites.
 
 ## Short version
 

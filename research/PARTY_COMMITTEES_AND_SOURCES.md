@@ -1,6 +1,6 @@
 # Party committees, and the sources taken from the older repo
 
-Twentieth review, December 25, 2026. You asked me to take any needed, verified sources from your older [Nutley-Political-Analysis](https://github.com/Austincarrara/Nutley-Political-Analysis) repo. I checked every source it cites, added the ones that were missing and useful, and followed where they led. None of this proves a rule was broken.
+Twentieth review, December 25, 2026. You asked me to take any needed, verified sources from your older [Nutley-Political-Analysis](https://github.com/Austincarrara/Nutley-Political-Analysis) repo. I checked every source it cites, added the ones that were missing and useful, and followed where they led.
 
 ## Answer
 

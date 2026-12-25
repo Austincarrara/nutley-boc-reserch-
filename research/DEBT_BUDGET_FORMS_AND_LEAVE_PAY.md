@@ -1,6 +1,6 @@
 # Debt, the budget forms residents see, and unused leave pay
 
-Eighteenth review, December 25, 2026. It compares four sets of Township papers that should agree: the budget slides, the sworn debt statements sent to the State, the yearly audits and the plain-language budget forms. "Not found" means not found in the posted records. Nothing here proves a rule was broken.
+Eighteenth review, December 25, 2026. It compares four sets of Township papers that should agree: the budget slides, the sworn debt statements sent to the State, the yearly audits and the plain-language budget forms. "Not found" means not found in the posted records.
 
 ## Answer
 

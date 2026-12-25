@@ -1,6 +1,6 @@
 # What Nutley told the State to get aid, and what happens behind closed doors
 
-Twenty-third review, December 25, 2026. "Not found" means not found in the posted records. Nothing here proves a rule was broken.
+Twenty-third review, December 25, 2026. "Not found" means not found in the posted records.
 
 ## Answer
 

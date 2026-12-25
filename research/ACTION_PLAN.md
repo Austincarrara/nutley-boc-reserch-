@@ -1,6 +1,6 @@
 # Action plan: what to do next
 
-Written December 25, 2026. This turns the twenty-seven reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
+Written December 25, 2026. This turns the twenty-eight reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
 
 ## Before December 31, 2026
 
@@ -24,12 +24,14 @@ An eighth, on Storm Ida: *"The storm accounts still hold $1.79 million, more tha
 
 A ninth, on payroll: *"The November 5 and December 1 bill lists print grand totals that leave out one payroll each. Can you confirm the corrected totals, and which list held the August 28 and September 11 payrolls?"*
 
-Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract, Letter 14 for the housing papers, Letter 15 for the closed-session minutes, Letter 16 for the storm money, Letter 17 for the emergency vehicles and payrolls, and Letter 18 for the pension case and the police settlement. The answers may be perfectly good.
+A tenth, on how the 777 purchase began: *"When did Roche put 777 Bloomfield up for sale, and on what date did Commissioner Tucci step back from the school-space committee?"*
+
+Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract, Letter 14 for the housing papers, Letter 15 for the closed-session minutes, Letter 16 for the storm money, Letter 17 for the emergency vehicles and payrolls, Letter 18 for the pension case and the police settlement, Letter 19 for the unposted agreements and money certificates, and Letter 20 for the school board's closed sessions on property. The answers may be perfectly good.
 
 ## What I recommend
 
 1. **Send Letters 1 and 9 first.** Letter 1 asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it. Letter 9 is about the December 31 deadline above.
-2. **Send Letters 2 to 5, then Letters 8 and 10 to 18, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
+2. **Send Letters 2 to 5, then Letters 8 and 10 to 20, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
 3. **Ask the State what only the State can answer** (Letters 6 and 7).
 4. **Look up the party committees by hand** on the State election commission's site, which blocks automated reading. Check gifts to the Nutley and Essex County committees of both parties from 2018 on, and compare the givers with Township vendors. Nobody has done this yet ([NNNN](PARTY_COMMITTEES_AND_SOURCES.md)).
 5. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
@@ -37,7 +39,7 @@ Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 pape
 
 ## The strongest findings, in order
 
-This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 and 19 are at the end only because they are new here. By score they rank first and eighth.
+This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 21 are at the end only because they were added later. By score they rank first, tenth, twenty-fifth and sixth.
 
 | | Finding | What would settle it | If it's innocent | If it isn't |
 |---|---|---|---|---|
@@ -60,6 +62,8 @@ This is the order I'd act in. It weighs how solid the records are, how much publ
 | 17 | The Township borrowed $1,294,881 for Storm Ida work that insurance, FEMA and its own cash ended up covering. $1,785,700.64 is unused ([GGGGG](STORM_MONEY_AND_OLD_PROJECTS.md)) | Deposit dates, the 2023 borrowing worksheet and any plan for the leftover | The big payments came after the sale, or more storm work is planned | Residents are paying interest on money that has sat unused |
 | 18 | Police and fire vehicles were bought without bids as an "emergency". The signed notice dates the emergency 27 months earlier ([8](FINDINGS.md#8-the-december-2023-vehicle-emergency)) | The State or co-op contract, if there was one, and any quotes | A State contract covered the vehicles, so no emergency was needed | $156,579 skipped bidding under a law meant for immediate needs |
 | 19 | Two lawyers gave to Tucci's campaign during their firm's no-bid contract ([1](FINDINGS.md#1-gifts-during-a-no-bid-contract)) | The firm's certification and ownership statement, and any refund | Neither owned more than 10% of the firm, or the gifts were refunded | State law barred the gifts, and the campaign shouldn't have taken them |
+| 20 | Seven parks and library contracts don't say the finance chief certified the money. The other 139 tested do ([UUUUU](HOW_IT_UNFOLDED.md#uuuuu-one-departments-contracts-left-out-the-money-certificate)) | The seven certificates | They were signed on time and simply not mentioned | $3,438,811 in contracts skipped a step State rules require |
+| 21 | The Board had studied 777 Bloomfield twice, and Tucci and Evans joined a school-space committee six months before a group including Tucci's brother bought it ([VVVVV](HOW_IT_UNFOLDED.md#vvvvv-the-board-had-studied-this-building-twice-and-a-school-space-committee-came-before-the-sale)) | The listing date, the contract date, the committee's notes and the date Tucci stepped out | The building was openly for sale and the studies were public | The buyers may have known a public buyer was coming |
 
 Also worth asking about later: the data center plan's 30-year rule and whether an agreement for that site exists ([NNN](SPILL_DATA_CENTER_AND_BIDS.md)), the tree contract's "low bidder" claim ([OOO](SPILL_DATA_CENTER_AND_BIDS.md)), the rescue money spent on the Board's own chambers ([X](PURCHASING_AND_GRANTS.md)), the unsigned vote sheet for RES 349-25 ([DD](ABSENCES_AND_ABSTENTIONS.md)), and the storm reserve ([VV](TAX_DEALS_AND_RESERVES.md)). The dates Commissioner Evans joined two hospital boards ([AAAA](EARLIER_RESEARCH_REVIEW.md)) and the school board president's Township job ([BBBB](EARLIER_RESEARCH_REVIEW.md)) are questions for the State's Local Finance Board and School Ethics Commission. Each report ends with its own full list.
 
@@ -283,6 +287,12 @@ This is a question, not a records request. It goes to the office that oversees t
 > 9. The full construction permit file for Block 2304, Lot 18 since December 1, 2024 (permits 24-01255 and 25-00161 with its updates), including cost estimates and any temporary or final certificate of occupancy.
 > 10. The seller's construction contract and the certified payroll records for the renovation. Please redact workers' personal information.
 > 11. The breakdown of the $9.8 million price and the cost-per-square-foot comparison Commissioner Evans described on January 7 and May 6, 2025.
+> 12. Any letter or e-mail from Hoffmann-La Roche or its broker to the Township offering 777 or 800 Bloomfield Avenue for sale, from January 1, 2021 to December 18, 2023.
+> 13. The study reports prepared by DMR Architects under Resolutions 83-21, 286-21 and 340-21, and any Planning Board report on them.
+> 14. Agendas and notes of the Township's side of the school-space committee named in Resolution 138-23, from June 1, 2022 to January 7, 2025.
+> 15. Any recusal or conflict disclosure by a commissioner about 777 Bloomfield Avenue, with its date.
+> 16. The invoices and reports paid for under Resolution 271-24, and the appraisal of 777 Bloomfield Avenue.
+> 17. Minutes of the closed sessions of January 3 and March 21, 2023 on property acquisition, for matters that no longer need to be confidential.
 >
 > If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
 >
@@ -357,6 +367,7 @@ This is a question, not a records request. It goes to the office that oversees t
 > 5. Any resolution, ordinance or policy since January 1, 2010 that sets the work hours of commissioners, or the hours needed for health coverage.
 > 6. The State or cooperative contract number used for purchases from National Fuel Oil, Morton Salt, Setcon Industries and Viola Brothers in each year since 2020.
 > 7. The cash management plans adopted for 2017 through 2025, and the resolution for each.
+> 8. Any record showing how much of the Fire Department's salaries and overtime was for ambulance work in each year from 2021 to 2025, as totals. Please leave out employees' names.
 >
 > If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
 >
@@ -482,6 +493,54 @@ You can also ask the State's Division of Local Government Services for items 1 t
 > 3. The document showing how the $86,385 in Resolution 69-17 (March 2017, PBA Local 33) was worked out, and which account bore the cost. Officers' names may be redacted.
 > 4. For Resolutions 343-25 and 322-26 (Murray Contracting, 119 Chestnut Street): the original invoice, the Township's July 8, 2026 dispute letter, revised invoice 4039, the signed release and proof of payment.
 > 5. For Resolutions 323-24 and 131-26 (Dassa-Haines): the contract, and all invoices dated from November 7, 2025 to May 19, 2026.
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+---
+
+## Letter 19: agreements and money certificates that aren't posted
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records.
+>
+> 1. The signed agreements approved by, or described in, these measures, with all exhibits and amendments:
+>    - Resolutions 66-21, 110-21 and 195-21 (Nutley Volunteer Emergency and Rescue Squad: takeover, vehicle lease and dissolution plan)
+>    - Resolutions 137-22 and 154-23 and Ordinance 3562 (Diamond Spring site: settlement, redevelopment agreement and tax agreement)
+>    - Resolution 144-25 ($177,996.71 settlement with PB Nutclif Master, LLC)
+>    - Resolution 189-25 (Innovation Center redevelopment agreement)
+> 2. The form of settlement agreement with PB Nutclif Master, LLC given to the commissioners on or about June 2, 2025, as recited in Resolution 190-25.
+> 3. The Chief Financial Officer's certification of available funds, with its date, for Resolutions 209-20, 253-21, 117-22, 339-22, 202-23, 208-23, 269-23, 158-25, 159-25 and 389-25.
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+---
+
+## Letter 20: the school board's closed sessions on property
+
+> To: Custodian of Records, Nutley Board of Education  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records.
+>
+> 1. Minutes of the closed sessions on "property acquisition" held on November 22, 2022; January 30, February 22, March 20, June 26, July 18, November 28 and December 11, 2023; and January 3, January 29, February 3, February 7, February 26 and March 9, 2024, for matters that no longer need to be confidential. Please redact only what the law requires.
+> 2. Agendas, notes and attendance of the joint committee with the Township on school space ("One Nutley"), from June 1, 2022 to January 7, 2025.
+> 3. Any appraisal, term sheet, letter or e-mail about buying or leasing 777 Bloomfield Avenue dated before December 18, 2023, including any with Hoffmann-La Roche or its broker.
+> 4. The notice sent to the Board of Commissioners in March 2024 about the projected budget shortfall.
+> 5. The signed agreement with the Township to use 777 Bloomfield Avenue, approved on August 4, 2025.
 >
 > If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
 >

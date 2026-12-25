@@ -1,6 +1,6 @@
 # Tax deals, reserves and approvals
 
-Researched December 24, 2026. This is the eleventh review, after [FINDINGS.md](FINDINGS.md) and the reports it links. It follows money the Township sets aside or is owed, and compares what agendas said with what was approved. "Not found" means not found in the posted records. Nothing here proves a rule was broken.
+Researched December 24, 2026. This is the eleventh review, after [FINDINGS.md](FINDINGS.md) and the reports it links. It follows money the Township sets aside or is owed, and compares what agendas said with what was approved. "Not found" means not found in the posted records.
 
 ## Answer
 

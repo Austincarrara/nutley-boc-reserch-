@@ -1,6 +1,6 @@
 # Overlap map: who shows up in more than one place, and what would show us more
 
-Researched December 25, 2026. This is the fourteenth review, after [FINDINGS.md](FINDINGS.md) and the reports it links. It answers two questions: which connections appear when every record is laid side by side, and what would help us understand them better. "Not found" means not found in the posted records. Nothing here proves a rule was broken.
+Researched December 25, 2026. This is the fourteenth review, after [FINDINGS.md](FINDINGS.md) and the reports it links. It answers two questions: which connections appear when every record is laid side by side, and what would help us understand them better. "Not found" means not found in the posted records.
 
 ## Answer
 
@@ -42,7 +42,7 @@ I counted each firm once per separate source, using seven sources. Twelve firms 
 
 - **Seven of the twelve are law firms.** The others are one architect, one engineer, a grocer, a fence company and a plumber.
 - **That matters because of how they're hired.** Lawyers, architects and engineers can be hired without sealed bids. So the public depends on disclosure, not price competition, to know the choice was fair.
-- **An overlap isn't wrongdoing.** Nutley is a small town. A law firm that knows local government will turn up in several places.
+- **Nutley is a small town.** A law firm that knows local government will turn up in several places.
 
 The full table is `data/overlap_map_firms.csv`. The history behind most of these firms is in [CONNECTIONS.md](CONNECTIONS.md) and [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md).
 

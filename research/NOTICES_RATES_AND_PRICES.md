@@ -1,6 +1,6 @@
 # Missing notices, unsettled rates and a price correction
 
-Sixteenth review, December 25, 2026, updated in the twenty-seventh. A resident-run newsletter that watches the meeting recordings has since answered several questions below. I mark what comes from it, because the official record is still missing. See [THIRD_PARTY_VIEWS.md](THIRD_PARTY_VIEWS.md#the-newsletter-useful-with-care) for how I tested it. I matched every 2026 ordinance against its posted notices and votes, then checked the newest agendas against payments. None of this proves a rule was broken. "Not posted" means not in the files or on the Township page I read; the paper file at Town Hall may be complete.
+Sixteenth review, December 25, 2026, updated in the twenty-seventh. A resident-run newsletter that watches the meeting recordings has since answered several questions below. I mark what comes from it, because the official record is still missing. See [THIRD_PARTY_VIEWS.md](THIRD_PARTY_VIEWS.md#the-newsletter-useful-with-care) for how I tested it. I matched every 2026 ordinance against its posted notices and votes, then checked the newest agendas against payments. "Not posted" means not in the files or on the Township page I read; the paper file at Town Hall may be complete.
 
 ## Answer
 

@@ -1,6 +1,6 @@
 # Patterns, prices and records that don't match
 
-Researched December 24, 2026. This is the tenth review, after [FINDINGS.md](FINDINGS.md) and the reports it links. Instead of following names, it compares records that should agree: vehicle ID numbers in different votes, prices for near-identical items, totals by department, and the Township's own State forms against its votes. "Not found" means not found in the posted records. Nothing here proves a rule was broken.
+Researched December 24, 2026. This is the tenth review, after [FINDINGS.md](FINDINGS.md) and the reports it links. Instead of following names, it compares records that should agree: vehicle ID numbers in different votes, prices for near-identical items, totals by department, and the Township's own State forms against its votes. "Not found" means not found in the posted records.
 
 ## Answer
 

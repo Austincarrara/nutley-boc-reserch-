@@ -1,6 +1,6 @@
 # What outsiders say about the Board and its members
 
-Researched December 25, 2026, as part of the twenty-seventh review. I looked for people and offices outside Town Hall that have judged the Board or one of its five members, then tested what they said against the records. Nothing here proves a rule was broken.
+Researched December 25, 2026, as part of the twenty-seventh review. I looked for people and offices outside Town Hall that have judged the Board or one of its five members, then tested what they said against the records.
 
 ## Answer
 

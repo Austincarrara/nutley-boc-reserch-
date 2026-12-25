@@ -8,7 +8,7 @@ ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTI
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
 PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md,
 PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md, NOTICES_RATES_AND_PRICES.md, EARLIER_RESEARCH_REVIEW.md,
-DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md, DISTRESS_AID_AND_CLOSED_SESSIONS.md, STORM_MONEY_AND_OLD_PROJECTS.md, WEIGHTS_AND_DATA_FIXES.md, THIRD_PARTY_VIEWS.md, PAYROLL_AND_CASH_CHECK.md, START_HERE.md and HOW_RELIABLE_IS_THIS.md are listed below; the script exits with status 1 if any of them no longer matches. It proves that words and
+DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md, DISTRESS_AID_AND_CLOSED_SESSIONS.md, STORM_MONEY_AND_OLD_PROJECTS.md, WEIGHTS_AND_DATA_FIXES.md, THIRD_PARTY_VIEWS.md, PAYROLL_AND_CASH_CHECK.md, HOW_IT_UNFOLDED.md, HOW_TO_READ_THE_EVIDENCE.md, START_HERE.md and HOW_RELIABLE_IS_THIS.md are listed below; the script exits with status 1 if any of them no longer matches. It proves that words and
 figures were copied correctly. It cannot prove that I read them the right way. Checks against audit
 figures need the audit PDFs in data/pdfs; without them the script skips those checks and says how many.
 It does not rebuild thirty hand-made tables: payroll_by_pay_date.csv (every amount is looked up on its page below), overtime_by_department.csv, cash_paid_vs_approved.csv, cash_paid_lines.csv (from the audits, looked up on each page below), newsletter_votes_2026.csv, meeting_recordings_2026.csv, essex_tax_rates.csv (from State tables), pension_case_timeline.csv and third_party_views.csv (from outside websites), payment_fixes.csv (applied to the payments before any check runs), bill_list_check.csv, findings_index.csv (the script fills in its last four columns) and table_guide.csv (all checked below), organizations.csv (from IRS files), shared_officers.csv,
@@ -2463,6 +2463,372 @@ _nr, _bl = _tx['NUTLEY TWP'], _tx['BLOOMFIELD TWP']
 check('Nutley above Bloomfield', [y for y in map(str, range(2016, 2026)) if float(_nr[y]) > float(_bl[y])], ['2025'])
 _drop = sorted(_tx, key=lambda t: float(_tx[t]['2025']) / float(_tx[t]['2016']))
 check('tax rate ranks', (len(_tx), _drop.index('NUTLEY TWP') + 1, *(1 + sum(float(r[y]) > float(_nr[y]) for r in _tx.values()) for y in ('2016', '2025'))), (22, 10, 10, 8))
+
+# ---------- twenty-eighth review: HOW_IT_UNFOLDED.md and HOW_TO_READ_THE_EVIDENCE.md ----------
+import collections as _c28
+BOE = 'https://boe.nutleyschools.org/sites/default/files/boeminutes/{}.pdf'
+REG = 'Essex County Register'
+# case | date | what happened | who | where it starts (file, link or record) | page | words on that page
+TL = [
+('777 Bloomfield Avenue','2014-03-18','The Board orders its first study of the old Roche land for condemnation. It covers 777, the corner lot and the condos at 800 Bloomfield (RES 67-14)','Introduced by Evans, seconded by Tucci, 5-0','2015-03-03_minutes',44,'on March 18, 2014, under Resolution No. 67-14'),
+('777 Bloomfield Avenue','2015-03-03','The Board declares most of that land, including the corner lot, an area it could condemn (RES 74-15). The planner leaves out 777, 800 Bloomfield and 300 Kingsland','Introduced by Petracco, seconded by Tucci, 5-0','2015-03-03_minutes',45,'with the noted exclusion of Block 102, Lot 9; Block 2100, Lot 9; and Block 2304, Lot 18'),
+('777 Bloomfield Avenue','2021-04-06','The Board orders a study of 777 Bloomfield, the corner lot beside it and three other properties, with the power to take them (RES 83-21)','Introduced by Tucci, 5-0','2021-04-06_resolution',20,'including the use of eminent domain to acquire property within the Study Area'),
+('777 Bloomfield Avenue','2021-11-04','The Board hires a planner for that study, up to $25,000 (RES 286-21). Asked if the Township wants to buy, Mayor Tucci says no','Introduced by Tucci, 5-0','2021-11-04_minutes',11,'we are not trying to purchase the property'),
+('777 Bloomfield Avenue','2021-11-04','The same night the Board authorizes appraisals, talks and then condemnation for much of the old Roche campus, including the corner lot (RES 299-21)','Introduced by Tucci, 5-0','2021-11-04_minutes',45,'so that Nutley can control this land'),
+('777 Bloomfield Avenue','2021-11-30','The Board adds 300 Kingsland to the new study (RES 340-21). The Township Attorney says it is redevelopment from the Roche site "extending outwards". No result is on file for 777','Introduced by Tucci, 5-0','2021-11-30_minutes',108,'extending outwards'),
+('777 Bloomfield Avenue','2022-11-22','The school board holds its first closed session on "property acquisition". Thirteen more follow by March 9, 2024','School board',BOE.format('2022-11-22'),'','property acquisition'),
+('777 Bloomfield Avenue','2023-01-03','The Township holds a closed session that includes property acquisition','5-0','2023-01-03_minutes',35,'property acquisition'),
+('777 Bloomfield Avenue','2023-03-21','The Township holds another, the night after the school board does (RES 85-23). No property is named','Introduced by Petracco, seconded by Tucci, 5-0','2023-03-21_resolution',13,'Acquisition of Property'),
+('777 Bloomfield Avenue','2023-06-08','The Board sets up a school-space committee with Tucci and Evans as its Township members (RES 138-23). Tucci says what it has discussed','Introduced by Scarpelli, 4-0','2023-06-08_minutes',37,'We spoke about additional sites for pre-K'),
+('777 Bloomfield Avenue','2023-12-18','Roche sells. 777 Nutley, LLC, a quarter owned by Gerard Tucci, pays $1,700,000 for 777. A related company pays $100,000 for the corner lot','Private sale',REG+', instruments 2023076853 and 2023076854','',''),
+('777 Bloomfield Avenue','2024-03-09','The school board holds its last closed session on property. Two days earlier it had learned how bad its finances were','School board',BOE.format('2024-03-09'),'','property acquisition'),
+('777 Bloomfield Avenue','2024-03-13','The schools confirm a shortfall of about $7 million and "immediately" tell the Board of Commissioners','School district','https://boe.nutleyschools.org/sites/default/files/boeagendas/2024-04-17DistrictFinancesFAQs.pdf',2,'became known on March 7, 2024'),
+('777 Bloomfield Avenue','2024-10-01','The Board approves up to $150,000 to look into buying property (RES 271-24). No property is named','Introduced by Evans, seconded by Tucci, 5-0','2024-10-01_resolution',1,'feasibility of acquiring property for public use'),
+('777 Bloomfield Avenue','2025-01-07','The Board votes to buy 777 for $9,800,000, renovated by the seller (ORD 3574, ORD 3575, RES 1-25)','Introduced by Evans, 4-0, Tucci abstains','2025-01-07_minutes',20,"public contracting law which we don't have to do"),
+('777 Bloomfield Avenue','2025-01-09','A Township news release quotes Tucci praising the purchase, two days after the abstention','Township','2025-01-09_news',1,'monumental for the Township'),
+('777 Bloomfield Avenue','2025-01-21','The first of 11 installments is on the bill list. They reach $9,030,000 by September 2','Bill lists','2025-01-21_bill_list',1,'2,500,000'),
+('777 Bloomfield Avenue','2025-08-27','The Planning Board holds a special meeting so the sale can close on time','Planning Board','2025-08-27_planning_board',2,'to ensure that timelines were met for the completion of the sale'),
+('777 Bloomfield Avenue','2025-09-16','Asked about the sale, Tucci says the only link is a brother in the group that owned it','Said in public','2025-09-16_minutes',48,'I have no interest whatsoever in that building'),
+('777 Bloomfield Avenue','2025-12-01','The deed to the Township is signed, for $9,800,000','Sale',REG+', instrument 2026000770','',''),
+
+('Pool club, Harrison Street','2020-10-06','The Board orders a study of the old pool club (RES 221-20)','Introduced by Tucci, 5-0','2020-10-06_agenda',4,'Diamond Spr'),
+('Pool club, Harrison Street','2022-02-01','The Board declares it an area it could condemn (RES 50-22)','Introduced by Tucci, 5-0','2022-02-01_resolution',30,'condemnation'),
+('Pool club, Harrison Street','2022-05-03','Three months later the Board settles with the owner, who may now redevelop (RES 137-22)','Introduced by Tucci, 5-0','2022-05-03_resolution',11,'to permit Diamond to redevelop'),
+('Pool club, Harrison Street','2022-08-16','The Board adopts the building plan (ORD 3497). Evans names an investor who has "bought into" the company: Grogan','4-0, Petracco absent','2022-08-16_minutes',80,'is Grogan'),
+('Pool club, Harrison Street','2023-07-06','The Board approves the redevelopment agreement: 85 apartments, 82 of them age-restricted (RES 154-23)','Introduced by Scarpelli, seconded by Tucci, 5-0','2023-07-06_resolution',7,'Redeveloper'),
+('Pool club, Harrison Street','2023-12-05','The Township is told the company has sold the site','Recited in RES 383-24','2024-12-17_resolution',39,'the Township was notified that the Redeveloper has sold the Redevelopment Area'),
+('Pool club, Harrison Street','2023-12-06','The Planning Board form lists the owners: Robert Grogan 75%, John Canella 25%. Twelve days later both are in the group that buys 777','Planning Board','2023-12-06_planning_board',2,'Grogan'),
+('Pool club, Harrison Street','2024-08-22','The deed is signed, for $6,150,000','Private sale',REG+', instrument 2024057185','',''),
+('Pool club, Harrison Street','2024-09-03','The Board grants the project a tax deal (ORD 3562)','Introduced by Evans, 4-0, Tucci abstains','2024-09-03_ordinance_BOC_Ord_3562',4,'Tucci'),
+('Pool club, Harrison Street','2025-01-07','The Board moves the tax deal to the buyer (ORD 3576), the same night it votes to buy 777','Introduced by Evans, 5-0','2025-01-07_ordinance_BOC_Ord_3576',1,'SOHO PARK REALTY'),
+
+('Rest of the Roche site','2015-03-03','The Board declares the campus an area it could condemn','Recited in RES 188-25','2025-07-15_resolution',4,'on March 3, 2015'),
+('Rest of the Roche site','2021-10-19','The owner, Prism, has sued. The Board hires the Inglesino firm, up to $50,000 (RES 276-21)','Introduced by Tucci, 5-0','2021-10-19_resolution',12,'PB Nutclif Master, LLC. v. Township of Nutley'),
+('Rest of the Roche site','2021-11-04','Sixteen days later the Board authorizes condemnation talks and says why (RES 299-21)','Introduced by Tucci, 5-0','2021-11-04_minutes',45,'piecemeal development'),
+('Rest of the Roche site','2025-06-03','The Board settles every lawsuit with Prism (RES 141-25). Mayor Kelly, just before the vote: "I assume no one has any questions"','Introduced by Kelly, seconded by Tucci, 5-0','2025-06-03_minutes',11,'I assume no one has any questions'),
+('Rest of the Roche site','2025-06-17','The Board approves paying Prism to settle a dispute over review fees (RES 144-25)','Introduced by Evans, 4-0','2025-06-17_agenda',3,'177,996.71'),
+('Rest of the Roche site','2025-07-01','The Board adopts two plans Prism needs (ORD 3589, ORD 3590). One allows a data center and can\'t be changed for 30 years without the owner\'s consent','Introduced by Kelly, 5-0','2025-07-01_attachment_Kingsland',10,'thirty (30) years'),
+('Rest of the Roche site','2025-07-15','The Board approves the settlement again, because it was changed after the first vote (RES 190-25). The resolution doesn\'t say how','Introduced by Evans, seconded by Tucci, 5-0','2025-07-15_resolution',8,'the parties have made modifications to the proposed form of settlement agreement'),
+('Rest of the Roche site','2026-07-07','The Board adopts a townhouse plan for another Roche lot, 300 Kingsland Street (ORD 3617)','Introduced by Kelly, 5-0','2026-07-07_agenda',2,'TOWNHOME'),
+
+('Rescue squad and ambulances','2020-07-09','The Board hires an accounting firm for a forensic audit of the volunteer squad (RES 154-20)','Introduced by Petracco, 5-0','2020-07-09_resolution',24,'forensic audit of the Nutley Volunteer Rescue Squad'),
+('Rescue squad and ambulances','2020-07-21','Twelve days later the Board cancels that audit "to show good faith to the squad", which had called the accountant conflicted (RES 162-20). The accountant had withdrawn. The same night the Board starts an ordinance to dissolve the squad (ORD 3449)','Introduced by Petracco, 4-0','2020-07-21_minutes',23,'To show good faith to the squad'),
+('Rescue squad and ambulances','2020-07-21','The same night the Township Attorney says the squad withheld records','Said in public','2020-07-21_minutes',15,'they refused to provide the documents'),
+('Rescue squad and ambulances','2021-01-29','A former officer is charged with theft, after an audit','County prosecutor','Patch, January 29, 2021','',''),
+('Rescue squad and ambulances','2021-03-16','The Board takes over the squad (RES 66-21). The theft isn\'t mentioned in the resolution, and the agreement isn\'t finished','Introduced by Petracco, 4-0','2021-03-16_minutes',32,'only in draft'),
+('Rescue squad and ambulances','2021-04-05','Twenty days after that vote, the squad signs the agreement with the Township','Recited in RES 110-21','2021-05-04_resolution',3,'on April 5, 2021, NVERS signed a Memorandum of Agreement'),
+('Rescue squad and ambulances','2021-05-04','The Board hires a billing firm for ambulance trips (RES 111-21). The contract ends May 4, 2022, and payments go on','Introduced by Petracco, 5-0','2021-05-04_resolution',4,'billing'),
+('Rescue squad and ambulances','2021-06-07','Township ambulances start','Township','undated_financial_2021_Adopted_Budget_Presentation',6,'June 7'),
+('Rescue squad and ambulances','2023-04-04','The squad is dissolved (ORD 3511). The theft isn\'t mentioned','Introduced by Petracco, 4-0','2023-04-04_ordinance_BOC_Ord_3511',1,'unable to continue rendering emergency medical services'),
+('Rescue squad and ambulances','2025-12-02','The Board hires Murray Contracting to renovate the squad building (RES 343-25)','Introduced by Petracco, 5-0','2025-12-02_resolution',16,'interior alterations to 119 Chestnut Street'),
+('Rescue squad and ambulances','2026-11-05','After the Township disputes the bill, a settlement to pay $159,485.11 of $242,231.72 goes to the Board (RES 322-26)','No vote on file','2026-11-05_resolution',35,'82,746.61'),
+
+('Federal rescue money','2023-01-03','The Board hires a firm to look into a fuel tank area behind the Public Safety Building (RES 5-23)','Introduced by Petracco, 5-0','2023-01-03_resolution',7,'tank'),
+('Federal rescue money','2024-05-21','A new generator for that building is awarded, $1,124,000 (RES 136-24)','Introduced by Tucci, no vote on file','2024-05-21_resolution',5,'1,124,000'),
+('Federal rescue money','2024-07-02','Rescue money is voted for the generator, the Board\'s own chambers and two other jobs (ORD 3554)','Introduced by Evans, no vote on file','2024-07-02_ordinance_BOC_Ord_3554',1,'2,593,645.68'),
+('Federal rescue money','2024-12-31','Federal deadline to commit the money to a contract','U.S. Treasury','Treasury rescue-plan rules, question 17','',''),
+('Federal rescue money','2025-12-31','A year later the Board hires the chambers builder, $802,000 (RES 389-25)','Introduced by Tucci, 4-0, Kelly absent','2025-12-31_resolution',4,'802,000'),
+('Federal rescue money','2026-10-06','The Board hires a firm to remove fuel-soaked soil, up to $120,820 (RES 263-26)','Introduced by Tucci, 5-0','2026-10-06_resolution',8,'120,820'),
+('Federal rescue money','2026-12-03','The generator cost less than planned. The Board moves the $108,700 left over to the soil job (ORD 3630, ORD 3631)','No vote on file','2026-12-03_ordinance_BOC_Ord_3631',1,'108,700'),
+('Federal rescue money','2026-12-31','Federal deadline to spend the money','U.S. Treasury','Treasury rescue-plan rules, question 17','',''),
+
+('Storm Ida','2021-11-04','Evans says borrowing will wait until insurance and federal money are known','Said in public','2021-11-04_minutes',16,'after we receive insurance and FEMA settlement dollars'),
+('Storm Ida','2023-09-19','The Board approves borrowing that includes $1,294,881 for the storm. Evans calls it the yearly capital commitment and doesn\'t mention the storm','Introduced by Evans, 5-0','2023-09-19_minutes',39,'the annual commitment for capital spending that we do each year'),
+('Storm Ida','2023-12-19','The Board approves $156,579 of police and fire vehicles as an emergency (RES 346-23). The notice gives the storm\'s date, 27 months earlier','Introduced by Petracco, 5-0','2023-12-19_resolution',36,'156,579'),
+('Storm Ida','2025-12-31','The storm accounts still hold $1,785,700.64, more than was borrowed','Audit','undated_financial_2025_Audit','',''),
+
+('Affordable housing fund','2020-06-04','The Board lets two projects drop nine affordable apartments in return for $450,000 (RES 124-20)','Introduced by Evans, 4-0','2020-06-04_minutes',50,'The total contribution that has to be made to the trust fund is $450,000'),
+('Affordable housing fund','2020-10-19','The Zoning Board approves the second project\'s change, which owed $250,000','Zoning Board, 7-0','2020-10-19_other_board_Zoning_Board_of_Adjustment_minutes',1,'substitute payments to the fund'),
+('Affordable housing fund','2024-04-16','The Board commits up to $500,000 to 65 affordable apartments (RES 98-24)','Introduced by Evans, no vote on file','2024-04-16_resolution',10,'500,000'),
+('Affordable housing fund','2025-06-03','The Board waives the housing fee for the Franklin Avenue project (RES 139-25), the same night as the Prism settlement','Introduced by Kelly, 5-0','2025-06-03_agenda',4,'waiver of Residential Development Fees'),
+('Affordable housing fund','2025-12-31','The fund reports $200,000 of the $450,000, and $0 ever spent on housing','Township report','data/housing_trust_fund.csv','',''),
+
+('Parks jobs','2020-10-06','DeMuro Park is awarded, $669,350 (RES 209-20), 30 days before the Board votes the money (ORD 3458)','Introduced by Tucci, 5-0','2020-10-06_resolution',14,'669,350'),
+('Parks jobs','2023-09-19','The Owens Park turf is awarded, about $1 million (RES 208-23), 91 days before the money is voted (ORD 3535)','Introduced by Tucci, 5-0','2023-09-19_resolution',29,'1,001,196.86'),
+('Parks jobs','2025-06-17','Glotzbach Field lights and softball field are awarded, $1,203,981 together (RES 158-25, 159-25), 14 days before the money is voted','Introduced by Tucci, 4-0','2025-06-17_resolution',16,'848,981'),
+
+('Two law firms','2016-09-21','The State pension board turns down Evans\'s personal bid to join the pension system. Its minutes list "Thomas Evans; Alan Genitempo, attorney". Genitempo was Nutley\'s Township Attorney then, and is now its Municipal Judge','State pension board','https://nj.gov/treasury/pensions/documents/board-agendas/pers/pers0916.pdf','',''),
+('Two law firms','2016-12-29','Three months later Evans introduces and votes for two contracts for Genitempo\'s firm, $90,500 together','Introduced by Evans, 5-0','2016-12-29_resolution',7,'75,000'),
+('Two law firms','2023-10-19','The Township\'s labor law firm gives Petracco\'s campaign $300','Campaign file','State election commission file, row 301','',''),
+('Two law firms','2023-12-05','The firm\'s next contract says it "has not made any reportable contributions" in the past year (RES 305-23)','Introduced by Petracco, 4-0, Kelly absent','2023-12-05_resolution',6,'has not made any reportable contributions'),
+('Two law firms','2024-04-04','The firm gives Petracco $1,000 more, during that contract','Campaign file','State election commission file, row 316','',''),
+('Two law firms','2024-10-15','The contract after that says the same thing (RES 294-24)','Introduced by Petracco, 5-0','2024-10-15_resolution',25,'has not made any reportable contributions'),
+]
+def found(prefix, p, words):   # the file for that date with these words on that page
+    f = [x for x in FILES if x.startswith(prefix) and words.lower() in page(x, p).lower()]
+    if not f: bad.append(f'timeline: {words!r} is not in {prefix} p.{p}'); return prefix
+    return sorted(f)[0]
+_tl = []
+for c, d, w, who, src, p, words in TL:
+    if re.match(r'20\d\d-|undated', src): src = found(src, p, words) if p else sorted(f for f in FILES if f.startswith(src))[0]
+    _tl.append((c, d, w, who, src, p, words))
+save('case_timeline.csv', ['case', 'date', 'what_happened', 'who_decided', 'source', 'page', 'words_there'], _tl)
+check('timeline order', all(a[0] != b[0] or a[1] <= b[1] for a, b in zip(_tl, _tl[1:])), True)
+check('squad agreement unfinished at the vote', 'official Memorandum of Agreement yet' in page(found('2021-03-16_minutes', 32, 'only in draft'), 32) or 'official Memorandum of Agreement yet' in page(found('2021-03-16_minutes', 32, 'only in draft'), 31), True)
+packet('2021-04-06_minutes', 61, '777 Bloomfield')
+packet('2024-10-01_minutes', 19, 'feasibility')
+packet('2025-01-07_minutes', 25, 'Over the past two years, through sub-committees'); packet('2025-01-07_minutes', 26, 'which culminated into this event tonight')
+packet('2025-09-16_minutes', 46, 'he has abstained from voting on that item'); packet('2020-07-21_minutes', 24, 'my decision to rescind'); packet('2021-03-16_minutes', 32, 'transferred its net assets to the Township as outlined in the Memorandum of Agreement')
+packet('2021-11-04_minutes', 11, 'we are not trying to purchase the property'); packet('2023-09-19_minutes', 39, 'the annual commitment for capital spending')
+check('Tucci, plain Aye on 777 bill lists', round(sum(paid("replace(upper(vendor),' ','') like '%777NUTLEY%' and meeting_date=?", d) for d in ('2025-01-21', '2025-04-01', '2025-07-01')), 2), 3180000.0)
+packet('2025-01-07_minutes', 25, 'ad-hoc committee') if any('ad-hoc committee' in page(f, 25) for f in FILES if f.startswith('2025-01-07_minutes')) else packet('2025-01-07_minutes', 26, 'ad-hoc committee')
+packet('2024-12-03_ordinance_BOC_Ord_3574', 2, '43,276')
+packet('2025-09-16_minutes', 46, '20,000-square-foot building')
+packet('2025-09-16_minutes', 48, 'Education Committee')
+packet('2022-11-01_minutes', 122, 'never condemned any property')
+packet('2022-11-01_minutes', 122, "that is exactly what we're doing")
+packet('2022-11-01_minutes', 123, "I'm not attesting to anything")
+packet('2025-06-03_minutes', 11, 'almost brought to fruition about a year ago')
+packet('2025-06-03_resolution', 13, 'on or about June 2, 2025')
+packet('2023-07-06_minutes', 30, 'the subject of litigation over the past decade or so'); packet('2023-07-06_minutes', 31, '82 of the 85 units being age restricted'); packet('2023-07-06_minutes', 32, '58,696.83')
+packet('undated_financial_2021_Adopted_Budget_Presentation', 6, '203,500')
+packet('2026-02-04_planning_board', 2, 'non-condemnation')
+check('2021 study fees', paid("po_number='21-03338'"), 20298.41)
+check('777 paid', paid("replace(upper(vendor),' ','') like '%777NUTLEY%'"), 9046750.0)
+check('777 paid by September 2, 2025', (paid("replace(upper(vendor),' ','') like '%777NUTLEY%' and meeting_date<='2025-09-02'"), q("select count(*) from payments where replace(upper(vendor),' ','') like '%777NUTLEY%' and meeting_date<='2025-09-02'")[0][0]), (9030000.0, 11))
+check('no gift from the 777 owners', q("select count(*) from campaign_contributions where upper(contributor) like '%GROGAN%' or upper(contributor) like '%CANELLA%' or upper(contributor) like '%GAMBINO%' or upper(contributor) like '%777 NUTLEY%' or upper(contributor) like '%DIAMOND SPRING%'")[0][0], 0)
+
+# who introduced and how each member voted, for every measure in the case files
+CASES = {'777 Bloomfield Avenue': 'RES 67-14,RES 74-15,RES 83-21,RES 286-21,RES 299-21,RES 340-21,RES 85-23,RES 138-23,RES 271-24,ORD 3574,ORD 3575,RES 1-25,RES 13-25,RES 379-25',
+ 'Pool club, Harrison Street': 'RES 184-20,RES 221-20,RES 50-22,RES 137-22,ORD 3497,RES 154-23,RES 144-24,ORD 3562,RES 383-24,ORD 3576',
+ 'Rest of the Roche site': 'RES 276-21,RES 141-25,RES 144-25,ORD 3589,ORD 3590,RES 188-25,RES 189-25,RES 190-25,ORD 3617',
+ 'Rescue squad and ambulances': 'RES 154-20,RES 162-20,ORD 3449,RES 66-21,RES 67-21,RES 78-21,RES 110-21,RES 111-21,RES 195-21,RES 232-21,RES 114-22,RES 158-22,ORD 3511,RES 343-25',
+ 'Federal rescue money': 'RES 5-23,RES 389-25,ORD 3605,RES 213-26,ORD 3625,RES 263-26,RES 278-26',
+ 'Storm Ida': 'ORD 3481,ORD 3483,RES 212-23,RES 213-23,RES 346-23',
+ 'Affordable housing fund': 'RES 124-20,RES 64-21,RES 57-24,RES 139-25',
+ 'Parks jobs': 'RES 209-20,ORD 3458,RES 208-23,ORD 3535,RES 158-25,RES 159-25,RES 166-25',
+ 'Two law firms': 'RES 142-16,RES 353-16,RES 355-16,RES 286-17,RES 287-17,RES 350-22,RES 304-23,RES 305-23,RES 294-24'}
+_spon = {}
+for m, d, s in q('select measure_id,meeting_date,sponsor from agenda_items order by meeting_date'):
+    if s: _spon.setdefault((m, d), s.title()); _spon.setdefault(m, s.title())
+_cv = []
+for c, L in CASES.items():
+    for m in L.split(','):
+        V = {}
+        for d, co, v, a in q("select meeting_date,commissioner,vote,action from votes where measure_id=? order by meeting_date", m): V.setdefault((d, a or 'adoption'), {}).setdefault(co.title(), v.title())
+        if not V: bad.append(f'no vote on file for {m}')
+        for (d, a), x in V.items():
+            by = _spon.get((m, d)) or ('Petracco' if m == 'RES 85-23' else 'the Board' if m == 'ORD 3497' else _spon.get(m, ''))
+            _cv.append((c, m, d, a, by) + tuple(x.get(n, '') for n in ('Evans', 'Kelly', 'Petracco', 'Rogers', 'Scarpelli', 'Tucci')))
+save('case_votes.csv', ['case', 'measure', 'date', 'step', 'introduced_by', 'evans', 'kelly', 'petracco', 'rogers', 'scarpelli', 'tucci'], _cv)
+_cc = {k: sum(r[5:].count(k) for r in _cv) for k in ('Aye', 'Nay', 'Abstain', 'Absent')}
+print('case votes', len(_cv), _cc, {c: sum(r[0] == c for r in _cv) for c in CASES}, _c28.Counter(r[4] for r in _cv))
+check('no votes in the case files', _cc['Nay'], 0)
+_r = q("select count(distinct meeting_date),count(distinct meeting_date||measure_id||action),sum(vote in('AYE','NAY','ABSTAIN')),sum(vote='NAY') from votes where meeting_date between '2022-01-01' and '2026-08-31'")[0]
+check('commissioners, January 2022 to August 2026', _r, (108, 2093, 9623, 0))
+check('no votes since February 20, 2019', q("select meeting_date,measure_id,commissioner from votes where vote='NAY' and meeting_date>='2019-02-20'"), [('2026-09-15', 'RES 254-26', 'KELLY')])
+
+# UUUUU: do contract awards say the finance chief certified the money? A test on every new award of $17,500 to $6 million
+_pk = {}
+for f, p, t in q("select source_file,page_number,text from pages where source_file like '%_resolution%' and source_file>='2019' order by source_file,page_number"): _pk.setdefault(f, []).append((p, flat(t)))
+_RES, _CP = {}, set()
+for f, L in _pk.items():
+    d, cur = f[:10], None
+    for p, T in L:
+        m = re.search(r'\bNo\.? ?:? ?(\d{1,3}) ?[-–] ?(\d\d)\b', T[:700])
+        if (re.search('AFFIDAVIT', T[:220]) or 'do hereby certify that funds are available' in T) and not re.search('Resolution Introduced by', T[:700]):   # a money certificate posted as its own page
+            n = re.search(r'Res(?:olution)?\.? ?(?:#|No\.?)? ?#? ?(\d{1,3}) ?[-–] ?(\d\d)', T[:300]); k = (d, f'{int(n[1])}-{n[2]}') if n else cur
+            if k: _CP.add(k)
+        elif m and re.search('Introduced|Resolution', T[:700], re.I): cur = (d, f'{int(m[1])}-{m[2]}'); _RES.setdefault(cur, [f, p, '']); _RES[cur][2] += ' ' + T
+        elif cur: _RES[cur][2] += ' ' + T
+_EXC = r'Chapter 159|40A:4-87|40A:4-20|40A:4-19|40A:4-59|refund|raffle|grant (?:application|agreement)|accept (?:an? )?(?:award|funds|sub)|subgrant|subaward|shared services? agreement|bond anticipation|issuance of|memorandum of (?:agreement|understanding)|settlement agreement|surplus|highest bidder|amend(?:ing|ment)|change order|extension|extend(?:ing|ed)?\b|third year|second year|option year|renewal|increase|Municipal Alliance|Community Development Block|lease agreement|Arbor Hills|pistol range|HEALTHCARE NETWORK|Retarded Citizens|insurance fund|joint insurance|redeveloper|redevelopment agreement|tax appeal|PERS|salary|salaries|rescind'
+_NEW = r'(?:is|be|are|and) (?:hereby )?(?:awarded|hired|retained|appointed)|award(?:ing|s)? (?:of )?(?:a |the )?(?:professional |non-?fair|service|public )?.{0,40}contract|enter into (?:a|an) (?:.{0,30})?(?:contract|agreement)|AUTHORIZING THE (?:ENGAGEMENT|AWARD|PURCHASE)|authorizes? the (?:purchase|award)|professional services? (?:contract|agreement)'
+_NOT = r'ENABLING RESOLUTION|Township of Montclair|FEDERAL AID AGREEMENT|towing companies|Family Services Bureau|Recreation and Open Space Trust Fund'
+_CW = r'certif\w*.{0,120}?(?:chief financial|finance officer|CFO|treasurer|availab|funds)|(?:chief financial|finance officer|CFO|treasurer|funds?|availab\w+).{0,160}?certif'
+_sp = {}
+for d, m, s in q("select meeting_date,measure_id,sponsor from agenda_items where measure_id like 'RES %' and meeting_date>='2019'"): _sp.setdefault((d, re.sub('^RES 0*', '', m)), s)
+_aw = []
+for k, (f, p, T) in _RES.items():
+    if re.search(_EXC, T[:1500], re.I) or not re.search(_NEW, T, re.I) or re.search(_NOT, T, re.I): continue
+    a = max([float(x.replace(',', '')) for x in re.findall(r'\$ ?(\d{1,3}(?:,\d{3})+(?:\.\d\d)?)', T)] or [0])
+    if not 17500 <= a <= 6000000: continue
+    m = re.search(r'Introduced by:? ?.{0,60}?(Tucci|Evans|Scarpelli|Petracco|Kelly|Rogers)', T[:500], re.I)
+    U = re.sub(r'Business Entity Disclosure Certification.{0,260}|(?:Township|Municipal) Clerk of.{0,300}', '', T, flags=re.I)
+    _aw.append((k[0], 'RES ' + k[1], ((_sp.get(k) or (m[1] if m else '')) or 'not readable').title(), f'{a:.2f}', 'yes' if re.search(_CW, U, re.I) or k in _CP else 'no', 'yes' if k in _CP else 'no', f, p))
+save('award_certifications.csv', ['date', 'resolution', 'introduced_by', 'largest_amount_printed', 'says_finance_chief_certified_or_will', 'certificate_page_posted', 'source', 'page'], _aw)
+_no = [r for r in _aw if r[4] == 'no']
+check('awards tested', (len(_aw), len(_no), sum(float(r[3]) >= 100000 for r in _aw)), (146, 7, 59))
+check('awards with no certification', [r[1] for r in _no], ['RES 209-20', 'RES 253-21', 'RES 117-22', 'RES 339-22', 'RES 269-23', 'RES 158-25', 'RES 159-25'])
+check('all introduced by Tucci', {r[2] for r in _no}, {'Tucci'})
+_ch = 1.0
+for i in range(7): _ch *= (74 - i) / (146 - i)
+check('odds of all seven in one department by chance', round(100 * _ch, 1), 0.7)
+print('awards by introducer', {s: (sum(r[2] == s for r in _aw), sum(r[2] == s and r[4] == 'yes' for r in _aw)) for s in {r[2] for r in _aw}}, 'printed sum', sum(float(r[3]) for r in _no))
+_seven = {'209-20': 669350, '253-21': 250000, '117-22': 124355, '339-22': 950000, '269-23': 241125, '158-25': 355000, '159-25': 848981}
+check('the seven contracts', sum(_seven.values()), 3438811)
+for f, p, w in (('2020-10-06_resolution', 14, '669,350'), ('2021-09-21_resolution', 30, '250,000'), ('2022-04-19_resolution', 12, '124,355'), ('2022-12-06_resolution', 6, '950,000'), ('2023-11-09_resolution', 10, '241,125'), ('2025-06-17_resolution', 15, '355,000'), ('2025-06-17_resolution', 16, '848,981')): packet(f, p, w)
+for m, t in (('RES 288-21', '39,900'), ('RES 22-24', '245,945'), ('RES 77-26', '30,183.68')): check(f'change order {m}', any(t in x for x, in q('select description from agenda_items where measure_id=?', m)), True)
+check('Keystone, Premier and ATT paid', (paid("po_number='25-02108'"), paid("po_number='21-03397'"), paid("po_number='24-00655'"), paid("po_number='25-02109'")), (879164.62, 280400.0, 245945.0, 355000.0))
+
+# the yearly surplus cycle, from the audits
+SUR = [(2013, 4648475.69, 4654000, 5894547.66, 'the 2014 audit p.13'), (2014, 4728412.69, 4654000, 5968960.35, 'the 2014 audit p.13; the scan reads 4,128,412.69, but only 4,728,412.69 fits the balance'), (2015, 4637604.74, 4654000, 5952565.09, 'the 2016 audit p.13'), (2016, 5085358.13, 4654000, 6383923.22, 'the 2016 audit p.13'), (2017, 5037474.59, 5104000, 6317397.81, 'the 2017 audit p.12'), (2018, 4714728.76, 4654000, 6378126.57, 'the 2018 audit p.12'), (2019, 5077466.25, 5027114, 6428478.82, 'the 2020 audit p.14'), (2020, 4836034.44, 5000000, 6264513.26, 'the 2020 audit p.14'), (2021, 5340856.50, 5000000, 6605369.76, 'the 2021 audit p.14'), (2022, 5546877.98, 5000000, 7152247.74, 'the 2022 audit p.14'), (2023, 5709414.90, 5000000, 7861662.64, 'the 2023 audit p.14'), (2024, 5949418.18, 5513000, 8298080.82, 'the 2024 audit p.15'), (2025, 5607408.21, 5000000, 8905489.03, 'the 2025 audit p.14')]
+for a, b in zip(SUR, SUR[1:]): check(f'surplus balances {b[0]}', round(a[3] + b[1] - b[2], 2), b[3])
+for y, x, u, e, s in SUR[2:]:
+    A = max(int(re.search(r'\d{4}', s)[0]), 2016)
+    if APDF[A] is None: SKIPPED[0] += 1
+    else: check(f'surplus in the audit {y}', all(f'{v:,.2f}' in APDF[A] for v in (x, e)), True)
+save('surplus_cycle.csv', ['year', 'left_over_at_year_end', 'surplus_spent_in_that_budget', 'surplus_balance_at_year_end', 'source'], [(y, f'{x:.2f}', f'{u:.2f}', f'{e:.2f}', s) for y, x, u, e, s in SUR])
+_s = [r for r in SUR if r[0] >= 2014]; check('surplus cycle 2014 to 2025', (round(sum(r[1] for r in _s), 2), sum(r[2] for r in _s), round(SUR[-1][3] - SUR[0][3], 2)), (62271055.37, 59260114, 3010941.37))
+
+# ZZZZZ: the ambulance service: its income, its own cost lines, and fire pay
+_ec = {2022: ('undated_financial_2023_Adopted_Municipal_Budget', 56, 209107.76, 109953.47), 2023: ('undated_financial_2024_Adopted_Municipal_Budget', 47, 119991.04, 130720.95), 2024: ('undated_financial_2025_Adopted_Municipal_Budget', 39, 101093.58, 228718.61), 2025: ('undated_financial_2026_Adopted_Municipal_Budget', 33, 104213.04, 201844.34)}
+for y, (f, p, a, b) in _ec.items(): packet(f, p, f'{a:,.2f}'); packet(f, p, f'{b:,.2f}')
+_ei = {2021: 246605.28, 2022: 718832.92, 2023: 727916.87, 2024: 746283.07, 2025: 735389.31}
+_fp = {2018: 3482298.59, 2019: 3568582.28, 2020: 3779399.58, 2021: 4129506.48, 2022: 4468379.08, 2023: 4545944.85, 2024: 5206803.35, 2025: 5594975.35}
+for y, v in _fp.items(): in_audit(y, 'Salaries and Wages', v)
+for y, v in _ei.items(): in_audit(y, 'Emergency Management Services Transportation Billing', v)
+in_audit(2020, 'Salaries & Wages', 9361248.54); in_audit(2025, 'Salaries and Wages', 10550935.04)
+save('ambulance_income_and_fire_pay.csv', ['year', 'ambulance_billing_income', 'ambulance_salaries_charged', 'ambulance_other_costs_charged', 'income_minus_those_costs', 'fire_salaries_charged', 'cost_source', 'cost_page'],
+     [(y, f'{_ei[y]:.2f}' if y in _ei else '', *((f'{_ec[y][2]:.2f}', f'{_ec[y][3]:.2f}', f'{_ei[y]-_ec[y][2]-_ec[y][3]:.2f}') if y in _ec else ('', '', '')), f'{v:.2f}', *((sorted(f for f in FILES if f.startswith(_ec[y][0]))[0], _ec[y][1]) if y in _ec else ('', ''))) for y, v in _fp.items()])
+check('ambulance income over its cost lines', (round(sum(_ei[y] for y in _ec), 2), round(sum(a + b for _, _, a, b in _ec.values()), 2)), (2928422.17, 1205642.79))
+check('fire pay up since 2020', (round(100 * (_fp[2025] / _fp[2020] - 1)), round(sum(_fp[y] - _fp[2020] for y in range(2022, 2026)), 2), round(100 * (10550935.04 / 9361248.54 - 1))), (48, 4698504.31, 13))
+
+# agreements the Board approved in these cases, and whether the agreement itself is posted
+AGR = [('Rescue squad and ambulances', '2021-03-16', 'RES 66-21', 'Takeover agreement with the squad', 'Signed April 5, 2021, 20 days after the vote'),
+ ('Rescue squad and ambulances', '2021-05-04', 'RES 110-21', 'Lease of the squad\'s vehicles', 'The resolution lists the vehicles, not the lease terms'),
+ ('Rescue squad and ambulances', '2021-08-17', 'RES 195-21', 'The squad\'s plan to dissolve', 'On the June 15 agenda as RES 140-21; the signed RES 140-21 is a closed session instead'),
+ ('Pool club, Harrison Street', '2022-05-03', 'RES 137-22', 'Lawsuit settlement', 'Only a one-page resolution is posted'),
+ ('Pool club, Harrison Street', '2023-07-06', 'RES 154-23', 'Redevelopment agreement', 'The Board\'s lawyer summarized it aloud'),
+ ('Pool club, Harrison Street', '2024-09-03', 'ORD 3562', 'Tax agreement', 'The ordinance is posted without it'),
+ ('Rest of the Roche site', '2025-06-03', 'RES 141-25', 'Settlement of all lawsuits with Prism', 'Given to the commissioners on or about June 2, voted June 3, changed by July 15'),
+ ('Rest of the Roche site', '2025-06-17', 'RES 144-25', 'Settlement paying Prism $177,996.71', 'Approved "in a form acceptable to the Township Attorney"'),
+ ('Rest of the Roche site', '2025-07-15', 'RES 189-25', 'Redevelopment agreement for the Innovation Center', 'Approved "in a form acceptable to counsel"'),
+ ('777 Bloomfield Avenue', '2025-01-07', 'RES 1-25', 'Installment purchase agreement', 'Sets who renovates, to whose plans and when each payment is due'),
+ ('777 Bloomfield Avenue', '2025-08-04', 'School board vote', 'The school district\'s agreement to use 777', 'The school audit gives the rent, $220,000 a year'),
+ ('Rescue squad and ambulances', '2026-11-05', 'RES 322-26', 'Settlement of the Murray Contracting bill', 'The resolution gives the totals')]
+save('agreements_not_posted.csv', ['case', 'date', 'measure', 'agreement', 'what_the_record_says'], AGR)
+packet('2025-06-17_agenda', 3, 'in a form acceptable to the Township Attorney'); packet('2025-07-15_resolution', 7, 'in a form acceptable to counsel for the Township')
+_who = re.compile(r'PB Nutclif|Prism|Diamond Spring|777 Nutley|Nutley Volunteer|Rescue Squad|Soho Park|Murr[ae]?y Contracting', re.I); _is = re.compile(r'IN WITNESS WHEREOF|THIS (?:[A-Z\-]+ ){0,6}AGREEMENT')
+_ag = [(f, bool(_who.search(flat(t)))) for f, t in q("select source_file,text from pages where source_file>='2016' and source_file not like 'N.J.S.A%' and text like '%greement%' and source_file not like '%minutes%' and source_file not like '%agenda%'") if _is.search(flat(t))]
+print('posted agreements of any kind', len({f for f, _ in _ag}), 'with these parties', sum(w for _, w in _ag))
+check('agreements with these parties posted', sum(w for _, w in _ag), 0); check('the search does find the one posted agreement, the County ambulance', any(f.startswith('2022-04-05_resolution') for f, _ in _ag), True); packet('2022-04-05_resolution', 18, 'THIS AGREEMENT is made by and between'); packet('2022-04-05_resolution', 19, 'Nutley Fire Department EMTs')
+
+# XXXXX: open disagreement: the commissioners beside the school board (school board rows read by hand from its minutes)
+save('split_votes_compared.csv', ['body', 'date', 'question', 'yes_no', 'source'],
+ [('School board', '2023-05-22', 'Administration Resolution 4', 'Two members voted no, one abstained; passed', BOE.format('2023-05-22')),
+  ('School board', '2023-05-22', 'One check on the bill list', 'One member voted no; passed', BOE.format('2023-05-22')),
+  ('School board', '2023-06-26', 'One personnel item', 'One member voted no; passed', BOE.format('2023-06-26')),
+  ('School board', '2024-05-07', 'Final budget (voted when the meeting resumed May 16)', '8-1', BOE.format('2024-05-07')),
+  ('School board', '2024-05-20', 'Ending public comment', '4-5, failed', BOE.format('2024-05-20')),
+  ('School board', '2024-06-17', 'Finance Resolution 21', 'One member voted no; passed', BOE.format('2024-06-17')),
+  ('School board', '2025-04-10', 'Tax levy increase of $2,615,000', '2-7, failed', BOE.format('2025-04-10')),
+  ('School board', '2025-04-10', 'Tax levy increase of $1,000,000', '3-6, failed', BOE.format('2025-04-10')),
+  ('Commissioners', 'January 2022 to August 2026', '2,093 votes on measures over 108 meetings', '9,623 individual votes, none of them no', 'votes table')])
+save('school_closed_sessions_property.csv', ['date', 'words', 'source'], [(d, 'property acquisition', BOE.format(d)) for d in '2022-11-22 2023-01-30 2023-02-22 2023-03-20 2023-06-26 2023-07-18 2023-11-28 2023-12-11 2024-01-03 2024-01-29 2024-02-03 2024-02-07 2024-02-26 2024-03-09'.split()])
+
+# firms paid in these cases, all Township work since 2016. Names are squeezed to letters first, because the scans split and misspell them
+FIRMS28 = [('Advanced Mechanical', 'heating and cooling', 'ADVANCEDMECH', 'Parks jobs (library), and yearly service contracts', (156, 3244277.38)), ('Inglesino firm', 'law', 'NGLESINO', 'Pool club; rest of the Roche site; ambulances; housing settlement', (386, 2946529.06)),
+ ('Pennoni', 'engineering', 'PENNONI', 'Reviews of private projects, including the Roche site; many Township jobs', (677, 2111407.73)), ('Athletic Fields of America', 'turf', 'ATHLETICFIELDS', 'Parks jobs (Owens Park)', (11, 1227710.50)),
+ ('Montillo Electric', 'electrical', 'MONTILLO', 'Rescue money (generator)', (17, 1148455.00)), ('Keystone Sports', 'fields', 'KEYSTONESP', 'Parks jobs (Glotzbach Field)', (6, 880414.62)), ('American Athletic', 'courts and tracks', 'AMERICANATHLETIC', 'Parks jobs (DeMuro Park)', (3, 841438.45)),
+ ('Thomas Greco Publishing', 'government relations', 'THOMASGRECO', 'Rest of the Roche site', (57, 379250.00)), ('Viridian Environmental', 'environmental', 'V[IE]RIDIAN', 'Rescue money (fuel tank area)', (68, 350949.65)), ('Coronis Health / Revenue Guard', 'ambulance billing', 'CORONIS', 'Rescue squad and ambulances', (55, 320025.60)),
+ ('Antonelli firm', 'labor law', 'ANTONELLI', 'Two law firms', (32, 280655.00)), ("O'Toole Scrivo", 'law', 'OTOOLE', 'Rest of the Roche site (settlement)', (44, 276907.50)), ('DMR Architects', 'planning', '^DMR', '777 Bloomfield (2021 study); pool club study and plan; Roche', (58, 242433.28)),
+ ('Dassa-Haines', 'architect', 'HAINES', "Rescue money (chambers); squad building; also the 777 sellers' architect", (16, 92430.50))]
+_sq28 = [(re.sub('[^A-Z]', '', (v or '').upper()), a) for v, a in q('select vendor,amount from payments')]
+_fr = []
+for n, w, pat, c, want in FIRMS28:
+    x = [a for v, a in _sq28 if re.search(pat, v)]; check(f'paid to {n}', (len(x), round(sum(x), 2)), want); _fr.append((n, w, c, len(x), f'{sum(x):.2f}'))
+save('case_firms.csv', ['firm', 'work', 'cases', 'payments_since_2016', 'paid_since_2016_all_work'], sorted(_fr, key=lambda r: -float(r[4])))
+
+# who gained and who paid. "Gained" means money, land or freedom to act went their way
+GAIN = [
+ ('777 Bloomfield Avenue', 'Sellers: 777 Nutley, LLC and the related owner of the corner lot', 'Gained', 'Paid $1,800,000 in December 2023; the deed two years later was for $9,800,000', 'Their renovation bill isn\'t public. Evans told the public about $7 million; the permits declare $1,256,000. So the margin could be anywhere from about $1.0 million to $6.7 million', 'YYY, ZZZ, data/purchase_777_timeline.csv'),
+ ('777 Bloomfield Avenue', 'School district', 'Gained', 'Ten preschool classrooms and offices for $220,000 a year', 'About $5.08 a square foot on 43,276 square feet', 'WATER_AND_BUILDING_PERMITS.md, reports/cross_board_audit/06'),
+ ('777 Bloomfield Avenue', 'Township taxpayers', 'Paid', '$8,000,000 borrowed; $340,104.37 in interest budgeted for 2026, against $220,000 in rent', 'They own the building. The Township says the debt moves to the schools in 2032', 'TAX and debt findings; HOUSING_SEWER_AND_TRUST_FUNDS.md'),
+ ('777 Bloomfield Avenue', 'Commissioner Tucci', 'No gain found', 'A brother owned a quarter of the selling company', 'Tucci abstained on every direct vote on 777 that is on file, though not on all the bill lists that paid the sellers, and says "I have no interest whatsoever in that building"', 'YYY'),
+ ('Pool club, Harrison Street', 'Owners: Robert Grogan and John Canella', 'Gained', 'Sold the site for $6,150,000 in August 2024, after the plan and agreement were approved', 'What they paid for it isn\'t on file', 'ZZZ, reports/who_sells_to_whom.md'),
+ ('Pool club, Harrison Street', 'Buyer: Soho Park Realty', 'Gained', 'An approved 85-apartment project with its tax deal', 'It also took on the obligation to build', 'ORD 3576'),
+ ('Pool club, Harrison Street', 'Township', 'Mixed', 'The lawsuits ended, $58,696.83 of its costs were repaid and an unused site gets housing', 'It gives up normal taxes for the length of the tax deal', 'RES 154-23 minutes p.32'),
+ ('Rest of the Roche site', 'Prism, the owner', 'Gained', 'Two new building plans, a 30-year promise on one of them, $177,996.71 and an end to the lawsuits', 'It gave up a truck warehouse', 'NNN'),
+ ('Rest of the Roche site', 'Township', 'Mixed', 'The lawsuits ended, with affordable housing and a large new tenant promised', 'It can\'t change the Kingsland Street plan for 30 years without the owner\'s consent', 'NNN'),
+ ('Rest of the Roche site', 'Neighbors of 275 Kingsland Street', 'Carry the risk', 'A data center is allowed, with no limit on power or water', 'No application is on file, and the commissioners must still sign an agreement', 'NNN'),
+ ('Rescue squad and ambulances', 'Township', 'Mixed', 'The building, the vehicles and $255,144.08 the squad handed over', 'It took on the building repairs and a round-the-clock service', 'SSSSS, QQQQ'),
+ ('Rescue squad and ambulances', 'Residents', 'Mixed', 'From 2022 to 2025 ambulance bills brought in $1,722,779.38 more than the service\'s own cost lines', 'Fire pay rose 48% from 2020 to 2025. The ambulance crews belong to the Fire Department, but the audits don\'t say how much of the rise is theirs', 'ZZZZZ'),
+ ('Rescue squad and ambulances', 'Fire department', 'Gained', 'Budgeted firefighters went from 39 to 48', 'Ambulance work is only one reason; a new union contract is another', 'data/ambulance_income_and_fire_pay.csv'),
+ ('Rescue squad and ambulances', 'The volunteer squad', 'Lost', 'It reported $131,527 lost to fraud, then gave up its name, building and money', 'It told the IRS and the State about the fraud', 'ORGANIZATIONS.md'),
+ ('Federal rescue money', 'The Board', 'Gained', '$502,479.68 of federal money set aside for its own meeting room', 'The room also serves the public', 'X, Y'),
+ ('Federal rescue money', 'Public Safety Building', 'Gained', 'A new generator for $1,015,300', '', 'MMM'),
+ ('Federal rescue money', 'Taxpayers', 'Carry the risk', '$108,700 moved to a job hired after the federal cutoff', 'If the Treasury objects, local money would have to replace it', 'MMM, RRR'),
+ ('Storm Ida', 'Taxpayers', 'Paid', 'Interest on $1,294,881 borrowed, about $273,000 over ten years by my estimate', '$1,785,700.64 is unspent and still belongs to the Township', 'GGGGG'),
+ ('Storm Ida', 'Police and fire departments', 'Gained', '$156,579 of vehicles bought without bids', 'They needed vehicles, and a State contract may have covered them', '8'),
+ ('Affordable housing fund', 'Two developers', 'Gained', 'Nine fewer affordable apartments. One $250,000 payment doesn\'t show in the fund', 'It may be due later or held elsewhere', 'ZZ'),
+ ('Affordable housing fund', 'Households who need repairs or lower rent', 'Not yet helped', '$0 of $1,482,699.14 spent on housing', '$1,251,662.73 is still there to spend', 'ZZ'),
+ ('Parks jobs', 'Park users', 'Gained', 'New courts, turf, lights and fields, much of it paid for by State grants', '', 'EEE, FFF'),
+ ('Parks jobs', 'Township cash', 'Carries the risk', 'Work is paid for before the State pays the grant', 'The Owens Park grant was still owed at the end of 2025', 'EEE'),
+ ('Two law firms', 'Petracco\'s campaign', 'Gained', '$1,300 from the Township\'s labor law firm', '', 'R'),
+ ('Two law firms', 'The labor law firm', 'Gained', '$280,655.00 since 2023', 'It did the legal work it was paid for', 'R'),
+ ('Two law firms', 'The Township Attorney\'s firm', 'Gained', '$210,500 in contracts Evans voted for after the pension meeting', 'Genitempo was already the Township Attorney before the pension case', 'NNNNN'),
+ ('The yearly budget cushion', 'The Board', 'Gained', 'About $5 million a year it can count on, and $15,347,000 moved into savings since 2018', 'It\'s legal, and it helps the credit rating', 'II, KK'),
+ ('The yearly budget cushion', 'Current taxpayers', 'Paid', 'Money that wasn\'t needed that year: $15,347,000 moved into savings since 2018, and $3,010,941.37 more surplus than in 2013', 'Most of the cushion comes back: $59,260,114 of it held down later taxes from 2014 to 2025', 'II, KK')]
+save('case_gains_and_costs.csv', ['case', 'who', 'gained_or_paid', 'what', 'other_side_or_what_is_unknown', 'where_it_comes_from'], GAIN)
+for y, p, n in ((2021, 8, 39), (2022, 8, 39), (2023, 8, 39), (2024, 8, 44), (2025, 9, 44), (2026, 9, 48)): packet(f'undated_financial_{y}_Adopted_User_Friendly_Budget', p, f'Fire Fighters (Including Superior Officers) {n}.00')
+check('ambulance surplus over its cost lines', round(2928422.17 - 1205642.79, 2), 1722779.38)
+check('777 margin range', (round(9.8 - 1.8 - 7.0, 1), round(9.8 - 1.8 - 1.256, 1)), (1.0, 6.7)); check('rent a square foot', round(220000 / 43276, 2), 5.08)
+
+# more than one explanation for each case, tested against the same facts
+EXPL = [
+ ('777 Bloomfield Avenue', 'The schools were the first buyer, ran out of money, and the Township stepped in', 'Fits best', 'School closed sessions on property run from November 2022 to two days after the shortfall came to light in March 2024, then stop. The schools told the commissioners about the shortfall that month, and the Township started in October', 'No record says those sessions were about 777'),
+ ('777 Bloomfield Avenue', 'The investors saw a cheap building and guessed right', 'Fits', 'They also bought 38 units next door at 800 Bloomfield the same day, which the Township hasn\'t bought. Tucci says there was a for-sale sign', 'Nobody has shown the listing'),
+ ('777 Bloomfield Avenue', 'Someone told the investors a public buyer was coming', 'Can\'t rule out; no evidence it happened', 'Tucci sat on the committee discussing "additional sites" six months before a brother\'s group bought. The Board had ordered a study of both lots in 2021', 'Nothing on file shows anyone told anyone anything'),
+ ('Pool club, Harrison Street', 'The Township used the threat of condemnation to end a long fight and get housing built', 'Fits best', 'Declared condemnable in February 2022, settled in May, plan adopted in August', 'The lawsuits were older than the study, and the owner may have wanted the deal anyway'),
+ ('Pool club, Harrison Street', 'The Township favored these owners', 'Weak', 'The sale came after the plan and agreement added value', 'The owners sued the Township, and every step was voted in public'),
+ ('Rest of the Roche site', 'Both sides used pressure until a deal was better than court', 'Fits best', 'Prism sued by October 2021, the Board authorized condemnation in November, and both ended in the 2025 settlement', 'The settlement isn\'t posted, so what each side gave is only partly known'),
+ ('Rest of the Roche site', 'The Township traded away control to end the lawsuits', 'Partly', 'The 30-year lock appears only in plans for this owner', 'The commissioners must still sign an agreement before a data center can be built'),
+ ('Rescue squad and ambulances', 'The squad collapsed after a reported theft and the Township had to act', 'Fits best', 'The reported loss, the squad\'s vote to dissolve and the quick takeover', 'The Board dropped its own audit after 12 days, and I found no replacement. Its takeover resolution doesn\'t mention the theft'),
+ ('Rescue squad and ambulances', 'The Township wanted the ambulance income', 'Partly', 'It asked for billing bids the night of the takeover, and income has beaten the service\'s own cost lines every full year', 'Fire pay rose by more than that income'),
+ ('Federal rescue money', 'Projects ran late and the money was moved to beat the deadlines', 'Fits best', 'The chambers builder was hired a year after the commitment deadline, and the last $108,700 moved four weeks before the spending deadline', 'An earlier contract might cover the work'),
+ ('Storm Ida', 'The Township borrowed on its usual schedule, before the last of the aid was known', 'Fits best', 'Evans called it the annual capital commitment and didn\'t mention the storm. The largest federal approval came five weeks after the bids', 'On sale day the storm accounts may still have been short'),
+ ('Storm Ida', 'The storm date was used to skip bidding on vehicles', 'Can\'t rule out', 'The emergency notice gives a date 27 months earlier', 'Vehicles were scarce, and a State contract may have applied'),
+ ('Affordable housing fund', 'The money and the tracking were never followed up', 'Fits best', 'No program, no spending and no $250,000 five years later', 'A due date or a court change could explain it'),
+ ('Parks jobs', 'Awards were hurried to keep projects moving, and paperwork lagged', 'Fits best', 'All seven name a grant or capital ordinance, and other parks jobs were certified', 'Other departments never left the certificate out'),
+ ('Parks jobs', 'The certificates exist but weren\'t mentioned or posted', 'Can\'t rule out', 'Most certificates aren\'t posted for any department', 'State rules say the resolution itself must recite it'),
+ ('Two law firms', 'The firms got routine renewals, and nobody checked the gift file', 'Fits best', 'Both firms had the work before the gifts or the pension meeting', 'The gift file is public and takes minutes to check'),
+ ('The yearly budget cushion', 'Careful budgeting that never gets loosened', 'Fits best', 'The same $5 million comes back every year', 'Residents were told only "a few million dollars" when one asked about savings')]
+save('case_explanations.csv', ['case', 'explanation', 'how_well_it_fits_my_judgment', 'facts_for', 'facts_against'], EXPL)
+_cs28 = {r[0] for r in TL} | {'The yearly budget cushion'}
+check('every case has gains and explanations', ({r[0] for r in GAIN}, {r[0] for r in EXPL}), (_cs28, _cs28))
+_ls = list(csv.DictReader(open(os.path.join(HERE, 'data', 'leftover_money_to_savings.csv'))))
+check('moved into savings since 2018', sum(float(v or 0) for r in _ls for k, v in r.items() if k not in ('year', 'audit_page')), 15347000.0)
+
+# what has been collected, what each kind of record can and can't show, and how it joins to the others
+def _nf(pat): return sum(1 for f in FILES if re.search(pat, f))
+_tw = [f for f in FILES if not f.startswith('N.J.S.A')]
+SRC = [('Agendas', _nf(r'^20\d\d-\d\d-\d\d_agenda'), 'What was up for a vote, and which commissioner brought it', 'What was said, or whether it passed', 'Date and measure number', 'Good for every year'),
+ ('Minutes', _nf(r'^20\d\d-\d\d-\d\d_minutes'), 'What was said, by whom, and spoken votes', 'What was said in closed session', 'Date and measure number', 'Thin: 9 of 24 meetings in 2024 and in 2026'),
+ ('Signed resolutions', _nf(r'^20\d\d-\d\d-\d\d_resolution'), 'The exact terms, the vote sheet and sometimes the money certificate', 'The agreement behind them, which is rarely attached', 'Measure number', 'Good; many are scans'),
+ ('Ordinances', _nf(r'^20\d\d-\d\d-\d\d_ordinance'), 'Money voted, borrowing, zoning and tax deals', 'Whether the plan was followed', 'Ordinance number', 'Good'),
+ ('Bill lists', _nf(r'bill_list'), 'Who was paid, how much, when and from which department', 'What was bought, or whether it was delivered', 'Purchase order number', 'Good since 2016; one list has no payees and one is missing'),
+ ('Audits, budgets and debt statements', _nf(r'_financial_'), 'Year totals checked by an outside firm', 'Single purchases', 'Year and account', 'Good since 2014'),
+ ('Planning, Zoning and other boards', _nf(r'_(planning_board|other_board)_'), 'Who owns an applicant company, and its lawyer, architect and engineer', 'Private contracts between them', 'Block and lot, company name', 'Zoning minutes are missing for some months'),
+ ('Legal notices', _nf(r'_public_notice_'), 'Bids invited, contracts awarded and hearings called', 'What was never noticed', 'Measure number', 'Good; read once in December 2026'),
+ ('Township news posts', _nf(r'^20\d\d-\d\d-\d\d_news|_news_'), 'What residents were told', 'Whether it was true', 'Date', 'Good since 2014'),
+ ('State campaign gift file', q('select count(*) from campaign_contributions')[0][0], 'Who gave to whom, when and how much', 'Small gifts, or why someone gave', 'Name only, the weakest link', 'Employers are often blank'),
+ ('County deeds', 'by hand', 'Who sold, who bought, the price and the date', 'Who stands behind a company', 'Block and lot', 'Read only for the sites in these reports'),
+ ('School board minutes', 97, 'The other side of shared deals, and closed-session topics', 'What was said in closed session', 'Date', 'January 2022 to August 2026'),
+ ('State and federal files', 'by hand', 'Grants, permits, water orders, pensions and nonprofit tax returns', 'Anything after the file was last updated', 'Project, permit or tax number', 'Each has its own cutoff date')]
+save('source_map.csv', ['kind_of_record', 'how_many_files_or_rows', 'what_it_can_show', 'what_it_cannot_show', 'what_joins_it_to_the_others', 'how_complete'], SRC)
+print('Township files', len(_tw), 'pages', q("select count(*) from pages where source_file not like 'N.J.S.A%'")[0][0], 'meetings with votes', q('select count(distinct meeting_date) from votes')[0][0], [(r[0], r[1]) for r in SRC])
+print('payments with fixes', q('select count(*),round(sum(amount),2),min(meeting_date),max(meeting_date) from payments')[0])
+
+# the other words and figures HOW_IT_UNFOLDED.md relies on
+packet('2021-11-04_resolution', 36, 'good faith negotiations for purposes of securing title'); packet('2021-11-04_minutes', 43, 'authorizes the commencement of the condemnation process')
+packet('2021-11-04_minutes', 11, 'it may become a bit clearer'); packet('2025-06-03_minutes', 11, 'I assume no one has any questions'); packet('2025-07-15_resolution', 8, 'on or about June 2, 2025')
+packet('2022-11-01_minutes', 122, 'never condemned any property, but that created the market forces'); packet('2015-03-03_minutes', 45, 'with the noted exclusion of Block 102, Lot 9; Block 2100, Lot 9; and Block 2304, Lot 18')
+packet('2021-11-30_minutes', 108, 'extending outwards'); packet('2020-07-21_minutes', 15, 'they refused to provide the documents'); packet('2021-03-16_minutes', 29, 'ambulance transport billing service')
+packet('2025-09-16_minutes', 48, 'I have no interest whatsoever in that building'); packet('2025-09-16_minutes', 49, 'there was a for-sale sign'); packet('2023-06-08_minutes', 37, 'additional sites for pre-K')
+check('ethics law: personal involvement', 'personal involvement that might reasonably be expected to impair his objectivity or independence of judgment' in flat(law('N.J.S.A. 40A:9-22.5')), True)
+check('ethics law: immediate family', 'the spouse or dependent child of a local government officer or employee residing in the same household' in flat(law('N.J.S.A. 40A:9-22.3')), True)
+check('ethics law: anyone may complain', 'signed written complaint by any person' in flat(law('N.J.S.A. 40A:9-22.9')), True)
+check('emergency law', 'requires the immediate delivery of goods' in flat(law('N.J.S.A. 40A:11-6')), True)
+check('gift limit law', 'in excess of $17,500' in flat(law('N.J.S.A. 19:44A-20.5')), True)
+_in28 = {}
+for r in csv.DictReader(open(HERE + '/data/case_votes.csv')): _in28[r['introduced_by']] = _in28.get(r['introduced_by'], 0) + 1
+check('who introduced the 88 votes', (_in28['Evans'], _in28['Petracco'], _in28['Tucci'], _in28['Kelly'], _in28['Scarpelli'], sum(_in28.values())), (29, 22, 21, 9, 4, 88))
+check('leftovers moved to savings', sum(float(v or 0) for r in csv.DictReader(open(HERE + '/data/leftover_money_to_savings.csv')) for k, v in r.items() if k not in ('year', 'audit_page')), 15347000.0)
+check('planner paid for the 2021 study', paid("po_number='21-03338'"), 20298.41)
+packet('undated_financial_2014_Adopted_Municipal_Budget', 21, '38,379,597.11'); packet('undated_financial_2026_Introduced_Municipal_Budget', 1, '45,728,221.22')
+packet('2025-07-15_resolution', 8, 'in a form and content acceptable to legal counsel for the Township')
+in_audit(2020, 'Salaries & Wages', 9361248.54); in_audit(2025, 'Salaries and Wages', 10550935.04)
+check('police pay up, percent', round(100 * (10550935.04 / 9361248.54 - 1)), 13)
 
 # ---------- twenty-sixth review: WEIGHTS_AND_DATA_FIXES.md ----------
 # (_BL is worked out before the test table above is saved; see bill_list_totals)

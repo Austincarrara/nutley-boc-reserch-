@@ -1,6 +1,6 @@
 # Housing fund, sewer charges and trust money
 
-Researched December 25, 2026. This is the twelfth review, after [FINDINGS.md](FINDINGS.md) and the reports it links. It covers areas not tested before: trust funds, water and sewer, tax appeals, special meetings and changes of department. "Not found" means not found in the posted records. Nothing here proves a rule was broken.
+Researched December 25, 2026. This is the twelfth review, after [FINDINGS.md](FINDINGS.md) and the reports it links. It covers areas not tested before: trust funds, water and sewer, tax appeals, special meetings and changes of department. "Not found" means not found in the posted records.
 
 ## Answer
 

@@ -1,0 +1,14 @@
+kind_of_record,how_many_files_or_rows,what_it_can_show,what_it_cannot_show,what_joins_it_to_the_others,how_complete
+Agendas,503,"What was up for a vote, and which commissioner brought it","What was said, or whether it passed",Date and measure number,Good for every year
+Minutes,457,"What was said, by whom, and spoken votes",What was said in closed session,Date and measure number,Thin: 9 of 24 meetings in 2024 and in 2026
+Signed resolutions,289,"The exact terms, the vote sheet and sometimes the money certificate","The agreement behind them, which is rarely attached",Measure number,Good; many are scans
+Ordinances,570,"Money voted, borrowing, zoning and tax deals",Whether the plan was followed,Ordinance number,Good
+Bill lists,254,"Who was paid, how much, when and from which department","What was bought, or whether it was delivered",Purchase order number,Good since 2016; one list has no payees and one is missing
+"Audits, budgets and debt statements",124,Year totals checked by an outside firm,Single purchases,Year and account,Good since 2014
+"Planning, Zoning and other boards",842,"Who owns an applicant company, and its lawyer, architect and engineer",Private contracts between them,"Block and lot, company name",Zoning minutes are missing for some months
+Legal notices,408,"Bids invited, contracts awarded and hearings called",What was never noticed,Measure number,Good; read once in December 2026
+Township news posts,576,What residents were told,Whether it was true,Date,Good since 2014
+State campaign gift file,1243,"Who gave to whom, when and how much","Small gifts, or why someone gave","Name only, the weakest link",Employers are often blank
+County deeds,by hand,"Who sold, who bought, the price and the date",Who stands behind a company,Block and lot,Read only for the sites in these reports
+School board minutes,97,"The other side of shared deals, and closed-session topics",What was said in closed session,Date,January 2022 to August 2026
+State and federal files,by hand,"Grants, permits, water orders, pensions and nonprofit tax returns",Anything after the file was last updated,"Project, permit or tax number",Each has its own cutoff date

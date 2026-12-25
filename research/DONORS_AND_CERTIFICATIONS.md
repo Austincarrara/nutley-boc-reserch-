@@ -2,7 +2,7 @@
 
 Researched December 24, 2026. This is the fifth part of the research, after [FINDINGS.md](FINDINGS.md), [ORGANIZATIONS.md](ORGANIZATIONS.md), [CONNECTIONS.md](CONNECTIONS.md) and [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md). It compares what contractors certified about campaign gifts with what the State's election file (ELEC) shows. It also traces Petracco's largest donor and lists the no-bid emergency contracts I found since 2016.
 
-Nothing here proves that a rule was broken. "Not found" means not in the posted records I searched. `python3 research/build_research.py` rechecks the Township quotations, votes, gifts and payments. It can't recheck outside websites.
+"Not found" means not in the posted records I searched. `python3 research/build_research.py` rechecks the Township quotations, votes, gifts and payments. It can't recheck outside websites.
 
 ## Short version
 

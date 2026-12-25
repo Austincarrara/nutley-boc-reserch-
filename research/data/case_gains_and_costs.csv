@@ -1,0 +1,29 @@
+case,who,gained_or_paid,what,other_side_or_what_is_unknown,where_it_comes_from
+777 Bloomfield Avenue,"Sellers: 777 Nutley, LLC and the related owner of the corner lot",Gained,"Paid $1,800,000 in December 2023; the deed two years later was for $9,800,000","Their renovation bill isn't public. Evans told the public about $7 million; the permits declare $1,256,000. So the margin could be anywhere from about $1.0 million to $6.7 million","YYY, ZZZ, data/purchase_777_timeline.csv"
+777 Bloomfield Avenue,School district,Gained,"Ten preschool classrooms and offices for $220,000 a year","About $5.08 a square foot on 43,276 square feet","WATER_AND_BUILDING_PERMITS.md, reports/cross_board_audit/06"
+777 Bloomfield Avenue,Township taxpayers,Paid,"$8,000,000 borrowed; $340,104.37 in interest budgeted for 2026, against $220,000 in rent",They own the building. The Township says the debt moves to the schools in 2032,TAX and debt findings; HOUSING_SEWER_AND_TRUST_FUNDS.md
+777 Bloomfield Avenue,Commissioner Tucci,No gain found,A brother owned a quarter of the selling company,"Tucci abstained on every direct vote on 777 that is on file, though not on all the bill lists that paid the sellers, and says ""I have no interest whatsoever in that building""",YYY
+"Pool club, Harrison Street",Owners: Robert Grogan and John Canella,Gained,"Sold the site for $6,150,000 in August 2024, after the plan and agreement were approved",What they paid for it isn't on file,"ZZZ, reports/who_sells_to_whom.md"
+"Pool club, Harrison Street",Buyer: Soho Park Realty,Gained,An approved 85-apartment project with its tax deal,It also took on the obligation to build,ORD 3576
+"Pool club, Harrison Street",Township,Mixed,"The lawsuits ended, $58,696.83 of its costs were repaid and an unused site gets housing",It gives up normal taxes for the length of the tax deal,RES 154-23 minutes p.32
+Rest of the Roche site,"Prism, the owner",Gained,"Two new building plans, a 30-year promise on one of them, $177,996.71 and an end to the lawsuits",It gave up a truck warehouse,NNN
+Rest of the Roche site,Township,Mixed,"The lawsuits ended, with affordable housing and a large new tenant promised",It can't change the Kingsland Street plan for 30 years without the owner's consent,NNN
+Rest of the Roche site,Neighbors of 275 Kingsland Street,Carry the risk,"A data center is allowed, with no limit on power or water","No application is on file, and the commissioners must still sign an agreement",NNN
+Rescue squad and ambulances,Township,Mixed,"The building, the vehicles and $255,144.08 the squad handed over",It took on the building repairs and a round-the-clock service,"SSSSS, QQQQ"
+Rescue squad and ambulances,Residents,Mixed,"From 2022 to 2025 ambulance bills brought in $1,722,779.38 more than the service's own cost lines","Fire pay rose 48% from 2020 to 2025. The ambulance crews belong to the Fire Department, but the audits don't say how much of the rise is theirs",ZZZZZ
+Rescue squad and ambulances,Fire department,Gained,Budgeted firefighters went from 39 to 48,Ambulance work is only one reason; a new union contract is another,data/ambulance_income_and_fire_pay.csv
+Rescue squad and ambulances,The volunteer squad,Lost,"It reported $131,527 lost to fraud, then gave up its name, building and money",It told the IRS and the State about the fraud,ORGANIZATIONS.md
+Federal rescue money,The Board,Gained,"$502,479.68 of federal money set aside for its own meeting room",The room also serves the public,"X, Y"
+Federal rescue money,Public Safety Building,Gained,"A new generator for $1,015,300",,MMM
+Federal rescue money,Taxpayers,Carry the risk,"$108,700 moved to a job hired after the federal cutoff","If the Treasury objects, local money would have to replace it","MMM, RRR"
+Storm Ida,Taxpayers,Paid,"Interest on $1,294,881 borrowed, about $273,000 over ten years by my estimate","$1,785,700.64 is unspent and still belongs to the Township",GGGGG
+Storm Ida,Police and fire departments,Gained,"$156,579 of vehicles bought without bids","They needed vehicles, and a State contract may have covered them",8
+Affordable housing fund,Two developers,Gained,"Nine fewer affordable apartments. One $250,000 payment doesn't show in the fund",It may be due later or held elsewhere,ZZ
+Affordable housing fund,Households who need repairs or lower rent,Not yet helped,"$0 of $1,482,699.14 spent on housing","$1,251,662.73 is still there to spend",ZZ
+Parks jobs,Park users,Gained,"New courts, turf, lights and fields, much of it paid for by State grants",,"EEE, FFF"
+Parks jobs,Township cash,Carries the risk,Work is paid for before the State pays the grant,The Owens Park grant was still owed at the end of 2025,EEE
+Two law firms,Petracco's campaign,Gained,"$1,300 from the Township's labor law firm",,R
+Two law firms,The labor law firm,Gained,"$280,655.00 since 2023",It did the legal work it was paid for,R
+Two law firms,The Township Attorney's firm,Gained,"$210,500 in contracts Evans voted for after the pension meeting",Genitempo was already the Township Attorney before the pension case,NNNNN
+The yearly budget cushion,The Board,Gained,"About $5 million a year it can count on, and $15,347,000 moved into savings since 2018","It's legal, and it helps the credit rating","II, KK"
+The yearly budget cushion,Current taxpayers,Paid,"Money that wasn't needed that year: $15,347,000 moved into savings since 2018, and $3,010,941.37 more surplus than in 2013","Most of the cushion comes back: $59,260,114 of it held down later taxes from 2014 to 2025","II, KK"

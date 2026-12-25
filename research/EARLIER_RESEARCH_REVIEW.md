@@ -1,6 +1,6 @@
 # What the earlier research got right, and what it led to
 
-Seventeenth review, December 25, 2026. You asked whether your older `Nutley-Political-Analysis` repo holds anything useful. I checked its 30 conflict claims and 88 connections against Township files, State files and school board minutes, then followed the best leads. Nothing was copied in without a check. None of this proves a rule was broken.
+Seventeenth review, December 25, 2026. You asked whether your older `Nutley-Political-Analysis` repo holds anything useful. I checked its 30 conflict claims and 88 connections against Township files, State files and school board minutes, then followed the best leads. Nothing was copied in without a check.
 
 ## Answer
 
@@ -51,6 +51,8 @@ Commissioner Tucci's brother is one of the four owners of the seller, 777 Nutley
 - **A later payment.** 777 Nutley was paid another $15,000.00 on December 1, 2026, a year after the deed. If the audit is right, that is on top of the full price. An earlier report already lists that invoice as a record to request.
 
 **Did the lease cover the interest?** Evans said the first interest payment "would be covered by the lease agreement with 777, so it won't affect the municipal budget" (January 21, 2025 minutes, p.11). That was close in 2026, but only with one-time money. Interest was $340,104.37 and the lease brings $220,000.00. The Township also used a $98,752.00 premium it earned when it sold the notes. That leaves $21,352.37. A separate $250,000 went to principal. The budget slides print "~2.5%" beside that interest, but the notes cost 4.25%. The lower figure may be for the 2026 renewal.
+
+**What came before the purchase** (added December 25, 2026). The Board had studied 777 Bloomfield for condemnation in 2014–15 and again in 2021. Tucci and Evans joined a school-space committee in June 2023, six months before Roche sold. The full order of events, and three explanations for it, are in [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md#1-777-bloomfield-avenue).
 
 ## ZZZ. The same two partners at Diamond Spring
 

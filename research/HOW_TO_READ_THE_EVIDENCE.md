@@ -1,0 +1,92 @@
+# How to read the evidence
+
+What we have collected, eight ways to read it, and how to test a suspicion yourself. Written December 25, 2026, as part of the twenty-eighth review. The results are in [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md).
+
+## What we have
+
+| Records | How many | Good for | Can't show |
+|---|---:|---|---|
+| Agendas | 503 | What was up for a vote, and who brought it | What was said |
+| Minutes | 457 | What was said, and by whom | Closed sessions. Only 9 of 24 meetings are on file in 2024, and 9 of 24 in 2026 |
+| Signed resolutions | 289 files | The exact terms and the vote sheet | The agreement behind them |
+| Ordinances | 570 | Money voted, borrowing, zoning, tax deals | Whether the plan was followed |
+| Bill lists | 254 | Who was paid, how much and when | What was bought |
+| Audits and budgets | 124 | Year totals checked by an outside firm | Single purchases |
+| Planning, zoning and other boards | 842 | Who owns an applicant company, and who works for it | Their private contracts |
+| Legal notices | 408 | Bids invited and contracts awarded | What was never noticed |
+| Township news | 576 | What residents were told | Whether it was true |
+| Campaign gifts | 1,243 | Who gave to whom, and when | Why they gave |
+| School board minutes | 97 | The other side of shared deals | Closed sessions |
+
+County deeds and State and federal files were read by hand for the sites that needed them. How each kind joins to the others is in [`data/source_map.csv`](data/source_map.csv).
+
+**The strongest links are numbers:** purchase orders, resolution numbers, vehicle IDs, and block and lot. **The weakest link is a name.**
+
+## Eight ways to read it
+
+### 1. Put every step in date order
+
+- **Shows:** what was decided before what.
+- **Example:** the Board's chambers. The federal deadline to commit the money was December 31, 2024. The builder was hired on December 31, 2025.
+- **Blind spot:** one thing following another doesn't mean the first caused it.
+
+### 2. Compare the steps with the order the law expects
+
+Money is voted, the finance chief certifies it, the job is bid, the contract is awarded, the bill is paid. Then check a large group of similar cases, not just the odd one.
+
+- **Example:** 139 of 146 new contracts say the money is certified. All seven that don't came from one department ([finding UUUUU](HOW_IT_UNFOLDED.md#uuuuu-one-departments-contracts-left-out-the-money-certificate)).
+- **Blind spot:** a missing page may simply not be posted.
+
+### 3. Ask who controls each step
+
+- **Shows:** who brought it, who seconded it and whose department pays.
+- **Example:** of the 88 votes in the ten episodes, Evans introduced 29, Petracco 22, Tucci 21, Kelly 9 and Scarpelli 4. The other three were joint, or from the whole Board.
+- **Blind spot:** a commissioner may introduce something on behalf of the whole Board.
+
+### 4. Line up who knew what, and when
+
+- **Shows:** the gap between what officials had on paper and what residents heard.
+- **Example:** the Prism settlement went to the commissioners on or about June 2, 2025. They voted on June 3, and it changed afterward.
+- **Blind spot:** private talks leave no record.
+
+### 5. Follow the gain and the cost separately
+
+- **Shows:** who ended up with money, land or freedom to act, and who paid.
+- **Example:** the sellers of 777 Bloomfield paid $1.8 million and were paid $9.8 million. The missing number is the renovation bill, so the margin is a range: about $1.0 million to $6.7 million.
+- **Blind spot:** a gain can be fair pay for real work.
+
+### 6. Write down at least two explanations
+
+Then look for facts that fit only one of them. A fact that fits both tells you nothing.
+
+- **Example:** the study of 777 fits a tip-off and an ordinary purchase equally well. The 38 condos bought the same day, which the Township hasn't bought, fit an ordinary purchase better.
+- **Blind spot:** the best explanation so far can still lose to a paper we haven't seen.
+
+### 7. Compare with a similar body
+
+- **Shows:** what is normal and what isn't.
+- **Example:** the commissioners cast 9,623 votes without a "no". The school board, over the same months, split at least 8 times.
+- **Blind spot:** the two bodies have different sizes and rules.
+
+### 8. Look for the same names across episodes
+
+- **Shows:** who keeps turning up when the subject changes.
+- **Example:** Robert Grogan and John Canella owned the pool club site and part of 777. DMR Architects worked on the studies of both.
+- **Blind spot:** Nutley is a small town, and a shared surname alone isn't a link.
+
+**One idea that failed.** I tried measuring how much was said before each vote. The minutes are too uneven from year to year, so I didn't use it.
+
+## Test a suspicion yourself
+
+1. **Write it as one sentence that could be false.** "The Board hired the builder before it voted the money" can be checked. "The Board is hiding something" can't.
+2. **List the papers that would exist if it were true,** and the ones that would exist if it weren't.
+3. **Date every step.**
+4. **Check ten similar cases.** If all ten look the same, it's how the Township works, which may be a bigger story than one contract.
+5. **Write the best innocent explanation** and look for a fact that rules it out.
+6. **Ask for the one paper that would decide it.** The letters in [ACTION_PLAN.md](ACTION_PLAN.md) do this.
+
+## Limits
+
+- These methods show what happened and who gained. They can't show what anyone intended.
+- A pattern across ten episodes I chose isn't a fair sample. That is why the vote count and the certificate test use every case I could find.
+- "Not found" means not in the posted records.
