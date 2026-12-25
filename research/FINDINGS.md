@@ -1,6 +1,6 @@
 # Nutley Board of Commissioners: new findings
 
-Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md). Family, job and business links found outside the Township record are in [CONNECTIONS.md](CONNECTIONS.md). Gift limits, emergency work and outside rulings are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md). Large donors, gift certifications and a list of emergency contracts are in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md). Rescue-plan money, large orders and staff changes are in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md). Absences and abstentions are in [ABSENCES_AND_ABSTENTIONS.md](ABSENCES_AND_ABSTENTIONS.md). Public statements tested against the records are in [CLAIMS_VS_RECORDS.md](CLAIMS_VS_RECORDS.md). **What to do next, with draft request letters, is in [ACTION_PLAN.md](ACTION_PLAN.md).**
+Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md). Family, job and business links found outside the Township record are in [CONNECTIONS.md](CONNECTIONS.md). Gift limits, emergency work and outside rulings are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md). Large donors, gift certifications and a list of emergency contracts are in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md). Rescue-plan money, large orders and staff changes are in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md). Absences and abstentions are in [ABSENCES_AND_ABSTENTIONS.md](ABSENCES_AND_ABSTENTIONS.md). Public statements tested against the records are in [CLAIMS_VS_RECORDS.md](CLAIMS_VS_RECORDS.md). A map of who appears in more than one record, and road bidding, is in [OVERLAP_MAP.md](OVERLAP_MAP.md). **What to do next, with draft request letters, is in [ACTION_PLAN.md](ACTION_PLAN.md).**
 
 ## Short version
 
@@ -154,6 +154,17 @@ This review compared rents with lease votes, contract dates with the votes that 
 | GGG | Four other jobs were awarded two to five weeks before the Board voted the money for them | $2,878,565.74 in contracts | On the record; needs a State or legal reading |
 | HHH | Older State park grants have been owed to the Township since 2017 or earlier | $412,586 | On the record; auditors told the Township to collect |
 
+### Added in the fourteenth review
+
+This review laid seven kinds of record side by side to see who appears in several, then looked at road bids and the timing of gifts. Details, facts against and sources are in [OVERLAP_MAP.md](OVERLAP_MAP.md). III is the one to look at first.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| III | The second-lowest bidder on the 2025 Bloomfield Avenue job became the winner's subcontractor on it. It also worked under two rival firms on two other jobs | $518,876.50 contract | Strong on the facts; there is an ordinary explanation |
+| JJJ | Four firms won 25 of 28 road jobs since 2016. No award resolution says how many firms bid or who lost | $9,524,344.50 in awards | On the record; a small local market could explain it |
+| KKK | Lawyers gave most of the money that opened Tucci's 2028 campaign, three weeks after the 2024 election was over | $6,800 of $12,375 | On the record; legal |
+| LLL | Tucci's campaigns reported spending far more than the gifts the public can see | $252,599.35 gap | On the record; needs the full State filings |
+
 ## 1. Gifts during a no-bid contract
 
 - **Contract.** RES 323-23 (December 19, 2023) hired Iacullo, Martino & Reinitz for tax appeals as "a non-fair and open contract", up to $42,000, "from January 1, 2024 through December 31, 2024". It says "the contract will prohibit them from making any reportable contributions through the term of the contract" (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.9). All five members voted yes, Tucci included.
@@ -275,7 +286,7 @@ These are covered elsewhere, so I didn't repeat them: 777 Bloomfield Avenue (`re
 
 ## Records to request
 
-Seven letters covering the strongest findings are drafted in [ACTION_PLAN.md](ACTION_PLAN.md). Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), six in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md#records-to-request), six in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md#records-to-request), and nine in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md#records-to-request).
+Eight letters covering the strongest findings are drafted in [ACTION_PLAN.md](ACTION_PLAN.md). Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), six in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md#records-to-request), six in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md#records-to-request), and nine in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md#records-to-request).
 
 1. Iacullo, Martino & Reinitz: the certification for RES 323-23, the signed contract and the ownership disclosure.
 2. Storm Ida: written emergency notices, contracts, quotes and vouchers for the ten orders in `data/storm_ida_orders.csv`.

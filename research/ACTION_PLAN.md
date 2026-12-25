@@ -1,11 +1,11 @@
 # Action plan: what to do next
 
-Written December 25, 2026. This turns the thirteen reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
+Written December 25, 2026. This turns the fourteen reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
 
 ## What I recommend
 
 1. **Send Letter 1 first.** It asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it.
-2. **Send Letters 2 to 5 over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
+2. **Send Letters 2 to 5, then Letter 8, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
 3. **Ask the State what only the State can answer** (Letters 6 and 7).
 4. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
 5. **When a reply comes, add it to this project** and update the matching report, whichever way it points.
@@ -23,6 +23,7 @@ I ranked these by three things: how solid the records are, how much public money
 | 5 | 200 Metro Boulevard paid $198,692 less than my calculation of its guaranteed minimum over 2023 and 2024 ([TT](TAX_DEALS_AND_RESERVES.md)) | The signed agreement and its payment schedule | A different start date or a land-tax credit | The Township under-billed |
 | 6 | Five orders just after Storm Ida, with no public award found ([2](FINDINGS.md#2-storm-ida-work)) | Emergency notices, contracts and invoices | Valid emergency papers that weren't posted | $2,155,113 spent without the required papers |
 | 7 | $9,045,000 of leftover budget money was moved after the period State law gives ([HH](CLAIMS_VS_RECORDS.md)) | A written answer from the State | The State allows late transfers | It should have gone back to surplus |
+| 8 | A losing bidder on the Bloomfield Avenue job became the winner's subcontractor ([III](OVERLAP_MAP.md)) | Bid tables, subcontractor approvals and ownership statements | Ordinary use of a local curb specialist | The bids may not have been independent |
 
 Also worth asking about later: the rescue money spent on the Board's own chambers ([X](PURCHASING_AND_GRANTS.md)), the unsigned vote sheet for RES 349-25 ([DD](ABSENCES_AND_ABSTENTIONS.md)), and the storm reserve ([VV](TAX_DEALS_AND_RESERVES.md)). Each report ends with its own full list.
 
@@ -177,6 +178,26 @@ This is a question, not a records request. It goes to the office that oversees t
 > [Your e-mail or postal address]  
 > [Date]
 
+## Letter 8: road bids and subcontractors
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records about road contracts.
+>
+> 1. For Resolutions 220-22 (Chestnut Street), 206-24 (Coeyman Avenue) and 344-25 (Bloomfield Avenue): the bid tally, each bidder's statement of ownership, any list or approval of subcontractors, and the certified payrolls. Workers' names, home addresses and Social Security numbers may be redacted.
+> 2. The bid tally for each other road contract awarded after sealed bids from January 1, 2016 to today.
+> 3. The purchase order, contract and invoices for order 25-00886, paid to Cifelli & Son on July 1, 2025.
+> 4. Both quotes received for Resolution 134-17 (June 20, 2017).
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
 ---
 
 ## What to do with the answers
@@ -197,6 +218,7 @@ This is a question, not a records request. It goes to the office that oversees t
 | Park land and park grants | Department of Environmental Protection, Green Acres |
 | Affordable housing money | Division of Local Planning Services, Department of Community Affairs |
 | Insurance claims | The insurer. Tucci chairs the Suburban Metro insurance fund, which the Township belongs to, so ask the insurer too |
+| Bidding concerns, if the papers support them | The State Attorney General, or the U.S. Justice Department's Antitrust Division |
 | Refused records requests | Government Records Council, or Superior Court |
 
 You can also raise any of these in the public part of a Board meeting. A question like "Has the $250,000 for 434 Centre Street been received?" is fair and easy to answer.

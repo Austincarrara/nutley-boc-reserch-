@@ -6,14 +6,14 @@ Usage: python3 research/build_research.py [path/to/boc.sqlite3]
 Opens the database read-only. The main quotations, votes and totals used in FINDINGS.md,
 ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTIFICATIONS.md,
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
-PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md and PARK_LAND_AND_EARLY_AWARDS.md are
-listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild ten hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
+PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md,
+PARK_LAND_AND_EARLY_AWARDS.md and OVERLAP_MAP.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild ten hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
 IRS filings), rescue_plan_projects.csv (from Treasury) and rescue_plan_reclassified.csv (checked below). It does recheck the Township
 page and words given in the second and third. It cannot recheck outside websites.
 """
-import csv, datetime as dt, os, re, sqlite3, sys
+import csv, datetime as dt, os, random, re, sqlite3, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'data', 'boc.sqlite3')
@@ -1324,6 +1324,125 @@ for j, a, d, c, o, oa, od, k in EARLY:
 for d, p, w in (('2016-06-21_resolution', 18, 'funds are available from Ordinance #3340'), ('2025-03-18_resolution', 12, 'subject to the availability and appropriation of sufficient funds'), ('2026-03-03_resolution', 22, 'Ordinance No. 3609'), ('2025-07-01_resolution', 3, '1,211,000.00'),
                 ('2025-06-17_resolution', 16, 'improvements for Monsignor Owens Field'), ('2023-02-21_resolution', 1, 'make application for such a loan'), ('2023-04-04_minutes', 29, 'The Mayor is hereby authorized to execute an agreement')): packet(d, p, w)
 packet('2023-09-05_resolution', 25, 'have been certified by the Chief Financial Officer')
+
+# ---------- fourteenth review: OVERLAP_MAP.md ----------
+# III and JJJ. road contracts awarded after sealed bids, 2016 to 2026
+ROADS = [('2016-04-19', 'RES 105-16', 'Safe Routes to School', 'A.J.M. Contractors', 319634.00, 7), ('2016-06-21', 'RES 176-16', '2016 Various Roadway Improvements', 'A.J.M. Contractors', 733829.95, 16),
+         ('2016-06-21', 'RES 177-16', 'Harrison Street, section 1', 'Cifelli & Son', 366728.60, 18), ('2016-12-06', 'RES 327-16', 'Hancox Avenue', 'Stanziale Construction', 155774.80, 33),
+         ('2017-06-20', 'RES 145-17', '2017 Various Roadway Improvements', 'D&L Paving', 430759.49, 23), ('2017-08-15', 'RES 176-17', 'Harrison Street, Franklin to Bloomfield Avenue', 'D&L Paving', 273173.99, 9),
+         ('2018-04-03', 'RES 97-18', 'Princeton Street, Hunt Place and Bayard Street', 'A.J.M. Contractors', 235674.30, 20), ('2018-06-19', 'RES 157-18', '2018 Various Roadway Improvements', 'D&L Paving', 247576.27, 13),
+         ('2018-08-07', 'RES 178-18', 'Harrison Street, section 4', 'A.J.M. Contractors', 373186.70, 6), ('2018-10-16', 'RES 233-18', 'Nairn Place', 'A.J.M. Contractors', 143811.00, 4),
+         ('2019-05-21', 'RES 143-19', 'Ernest Street', 'Cifelli & Son', 177464.50, 12), ('2019-08-06', 'RES 195-19', '2019 Roadway Improvements', 'A.J.M. Contractors', 349515.50, 6),
+         ('2019-12-17', 'RES 333-19', 'Grant Avenue, section 1', 'Cifelli & Son', 376281.00, 9), ('2020-07-09', 'RES 153-20', 'Witherspoon Street', 'A.J.M. Contractors', 131329.00, 22),
+         ('2020-08-18', 'RES 182-20', 'Grant Avenue, section 2', 'Granada Construction', 552507.00, 2), ('2021-07-06', 'RES 165-21', 'Washington Avenue, section 1', 'DLS Contracting', 406157.00, 10),
+         ('2021-08-03', 'RES 183-21', 'Entwistle Avenue', 'Cifelli & Son', 159570.00, 4), ('2022-08-16', 'RES 220-22', 'Chestnut Street', 'DLS Contracting', 614652.50, 4),
+         ('2022-08-16', 'RES 223-22', 'King Street', 'D&L Paving', 311643.01, 9), ('2023-05-16', 'RES 124-23', 'Ravine Avenue', 'Cifelli & Son', 355721.00, 11),
+         ('2023-06-20', 'RES 147-23', 'Walnut Street', 'Cifelli & Son', 202899.00, 15), ('2023-09-05', 'RES 202-23', 'Vreeland Avenue', 'D&L Paving', 505856.14, 25),
+         ('2023-11-21', 'RES 297-23', 'Sunset Drive', 'DLS Contracting', 168732.30, 14), ('2024-08-06', 'RES 206-24', 'Coeyman Avenue', 'D&L Paving', 512431.38, 14),
+         ('2025-03-18', 'RES 72-25', 'Prospect Street intersection', 'D&L Paving', 465184.16, 12), ('2025-10-07', 'RES 268-25', 'Franklin Avenue streetscape', 'AA Berms', 253086.30, 18),
+         ('2025-12-02', 'RES 344-25', 'Bloomfield Avenue', 'DLS Contracting', 518876.50, 18), ('2026-08-04', 'RES 207-26', 'San Antonio and Van Winkle Avenues', 'D&L Paving', 182289.11, 10)]
+PAVERS = {'A.J.M. Contractors': r'A\.? ?[JI]\.? ?M\.? Contr', 'D&L Paving': r'D ?& ?L Pav', 'DLS Contracting': r'D\.? ?L\.? ?S\.? (Paving|Contr)', 'Cifelli & Son': r'Cifelli (and|&) Son', 'Stanziale Construction': 'Stanziale', 'Granada Construction': 'Granada', 'AA Berms': 'AA Berms'}
+HOW_MANY = r'\b(two|three|four|five|six|seven|eight|nine|ten|\d+) (sealed |responsive )?(bids|bidders|contractors)\b|only (other )?(bid|company)|sole bidder|second[- ]low|next low'
+for d, m, j, w, a, p in ROADS:
+    t = ' '.join(flat(x) for x, in q('select text from pages where source_file like ? and page_number=?', d + '_resolution%', p))
+    check(f'{m} price', f'{a:,.2f}' in t, True)
+    check(f'{m} names only the winner', [k for k, v in PAVERS.items() if re.search(v, t, re.I)], [w])
+    check(f'{m} gives no number of bids', re.search(HOW_MANY, t, re.I), None)
+    if m != 'RES 178-18': check(f'{m} listed', q('select count(*)>0 from agenda_items where measure_id=? and meeting_date=?', m, d)[0][0], 1)
+packet('2018-08-07_minutes', 32, 'AJM Contractors, 300 Kuller Road, Clifton, New Jersey, was the low bidder')   # the agenda table misses this one
+for d, p, w in (('2016-04-05_resolution', 7, 'received three bids'), ('2017-05-02_resolution', 6, 'received two bids'), ('2017-10-17_resolution', 2, 'received two bids'), ('2020-10-06_resolution', 14, 'received two bids'), ('2021-05-18_resolution', 9, 'received two bids'), ('2021-02-16_resolution', 7, 'is the only bidder')): packet(d, p, w)   # awards that do say how many bid
+NOTICE = {'RES 220-22': ('Cifelli & Son', '2023-04-15_news_17026.html'), 'RES 206-24': ('Cifelli & Son', '2025-04-08_news_20964.html'), 'RES 344-25': ('Cifelli & Son', '2026-05-02_news_22624.html')}
+save('road_contracts.csv', ['award_date', 'measure', 'job', 'winner', 'award', 'resolution_page', 'subcontractor_named_in_township_notice', 'notice'], [r + NOTICE.get(r[1], ('', '')) for r in ROADS])
+won = {k: [r for r in ROADS if r[3] == k] for k in PAVERS}
+check('road jobs won', [(k, len(v), round(sum(r[4] for r in v), 2)) for k, v in won.items()], [('A.J.M. Contractors', 7, 2286980.45), ('D&L Paving', 8, 2928913.55), ('DLS Contracting', 4, 1708418.30), ('Cifelli & Son', 6, 1638664.10), ('Stanziale Construction', 1, 155774.80), ('Granada Construction', 1, 552507.00), ('AA Berms', 1, 253086.30)])
+check('road total', (len(ROADS), round(sum(r[4] for r in ROADS), 2)), (28, 9524344.50))
+check('AJM last win and jobs since', (max(r[0] for r in won['A.J.M. Contractors']), sum(r[0] > '2020-07-09' for r in ROADS)), ('2020-07-09', 14))
+for f, words in (('2023-04-15_news_17026.html', 'DLS Contracting, and its subcontractor Cifelli & Son Inc.'), ('2023-04-27_news_17108.html', 'DLS Contracting, and its subcontractor Cifelli & Son Inc.'), ('2025-04-08_news_20964.html', 'D&L Paving Contractors and its subcontractor Cifelli & Son Inc.'), ('2026-05-02_news_22624.html', 'DLS Contracting, and its subcontractor, Cifelli & Son Inc.'), ('2026-05-02_news_22624.html', 'Bloomfield Avenue (High Street - Raymond Avenue)')): quote(f, 1, words)
+check('every notice naming a subcontractor', [f for f, in q("select source_file from pages where source_file like '%news%' and text like '%subcontractor%' order by 1")], ['2023-04-15_news_17026.html', '2023-04-27_news_17108.html', '2025-04-08_news_20964.html', '2026-05-02_news_22624.html'])
+TALLY = 'undated_financial_Bid_tally_-_Bloomfield_Avenue_Improvement_Project_69fd30.pdf'
+BIDS = [('2014-05-28', '2013 Various Roadway Improvements (base bid)', *r) for r in (('Stanziale Construction (withdrew: calculation error)', 510416.65), ('D&L Paving', 532121.14), ('A.J.M. Contractors (won: lowest with the extra streets added)', 556090.00), ('DLS Contracting', 608544.00), ('Cifelli & Son', 657649.00), ('Reivax Contracting', 669867.00))]
+BIDS += [('2025-10-29', 'Bloomfield Avenue', *r) for r in (('DLS Contracting (won)', 518876.50), ('Cifelli & Son (later the subcontractor)', 522141.80), ('Stanziale Construction', 590227.30), ('DS Meyer Enterprises', 610603.30), ('Cedar Construction', 615943.37), ('D&L Paving', 638109.14), ('A.J.M. Contractors', 652069.80), ('Zuccaro', 710979.80))]
+for d, j, b, a in BIDS[:6]: check(f'2014 bid {b}', f'{a:,.2f}' in page('2014-06-17_minutes_Minutes_16998f.pdf', 86), True)
+for d, j, b, a in BIDS[6:]: check(f'2025 bid {b}', f'{a:,.2f}'[:8] in page(TALLY, 1) + page(TALLY, 2), True)
+save('road_bid_tables.csv', ['bids_opened', 'job', 'bidder', 'bid'], BIDS)
+check('gap between first and second', (round(522141.80 - 518876.50, 2), round(100 * (522141.80 / 518876.50 - 1), 2)), (3265.30, 0.63))
+quote('2014-06-17_minutes_Minutes_16998f.pdf', 15, 'when you put all the alternates in, A.J.M. becomes the lowest bidder')
+check('paving firms in the gift file', q("select count(*) from campaign_contributions where upper(contributor||' '||coalesce(employer,'')) like '%PAVING%' or upper(contributor||' '||coalesce(employer,'')) like '%CIFELLI%SON%' or upper(contributor||' '||coalesce(employer,'')) like '%DLS%' or upper(contributor||' '||coalesce(employer,'')) like '%AJM%'")[0][0], 0)
+check('order 25-00886', q("select meeting_date,amount from payments where po_number='25-00886'"), [('2025-07-01', 199093.5)])
+check('no minutes on file for March 18, 2025', q("select count(*) from pages where source_file like '2025-03-18_minutes%'")[0][0], 0)
+check('no Cifelli & Son vote in early 2025', q("select count(*) from agenda_items where meeting_date between '2025-01-01' and '2025-07-01' and description like '%Cifelli%'")[0][0], 0)
+for d, p, w in (('2018-06-19_resolution', 8, '10,000.00'), ('2025-10-21_resolution', 7, 'Contract #6, District #6'), ('2026-07-07_resolution', 5, '#6D')): packet(d, p, w)
+check('co-op votes for Cifelli', [m for m, in q("select distinct measure_id from agenda_items where description like '%Cifelli%Son%' and (description like '%Morris County%' or measure_id='RES 162-26') order by meeting_date")], ['RES 154-18', 'RES 267-22', 'RES 279-25', 'RES 162-26'])
+for d, p, w in (('2012-06-05_minutes', 97, 'Crossroads Pavement Maintenance, LLC, 81 Franklin Avenue'), ('2014-07-15_minutes', 166, 'Cifelli & Son General Contracting, Inc., 81 Franklin Avenue'), ('2017-06-20_resolution', 1, 'received two quotes'), ('2017-06-20_resolution', 1, 'Cross Roads Pavement Maintenance, LLC, 81 Franklin Avenue')): packet(d, p, w)
+check('State law on naming subcontractors', 'Subcontractors who furnish general construction work pursuant to category (5)' in flat(law('N.J.S.A. 40A:11-16')), True)
+
+# KKK. gifts received after a May election was already decided
+ELECTIONS = {'2012-05-08': 'TUCCI EVANS PETRACCO SCARPELLI', '2016-05-10': 'TUCCI EVANS PETRACCO SCARPELLI', '2020-05-12': 'TUCCI EVANS PETRACCO SCARPELLI KELLY', '2024-05-14': 'TUCCI EVANS PETRACCO SCARPELLI KELLY'}
+AFTER = []
+for e, who in ELECTIONS.items():
+    for m in who.split():
+        g = [r for r in q('select contribution_date,amount,occupation,election_year from campaign_contributions where member_key=? and contribution_date>? and contribution_date<=?', m, e, (dt.date.fromisoformat(e) + dt.timedelta(60)).isoformat())]
+        if g: AFTER.append((e, m, len(g), sum(r[1] for r in g), sum(r[1] for r in g if r[2] == 'ATTORNEY'), min(r[0] for r in g), max(r[0] for r in g), g[0][3]))
+save('gifts_after_elections.csv', ['election', 'member', 'entries', 'total', 'from_lawyers', 'first_gift', 'last_gift', 'filed_under_election_year'], AFTER)
+check('gifts after elections', [(r[0][:4], r[1], r[2], r[3], r[4]) for r in AFTER], [('2012', 'TUCCI', 3, 6300, 0), ('2012', 'EVANS', 1, 2500, 0), ('2016', 'TUCCI', 3, 4000, 4000), ('2016', 'SCARPELLI', 13, 3600, 1075), ('2020', 'EVANS', 1, 1000, 0), ('2024', 'TUCCI', 15, 12375, 6800), ('2024', 'PETRACCO', 1, 250, 0)])
+check('first gifts of the 2028 campaign', q("select min(contribution_date),max(contribution_date),count(*),sum(amount) from campaign_contributions where member_key='TUCCI' and election_year=2028"), [('2024-06-04', '2024-07-01', 15, 12375.0)])
+check('the seven lawyers', q("select row_number,amount from campaign_contributions where member_key='TUCCI' and election_year=2028 and occupation='ATTORNEY' order by 1"), [(962, 300.0), (966, 1000.0), (967, 500.0), (969, 2000.0), (970, 1000.0), (971, 1000.0), (972, 1000.0)])
+
+# LLL. campaign spending against the gifts the public can see
+SPEND = q('select member_key,election_year,total_contributions,total_expenses from campaign_finance where total_expenses>0 order by 1,2')
+save('campaign_spending_vs_gifts.csv', ['member', 'election_year', 'gifts_reported', 'spending_reported', 'spending_minus_gifts'], [(m, y, g, s, round(s - g, 2)) for m, y, g, s in SPEND])
+T = [(y, g, s) for m, y, g, s in SPEND if m == 'TUCCI']
+check('Tucci campaigns', ([y for y, *_ in T], round(sum(g for _, g, _ in T), 2), round(sum(s for *_, s in T), 2)), ([2012, 2016, 2020, 2024, 2028], 166134.09, 418733.44))
+check('share of spending covered by listed gifts', round(100 * 166134.09 / 418733.44), 40)
+for y, g, s in T: check(f'Tucci {y} gifts listed one by one equal the total', round(q("select sum(amount) from campaign_contributions where member_key='TUCCI' and election_year=?", y)[0][0], 2), g)
+
+# overlap map: firms counted by independent source, matched by the patterns below and read by eye
+FIRMS = [('Gaccione Pomaco', 'lawyers', 'GACCIONE POMACO'), ('Artistic Fence', 'fences', 'ARTISTIC FENCE'), ('Inglesino firms', 'lawyers', 'INGLESINO'), ("O'Toole Scrivo", 'lawyers', "O'?TOOLE SCRIVO"), ('Dassa-Haines', 'architects', 'DASSA'), ('Pennoni', 'engineers', 'PENNONI'), ('Piro Zinna', 'lawyers', 'PIRO,? ?ZINNA'),
+         ('Bruno & Ferraro', 'lawyers', 'BRUNO (&|AND) FERRARO'), ('McCarter & English', 'lawyers', 'MCCARTER'), ('Nutley Park ShopRite', 'grocer', 'SHOP ?-?RITE'), ('Kozyra & Hartz', 'lawyers', 'KOZYRA'), ('All Clear Plumbing', 'plumbing', 'ALL CLEAR'), ('Antonelli Kantor Rivera', 'lawyers', 'ANTONELLI KANTOR'), ('Iacullo Martino', 'lawyers', 'IACULLO'),
+         ('Neglia', 'engineers', 'NEGLIA'), ('Genova Burns', 'lawyers', 'GENOVA BURNS'), ('Delgen Press', 'printing', 'DELGEN'), ('Bowman', 'engineers', 'BOWMAN CONSULT'), ('Ricci Planning', 'planners', 'RICCI PLAN'), ('FAR Planning', 'planners', r'\bFAR PLANN'), ('Chasan Lamparello', 'lawyers', 'CHASAN'), ('Thomas Greco Publishing', 'publishing', 'GRECO PUBL'), ('C. Walter Searle Agency', 'insurance', 'WALTER SEARLE'), ('Millennium Strategies', 'grant writing', 'MILLENNIUM STRAT'), ('Advanced Mechanical', 'heating and cooling', 'ADVANCED MECH'), ('Dujets Tree', 'tree work', 'DUJETS')]
+REF = os.path.join(HERE, '..', 'reference')
+rd = lambda f: list(csv.DictReader(open(f, newline='')))
+SOURCES = {'township_payments': [v for v, in q('select distinct vendor from payments')], 'school_payments': [r['name'] for r in rd(os.path.join(REF, 'school_board_vendors.csv'))] + [r['vendor_as_printed'] for r in rd(os.path.join(REF, 'school_board_shared_payments.csv'))],
+           'campaign_gifts': [f'{a} | {b}' for a, b in q('select contributor,employer from campaign_contributions')], 'works_for_applicants': [r['firm'] for r in rd(os.path.join(REF, 'land_use_professionals.csv'))],
+           'works_for_a_land_use_board': [r['firm'] + ' | ' + r['person'] for r in rd(os.path.join(REF, 'land_use_consultants.csv'))], 'sewer_commission_lists': [r['firm'] for r in rd(os.path.join(HERE, 'data', 'sewer_commission_shared_firms.csv'))],
+           'on_an_officials_disclosure': [n for n, in q('select name from disclosure_items where name is not null')]}
+MAP = []
+for n, k, p in FIRMS:
+    hit = ['yes' if any(re.search(p, (x or '').upper().replace('.', '')) for x in v) else '' for v in SOURCES.values()]
+    MAP.append((n, k, hit.count('yes'), *hit))
+MAP.sort(key=lambda r: (-r[2], r[0]))
+save('overlap_map_firms.csv', ['firm', 'kind', 'sources', *SOURCES], MAP)
+check('firms in three or more sources', [(r[0], r[2]) for r in MAP if r[2] >= 3], [('Artistic Fence', 4), ('Gaccione Pomaco', 4), ('Inglesino firms', 4), ('All Clear Plumbing', 3), ('Bruno & Ferraro', 3), ('Dassa-Haines', 3), ('Kozyra & Hartz', 3), ('McCarter & English', 3), ('Nutley Park ShopRite', 3), ("O'Toole Scrivo", 3), ('Pennoni', 3), ('Piro Zinna', 3)])
+
+# do vendors give to the commissioner whose department pays them?
+DEPT = {'KELLY': 'public_affairs', 'EVANS': 'revenue_finance', 'PETRACCO': 'public_safety', 'SCARPELLI': 'public_works', 'TUCCI': 'parks_property'}
+SAME = [('Antonelli Kantor Rivera', 'ANTONELLI'), ('Bruno & Ferraro', 'BRUNOFERR'), ('Gabriele Roofing', 'GABRIELEROOF|FRANKGABRIELE'), ('Raiders booster clubs', 'RAIDERS'), ('ShopRite', 'SHOPRITE'), ('Turnout', 'TURNOUT'), ('C. Walter Searle Agency', 'SEARLE'), ('Iacullo Martino', 'IACULLO'), ('Kennedy Tile', 'KENNEDYTILE'), ("Ralph's Pizzeria", 'RALPHS'), ('Viola Brothers', 'VIOLA'), ('Dassa-Haines', 'DASSA')]
+LEFT_OUT = 'PASSAICVALLEY|VERIZON|NUTLEYHIGHSCHOOL|COLDWELL'   # public bodies, a utility, a school and a national chain
+G = {r[0]: r[1:] for r in q('select row_number,member_key,amount from campaign_contributions')}
+firm = {}
+for k, rows, pay in q("select name_key,contribution_rows,payee_names from campaign_vendor_matches where individual=0 or name_key='JIMDANDYS'"):
+    if re.search(LEFT_OUT, k): continue
+    f = firm.setdefault(next((n for n, p in SAME if re.search(p, k)), k), (set(), set()))
+    f[0].update(int(x) for x in rows.split(',')); f[1].update(x.strip() for x in pay.split(';'))
+NICE = {'ACCENT': 'Accent', 'ALLCLEARPLUMBING': 'All Clear Plumbing', 'ARTISTICFENCE': 'Artistic Fence', 'ATLANTICSCALE': 'Atlantic Scale', 'DANAAUTOMOTIVE': 'Dana Automotive', 'GACCIONEPOMACO': 'Gaccione Pomaco', 'GELTRUDE': 'Geltrude', 'JIMDANDYS': "Jim Dandy's", 'LSGCONTRACTORS': 'LSG Contractors', 'MCCARTERENGLISH': 'McCarter & English', 'MILLENNIUMSTRATEGIES': 'Millennium Strategies', 'MINITMANINDUSTRIES': 'Minitman Industries', 'NEGLIAENGINEERING': 'Neglia Engineering', 'OTOOLESCRIVO': "O'Toole Scrivo", 'PARKWAYAUTOBODY': 'Parkway Auto Body', 'RELIANCEGRAPHICS': 'Reliance Graphics', 'THOMASGRECOPUBLISHING': 'Thomas Greco Publishing'}
+spent = {v.strip(): a for v, *a in q('select vendor,' + ','.join(f'sum(coalesce({c},0))' for c in DEPT.values()) + ',sum(amount) from payments group by trim(vendor)')}
+ALIGN = []
+for n, (rows, pay) in sorted(firm.items()):
+    tot = [sum(spent[v][i] for v in pay if v in spent) for i in range(6)]
+    if tot[5] < 1000: continue
+    head = list(DEPT)[max(range(5), key=lambda i: tot[i])]
+    for m in DEPT:
+        amt = sum(G[r][1] for r in rows if G[r][0] == m)
+        if amt: ALIGN.append((NICE.get(n, n), round(tot[5], 2), head, m, amt, 'yes' if m == head else ''))
+save('vendor_gifts_by_department.csv', ['firm', 'township_paid', 'commissioner_whose_department_paid_most', 'gift_went_to', 'gifts', 'same_commissioner'], ALIGN)
+total, same = sum(r[4] for r in ALIGN), sum(r[4] for r in ALIGN if r[5])
+check('vendor gifts tested', (len({r[0] for r in ALIGN}), total, same), (29, 53090.0, 17350.0))
+rnd = random.Random(1); who = [r[3] for r in ALIGN]; beat = 0
+for _ in range(5000):
+    rnd.shuffle(who); beat += sum(r[4] for r, w in zip(ALIGN, who) if w == r[2]) >= same
+check('chance does as well at least 1 time in 10', 0.10 < beat / 5000 < 0.30, True)
+check("Tucci's share", (sum(r[4] for r in ALIGN if r[3] == 'TUCCI'), round(100 * 26425 / 53090), round(100 * 166134.09 / 563599.70)), (26425.0, 50, 29))
+check('disclosure forms by year', q('select year_of_service,count(*) from disclosure_statements group by 1'), [(2020, 54), (2021, 1), (2022, 1), (2023, 1), (2024, 1), (2025, 1), (2026, 70)])
 
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))

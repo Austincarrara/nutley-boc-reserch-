@@ -143,11 +143,11 @@ Viridian Environmental, which tests Township land, has been paid $283,323.12 sin
 
 ## Checked, and it looks normal
 
-- **Bloomfield Avenue paving** went to the lowest of eight bidders (RES 344-25).
+- **Bloomfield Avenue paving** went to the lowest of eight bidders (RES 344-25). **Later finding:** the second-lowest bidder then became the winner's subcontractor. See [III](OVERLAP_MAP.md#iii-the-losing-bidder-that-became-the-subcontractor).
 - **Storm insurance totals add up.** The $235,891.83 list of police vehicles and equipment is correct to the cent.
 - **Orders don't bunch just under the bid limits** in a way that suggests splitting.
 - **Recreation supply bids** repeat to the cent for years, such as $25,992.00 for BSN in 2016, 2017 and 2018. They look like spending limits copied forward.
-- **Two paving firms share a printed address,** 81 Franklin Avenue. I never found them bidding against each other. `[LEAD-UNVERIFIED]`
+- **Two paving firms share a printed address,** 81 Franklin Avenue. I never found them bidding against each other. `[LEAD-UNVERIFIED]` More in [JJJ](OVERLAP_MAP.md#jjj-who-wins-the-road-work).
 
 ## Records to request
 

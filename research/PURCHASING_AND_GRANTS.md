@@ -83,7 +83,7 @@ Researched December 24, 2026. This is the seventh review, after [FINDINGS.md](FI
 
 - **The likely innocent reason.** Each fall from 2017 to 2024 the Board let staff buy from "any approved New Jersey State Contract Vendor" without naming one. In 2015 it had listed every vendor and contract number (RES 343-15). So the public lost the list, not necessarily the rule (`data/state_contract_resolutions.csv`).
 - **Ocean Computer Group.** It has been paid $1,928,060.18 since 2016. Eleven orders, $1,009,838.85, are on this list. The first resolution I found naming it is from July 2026. Dell lists Ocean as a seller under a State contract, which may explain all of it. I found no gifts from the firm.
-- **Cifelli & Son, order 25-00886.** Public Works paid $199,093.50 on July 1, 2025. The Board names Cifelli's other jobs, but I found no vote for this one. It may be county co-op curb work.
+- **Cifelli & Son, order 25-00886.** Public Works paid $199,093.50 on July 1, 2025. The Board names Cifelli's other jobs, but I found no vote for this one. It may be county co-op curb work. The firm was also a subcontractor on Township road jobs around then: see [III](OVERLAP_MAP.md#iii-the-losing-bidder-that-became-the-subcontractor).
 - **Nutley's own limit.** The Board voted for a $30,000 bid limit in November 2017 (RES 237-17) and $53,000 in October 2025 (RES 262-25). I found no vote in between, though the State maximum rose to $44,000. If $30,000 still applied, 65 more orders worth $2,319,712.97 were over it with no vendor named. A vote may sit in a file I don't have, and State-contract purchases don't need bids at any size.
 
 ## AA. Garbage and recycling
