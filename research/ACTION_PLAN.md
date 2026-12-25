@@ -1,6 +1,6 @@
 # Action plan: what to do next
 
-Written December 25, 2026. This turns the nineteen reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
+Written December 25, 2026. This turns the twenty reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
 
 ## Before December 31, 2026
 
@@ -21,8 +21,9 @@ Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 pape
 1. **Send Letters 1 and 9 first.** Letter 1 asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it. Letter 9 is about the December 31 deadline above.
 2. **Send Letters 2 to 5, then Letters 8, 10, 11 and 12, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
 3. **Ask the State what only the State can answer** (Letters 6 and 7).
-4. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
-5. **When a reply comes, add it to this project** and update the matching report, whichever way it points.
+4. **Look up the party committees by hand** on the State election commission's site, which blocks automated reading. Check gifts to the Nutley and Essex County committees of both parties from 2018 on, and compare the givers with Township vendors. Nobody has done this yet ([NNNN](PARTY_COMMITTEES_AND_SOURCES.md)).
+5. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
+6. **When a reply comes, add it to this project** and update the matching report, whichever way it points.
 
 ## The strongest findings, in order
 
@@ -197,17 +198,18 @@ This is a question, not a records request. It goes to the office that oversees t
 > [Your e-mail or postal address]  
 > [Date]
 
-## Letter 8: road bids and subcontractors
+## Letter 8: road bids, subcontractors and uniforms
 
 > To: Municipal Clerk and Custodian of Records, Township of Nutley  
 > Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
 >
-> Please send me electronic copies of these records about road contracts.
+> Please send me electronic copies of these records about road and uniform contracts.
 >
 > 1. For Resolutions 220-22 (Chestnut Street), 206-24 (Coeyman Avenue) and 344-25 (Bloomfield Avenue): the bid tally, each bidder's statement of ownership, any list or approval of subcontractors, and the certified payrolls. Workers' names, home addresses and Social Security numbers may be redacted.
 > 2. The bid tally for each other road contract awarded after sealed bids from January 1, 2016 to today.
 > 3. The purchase order, contract and invoices for order 25-00886, paid to Cifelli & Son on July 1, 2025.
 > 4. Both quotes received for Resolution 134-17 (June 20, 2017).
+> 5. The bid tally for police, dispatcher and crossing guard uniforms opened April 10, 2024, and every draft of Resolution 11-26 (January 20, 2026) with the date of each change.
 >
 > If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
 >

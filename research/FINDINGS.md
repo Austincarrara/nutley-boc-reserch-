@@ -227,6 +227,16 @@ This review tested the Township's statements against State building permits, the
 | LLLL | Four federal orders to the water department since 2022 don't appear in any posted Board record | no fines | Strong on the orders |
 | MMMM | The permit that matches the "emergency" roof is dated almost five months after the roofer was paid | $395,000 | Medium; matched by address and exact amount |
 
+### Added in the twentieth review
+
+This review checked every source the older repo cites and followed the new ones. Details, facts against and sources are in [PARTY_COMMITTEES_AND_SOURCES.md](PARTY_COMMITTEES_AND_SOURCES.md).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| NNNN | Three commissioners have been elected to local party committees. Contractors' gifts to those committees stopped counting under State law in 2023, and our data never covered them | up to $14,400 a year per giver allowed | Strong on the seats and the law; no gift has been found or looked for |
+| OOOO | Seven of 12 current Planning Board names have been on party committee ballots | | Medium; background only |
+| PPPP | The signed 2026 uniform contract gives a different reason than the one read aloud and voted on | $168,500 limit | Strong on the wording; small in effect |
+
 ## 1. Gifts during a no-bid contract
 
 - **Contract.** RES 323-23 (December 19, 2023) hired Iacullo, Martino & Reinitz for tax appeals as "a non-fair and open contract", up to $42,000, "from January 1, 2024 through December 31, 2024". It says "the contract will prohibit them from making any reportable contributions through the term of the contract" (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.9). All five members voted yes, Tucci included.

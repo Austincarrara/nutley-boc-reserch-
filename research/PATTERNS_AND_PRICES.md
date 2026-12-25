@@ -126,7 +126,7 @@ Both were brought by Tucci. Of 82 awards with readable bid dates, the usual wait
 
 ## RR. Contracts that outgrew or skipped their award
 
-- **Police uniforms.** Turnout Uniforms' award was $60,500.00 in June 2024 (RES 150-24). In December 2024 it was "extended" at $159,500.00: $147,000 for police and $12,500 for crossing guards (RES 359-24). For 2026 the figure was $168,500.00 (RES 11-26). Actual payments were far lower: $75,691.64 in 2025 and $73,287.52 in 2026. So this looks like a loose limit, not extra spending.
+- **Police uniforms.** Turnout Uniforms' award was $60,500.00 in June 2024 (RES 150-24). In December 2024 it was "extended" at $159,500.00: $147,000 for police and $12,500 for crossing guards (RES 359-24). For 2026 the figure was $168,500.00 (RES 11-26). Actual payments were far lower: $75,691.64 in 2025 and $73,287.52 in 2026. So this looks like a loose limit, not extra spending. The signed 2026 version also gives a different reason for the award than the one read aloud ([PPPP](PARTY_COMMITTEES_AND_SOURCES.md)).
 - **Electrical work.** Seven firms bid on November 25, 2025 (RES 287-25 called for the bids). I found no vote accepting or rejecting them. DNT Electric, among the lowest on hourly rate, was then paid $16,125.00 on eight orders in 2026. The work was rebid in November 2026 and DNT won a $70,000 contract (RES 352-26). Those eight orders total less than the $17,500 level that triggers State gift rules.
 
 ## SS. Contracts that start small

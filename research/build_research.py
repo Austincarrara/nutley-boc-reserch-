@@ -8,10 +8,11 @@ ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTI
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
 PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md,
 PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md, NOTICES_RATES_AND_PRICES.md, EARLIER_RESEARCH_REVIEW.md,
-DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md and WATER_AND_BUILDING_PERMITS.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild sixteen hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
+DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md and PARTY_COMMITTEES_AND_SOURCES.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild eighteen hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
 IRS filings), rescue_plan_projects.csv (from Treasury), state_contaminated_sites.csv (from the State's map layer), rescue_plan_reclassified.csv (checked below), earlier_claims_checked.csv, public_building_permits.csv (from the State's permit data), water_violations.csv and epa_water_orders.csv (from EPA)
+party_committee_overlap.csv (from election results), older_repo_sources_checked.csv
 and water_report_lead_limit.csv (read from the Township's yearly water reports). It does recheck the Township
 page and words given in the second and third. It cannot recheck outside websites.
 """
@@ -1910,6 +1911,30 @@ check('roof payment', q("select meeting_date,amount from payments where po_numbe
 check('roof permit gaps', (days('2026-03-03', '2026-09-29'), days('2026-05-05', '2026-09-29')), (210, 147))
 check('2021 federal spending (page scanned sideways, text stored backwards)', '196,744.60'[::-1] in page(AUD[2021], 149), True)
 check('training company', paid("upper(vendor) like '%STREET COP%'"), 5526.0)
+
+# ---------- twentieth review: PARTY_COMMITTEES_AND_SOURCES.md ----------
+O3403 = '2018-12-04_ordinance_Ord_3403_Adopt_becc10.pdf'
+quote(O3403, 3, 'to any Township of Nutley or County of Essex political committee or political party committee')
+quote(O3403, 4, '$300 per calendar year to a political committee or political party committee of the; Township of Nutley (ii) $500 maximum')
+quote('2024-01-16_minutes_BOC_Minutes_-_1-16-24_68f889.pdf', 11, "it's eliminating redundancy")
+quote('2023-12-19_ordinance_BOC_Ord_3539_Intro_5d81f3.pdf', 1, 'the Local Finance Board has directed municipalities to repeal')
+check('ORD 3539 votes', sorted(q("select action,vote,count(*) from votes where measure_id='ORD 3539' group by 1,2")), [('adoption', 'ABSENT', 1), ('adoption', 'AYE', 4), ('introduction', 'AYE', 5)])
+check('19:5-2 members', 'shall consist of the elected members of the county committee resident in the respective municipalities' in law('N.J.S.A. 19:5-2'), True)
+check('no-bid test names only candidate committees now', [w in law('N.J.S.A. 19:44A-20.5').split('4. Notwithstanding', 1)[1] for w in ('candidate committee of any person', 'committee of a political party')], [True, False])
+U26, M26 = '2026-01-20_resolution_BOC_Resolutions_-_1-20-26_db6ec7.pdf', '2026-01-20_minutes_BOC_Minutes_-_1-20-26_f16d49.pdf'
+quote(U26, 6, 'was the most advantageous for the Township'); quote(M26, 24, 'is the better bidder based on the prices')
+quote(M26, 25, "it would be subject to the adoption of the '26 budget"); quote(U26, 7, 'Not to exceed $168,500')
+check('better bidder not in the signed packet', q("select page_number from pages where source_file=? and lower(text) like '%better bidder%'", U26), [])
+check('most advantageous never said aloud', q("select page_number from pages where source_file=? and lower(text) like '%most advantageous%'", M26), [])
+quote('2024-06-06_resolution_06.06.24_RESOLUTIONS_cae380.pdf', 7, 'Turnout Uniforms is the better bidder based on their prices')
+quote('2024-12-03_resolution_BOC_Resolutions_-_12-3-24_190284.pdf', 14, 'Turnout Uniforms is the better bidder based on their prices')
+check('no payments to Norris McLaughlin', paid("upper(vendor) like '%NORRIS%LAUGHLIN%'"), 0)
+with open(os.path.join(HERE, 'data', 'party_committee_overlap.csv'), newline='') as f: PC = list(csv.DictReader(f))
+with open(os.path.join(HERE, '..', 'reference', 'board_rosters.csv'), newline='') as f:
+    _pb = [r['person_name'].split()[-1].strip() for r in csv.DictReader(f) if r['body'] == 'Planning Board' and (r['term_end'] or '') >= '2026-12-24' and 'Attorney' not in r['role'] and 'Recording' not in r['role']]
+check('Planning Board names and party ballots', (len(_pb), len([r for r in PC if 'Planning Board' in r['public_role'] and 'until December 2025' not in r['public_role']])), (12, 7))
+with open(os.path.join(HERE, 'data', 'older_repo_sources_checked.csv'), newline='') as f: OS = [r['result'] for r in csv.DictReader(f)]
+check('older repo sources', [OS.count(k) for k in ('Already on file', 'Already used', 'New and checked', 'Not opened', 'Gone')], [30, 2, 12, 4, 1])
 
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))

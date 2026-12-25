@@ -153,6 +153,10 @@ Letter 10 in [ACTION_PLAN.md](ACTION_PLAN.md) covers the first four.
 5. The formation papers of 777 Nutley, LLC (from the State's business records office).
 6. The dates Evans joined the two hospital boards, and any ethics advice about them.
 
+## Added in the twentieth review
+
+I then checked every source the older repo cites. Thirty of 49 were already in our database. Twelve were new and are now verified. They led to findings on party committees and a reworded contract. See [PARTY_COMMITTEES_AND_SOURCES.md](PARTY_COMMITTEES_AND_SOURCES.md).
+
 ## Limits
 
 - The older repo is itself a check of a 550-record spreadsheet and a Word document. Neither file is in it, so I couldn't check them.

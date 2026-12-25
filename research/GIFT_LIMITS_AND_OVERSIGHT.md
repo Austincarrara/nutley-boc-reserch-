@@ -46,6 +46,8 @@ Tucci introduced all four resolutions and voted yes on each. All members present
 
 **How this was tested.** I compared the names and employers on all 109 gifts ($64,025) in the period with agenda items and payments. This is the only case I found with gifts over $300 followed by a covered award within a year. A partner or spouse with a different name could be missed, and one $2,000 entry for Evans names the donor only as "VARIOUS" (ELEC row 194).
 
+**Not tested.** ORD 3403 also counted gifts to the Nutley and Essex County party committees (pp.3–4). The election file on hand doesn't include those committees, so this test missed them. See [NNNN](PARTY_COMMITTEES_AND_SOURCES.md).
+
 **Checked and not a problem under the one-year rule**
 
 | Donor | Gifts in the period | First contract found after them | Gap |
