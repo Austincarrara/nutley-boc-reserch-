@@ -16,6 +16,7 @@ Researched December 24, 2026. This is the eighth review, after [FINDINGS.md](FIN
 | EE | Eight vote sheets record nine "Yes" votes for members who were out of the room or absent | On the record |
 | FF | Members weren't absent more often on nights with a matter they abstain on | Fair test, small numbers |
 | GG | Three times a member seconded a motion, then abstained on it | On the record |
+| LLLLL | Mayor Kelly signed the sworn statement about the 2025 audit, then abstained on both audit votes | On the record; no reason was given |
 
 ## How the sheet works
 
@@ -112,6 +113,17 @@ No reason for these absences is in the records I have. No minutes are on file fo
 
 The ethics law says an officer may not "act in his official capacity" in a matter where they have a conflicting interest (N.J.S.A. 40A:9-22.5). Whether a second counts as acting is a question for the Local Finance Board.
 
+## LLLLL. The mayor and the 2025 audit
+
+Added December 25, 2026.
+
+- **What the law asks.** Members must swear that they "personally reviewed" the audit's comments and recommendations (`2026-07-07_resolution_BOC_Resolutions_-_7-7-26_c38cec.pdf` p.17).
+- **What Kelly did.** On July 7, 2026 Kelly's signature is on that statement, and on a second copy with the auditor's action plan (pp.17 and 23). The same night Kelly said "Abstain" on certifying the audit (RES 168-26) and on the action plan (RES 169-26) (`2026-07-07_minutes_BOC_Minutes_-_7-7-26_e10b64.pdf` pp.23–24). The signed sheets agree.
+- **Why it stands out.** Kelly had voted yes on all eight earlier audit items I found with a recorded vote, from July 2020 to August 2025.
+- **What the audit said.** It told the Township to collect old grants and to "ensure proper record retention and adherence to public contracts law" (p.21). Before the second vote Evans said of the items, "None of them significant."
+- **Facts against.** The minutes give no reason, so I can't say it was a protest. Both items passed 4 to 0. An abstention isn't a "no".
+- **What would settle it.** Kelly's own answer.
+
 ## Does the label matter?
 
 It can. On June 20, 2017 the Township Attorney told the Board that "if all four abstained, I believe it would be a 'yes' vote", and that a member opposed to something "should vote 'no', and not abstain" (pp.44–45). On that advice an abstention can help a measure pass, while an absent member adds nothing. I haven't checked that advice against court rulings.
@@ -129,6 +141,14 @@ On September 16, 2025, Evans said that on every 777 Bloomfield payment on the bi
 3. Minutes or recordings for December 3 and 17, 2024.
 4. Any written excuse for Tucci on November 1, 2022 and December 17, 2024, and for Kelly on November 17 and December 31, 2025.
 5. Any written rule on when the Clerk marks "Not Voting" or "Absent/Excused".
+
+## A second check, December 25, 2026
+
+I reread every page of spoken minutes by computer, looking for abstentions the votes table might have missed.
+
+- **From speech to sheets.** Fourteen abstentions that weren't in the table on the page where they were spoken were on the signed sheet, as they should be. RES 349-25 was the only one whose sheet disagreed, and it is covered above.
+- **Two small misses in the table.** On October 6, 2015 Rogers changed a vote to "Abstain" on extending Jim Dandy's liquor license area for a festival, on the attorney's advice (p.77). On September 6, 2016 Rogers abstained on the minutes of a meeting Rogers had missed (pp.19–20). Neither changes a result here.
+- **From sheets to speech.** Of 64 abstentions on signed sheets, 52 have a matching spoken one. For eight, no minutes are on file. One is Petracco's on Petracco's own appointment in 2016, where the transcript says "No audible response" (May 17, 2016, p.29). The other three are Kelly's on May 19, 2020, Kelly's first night: the sheets for RES 113-20, 115-20 and 116-20 have "Abstain" typed in, and the minutes on file cover only the opening part of the night.
 
 ## Limits
 

@@ -1,0 +1,113 @@
+file,rows,what_it_holds,used_in,how_made
+absence_test.csv,5,"How often each member was absent on nights with a matter they had abstained on, against other nights",ABSENCES_AND_ABSTENTIONS.md,rebuilt by the script
+abstention_comparison.csv,12,Tucci's and others' votes side by side where one item got an abstention and a similar one a yes,FINDINGS.md,rebuilt by the script
+agenda_mismatches.csv,8,Items whose agenda showed a different amount or wording from what was approved,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
+ambulance_billing.csv,6,Ambulance income and what the billing firm was paid each year,HEALTH_COSTS_AND_AMBULANCE_BILLING.md,rebuilt by the script
+approved_after_start.csv,21,Contracts approved after their term had begun,FINDINGS.md,rebuilt by the script
+awards_before_ordinance.csv,7,Jobs awarded before the ordinance that paid for them was voted,PARK_LAND_AND_EARLY_AWARDS.md,rebuilt by the script
+belleville_employer_gifts.csv,19,Campaign gifts from people who listed Belleville as their employer,CONNECTIONS.md,rebuilt by the script
+bid_limits.csv,5,Votes and laws that set the price above which bids are required,PURCHASING_AND_GRANTS.md,rebuilt by the script
+budget_form_errors.csv,8,Figures on the residents' budget forms that don't match the audits or budgets,DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md,rebuilt by the script
+campaign_spending_vs_gifts.csv,11,Reported campaign spending against the named gifts on file,OVERLAP_MAP.md,rebuilt by the script
+capital_fund_transfers.csv,8,"Votes moving leftover budget money into the capital fund, with days past March 31",CLAIMS_VS_RECORDS.md,rebuilt by the script
+cell_tower_rent.csv,19,Yearly rent from the Owens Park cell tower,PARK_LAND_AND_EARLY_AWARDS.md,rebuilt by the script
+cell_tower_timeline.csv,12,Votes and statements about leasing space on the tower,PARK_LAND_AND_EARLY_AWARDS.md,rebuilt by the script
+certifications_vs_gifts.csv,19,Gifts from firms later described as having made no reportable gifts,DONORS_AND_CERTIFICATIONS.md,rebuilt by the script
+change_order_forms.csv,36,What the yearly State form says about contracts that grew more than 20%,PATTERNS_AND_PRICES.md,rebuilt by the script
+change_orders.csv,227,"Every contract increase found, with the starting and new price",SPILL_DATA_CENTER_AND_BIDS.md,rebuilt by the script
+claims_checked.csv,11,Officials' public statements and what the records show,CLAIMS_VS_RECORDS.md; EARLIER_RESEARCH_REVIEW.md,rebuilt by the script
+closed_sessions.csv,180,Nights with a closed session and when its minutes were later approved,DISTRESS_AID_AND_CLOSED_SESSIONS.md,rebuilt by the script
+confirming_orders.csv,4,Purchases the Board approved after they were made,FINDINGS.md,rebuilt by the script
+connections.csv,15,"Links between people and firms, what each rests on and the facts against",CONNECTIONS.md,made by hand
+contracts_over_cap.csv,2,Contracts paid past every limit found voted for them,DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md,rebuilt by the script
+data_center_statements.csv,6,What was said about the data center plan and what the plan says,SPILL_DATA_CENTER_AND_BIDS.md,rebuilt by the script
+december_2026_rates.csv,4,Water and sewer charges now and as proposed,HOUSING_SEWER_AND_TRUST_FUNDS.md,rebuilt by the script
+diamond_spring_votes.csv,19,Tucci's votes on the Diamond Spring project,EARLIER_RESEARCH_REVIEW.md,rebuilt by the script
+distress_aid_answers.csv,6,Answers on the six State distress-aid applications against the records,DISTRESS_AID_AND_CLOSED_SESSIONS.md,rebuilt by the script
+donna_court_reconciliation.csv,8,Costs and grants for the Donna Court flood buyout,STORM_MONEY_AND_OLD_PROJECTS.md,rebuilt by the script
+earlier_claims_checked.csv,30,The older repo's 30 conflict claims and whether each held up,EARLIER_RESEARCH_REVIEW.md,made by hand
+elected_officials_health_coverage.csv,4,Number of commissioners with Township coverage and what the forms say it cost,HEALTH_COSTS_AND_AMBULANCE_BILLING.md,rebuilt by the script
+electrical_bids_2025.csv,7,Hourly rates in the posted 2025 electrical bids,SPILL_DATA_CENTER_AND_BIDS.md,rebuilt by the script
+emergency_contracts.csv,12,"Contracts the Board approved as emergencies, with limits and payments",DONORS_AND_CERTIFICATIONS.md,rebuilt by the script
+epa_water_orders.csv,4,Federal orders to the water department,WATER_AND_BUILDING_PERMITS.md,made by hand
+fema_ida_projects.csv,11,FEMA's Storm Ida projects for Nutley,GIFT_LIMITS_AND_OVERSIGHT.md,made by hand
+findings_index.csv,126,"Every labelled finding, graded on one scale",FINDINGS.md,made by hand
+flood_grant_trail.csv,13,"A flood grant shown as owed, year by year",PURCHASING_AND_GRANTS.md,rebuilt by the script
+garbage_contracts.csv,7,Garbage and recycling contracts and prices,PURCHASING_AND_GRANTS.md,rebuilt by the script
+generator_spill_timeline.csv,12,"The generator project, the fuel spill and the rescue money",SPILL_DATA_CENTER_AND_BIDS.md,rebuilt by the script
+gift_limit_test.csv,21,Gifts over Nutley's own $300 limit followed by an award within a year,GIFT_LIMITS_AND_OVERSIGHT.md,rebuilt by the script
+gift_ordinance_citations.csv,110,"Resolutions that cite the gift ordinance, before, during and after it was in force",GIFT_LIMITS_AND_OVERSIGHT.md,rebuilt by the script
+gifts_after_elections.csv,7,Gifts received soon after each election,OVERLAP_MAP.md,rebuilt by the script
+gifts_from_township_employees.csv,85,Gifts from people who listed the Township as their employer,FINDINGS.md,rebuilt by the script
+green_acres_grants_owed.csv,10,State park grants shown as owed each year,PARK_LAND_AND_EARLY_AWARDS.md,rebuilt by the script
+groundwater_change_orders.csv,7,Increases in the groundwater testing contract,SPILL_DATA_CENTER_AND_BIDS.md,rebuilt by the script
+group_payments.csv,165,Township payments to clubs and nonprofits,ORGANIZATIONS.md,rebuilt by the script
+hazmat_fund.csv,10,Money in and out of the hazardous materials fund,HOUSING_SEWER_AND_TRUST_FUNDS.md,rebuilt by the script
+health_insurance_budget.csv,10,"Health insurance budgeted, spent and left over each year",HEALTH_COSTS_AND_AMBULANCE_BILLING.md,rebuilt by the script
+heating_contract.csv,4,Heating contract limits and payments,NOTICES_RATES_AND_PRICES.md,rebuilt by the script
+hotel_payments.csv,61,Hotel bills on the bill lists,DISTRESS_AID_AND_CLOSED_SESSIONS.md,rebuilt by the script
+housing_tax_credit_lists.csv,4,State tax credit lists searched for the Kingsland Street project,STATE_CHECKLIST_LEAD_AND_HOUSING.md,rebuilt by the script
+housing_trust_fund.csv,6,Money in and out of the affordable housing fund,HOUSING_SEWER_AND_TRUST_FUNDS.md,rebuilt by the script
+housing_unit_payments.csv,2,Payments owed in place of affordable apartments,HOUSING_SEWER_AND_TRUST_FUNDS.md,rebuilt by the script
+income_budgeted_vs_collected.csv,20,Four kinds of income budgeted against what came in,STORM_MONEY_AND_OLD_PROJECTS.md,rebuilt by the script
+insurance_agency_votes.csv,30,"Every vote on the insurance agency, by member",GIFT_LIMITS_AND_OVERSIGHT.md,rebuilt by the script
+interpretation_tests.csv,13,The tests of my own reading and their results,HOW_RELIABLE_IS_THIS.md,rebuilt by the script
+large_orders_vendor_not_named.csv,56,Orders over the State bid limit whose vendor no vote or notice names,FINDINGS.md; PURCHASING_AND_GRANTS.md,rebuilt by the script
+lead_inspection_answers.csv,4,The Township's yearly answers to the State on lead-paint inspections,STATE_CHECKLIST_LEAD_AND_HOUSING.md,rebuilt by the script
+leaf_recycling_by_department.csv,6,Leaf and brush orders by department against the voted limit,PATTERNS_AND_PRICES.md,rebuilt by the script
+leftover_money_to_savings.csv,8,Leftover budget money moved into savings accounts,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
+near_twin_vehicles.csv,8,Vehicles of the same kind in both a sale and a claim with different ID numbers,PATTERNS_AND_PRICES.md,rebuilt by the script
+net_debt_by_source.csv,6,Net debt in the sworn State filings and in the audits,DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md,rebuilt by the script
+old_project_balances.csv,12,Project balances that haven't moved in years,STORM_MONEY_AND_OLD_PROJECTS.md,rebuilt by the script
+older_repo_sources_checked.csv,49,The older repo's 49 sources and what each shows,PARTY_COMMITTEES_AND_SOURCES.md,made by hand
+opioid_money.csv,4,Opioid settlement money in the State reports and the audits,STATE_CHECKLIST_LEAD_AND_HOUSING.md,rebuilt by the script
+ordinance_notices.csv,28,Each 2026 ordinance and whether its notices and votes are posted,NOTICES_RATES_AND_PRICES.md,rebuilt by the script
+organizations.csv,274,Local nonprofits in IRS records,ORGANIZATIONS.md,made by hand
+overlap_map_firms.csv,26,Firms that appear in three or more kinds of record,OVERLAP_MAP.md,rebuilt by the script
+oversight_rulings.csv,16,State and court rulings that name Nutley,GIFT_LIMITS_AND_OVERSIGHT.md,made by hand
+overtime_by_year.csv,9,Overtime and regular pay by year,FINDINGS.md,rebuilt by the script
+owens_turf_timeline.csv,7,Steps in the Owens turf job,PARK_LAND_AND_EARLY_AWARDS.md,rebuilt by the script
+partial_absences.csv,42,Nights a member voted on some items and missed others,ABSENCES_AND_ABSTENTIONS.md,rebuilt by the script
+party_committee_overlap.csv,15,People in public roles who were elected to local party committees,PARTY_COMMITTEES_AND_SOURCES.md,made by hand
+pay_ceilings.csv,16,Highest pay allowed by ordinance for certain jobs,NOTICES_RATES_AND_PRICES.md,rebuilt by the script
+permit_fees_and_costs.csv,10,Building permit fees and the office's direct costs,STORM_MONEY_AND_OLD_PROJECTS.md,rebuilt by the script
+police_forfeiture_fund.csv,5,Money in and out of the police forfeiture fund,HOUSING_SEWER_AND_TRUST_FUNDS.md,rebuilt by the script
+public_building_permits.csv,26,State permit records for public buildings,WATER_AND_BUILDING_PERMITS.md,made by hand
+public_relations_contracts.csv,7,Public relations contracts and votes,FINDINGS.md,rebuilt by the script
+public_safety_shifts.csv,12,Late-year moves of Public Safety salary money,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
+purchase_777_timeline.csv,13,Payments for 777 Bloomfield Avenue,EARLIER_RESEARCH_REVIEW.md,rebuilt by the script
+rescue_building_timeline.csv,12,"The rescue squad building contract, dispute and settlement",TAX_DEALS_AND_RESERVES.md,rebuilt by the script
+rescue_plan_projects.csv,8,The Township's rescue-money projects as reported to the Treasury,PURCHASING_AND_GRANTS.md,made by hand
+rescue_plan_reclassified.csv,7,Past payments moved onto rescue money,PURCHASING_AND_GRANTS.md,made by hand
+rescue_squad_timeline.csv,18,What was said and filed about the rescue squad,ORGANIZATIONS.md,made by hand
+reserve_balances.csv,6,Five savings accounts at each year end,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
+risk_manager_awards.csv,13,Insurance risk manager awards,CONNECTIONS.md,rebuilt by the script
+road_bid_tables.csv,14,"Road jobs with posted bids, every bidder and price",OVERLAP_MAP.md,rebuilt by the script
+road_contracts.csv,28,Road jobs awarded since 2016,OVERLAP_MAP.md,rebuilt by the script
+roche_tax_deals.csv,17,What each Roche-site tax deal paid against the full tax,CLAIMS_VS_RECORDS.md,rebuilt by the script
+sewer_commission_payments.csv,54,Payments to the regional sewer commission,CONNECTIONS.md,rebuilt by the script
+sewer_commission_shared_firms.csv,5,Law firms that work for both the commission and the Township,CONNECTIONS.md,made by hand
+sewer_shift.csv,4,"Tax levy and sewer charges, 2022 to 2025",HOUSING_SEWER_AND_TRUST_FUNDS.md,rebuilt by the script
+shared_officers.csv,23,People who run a nonprofit and also hold a Township role,ORGANIZATIONS.md,made by hand
+shoprite_gifts.csv,17,Gifts from ShopRite and people tied to it,DONORS_AND_CERTIFICATIONS.md,rebuilt by the script
+sick_pay_cap_ordinances.csv,4,Limits on sick-leave payouts and how members voted,DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md,rebuilt by the script
+small_orders_large_totals.csv,5,Vendors whose small orders add up past the bid limit,HEALTH_COSTS_AND_AMBULANCE_BILLING.md,rebuilt by the script
+state_checklist_answers.csv,12,State checklist answers against the records,STATE_CHECKLIST_LEAD_AND_HOUSING.md,rebuilt by the script
+state_contaminated_sites.csv,8,Public and business sites on the State contamination list,SPILL_DATA_CENTER_AND_BIDS.md,made by hand
+state_contract_resolutions.csv,10,Votes letting staff buy through State contracts,PURCHASING_AND_GRANTS.md,rebuilt by the script
+storm_ida_money.csv,5,Storm Ida spending and where the money came from,STORM_MONEY_AND_OLD_PROJECTS.md,rebuilt by the script
+storm_ida_orders.csv,10,Large orders placed just after Storm Ida,FINDINGS.md,rebuilt by the script
+storm_reserve.csv,9,Money in and out of the storm reserve,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
+table_guide.csv,112,This guide,START_HERE.md,made by hand
+tax_agreements.csv,8,Tax-deal billings printed in the budgets against collections,ORGANIZATIONS.md,rebuilt by the script
+tax_deal_minimums.csv,10,Tax deals against their guaranteed minimums,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
+transit_union_gifts.csv,32,A transit union's gifts to New Jersey candidates,DONORS_AND_CERTIFICATIONS.md,made by hand
+tree_bids_2025.csv,4,Every price in the 2025 tree bids,SPILL_DATA_CENTER_AND_BIDS.md,rebuilt by the script
+union_gifts.csv,19,Union gifts to commissioners,DONORS_AND_CERTIFICATIONS.md; GIFT_LIMITS_AND_OVERSIGHT.md,rebuilt by the script
+unused_leave_owed_and_reserved.csv,10,Unused leave owed and the money set aside for it,DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md,rebuilt by the script
+vehicles_sold_and_insured.csv,3,Vehicles that appear in both a sale and an insurance claim,PATTERNS_AND_PRICES.md,rebuilt by the script
+vendor_gifts_by_department.csv,46,"Donor firms, the department that paid them and who got the gift",OVERLAP_MAP.md,rebuilt by the script
+viridian_contracts.csv,9,Environmental contracts that grew after award,PATTERNS_AND_PRICES.md,rebuilt by the script
+vote_sheet_mismatches.csv,17,Votes where the minutes and the signed sheet disagree,ABSENCES_AND_ABSTENTIONS.md,rebuilt by the script
+water_report_lead_limit.csv,11,The lead limit as printed in each yearly water report,WATER_AND_BUILDING_PERMITS.md,made by hand
+water_violations.csv,35,Drinking water violations in EPA records,WATER_AND_BUILDING_PERMITS.md,made by hand

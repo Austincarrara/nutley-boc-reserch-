@@ -8,7 +8,10 @@ ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTI
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
 PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md,
 PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md, NOTICES_RATES_AND_PRICES.md, EARLIER_RESEARCH_REVIEW.md,
-DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md, DISTRESS_AID_AND_CLOSED_SESSIONS.md and STORM_MONEY_AND_OLD_PROJECTS.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild eighteen hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
+DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md, DISTRESS_AID_AND_CLOSED_SESSIONS.md, STORM_MONEY_AND_OLD_PROJECTS.md, START_HERE.md and HOW_RELIABLE_IS_THIS.md are listed below; the script exits with status 1 if any of them no longer matches. It proves that words and
+figures were copied correctly. It cannot prove that I read them the right way. Checks against audit
+figures need the audit PDFs in data/pdfs; without them the script skips those checks and says how many.
+It does not rebuild twenty hand-made tables: findings_index.csv and table_guide.csv (both checked below), organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
 IRS filings), rescue_plan_projects.csv (from Treasury), state_contaminated_sites.csv (from the State's map layer), rescue_plan_reclassified.csv (checked below), earlier_claims_checked.csv, public_building_permits.csv (from the State's permit data), water_violations.csv and epa_water_orders.csv (from EPA)
@@ -1289,8 +1292,14 @@ TOWER = [('2013-05-16', 'RES 133-13', 'Says the State found the cell tower and t
          ('2015-11-05', 'RES 318-15', 'Updates the State park land list and leaves out part of the field', '2015-11-05_minutes', 9, 'exempting and excluding the area of Owen'),
          ('2015-11-23', 'RES 339-15', 'Calls for bids to lease space on the tower', '2016-01-19_resolution', 19, '339-15 on November 23, 2015'),
          ('2016-01-19', 'RES 28A-16', 'Cancels the bid opening until further notice', '2016-01-19_resolution', 19, 'Monopole Co-Location Lease'),
+         ('2016-09-20', 'RES 221-16', 'Calls for new bids for the antenna space', '2016-09-20_resolution', 2, 'Cellular Antenna Installation'),
+         ('2016-11-01', 'RES 263-16', 'Moves the bid opening to November 30, 2016', '2016-11-01_resolution', 9, 'extend the bid opening date to November 30, 2016'),
          ('2017-01-17', 'RES 27-17', 'Awards the lease to Verizon Wireless for 15 years with raises of at least 3% a year', '2017-01-17_resolution', 25, 'minimal increase of at least 3% per year'),
-         ('2018-01-16', 'RES 12-18', 'Cancels the Verizon award by mutual agreement', '2018-01-16_resolution', 16, 'due to the terms and conditions of the contract being non-resolved')]
+         ('2017-08-15', 'RES 169-17', 'Calls for bids again, seven months after the Verizon award', '2017-08-15_resolution', 2, 'Cellular Antenna Installation'),
+         ('2017-10-17', 'RES 234-17', 'Moves the bid opening to November 30, 2017', '2017-10-17_resolution', 8, 'extend the bid opening date to November 30, 2017'),
+         ('2017-11-21', 'RES 256-17', 'Moves the bid opening to February 14, 2018', '2017-11-21_resolution', 10, 'extend the bid opening date to February 14, 2018'),
+         ('2018-01-16', 'RES 12-18', 'Cancels the Verizon award by mutual agreement', '2018-01-16_resolution', 16, 'due to the terms and conditions of the contract being non-resolved'),
+         ('2018-01-16', 'RES 13-18', 'Cancels the February bid opening', '2018-01-16_resolution', 17, 'Cellular Antenna Installation')]
 save('cell_tower_timeline.csv', ['date', 'measure', 'what_it_did', 'source_date_and_type', 'page'], [r[:5] for r in TOWER])
 for d, m, w, f, p, words in TOWER: packet(f, p, words)
 for d, p, w in (('2013-05-16_minutes', 18, 'both must be removed or relocated'), ('2013-05-16_minutes', 18, 'cannot be made until the above noted issues are resolved'), ('2015-11-05_minutes', 9, 'and not for public recreation and conservation purposes'), ('2017-01-17_resolution', 25, 'Block 9701 Lot 4')): packet(d, p, w)
@@ -1962,8 +1971,10 @@ def audit_pdf(y):
     return subprocess.run(['pdftotext', '-layout', f, '-'], capture_output=True, text=True).stdout
 APDF = {y: audit_pdf(y) for y in range(2016, 2026)}
 if None in APDF.values(): print('note: audit PDFs not present, so the figures on sideways audit pages were not rechecked')
+SKIPPED = [0]
 def in_audit(y, label, *amounts):   # every amount is printed on one line that starts with the label
-    if APDF[y] is not None:
+    if APDF[y] is None: SKIPPED[0] += 1
+    else:
         check(f'{label} {y}', any(label in l and all(f'{a:,.2f}' in l for a in amounts) for l in APDF[y].split('\n')), True)
 _ems = {2021: 246605.28, 2022: 718832.92, 2023: 727916.87, 2024: 746283.07, 2025: 735389.31}
 for y, v in _ems.items(): in_audit(y, 'Emergency Management Services Transportation Billing', v)
@@ -2239,7 +2250,7 @@ check('no storm in the 2023 sale minutes', [p for p, t in q("select page_number,
 for w in ('$297,569 bonds', '$997,312 bonds', '(#3481)', '(#3483)'): quote('2023-09-19_resolution_BOC_Resolutions_-_9-19-23_d300f2.pdf', 4, w)
 quote('2023-09-19_resolution_BOC_Resolutions_-_9-19-23_d300f2.pdf', 14, 'Wednesday, October 11, 2023'); quote('2023-09-19_resolution_BOC_Resolutions_-_9-19-23_d300f2.pdf', 10, 'maturing prior to October 1, 2031, are not subject to redemption')
 def near(y, start, *amounts):    # the ordinance number, then every amount within the next two printed lines
-    if APDF[y] is None: return
+    if APDF[y] is None: SKIPPED[0] += 1; return
     L = APDF[y].split('\n'); ok = False
     for i, l in enumerate(L):
         if re.match(rf'\s*{start}\b', l):
@@ -2311,6 +2322,69 @@ save('permit_fees_and_costs.csv', ['year', 'fees_collected', 'direct_pay_and_exp
 quote(next(f for f in FILES if f.startswith('2021-10-05_minutes_BOC_Minutes')), 27, "our lines got crossed")
 check('plate readers', (paid("upper(vendor) like '%REKOR%'"), q("select count(*) from pages where lower(text) like '%rekor%' and source_file not like '%bill%'")[0][0]), (62400.0, 0))
 
+# ---------- twenty-fifth review: HOW_RELIABLE_IS_THIS.md, START_HERE.md and finding LLLLL ----------
+# LLLLL the mayor signed the audit affidavit, then abstained on both audit votes
+_m = '2026-07-07_minutes_BOC_Minutes_-_7-7-26_e10b64.pdf'; _r = '2026-07-07_resolution_BOC_Resolutions_-_7-7-26_c38cec.pdf'
+quote(_m, 23, 'MAYOR KELLY: Abstain'); quote(_m, 24, 'MAYOR KELLY: Abstain'); quote(_m, 23, 'We had a couple of corrective action reports. None of them significant')
+quote(_r, 17, 'We certify that we have personally reviewed and are familiar with, as a minimum, the sections of the Ann'); quote(_r, 21, 'proper record retention and adherence to public contracts law')
+_k = dict(q("select measure_id,vote from votes where commissioner='KELLY' and measure_id in ('RES 159-20','RES 172-20','RES 184-21','RES 200-22','RES 178-23','RES 177-24','RES 165-25','RES 200-25','RES 168-26','RES 169-26')"))
+check('Kelly on audits', (sorted(m for m, x in _k.items() if x == 'ABSTAIN'), sum(x == 'AYE' for x in _k.values())), (['RES 168-26', 'RES 169-26'], 8))
+quote('2015-10-06_minutes_Minutes_d32387.pdf', 77, 'COMMISSIONER ROGERS: Abstain'); quote('2016-09-06_minutes_Minutes_fe0b5d.pdf', 19, "Oh, I'm sorry. I abstain")
+quote('2017-10-17_minutes_Minutes_fdfe87.pdf', 14, "We're looking to add two"); quote('2017-10-17_minutes_Minutes_fdfe87.pdf', 14, "you don't have an agreement yet because there's issues with renovating the space")
+# tests of how well the records can be read
+_T = []
+_P = {(f, p): flat(t) for f, p, t in q('select source_file,page_number,text from pages where source_file in (select distinct source_file from payments)')}
+_n = _a = 0
+for f, p, am in q('select source_file,page_number,amount from payments'):
+    x = f'{abs(am):,.2f}'; t = _P.get((f, p), ''); _n += 1; _a += x in t or x.replace(',', '') in t
+check('payments whose amount is printed on the cited page', (_n, _a), (54742, 54636))
+_T.append(('Every payment: is its amount printed on the page the table cites?', _n, _a, 'The other 106 are lines the scan garbled. The database corrected them.'))
+_G = q("select distinct meeting_date,measure_id,commissioner from votes where vote='ABSTAIN' and vote_basis='certified_grid'")
+check('abstentions on signed sheets', len(_G), 64)
+_common = set('the of and to in for by is that on be with township board commissioner commissioners nutley resolution aye'.split())
+def _badly_read(t):   # a rough test: many stray letters or symbols, or hardly any common words. It also flags transcript index pages
+    w = (t or '').split()
+    if len(w) < 25: return False
+    return sum(len(x) == 1 and x.lower() not in 'ai&-' for x in w) / len(w) > .12 or sum(bool(re.search(r'[~^|\\_{}<>=*•■]', x)) for x in w) / len(w) > .08 or sum(x.lower().strip('.,:;') in _common for x in w) / len(w) < .05
+_R = {}
+for f, t in q("select source_file,text from pages where source_file like '%_minutes_%' and source_file>='2008' and source_file<'2027'"):
+    if f[10:19] != '_minutes_': continue   # other boards' minutes don't count
+    r = _R.setdefault(f[:4], [0, 0]); r[0] += 1; r[1] += _badly_read(t)
+_old, _new = ([sum(_R[str(y)][i] for y in ys) for i in (0, 1)] for ys in (range(2010, 2019), range(2019, 2027)))
+check('badly read minutes pages', (_old, _new), ([19060, 3677], [8766, 343]))
+_T.append(('Minutes pages, 2010 to 2018, that read cleanly', _old[0], _old[0] - _old[1], 'A rough test. It also flags index pages, so the true share is better.'))
+_T.append(('Minutes pages, 2019 to 2026, that read cleanly', _new[0], _new[0] - _new[1], 'Same rough test.'))
+_M = {f[:10] for f, in q("select distinct source_file from pages where source_file like '%_minutes_%'") if f[10:19] == '_minutes_'}
+_A = {f[:10] for f, in q("select distinct source_file from pages where source_file like '20%_agenda_%'") if f[10:18] == '_agenda_'}
+for y, want in (('2023', (24, 23)), ('2024', (24, 9)), ('2025', (25, 21)), ('2026', (24, 9))):
+    d = [x for x in _A if x[:4] == y]; got = (len(d), sum(x in _M for x in d)); check(f'{y} nights with minutes', got, want)
+    _T.append((f'{y} meeting nights with an agenda that also have minutes on file', *got, 'What was said on the other nights is unknown.'))
+_V = {(d, m) for d, m in q('select distinct meeting_date,measure_id from votes')}
+for y, want in (('2023', (316, 308)), ('2024', (352, 261)), ('2025', (363, 319)), ('2026', (396, 202))):
+    d = q("select distinct meeting_date,measure_id from agenda_items where measure_id like 'RES %' and meeting_date like ?", y + '%'); got = (len(d), sum(x in _V for x in d)); check(f'{y} agenda resolutions with a vote', got, want)
+    _T.append((f'{y} agenda resolutions with a vote on file', *got, 'The rest may have passed. The vote isn\'t in the files.'))
+_T += [('24 vote sheets picked at random, 2016 to 2025, compared by eye with the page image', 24, 24, 'Done once by hand on December 25, 2026.'),
+       ('The 38 vendor names I called "not named", searched again allowing for scan errors', 38, 38, 'Done once. "Matched" means the claim held. I read the look-alikes on the page. CEMCO and Safe-T are too short for this test, so I searched only their exact spelling.')]
+save('interpretation_tests.csv', ['test', 'checked', 'matched', 'note'], _T)
+# the index must cover every labelled finding, and the guide every table
+_F = open(os.path.join(HERE, 'FINDINGS.md')).read()
+_lab = {}
+for l in _F.split('\n'):
+    m = re.match(r'\| ?\**([A-Z]{1,5}|\d+)\**(?:, ?[A-Z]{1,5})* ?\|', l)
+    if m: c = [re.sub(r'\[([^]]*)\]\([^)]*\)', r'\1', x.strip()) for x in l.strip().strip('|').split('|')]; _lab[m[1]] = (c[1], c[2])
+_I = list(csv.DictReader(open(os.path.join(HERE, 'data', 'findings_index.csv'))))
+# findings B to J carry their letters only in FINDINGS.md
+check('findings in the index', {r['label']: (r['finding'], r['amount']) for r in _I}, _lab)
+for r in _I:
+    if not (r['facts_sure'] in ('High', 'Medium', 'Low') and r['matters'] in ('High', 'Medium', 'Low') and r['might_be_fine_because'] and r['what_would_settle_it']): bad.append(f"index row {r['label']} is incomplete")
+    if r['label'] not in set('BCDEFGHIJ') and not re.search(rf"\b{r['label']}\b", open(os.path.join(HERE, r['report'])).read()): bad.append(f"{r['label']} isn't in {r['report']}")
+_D = {f for f in os.listdir(os.path.join(HERE, 'data')) if f.endswith('.csv')}
+_U = {r['file']: r for r in csv.DictReader(open(os.path.join(HERE, 'data', 'table_guide.csv')))}
+check('tables in the guide', set(_U), _D)
+for f in _D & set(_U):
+    n = sum(1 for _ in csv.reader(open(os.path.join(HERE, 'data', f)))) - 1
+    if n != int(_U[f]['rows']): bad.append(f"{f} has {n} rows, the guide says {_U[f]['rows']}")
+
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))
 check('votes since 2019-02-20', v, {'ABSENT': 1447, 'ABSTAIN': 49, 'AYE': 16468, 'NAY': 1})
@@ -2325,4 +2399,4 @@ print('large orders', BIG, '| December 2024 safety orders', DEC, '| staff gifts'
 print('Inglesino paid', paid("upper(vendor) like '%INGLES%'"), '2025:', paid("upper(vendor) like '%INGLES%' and meeting_date like '2025%'"))
 if bad:
     print('\nFAILED\n' + '\n'.join(bad)); sys.exit(1)
-print('all checks passed')
+print('all checks passed' + (f', but {SKIPPED[0]} audit figures were NOT rechecked because the audit PDFs are not beside this database' if SKIPPED[0] else ', audit figures included'))

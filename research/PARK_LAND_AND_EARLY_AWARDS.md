@@ -36,6 +36,8 @@ FFF is the one to look at first.
 |---|---|
 | Nov 23, 2015 | The Board calls for bids for the "Park Avenue Monopole Co-Location Lease" (RES 339-15). It cancels them in January (RES 28A-16) |
 | Jan 17, 2017 | After new bids, Verizon Wireless wins a 15-year lease with raises of "at least 3% per year" (RES 27-17, packet p.25). T-Mobile's bid is rejected (RES 26-17) |
+| Aug 15 to Nov 21, 2017 | The Board calls for bids on the space again and puts off the opening twice, to February 14, 2018 (RES 169-17, 234-17 and 256-17) |
+| Oct 17, 2017 | A resident asks about it. The Township Attorney says "Right now we have one. We're looking to add two", and "you don't have an agreement yet because there's issues with renovating the space" (minutes p.14) |
 | Jan 16, 2018 | The award is cancelled by mutual agreement "due to the terms and conditions of the contract being non-resolved" (RES 12-18, packet p.16) |
 | After Feb 2018 | I found no agenda item about the tower lease at all |
 
@@ -123,7 +125,7 @@ The audits show what the State park program, Green Acres, still owes Nutley. The
 - **Double billing.** I looked for the same bill paid by both the Township and the schools. All 15 matches in amount were routine.
 - **Liquor licenses.** I compared 28 transfers with 1,243 campaign gifts. Apart from ShopRite, already reported, I found no pattern.
 - **Developer promises.** The only other dollar amounts I found were standard $3,500 fees.
-- **Wireless consultant.** Hoplite Communications has had small yearly contracts, up to $7,000 each. They concern 5G equipment on street poles, not the tower lease.
+- **Wireless consultant.** Hoplite Communications has had small yearly contracts, up to $7,000 each. They concern 5G equipment on street poles, not the tower lease. The 2025 contract has a wider title, "agreements with communications carriers and railroad lines" (RES 334-24), so the firm may know about the tower too.
 - **Owens Park bathroom estimate, 2026.** The $398,580 estimate adds up.
 
 ## A question I couldn't test

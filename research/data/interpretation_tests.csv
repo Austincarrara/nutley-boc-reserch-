@@ -1,0 +1,14 @@
+test,checked,matched,note
+Every payment: is its amount printed on the page the table cites?,54742,54636,The other 106 are lines the scan garbled. The database corrected them.
+"Minutes pages, 2010 to 2018, that read cleanly",19060,15383,"A rough test. It also flags index pages, so the true share is better."
+"Minutes pages, 2019 to 2026, that read cleanly",8766,8423,Same rough test.
+2023 meeting nights with an agenda that also have minutes on file,24,23,What was said on the other nights is unknown.
+2024 meeting nights with an agenda that also have minutes on file,24,9,What was said on the other nights is unknown.
+2025 meeting nights with an agenda that also have minutes on file,25,21,What was said on the other nights is unknown.
+2026 meeting nights with an agenda that also have minutes on file,24,9,What was said on the other nights is unknown.
+2023 agenda resolutions with a vote on file,316,308,The rest may have passed. The vote isn't in the files.
+2024 agenda resolutions with a vote on file,352,261,The rest may have passed. The vote isn't in the files.
+2025 agenda resolutions with a vote on file,363,319,The rest may have passed. The vote isn't in the files.
+2026 agenda resolutions with a vote on file,396,202,The rest may have passed. The vote isn't in the files.
+"24 vote sheets picked at random, 2016 to 2025, compared by eye with the page image",24,24,"Done once by hand on December 25, 2026."
+"The 38 vendor names I called ""not named"", searched again allowing for scan errors",38,38,"Done once. ""Matched"" means the claim held. I read the look-alikes on the page. CEMCO and Safe-T are too short for this test, so I searched only their exact spelling."

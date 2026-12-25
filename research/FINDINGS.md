@@ -1,5 +1,7 @@
 # Nutley Board of Commissioners: new findings
 
+**New here?** Read [START_HERE.md](START_HERE.md) first. [HOW_RELIABLE_IS_THIS.md](HOW_RELIABLE_IS_THIS.md) says how far to trust these pages. Every finding below is graded on one scale in [`data/findings_index.csv`](data/findings_index.csv).
+
 Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md). Family, job and business links found outside the Township record are in [CONNECTIONS.md](CONNECTIONS.md). Gift limits, emergency work and outside rulings are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md). Large donors, gift certifications and a list of emergency contracts are in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md). Rescue-plan money, large orders and staff changes are in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md). Absences and abstentions are in [ABSENCES_AND_ABSTENTIONS.md](ABSENCES_AND_ABSTENTIONS.md). Public statements tested against the records are in [CLAIMS_VS_RECORDS.md](CLAIMS_VS_RECORDS.md). A map of who appears in more than one record, and road bidding, is in [OVERLAP_MAP.md](OVERLAP_MAP.md). The fuel spill, the data center plan and three sets of bids are in [SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md). Missing notices, the new water rates and a price correction are in [NOTICES_RATES_AND_PRICES.md](NOTICES_RATES_AND_PRICES.md). A check of the earlier research repo, and how 777 Bloomfield Avenue was paid for, are in [EARLIER_RESEARCH_REVIEW.md](EARLIER_RESEARCH_REVIEW.md). Debt, the plain-language budget forms and unused leave pay are in [DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md). **What to do next, with draft request letters, is in [ACTION_PLAN.md](ACTION_PLAN.md).**
 
 ## Short version
@@ -285,6 +287,14 @@ Details, facts against and sources are in [STORM_MONEY_AND_OLD_PROJECTS.md](STOR
 | IIIII | Ten other old projects haven't moved in at least four years, despite yearly audit advice | $415,930.50 | Strong; small |
 | JJJJJ | Meters, court fines, interest and permits keep coming in well above budget | $4,144,604 over five years | Strong on the figures; legal |
 | KKKKK | Building permit fees must pay only for permit work. No posted report proves it | $6,215,817 in ten years | Weak; the totals look normal |
+
+### Added in the twenty-fifth review
+
+Details are in [ABSENCES_AND_ABSTENTIONS.md](ABSENCES_AND_ABSTENTIONS.md). This round was mostly a test of my own reading, reported in [HOW_RELIABLE_IS_THIS.md](HOW_RELIABLE_IS_THIS.md).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| LLLLL | Mayor Kelly signed the sworn statement about the 2025 audit, then abstained on both audit votes the same night. Kelly had voted yes on eight earlier audit items |  | On the record; no reason was given |
 
 ## 1. Gifts during a no-bid contract
 

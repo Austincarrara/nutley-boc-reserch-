@@ -1,0 +1,98 @@
+# How reliable is this?
+
+Written December 25, 2026, as the twenty-fifth review. This time I tested my own reading instead of the Township's records. New to this folder? Start with [START_HERE.md](START_HERE.md).
+
+## Answer
+
+- **Copying figures and votes: reliable.** Almost every payment and every vote sheet I tested matches its page.
+- **Working out what they mean: less reliable.** I found at least twelve mistakes in my own work, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
+- **"Not found" is the weakest kind of claim here.** Many recent votes and minutes aren't posted, so it often means only that.
+
+## What I tested
+
+The counts are in [`data/interpretation_tests.csv`](data/interpretation_tests.csv).
+
+| Test | Result |
+|---|---|
+| Is each payment's amount printed on the page the table cites? | 54,636 of 54,742 (99.8%). The scan garbled the other 106 |
+| Do 24 random vote sheets match the table, by eye? | 24 of 24 |
+| Are the 38 vendor names behind [finding 9](FINDINGS.md#9-large-orders-to-vendors-never-named) still not named, if I allow for scan errors? | 38 of 38 |
+| Are abstentions spoken aloud also in the votes table? | All but two small ones, plus one known mismatch ([details](ABSENCES_AND_ABSTENTIONS.md#a-second-check-december-25-2026)) |
+| Do the minutes pages read cleanly? | About 81% of pages from 2010 to 2018, and 96% since 2019, on a rough test |
+
+The retest also found records I had missed: six more votes on bids for the [Owens Park cell tower](PARK_LAND_AND_EARLY_AWARDS.md), an October 2017 exchange about it, and the mayor's two [abstentions on the 2025 audit](ABSENCES_AND_ABSTENTIONS.md). They're now in those reports.
+
+## Where the records run out
+
+| Year | Meeting nights with an agenda | With Board minutes on file | Agenda resolutions | With a vote on file |
+|---|---:|---:|---:|---:|
+| 2023 | 24 | 23 | 316 | 308 |
+| 2024 | 24 | 9 | 352 | 261 |
+| 2025 | 25 | 21 | 363 | 319 |
+| 2026 | 24 | 9 | 396 | 202 |
+
+So for 2024 and 2026, "I found no vote" or "nobody explained it" is weak evidence by itself. There are also no separate bill lists on file before 2016.
+
+## What the checking script proves
+
+`build_research.py` reads the pages again and stops if a quoted word, vote or total no longer matches.
+
+- **It proves** that I copied most of the words and figures correctly and added them correctly.
+- **It doesn't prove** that I chose the right things to compare, read a law correctly or guessed a reason correctly.
+- **It can't recheck** outside websites, such as FEMA, EPA, the IRS or State permit data.
+- **I overstated one thing.** I told you several times that the checks pass "on both database copies". The second copy has no audit PDFs beside it, so 125 checks of audit figures were skipped there. They do pass on the main copy. The script now says how many it skips.
+
+## My mistakes, and what each one taught
+
+| What I first said | What is right | Why it happened | What I do now |
+|---|---|---|---|
+| 24 large orders went to vendors never named | 56 | I picked the list by hand | Test every order by rule |
+| Labor groups gave Petracco $5,600 | $38,400 | I trusted the State's label for each donor | Search by name as well as label |
+| 17 meetings cite a repealed gift ordinance | 18 | A phrase was split across two lines | Join the lines before searching |
+| The garbage price rose 75% | About 46% for collection | New carts were in the total | Split a price before comparing it |
+| No Board record mentions the rescue squad's loss | One officer spoke of "some wrongdoings", and the State was told of fraud | I searched for one word | Search several wordings |
+| State records show pay under the limit for four top jobs | Three | I looked up a former Township Attorney | Check dates in office first |
+| The 2025 health insurance budget was $11,668,064 | $10,193,064 | I used the figure before employees' share | Read the line above and below |
+| An old flood grant may be an unbooked loss | Probably an entry never cleared | I read one year alone | Follow an account over all years |
+| Mixed hourly rates on one lawyer's bills looked odd | Probably separate contracts | I compared bills from different contracts | Match bills to contracts first |
+| Five Storm Ida orders were my second-ranked lead | They are weaker: federal aid and insurance paid much of the cost, and auditors reported no problem | I hadn't looked for the income side | Check who repaid the Township |
+| The cell tower timeline had six entries | It has twelve | The missing votes are titled "antenna", not "tower" | Search other names for the same thing |
+| 10 of 24 meetings in 2024 have minutes (caught before publishing) | 9 | I counted another board's minutes | Match the board as well as the date |
+
+## What I left out, and where it is
+
+I don't want you to think you've seen everything. These are the kinds of facts I saw and didn't write down, or only described. I left them out because they expose private people or would read as an accusation, not because they help anyone at Town Hall.
+
+| Left out | Why | Where the public record is |
+|---|---|---|
+| The person charged in the rescue squad case | A charge isn't a conviction | The news report linked in [ORGANIZATIONS.md](ORGANIZATIONS.md); the Essex County court file |
+| Which three commissioners have Township health coverage | It is private, and the forms give only a number | The Township holds it. I didn't guess |
+| Names in medical leave, sick-day and tax-exemption votes | Private health and family facts | Resolution packets on the Township's website |
+| Rank-and-file employees | They don't make the decisions | Resolution packets and State pension data |
+| Home addresses, including the 8,303 in your older repo's app | Safety | Your own copy of that repo |
+| Residents who spoke, bought surplus items or got refunds | They are private people | Minutes and bill lists |
+| Donors who share only a surname with an official or contractor | A shared surname proves nothing | State campaign finance site |
+| One common name that also appears on a State barred list | I couldn't tell if it was the same person. The Township paid that name $98, years after the listing ended | [State Treasury barred lists](https://www.nj.gov/treasury/revenue/debarment/) |
+| Police discipline cases | The records I saw aren't about the Board | The State's yearly major-discipline reports |
+
+If you want any of these looked at, name the one you mean and I can say what the record shows and how firm it is.
+
+## What I couldn't open
+
+These sites block automated reading or need a sign-in. You can open them in a browser.
+
+| Site | What it would show |
+|---|---|
+| State election commission (ELEC) | Full campaign reports, party committee donors and contractors' yearly gift reports |
+| State disclosure site for local officials | Officials' outside jobs and property, such as Tucci's disclosures after 2020 |
+| New Jersey courts | Lawsuits, the affordable housing case and the rescue squad case |
+| Federal securities site (SEC) | The owner's filings on 200 Metro Boulevard |
+| State Labor Department | Its own list of barred contractors |
+| Several local news sites | Stories I saw only as search summaries, or not at all |
+
+## How to use this fairly
+
+1. Quote the record, not my description of it.
+2. Give the ordinary explanation with the finding.
+3. Say "not in the posted records", not "never happened".
+4. When an answer arrives, add it here even if it clears the Township.
