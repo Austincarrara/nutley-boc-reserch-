@@ -1,6 +1,6 @@
 # Nutley Board of Commissioners: new findings
 
-Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md). Family, job and business links found outside the Township record are in [CONNECTIONS.md](CONNECTIONS.md). Gift limits, emergency work and outside rulings are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md). Large donors, gift certifications and a list of emergency contracts are in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md). Rescue-plan money, large orders and staff changes are in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md). Absences and abstentions are in [ABSENCES_AND_ABSTENTIONS.md](ABSENCES_AND_ABSTENTIONS.md). Public statements tested against the records are in [CLAIMS_VS_RECORDS.md](CLAIMS_VS_RECORDS.md).
+Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md). Family, job and business links found outside the Township record are in [CONNECTIONS.md](CONNECTIONS.md). Gift limits, emergency work and outside rulings are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md). Large donors, gift certifications and a list of emergency contracts are in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md). Rescue-plan money, large orders and staff changes are in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md). Absences and abstentions are in [ABSENCES_AND_ABSTENTIONS.md](ABSENCES_AND_ABSTENTIONS.md). Public statements tested against the records are in [CLAIMS_VS_RECORDS.md](CLAIMS_VS_RECORDS.md). **What to do next, with draft request letters, is in [ACTION_PLAN.md](ACTION_PLAN.md).**
 
 ## Short version
 
@@ -143,6 +143,17 @@ This review covered areas not tested before: trust funds, water and sewer, tax a
 | CCC | A one-time payment for 777 Bloomfield Avenue raised the 2025 tax limit, though most of it came from savings | $1,862,161 | Weak to medium; State guidance seems to allow it |
 | DDD | The police forfeiture fund grew fivefold in four years, with no public discussion found | $191,427.03 to $991,817.90 | Solid; the money looks accounted for |
 
+### Added in the thirteenth review
+
+This review compared rents with lease votes, contract dates with the votes that paid for them, and grants promised with grants received. Details, facts against and sources are in [PARK_LAND_AND_EARLY_AWARDS.md](PARK_LAND_AND_EARLY_AWARDS.md). FFF is the one to look at first.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| EEE | Rent for a cell tower at State-funded Owens Park stayed at exactly $18,000 for 14 years, then rose 67% with no lease vote found | $18,000.00 to $30,009.68 a year | Strong on the figures; the lease would explain it |
+| FFF | The Owens turf job was awarded, and called finished, before the Board voted the money. The State grants still showed as unpaid at the end of 2025 | $1,001,196.86 contract | Strong on dates; the State may allow late repayment |
+| GGG | Four other jobs were awarded two to five weeks before the Board voted the money for them | $2,878,565.74 in contracts | On the record; needs a State or legal reading |
+| HHH | Older State park grants have been owed to the Township since 2017 or earlier | $412,586 | On the record; auditors told the Township to collect |
+
 ## 1. Gifts during a no-bid contract
 
 - **Contract.** RES 323-23 (December 19, 2023) hired Iacullo, Martino & Reinitz for tax appeals as "a non-fair and open contract", up to $42,000, "from January 1, 2024 through December 31, 2024". It says "the contract will prohibit them from making any reportable contributions through the term of the contract" (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.9). All five members voted yes, Tucci included.
@@ -264,7 +275,7 @@ These are covered elsewhere, so I didn't repeat them: 777 Bloomfield Avenue (`re
 
 ## Records to request
 
-Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), six in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md#records-to-request), six in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md#records-to-request), and nine in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md#records-to-request).
+Seven letters covering the strongest findings are drafted in [ACTION_PLAN.md](ACTION_PLAN.md). Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), six in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md#records-to-request), six in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md#records-to-request), and nine in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md#records-to-request).
 
 1. Iacullo, Martino & Reinitz: the certification for RES 323-23, the signed contract and the ownership disclosure.
 2. Storm Ida: written emergency notices, contracts, quotes and vouchers for the ten orders in `data/storm_ida_orders.csv`.

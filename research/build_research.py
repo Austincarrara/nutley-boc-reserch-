@@ -6,7 +6,8 @@ Usage: python3 research/build_research.py [path/to/boc.sqlite3]
 Opens the database read-only. The main quotations, votes and totals used in FINDINGS.md,
 ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTIFICATIONS.md,
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
-PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md and HOUSING_SEWER_AND_TRUST_FUNDS.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild ten hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
+PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md and PARK_LAND_AND_EARLY_AWARDS.md are
+listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild ten hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
 IRS filings), rescue_plan_projects.csv (from Treasury) and rescue_plan_reclassified.csv (checked below). It does recheck the Township
@@ -1262,6 +1263,67 @@ save('hazmat_fund.csv', ['year', 'money_in', 'money_out', 'year_end_balance'], H
 for a, b in zip(HAZ, HAZ[1:]): check(f'hazmat fund {b[0]} adds up', round(a[3] + b[1] - b[2], 2), b[3])
 check('hazmat 2025 on audit pages', ('1,422,373.49' in apage(2025, 31), '34,926.72' in apage(2025, 105)), (True, True)); packet('2026-09-01_resolution', 10, 'compensate the Township of Nutley at an amount of $157,500')
 quote(B25, 15, '590,000.74')
+
+# ---------- thirteenth review: PARK_LAND_AND_EARLY_AWARDS.md ----------
+# many audit tables were scanned sideways and their text is stored backwards, so each page is searched both ways
+either = lambda y, p: apage(y, p) + ' ' + apage(y, p)[::-1]
+# EEE. cell tower rent. Columns: year, rent received, file, page (the 2007 and 2008 figures come from the next budget)
+F = 'undated_financial_'
+RENT = [(2007, 36000.00, F + '2008_Adopted_Municipal_Budget_371d38.pdf', 21), (2008, 25500.00, F + '2009_Adopted_Municipal_Budget_7f0a15.pdf', 20), (2009, 18000.00, F + '2009_Audit_b42859.pdf', 14), (2010, 18000.00, F + '2010_Audit_6721c1.pdf', 14),
+        (2011, 18000.00, F + '2011_Audit_dae8db.pdf', 14), (2012, 18000.00, F + '2012_Audit_c5f3f8.pdf', 15), (2013, 18000.00, F + '2013_Audit_daea24.pdf', 15), (2014, 18000.00, F + '2014_Audit_63f5a5.pdf', 15), (2015, 18000.00, F + '2015_Audit_1d28e2.pdf', 15)]
+for y, amt, f, p in RENT:
+    t = page(f, p); i = t.find('Cell Phone Tower Lease')
+    check(f'tower rent {y}', i >= 0 and f'{amt:,.2f}' in t[i:i + 100], True)
+for y, p, amt in ((2016, 15, 18000.00), (2017, 14, 18000.00), (2018, 14, 18000.00), (2019, 15, 18000.00), (2020, 16, 18000.00), (2021, 16, 18000.00), (2022, 16, 18000.00), (2023, 16, 30009.68), (2024, 17, 30909.97), (2025, 16, 31837.27)):
+    t = either(y, p); i = t.find('Cell Phone Tower Lease')
+    check(f'tower rent {y}', i >= 0 and f'{amt:,.2f}' in t[i:i + 100], True)
+    RENT.append((y, amt, f'{y} audit', p))
+save('cell_tower_rent.csv', ['year', 'rent_received', 'source', 'page'], RENT)
+check('fourteen flat years', [y for y, a, *_ in RENT if a == 18000], list(range(2009, 2023)))
+check('3% steps', (round(30009.68 * 1.03, 2), round(30909.97 * 1.03, 2)), (30909.97, 31837.27))
+check('rent with 3% yearly raises', round(sum(18000 * 1.03 ** k for k in range(14)) - 14 * 18000), 55554)
+TOWER = [('2013-05-16', 'RES 133-13', 'Says the State found the cell tower and the recycling yard at Owens Park were a diversion of park land', '2013-05-16_minutes', 18, 'the cell tower located at the same site also constitutes a diversion of park land'),
+         ('2015-11-05', 'RES 318-15', 'Updates the State park land list and leaves out part of the field', '2015-11-05_minutes', 9, 'exempting and excluding the area of Owen'),
+         ('2015-11-23', 'RES 339-15', 'Calls for bids to lease space on the tower', '2016-01-19_resolution', 19, '339-15 on November 23, 2015'),
+         ('2016-01-19', 'RES 28A-16', 'Cancels the bid opening until further notice', '2016-01-19_resolution', 19, 'Monopole Co-Location Lease'),
+         ('2017-01-17', 'RES 27-17', 'Awards the lease to Verizon Wireless for 15 years with raises of at least 3% a year', '2017-01-17_resolution', 25, 'minimal increase of at least 3% per year'),
+         ('2018-01-16', 'RES 12-18', 'Cancels the Verizon award by mutual agreement', '2018-01-16_resolution', 16, 'due to the terms and conditions of the contract being non-resolved')]
+save('cell_tower_timeline.csv', ['date', 'measure', 'what_it_did', 'source_date_and_type', 'page'], [r[:5] for r in TOWER])
+for d, m, w, f, p, words in TOWER: packet(f, p, words)
+for d, p, w in (('2013-05-16_minutes', 18, 'both must be removed or relocated'), ('2013-05-16_minutes', 18, 'cannot be made until the above noted issues are resolved'), ('2015-11-05_minutes', 9, 'and not for public recreation and conservation purposes'), ('2017-01-17_resolution', 25, 'Block 9701 Lot 4')): packet(d, p, w)
+check('no tower item on an agenda after February 2018', q("select count(*) from agenda_items where meeting_date>'2018-02-28' and (description like '%monopole%' or description like '%cell tower%' or description like '%cell phone tower%' or description like '%co-location lease%')")[0][0], 0)
+
+# FFF. the Owens turf job
+OWENS = [('2023-02-21', 'Board votes to apply for the two State grants', 'RES 54-23 and 55-23'), ('2023-09-19', 'Turf contract awarded through the Bergen County co-op, $1,001,196.86', 'RES 208-23'), ('2023-11-21', 'Ordinance to appropriate $1,028,755 introduced', 'ORD 3535'),
+         ('2023-12-19', 'Ordinance adopted. Tucci says the project is completed', 'ORD 3535'), ('2024-01-02', 'Bill list pays $1,001,195.94', 'order 23-03411'), ('2025-10-07', 'Board authorizes signing the grant agreement with the State', 'RES 253-25'), ('2025-12-31', 'Audit still shows the full grant as owed to the Township', '2025 audit p.111')]
+save('owens_turf_timeline.csv', ['date', 'event', 'record'], OWENS)
+for d, p, w in (('2023-09-19_resolution', 29, '1,001,196.86'), ('2023-12-19_minutes', 22, 'the project is, in fact, completed'), ('2023-12-19_minutes', 22, 'an ordinance accepting grant monies'), ('2025-10-07_resolution', 9, 'Monsignor Owens Park'), ('2023-09-05_agenda', 4, 'resurfacing the artificial turf at Owens Field')): packet(d, p, w)
+check('Owens turf payment', q("select meeting_date,amount from payments where po_number='23-03411'"), [('2024-01-02', 1001195.94)])
+check('no vote on RES 183-23', q("select count(*) from votes where measure_id='RES 183-23'")[0][0], 0)
+check('RES 208-23 votes', sorted(q("select distinct commissioner,vote from votes where meeting_date='2023-09-19' and measure_id='RES 208-23'")), [(n, 'AYE') for n in ('EVANS', 'KELLY', 'PETRACCO', 'SCARPELLI', 'TUCCI')])
+# columns: year, opening, added, received, year-end balance, audit page
+GREEN = [(2016, 248750, 84410, 183160, 150000, 103), (2017, 150000, 262586, 0, 412586, 105), (2018, 412586, 0, 0, 412586, 109), (2019, 412586, 0, 0, 412586, 112), (2020, 412586, 548370, 0, 960956, 114), (2021, 960956, 0, 0, 960956, 115), (2022, 960956, 0, 0, 960956, 113), (2023, 960956, 1028755, 0, 1989711, 110), (2024, 1989711, 0, 548370, 1441341, 112), (2025, 1441341, 0, 0, 1441341, 111)]
+save('green_acres_grants_owed.csv', ['year', 'start_of_year', 'added', 'net_reduction', 'year_end', 'audit_page'], GREEN)
+for y, a, b, c, e, p in GREEN:
+    check(f'Green Acres {y} adds up', a + b - c, e); check(f'Green Acres {y} on p.{p}', f'{e:,}.00' in either(y, p), True)
+check('what makes up the 2025 balance', 1028755 + 150000 + 262586, 1441341)
+check('turf spending charged in 2024', '1,001,630.94' in either(2024, 117), True)
+for w in ('Grants Receivable Canceled', '87,529.00', '117,674.50'): check(f'2025 audit p.36 {w}', w in either(2025, 36), True)
+check('auditors on old grants', ('older grants receivable balances' in apage(2017, 155), 'pursue the Department of Environmental Protection grants and loans' in apage(2025, 163)), (True, True))
+
+# GGG. contracts awarded before the Board voted the money for them
+EARLY = [('Harrison Street, section 1', 'RES 177-16', '2016-06-21', 366728.60, 'ORD 3340', 245000.00, '2016-07-05', 'grant ordinance'), ('DeMuro Park', 'RES 209-20', '2020-10-06', 669350.00, 'ORD 3458', 731160.00, '2020-11-05', 'bond ordinance, so the exception may apply'),
+         ('Vreeland Avenue', 'RES 202-23', '2023-09-05', 505856.14, 'ORD 3528', 532772.00, '2023-10-03', 'grant ordinance'), ('Owens turf', 'RES 208-23', '2023-09-19', 1001196.86, 'ORD 3535', 1028755.00, '2023-12-19', 'grant ordinance'), ('Glotzbach softball field', 'RES 159-25', '2025-06-17', 848981.00, 'RES 166-25', 1211000.00, '2025-07-01', 'grant added to the budget'), ('Glotzbach softball lights', 'RES 158-25', '2025-06-17', 355000.00, 'RES 166-25', 1211000.00, '2025-07-01', 'grant added to the budget'), ('Commission chambers', 'RES 389-25', '2025-12-31', 802000.00, 'ORD 3605', 302000.00, '2026-02-03', 'capital improvement fund')]
+save('awards_before_ordinance.csv', ['job', 'award', 'award_date', 'contract', 'measure_that_voted_the_money', 'amount_voted', 'date_voted', 'days_early', 'kind'],
+     [(j, a, d, c, o, oa, od, (dt.date.fromisoformat(od) - dt.date.fromisoformat(d)).days, k) for j, a, d, c, o, oa, od, k in EARLY])
+check('days early', [(dt.date.fromisoformat(r[6]) - dt.date.fromisoformat(r[2])).days for r in EARLY], [14, 30, 28, 91, 14, 14, 34])
+check('early awards, not counting bonds or Owens', round(sum(r[3] for r in EARLY if 'bond' not in r[7] and r[0] != 'Owens turf'), 2), 2878565.74)
+for j, a, d, c, o, oa, od, k in EARLY:
+    packet(d + '_resolution', {'RES 177-16': 18, 'RES 209-20': 14, 'RES 202-23': 25, 'RES 208-23': 29, 'RES 159-25': 16, 'RES 158-25': 15, 'RES 389-25': 4}[a], f'{c:,.2f}')
+    check(f'{o} on the later agenda', q('select count(*)>0 from agenda_items where measure_id=? and meeting_date=?', o, od)[0][0], 1)
+for d, p, w in (('2016-06-21_resolution', 18, 'funds are available from Ordinance #3340'), ('2025-03-18_resolution', 12, 'subject to the availability and appropriation of sufficient funds'), ('2026-03-03_resolution', 22, 'Ordinance No. 3609'), ('2025-07-01_resolution', 3, '1,211,000.00'),
+                ('2025-06-17_resolution', 16, 'improvements for Monsignor Owens Field'), ('2023-02-21_resolution', 1, 'make application for such a loan'), ('2023-04-04_minutes', 29, 'The Mayor is hereby authorized to execute an agreement')): packet(d, p, w)
+packet('2023-09-05_resolution', 25, 'have been certified by the Chief Financial Officer')
 
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))

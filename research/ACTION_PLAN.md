@@ -1,0 +1,208 @@
+# Action plan: what to do next
+
+Written December 25, 2026. This turns the thirteen reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
+
+## What I recommend
+
+1. **Send Letter 1 first.** It asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it.
+2. **Send Letters 2 to 5 over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
+3. **Ask the State what only the State can answer** (Letters 6 and 7).
+4. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
+5. **When a reply comes, add it to this project** and update the matching report, whichever way it points.
+
+## The strongest findings, in order
+
+I ranked these by three things: how solid the records are, how much public money or trust is involved, and whether one document could settle it.
+
+| | Finding | What would settle it | If it's innocent | If it isn't |
+|---|---|---|---|---|
+| 1 | $250,000 owed to the housing fund for 434–438 Centre Street never shows up ([ZZ](HOUSING_SEWER_AND_TRUST_FUNDS.md)) | Receipt, waiver or court order | A deposit in another account, or a changed deal | Housing money was never collected |
+| 2 | The labor law firm gave Petracco $1,000. Its next $75,000 contract says it gave nothing reportable ([R](DONORS_AND_CERTIFICATIONS.md)) | The signed certification, and any refund | A refund within 60 days, or a listing mistake | The firm's signed certification was wrong |
+| 3 | The $1 million Owens turf job was awarded before the money was voted, and the State grant still showed as unpaid at the end of 2025 ([FFF](PARK_LAND_AND_EARLY_AWARDS.md)) | The funds certificate and the State agreement | An earlier vote I couldn't find | The contract may have lacked legal funding |
+| 4 | Three vehicles appear in both a sale and an insurance claim ([MM](PATTERNS_AND_PRICES.md)) | Sale receipts, titles and the claim file | The sale fell through, or the car was bought back | The claims covered vehicles already sold, or a car the Township then kept |
+| 5 | 200 Metro Boulevard paid $198,692 less than my calculation of its guaranteed minimum over 2023 and 2024 ([TT](TAX_DEALS_AND_RESERVES.md)) | The signed agreement and its payment schedule | A different start date or a land-tax credit | The Township under-billed |
+| 6 | Five orders just after Storm Ida, with no public award found ([2](FINDINGS.md#2-storm-ida-work)) | Emergency notices, contracts and invoices | Valid emergency papers that weren't posted | $2,155,113 spent without the required papers |
+| 7 | $9,045,000 of leftover budget money was moved after the period State law gives ([HH](CLAIMS_VS_RECORDS.md)) | A written answer from the State | The State allows late transfers | It should have gone back to surplus |
+
+Also worth asking about later: the rescue money spent on the Board's own chambers ([X](PURCHASING_AND_GRANTS.md)), the unsigned vote sheet for RES 349-25 ([DD](ABSENCES_AND_ABSTENTIONS.md)), and the storm reserve ([VV](TAX_DEALS_AND_RESERVES.md)). Each report ends with its own full list.
+
+## Before you send a request
+
+These points come from the State's Open Public Records Act, as copied in this project's database.
+
+- **Use the Township's form or include everything it asks for.** The Clerk can refuse a request that is incomplete (N.J.S.A. 47:1A-5).
+- **Two statements are required:** whether the records are for a commercial purpose, and whether they are for a legal proceeding. The drafts include both. Change them if they aren't true for you.
+- **Your name.** You may ask anonymously, but only someone "accurately identified by name" can appeal a refusal (47:1A-6).
+- **Timing.** The Clerk has seven business days, or 14 if home addresses must be reviewed. The Clerk can take a reasonable extension.
+- **If refused,** you have 45 days to go to Superior Court or the State's Government Records Council.
+- **Keep a log:** date sent, date due, what came back, what was refused and why.
+
+---
+
+## Letter 1: the $250,000 for affordable housing
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records about 434–438 Centre Street. The Zoning Board approved the project on October 19, 2020, with a $250,000 payment in place of affordable units.
+>
+> 1. Any receipt, deposit record or ledger entry for that payment, from October 1, 2020 to today.
+> 2. Any resolution, agreement or court order that waived, reduced or postponed it.
+> 3. The certificate or certificates of occupancy for the building.
+> 4. The amended affordable housing settlement agreement approved by Resolution 124-20 on June 4, 2020.
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction. Home street addresses may be redacted.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+## Letter 2: the labor law firm's certifications
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records about the firm Antonelli, Kantor and Rivera.
+>
+> 1. The signed Business Entity Disclosure Certification for each of these contracts: Resolution 305-23 (December 5, 2023) and Resolution 294-24 (October 15, 2024).
+> 2. The political contribution disclosure forms and ownership disclosures filed with them.
+> 3. The proposals the firm submitted for those two contracts.
+> 4. Any letter or notice to the Township about a campaign contribution being refunded, from October 1, 2023 to December 31, 2024.
+>
+> If any of these was never filed or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction. Home street addresses may be redacted.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+## Letter 3: the Owens Park turf job
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records about the turf replacement at Monsignor Owens Field.
+>
+> 1. The Chief Financial Officer's certification of funds that Resolution 208-23 (September 19, 2023) says is attached to it.
+> 2. Purchase order 23-03411 and the invoices paid under it.
+> 3. The State's award letters for the Green Acres grant ($528,755) and the Urban Parks grant ($500,000).
+> 4. The signed grant agreement for State project 0716-23-015, and any repayment request sent to the State.
+> 5. Any resolution or ordinance before December 19, 2023 that set aside money for this project.
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+## Letter 4: vehicles sold and claimed on insurance
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records about three Township vehicles: a 2003 Ford E-250 (VIN 1FTNE24L53HA91070), a 2002 GMC Yukon (VIN 1GKEK13Z82J176845) and a 2018 Dodge Charger (VIN 2C3CDXKTXJH248906).
+>
+> 1. For the first two: the receipt, bill of sale, title transfer or cancellation for their sale to Jersey One Auto Sales under Resolution 192-21 (August 17, 2021).
+> 2. For all three: the insurance claims, the settlement papers and proof of payment under Resolutions 48-22 (February 1, 2022) and 144-22 (May 17, 2022).
+> 3. For the Charger: the title history from May 1, 2022 to January 31, 2024, any record of the Township keeping or buying it back, and the bill of sale under Resolution 09-24 (January 16, 2024).
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction. Names and home addresses of private people may be redacted.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+## Letter 5: the Metro Boulevard tax agreements
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records about the tax agreements for 100 Metro Boulevard and 200 Metro Boulevard.
+>
+> 1. The signed financial agreement for each building, with all schedules and amendments.
+> 2. The yearly schedule of minimum annual service charges for each building.
+> 3. The bills sent and payments received for each building for 2022, 2023, 2024 and 2025, including any credit for land taxes.
+> 4. The billing analysis for tax agreements that the 2024 audit recommended.
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+## Letter 6: two budget questions for the State
+
+This is a question, not a records request. It goes to the office that oversees town budgets.
+
+> To: Division of Local Government Services, New Jersey Department of Community Affairs  
+> Re: Two questions about municipal budget law
+>
+> I am a member of the public reading a town's posted records. I would be grateful for your guidance, or a pointer to a published notice, on two points.
+>
+> 1. **Transfers of prior-year balances.** N.J.S.A. 40A:4-59 refers to transfers "during the first 3 months of any fiscal year". May a municipality move unspent prior-year appropriations into its Capital Improvement Fund after March 31? If so, under what authority?
+> 2. **Contracts before an appropriation.** N.J.S.A. 40A:4-57 bars contracts "for any purpose for which no appropriation is provided". If a town has been told it will receive a State grant, may it award a contract before it adopts the ordinance or budget amendment that appropriates the grant? Must the award say it is conditional?
+>
+> Thank you for your help.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+## Letter 7: the cell tower and the park, for the State
+
+> To: Records Custodian, New Jersey Department of Environmental Protection  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these Green Acres Program records about Monsignor Owens Park, Park Avenue, Nutley, Essex County (Block 9701, Lot 4).
+>
+> 1. Letters between the program and the Township of Nutley from January 1, 2012 to December 31, 2016 about a recycling staging area or a cell tower at the park, including any finding that either was, or was not, a diversion of park land.
+> 2. The Recreation and Open Space Inventory for Nutley in force in 2013, and each update filed since.
+> 3. Any Commissioner or State House Commission approval for a change of use at this park.
+> 4. For project 0716-23-015: the award letters, the signed agreement and any payment made.
+>
+> If any of these does not exist or is no longer held, please say which.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+---
+
+## What to do with the answers
+
+| If you get | Then |
+|---|---|
+| A document that explains the finding | Mark the finding as answered in its report. Say so publicly if you had raised it |
+| "No responsive records" | Keep that reply. For Letters 1, 2 and 3 it is important evidence by itself |
+| A partial answer or a long delay | Ask for the legal ground and a date, in writing. Then consider the Government Records Council |
+| A document that supports the finding | Take it to the right office before going public |
+
+**Who decides what**
+
+| Question | Office |
+|---|---|
+| Campaign gifts and contractor certifications | Election Law Enforcement Commission (ELEC) |
+| Budgets, contracts and funds certificates | Division of Local Government Services |
+| Park land and park grants | Department of Environmental Protection, Green Acres |
+| Affordable housing money | Division of Local Planning Services, Department of Community Affairs |
+| Insurance claims | The insurer. Tucci chairs the Suburban Metro insurance fund, which the Township belongs to, so ask the insurer too |
+| Refused records requests | Government Records Council, or Superior Court |
+
+You can also raise any of these in the public part of a Board meeting. A question like "Has the $250,000 for 434 Centre Street been received?" is fair and easy to answer.
+
+## Limits
+
+- I ranked these by judgment. Someone else could order them differently.
+- I took the records rules from the law's text. Check the Township's current form before you send anything.
+- `reports/opra_requests.md` holds older drafts about who owns the Township's vendors. Those are separate and still usable.

@@ -109,8 +109,9 @@ On April 7, 2026 the Township paid the police and fire pension system $721,172.3
 | June 16, 2020 | Housing money will help households with repairs, "very, very shortly" | **Not borne out so far** | $0 spent on housing through 2025 |
 | May 6, 2025 | "we're exempt" from new affordable units | **Held up** | The State's tables agree; 85 homes still count as needing repair |
 | 2026 budget slides, p.16 | $500,000 of water and sewer use was absorbed "without increasing the cost to taxpayers" | **Conflicts with p.9** | Listed there among the reasons the budget rose |
+| December 19, 2023 | ORD 3535 is "an ordinance accepting grant monies" for Owens Park, "received" from the State | **Not borne out so far** | No grant money shows as received through 2025. The Board first authorized the State agreement in October 2025 |
 
-The last four rows were added in the twelfth review. Details are in [HOUSING_SEWER_AND_TRUST_FUNDS.md](HOUSING_SEWER_AND_TRUST_FUNDS.md).
+The four rows before the last were added in the twelfth review. Details are in [HOUSING_SEWER_AND_TRUST_FUNDS.md](HOUSING_SEWER_AND_TRUST_FUNDS.md). The last row was added in the thirteenth. Details are in [PARK_LAND_AND_EARLY_AWARDS.md](PARK_LAND_AND_EARLY_AWARDS.md).
 
 Two more claims checked out: the Township did receive $4,500,000 for the Ciccolini site (2025 audit p.89), and the chambers project needed no bonds. The quoted words and pages are in `data/claims_checked.csv`.
 
