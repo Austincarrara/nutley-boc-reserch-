@@ -8,7 +8,7 @@ ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTI
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
 PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md,
 PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md, NOTICES_RATES_AND_PRICES.md, EARLIER_RESEARCH_REVIEW.md,
-DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md and STATE_CHECKLIST_LEAD_AND_HOUSING.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild eighteen hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
+DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md and DISTRESS_AID_AND_CLOSED_SESSIONS.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild eighteen hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
 IRS filings), rescue_plan_projects.csv (from Treasury), state_contaminated_sites.csv (from the State's map layer), rescue_plan_reclassified.csv (checked below), earlier_claims_checked.csv, public_building_permits.csv (from the State's permit data), water_violations.csv and epa_water_orders.csv (from EPA)
@@ -2131,6 +2131,103 @@ check('State totals fall', round(146651.64 - 118497.74, 2), 28153.90)
 save('opioid_money.csv', ['State_report_through', 'received_in_period', 'total_received_since_2022', 'spent_in_period', 'unspent_reported', 'audits_total_received_by_December_2025'], [
  ('2023-06-30', '', '24137.67', '0.00', '', ''), ('2024-06-30', '50664.31', '74801.98', '0.00', '66946.75', ''),
  ('2025-06-30', '71849.66', '146651.64', '10718.63', '61131.03', '116655.92'), ('2026-06-30', '18006.42', '118497.74', '21308.97', '85266.16', '')])
+
+# ---------- twenty-third review: DISTRESS_AID_AND_CLOSED_SESSIONS.md ----------
+# Words and amounts from the State aid applications are typed in; only the Township side is rechecked.
+# BBBBB hotel bills in the 24 months before each application
+_H = ('HOTEL', 'CASINO', 'RESORT', 'BORGATA', 'CAESAR', 'HARRAH', 'TROPICANA', 'SHERATON', 'MARRIOTT', 'HILTON', 'HOLIDAY INN', 'GOLDEN NUGGET', 'HYATT', 'WYNDHAM')
+_hot = [(d, po, a, v, f, p) for d, po, a, v, f, p in q("select meeting_date,po_number,amount,vendor,source_file,page_number from payments where meeting_date between '2016-01-01' and '2021-12-31' and (" + ' or '.join(f"upper(vendor) like '%{w}%'" for w in _H) + ") order by 1,2")]
+_min = [('2014-05-06_minutes_Minutes_65b708.pdf', 145, '14-00892', 'CEAN PLACE RESORT', 781.92), ('2014-08-05_minutes_Minutes_dc8469.pdf', 176, '14-02072', 'GRAND HOTEL', 738), ('2015-02-03_minutes_Minutes_ccfca6.pdf', 151, '14-04597', 'LAQUINTA HOTEL', 207),
+ ('2015-07-21_minutes_Minutes_fe5eee.pdf', 46, '15-01862', 'THE GRAND HOTEL', 760), ('2015-10-06_minutes_Minutes_d32387.pdf', 196, '15-02765', 'BORGATA CASINO', 1020), ('2015-10-06_minutes_Minutes_d32387.pdf', 196, '15-02755', 'BORGATA CASINO', 1530),
+ ('2015-10-06_minutes_Minutes_d32387.pdf', 206, '15-02963', 'TROPICANA CASINO', 570), ('2015-10-20_minutes_Minutes_7792b2.pdf', 59, '15-03554', 'RESORTS CASINO HOTEL', 736), ('2015-10-20_minutes_Minutes_7792b2.pdf', 61, '15-03081', 'TROPICANA CASINO', 190),
+ ('2015-11-05_minutes_Minutes_a17076.pdf', 52, '15-02808', "SALLY'S ATLANTIC CITY", 274), ('2015-11-05_minutes_Minutes_a17076.pdf', 54, '15-02828', "BALLY'S ATLANTIC CITY", 274),
+ ('2015-11-05_minutes_Minutes_a17076.pdf', 56, '15-03595', 'THE WATERCLUB AT BORGATA', 350), ('2015-11-05_minutes_Minutes_a17076.pdf', 56, '15-02814', 'BORGOTA HOTEL CASINO', 310)]
+for f, p, po, v, a in _min: quote(f, p, f'{v} {a:,.2f}')
+_all = sorted([(f[:10], po, float(a), v, f, p) for f, p, po, v, a in _min] + _hot)
+_app = {2016: '2016-04-26', 2017: '2017-03-31', 2018: '2018-05-25', 2019: '2019-06-04', 2020: '2020-04-03', 2021: '2021-04-09'}
+_win = {}
+for y, d in _app.items():
+    lo = (dt.date.fromisoformat(d) - dt.timedelta(days=730)).isoformat(); x = [r for r in _all if lo <= r[0] <= d]; _win[y] = (lo, len(x), round(sum(r[2] for r in x), 2))
+check('hotel bills before each application', _win, {2016: ('2014-04-27', 13, 7740.92), 2017: ('2015-04-01', 20, 10314.28), 2018: ('2016-05-25', 25, 11128.07), 2019: ('2017-06-04', 27, 11745.0), 2020: ('2018-04-04', 23, 8079.68), 2021: ('2019-04-10', 12, 3492.68)})
+save('hotel_payments.csv', ['meeting_date', 'purchase_order', 'amount', 'payee_as_printed', 'source_file', 'page'], [(d, po, f'{a:.2f}', v, f, p) for d, po, a, v, f, p in _all if d <= '2021-04-09'])
+quote('2020-06-04_minutes_Minutes_faf86a.pdf', 67, 'each commissioner makes those decisions based upon need in their departments'); quote('2020-06-04_minutes_Minutes_faf86a.pdf', 66, 'Twenty-seven people going to Atlantic City')
+quote('2018-05-01_minutes_Minutes_bc0a0d.pdf', 70, "annual Municipal Clerk's Association meeting in Atlantic City")
+# health coverage left out of the same applications (2016 figure read from the scanned page)
+check('2016 officials coverage', round(20109.24 + 2 * 31343.40, 2), 82796.04)
+quote(FIN(2021, 'Adopted_User%'), 9, '$61,872.72'); quote(FIN(2021, 'Adopted_User%'), 9, '$63,017.49')
+# CCCCC medical school
+quote('2016-08-02_minutes_Minutes_d42b3e.pdf', 29, 'Nutley will essentially be made whole'); quote('2016-08-02_minutes_Minutes_d42b3e.pdf', 46, 'pretty close in some cases exactly the same amount as regular taxes would pay')
+quote('2018-10-16_minutes_Minutes_430bd8.pdf', 22, 'results in this medical school paying full taxation on the site'); quote('2018-11-07_minutes_Minutes_cc8525.pdf', 135, 'had to pay 100 percent of the municipal and school tax')
+quote('2020-05-05_minutes_Minutes_5abbea.pdf', 13, 'we negotiated them at 100% coverage for our local tax'); quote('2020-04-21_minutes_Minutes_356b99.pdf', 40, 'it does take up 11 acres'); quote('2020-04-21_minutes_Minutes_356b99.pdf', 40, 'we obtained a commitment from the state')
+for y, v in ((2019, 330089.08), (2020, 334762.36), (2021, 326846.44)): in_audit(y, 'Seton Hall University Medical School', v)
+quote(AUD[2025], 82, 'in lieu of taxes on the improvements'); quote(AUD[2025], 82, 'equal to $379,663')
+check('regular State aid', (2600000 + 2647630, 5310204 - 2647630), (5247630, 2662574)); in_audit(2021, 'Consolidated Municipal Property Tax Relief Aid', 2600000); in_audit(2021, 'Energy Receipts Tax', 2647630); in_audit(2025, 'Energy Receipts Tax', 5310204.38)
+quote('2018-10-02_minutes_Minutes_dc93bd.pdf', 34, '$21,525,000'); check('aid to 2018', 2750000 + 5500000 + 5500000 + 3675000 + 4100000, 21525000); check('aid to 2020', 21525000 + 2 * 3250000, 28025000)
+quote('2021-08-17_minutes_BOC_Minutes_-_8-17-21_6c8278.pdf', 19, 'Half of that has been allocated to the school')
+# DDDDD savings while aid came in
+_sur = {2016: 6383923.22, 2017: 6317397.81, 2018: 6378126.57, 2019: 6428478.82, 2020: 6264513.26, 2021: 6605369.76}
+_sav = {2016: 5117482.62, 2017: 6322913.94, 2018: 9175892.53, 2019: 11110101.47, 2020: 11346647.70, 2021: 12602067.59}
+_res = {int(k[4:]): float(v) for k, v in [r for r in csv.DictReader(open(os.path.join(HERE, 'data', 'reserve_balances.csv'))) if r['account'] == 'Total'][0].items() if k != 'account'}
+check('five savings accounts', {y: _res[y] for y in _sav}, _sav)
+for y, p in ((2016, 13), (2017, 12), (2018, 12), (2019, 13), (2020, 14), (2021, 14)): quote(AUD[y], p, f'{_sur[y]:,.2f}')
+check('savings and surplus grew', round(_sur[2020] + _sav[2020] - _sur[2016] - _sav[2016], 2), 6109755.12); check('aid 2017 to 2020', 3675000 + 4100000 + 3250000 + 3250000, 14275000)
+check('32 days', (dt.date(2020, 5, 5) - dt.date(2020, 4, 3)).days, 32); quote('2020-05-05_minutes_Minutes_5abbea.pdf', 13, 'has historically been financially very strong')
+quote('2020-06-04_minutes_Minutes_faf86a.pdf', 34, 'a few million dollars'); quote('2020-06-04_minutes_Minutes_faf86a.pdf', 35, 'Not at this time')
+_bo = {2015: {'ORD 3321': 783750, 'ORD 3323': 1279393, 'ORD 3331': 855900, 'ORD 3332': 3333000}, 2016: {'ORD 3344': 933375, 'ORD 3345': 437000}, 2017: {'ORD 3369': 87529, 'ORD 3371': 388550, 'ORD 3372': 1122234},
+       2018: {'ORD 3407': 313500, 'ORD 3408': 1586500}, 2019: {'ORD 3423': 365750, 'ORD 3425': 1810650}, 2020: {'ORD 3455': 2020175, 'ORD 3456': 380000, 'ORD 3458': 182790}}
+for y, O in _bo.items():
+    for m, a in O.items():
+        check(f'{m} amount', _one("select count(*) from agenda_items where measure_id=? and description like ?", m, f'%{a:,}%') > 0, True)
+        if m != 'ORD 3331': check(f'{m} adopted', _one("select count(*) from votes where measure_id=? and action='adoption' and vote='AYE'", m) >= 3, True)
+quote('2015-12-15_minutes_Minutes_394e43.pdf', 132, 'finally adopted on December 15, 2015 (#3331)')
+check('borrowing approved', {y: sum(O.values()) for y, O in _bo.items()}, {2015: 6252043, 2016: 1370375, 2017: 1598313, 2018: 1900000, 2019: 2176400, 2020: 2582965}); check('land bonds', 855900 + 3333000, 4188900)
+save('distress_aid_answers.csv', ['application', 'signed', 'asked', 'awarded_per_State_page', 'surplus_at_year_end', 'five_savings_accounts_at_year_end', 'health_benefits_for_officials_disclosed', 'officials_covered_on_budget_forms', 'hotel_answer', 'hotel_bills_found_in_24_months', 'hotel_total', 'yearly_borrowing_promise', 'general_borrowing_approved'],
+ [(y, _app[y], ask, aw, f'{_sur[y]:.2f}', f'{_sav[y]:.2f}', 'no', cov, 'N/A', _win[y][1], f'{_win[y][2]:.2f}', pr, sum(_bo[y].values()) if y in _bo else '') for y, ask, aw, cov, pr in
+  ((2016, 5500000, 5500000, 3, '$1.2-$1.4 million'), (2017, 4675000, 3675000, 3, '$1.5 million'), (2018, 5500000, 4100000, 3, '$1.5 million'), (2019, 4100000, 3250000, 'form not fully posted', 'no figure'), (2020, 4100000, 3250000, 3, 'no figure'), (2021, 3250000, 162500, 3, 'no figure'))])
+# EEEEE closed sessions
+_MON = 'january february march april may june july august september october november december'.split()
+def _dates(T, yr):
+    out = [[_MON.index(m.group(1).lower()) + 1, int(m.group(2)), m.group(3)] for m in re.finditer(r'(' + '|'.join(_MON) + r')\s+(\d{1,2})(?:st|nd|rd|th)?,?\s*(20\d\d)?', T, re.I)]
+    out += [[int(m.group(1)), int(m.group(2)), ('20' + m.group(3))[-4:]] for m in re.finditer(r'\b(\d{1,2})/(\d{1,2})/(\d{2,4})\b', T)]
+    y = None
+    for o in reversed(out):      # a missing year is filled from the next year given
+        if o[2]: y = o[2]
+        else: o[2] = y or yr
+    return ['%s-%02d-%02d' % (o[2], o[0], o[1]) for o in out]
+_mt = {}
+for f, p, t in q("select source_file,page_number,text from pages where source_file>='2015' and source_file<'2027' and source_file like '%minutes%' and source_file not like '%planning%' and source_file not like '%zoning%' order by 1,2"): _mt.setdefault(f, []).append((p, flat(t)))
+_cl = {}
+for f, L in _mt.items():
+    T = ''; idx = []
+    for p, t in L: idx.append((len(T), p)); T += t + ' '
+    for m in re.finditer(r'(clos\w*,? (executive )?session|executive session|excluded from (the )?discussions?)[^.]{0,60}?(to|discuss\w*)[^.]{0,220}\.', T, re.I):
+        w = m.group(0)
+        if not re.search(r'discuss', w, re.I) or re.search('minutes', w[:60], re.I): continue
+        _cl.setdefault(f[:10], (f, [p for a, p in idx if a <= m.start()][-1]))
+_ok = {}
+for kind in ('agenda', 'minutes'):
+    for f, p, t in q("select source_file,page_number,text from pages where source_file>='2014' and source_file<'2027' and source_file like ? and source_file not like '%planning%' and lower(text) like '%executive session%' order by 1,2", f'%{kind}%'):
+        T = flat(t)
+        for m in re.finditer(r'executive session (meeting )?minutes?|minutes[^.]{0,40}executive session|executive session[^.]{0,30}minutes', T, re.I):
+            seg = re.split(r'COMMISSIONER \w+: (Move|So move|I move)|Communications|Proclamation|Correspond|Reports? ?:|Public (Hearing|Comment)', T[m.end():m.end() + 420])[0]
+            for x in _dates(seg, f[:4]):
+                if x <= f[:10]: _ok.setdefault(x, []).append((f[:10], f, p))
+_cr = []
+for d, (f, p) in sorted(_cl.items()):
+    a = min(_ok[d]) if d in _ok else None
+    _cr.append((d, f, p, a[0] if a else '', (dt.date.fromisoformat(a[0]) - dt.date.fromisoformat(d)).days if a else ''))
+_w = sorted(r[4] for r in _cr if r[4] != '')
+check('closed nights, approvals, middle wait', (len(_cr), len(_w), (_w[63] + _w[64]) / 2), (180, 128, 37.0))
+check('slowest approvals', {r[0]: r[3:] for r in _cr if r[4] != '' and r[4] >= 133}, {'2025-07-15': ('2026-02-03', 203), '2024-10-01': ('2025-02-18', 140), '2025-01-07': ('2025-05-20', 133), '2025-05-06': ('2025-09-16', 133), '2018-08-07': ('2018-12-18', 133)})
+save('closed_sessions.csv', ['night', 'minutes_file', 'page', 'first_later_approval_found', 'days'], _cr)
+check('law on closed sessions', 'Stating as precisely as possible, the time when and the circumstances under which' in flat(law('N.J.S.A. 10:4-13')), True)
+quote('2022-02-15_minutes_BOC_Minutes_-_2-15-22_a27ed0.pdf', 36, 'the closed session minutes are made public')
+_j23 = _one("select distinct source_file from pages where source_file like '2023-06-20_minutes%'"); _d23 = _one("select distinct source_file from pages where source_file like '2023-12-19_minutes%'")
+quote(_j23, 13, 'The time is now 7:23'); quote(_j23, 13, 'The time is now 10:43'); quote(_j23, 12, 'without adversely affecting the Township of Nutley'); quote(_d23, 13, 'The time is 7:13'); quote(_d23, 13, 'The time is now 8:59')
+# FFFFF rescue squad
+quote('2021-03-16_minutes_BOC_Minutes_-_3-16-21_2b84ab.pdf', 30, 'there was some wrongdoings up there by one person unfortunately'); quote('2021-04-06_minutes_BOC_Minutes_-_4-6-21_1c5978.pdf', 11, '$203,500')
+check('no fraud named near the squad', [f for f, t in q("select source_file,lower(text) from pages where source_file>='2019' and source_file<'2027' and source_file not like 'N.J.%' and (lower(text) like '%rescue squad%' or lower(text) like '%nvers%' or lower(text) like '%emergency squad%')") if re.search(r'fraud|theft|stole|misappropriat|embezz', t)], [])
+quote('2013-01-03_minutes_Minutes_2fe1b1.pdf', 5, 'a result of an audit that the IRS is conducting here in Nutley')
 
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))

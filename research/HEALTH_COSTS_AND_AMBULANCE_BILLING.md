@@ -114,7 +114,7 @@ These are the forms' own estimates.
 - **The share is small because the pay is small.** Officials pay about 3.4% of the premium in 2026 and employees about 26.9%. The State sets the rates by salary.
 - **Whether they qualify is a fair question.** Under a law in force since May 2010, an elected officer needs hours "fixed at 35 or more per week", or coverage held without a break since then (N.J.S.A. 52:14-17.26). Four of the five commissioners were already in office, so three could qualify that way. I found no vote that fixes commissioners' hours.
 - **It wasn't mentioned in a related debate.** On March 10, 2017 the Board discussed ending benefits for part-time staff (pp.19–30). In those pages nobody said that three elected officials were covered.
-- **The State was told otherwise for two years.** On the 2017 and 2018 State checklists the Township answered Yes to keeping part-time elected officials off the plan, after answering No in 2014 to 2016 ([WWWW](STATE_CHECKLIST_LEAD_AND_HOUSING.md)).
+- **The State was told otherwise for two years.** On the 2017 and 2018 State checklists the Township answered Yes to keeping part-time elected officials off the plan, after answering No in 2014 to 2016 ([WWWW](STATE_CHECKLIST_LEAD_AND_HOUSING.md)). Six State aid applications from 2016 to 2021 also ask about health benefits for elected officials, and list only their pay ([BBBBB](DISTRESS_AID_AND_CLOSED_SESSIONS.md)).
 - **Two forms show an old figure.** The 2024 and 2025 staffing pages still print $65,560.00. The health pages in the same forms print $86,138.47 and $103,747.43.
 
 ## UUUU. Small orders, large totals

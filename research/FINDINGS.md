@@ -23,7 +23,7 @@ Details and sources for these are in [ORGANIZATIONS.md](ORGANIZATIONS.md). I'd p
 
 | | Finding | Amount | How strong |
 |---|---|---:|---|
-| A | The rescue squad told the IRS a former officer had misappropriated money. No Board record found mentions it, though the Township took over the squad | $131,527 | On the record |
+| A | The rescue squad told the IRS a former officer had misappropriated money. The Board said publicly only that one person had done "some wrongdoings", but told the State of "a financial fraud" ([FFFFF](DISTRESS_AID_AND_CLOSED_SESSIONS.md)) | $131,527 | On the record |
 | B | Auditors say three years running that a senior housing tax agreement "was not available" | $199,842 less tax in 2025 | On the record |
 | C | Published tax-deal billings repeat to the cent and don't match collections | up to $234,937 apart | On the record |
 | D | A youth football booster club was paid 123 times with no agreement found; the IRS lists its exemption as revoked in 2014 | $259,075 | Strong question |
@@ -261,6 +261,18 @@ Details, facts against and sources are in [STATE_CHECKLIST_LEAD_AND_HOUSING.md](
 | YYYY | The 65 affordable apartments promised on the old Roche site aren't on any posted State tax credit list from 2024 to 2026 | up to $500,000 committed | Strong on the posted lists |
 | ZZZZ | Four State reports on opioid settlement money don't agree with each other or with the audits | $28,153.90 apart | Medium; probably bookkeeping |
 | AAAAA | Smaller checklist answers I couldn't match to the records | | Weak to medium |
+
+### Added in the twenty-third review
+
+Details, facts against and sources are in [DISTRESS_AID_AND_CLOSED_SESSIONS.md](DISTRESS_AID_AND_CLOSED_SESSIONS.md).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| BBBBB | Six applications for State distress aid list only the commissioners' pay when asked about health benefits, and answer "N/A" on hotel stays. The Township's records show both | about $62,000 to $83,000 a year in coverage; $3,493 to $11,745 in hotel bills per form | Strong on the words and payments |
+| CCCCC | Residents were told the medical school pays full local tax. The State was told it causes a permanent loss | over $3 million a year | Strong on the words; both can be true |
+| DDDDD | The State was told of "financial distress". Residents heard "very strong" 32 days later. Savings and surplus grew while the aid came in | up $6,109,755, 2016 to 2020 | Strong on the figures; much was set aside for tax appeals |
+| EEEEE | Closed meetings: a stock sentence on when the public can learn more, approvals up to 203 days later, and no release of minutes found | 180 nights since 2015 | Medium; posted records are incomplete |
+| FFFFF | The State was told the rescue squad ended partly because of "a financial fraud". Residents heard only of "some wrongdoings" | $131,527 | Strong on the words |
 
 ## 1. Gifts during a no-bid contract
 

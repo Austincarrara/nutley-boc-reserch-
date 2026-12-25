@@ -1,6 +1,6 @@
 # Action plan: what to do next
 
-Written December 25, 2026. This turns the twenty-two reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
+Written December 25, 2026. This turns the twenty-three reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
 
 ## Before December 31, 2026
 
@@ -18,12 +18,14 @@ A fifth, on ambulance billing: *"The contract with the ambulance billing firm en
 
 A sixth, on affordable housing: *"The 65-apartment Kingsland Street project isn't on the State's tax credit lists for 2024, 2025 or 2026. Has it applied, and when will it be built?"*
 
-Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract and Letter 14 for the housing papers. The answers may be perfectly good.
+A seventh, on closed meetings: *"The Board approves its closed-session minutes. Which ones since 2015 have been released to the public, and where can residents read them?"*
+
+Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract, Letter 14 for the housing papers and Letter 15 for the closed-session minutes. The answers may be perfectly good.
 
 ## What I recommend
 
 1. **Send Letters 1 and 9 first.** Letter 1 asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it. Letter 9 is about the December 31 deadline above.
-2. **Send Letters 2 to 5, then Letters 8 and 10 to 14, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
+2. **Send Letters 2 to 5, then Letters 8 and 10 to 15, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
 3. **Ask the State what only the State can answer** (Letters 6 and 7).
 4. **Look up the party committees by hand** on the State election commission's site, which blocks automated reading. Check gifts to the Nutley and Essex County committees of both parties from 2018 on, and compare the givers with Township vendors. Nobody has done this yet ([NNNN](PARTY_COMMITTEES_AND_SOURCES.md)).
 5. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
@@ -50,6 +52,7 @@ I ranked these by three things: how solid the records are, how much public money
 | 13 | The ambulance billing contract ended in May 2022, but $291,578.50 has been paid since ([QQQQ](HEALTH_COSTS_AND_AMBULANCE_BILLING.md)) | The contract now in force and the vote behind it | An extension was approved but not posted | The firm was paid for over four years without a valid contract |
 | 14 | The 65 affordable apartments promised on the old Roche site aren't on any posted State tax credit list from 2024 to 2026 ([YYYY](STATE_CHECKLIST_LEAD_AND_HOUSING.md)) | The tax credit applications and the State's replies | It applied for another kind of credit, or withdrew to try again | A promise made to a court has stalled without the public being told |
 | 15 | Five State checklists say audit problems weren't repeated, and the audits say they were ([WWWW](STATE_CHECKLIST_LEAD_AND_HOUSING.md)) | The checklists as filed, with comments, and any State reply | The State accepted a narrow reading of "findings" | Officials certified wrong answers that affected State aid |
+| 16 | Six State aid applications leave out commissioners' health coverage and answer "N/A" on hotel stays. The Township's own records show both ([BBBBB](DISTRESS_AID_AND_CLOSED_SESSIONS.md)) | The signed applications with attachments, and any correction | The attachments disclosed them, or the State already knew | Officials certified incomplete answers while asking for millions in aid |
 
 Also worth asking about later: the data center plan's 30-year rule and whether an agreement for that site exists ([NNN](SPILL_DATA_CENTER_AND_BIDS.md)), the tree contract's "low bidder" claim ([OOO](SPILL_DATA_CENTER_AND_BIDS.md)), the rescue money spent on the Board's own chambers ([X](PURCHASING_AND_GRANTS.md)), the unsigned vote sheet for RES 349-25 ([DD](ABSENCES_AND_ABSTENTIONS.md)), and the storm reserve ([VV](TAX_DEALS_AND_RESERVES.md)). The dates Commissioner Evans joined two hospital boards ([AAAA](EARLIER_RESEARCH_REVIEW.md)) and the school board president's Township job ([BBBB](EARLIER_RESEARCH_REVIEW.md)) are questions for the State's Local Finance Board and School Ethics Commission. Each report ends with its own full list.
 
@@ -384,6 +387,32 @@ This is a question, not a records request. It goes to the office that oversees t
 
 ---
 
+## Letter 15: the State aid applications and closed-session minutes
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records.
+>
+> 1. The Township's applications to the Division of Local Government Services for transitional or ratable destruction aid for 2014 to 2021, as signed, with every attachment and transition plan.
+> 2. The Division's written questions about those applications, the Township's replies, and any correction, including any about elected officials' health benefits or hotel stays. Please leave out names of people with health coverage.
+> 3. Any letter or agreement in which the State or the Governor's Office committed to permanent aid in connection with the medical school.
+> 4. The worksheet or schedule behind the yearly loss from the medical school site stated in the 2019, 2020 and 2021 applications.
+> 5. Minutes of the Board's closed sessions from January 1, 2015 to December 31, 2022, for matters that no longer need to be confidential. Please redact only what the law requires.
+> 6. Any list, policy or resolution on when closed-session minutes are reviewed and released.
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+You can also ask the State's Division of Local Government Services for items 1 to 3. It received them.
+
+---
+
 ## What to do with the answers
 
 | If you get | Then |
@@ -406,7 +435,7 @@ This is a question, not a records request. It goes to the office that oversees t
 | Bidding concerns, if the papers support them | The State Attorney General, or the U.S. Justice Department's Antitrust Division |
 | Drinking water notices and violations | State Department of Environmental Protection, Division of Water Supply; then EPA Region 2 |
 | Building permits | The Township's Construction Official first, then the State Department of Community Affairs, Division of Codes and Standards |
-| State checklist answers and State aid | Division of Local Government Services |
+| State checklist answers, aid applications and State aid | Division of Local Government Services |
 | Lead paint inspections in rentals | The Township first, then the State Department of Community Affairs |
 | Affordable housing tax credits | State Housing and Mortgage Finance Agency |
 | Who qualifies for the State health plan | State Division of Pensions and Benefits |

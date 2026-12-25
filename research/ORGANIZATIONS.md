@@ -8,7 +8,7 @@ A shared name is not proof of a shared person. Rows marked `[LEAD-UNVERIFIED]` r
 
 | # | Finding | Amount | How strong | What would settle it |
 |---|---|---:|---|---|
-| 1 | The rescue squad told the IRS a former officer had misappropriated money. No Board record found mentions it, though the Township took over the squad and its assets | $131,527 loss; $255,144 passed to the Township | On the record | The squad's audit, the transfer agreement, and any court order for repayment |
+| 1 | The rescue squad told the IRS a former officer had misappropriated money. The Board said publicly only that one person had done "some wrongdoings", though the Township took over the squad and its assets | $131,527 loss; $255,144 passed to the Township | On the record | The squad's audit, the transfer agreement, and any court order for repayment |
 | 2 | The Township couldn't give its auditors the tax agreement for a senior housing project. The group's board includes names matching the Public Works Manager, the Road Supervisor and a commissioner's son | $60,347 paid in 2025 instead of $260,189 | On the record; board names are matches | The signed 1998 agreement |
 | 3 | Published tax-deal billings are identical two years running and don't match what was collected | up to $234,937 apart | On the record | The billing analysis the auditor asked for |
 | 4 | A football booster club has been paid 123 times with no agreement found. The IRS lists a club of that name as having lost its tax exemption in 2014 | $259,075 since 2016 | Strong question | Invoices, the club's tax number, any agreement |
@@ -24,7 +24,8 @@ A shared name is not proof of a shared person. Rows marked `[LEAD-UNVERIFIED]` r
 **What the Board said in public.**
 
 - July 9, 2020: the Board hired Geltrude and Company for a "forensic audit" of the squad, 5–0 (RES 154-20). It rescinded the hire on July 21 (RES 162-20) and introduced an ordinance to dissolve the squad, citing "irregularities in management" (ORD 3449).
-- March 16, 2021, seven weeks after the news report: the Board took over the squad because its "ability to remain fiscally sound is becoming more difficult" (RES 66-21). No theft is mentioned.
+- March 16, 2021, seven weeks after the news report: the Board took over the squad because its "ability to remain fiscally sound is becoming more difficult" (RES 66-21). Commissioner Petracco said "there was some wrongdoings up there by one person unfortunately" (p.30). No theft or money is mentioned. (Corrected in the twenty-third review; I had missed this remark.)
+- April 9, 2021: the Township told the State the squad couldn't go on "given COVID and a financial fraud" ([FFFFF](DISTRESS_AID_AND_CLOSED_SESSIONS.md)). I found no public statement that says so.
 - April 4, 2023: the dissolving ordinance says that around 2020 the squad "became unable to continue" (ORD 3511). No theft is mentioned.
 
 **The money that moved.** The squad's last return shows $254,878 transferred to the Township on December 31, 2022. The Township's audits list a reserve of $255,144.08. It hasn't changed at any year-end from 2022 to 2025, and I found no plan for it.
@@ -36,7 +37,7 @@ A shared name is not proof of a shared person. Rows marked `[LEAD-UNVERIFIED]` r
 **Questions**
 
 - Does the Township now own any claim to repayment or insurance, since it received the squad's assets?
-- Did the commissioners know about the loss when they voted on RES 66-21?
+- How much did the commissioners know about the loss when they voted on RES 66-21? Petracco's remark that night, and the State form 24 days later, suggest at least some of them knew.
 - Before the 2020 hire, Geltrude had given $5,400 to three members who voted for it (Kelly $4,000, Evans $1,150, Tucci $250). A speaker said the squad had also paid the firm "over $200,000 over the last 10 years". Was either point disclosed?
 
 The full sequence is in `data/rescue_squad_timeline.csv`.

@@ -61,7 +61,7 @@ All eight are in `data/capital_fund_transfers.csv`.
 | 2024 | $2,832,100 | $3,271,644 | $439,544 short |
 | 2025 | $2,745,218 | $3,371,228 | $626,010 short |
 
-- **The claim was fair when made.** The deals together matched local tax through 2022, though the medical school's fell short every year. By 2025 the three brought in 81%.
+- **The claim was fair when made.** The deals together matched local tax through 2022, though the medical school's fell short every year. In 2019 to 2021 the Township told the State the school causes a permanent loss of $2.3 million to over $3 million a year ([CCCCC](DISTRESS_AID_AND_CLOSED_SESSIONS.md)). That compares it with what Roche used to pay. By 2025 the three brought in 81%.
 - **The payments don't all rise 2% a year.** The two Metro Boulevard minimums do. The medical school's base charge rises 5% every five years (2025 audit pp.82–84).
 - **The schools' share was described two ways.** In 2020 Evans spoke of money "set aside for the pilot that are due to the school" (March 6, p.6) and a piece "allocated separately" for schools (May 5, p.13). In 2025 Evans said "They're all municipal revenues" (May 6, p.63).
 - **Where the school-rate part went.** By the tax rates, about $8.0 million of the $14,185,722 collected through 2025 matches the school rate. The audits show it held in Township reserves, then used in Township budgets. The Board has since set aside $1,750,000 for school buildings (ORD 3519, 3527 and 3592) and used $1,774,028 of tax-deal reserves toward 777 Bloomfield Avenue. The first payment to the schools I found was in November 2023.
@@ -128,6 +128,11 @@ On April 7, 2026 the Township paid the police and fire pension system $721,172.3
 | November 8, 2017 | "we have exceeded the minimum requirement" (Evans, on the State checklist) | **Not quite** | The score was 21. The minimum was 21 |
 | October 15, 2024 and October 21, 2025 | Checklist scores of 41.5 and 40, above the minimums of 35 and 32 (Evans) | **Held up** | The State's file agrees |
 | May 6, 2025 | "I have every expectation that we will, we will move on that" (Evans, on the 65 affordable apartments) | **Not borne out so far** | On no posted State tax credit list from 2024 to 2026 ([YYYY](STATE_CHECKLIST_LEAD_AND_HOUSING.md)) |
+| October 16, 2018 | The deal "results in this medical school paying full taxation on the site" (special counsel Inglesino) | **Only half the picture** | The State was told of a "Permanent Tax Loss" from the same school ([CCCCC](DISTRESS_AID_AND_CLOSED_SESSIONS.md)) |
+| May 5, 2020 | The Township "has historically been financially very strong" (budget presentation) | **Told differently to the State** | 32 days earlier: "under financial distress" ([DDDDD](DISTRESS_AID_AND_CLOSED_SESSIONS.md)) |
+| February 15, 2022 | "the closed session minutes are made public" (Mayor Tucci) | **No example found** | No release on any agenda or in any posted file since 2015 ([EEEEE](DISTRESS_AID_AND_CLOSED_SESSIONS.md)) |
+| April 2016 to April 2021 | "N/A" to paying for hotel stays (six State aid applications) | **Contradicted by the bill lists** | 12 to 27 hotel bills in the two years before each form ([BBBBB](DISTRESS_AID_AND_CLOSED_SESSIONS.md)) |
+| October 2, 2018 and April 21, 2020 | $21,525,000, then $28 million, of State aid received (Evans) | **Held up** | The State's page agrees |
 
 The housing, water and budget-slide rows were added in the twelfth review. Details are in [HOUSING_SEWER_AND_TRUST_FUNDS.md](HOUSING_SEWER_AND_TRUST_FUNDS.md). The ORD 3535 row was added in the thirteenth. Details are in [PARK_LAND_AND_EARLY_AWARDS.md](PARK_LAND_AND_EARLY_AWARDS.md). The seven rows from August 7, 2018 to October 20, 2026 were added in the fifteenth. Details are in [SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md). The four rows before the last two were added in the eighteenth. Details are in [DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md). The last two were added in the nineteenth. Details are in [WATER_AND_BUILDING_PERMITS.md](WATER_AND_BUILDING_PERMITS.md).
 
