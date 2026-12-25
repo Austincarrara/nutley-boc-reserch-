@@ -6,7 +6,7 @@ Usage: python3 research/build_research.py [path/to/boc.sqlite3]
 Opens the database read-only. The main quotations, votes and totals used in FINDINGS.md,
 ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTIFICATIONS.md,
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
-PATTERNS_AND_PRICES.md and TAX_DEALS_AND_RESERVES.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild ten hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
+PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md and HOUSING_SEWER_AND_TRUST_FUNDS.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild ten hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
 IRS filings), rescue_plan_projects.csv (from Treasury) and rescue_plan_reclassified.csv (checked below). It does recheck the Township
@@ -1191,6 +1191,77 @@ packet('2026-07-07_minutes', 12, 'right before they were about to leave with the
 check('IPS 2026 orders', paid("po_number in ('26-00076','26-01628','26-02794') and upper(vendor) like '%IPS%'"), 35687.77)
 packet('2026-07-07_resolution', 10, '$35,000.00'); packet('2026-07-21_resolution', 1, 'allowable uses, compliance and procedural issues')
 check('late approvals', [days(a, b) for a, b in (('2017-01-01', '2017-10-03'), ('2021-01-01', '2021-11-30'), ('2021-01-01', '2021-09-21'), ('2024-02-07', '2024-08-20'))], [275, 333, 263, 195])
+
+# ---------- twelfth review: HOUSING_SEWER_AND_TRUST_FUNDS.md ----------
+# ZZ. housing fund. Columns: year, taken in, spent (all administration), year-end balance, all from the Township's own yearly fund reports
+HOUSE = [(2020, 265777.80, 11482.43, 886926.91), (2021, 48399.44, 26386.22, 908940.13), (2022, 57899.96, 11409.51, 955430.58), (2023, 72846.74, 3563.00, 1024714.32), (2024, 54144.97, 16890.04, 1061969.25), (2025, 218633.44, 28939.96, 1251662.73)]
+save('housing_trust_fund.csv', ['year', 'taken_in', 'payments_in_lieu', 'spent_on_administration', 'spent_on_housing', 'spent_on_affordability_assistance', 'year_end_balance'], [(y, a, 200000.00 if y == 2020 else 0.0, b, 0.0, 0.0, e) for y, a, b, e in HOUSE])
+fund = lambda y: page(q('select distinct source_file from pages where source_file like ?', f'undated_financial_{y}_Trust_Fund_Monitoring%')[0][0], 1)
+bal = 632631.54
+for y, a, b, e in HOUSE:
+    check(f'housing fund {y} adds up', round(bal + a - b, 2), e); bal = e
+    t = fund(y)
+    check(f'housing fund report {y}', [w in t for w in (f'${a:,.2f}', f'${b:,.2f}', f'${e:,.2f}', 'Housing Activity $0.00 $0.00 $0.00', 'Affordability Assistance $0.00 $0.00 $0.00', 'Payments in Lieu of Construction ' + ('$0.00 $200,000.00 $200,000.00' if y == 2020 else '$200,000.00 $0.00 $200,000.00'))], [True] * 6)
+check('housing fund since inception', ['$1,482,699.14' in fund(2025), '$231,036.41' in fund(2025), round(1482699.14 - 231036.41, 2), '$1,079,174.03' in fund(2021)], [True, True, 1251662.73, True])
+check('no year after 2020 could hold $250,000', max(a for y, a, b, e in HOUSE if y > 2020) < 250000, True)
+check('older than four years, no commitment found', round(1079174.03 - 231036.41 - 565000, 2), 283137.62)
+check('administration share', round(100 * 231036.41 / (1193303.96 + 89395.18)), 18)
+save('housing_unit_payments.csv', ['project', 'zoning_board_date', 'page', 'apartments_dropped', 'payment_due', 'payments_in_lieu_shown_in_fund_through_2025'], [('551 Centre Street', '2020-06-15', 1, 4, 200000, 200000), ('434-438 Centre Street', '2020-10-19', 1, 5, 250000, 0)])
+for d, p, w in (('2020-06-04_minutes', 50, 'The total contribution that has to be made to the trust fund is $450,000'), ('2020-06-04_minutes', 50, 'will be used for rehabilitation for qualifying households in Nutley'), ('2020-06-16_minutes', 42, 'help qualifying households do certain qualifying repairs'), ('2020-06-16_minutes', 42, 'very, very shortly'),
+                ('2020-06-15_other_board_Zoning', 1, '($50,000 for each of the four proposed units)'), ('2020-10-19_other_board_Zoning', 1, 'totaling $250,000'), ('2020-10-19_other_board_Zoning', 1, 'The motion was passed by a vote of 7-0'), ('2017-03-20_other_board_Zoning', 1, 'Frank Oliver, Summit Properties, LLC'), ('2008-05-20_minutes', 19, 'my husband, Frank Oliver'),
+                ('2012-01-17_minutes', 129, 'married to Frank Oliver'), ('2019-02-05_minutes', 35, 'one million dollars'), ('2021-03-16_resolution', 26, '64-21'), ('2024-04-16_resolution', 10, '$500,000.00 from its Affordable Housing Trust Fund'), ('2025-05-06_minutes', 84, "we're exempt")): packet(d, p, w)
+check('Cocchiola last vote', q("select max(meeting_date) from votes where commissioner='COCCHIOLA'")[0][0], '2012-01-25')
+check('builder settlement', ([f'{v:,}.00' in apage(y, p) for y, p, v in ((2019, 90, 300000), (2020, 92, 250000), (2021, 93, 250000), (2022, 91, 200000))], 300000 + 250000 + 250000 + 200000), ([True] * 4, 1000000))
+check('no minutes for April 16, 2024', q("select count(*) from pages where source_file like '2024-04-16%minutes%'")[0][0], 0)
+quote('2025-03-04_ordinance_BOC_Ord_3578_-_Adopt_f95175.pdf', 8, 'No more than 20% of all revenues collected from development fees may be expended on administration')
+
+# AAA. the sewer shift
+LEVY = {2023: 42043801.46, 2024: 42828417.20, 2025: 43876408.12, 2026: 47024396.68}
+SEWER = {2023: 0, 2024: 1745072.51, 2025: round(6056947.43 + 233936.75 + 86486.01, 2)}
+save('sewer_shift.csv', ['year', 'municipal_tax_levy', 'new_sewer_charges_collected', 'cost_moved_out_of_tax_budget'], [(y, v, SEWER.get(y, ''), {2024: 2673760, 2025: 2202589 + 181461}.get(y, '')) for y, v in LEVY.items()])
+for y in LEVY: check(f'{y} levy', LEVY[y] in {a for a, in q("select amount from budget_levy where budget_year=? and stage='adopted'", y)}, True)
+check('sewer sums', (SEWER[2025], round(LEVY[2025] + SEWER[2025], 2), round(LEVY[2025] + SEWER[2025] - LEVY[2023], 2), round(100 * (LEVY[2025] + SEWER[2025] - LEVY[2023]) / LEVY[2023], 1)), (6377370.19, 50253778.31, 8209976.85, 19.5))
+check('levy changes', (round(LEVY[2025] - LEVY[2023], 2), round(LEVY[2026] - LEVY[2025], 2), round(100 * (LEVY[2026] - LEVY[2025]) / LEVY[2025], 1), 2673760 + 2202589 + 181461), (1832606.66, 3147988.56, 7.2, 5057810))
+for y, p, w in ((2024, 43, '1,745,072.51'), (2025, 40, '6,056,947.43'), (2025, 40, '233,936.75'), (2025, 40, '86,486.01')): check(f'{y} audit p.{p} {w}', w in apage(y, p), True)
+for f, p, w in (('undated_financial_2024_Municipal_Budget_Presentation', 4, '2,673,760'), ('undated_financial_2025_Adopted_Municipal_Budget_Presentation', 4, '2,202,589'), ('undated_financial_2025_Adopted_Municipal_Budget_Presentation', 4, '181,461'),
+                ('undated_financial_2026_Adopted_Municipal_Budget_Presentation', 16, 'has zero impact on your tax levy'), ('undated_financial_2026_Adopted_Municipal_Budget_Presentation', 16, 'absorbed in the municipal budget without increasing the cost to taxpayers'), ('undated_financial_2026_Adopted_Municipal_Budget_Presentation', 9, 'Municipal & School W/S Usage 500,000'), ('undated_financial_2026_Adopted_Municipal_Budget_Presentation', 5, 'discontinued its $300,000 crossing guard contribution'),
+                ('2025-09-16_minutes', 50, 'the taxes did not go down'), ('2025-01-21_minutes', 41, "we don't have an answer yet"), ('2024-10-01_minutes', 36, 'are subsidizing the use elsewhere'), ('2025-03-04_minutes', 21, 'avoids the deficit')): packet(f, p, w)
+
+# BBB. rates proposed December 1, 2026
+RATES = [('Water minimum, first 500 cubic feet', 22.97, 35.00), ('Sewer base charge, 1 to 4 homes', 30.00, 45.00), ('Water above the minimum, per 1,000 cubic feet', 45.94, 45.94), ('Sewer use, 1 to 4 homes, per 100 cubic feet', 5.30, 5.30)]
+save('december_2026_rates.csv', ['charge', 'now', 'proposed', 'percent_change'], [(n, a, b, round(100 * (b - a) / a)) for n, a, b in RATES])
+now, new = RATES[0][1] + RATES[1][1], RATES[0][2] + RATES[1][2]
+check('minimum bill', (round(now, 2), new, round(new - now, 2), round(4 * (new - now), 2), round(100 * (new - now) / now), round(100 * (new - now) / (now + 5.76 + 10.50))), (52.97, 80.0, 27.03, 108.12, 51, 39))
+W, S, OLD = '2026-12-01_ordinance_BOC_Ord_3634_-_Intro_58affd.pdf', '2026-12-01_ordinance_BOC_Ord_3635_-_Intro_438507.pdf', '2024-06-18_ordinance_BOC_Ord_3552_Adopt_59fb56.pdf'
+quote(W, 2, '($35.00) minimum'); quote(OLD, 2, '($22.97) minimum')
+check('sewer tiers', [any(w in page(f, p) for p in range(1, 5)) for f, w in ((S, '45.00'), (S, '5.30'), ('2025-05-06_ordinance_BOC_Ord_3581_-_Adopt_c69de0.pdf', '30.00'), ('2025-05-06_ordinance_BOC_Ord_3581_-_Adopt_c69de0.pdf', '10.50'))], [True] * 4)
+check('no December 15 minutes', q("select count(*) from pages where source_file like '2026-12-15%minutes%'")[0][0], 0)
+
+# CCC. the 2025 tax limit
+B24, B25, B26 = 'undated_financial_2024_Adopted_Municipal_Budget_c1bd9d.pdf', 'undated_financial_2025_Adopted_Municipal_Budget_b4cf49.pdf', 'undated_financial_2026_Adopted_Municipal_Budget_7efcce.pdf'
+for f, p, w in ((B25, 18, '1,862,161'), (B25, 18, '43,876,408.12'), (B25, 33, '206,936.72'), (B25, 33, '690,589.28'), (B25, 33, '876,501.98'), (B25, 71, '2,170,000.00'), (B25, 71, '307,839.00'), (B24, 26, '946,668'), (B25, 19, '1,634,438'), (B26, 11, '1,634,438'), (B26, 64, '50,000.00')): quote(f, p, w)
+check('building fund', (2170000 - 307839, round(206936.72 + 690589.28 + 876501.98, 2), 639974 + 390306 + 687770), (1862161, 1774027.98, 1718050))
+check('levy without the add-on', round(LEVY[2025] - (42070401.33 + 946668), 2), 859338.79)
+packet('2025-05-06_minutes', 44, "didn't affect taxes"); packet('2025-05-06_minutes', 59, "every year, you've been in compliance")
+
+# DDD. police forfeiture fund. Columns: year, in, out, year-end balance, Justice Department payments (federal fiscal year; hand-entered from its reports)
+COPS = [(2021, 9941.35, 7051.36, 191427.03, 6080), (2022, 111195.63, 13365.00, 289257.66, 74521), (2023, round(348619.04 + 4957.96, 2), 16120.09, 626714.57, 328258), (2024, round(25418.74 + 146301.32, 2), 32339.33, 766095.30, 173907), (2025, round(306632.67 + 180.51 + 15382.50, 2), 96473.08, 991817.90, 254974)]
+save('police_forfeiture_fund.csv', ['year', 'money_in', 'money_out', 'year_end_balance', 'justice_department_paid_federal_fiscal_year'], COPS)
+for a, b in zip(COPS, COPS[1:]): check(f'police fund {b[0]} adds up', round(a[3] + b[1] - b[2], 2), b[3])
+check('police fund sums', (sum(c[4] for c in COPS[1:]), round(sum(c[2] for c in COPS[1:4]), 2)), (831660, 61824.42))
+for y, p, w in ((2021, 34, '191,427.03'), (2022, 34, '289,257.66'), (2022, 106, '111,195.63'), (2023, 31, '626,714.57'), (2023, 89, '348,619.04'), (2024, 32, '766,095.30'), (2024, 106, '32,339.33'), (2025, 31, '991,817.90'), (2025, 105, '96,473.08')): check(f'{y} audit p.{p} {w}', w in apage(y, p), True)
+# these four pages were scanned sideways and their text is stored backwards, so both are searched for reversed
+check('federal schedule pages', ['SDRAWA LAREDEF' in apage(y, p) for y, p in ((2022, 147), (2023, 144), (2024, 147), (2025, 145))], [True] * 4)
+check('first federal schedule', ['Equitable'[::-1] in apage(y, p) for y, p in ((2022, 147), (2023, 144), (2024, 147), (2025, 145))], [False, False, False, True])
+check('2025 federal amount', '244,937.75'[::-1] in apage(2025, 145), True)
+check('Justice Department payment', paid("po_number='24-03422'"), 14648.28)
+
+# smaller items
+HAZ = [(2016, 224318.38, 75933.55, 1013422.33), (2017, 202517.47, 44725.29, 1171214.51), (2018, 129029.70, 103653.68, 1196590.53), (2019, 270535.78, 60110.61, 1407015.70), (2020, 199848.08, 262794.70, 1344069.08), (2021, 208738.18, 52602.46, 1500204.80), (2022, 190180.92, 64664.60, 1625721.12), (2023, 208731.92, 82089.14, 1752363.90), (2024, 189784.06, 370751.17, 1571396.79), (2025, 34926.72, 183950.02, 1422373.49)]
+save('hazmat_fund.csv', ['year', 'money_in', 'money_out', 'year_end_balance'], HAZ)
+for a, b in zip(HAZ, HAZ[1:]): check(f'hazmat fund {b[0]} adds up', round(a[3] + b[1] - b[2], 2), b[3])
+check('hazmat 2025 on audit pages', ('1,422,373.49' in apage(2025, 31), '34,926.72' in apage(2025, 105)), (True, True)); packet('2026-09-01_resolution', 10, 'compensate the Township of Nutley at an amount of $157,500')
+quote(B25, 15, '590,000.74')
 
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))

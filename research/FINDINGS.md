@@ -131,6 +131,18 @@ This review followed money the Township saves or is owed, and compared agendas w
 | XX | Public Safety moves salary money to spending almost every November or December | $2,599,156.46 since 2018 | On the record; mostly legal and mostly spent |
 | YY | Several agendas gave a different amount from the one approved | up to $340,000 | On the record; most look like typing errors |
 
+### Added in the twelfth review
+
+This review covered areas not tested before: trust funds, water and sewer, tax appeals, special meetings and changes of department. Details, facts against and sources are in [HOUSING_SEWER_AND_TRUST_FUNDS.md](HOUSING_SEWER_AND_TRUST_FUNDS.md). ZZ is the one to look at first.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| ZZ | Developers were to pay $450,000 in place of nine affordable apartments. The housing fund shows only $200,000, and nothing from it has ever been spent on housing | $250,000 not shown; $0 of $1,482,699.14 spent on housing | Strong on the figures; the reason isn't stated |
+| AAA | Sewer costs came off the property tax bill, but the municipal levy still rose. Levy plus sewer charges are up 19.5% in two years | $8,209,976.85 more in 2025 than in 2023 | On the record, and Evans said taxes didn't fall |
+| BBB | Rates proposed in December 2026 raise the smallest users' bills the most | about $108 a year, or 51% on the minimum charges | Strong; whether they passed isn't known |
+| CCC | A one-time payment for 777 Bloomfield Avenue raised the 2025 tax limit, though most of it came from savings | $1,862,161 | Weak to medium; State guidance seems to allow it |
+| DDD | The police forfeiture fund grew fivefold in four years, with no public discussion found | $191,427.03 to $991,817.90 | Solid; the money looks accounted for |
+
 ## 1. Gifts during a no-bid contract
 
 - **Contract.** RES 323-23 (December 19, 2023) hired Iacullo, Martino & Reinitz for tax appeals as "a non-fair and open contract", up to $42,000, "from January 1, 2024 through December 31, 2024". It says "the contract will prohibit them from making any reportable contributions through the term of the contract" (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.9). All five members voted yes, Tucci included.

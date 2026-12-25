@@ -105,6 +105,12 @@ On April 7, 2026 the Township paid the police and fire pension system $721,172.3
 | January 7, 2025 | The schools' $220,000 rent is "about" the 777 interest | **Close** | $240,303.53 after the premium; $339,055.55 before it |
 | May 6, 2025 | The auditor said surplus reached $8.2 million | **Held up** | $8.30 million at the end of 2024, slightly better than stated |
 | June 3, 2025 | Police jobs contract is "at no cost to the Township" | **Can't tell** | Township fee income fell from $255,432.50 in 2020 to $74,717.85 in 2024; cause unknown |
+| June 4, 2020 | Owners must pay the housing fund $450,000 | **Not borne out so far** | $200,000 recorded through 2025 |
+| June 16, 2020 | Housing money will help households with repairs, "very, very shortly" | **Not borne out so far** | $0 spent on housing through 2025 |
+| May 6, 2025 | "we're exempt" from new affordable units | **Held up** | The State's tables agree; 85 homes still count as needing repair |
+| 2026 budget slides, p.16 | $500,000 of water and sewer use was absorbed "without increasing the cost to taxpayers" | **Conflicts with p.9** | Listed there among the reasons the budget rose |
+
+The last four rows were added in the twelfth review. Details are in [HOUSING_SEWER_AND_TRUST_FUNDS.md](HOUSING_SEWER_AND_TRUST_FUNDS.md).
 
 Two more claims checked out: the Township did receive $4,500,000 for the Ciccolini site (2025 audit p.89), and the chambers project needed no bonds. The quoted words and pages are in `data/claims_checked.csv`.
 
