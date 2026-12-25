@@ -84,6 +84,7 @@ On September 19, 2023, before a $5,140,000 bond sale, Evans expected a rate "ver
 
 - **Rate:** the bonds carry 5% and 4% interest. Counting the $255,225.20 premium the Township received, the true cost is about 3.52%. That is about $1,082,000 of net interest, against roughly $748,000 at 2.5%.
 - **Debt:** general bonds rose from $9,591,000 to $13,106,000 that year (2023 audit p.55). I found no $5 million bond expiring.
+- **What some of it was for:** $1,294,881 went to Storm Ida repairs. In 2021 Evans said insurance and FEMA money would "reduce the amount of ultimate bonding". By the end of 2023 that money and the Township's own cash had covered the work without the bonds ([GGGGG](STORM_MONEY_AND_OLD_PROJECTS.md)).
 - **In fairness:** the rate was a forecast, and rates rose across the market that autumn. By the end of 2025 general bonds were back to $9,891,000.
 
 ## LL. An extra pension bill
@@ -133,6 +134,7 @@ On April 7, 2026 the Township paid the police and fire pension system $721,172.3
 | February 15, 2022 | "the closed session minutes are made public" (Mayor Tucci) | **No example found** | No release on any agenda or in any posted file since 2015 ([EEEEE](DISTRESS_AID_AND_CLOSED_SESSIONS.md)) |
 | April 2016 to April 2021 | "N/A" to paying for hotel stays (six State aid applications) | **Contradicted by the bill lists** | 12 to 27 hotel bills in the two years before each form ([BBBBB](DISTRESS_AID_AND_CLOSED_SESSIONS.md)) |
 | October 2, 2018 and April 21, 2020 | $21,525,000, then $28 million, of State aid received (Evans) | **Held up** | The State's page agrees |
+| November 4 and 30, 2021 | Insurance and FEMA money "will reduce the amount of ultimate bonding" for Storm Ida (Evans) | **Partly held up** | Bonds were $1,294,881, not the $6,412,500 allowed. But by the end of 2023 the work was covered without them ([GGGGG](STORM_MONEY_AND_OLD_PROJECTS.md)) |
 
 The housing, water and budget-slide rows were added in the twelfth review. Details are in [HOUSING_SEWER_AND_TRUST_FUNDS.md](HOUSING_SEWER_AND_TRUST_FUNDS.md). The ORD 3535 row was added in the thirteenth. Details are in [PARK_LAND_AND_EARLY_AWARDS.md](PARK_LAND_AND_EARLY_AWARDS.md). The seven rows from August 7, 2018 to October 20, 2026 were added in the fifteenth. Details are in [SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md). The four rows before the last two were added in the eighteenth. Details are in [DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md). The last two were added in the nineteenth. Details are in [WATER_AND_BUILDING_PERMITS.md](WATER_AND_BUILDING_PERMITS.md).
 

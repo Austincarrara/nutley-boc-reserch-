@@ -112,7 +112,7 @@ Many no-bid contracts say the vendor's gifts would not violate State law "or the
 
 This adds to finding 2 in [FINDINGS.md](FINDINGS.md#2-storm-ida-work), and partly weakens it.
 
-- Township audits show $3,077,893.20 in insurance and $1,820,588.90 in federal aid received for Ida from 2022 to 2024. FEMA lists 11 approved projects worth $2,657,224.27, with $2,404,043.39 in federal money committed (`data/fema_ida_projects.csv`).
+- Township audits show $3,077,893.20 in insurance and $1,820,588.90 in federal aid received for Ida from 2022 to 2024. FEMA lists 11 approved projects worth $2,657,224.27, with $2,404,043.39 in federal money committed (`data/fema_ida_projects.csv`). The Township also sold $1,294,881 in bonds for the same work, and $1,785,700.64 is unused ([GGGGG](STORM_MONEY_AND_OLD_PROJECTS.md)).
 - **For the Township.** Auditors tested the federal storm money for 2022 and 2023 and reported no findings (`undated_financial_2022_Audit_71a61f.pdf` pp.156–157; `undated_financial_2023_Audit_61eaa6.pdf` pp.154–155). Auditors test samples, so this doesn't show who chose the contractors.
 - **A new place to look.** RES 78-22 (March 15, 2022) hired Neglia Engineering for up to $37,400 to coordinate the Ida work, for the 12 months "from the date of Major Hurricane Ida" (`2022-03-15_resolution_BOC_Resolutions_-_3-15-22_0bc0d2.pdf` p.14). Its files should show how contractors were picked. The approval came about six months after the storm.
 - **Possible matches, not proven.** FEMA's pump station project is $290,388.75, and order 21-02824 to A. Gingerelli is $290,250.00. FEMA's Public Works cleanup is $233,157.40, and First Call Environmental was paid $216,638.90.

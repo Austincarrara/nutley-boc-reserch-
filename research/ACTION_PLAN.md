@@ -1,6 +1,6 @@
 # Action plan: what to do next
 
-Written December 25, 2026. This turns the twenty-three reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
+Written December 25, 2026. This turns the twenty-four reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
 
 ## Before December 31, 2026
 
@@ -20,12 +20,14 @@ A sixth, on affordable housing: *"The 65-apartment Kingsland Street project isn'
 
 A seventh, on closed meetings: *"The Board approves its closed-session minutes. Which ones since 2015 have been released to the public, and where can residents read them?"*
 
-Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract, Letter 14 for the housing papers and Letter 15 for the closed-session minutes. The answers may be perfectly good.
+An eighth, on Storm Ida: *"The storm accounts still hold $1.79 million, more than the $1.29 million the Township borrowed for them. What will that money be used for?"*
+
+Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract, Letter 14 for the housing papers, Letter 15 for the closed-session minutes and Letter 16 for the storm money. The answers may be perfectly good.
 
 ## What I recommend
 
 1. **Send Letters 1 and 9 first.** Letter 1 asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it. Letter 9 is about the December 31 deadline above.
-2. **Send Letters 2 to 5, then Letters 8 and 10 to 15, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
+2. **Send Letters 2 to 5, then Letters 8 and 10 to 16, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
 3. **Ask the State what only the State can answer** (Letters 6 and 7).
 4. **Look up the party committees by hand** on the State election commission's site, which blocks automated reading. Check gifts to the Nutley and Essex County committees of both parties from 2018 on, and compare the givers with Township vendors. Nobody has done this yet ([NNNN](PARTY_COMMITTEES_AND_SOURCES.md)).
 5. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
@@ -53,6 +55,7 @@ I ranked these by three things: how solid the records are, how much public money
 | 14 | The 65 affordable apartments promised on the old Roche site aren't on any posted State tax credit list from 2024 to 2026 ([YYYY](STATE_CHECKLIST_LEAD_AND_HOUSING.md)) | The tax credit applications and the State's replies | It applied for another kind of credit, or withdrew to try again | A promise made to a court has stalled without the public being told |
 | 15 | Five State checklists say audit problems weren't repeated, and the audits say they were ([WWWW](STATE_CHECKLIST_LEAD_AND_HOUSING.md)) | The checklists as filed, with comments, and any State reply | The State accepted a narrow reading of "findings" | Officials certified wrong answers that affected State aid |
 | 16 | Six State aid applications leave out commissioners' health coverage and answer "N/A" on hotel stays. The Township's own records show both ([BBBBB](DISTRESS_AID_AND_CLOSED_SESSIONS.md)) | The signed applications with attachments, and any correction | The attachments disclosed them, or the State already knew | Officials certified incomplete answers while asking for millions in aid |
+| 17 | The Township borrowed $1,294,881 for Storm Ida work that insurance, FEMA and its own cash ended up covering. $1,785,700.64 is unused ([GGGGG](STORM_MONEY_AND_OLD_PROJECTS.md)) | Deposit dates, the 2023 borrowing worksheet and any plan for the leftover | The big payments came after the sale, or more storm work is planned | Residents are paying interest on money that has sat unused |
 
 Also worth asking about later: the data center plan's 30-year rule and whether an agreement for that site exists ([NNN](SPILL_DATA_CENTER_AND_BIDS.md)), the tree contract's "low bidder" claim ([OOO](SPILL_DATA_CENTER_AND_BIDS.md)), the rescue money spent on the Board's own chambers ([X](PURCHASING_AND_GRANTS.md)), the unsigned vote sheet for RES 349-25 ([DD](ABSENCES_AND_ABSTENTIONS.md)), and the storm reserve ([VV](TAX_DEALS_AND_RESERVES.md)). The dates Commissioner Evans joined two hospital boards ([AAAA](EARLIER_RESEARCH_REVIEW.md)) and the school board president's Township job ([BBBB](EARLIER_RESEARCH_REVIEW.md)) are questions for the State's Local Finance Board and School Ethics Commission. Each report ends with its own full list.
 
@@ -410,6 +413,30 @@ This is a question, not a records request. It goes to the office that oversees t
 > [Date]
 
 You can also ask the State's Division of Local Government Services for items 1 to 3. It received them.
+
+---
+
+## Letter 16: the Storm Ida money, an old flood grant and permit fees
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records.
+>
+> 1. Deposit records showing the date and amount of each insurance and FEMA payment credited to Ordinances 3481 and 3483, from September 1, 2021 to today.
+> 2. The worksheet or memo used in August to October 2023 to set the amounts of $297,569 and $997,312 in Resolution 212-23.
+> 3. The official statement and final pricing for the $5,140,000 General Bonds of 2023.
+> 4. Any plan, resolution or memo since January 1, 2024 on using or cancelling the balances of Ordinances 3481 and 3483.
+> 5. FEMA's or the State's closeout letters for the Donna Court grants under Ordinances 3171 and 3172, and the deposit record for the $522,000 credited to one of them in 2025. Please redact homeowners' names and addresses.
+> 6. The construction official's yearly reports of fees and costs to the Board under N.J.A.C. 5:23-4.17, for 2016 to 2025.
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
 
 ---
 

@@ -78,7 +78,7 @@ Details and sources for these are in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_G
 | Y | A sound system for the chambers was bought on "a proposal", with no bid, State contract or co-op named | $147,974.38 | Strong question |
 | Z | Nutley's own bid limit may have stayed at $30,000 for eight years while large orders went unnamed | 65 more orders, $2,319,713 | Open question |
 | AA | One firm has held garbage and recycling since 2016; the 2024 garbage price rose 75%, or about 46% without the new carts | $13,946,443 paid | On the record |
-| BB | Money for a pond seems to have been credited to a much older flood grant | $522,000 | Likely bookkeeping error |
+| BB | Money for a pond seems to have been credited to a much older flood grant (fuller explanation in [HHHHH](STORM_MONEY_AND_OLD_PROJECTS.md)) | $522,000 | Likely bookkeeping error |
 | CC | The first "confirming orders" came three weeks after a new purchasing agent was hired | | Timing only |
 
 ### Added in the eighth review
@@ -273,6 +273,18 @@ Details, facts against and sources are in [DISTRESS_AID_AND_CLOSED_SESSIONS.md](
 | DDDDD | The State was told of "financial distress". Residents heard "very strong" 32 days later. Savings and surplus grew while the aid came in | up $6,109,755, 2016 to 2020 | Strong on the figures; much was set aside for tax appeals |
 | EEEEE | Closed meetings: a stock sentence on when the public can learn more, approvals up to 203 days later, and no release of minutes found | 180 nights since 2015 | Medium; posted records are incomplete |
 | FFFFF | The State was told the rescue squad ended partly because of "a financial fraud". Residents heard only of "some wrongdoings" | $131,527 | Strong on the words |
+
+### Added in the twenty-fourth review
+
+Details, facts against and sources are in [STORM_MONEY_AND_OLD_PROJECTS.md](STORM_MONEY_AND_OLD_PROJECTS.md).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| GGGGG | The Township borrowed for Storm Ida repairs that insurance, federal aid and its own cash ended up covering. More than the whole loan is unused, with no vote found to use it | $1,294,881 borrowed; $1,785,700.64 unused | Strong on the figures |
+| HHHHH | A flood buyout finished in 2013 is still on the books, with a federal grant "owed" that probably isn't coming | $1,069,012.20, now $547,012.20 | Strong on the figures; likely bookkeeping |
+| IIIII | Ten other old projects haven't moved in at least four years, despite yearly audit advice | $415,930.50 | Strong; small |
+| JJJJJ | Meters, court fines, interest and permits keep coming in well above budget | $4,144,604 over five years | Strong on the figures; legal |
+| KKKKK | Building permit fees must pay only for permit work. No posted report proves it | $6,215,817 in ten years | Weak; the totals look normal |
 
 ## 1. Gifts during a no-bid contract
 

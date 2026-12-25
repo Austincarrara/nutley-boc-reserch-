@@ -8,7 +8,7 @@ ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTI
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
 PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md,
 PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md, NOTICES_RATES_AND_PRICES.md, EARLIER_RESEARCH_REVIEW.md,
-DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md and DISTRESS_AID_AND_CLOSED_SESSIONS.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild eighteen hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
+DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md, DISTRESS_AID_AND_CLOSED_SESSIONS.md and STORM_MONEY_AND_OLD_PROJECTS.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild eighteen hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
 IRS filings), rescue_plan_projects.csv (from Treasury), state_contaminated_sites.csv (from the State's map layer), rescue_plan_reclassified.csv (checked below), earlier_claims_checked.csv, public_building_permits.csv (from the State's permit data), water_violations.csv and epa_water_orders.csv (from EPA)
@@ -2228,6 +2228,88 @@ quote(_j23, 13, 'The time is now 7:23'); quote(_j23, 13, 'The time is now 10:43'
 quote('2021-03-16_minutes_BOC_Minutes_-_3-16-21_2b84ab.pdf', 30, 'there was some wrongdoings up there by one person unfortunately'); quote('2021-04-06_minutes_BOC_Minutes_-_4-6-21_1c5978.pdf', 11, '$203,500')
 check('no fraud named near the squad', [f for f, t in q("select source_file,lower(text) from pages where source_file>='2019' and source_file<'2027' and source_file not like 'N.J.%' and (lower(text) like '%rescue squad%' or lower(text) like '%nvers%' or lower(text) like '%emergency squad%')") if re.search(r'fraud|theft|stole|misappropriat|embezz', t)], [])
 quote('2013-01-03_minutes_Minutes_2fe1b1.pdf', 5, 'a result of an audit that the IRS is conducting here in Nutley')
+
+# ---------- twenty-fourth review: STORM_MONEY_AND_OLD_PROJECTS.md ----------
+# FEMA and State-rule figures are typed in; the Township side is rechecked.
+# GGGGG Storm Ida: ORD 3481 and ORD 3483 together
+quote('2021-11-04_minutes_BOC_Minutes_-_11-4-21_6864d8.pdf', 16, 'we will determine whether or not how much we do need to bond after we receive insurance and FEMA settlement dollars')
+quote('2021-11-30_minutes_BOC_Minutes_-_11-30-21_746d66.pdf', 32, 'Whatever the reimbursements ultimately become, that will reduce the amount of ultimate bonding that would be necessary')
+quote('2023-09-19_minutes_BOC_Minutes_-_9-19-23_270425.pdf', 39, 'the annual commitment for capital spending that we do each year')
+check('no storm in the 2023 sale minutes', [p for p, t in q("select page_number,text from pages where source_file='2023-09-19_minutes_BOC_Minutes_-_9-19-23_270425.pdf'") if re.search(r'\bIda\b|tropical storm|hurricane', t, re.I)], [])
+for w in ('$297,569 bonds', '$997,312 bonds', '(#3481)', '(#3483)'): quote('2023-09-19_resolution_BOC_Resolutions_-_9-19-23_d300f2.pdf', 4, w)
+quote('2023-09-19_resolution_BOC_Resolutions_-_9-19-23_d300f2.pdf', 14, 'Wednesday, October 11, 2023'); quote('2023-09-19_resolution_BOC_Resolutions_-_9-19-23_d300f2.pdf', 10, 'maturing prior to October 1, 2031, are not subject to redemption')
+def near(y, start, *amounts):    # the ordinance number, then every amount within the next two printed lines
+    if APDF[y] is None: return
+    L = APDF[y].split('\n'); ok = False
+    for i, l in enumerate(L):
+        if re.match(rf'\s*{start}\b', l):
+            n = re.findall(r'[\d,]+\.\d\d', ' '.join(L[i:i + 3]))
+            ok = ok or all(f'{a:,.2f}' in n for a in amounts)
+    check(f'{start} in {y} audit', ok, True)
+# year: (spent 3481, spent 3483, insurance, federal aid, Township cash, bonds)
+_ida = {2021: (1170553.68, 29008.93, 0, 0, 542028.62, 0), 2022: (2845723.21, 188115.36, 1225304.37, 637218.60, 0, 0), 2023: (419282.36, 190839.51, 1852588.83, 952493.05, 0, 1294881), 2024: (61619.32, 684, 0, 230877.25, 0, 0), 2025: (43864.71, 0, 0, 0, 0, 0)}
+for y, a, b in ((2021, 1170553.68, 29008.93), (2022, 2845723.21, 188115.36), (2023, 419282.36, 190839.51), (2024, 61619.32, 684.0)): near(y, 3481, a); near(y, 3483, b)
+near(2021, 3481, 489528.62); near(2021, 3483, 52500); near(2022, 3481, 1225304.37, 637218.60); near(2023, 3481, 297569, 1852588.83, 952493.05); near(2023, 3483, 997312); near(2024, 3481, 230877.25); near(2025, 3481, 43864.71, 1144536.44); near(2025, 3483, 641164.20)
+_cash, _c = {}, 0
+for y, (a, b, i, f, t, bd) in _ida.items(): _c = round(_c + i + f + t + bd - a - b, 2); _cash[y] = _c
+check('storm cash by year', _cash, {2021: -657533.99, 2022: -1828849.59, 2023: 1660991.42, 2024: 1829565.35, 2025: 1785700.64}); check('printed storm cash', (round(-681025.06 + 23491.07, 2), round(-1664225.30 - 164624.29, 2), round(1019143.22 + 641848.20, 2), round(1188401.15 + 641164.20, 2), round(1144536.44 + 641164.20, 2)), tuple(_cash.values()))
+near(2021, 3481, 681025.06); near(2022, 3481, 1664225.30); near(2022, 3483, 164624.29); near(2023, 3481, 1019143.22); near(2023, 3483, 641848.20); near(2024, 3481, 1188401.15)
+_sp = round(sum(r[0] + r[1] for r in _ida.values()), 2); _in = round(sum(r[2] + r[3] for r in _ida.values()), 2)
+check('storm totals', (_sp, round(sum(r[2] for r in _ida.values()), 2), round(sum(r[3] for r in _ida.values()), 2), _in, round(100 * _in / _sp)), (4949691.08, 3077893.20, 1820588.90, 4898482.10, 99))
+check('without the bonds', (round(_cash[2023] - 1294881, 2), round(_cash[2025] - 1294881, 2)), (366110.42, 490819.64)); check('storm share of the sale', (round(100 * 1294881 / 5140000, 1), round(1082175 * 1294881 / 5140000, -3)), (25.2, 273000.0))
+_fm = [r for r in csv.DictReader(open(os.path.join(HERE, 'data', 'fema_ida_projects.csv')))]
+check('federal aid still due', (round(sum(float(r['federal_share']) for r in _fm), 2), round(sum(float(r['federal_share']) for r in _fm) - 1820588.90 - 522000, 2), 580000 * .9), (2404043.39, 61454.49, 522000.0))
+check('days from bids to park approval', (dt.date(2023, 11, 16) - dt.date(2023, 10, 11)).days, 36)
+check('law on leftover bond money', 'shall be used to pay such outstanding obligations' in flat(law('N.J.S.A. 40A:2-39')), True)
+for m, a, d in (('ORD 3594', '1,805,250', '2025-08-05'), ('ORD 3616', '2,018,750', '2026-06-16')):
+    check(m, (_one("select count(*) from agenda_items where measure_id=? and description like ?", m, f'%{a}%') > 0, _one("select count(*) from votes where measure_id=? and meeting_date=? and vote='AYE'", m, d) >= 3), (True, True))
+check('no vote on the storm leftovers found', q("select distinct measure_id from agenda_items where meeting_date>'2023-10-01' and (description like '%3481%' or description like '%3483%')"), [])
+save('storm_ida_money.csv', ['year', 'spent_ORD_3481', 'spent_ORD_3483', 'insurance', 'federal_aid', 'township_cash', 'bonds', 'cash_left_both', 'cash_left_without_the_bonds', 'source'],
+ [(y, *(f'{x:.2f}' for x in r), f'{_cash[y]:.2f}', f'{_cash[y] - (1294881 if y > 2022 else 0):.2f}', f'{y} audit, general capital fund schedules C-3, C-4 and improvement authorizations') for y, r in _ida.items()])
+# HHHHH Donna Court
+quote('2015-02-03_minutes_Minutes_ccfca6.pdf', 80, 'This project was completed in 2013')
+for y in range(2017, 2026): near(y, 3171, 413170.40)
+for y in range(2016, 2026): near(y, 3172, 756759.46)
+near(2025, 3171, 854500); near(2025, 3172, 1644000)
+_a, _b = round(854500 - 413170.40, 2), round(1644000 - 756759.46, 2)
+check('buyout', (_a, _b, round(_a + _b, 2), round(_a * .75, 2), round(_a * .75 + _b, 2), round(640875 + 1644000 - 1069012.20, 2)), (441329.60, 887240.54, 1328570.14, 330997.20, 1218237.74, 1215862.80)); check('75 percent', 640875 / 854500, .75)
+check('buyout left', (round(413170.40 + 756759.46, 2), round(413170.40 + 756759.46 - 1069012.20, 2), round(1218237.74 - 1215862.80, 2), round(1069012.20 - 522000, 2)), (1169929.86, 100917.66, 2374.94, 547012.20))
+quote('2016-12-20_resolution_Resolutions_00cd07.pdf', 15, 'deemed uncollectable'); check('RES 338-16', round(64740.24 + 14500.34 + 49957.69, 2), 129198.27)
+save('donna_court_reconciliation.csv', ['item', 'ORD_3171_FMA_grant', 'ORD_3172_RFC_grant', 'total', 'source'], [
+ ('set aside in 2011', '854500.00', '1644000.00', '2498500.00', 'ORD 3171 and ORD 3172, adopted July 5, 2011'), ('left at the end of 2025', '413170.40', '756759.46', '1169929.86', '2025 audit p.115'), ('spent', f'{_a:.2f}', f'{_b:.2f}', '1328570.14', 'worked out'),
+ ('grant booked', '640875.00', '1644000.00', '2284875.00', 'ordinance titles'), ('federal share of what was spent', '330997.20', '887240.54', '1218237.74', 'worked out at 75% and 100%'), ('grant shown as owed 2014 to 2024', '', '', '1069012.20', 'audits, see flood_grant_trail.csv'), ('grant received', '', '', '1215862.80', 'worked out'), ('pond payment credited here in 2025', '', '', '522000.00', '2025 audit p.110')])
+# IIIII old projects: same balance at the end of 2021 and 2025
+_old = {3029: ('11/20/07', 146502.65), 3116: ('09/01/09', 57826.88), 3149: ('11/09/10', 80774.13), 3196: ('03/06/12', 1588.67), 3214: ('07/17/12', 6015.27), 3216: ('09/04/12', 3522.37), 3292: ('08/05/14', 1218.29), 3321: ('10/06/15', 36387.73), 3324: ('10/20/15', 45867.63), 3391: ('07/07/18', 36226.88)}
+for o, (d, v) in _old.items(): near(2021, o, v); near(2025, o, v)
+check('old projects', (len(_old), round(sum(v for d, v in _old.values()), 2)), (10, 415930.50))
+save('old_project_balances.csv', ['ordinance', 'adopted_as_printed', 'balance_end_2021', 'balance_end_2025', 'note'], [(f'ORD {o}', d, f'{v:.2f}', f'{v:.2f}', '') for o, (d, v) in _old.items()] + [('ORD 3171', '07/05/11', '413170.40', '413170.40', 'Donna Court, counted separately'), ('ORD 3172', '07/05/11', '756759.46', '756759.46', 'Donna Court, counted separately')])
+quote(next(f for f in FILES if f.startswith('undated_financial_2015_Audit')), 153, 'A complete review of improvement authorizations will be made')
+for y, p in ((2016, 154), (2017, 155), (2020, 164), (2021, 165), (2022, 163), (2023, 161), (2024, 164)): check(f'auditor on old projects {y}', bool(re.search(r'improvement authorizations.{0,80}possible cancell?ation', page(AUD[y], p), re.I)), True)
+quote(AUD[2024], 164, 'pursue collection or cancel all receivable balances older than five years in fiscal year 2025'); quote(AUD[2025], 163, 'pursue collection or cancel all DOT and DEP receivable balances')
+check('2019 cleanup', round(85664.46 + 1695.47 + 51081.26 + 5087.65 + 61674.66, 2), 205203.50)
+# JJJJJ income: (budgeted, collected)
+_inc = {'Parking Meters': {2020: (125000, 223592), 2021: (150000, 325757.17), 2022: (151000, 341397.88), 2023: (151000, 371784.41), 2024: (300000, 340373.55), 2025: (305944, 441191.93)},
+ 'Municipal Court': {2020: (175000, 184649.89), 2021: (175000, 262028.64), 2022: (200000, 285559.94), 2023: (200000, 289750.69), 2024: (220000, 275993.92), 2025: (230000, 405438.09)},
+ 'Interest on Investments and Deposits': {2020: (100000, 148197.36), 2021: (100000, 68503.46), 2022: (65000, 176637.18), 2023: (100000, 842078.82), 2024: (712616.48, 1243471.12), 2025: (800000, 1310012.93)},
+ 'Uniform Construction Code Fees': {2020: (290000, 318160), 2021: (300000, 919972), 2022: (375000, 650349), 2023: (375000, 501527), 2024: (450000, 427629), 2025: (427000, 452708)}}
+for k, R in _inc.items():
+    for y, v in R.items(): in_audit(y, k, *v)
+_ex = {y: (round(sum(_inc[k][y][0] for k in _inc)), round(sum(_inc[k][y][1] for k in _inc)), round(sum(_inc[k][y][1] - _inc[k][y][0] for k in _inc)), round(sum(max(0, _inc[k][y - 1][1] - _inc[k][y][0]) for k in _inc))) for y in range(2021, 2026)}
+check('income over budget', _ex, {2021: (725000, 1576261, 851261, 149599), 2022: (791000, 1453944, 662944, 785261), 2023: (826000, 2005141, 1179141, 627944), 2024: (1682616, 2287468, 604851, 322524), 2025: (1762944, 2609351, 846407, 524524)})
+check('five years of income', (round(sum(_inc[k][y][1] - _inc[k][y][0] for k in _inc for y in range(2021, 2026)), 2), round(sum(max(0, _inc[k][y - 1][1] - _inc[k][y][0]) for k in _inc for y in range(2021, 2026)))), (4144604.25, 2409853))
+check('law on budgeting income', 'in excess of the amount actually realized in cash from the same source during the next preceding fiscal year' in flat(law('N.J.S.A. 40A:4-26')), True)
+save('income_budgeted_vs_collected.csv', ['source', 'year', 'budgeted', 'collected', 'collected_over_budget', 'collected_the_year_before', 'room_left_under_State_cap'],
+ [(k, y, f'{_inc[k][y][0]:.2f}', f'{_inc[k][y][1]:.2f}', f'{_inc[k][y][1] - _inc[k][y][0]:.2f}', f'{_inc[k][y - 1][1]:.2f}', f'{max(0, _inc[k][y - 1][1] - _inc[k][y][0]):.2f}') for k in _inc for y in range(2021, 2026)])
+# KKKKK permit fees; direct costs are pay and other expenses charged, typed from the audits
+_fee = {2016: 366936, 2017: 695061, 2018: 762129, 2019: 1121346, 2020: 318160, 2021: 919972, 2022: 650349, 2023: 501527, 2024: 427629, 2025: 452708}
+_dir = {2016: 365842.76, 2017: 390324.74, 2018: 390613.49, 2019: 407812.76, 2020: 387436.47, 2021: 420390.03, 2022: 435827.77, 2023: 493801.48, 2024: 458763.29, 2025: 477528.84}
+for y, v in _fee.items(): in_audit(y, 'Uniform Construction Code Fees', v)
+_part = {2016: (292629.57, 50860.19, 22353), 2017: (331676.35, 41670.39, 16978), 2018: (320759.91, 48667.58, 21186), 2019: (353512.87, 54299.89), 2020: (352226.39, 35210.08), 2021: (387626.05, 32763.98), 2022: (374155.80, 61671.97), 2023: (448636.48, 45165.0), 2024: (410220.07, 48543.22), 2025: (428981.38, 48547.46)}
+for y, P_ in _part.items(): check(f'permit office costs {y}', (round(sum(P_), 2), APDF[y] is None or all((f'{a:,.2f}' if a != 50860.19 else '9,639.81') in APDF[y] for a in P_)), (_dir[y], True))   # 2016 scan garbles 50,860.19; it is 60,500.00 less the printed 9,639.81
+check('permit fees', (sum(_fee.values()), round(sum(_dir.values()) / 1e6, 1)), (6215817, 4.2))
+save('permit_fees_and_costs.csv', ['year', 'fees_collected', 'direct_pay_and_expenses', 'note'], [(y, _fee[y], f'{_dir[y]:.2f}', 'includes the elevator inspection line' if y < 2019 else '') for y in _fee])
+quote(next(f for f in FILES if f.startswith('2021-10-05_minutes_BOC_Minutes')), 27, "our lines got crossed")
+check('plate readers', (paid("upper(vendor) like '%REKOR%'"), q("select count(*) from pages where lower(text) like '%rekor%' and source_file not like '%bill%'")[0][0]), (62400.0, 0))
 
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))

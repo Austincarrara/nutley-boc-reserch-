@@ -102,7 +102,9 @@ F. Basso Jr. has been paid $13,946,443.01 since 2016 (`data/garbage_contracts.cs
 - The audits show $1,069,012.20 owed from a "Federal Repetitive Flood Claims" grant every year from 2014 to 2024, with no change (`data/flood_grant_trail.csv`).
 - In 2025, $522,000 was credited to it (2025 audit p.110). That is exactly 90% of the $580,000 Memorial Park pond job, which the Board said "will be reimbursed by FEMA at 90%" (RES 339-24).
 - The pond's own ordinance still shows a $580,000 shortfall (2025 audit p.113). The money may have been posted to the wrong grant.
-- That leaves $547,012.20 of a grant from 2013 or earlier still shown as owed. If it can't be collected, it is a loss the Township hasn't booked.
+- That leaves $547,012.20 of a grant from 2013 or earlier still shown as owed.
+
+*Updated December 25, 2026.* An earlier version said the $547,012.20 could be a loss the Township hasn't booked. A closer look suggests otherwise. The buyout cost less than planned, and the Township appears to have received its full federal share to within about $2,375. The rest looks like an entry for work that was never done. See [HHHHH](STORM_MONEY_AND_OLD_PROJECTS.md).
 
 ## CC. Staff changes in purchasing and finance
 
