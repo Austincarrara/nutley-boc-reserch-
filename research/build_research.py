@@ -8,10 +8,10 @@ ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTI
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
 PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md,
 PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md, NOTICES_RATES_AND_PRICES.md, EARLIER_RESEARCH_REVIEW.md,
-DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md, DISTRESS_AID_AND_CLOSED_SESSIONS.md, STORM_MONEY_AND_OLD_PROJECTS.md, WEIGHTS_AND_DATA_FIXES.md, START_HERE.md and HOW_RELIABLE_IS_THIS.md are listed below; the script exits with status 1 if any of them no longer matches. It proves that words and
+DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md, DISTRESS_AID_AND_CLOSED_SESSIONS.md, STORM_MONEY_AND_OLD_PROJECTS.md, WEIGHTS_AND_DATA_FIXES.md, THIRD_PARTY_VIEWS.md, PAYROLL_AND_CASH_CHECK.md, START_HERE.md and HOW_RELIABLE_IS_THIS.md are listed below; the script exits with status 1 if any of them no longer matches. It proves that words and
 figures were copied correctly. It cannot prove that I read them the right way. Checks against audit
 figures need the audit PDFs in data/pdfs; without them the script skips those checks and says how many.
-It does not rebuild twenty-two hand-made tables: payment_fixes.csv (applied to the payments before any check runs), bill_list_check.csv, findings_index.csv (the script fills in its last four columns) and table_guide.csv (all checked below), organizations.csv (from IRS files), shared_officers.csv,
+It does not rebuild thirty hand-made tables: payroll_by_pay_date.csv (every amount is looked up on its page below), overtime_by_department.csv, cash_paid_vs_approved.csv, cash_paid_lines.csv (from the audits, looked up on each page below), newsletter_votes_2026.csv, meeting_recordings_2026.csv, essex_tax_rates.csv (from State tables), pension_case_timeline.csv and third_party_views.csv (from outside websites), payment_fixes.csv (applied to the payments before any check runs), bill_list_check.csv, findings_index.csv (the script fills in its last four columns) and table_guide.csv (all checked below), organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
 IRS filings), rescue_plan_projects.csv (from Treasury), state_contaminated_sites.csv (from the State's map layer), rescue_plan_reclassified.csv (checked below), earlier_claims_checked.csv, public_building_permits.csv (from the State's permit data), water_violations.csv and epa_water_orders.csv (from EPA)
@@ -283,12 +283,24 @@ check('Greco paid', paid("upper(vendor) like '%GRECO%'"), 379250.0)
 check('Mercury paid', paid("upper(vendor) like 'MERCURY%'"), 65000.0)
 
 # ---------- 8 payroll ----------
-rows = q("""select substr(meeting_date,1,4),count(*),round(sum(regular_payroll),2),round(sum(overtime_payroll),2),
-            round(100.0*sum(overtime_payroll)/sum(regular_payroll),2) from bill_lists where meeting_date>='2018' group by 1""")
-save('overtime_by_year.csv', ['year', 'bill_lists', 'regular_payroll', 'overtime', 'overtime_percent_of_regular'], rows)
+# bill_lists keeps only one payroll on nights with two, so these totals come from payroll_by_pay_date.csv.
+# Each amount there must be printed on its page, unless the scan was so poor that I read it by eye.
+_PAY = list(csv.DictReader(open(os.path.join(HERE, 'data', 'payroll_by_pay_date.csv'))))
+_dig = lambda t: re.sub(r'\D', '', t or '')
+for r in _PAY:
+    if r['how_read'] == 'printed text' and _dig(f"{float(r['amount']):.2f}") not in _dig(''.join(t for t, in q('select text from pages where source_file=? and page_number=?', r['source_file'], int(r['page'])))):
+        bad.append(f"payroll {r['pay_date']} {r['kind']} {r['amount']} isn't on its page")
+rows = []
+for y in sorted({r['pay_date'][:4] for r in _PAY}):
+    k = lambda name: [float(r['amount']) for r in _PAY if r['pay_date'][:4] == y and r['kind'] == name]
+    rows.append((y, len(k('regular')), round(sum(k('regular')), 2), round(sum(k('overtime')), 2), round(100 * sum(k('overtime')) / sum(k('regular')), 2)))
+save('overtime_by_year.csv', ['year', 'payrolls', 'regular_payroll', 'overtime', 'overtime_percent_of_regular'], rows)
 P = {r[0]: r for r in rows}
-check('overtime growth', round(100 * (P['2025'][3] / P['2019'][3] - 1)), 71)
-check('regular growth', round(100 * (P['2025'][2] / P['2019'][2] - 1)), 20)
+check('overtime growth', round(100 * (P['2025'][3] / P['2019'][3] - 1)), 76)
+check('regular growth', round(100 * (P['2025'][2] / P['2019'][2] - 1)), 26)
+check('payroll years', [P[y][2:4] for y in ('2018', '2019', '2025')], [(20537790.83, 1006342.25), (21136481.50, 1060610.88), (26605412.76, 1865598.83)])
+_od = {r['year']: sum(float(r[k]) for k in ('public_safety', 'water_and_sewer', 'public_works', 'parks')) for r in csv.DictReader(open(os.path.join(HERE, 'data', 'overtime_by_department.csv')))}
+if any(not .9 * P[y][3] < v <= P[y][3] + 5 for y, v in _od.items() if y != '2021'): bad.append('overtime by department does not fit the yearly totals')
 
 # ---------- 9 gifts from Township employees and appointees ----------
 rows = q("""select member_key,contribution_date,contributor,occupation,employer,amount,source_file,row_number from campaign_contributions
@@ -2399,10 +2411,59 @@ for y, want in (('2023', (316, 308)), ('2024', (352, 261)), ('2025', (363, 319))
     d = q("select distinct meeting_date,measure_id from agenda_items where measure_id like 'RES %' and meeting_date like ?", y + '%'); got = (len(d), sum(x in _V for x in d)); check(f'{y} agenda resolutions with a vote', got, want)
     _T.append((f'{y} agenda resolutions with a vote on file', *got, 'The rest may have passed. The vote isn\'t in the files.'))
 _T += [('24 vote sheets picked at random, 2016 to 2025, compared by eye with the page image', 24, 24, 'Done once by hand on December 25, 2026.'),
-       ('The 38 vendor names I called "not named", searched again allowing for scan errors', 38, 38, 'Done once. "Matched" means the claim held. I read the look-alikes on the page. CEMCO and Safe-T are too short for this test, so I searched only their exact spelling.')]
+       ('The 38 vendor names I called "not named", searched again allowing for scan errors', 38, 38, 'Done once. "Matched" means the claim held. I read the look-alikes on the page. CEMCO and Safe-T are too short for this test, so I searched only their exact spelling.'),
+       ('Payroll amounts from 2018 to 2026, looked up on the page I cite', len(_PAY), sum(r['how_read'] == 'printed text' for r in _PAY), 'The rest were read by eye from poor scans.'),
+       ('Vote counts in the 2026 newsletter, compared with the official count', 114, 114, '111 more have no official count on file.')]
 _T.insert(1, ('Every bill list with a printed total: do its lines add up to it, before my fixes?', *_BL[:2], 'The gaps came to $18,343,051.33.'))
 _T.insert(2, ('The same lists after my fixes', _BL[0], _BL[2], 'The largest gap left is January 17, 2023, whose file has no payees at all.'))
 save('interpretation_tests.csv', ['test', 'checked', 'matched', 'note'], _T)
+# ---------- twenty-seventh review: THIRD_PARTY_VIEWS.md and PAYROLL_AND_CASH_CHECK.md ----------
+for d, p, w in (
+    ('2016-05-17_resolution', 22, 'Genitempo'), ('2016-06-21_resolution', 7, '$15,000.00'), ('2016-12-29_resolution', 4, '$15,500.00'), ('2016-12-29_resolution', 7, '$75,000.00'),
+    ('2017-12-19_resolution', 4, '$60,000.00'), ('2017-12-19_resolution', 5, '$10,000.00'), ('2018-12-04_resolution', 31, '$50,000.00'),
+    ('2013-06-18_minutes', 47, 'not five lawsuits but there are five threatened lawsuits'), ('2013-07-16_minutes', 27, 'notice of tort claim'), ('2013-07-16_minutes', 53, "I'm willing to compromise"), ('2013-07-16_minutes', 53, 'would save over $100,000'),
+    ('2017-03-07_minutes', 6, "I'm not going to read it verbatim"), ('2017-03-07_minutes', 7, 'worked really diligently'), ('2017-03-07_minutes', 10, 'goes to settle litigation'),
+    ('2017-03-07_resolution', 1, 'members were overpaid for work completed for "outside employment," totaling $86,385.00'), ('2017-03-07_resolution', 2, 'will not seek reimbursement'),
+    ('2026-11-05_bill_list', 7, 'GRAND TOTAL: 11,036,215.08'), ('2026-11-05_bill_list', 7, '1,092,870.87'), ('2026-12-01_bill_list', 12, 'GRAND TOTAL: 10,407,218.74'), ('2026-12-01_bill_list', 12, '1,090,773.11'),
+    ('2026-10-20_minutes', 6, 'we need to make a correction'), ('2021-11-30_bill_list', 10, '(Approved on 11/19/2021 - Telephone Call)'), ('2021-11-30_bill_list', 11, '(Approved on 11/19/2021 - Telephone Call)'),
+    ('2021-11-30_minutes', 17, 'First one is for November 19th'), ('2025-08-19_agenda', 1, 'memorialization of phone vote taken on August 15, 2025'),
+    ('2025-12-02_resolution', 17, '242,231.72'), ('2026-11-05_resolution', 35, '159,485.11'), ('2026-11-05_resolution', 35, 'agreed to credit the disputed amount'),
+    ('2024-11-07_resolution', 11, '38,000'), ('2026-05-19_resolution', 14, 'through November 6, 2026'), ('2026-10-06_resolution', 18, '6,000')): packet(d, p, w)
+check('payrolls left out', (round(9943344.21 + 1092870.87, 2), round(9316445.63 + 1090773.11, 2), round(1108780.18 + 1127769.53, 2)), (11036215.08, 10407218.74, 2236549.71))
+check('approved by telephone', round(2830058.62 + 897439.00, 2), 3727497.62)
+check('Murray settlement', (round(242231.72 - 82746.61, 2), round(100 * 82746.61 / 242231.72)), (159485.11, 34))
+check('no meeting votes, November 5 to 29, 2021', q("select count(*) from votes where meeting_date between '2021-11-05' and '2021-11-29'")[0][0], 0)
+check('86,385 in any minutes', q("select count(*) from pages where source_file like '2017%_minutes_%' and text like '%86,385%'")[0][0], 0)
+_ev = [q("select vote from votes where meeting_date=? and measure_id=? and commissioner='EVANS'", d, m)[0][0] for d, m in (('2016-05-17', 'RES 142-16'), ('2016-06-21', 'RES 169-16'), ('2016-12-29', 'RES 353-16'), ('2016-12-29', 'RES 355-16'), ('2017-12-19', 'RES 286-17'), ('2017-12-19', 'RES 287-17'), ('2018-12-04', 'RES 293-18'))]
+check('Evans on the attorney and the firm', _ev, ['AYE'] * 7)
+check('five contracts', 15500 + 75000 + 60000 + 10000 + 50000, 210500)
+# the cash test: what auditors say was paid out, less transfers between the Township's own accounts, against what the Board approved
+_CL = list(csv.DictReader(open(os.path.join(HERE, 'data', 'cash_paid_lines.csv'))))
+for x in _CL:
+    if not x['audit_page']: continue
+    y = int(x['year'])
+    if APDF.get(y) is None: SKIPPED[0] += 1
+    elif _dig(f"{abs(float(x['amount'])):.2f}") not in _dig(apage(y, int(x['audit_page']))): bad.append(f"cash line {y} {x['line']} {x['amount']} isn't on audit p.{x['audit_page']}")
+for r in csv.DictReader(open(os.path.join(HERE, 'data', 'cash_paid_vs_approved.csv'))):
+    g = {k: float(v) for k, v in r.items() if k not in ('year', 'note')}
+    out = g['audited_cash_paid_out_after_removing_own_transfers']
+    left = out - g['bills_on_file'] - g['payroll_on_file'] - g['approved_but_not_on_file']
+    if abs(left - g['left_over']) > .02 or abs(100 * left / out - g['left_over_percent']) > .06 or abs(g['left_over_percent']) > 1.5: bad.append(f"cash test {r['year']} does not add up")
+    # the January 17, 2023 list has no payees on file, so its total read aloud is added
+    check(f"bills approved in {r['year']}", round(paid('meeting_date like ?', r['year'] + '%') + (5203815.52 if r['year'] == '2023' else 0), 2), g['bills_on_file'])
+    check(f"audit lines in {r['year']}", round(sum(float(x['amount']) for x in _CL if x['year'] == r['year']), 2), out)
+_nl = list(csv.DictReader(open(os.path.join(HERE, 'data', 'newsletter_votes_2026.csv'))))
+check('newsletter votes', (len(_nl), sum(r['comparison'] == 'same' for r in _nl), sum(r['comparison'] == 'cannot compare' for r in _nl), len({r['meeting_date'] for r in _nl})), (225, 114, 111, 17))
+for r in _nl:
+    if r['comparison'] != 'same': continue
+    v = [x for x, in q("select vote from (select commissioner,max(vote) vote from votes where meeting_date=? and measure_id=? group by 1)", r['meeting_date'], r['measure'])]
+    if v.count('AYE') != int(r['newsletter_count'].split('-')[0]): bad.append(f"newsletter vote {r['meeting_date']} {r['measure']}: official ayes {v.count('AYE')}, newsletter {r['newsletter_count']}")
+_tx = {r['town']: r for r in csv.DictReader(open(os.path.join(HERE, 'data', 'essex_tax_rates.csv')))}
+_nr, _bl = _tx['NUTLEY TWP'], _tx['BLOOMFIELD TWP']
+check('Nutley above Bloomfield', [y for y in map(str, range(2016, 2026)) if float(_nr[y]) > float(_bl[y])], ['2025'])
+_drop = sorted(_tx, key=lambda t: float(_tx[t]['2025']) / float(_tx[t]['2016']))
+check('tax rate ranks', (len(_tx), _drop.index('NUTLEY TWP') + 1, *(1 + sum(float(r[y]) > float(_nr[y]) for r in _tx.values()) for y in ('2016', '2025'))), (22, 10, 10, 8))
+
 # ---------- twenty-sixth review: WEIGHTS_AND_DATA_FIXES.md ----------
 # (_BL is worked out before the test table above is saved; see bill_list_totals)
 # MMMMM two nights whose payees aren't posted
@@ -2471,7 +2532,7 @@ _kinds = {'Printed': 'printed', 'Math': 'math', 'Not found': 'not found', 'Match
 _has = lambda r, k: k in r['rests_on'].lower()
 _cnt = {k: sum(_has(r, k) for r in _ix) for k in _kinds.values()}
 # published claims I later had to correct, by the kind of evidence that failed (HOW_RELIABLE_IS_THIS.md)
-_WRONG = {'printed': 0, 'math': 6, 'not found': 5, 'match': 2}
+_WRONG = {'printed': 0, 'math': 7, 'not found': 6, 'match': 2}
 _w = lambda k, wrong: round(1 - (wrong + .5) / (_cnt[k] + 1), 2)
 WT = {k: _w(k, n) for k, n in _WRONG.items()}; WT.update({'outside': .90, 'law reading': .70})
 MAT = {'High': 1.0, 'Medium': .6, 'Low': .3}; ORD = {'Weak': .9, 'Possible': .6, 'Likely': .3}

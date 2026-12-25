@@ -1,6 +1,6 @@
 # Start here
 
-This folder holds 26 rounds of research on the Nutley Board of Commissioners: 25 reports, 127 labelled findings and 117 tables. This page says what to read first and how to read it.
+This folder holds 27 rounds of research on the Nutley Board of Commissioners: 27 reports, 134 labelled findings and 126 tables. This page says what to read first and how to read it.
 
 **Nothing here proves that anyone broke a rule.** Most findings show that two records disagree, or that a record is missing. One document can often settle which it is.
 
@@ -26,15 +26,15 @@ The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
 | 5 | CCCCC | Residents heard the medical school pays full local tax. The State heard it causes a permanent loss | over $3 million a year | Both can be true | Letter 15 |
 | 6 | WWWW | Five State checklists say audit problems weren't repeated. The audits say they were | about $33,000 at risk in 2017 | "Findings" could be read narrowly | Letter 14 |
 | 7 | XXX | A payment for 777 Bloomfield Avenue was listed before the money was borrowed or the deed signed | $2,500,000 | The agreement may have required a deposit | Letter 10 |
-| 8 | 1 | Two lawyers gave to Commissioner Tucci's campaign during their firm's no-bid contract | $2,000 | They may own 10% or less of the firm, or the gifts were refunded | Letter 17 |
-| 9 | III | A losing bidder on the Bloomfield Avenue job became the winner's subcontractor | $518,876.50 contract | Using a local curb specialist is ordinary | Letter 8 |
-| 10 | MM | Three vehicles appear in both a sale and an insurance claim | $44,331.59 | The sale may have fallen through | Letter 4 |
+| 8 | NNNNN | The Township Attorney attended the State pension board meeting on Commissioner Evans's personal pension case. Evans later voted for contracts for that attorney's firm | $210,500 | It may have been Township work, or paid privately and unrelated | Letter 18 |
+| 9 | 1 | Two lawyers gave to Commissioner Tucci's campaign during their firm's no-bid contract | $2,000 | They may own 10% or less of the firm, or the gifts were refunded | Letter 17 |
+| 10 | III | A losing bidder on the Bloomfield Avenue job became the winner's subcontractor | $518,876.50 contract | Using a local curb specialist is ordinary | Letter 8 |
 
 ## How to find anything
 
 - **One finding:** findings B to J have letters only in [FINDINGS.md](FINDINGS.md). For the rest, search the report for the letters. For the grades, open [`data/findings_index.csv`](data/findings_index.csv). GitHub shows it as a table with a search box.
 - **A person or firm:** search this repository on GitHub for the name. Also try a misspelling, because many pages are scans.
-- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 117 tables holds and which report uses it.
+- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 126 tables holds and which report uses it.
 - **A topic:** use the list below.
 
 | Topic | Report |
@@ -48,6 +48,8 @@ The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
 | Campaign gifts and contractors | [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md), [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md) |
 | Bids, prices and purchases | [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md), [PATTERNS_AND_PRICES.md](PATTERNS_AND_PRICES.md) |
 | Votes, absences and conflicts | [ABSENCES_AND_ABSTENTIONS.md](ABSENCES_AND_ABSTENTIONS.md) |
+| What outsiders say about the Board and each member | [THIRD_PARTY_VIEWS.md](THIRD_PARTY_VIEWS.md) |
+| Payroll, overtime and whether the cash adds up | [PAYROLL_AND_CASH_CHECK.md](PAYROLL_AND_CASH_CHECK.md) |
 | What officials said against the records | [CLAIMS_VS_RECORDS.md](CLAIMS_VS_RECORDS.md) |
 | What the State was told | [STATE_CHECKLIST_LEAD_AND_HOUSING.md](STATE_CHECKLIST_LEAD_AND_HOUSING.md), [DISTRESS_AID_AND_CLOSED_SESSIONS.md](DISTRESS_AID_AND_CLOSED_SESSIONS.md) |
 | Taxes, debt and savings | [TAX_DEALS_AND_RESERVES.md](TAX_DEALS_AND_RESERVES.md), [DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md) |
@@ -70,10 +72,10 @@ The index answers several separate questions. Older pages mix them together in w
 | `ordinary_explanation` | How likely is an innocent answer? | Weak, Possible, Likely |
 | `records_posted` | For "not found" claims, what share of the needed records is on file? | 0 to 1 |
 | `chance_it_holds` | How likely is it that no part of the claim needs correcting? | Percent |
-| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 127 |
+| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 134 |
 | `how_steady` | How often it stays in the top 30 when I vary the weights | Percent |
 
-"High" in both means the facts are firm and the question is serious. It doesn't mean wrongdoing. 16 of the 127 findings are in that group. The scores show where to look first, not what is true.
+"High" in both means the facts are firm and the question is serious. It doesn't mean wrongdoing. 17 of the 134 findings are in that group. The scores show where to look first, not what is true.
 
 | `rests_on` says | It means | The usual way it goes wrong |
 |---|---|---|

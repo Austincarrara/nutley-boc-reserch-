@@ -1,6 +1,6 @@
 # Action plan: what to do next
 
-Written December 25, 2026. This turns the twenty-six reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
+Written December 25, 2026. This turns the twenty-seven reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
 
 ## Before December 31, 2026
 
@@ -8,7 +8,7 @@ Written December 25, 2026. This turns the twenty-six reviews in this folder into
 
 > "Which contract signed by December 31, 2024 lets the Township use rescue money for the soil cleanup behind the Public Safety Building, and will the $108,700 be spent by today?"
 
-A second fair question: *"Did the new water and sewer rates pass on December 15, and where is the notice?"*
+A second, because the water and sewer rates are reported to be coming back that morning: *"What will these rates cost a home that uses very little water each year, and where can residents read the rate study?"* If they are reintroduced, a public hearing comes later, so ask for that date too.
 
 A third, if there is time: *"Your slides say net debt was $25.4 million at the end of 2024. The audit says $13.6 million. Which is right?"*
 
@@ -22,12 +22,14 @@ A seventh, on closed meetings: *"The Board approves its closed-session minutes. 
 
 An eighth, on Storm Ida: *"The storm accounts still hold $1.79 million, more than the $1.29 million the Township borrowed for them. What will that money be used for?"*
 
-Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract, Letter 14 for the housing papers, Letter 15 for the closed-session minutes, Letter 16 for the storm money and Letter 17 for the emergency vehicles. The answers may be perfectly good.
+A ninth, on payroll: *"The November 5 and December 1 bill lists print grand totals that leave out one payroll each. Can you confirm the corrected totals, and which list held the August 28 and September 11 payrolls?"*
+
+Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract, Letter 14 for the housing papers, Letter 15 for the closed-session minutes, Letter 16 for the storm money, Letter 17 for the emergency vehicles and payrolls, and Letter 18 for the pension case and the police settlement. The answers may be perfectly good.
 
 ## What I recommend
 
 1. **Send Letters 1 and 9 first.** Letter 1 asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it. Letter 9 is about the December 31 deadline above.
-2. **Send Letters 2 to 5, then Letters 8 and 10 to 17, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
+2. **Send Letters 2 to 5, then Letters 8 and 10 to 18, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
 3. **Ask the State what only the State can answer** (Letters 6 and 7).
 4. **Look up the party committees by hand** on the State election commission's site, which blocks automated reading. Check gifts to the Nutley and Essex County committees of both parties from 2018 on, and compare the givers with Township vendors. Nobody has done this yet ([NNNN](PARTY_COMMITTEES_AND_SOURCES.md)).
 5. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
@@ -250,8 +252,8 @@ This is a question, not a records request. It goes to the office that oversees t
 > 4. The report to the State of the diesel spill at 228 Chestnut Street, and the 2023 findings from Viridian Environmental (order 23-00810).
 > 5. The signed settlement agreement with PB Nutclif Master, LLC authorized by Resolution 190-25, with all exhibits.
 > 6. Any signed redevelopment agreement for the Roche Southside Kingsland Street area.
-> 7. Proof of publication and the roll-call votes for Ordinances 3609, 3610, 3630 and 3631.
-> 8. The minutes or recordings of the November 23, December 3 and December 15, 2026 meetings, including the action taken on Ordinances 3634 and 3635 (water and sewer rates).
+> 7. Proof of publication and the roll-call votes for Ordinances 3609, 3630 and 3631, and the record of any vote to rescind Ordinance 3610.
+> 8. The minutes or recordings of the November 23, December 3 and December 15, 2026 meetings, including the action taken on Ordinances 3634 and 3635 (water and sewer rates), and the rate study behind them.
 >
 > If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
 >
@@ -454,8 +456,34 @@ You can also ask the State's Division of Local Government Services for items 1 t
 > 3. For Resolution 323-23 (Iacullo, Martino & Reinitz, 2024 tax appeals): the signed contract, the Business Entity Disclosure Certification, the political contribution disclosure form and the ownership statement.
 > 4. Any letter or notice to the Township about a campaign contribution by that firm or its members, or a refund of one, from January 1, 2024 to December 31, 2024.
 > 5. The complete bill lists, with payees, for January 17, 2023, February 21, 2023, April 15, 2025, September 15, 2026 and December 15, 2026.
+> 6. The payroll sheets for August 28 and September 11, 2026, and any corrected totals for the November 5 and December 1, 2026 bill lists.
+> 7. The September 1, 2026 bill list as first approved and as corrected on October 20, 2026.
+> 8. Any notice, minutes, recording or e-mail about the telephone call of November 19, 2021 that approved bills.
 >
 > If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction. Home street addresses may be redacted.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+---
+
+## Letter 18: the pension case, the police settlement and the rescue squad building
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records.
+>
+> 1. Any invoice, payment, resolution or engagement letter for legal work by Alan Genitempo or Piro, Zinna, Cifelli, Paris & Genitempo on a State pension (PERS) enrollment matter, from January 1, 2016 to December 31, 2018. Personal pension details may be redacted.
+> 2. Any conflict-of-interest disclosure or recusal by a commissioner about that firm from January 1, 2016 to December 31, 2019.
+> 3. The document showing how the $86,385 in Resolution 69-17 (March 2017, PBA Local 33) was worked out, and which account bore the cost. Officers' names may be redacted.
+> 4. For Resolutions 343-25 and 322-26 (Murray Contracting, 119 Chestnut Street): the original invoice, the Township's July 8, 2026 dispute letter, revised invoice 4039, the signed release and proof of payment.
+> 5. For Resolutions 323-24 and 131-26 (Dassa-Haines): the contract, and all invoices dated from November 7, 2025 to May 19, 2026.
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
 >
 > These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
 >

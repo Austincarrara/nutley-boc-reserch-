@@ -1,12 +1,12 @@
 # How reliable is this?
 
-Written December 25, 2026, as the twenty-fifth review, and updated in the twenty-sixth. Here I tested my own reading instead of the Township's records. How much each kind of evidence counts is in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). New to this folder? Start with [START_HERE.md](START_HERE.md).
+Written December 25, 2026, as the twenty-fifth review, and updated in the twenty-sixth and twenty-seventh. Here I tested my own reading instead of the Township's records. How much each kind of evidence counts is in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). New to this folder? Start with [START_HERE.md](START_HERE.md).
 
 ## Answer
 
 - **Copying figures and votes: reliable.** Almost every payment and every vote sheet I tested matches its page.
 - **Having every payment: it wasn't, and now it nearly is.** About $12.2 million of payments were missing from the data. They are now added back, and 246 of 257 bill lists match their own printed totals.
-- **Working out what they mean: less reliable.** I found at least fourteen mistakes in my own work, thirteen of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
+- **Working out what they mean: less reliable.** I found at least sixteen mistakes in my own work, fifteen of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
 - **"Not found" is the weakest kind of claim here.** Many recent votes and minutes aren't posted, so it often means only that.
 
 ## What I tested
@@ -62,6 +62,8 @@ So for 2024 and 2026, "I found no vote" or "nobody explained it" is weak evidenc
 | The cell tower timeline had six entries | It has twelve | The missing votes are titled "antenna", not "tower" | Search other names for the same thing |
 | Bill lists add up from 2019 to 2025, apart from two and one with no total | One file held a second list worth $2,830,058.62, and one has no payees | I tested the lines I had, not the totals on the page | Check every list against its own total |
 | Viridian Environmental was paid $283,323.12 | $350,949.65 | Its name is misspelled on several payments | Search with spaces removed and spelling variants |
+| Overtime rose 71% from 2019 to 2025 | 76% | The table I used keeps one payroll on nights with two | Rebuild a series from the pages before trusting a ready-made total |
+| The $1,030,000 garbage cart ordinance looked adopted | A newsletter reports it was rescinded | I trusted a file named "Adopt" | Treat a file name as a clue, not a vote |
 | 10 of 24 meetings in 2024 have minutes (caught before publishing) | 9 | I counted another board's minutes | Match the board as well as the date |
 
 ## What I left out, and where it is

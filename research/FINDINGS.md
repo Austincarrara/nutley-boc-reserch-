@@ -17,7 +17,7 @@ Researched December 24, 2026, from the database restored from `seed/`. "Not foun
 | 7 | Towing contracts extended four times in 2026, each time after they had lapsed | no price stated | On the record | The new bid papers and the reason for the delay |
 | 8 | Police and fire vehicles bought as an "emergency" 27 months after the storm cited. The signed notice gives August 31, 2021 as the date of the emergency | $156,579 | On the record; the notice is on file | Whether the State or a co-op contract covered the same vehicles |
 | 9 | Large orders to vendors no vote or notice named (corrected: 56 orders, not 24) | $4,861,625 | Weak alone | State or co-op contract number for each |
-| 10 | Overtime up 71% from 2019 to 2025; regular pay up 20% | $1,649,617 in 2025 | On the record | Overtime by department and reason |
+| 10 | Overtime up 76% from 2019 to 2025; regular pay up 26% (corrected) | $1,865,599 in 2025 | On the record | Overtime by department and reason |
 
 ### Added in the second review
 
@@ -186,8 +186,8 @@ This review matched every 2026 ordinance against its posted notices and votes, a
 | | Finding | Amount | How strong |
 |---|---|---:|---|
 | RRR | The two ordinances that moved federal rescue money have no posted legal notice and no recorded vote. The meeting notices gave the number of a parking ordinance | $108,700 | Strong on what is posted; the Clerk may hold proof |
-| SSS | The ordinances for the emergency roof and the garbage carts have no posted vote or adoption notice | $395,000 and $1,030,000 | Medium |
-| TTT | The new water and sewer rates have no adoption notice, though three ordinances heard the same night do | — | Medium |
+| SSS | The ordinances for the emergency roof and the garbage carts have no posted vote or adoption notice. A newsletter says the cart one was rescinded | $395,000 and $1,030,000 | Weak now; mostly explained |
+| TTT | The new water and sewer rates have no adoption notice. A newsletter says they were tabled and return on December 31 | — | Mostly settled |
 | UUU | Correction: without the new carts, the garbage price rose about 46%, not 75% | $1,349,460 for carts | Strong |
 | VVV | The heating contractor was paid to within $3.44 of a limit raised by exactly 20% | $143,996.56 | Weak |
 | WWW | The Roche-site lawyer's 2027 contract was on three agendas in a row | $35,000 | Weak |
@@ -304,6 +304,20 @@ Details are in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). This roun
 |---|---|---:|---|
 | MMMMM | On two nights the Board approved bills with no payee list on file. The January 17, 2023 file holds only the payroll page, and there is no file for April 15, 2025 | $11,117,460.68 | Strong on the gap; about $7.7 million of it was regular school and sewer payments |
 
+### Added in the twenty-seventh review
+
+Details are in [THIRD_PARTY_VIEWS.md](THIRD_PARTY_VIEWS.md) and [PAYROLL_AND_CASH_CHECK.md](PAYROLL_AND_CASH_CHECK.md). This round collected what outsiders have said about the Board, then tested payroll and eight years of cash. The cash test found no sign of large hidden payments.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| NNNNN | The Township Attorney attended the State pension board meeting on Evans's personal pension case. Evans later introduced and voted for contracts for that attorney's firm | $210,500 in five contracts | Strong on the dates; who paid for the pension work isn't recorded |
+| OOOOO | Nutley's effective property tax rate fell less than in most neighboring towns, and passed Bloomfield's in 2025 | 2.426 against 2.391 | Strong on the rates; the Board controls only part of the bill |
+| PPPPP | Two late-2026 bill lists print a grand total that leaves out a payroll, and two more payrolls appear on no list on file | $2,236,549.71 | Strong; probably clerical |
+| QQQQQ | A 2021 bill list is marked approved by telephone, 11 days before the public vote | $3,727,497.62 | Strong on the words; the call isn't explained |
+| RRRRR | A contractor dropped a third of its bill after the Township challenged it. The resolution doesn't say what was wrong | $82,746.61 | Strong; the Township caught it |
+| SSSSS | An architect's contract was extended six months after it had ended, and a second was replaced rather than changed | $38,000 and $27,700 | Medium |
+| TTTTT | The 2017 police settlement dropped the Township's claim that officers were overpaid. Nobody said so at the public vote | $86,385 | Strong on the words; the claim was never proven |
+
 ## 1. Gifts during a no-bid contract
 
 - **Contract.** RES 323-23 (December 19, 2023) hired Iacullo, Martino & Reinitz for tax appeals as "a non-fair and open contract", up to $42,000, "from January 1, 2024 through December 31, 2024". It says "the contract will prohibit them from making any reportable contributions through the term of the contract" (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.9). All five members voted yes, Tucci included.
@@ -410,7 +424,9 @@ RES 346-23 bought four vehicles from Koch 33 Ford for $156,579 without bids. It 
 
 ## 10. Payroll
 
-Overtime rose from $966,040 (2019) to $1,649,617 (2025), and from 4.9% to 7.0% of regular pay. The 2025 figure is missing one bill list, so it may be low.
+Overtime rose from $1,060,611 (2019) to $1,865,599 (2025), and from 5.0% to 7.0% of regular pay. Every large department grew.
+
+**Corrected December 25, 2026.** I first said 71%. The table I used keeps only one payroll on nights when the Board approved two. See [PAYROLL_AND_CASH_CHECK.md](PAYROLL_AND_CASH_CHECK.md).
 
 ## 11. Smaller items
 
@@ -435,7 +451,7 @@ Seventeen letters covering the strongest findings are drafted in [ACTION_PLAN.md
 5. Thomas Greco Publishing: monthly reports and work product since November 2021.
 6. The State or co-op contract number for each of the 56 large orders.
 7. The voucher behind the $7,396.00 payment.
-8. Overtime by department and reason, 2019 to 2025.
+8. The reasons for overtime by department, 2019 to 2025.
 
 ## Limits
 

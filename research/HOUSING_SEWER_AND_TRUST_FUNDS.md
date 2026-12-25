@@ -8,7 +8,7 @@ Researched December 25, 2026. This is the twelfth review, after [FINDINGS.md](FI
 |---|---|---:|---|
 | ZZ | Developers were to pay $450,000 in place of nine affordable apartments. The fund shows only $200,000, and nothing from the fund has ever been spent on housing | $250,000 not shown; $0 of $1,482,699.14 spent on housing | Strong on the figures; the reason isn't stated |
 | AAA | Sewer costs came off the property tax bill, but the municipal levy still rose. Levy plus sewer charges are up 19.5% in two years | $8,209,976.85 more in 2025 than in 2023 | On the record, and Evans said taxes didn't fall |
-| BBB | Rates proposed in December 2026 raise the smallest users' bills the most | about $108 a year, or 51% on the minimum charges | Strong; I don't know if they passed |
+| BBB | Rates proposed in December 2026 raise the smallest users' bills the most | about $108 a year, or 51% on the minimum charges | Strong; reported tabled on December 15, and due back on December 31 |
 | CCC | A one-time payment for 777 Bloomfield Avenue raised the 2025 tax limit by $1.86 million, though most of it came from savings | $1,862,161 | Weak to medium; State guidance seems to allow it |
 | DDD | The police forfeiture fund grew fivefold in four years, with no public discussion found | $191,427.03 to $991,817.90 | Solid; the money looks accounted for |
 
@@ -87,7 +87,7 @@ Until 2024 the property tax paid for sewers. The Board then set up a sewer utili
 
 ## BBB. The December 2026 rates
 
-ORD 3634 (water) and ORD 3635 (sewer) were introduced on December 1, 2026 by Scarpelli and Evans, with a hearing set for December 15. No minutes of that night are on file, so **I don't know if they passed**. By December 25 neither had an adoption notice, though three other ordinances from that night did ([finding TTT](NOTICES_RATES_AND_PRICES.md#ttt-the-water-and-sewer-rates)). They would apply from January 1, 2027.
+ORD 3634 (water) and ORD 3635 (sewer) were introduced on December 1, 2026 by Scarpelli and Evans, with a hearing set for December 15. No minutes of that night are on file. A newsletter that watches the recordings says **both were tabled** and will be reintroduced on December 31 ([THIRD_PARTY_VIEWS.md](THIRD_PARTY_VIEWS.md#the-newsletter-useful-with-care)). By December 25 neither had an adoption notice, though three other ordinances from that night did ([finding TTT](NOTICES_RATES_AND_PRICES.md#ttt-the-water-and-sewer-rates)). They would apply from January 1, 2027.
 
 For one- to four-family homes, each quarter:
 
@@ -155,7 +155,7 @@ Police departments get a share of cash and property seized in federal cases. Nut
 2. The amended 2020 settlement, the spending plan, and the fund's yearly filings with the State.
 3. Any home repair program rules, applications and grants since June 2020.
 4. The rooming house deed restriction, and the signed agreement for 310 Kingsland Street.
-5. Minutes and votes from December 15, 2026 on ORD 3634 and 3635, and the rate study behind them.
+5. The rate study behind ORD 3634 and 3635, and the yearly cost for a home that uses little water.
 6. The final 2025 levy-limit workbook and any State comments on it.
 7. The police department's yearly federal sharing reports since 2021, and the invoice behind the $14,648.28.
 

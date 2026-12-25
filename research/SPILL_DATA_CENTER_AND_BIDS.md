@@ -26,7 +26,7 @@ Written December 25, 2026. This is the fifteenth review of the Nutley Board of C
 | Oct 6, 2026 | TTI Environmental hired for the soil work, up to $120,820. Nobody mentions a spill in the minutes | RES 263-26, pp.8–9; minutes p.32 |
 | Oct 20, 2026 | The generator contract is extended to December 31, 2026 because of "a series of unforeseen delays". Commissioner Tucci says the cause was "a spill that occurred years ago, a spill of diesel fuel, okay, by the fire department" and "These are all grant funds" | RES 278-26, p.8; minutes p.21 |
 | Dec 3, 2026 | ORD 3630 takes $108,700 of rescue money off the 2024 package and puts local money in its place | ORD 3630, p.1 |
-| Dec 3, 2026 | ORD 3631 puts $108,700 of rescue money on the soil cleanup | ORD 3631, p.1 |
+| Dec 3, 2026 | ORD 3631 puts $108,700 of rescue money on the soil cleanup. A newsletter reports both passed 3-0, with Tucci and Kelly absent | ORD 3631, p.1; [THIRD_PARTY_VIEWS.md](THIRD_PARTY_VIEWS.md) |
 
 **The match.** The generator contract is $1,124,000. The Township has paid $1,015,300. The difference is **$108,700**, exactly the amount moved.
 
