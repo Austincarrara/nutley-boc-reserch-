@@ -1,0 +1,54 @@
+resolution,voted,contract_began,contract_ends,days_late,firm,largest_amount_on_the_agenda_line,introduced_by
+RES 290-16,2016-11-21,2016-01-01,2016-12-31,325,GTBM (e-tickets),45000.00,Petracco
+RES 220-17,2017-10-03,2017-01-01,2017-12-31,275,Mott MacDonald (engineering),15000.00,Scarpelli
+RES 250-21,2021-09-21,2021-01-01,2021-12-31,263,Inglesino firm (law),25000.00,Tucci
+RES 251-21,2021-09-21,2021-01-01,2021-12-31,263,Inglesino firm (law),25000.00,Tucci
+RES 168-23,2023-08-15,2023-01-01,2023-12-31,226,Gaccione Pomaco (law),7500.00,Scarpelli
+RES 175-26,2026-07-21,2026-01-01,2026-12-31,201,NW Financial Group (finance),3000.00,Evans
+RES 225-24,2024-08-20,2024-02-07,2025-02-06,195,The Banker Group (finance),35000.00,Evans
+RES 131-26,2026-05-19,2025-11-07,2026-11-06,193,Dassa-Haines (architect),,Tucci
+RES 43-25,2025-02-04,2024-08-02,2025-08-01,186,DMR Architects (planning),10000.00,Tucci
+RES 165-18,2018-07-03,2018-01-01,2018-12-31,183,Ricci Planning (planning),,Scarpelli
+RES 159-19,2019-06-18,2019-02-01,2020-01-31,137,Pennoni (engineering),24500.00,Scarpelli
+RES 161-23,2023-07-18,2023-03-15,2024-03-14,125,DMR Architects (planning),25000.00,Scarpelli
+RES 110-26,2026-05-05,2026-01-01,2030-12-31,124,Motorola (police video),8140.00,Petracco
+RES 117-26,2026-05-05,2026-01-01,2026-12-31,124,Hawkins Delafield & Wood (bond law),17500.00,Evans
+RES 133-22,2022-05-03,2022-01-01,2022-12-31,122,Inglesino firm (law),15000.00,Evans
+RES 330-21,2021-11-30,2021-08-01,2023-01-31,121,Nicolette and Twin Towing (towing),,Petracco
+RES 97-26,2026-04-21,2026-01-01,2026-12-31,110,GTBM (e-tickets),45000.00,Petracco
+RES 70-21,2021-04-06,2021-01-01,2021-12-31,95,Advanced Mechanical (heating and plumbing),60000.00,Tucci
+RES 73-21,2021-04-06,2021-01-01,2021-12-31,95,Township Attorney's firm (law),17000.00,Tucci
+RES 74-21,2021-04-06,2021-01-01,2021-12-31,95,Inglesino firm (law),75000.00,Tucci
+RES 75-21,2021-04-06,2021-01-01,2021-12-31,95,Inglesino firm (law),15000.00,Evans
+RES 96-16,2016-04-05,2016-01-01,2016-12-31,95,Scarinci Hollenbeck (labor law),50000.00,Petracco
+RES 228-23,2023-10-03,2023-07-01,2024-06-30,94,DMR Architects (planning),25000.00,Scarpelli
+RES 95-17,2017-04-04,2017-01-01,2017-12-31,93,Ricci Planning (planning),,Scarpelli
+RES 18-22,2022-01-18,2021-10-21,2022-10-20,89,John Linson (forester),22000.00,Tucci
+RES 49-21,2021-03-16,2021-01-01,2021-12-31,74,Genova Burns (law),15000.00,Tucci
+RES 10-25,2025-01-07,2024-11-01,2025-11-30,67,Gaccione Pomaco (law),15000.00,Kelly
+RES 256-18,2018-11-07,2018-09-01,2020-06-30,67,Princeton Hosted Solutions (phones),47952.00,Tucci
+RES 166-21,2021-07-06,2021-05-01,2022-04-30,66,Gabriele Roofing (roofing),90000.00,Tucci
+RES 61-17,2017-03-07,2017-01-01,2017-12-31,65,GTBM (e-tickets),45000.00,Petracco
+RES 64-17,2017-03-07,2017-01-01,2017-12-31,65,Scarinci Hollenbeck (labor law),75000.00,Petracco
+RES 67-19,2019-03-05,2019-01-01,2019-12-31,63,Township Attorney's firm (law),17000.00,Scarpelli
+RES 201-16,2016-08-02,2016-06-01,2016-12-31,62,Inglesino firm (law),150000.00,Evans
+RES 208-26,2026-08-04,2026-06-03,2026-09-01,62,Extra Duty Solutions (police details),,Petracco
+RES 231-23,2023-10-03,2023-08-02,2024-08-01,62,DMR Architects (planning),23900.00,Tucci
+RES 69-22,2022-03-01,2022-01-01,2022-12-31,59,Scarinci Hollenbeck (labor law),75000.00,Petracco
+RES 89-25,2025-04-01,2025-02-07,2026-02-06,53,The Banker Group (finance),35000.00,Evans
+RES 325-25,2025-11-17,2025-10-01,2025-12-31,47,Integrity Recycling (leaves and brush),20000.00,Scarpelli
+RES 181-20,2020-08-18,2020-07-03,2021-07-02,46,Topology (planning),50000.00,Tucci
+RES 50-16,2016-02-16,2016-01-01,2016-12-31,46,Hendricks Appraisal (appraisals),60000.00,Evans
+RES 125-23,2023-05-16,2023-04-01,2024-03-31,45,Geese Chasers (geese),23868.00,Tucci
+RES 306-23,2023-12-05,2023-10-21,2024-10-20,45,John Linson (forester),22000.00,Tucci
+RES 112-22,2022-04-05,2022-02-23,2023-02-22,41,Iacullo Martino (law),42000.00,Evans
+RES 43-17,2017-02-07,2017-01-01,2017-12-31,37,Pennoni (engineering),165000.00,Scarpelli
+RES 29-18,2018-02-06,2018-01-01,2018-12-31,36,Pennoni (engineering),165000.00,Scarpelli
+RES 30-24,2024-02-06,2024-01-01,2024-12-31,36,DMR Architects (planning),10000.00,Scarpelli
+RES 31-24,2024-02-06,2024-01-01,2024-12-31,36,DMR Architects (planning),73320.00,Scarpelli
+RES 268-26,2026-10-06,2026-09-01,2026-12-18,35,Extra Duty Solutions (police details),,Petracco
+RES 281-26,2026-10-20,2026-09-15,2026-12-31,35,Nicolette (towing),,Petracco
+RES 282-26,2026-10-20,2026-09-15,2026-12-31,35,Twin Towing (towing),,Petracco
+RES 234-16,2016-10-04,2016-09-01,2017-08-31,33,John Linson (forester),22000.00,Tucci
+RES 24-26,2026-02-03,2026-01-01,2026-12-31,33,Ricci Planning (planning),,Kelly
+RES 39-16,2016-02-02,2016-01-01,2016-12-31,32,Inglesino firm (law),25000.00,Evans

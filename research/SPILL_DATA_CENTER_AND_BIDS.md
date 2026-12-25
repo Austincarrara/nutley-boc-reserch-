@@ -86,12 +86,13 @@ I searched the 20 sets of Board minutes on file from June 2025 on and found nobo
 **Two loose ends**
 
 - **The settlement changed after the vote.** On July 15, 2025 the Board approved it again because "the parties have made modifications" (RES 190-25). The resolution doesn't say what changed.
-- **Noise rules are weak.** The Township's own sound consultant wrote in July 2026 that Nutley's code "regulates noise only qualitatively". The Planning Board voted 9-0 on June 3, 2026 to send the Board the State's model noise ordinance, citing the data center. It hasn't appeared on a Board agenda. In December Commissioner Scarpelli said defining "data center" "might put the settlement agreement in jeopardy".
+- **Noise rules are weak.** The Township's own sound consultant wrote in July 2026 that Nutley's code "regulates noise only qualitatively". The Planning Board voted 9-0 on June 3, 2026 to send the Board the State's model noise ordinance, citing the data center. It hasn't appeared on a Board agenda. The Zoning Board had asked for a definition of "data center" in April 2024 and February 2025, before the plan passed. In December 2026 Commissioner Scarpelli said defining one "might put the settlement agreement in jeopardy". What Prism has said since, and why officials say they can't say more, is in [JJJJJJ](NEWS_AND_BUSINESS_STATEMENTS.md).
 
-**Two connections to know about**
+**Three connections to know about**
 
 - 233–299 Kingsland Street, the site itself, has been on the State's contaminated-site list since 2013. A cleanup is normal for former Roche land and doesn't block building.
 - Joshua Zielinski, the Township's lawyer on this settlement, joined the regional sewer commission in January 2026 ([CONNECTIONS.md](CONNECTIONS.md)). That commission treats the area's wastewater. If a data center application comes, it's fair to ask whether Zielinski would step aside there. Two partners at Zielinski's firm gave Tucci's campaign $1,000 each in June 2024 ([S](DONORS_AND_CERTIFICATIONS.md)).
+- The same firm, O'Toole Scrivo, is "supporting" the Planning Board in a lawsuit by a neighboring lumber yard over stormwater from this campus ([MMMMMM](NEWS_AND_BUSINESS_STATEMENTS.md)).
 
 **Facts against**
 

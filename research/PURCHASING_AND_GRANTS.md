@@ -95,6 +95,7 @@ F. Basso Jr. has been paid $13,967,284.67 since 2016 (`data/garbage_contracts.cs
 - **Price.** The five-year contract went from $4,692,000 in 2019 (RES 247-19) to $8,219,500 in 2024 (RES 261-24), up 75%. **Corrected in the sixteenth review:** the new price includes $1,349,460 for carts, so collection alone rose about 46% ([finding UUU](NOTICES_RATES_AND_PRICES.md#uuu-correction-the-garbage-price)). The Board tabled the award on September 3, 2024 and passed it two weeks later.
 - **Competition.** The 2019 and 2024 resolutions don't say how many firms bid. In 2018 the only other recycling bid named was rejected as "non-compliant", with no detail (RES 17-18).
 - **Schools.** The school district's yearly share rose from $12,500 to $39,900, then $49,900 (RES 255-19 and 112-25).
+- **What it costs now (added December 25, 2026).** Garbage costs the Township $671,899.92 a year more than before January 2025, counting the carts. Against neighbors the price looks normal: about $168 a home for garbage alone, against $178 in Verona. Two of the savings claims made for the new system don't fit the bills ([IIIIII](NEWS_AND_BUSINESS_STATEMENTS.md)).
 - **Against.** Garbage prices rose widely in these years. The later contracts were bid, and I found no gifts from the firm.
 
 ## BB. The pond money and the old flood grant

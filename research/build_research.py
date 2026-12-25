@@ -8,10 +8,10 @@ ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTI
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
 PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md,
 PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md, NOTICES_RATES_AND_PRICES.md, EARLIER_RESEARCH_REVIEW.md,
-DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md, DISTRESS_AID_AND_CLOSED_SESSIONS.md, STORM_MONEY_AND_OLD_PROJECTS.md, WEIGHTS_AND_DATA_FIXES.md, THIRD_PARTY_VIEWS.md, PAYROLL_AND_CASH_CHECK.md, HOW_IT_UNFOLDED.md, HOW_TO_READ_THE_EVIDENCE.md, START_HERE.md and HOW_RELIABLE_IS_THIS.md are listed below; the script exits with status 1 if any of them no longer matches. It proves that words and
+DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md, DISTRESS_AID_AND_CLOSED_SESSIONS.md, STORM_MONEY_AND_OLD_PROJECTS.md, WEIGHTS_AND_DATA_FIXES.md, THIRD_PARTY_VIEWS.md, PAYROLL_AND_CASH_CHECK.md, HOW_IT_UNFOLDED.md, HOW_TO_READ_THE_EVIDENCE.md, WHAT_RESIDENTS_COULD_SEE.md, TAXES_AND_VALUES_COMPARED.md, NEWS_AND_BUSINESS_STATEMENTS.md, START_HERE.md and HOW_RELIABLE_IS_THIS.md are listed below; the script exits with status 1 if any of them no longer matches. It proves that words and
 figures were copied correctly. It cannot prove that I read them the right way. Checks against audit
 figures need the audit PDFs in data/pdfs; without them the script skips those checks and says how many.
-It does not rebuild thirty hand-made tables: payroll_by_pay_date.csv (every amount is looked up on its page below), overtime_by_department.csv, cash_paid_vs_approved.csv, cash_paid_lines.csv (from the audits, looked up on each page below), newsletter_votes_2026.csv, meeting_recordings_2026.csv, essex_tax_rates.csv (from State tables), pension_case_timeline.csv and third_party_views.csv (from outside websites), payment_fixes.csv (applied to the payments before any check runs), bill_list_check.csv, findings_index.csv (the script fills in its last four columns) and table_guide.csv (all checked below), organizations.csv (from IRS files), shared_officers.csv,
+It does not rebuild thirty-five hand-made tables: posting_times.csv (upload times given by the Township's and the schools' file servers), essex_tax_comparison.csv, assessment_evenness.csv and property_values_vs_sales.csv (from State tax and sale files), garbage_price_by_town.csv (from three towns' papers and one news summary), payroll_by_pay_date.csv (every amount is looked up on its page below), overtime_by_department.csv, cash_paid_vs_approved.csv, cash_paid_lines.csv (from the audits, looked up on each page below), newsletter_votes_2026.csv, meeting_recordings_2026.csv, essex_tax_rates.csv (from State tables), pension_case_timeline.csv and third_party_views.csv (from outside websites), payment_fixes.csv (applied to the payments before any check runs), bill_list_check.csv, findings_index.csv (the script fills in its last four columns) and table_guide.csv (all checked below), organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
 IRS filings), rescue_plan_projects.csv (from Treasury), state_contaminated_sites.csv (from the State's map layer), rescue_plan_reclassified.csv (checked below), earlier_claims_checked.csv, public_building_permits.csv (from the State's permit data), water_violations.csv and epa_water_orders.csv (from EPA)
@@ -1135,20 +1135,35 @@ check('Viridian contracts', [round(vir[a][1], 2) for a in ('RES 45-19', 'RES 163
 check('Viridian paid', paid("replace(upper(vendor),' ','') like '%VIRIDIAN%' or replace(upper(vendor),' ','') like '%VERIDIAN%'"), 350949.65)
 
 # ---------- eleventh review: TAX_DEALS_AND_RESERVES.md ----------
-# TT. guaranteed minimum payments. Year one is 2019: the 2023 budget and the 2020 payment both fit it to the dollar.
+# TT. guaranteed minimum payments. 100 Metro's year one is 2019: its 2020 payment fits to the dollar. 200 Metro's is 2022, the year it opened.
 BASE = {'100 Metro Boulevard': 927241, '200 Metro Boulevard': 1173967}
 BUDGET = {('100 Metro Boulevard', 2023): 1003675.00, ('200 Metro Boulevard', 2023): 1270740.00}
 BILLED = {('100 Metro Boulevard', 2023): 1228678.68, ('200 Metro Boulevard', 2023): 1043060.83, ('100 Metro Boulevard', 2024): 1246447.72, ('200 Metro Boulevard', 2024): 1277414.28}
 low = {(w, y): round(b * 1.02 ** (y - 2019), 2) for w, b in BASE.items() for y in range(2019, 2026)}
-rows = [(w, y, low[w, y], BUDGET.get((w, y), ''), BILLED.get((w, y), ''), c, round(c - low[w, y], 2), pg) for y, w, c, f, l, d, s, pg in deals if w in BASE]
-save('tax_deal_minimums.csv', ['building', 'year', 'minimum_counting_from_2019', 'township_budget_expected', 'billed_on_state_form', 'collected', 'collected_minus_minimum', 'audit_page'], sorted(rows))
-gap = {(r[0][:3], r[1]): r[6] for r in rows}
-check('200 Metro against minimum', [round(gap['200', y]) for y in (2023, 2024, 2025)], [-97875, -100817, 29175])
+YEAR1 = {'100 Metro Boulevard': 2019, '200 Metro Boulevard': 2022}
+# land tax on the building's own lot, by the year taxed: State sale-file values before the 2023 revaluation, then $1 million an acre
+LANDTAX = {(w, y): round(v * r, 2) for w, old, new in (('100 Metro Boulevard', 828000, 1381000), ('200 Metro Boulevard', 672000, 1119000)) for y, v, r in ((2022, old, .03864), (2023, new, 1695873.54 / 66953600), (2024, new, .02632))}
+rows = []
+for y, w, c, f, l, d, s, pg in deals:
+    if w not in BASE: continue
+    m = round(BASE[w] * 1.02 ** (y - YEAR1[w]), 2); cr = LANDTAX.get((w, y - 1), '')
+    rows.append((w, y, YEAR1[w], m, cr, BUDGET.get((w, y), ''), BILLED.get((w, y), ''), c, round(c - m, 2), round(c - m + cr, 2) if cr else '', pg))
+save('tax_deal_minimums.csv', ['building', 'year', 'year_one', 'minimum_for_a_full_year', 'land_tax_credit_my_estimate', 'township_budget_expected', 'billed_on_state_form', 'collected', 'collected_minus_minimum', 'collected_minus_minimum_after_credit', 'audit_page'], sorted(rows))
+gap = {(r[0][:3], r[1]): r[8] for r in rows}; net = {(r[0][:3], r[1]): r[9] for r in rows}
+check('200 Metro against a 2019 start, my first and mistaken test', [round(r[7] - low[r[0], r[1]]) for r in sorted(rows) if r[0][:3] == '200' and r[1] > 2022], [-97875, -100817, 29175])
+check('200 Metro from 2022, after a land-tax credit', [round(net['200', y]) for y in (2023, 2024, 2025)], [1384, 2286, 134882])
+check('200 Metro expected payments', [(round(r[3]), round(r[4]), round(r[3] - r[4])) for r in sorted(rows) if r[0][:3] == '200' and r[1] > 2022], [(1197446, 25966, 1171480), (1221395, 28343, 1193052), (1245823, 29452, 1216371)])
+check('200 Metro 2022 payment in months', round(12 * 922633.98 / 1173967, 1), 9.4)
+check('100 Metro 2025 with a credit', (round(LANDTAX['100 Metro Boulevard', 2024]), round(net['100', 2025])), (36348, 3635))
+check('share of rent', round(.135 * 7245828, -3), 978000.0)   # the rent is from a search summary of the owner's federal filing
+packet('2022-02-16_planning_board_Planning_Board_attachment_150', 19, '1.119 ACRES'); packet('2022-02-16_planning_board_Planning_Board_attachment_150', 19, '1.381 ACRES')
+packet('2022-03-15_resolution', 22, 'No. 93-22'); packet('2022-03-15_resolution', 23, 'Block 201, Lot 1.02 (200 Metro Boulevard, Phase 2)'); packet('2022-03-14_news_14555', 1, 'at 200 Metro Boulevard')
+packet('undated_financial_2025_Audit', 84, '13.50% of the annual gross revenue'); packet('undated_financial_2025_Audit', 83, '11.92% of the annual gross revenue')
 check('100 Metro against minimum', [round(gap['100', y]) for y in (2023, 2024, 2025)], [225003, 237843, -32713])
-check('200 Metro two years under', round(gap['200', 2023] + gap['200', 2024]), -198692)
+check('200 Metro two years under, by the mistaken 2019 start', round(1172864.33 + 1195337.75 - low['200 Metro Boulevard', 2023] - low['200 Metro Boulevard', 2024]), -198692)
 check('minimums match the 2023 budget', [round(low[k]) for k in BUDGET], [int(v) for v in BUDGET.values()])
 check('100 Metro 2020 is the minimum', (round(961660.96 - 15875.09, 2), low['100 Metro Boulevard', 2020]), (945785.87, 945785.82))
-check('100 Metro over in total', sum(r[6] for r in rows if r[0].startswith('100')) > 900000, True)
+check('100 Metro over in total', round(sum(r[8] for r in rows if r[0].startswith('100'))), 918716)
 check('billed under the minimum', round(low['200 Metro Boulevard', 2023] - 1043060.83), 227679)
 check('200 Metro if year one is 2022', [round(c - 1173967 * 1.02 ** (y - 2022)) for y, c in ((2023, 1172864.33), (2024, 1195337.75), (2025, 1351252.85))], [-24582, -26058, 105430])
 for y, p, w in ((2025, 83, 'equal to $927,241'), (2025, 84, 'equal to $1,173,967'), (2023, 16, '1,003,675.00'), (2023, 16, '1,270,740.00'), (2023, 16, '156,518.89'), (2022, 19, '31,308.14'), (2023, 18, '7,931.84'), (2024, 19, '55,604.36'), (2025, 18, '42,651.11'),
@@ -2830,6 +2845,336 @@ packet('2025-07-15_resolution', 8, 'in a form and content acceptable to legal co
 in_audit(2020, 'Salaries & Wages', 9361248.54); in_audit(2025, 'Salaries and Wages', 10550935.04)
 check('police pay up, percent', round(100 * (10550935.04 / 9361248.54 - 1)), 13)
 
+# ---------- twenty-ninth review: WHAT_RESIDENTS_COULD_SEE.md ----------
+# posting_times.csv holds the time the Township's file server gives for each posted file (made by hand from those servers)
+def _mid29(v): v = sorted(v); return v[len(v) // 2] if len(v) % 2 else (v[len(v) // 2 - 1] + v[len(v) // 2]) / 2
+_PT = list(csv.DictReader(open(os.path.join(HERE, 'data', 'posting_times.csv'))))
+_band29 = lambda h: '2 days or more ahead' if h >= 48 else '1 to 2 days ahead' if h >= 24 else '3 to 24 hours ahead' if h >= 3 else 'under 3 hours ahead' if h > 0 else 'after the start'
+_ORDER29 = ['2 days or more ahead', '1 to 2 days ahead', '3 to 24 hours ahead', 'under 3 hours ahead', 'after the start']
+_pt = {}
+for r in _PT: _pt.setdefault((r['body'], r['kind']), []).append(float(r['hours_before_the_meeting']))
+_pc = {k: [sum(_band29(h) == b for h in v) for b in _ORDER29] for k, v in _pt.items()}
+save('posting_times_summary.csv', ['body', 'kind', 'files', *[b.replace(' ', '_') for b in _ORDER29], 'middle_hours_before_the_meeting'],
+     [(*k, len(v), *_pc[k], f'{_mid29(v):.1f}') for k, v in sorted(_pt.items())])
+_B = 'Board of Commissioners'
+check('commissioners agendas posted', _pc[(_B, 'agenda')], [4, 2, 53, 45, 25]); check('commissioners bill lists posted', _pc[(_B, 'bill list')], [0, 1, 62, 52, 8])
+check('commissioners ordinances posted', _pc[(_B, 'ordinance')], [0, 0, 127, 113, 44]); check('commissioners resolutions posted', _pc[(_B, 'resolution')], [1, 0, 17, 20, 87])
+check('other agendas posted', (_pc[('Zoning Board', 'agenda')], _pc[('Planning Board', 'agenda')], _pc[('School board', 'bill list')]), ([60, 0, 4, 2, 1], [71, 21, 12, 1, 2], [3, 3, 1, 0, 0]))
+check('middle hours', [round(_mid29(_pt[k]), 1) for k in ((_B, 'agenda'), (_B, 'bill list'), (_B, 'resolution'), ('Zoning Board', 'agenda'), ('Planning Board', 'agenda'))], [2.7, 3.0, -17.9, 249.5, 55.2])
+_nt = {(r['meeting_date'], r['kind']): r['posted_new_york_time'] for r in _PT if r['body'] == _B}
+check('key nights', [_nt[k] for k in (('2025-01-07', 'agenda'), ('2025-06-03', 'agenda'), ('2025-12-31', 'agenda'))], ['2025-01-07 15:31', '2025-06-04 15:09', '2025-12-31 11:14'])
+
+# packets of resolutions whose vote tables are blank, and nights with no record of any vote on a resolution
+_pk = [f for f in sorted(FILES) if re.match(r'20[12]\d-\d\d-\d\d_resolution_', f) and 'oard_' not in f]
+_vf = dict(q("select source_file,count(*) from votes where source_file like '%_resolution_%' group by 1"))
+_un = [f for f in _pk if f >= '2020' and not _vf.get(f)]
+save('unsigned_packets.csv', ['meeting_date', 'pages', 'source'], [(f[:10], q('select count(*) from pages where source_file=?', f)[0][0], f) for f in _un])
+_yr = lambda L: {y: sum(x[:4] == y for x in L) for y in ('2020', '2021', '2022', '2023', '2024', '2025', '2026')}
+check('unsigned packets', (len(_un), len([f for f in _pk if f >= '2020']), _yr(_un)), (50, 167, {'2020': 6, '2021': 4, '2022': 7, '2023': 6, '2024': 9, '2025': 13, '2026': 5}))
+_on = {}
+for d, m in q("select distinct meeting_date,measure_id from agenda_items where measure_id like 'RES %' and meeting_date>='2020' and meeting_date<'2026-12'"): _on.setdefault(d, set()).add(m)
+_mi = {f[:10] for f in FILES if f[10:19] == '_minutes_'}
+_sg = {f[:10] for f in _pk if _vf.get(f)}
+_no = [d for d in sorted(_on) if d not in _mi and d not in _sg]
+_RV = {'2026-08-04': 'Newsletter: every vote reported 5-0, with a recording', '2026-09-01': 'Newsletter: every vote reported 5-0, with a recording', '2026-11-05': 'Newsletter: "All passed unanimously unless noted", with a recording'}
+_WH = {'2024-04-16': 'An acting finance chief; the affordable housing agreement and spending plan', '2024-08-20': 'Dental insurance, $375,000; the redevelopment finance adviser, $35,000 plus $4,100', '2024-09-03': 'The garbage contract was listed, then voted two weeks later',
+       '2024-11-07': 'Boiler contract, $831,110; Dassa-Haines hired as architect', '2025-03-18': 'Paving, $465,184.16; a $28.29 million temporary budget', '2025-08-19': 'A change to the Franklin Avenue redevelopment agreement', '2025-09-02': "O'Toole Scrivo, $35,000 more",
+       '2026-03-03': 'The roof declared an emergency, $395,000; a firefighters\' contract; an $8.34 million temporary budget', '2026-08-04': 'A redeveloper named for 507 Franklin Avenue', '2026-09-01': 'Fourteen items', '2026-11-05': 'Fifty items, including the 2027 law and audit contracts and the $82,746.61 builder\'s refund'}
+save('nights_without_vote_record.csv', ['meeting_date', 'resolutions_on_the_agenda', 'posted_resolutions', 'minutes', 'what_was_on_it', 'other_sources'],
+     [(d, len(_on[d]), 'Unsigned draft', 'Not posted', _WH[d], _RV.get(d, 'None found')) for d in _no])
+check('nights without a vote record', (len(_no), sum(len(_on[d]) for d in _no), set(_no) == set(_WH), all(any(f.startswith(d) for f in _un) for d in _no)), (11, 212, True, True))
+check('meetings compared', (sum(d >= '2024' for d in _on), sum(d < '2024' for d in _on), sum(d < '2024' for d in _no)), (69, 95, 0))
+check('no votes on those resolutions anywhere', q("select count(*) from votes where measure_id like 'RES %' and meeting_date in (" + ','.join('?' * len(_no)) + ')', *_no)[0][0], 0)
+packet('2024-11-07_agenda', 2, '831,110') if any('831,110' in page(f, 2) for f in FILES if f.startswith('2024-11-07_agenda')) else packet('2024-11-07_resolution', next((p for p in range(1, 28) if '831,110' in page(next(f for f in FILES if f.startswith('2024-11-07_resolution')), p)), 1), '831,110')
+
+# the file posted as the February 4, 2025 resolutions is the signed January 7 packet
+_f4, _j7 = '2025-02-04_resolution_BOC_Resolutions_-_2-4-25_aca804.pdf', '2025-01-07_resolution_BOC_Resolutions_-_1-7-25_33e1f6.pdf'
+_resno = lambda f: sorted({int(m) for p in range(1, 17) for m in re.findall(r'No\.?\s*0*(\d{1,2})\s?-\s?25\b', page(f, p))})
+check('the February 4, 2025 file holds January resolutions', (_resno(_f4), _resno(_j7)), ([1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])); quote(_f4, 1, 'January 7, 2025')
+_feb = sorted({int(m[4:6]) for m, in q("select distinct measure_id from agenda_items where meeting_date='2025-02-04' and measure_id like 'RES %-25'")})
+check('February 4 agenda numbers', (_feb[0], _feb[-1]), (34, 45)); check('none of them is in the posted file', set(_feb) & set(_resno(_f4)), set())
+
+# votes on resolutions the final agenda never listed, June 2018 on
+_AG = {}
+for d, m in q("select distinct meeting_date,measure_id from agenda_items where measure_id like 'RES %' and meeting_date>='2018-06-01'"):
+    k = re.match(r'RES (\d+)-(\d\d)$', m)
+    if k and k[2] == d[2:4]: _AG.setdefault(d, set()).add(int(k[1]))
+_VT = {}
+for d, m, b, f, p in q("select meeting_date,measure_id,vote_basis,source_file,min(page_number) from votes where measure_id like 'RES %' and meeting_date>='2018-06-01' group by 1,2,3,4"):
+    k = re.match(r'RES 0*(\d+)-(\d\d)$', m)
+    if k and k[2] == d[2:4]: _VT.setdefault(d, {}).setdefault(int(k[1]), []).append((f, p))
+_CL29 = re.compile(r'closed session|executive session|exclu(de|sion)[^.]{0,30}public', re.I)
+# six of them were on the agenda after all, under a misread or different number; the rest I read one by one
+_ONAG = {'91-19', '95-19', '99-19', '260-21', '253-23', '116-25'}
+_WHAT = {'155-20': ('A water bill dispute', ''), '156-20': ('A staff appointment', ''), '35-21': ('A property tax exemption', ''), '36-21': ('A budget transfer after year-end, from water supply to group insurance', '40000.00'),
+ '163-21': ('A refund of building permit fees', ''), '167-21': ('Viridian Environmental: change order 4 on the 228 Chestnut Street groundwater job', '3000.00'), '228-21': ("The Board's plan to fix the problems auditors found in 2020", ''),
+ '261-21': ('Staff leave', ''), '262-21': ('Staff leave', ''), '263-21': ('Recreation refunds', ''), '264-21': ('A body-camera grant added to the budget', '50667.00'), '265-21': ("Settlement of the Roche homeowners' class action", ''), '266-21': ('A sale of used equipment', ''),
+ '252-23': ('The auditor hired for another year, without bidding', '154852.00'), '254-23': ('Two people named to a county grant committee', ''), '255-23': ('Services for the Cambridge Heights association', ''), '256-23': ('A recycling grant application', ''),
+ '257-23': ('Seeking bids for Sunset Drive', ''), '258-23': ('Gabriele Roofing renewed for a second year', '80000.00'), '259-23': ('Bruno and Ferraro hired for a lawsuit, without bidding', '15000.00'), '260-23': ('A property tax exemption', ''),
+ '157-24': ('A settlement over a car that hit a building', ''), '160-24': ('A property tax exemption', ''), '182-25': ('Liquor licence renewals', ''), '255-26': ('GovPilot (Spatial Data Logic): Township software for a year', '44965.00'), '257-26': ('SkyDart: a drone light show', '2600.00')}
+_OF = []
+for d in sorted(_AG):
+    N = sorted(_AG[d])
+    if len(N) < 3: continue
+    for n in sorted(set(_VT.get(d, {})) - set(N)):
+        if n > N[-1] + 25 or n < N[0] - 25: continue
+        f, p = sorted(_VT[d][n], key=lambda x: '_resolution_' not in x[0])[0]
+        _OF.append((d, f'{n}-{d[2:4]}', N[-1], 'closed session' if _CL29.search(page(f, p)[:2600]) else '', f, p))
+_op = [o for o in _OF if not o[3] and o[1] not in _ONAG]
+check('votes on resolutions not on the final agenda', (len(_OF), sum(o[3] == 'closed session' for o in _OF), len(_op), {o[1] for o in _op} == set(_WHAT)), (179, 147, 26, True))
+save('votes_not_on_the_agenda.csv', ['meeting_date', 'resolution', 'what_it_was', 'amount', 'last_number_on_the_agenda', 'source', 'page'], [(d, m, *_WHAT[m], n, f, p) for d, m, n, _, f, p in _op])
+check('October 5, 2021 and October 17, 2023', ([o[1] for o in _op if o[0] == '2021-10-05'], [o[1] for o in _op if o[0] == '2023-10-17']), ([f'{n}-21' for n in range(261, 267)], ['252-23'] + [f'{n}-23' for n in range(254, 261)]))
+for d, m, n, _, f, p in _op:
+    if _WHAT[m][1] and not any(f'{float(_WHAT[m][1]):,.0f}' in page(f, x) for x in (p, p + 1)): bad.append(f'{m}: {_WHAT[m][1]} is not on {f} p.{p}')
+quote('2023-10-17_agenda_BOC_Agenda_-_10-17-23_4adecc.pdf', 2, 'RESOLUTIONS: (18)'); check('agenda omits both ordinances', any(x in page('2023-10-17_agenda_BOC_Agenda_-_10-17-23_4adecc.pdf', p) for x in ('3532', '3533') for p in (1, 2, 3, 4)), False)
+packet('2023-10-17_ordinance_BOC_Ord_3532', 1, 'INTRODUCED ON: OCTOBER 17, 2023'); packet('2023-10-17_ordinance_BOC_Ord_3533', 1, 'RENT CONTROL'); packet('2023-10-17_resolution', 22, 'Gabriele Roofing'); packet('2023-10-17_resolution', 28, '15,000')
+packet('2023-10-17_minutes', 38, '154,852') if '154,852' in page('2023-10-17_minutes_BOC_Minutes_-_10-17-23_deef14.pdf', 38) else quote('2023-10-17_minutes_BOC_Minutes_-_10-17-23_deef14.pdf', 39, '154,852')
+_a26 = next(f for f in FILES if f.startswith('2026-11-05_agenda')); check('salary ordinance 3629 not on the November 5 agenda', any('3629' in page(_a26, p) for p in range(1, 12)), False); quote(_a26, 2, 'ORDINANCE INTRODUCTION(S): (2)')
+packet('2026-11-05_ordinance_BOC_Ord_3629', 1, 'INTRODUCED ON: NOVEMBER 5, 2026')
+_dr = q("select count(distinct source_file) from pages where source_file glob '20[12][0-9]-*_agenda_*' and source_file not like '%oard_%' and text like '%The agenda and resolutions are tentative%'")[0][0]; check('agendas that say they are tentative', _dr, 240)
+check('law on file: 48 hours', 'at least 48 hours' in flat(law('N.J.S.A. 10:4-8')), True)
+
+check('agendas loaded on the day', [sum((r['posted_new_york_time'][:10] > r['meeting_date']) - (r['posted_new_york_time'][:10] < r['meeting_date']) == k for r in _PT if (r['body'], r['kind']) == ('Board of Commissioners', 'agenda')) for k in (-1, 0, 1)], [6, 101, 22])
+check('vote of each member', 'the vote of each member' in flat(law('N.J.S.A. 10:4-14')), True)
+_f25 = '2025-02-04_minutes'; packet(_f25, 23, "for the remainder of '24"); packet(_f25, 25, '$53,000'); packet(_f25, 34, 'for the remainder of 2024'); packet(_f25, 26, '119,161.97')
+
+# contracts voted on after the date they started. Only hired firms: no grants, labor contracts, licences, shared services or corrections
+_MO = {m: i + 1 for i, m in enumerate('january february march april may june july august september october november december'.split())}
+_mp = '|'.join(_MO)
+_TERM = re.compile(rf"({_mp})\s*(\d{{1,2}})(?:st|nd|rd|th)?\s*,?\s*(20\d\d)?\s*(?:through|thru|to|until|-|–|and ending|and expiring)\s*(?:and including\s*)?({_mp})\s*(\d{{1,2}})(?:st|nd|rd|th)?\s*,?\s*(20\d\d)", re.I)
+_HIRE = re.compile(r'contract|award|agreement|counsel|extension|renew', re.I)
+_NOT = re.compile(r"grant|sub-?award|\bPBA\b|FMBA|policemen|firefighters|licen[sc]e|shared service|board of education|membership|\bfund\b|amend|correct|settlement|cooperative|appoint|submi|pistol|health officer|retarded|\bARC\b|lease|borough of|county of|township of (?!nutley)|change order|reject|advertis|rescind|five-year contract encompassing", re.I)
+_TYPO = {'RES 305-21', 'RES 358-25', 'RES 386-26'}   # printed dates that look like typing errors, or a second contract on the same line
+_LT = {}
+for d, m, s, t in q("select distinct meeting_date,measure_id,sponsor,description from agenda_items where measure_id like 'RES %' and meeting_date>='2016' and meeting_date<'2026-12-16' order by meeting_date,description"):
+    t = flat(t); x = _TERM.search(t)
+    if (d, m) in _LT or not x or not _HIRE.search(t) or _NOT.search(t) or m in _TYPO: continue
+    try:
+        b = dt.date(int(x[6]), _MO[x[4].lower()], int(x[5])); a = dt.date(int(x[3]) if x[3] else int(x[6]), _MO[x[1].lower()], int(x[2]))
+        if a > b: a = a.replace(year=a.year - 1)
+    except ValueError: continue
+    _LT[(d, m)] = ((dt.date.fromisoformat(d) - a).days, a, b, s or '', t)
+# keep a late start only if the signed resolution or the minutes repeat the start date; agendas sometimes print the wrong one
+_MN = 'January February March April May June July August September October November December'.split()
+_WHO29 = re.compile(r"GTBM|Mott|Gaccione|NW Fin|Banker|Dassa|DMR|Ricci|Pennoni|Hawkins|Motorola|Nicolette|Twin|[Il]nglesino|Scarinci|Advanced Mech|Piro|Viridian|Linson|Genova|Princeton|Gabriele|Extra Duty|Delta Dental|All Clear|Integrity|Hendricks|Topology|Preferred|Martino|Antonelli|Bruno")
+def _confirmed29(d, m, a, t):
+    if m == 'RES 131-26': return 'for a period of one year' in found_text('2026-05-19_resolution', 14)   # began November 7, 2024, ran a year, extended six months after it ended
+    f = _WHO29.search(t); n0 = re.compile(r'(?<!\d)0*' + re.escape(m[4:].lstrip('0')) + r'(?!\d)')
+    P = {(s, p): flat(x) for s, p, x in q("select source_file,page_number,text from pages where source_file like ? and source_file not like '%agenda%' and source_file not like '%bill%'", d + '%')}
+    T = ' '.join(P[k] + ' ' + P.get((k[0], k[1] + 1), '') for k in P if (f and f[0].lower() in P[k].lower()) or n0.search(P[k]))
+    return bool(re.search(rf"{_MN[a.month - 1]}\s*{a.day}\s*(?:st|nd|rd|th)?\s*,?\s*(?:{a.year}|through|thru|to|until|-)", T, re.I))
+found_text = lambda pre, p: ' '.join(flat(t) for t, in q('select text from pages where source_file like ? and page_number=?', pre + '%', p))
+_AGONLY = {k for k, v in _LT.items() if v[0] > 0 and not _confirmed29(*k, v[1], v[4])}
+_LATE = {k: v for k, v in _LT.items() if v[0] > 0 and k not in _AGONLY}
+_l30 = {k: v for k, v in _LATE.items() if v[0] > 30}
+_FM = [(r'GTBM', 'GTBM (e-tickets)'), (r'Mott MacDonald', 'Mott MacDonald (engineering)'), (r'Gaccione', 'Gaccione Pomaco (law)'), (r'NW Financial', 'NW Financial Group (finance)'), (r'Banker Group', 'The Banker Group (finance)'), (r'Dassa', 'Dassa-Haines (architect)'),
+ (r'DMR Arch', 'DMR Architects (planning)'), (r'Ricci', 'Ricci Planning (planning)'), (r'Pennoni', 'Pennoni (engineering)'), (r'Hawkins', 'Hawkins Delafield & Wood (bond law)'), (r'Motorola', 'Motorola (police video)'), (r'[Il]nglesino', 'Inglesino firm (law)'),
+ (r'Nicolette Auto Body Works 177', 'Nicolette and Twin Towing (towing)'), (r'Nicolette', 'Nicolette (towing)'), (r'Twin', 'Twin Towing (towing)'), (r'Scarinci', 'Scarinci Hollenbeck (labor law)'), (r'Advanced Mechanical', 'Advanced Mechanical (heating and plumbing)'), (r'Piro', "Township Attorney's firm (law)"),
+ (r'Viridian', 'Viridian (environmental)'), (r'Linson', 'John Linson (forester)'), (r'Genova', 'Genova Burns (law)'), (r'Princeton', 'Princeton Hosted Solutions (phones)'), (r'Gabriele', 'Gabriele Roofing (roofing)'), (r'Extra Duty', 'Extra Duty Solutions (police details)'),
+ (r'Delta Dental', 'Delta Dental (insurance)'), (r'All Clear', 'Essex County All Clear (plumbing)'), (r'Integrity Rec', 'Integrity Recycling (leaves and brush)'), (r'Hendricks', 'Hendricks Appraisal (appraisals)'), (r'Topology', 'Topology (planning)'), (r'Preferred Outdoor', 'Geese Chasers (geese)'), (r'Martino', 'Iacullo Martino (law)')]
+_firm29 = lambda t: next((n for r, n in _FM if re.search(r, t)), '?')
+_cap29 = lambda t: max([float(z.replace(',', '')) for z in re.findall(r'\$\s?(\d[\d,]*(?:\.\d\d)?)', t)] or [0])
+_rows = sorted(((m, d, v[1], v[2], v[0], _firm29(v[4]), f'{_cap29(v[4]):.2f}' if _cap29(v[4]) > 500 else '', v[3].title()) for (d, m), v in _l30.items()), key=lambda r: (-r[4], r[0]))
+save('late_start_contracts.csv', ['resolution', 'voted', 'contract_began', 'contract_ends', 'days_late', 'firm', 'largest_amount_on_the_agenda_line', 'introduced_by'], _rows)
+check('late contracts', (len(_LT), len(_LATE), len(_l30), sum(r[5] == '?' for r in _rows)), (360, 96, 53, 0))
+check('late only on the agenda', sorted(k[1] for k in _AGONLY), ['RES 11-26', 'RES 123-19', 'RES 14-23', 'RES 141-19', 'RES 19-22', 'RES 351-26', 'RES 5-21', 'RES 55-25', 'RES 56-25', 'RES 57-25', 'RES 58-23', 'RES 80-17'])
+packet('2017-04-04_minutes', 46, '12 months from the date of contract award'); packet('2021-11-30_resolution', 4, 'one calendar year beginning January 1, 2022')
+_sp = {}
+for k, v in _LT.items(): r = _sp.setdefault(v[3], [0, 0]); r[0] += 1; r[1] += k in _l30
+check('late contracts by commissioner', _sp, {'EVANS': [102, 10], 'TUCCI': [99, 16], 'SCARPELLI': [63, 13], 'PETRACCO': [55, 12], 'ROGERS': [4, 0], 'KELLY': [37, 2]})
+_lf = {}
+for r in _rows: _lf[r[5]] = _lf.get(r[5], 0) + 1
+check('late by firm', [n for _, n in sorted(_lf.items(), key=lambda x: -x[1])[:8]], [7, 6, 3, 3, 3, 3, 3, 2])
+check('Hawkins paid the night it was hired', paid("meeting_date='2026-05-05' and upper(vendor) like 'HAWKINS%'"), 15969.08)
+check('Dassa-Haines paid before the extension', q("select meeting_date,round(sum(amount),2) from payments where po_number='24-04314' and meeting_date between '2025-11-08' and '2026-05-18' group by 1"), [('2025-12-02', 14600.0), ('2025-12-16', 6260.0)])
+
+# where on the night's list each kind of resolution falls, by number. 0.5 is the middle; numbers show the order items came in
+_PO = []
+for d, m, t in q("select meeting_date,measure_id,max(description) from agenda_items where measure_id like 'RES %' and meeting_date>='2018-06-01' and meeting_date<'2026-12-16' group by 1,2"):
+    k = re.match(r'RES (\d+)-(\d\d)$', m)
+    if k and k[2] == d[2:4]: _PO.append((d, int(k[1]), flat(t)))
+_by = {}
+for d, n, t in _PO: _by.setdefault(d, []).append((n, t))
+_ps = []
+for d, v in _by.items():
+    if len(v) >= 6: _ps += [((i + .5) / len(v), t) for i, (n, t) in enumerate(sorted(v))]
+_TP = [('Settlements', r'settle|stipulat'), ('Redevelopment', r'redevelop'), ('Emergencies', r'emergen'), ('Budget transfers', r'transfer'), ('Professional services', r'professional service'),
+       ('Change orders', r'chang(e|er) order'), ('Contracts by bid', r'(?<!non-)(?<!non )fair and open|sealed bid|lowest'), ('Contracts without bids', r'non-?\s?fair'), ('Grants', r'\bgrant\b'), ('Raffles', r'raffle'), ('Tax refunds', r'refund')]
+_ar = []
+for n, r in _TP:
+    X = [p for p, t in _ps if re.search(r, t, re.I)]; mu = sum(X) / len(X); _ar.append((n, len(X), f'{mu:.2f}', f'{(mu - .5) * (12 * len(X)) ** .5:.1f}'))
+save('resolution_number_order.csv', ['kind_of_item', 'items', 'average_place_on_the_list', 'how_far_from_chance'], sorted(_ar, key=lambda r: -float(r[2])))
+check('items placed on their lists', (len(_ps), sum(len(v) >= 6 for v in _by.values())), (2862, 191))
+check('order by kind', {n: a for n, _, a, _ in _ar}, {'Settlements': '0.65', 'Emergencies': '0.63', 'Redevelopment': '0.62', 'Budget transfers': '0.59', 'Professional services': '0.56', 'Change orders': '0.52', 'Contracts by bid': '0.49', 'Contracts without bids': '0.49', 'Grants': '0.44', 'Raffles': '0.42', 'Tax refunds': '0.38'})
+
+# ---------- twenty-ninth review: TAXES_AND_VALUES_COMPARED.md ----------
+# essex_tax_comparison.csv is copied from the State's Abstract of Ratables; assessment_evenness.csv and property_values_vs_sales.csv from the State's sale files and parcel list
+_ES = {r['town']: {k: float(v) for k, v in r.items() if k != 'town'} for r in csv.DictReader(open(os.path.join(HERE, 'data', 'essex_tax_comparison.csv')))}
+_gr = lambda k: {t: 100 * (r[k + '_2025'] / r[k + '_2018'] - 1) for t, r in _ES.items()}
+_pl = lambda d: 1 + sum(v > d['Nutley'] for v in d.values())
+_mu, _sc29, _to = _gr('municipal_levy'), _gr('school_levy'), _gr('total_levy'); _sh = {t: 100 * r['municipal_levy_2025'] / r['total_levy_2025'] for t, r in _ES.items()}
+_up = lambda v: sorted(v)[len(v) // 2]   # with 22 towns this is the 12th lowest
+check('Essex growth', [(round(d['Nutley'], 1), _pl(d), round(_up(d.values()), 1)) for d in (_mu, _sc29, _to)], [(10.2, 20, 23.0), (24.0, 4, 19.5), (17.0, 11, 17.0)])
+check('Essex rate and share', (len(_ES), _pl({t: r['effective_rate_2025'] for t, r in _ES.items()}), round(_sh['Nutley'], 1), _pl(_sh)), (22, 9, 32.7, 7))
+check('two towns with slower municipal growth', sorted(t for t in _mu if _mu[t] < _mu['Nutley']), ['East Orange', 'Roseland'])
+in_audit(2025, 'Local School District Taxes', 68754968.0)
+_EV = list(csv.DictReader(open(os.path.join(HERE, 'data', 'assessment_evenness.csv'))))
+check('assessment tests', (sum(int(r['home_sales_used']) for r in _EV), all(5 <= float(r['average_error_percent']) <= 15 and .98 <= float(r['price_related_differential']) <= 1.03 for r in _EV)), (1771, True))
+_PV29 = {(r['property'].split(',')[0], r['sale_date']): (float(r['sale_price']), float(r['value_the_Township_used'])) for r in csv.DictReader(open(os.path.join(HERE, 'data', 'property_values_vs_sales.csv')))}
+_ufb = 'undated_financial_2026_Adopted_User_Friendly_Budget_263841.pdf'
+for w in ('$66,953,600.00', '$1,807,077.66', '$1,277,414.28', '$56,476,400.00', '$1,524,298.04', '$27,127,800.00', '12/4/2018', '12/4/2053'): quote(_ufb, 7, w)
+packet('undated_financial_2024_Adopted_User_Friendly_Budget', 7, '$1,724,724.74')
+packet('undated_financial_2025_Audit', 84, '1,351,252.85')
+for w in ('1,776,848.86', '20% of the amount of taxes otherwise due', '80% of the amount of taxes otherwise due', 'For years sixteen through twenty-one'): packet('undated_financial_2025_Audit', 84, w)
+check('yearly cost by the audit figure', round(1776848.86 - 1351252.85, 2), 425596.01)
+_rt = 1807077.66 / 66953600
+_p2, _v2 = _PV29[('200 Metro Boulevard', '2022-04-15')]; _p1, _v1 = _PV29[('100 Metro Boulevard', '2020-02-05')]
+check('Metro towers', (round(100 * _rt, 3), round(100 * _v2 / _p2), round(100 * _v1 / _p1), round(_p2 * _rt, -4), round(_p1 * _rt, -4), round(_p2 * _rt - 1351252.85, -5), round(1807077.66 - 1351252.85), round(.84 * _p2 * _rt, -4)), (2.699, 51, 64, 3550000.0, 2390000.0, 2200000.0, 455825, 2990000.0))
+_a7, _b7 = _PV29[('777 Bloomfield Avenue', '2023-12-18')]; _c7 = _PV29[('413 Kingsland Street', '2023-12-18')]; _d7 = _PV29[('777 Bloomfield Avenue', '2025-12-01')]
+check('777 values', (round(100 * _a7 / _b7), _a7 + _c7[0], _b7 + _c7[1], round(100 * (_a7 + _c7[0]) / (_b7 + _c7[1])), 325100 + 325100 + 315200 + 593600, round(100 * (1 - _d7[1] / _b7)), round(50987.11 + 12273.02, 2)), (55, 1800000.0, 3538600.0, 51, 1559000, 49, 63260.13))
+# the State's parcel list holds the 2025 tax list and the 2024 tax bills: at 2024's rate, 2.632, the bills give back round values
+check('777 by year', (round(50987.11 / .02632, -2), 742000 + 406400 + 406400 + 382400, round(12273.02 / .02632, -2), round(100 * (1 - 1937200 / _b7)), round((1559000 + 466300) * .02699, 2)), (1937200.0, 1937200, 466300.0, 37, 54662.85))
+for f, p, w in ((_ufb, 6, '15 $117,212,200.00'), (_ufb, 6, '454 $532,049,100.00')): quote(f, p, w)
+packet('undated_financial_2025_Adopted_User_Friendly_Budget', 6, '13 $110,235,600.00'); packet('undated_financial_2025_Adopted_User_Friendly_Budget', 6, '458 $535,361,100.00')
+check('new school parcels', (117212200 - 110235600, 15 - 13, 458 - 454), (6976600, 2, 4))
+packet('undated_financial_2026_Adopted_Municipal_Budget_7efcce', 8, '47,024,396.68'); check('2026 levy', (round(100 * (47024396.68 / 43876408.12 - 1), 1), round(100 * (47024396.68 / _ES['Nutley']['municipal_levy_2018'] - 1), 1)), (7.2, 18.1))
+
+# ---------- twenty-ninth review: NEWS_AND_BUSINESS_STATEMENTS.md ----------
+# garbage: the hauler and the county dump, by the year paid
+_k29 = [(re.sub('[^A-Z]', '', (v or '').upper()), d or '', a or 0) for v, d, a in q('select vendor,meeting_date,amount from payments')]
+_dump = [(d, a) for v, d, a in _k29 if re.match(r'ESSEX(CTY|CNTY|COUNTY)?UTIL', v)]; _haul = [(d, a) for v, d, a in _k29 if 'BASSO' in v]
+_y29 = lambda L, y: (round(sum(a for d, a in L if d[:4] == y), 2), sum(d[:4] == y for d, a in L))
+rows = [(y, f'{_y29(_dump, y)[0]:.2f}', _y29(_dump, y)[1], f'{_y29(_haul, y)[0]:.2f}') for y in map(str, range(2016, 2027))]
+save('garbage_and_dump_by_year.csv', ['year_paid', 'paid_to_the_county_dump', 'dump_bills_on_file', 'paid_to_F_Basso_Jr_all_work'], rows)
+check('dump payments', [r[1] for r in rows[5:10]], ['1124090.64', '996325.48', '840867.79', '907149.11', '775274.32'])
+_s24 = round(sum(a for d, a in _dump if '2024-02' <= d <= '2025-01-31'), 2); _s25 = round(sum(a for d, a in _dump if '2025-02' <= d <= '2026-01-31'), 2); _dec = [a for d, a in _dump if d == '2026-03-03']
+check('dump by month of service', (_s24, _s25, sorted(_dec), round(_s24 - _s25 - min(_dec), 2)), (916624.68, 690450.34, [66827.92, 81379.28], 159346.42))
+_apr = _s25 / 11; check('dump saving with an average April bill', (round(_s24 - _s25 - max(_dec) - _apr), round(_s24 - _s25 - min(_dec) - _apr)), (82027, 96578))
+check('collection price a month', [sum(a == p for d, a in q('select meeting_date,amount from payments where upper(vendor) like \'%BASSO%\' and meeting_date>=\'2024-07\'')) > 2 for p in (81000.0, 114500.66, 28750.0)], [True, True, True])
+check('more a year since the new contract', (round(12 * (114500.66 - 81000), 2), round(12 * (114500.66 - 81000) + 269892, 2), paid("po_number='25-00901'")), (402007.92, 671899.92, 269892.0))
+_TW = list(csv.DictReader(open(os.path.join(HERE, 'data', 'garbage_price_by_town.csv'))))
+for r in _TW:
+    if abs(float(r['yearly_price']) / float(r['homes']) - float(r['price_per_home'])) > .006: bad.append(f"garbage price per home: {r['town']} {r['what_is_included']}")
+
+# the Roche homeowners' lawsuit, step by step
+RL = [
+ ('2013-08-20', 'Roche presents its cleanup to the Board. The soil is "relatively complete"; the groundwater work is "not as far along"', '', '2013-08-20_agenda', 7, "we're not as far along"),
+ ('2014-06-10', 'Residents ask about contamination near their homes. Tucci says Roche\'s mailings blamed "the Clifton sewer line and the Nutley sewer line"', '', '2014-06-10_minutes', 41, 'the Nutley sewer line'),
+ ('2014-08-05', 'The Board hires engineers, up to $50,000, to defend a claim Roche made against the Township (RES 178-14)', 'Introduced by Scarpelli; Evans abstains "with a potential conflict"; the other four vote yes', '2014-08-05_minutes', 110, 'I abstain with a potential conflict'),
+ ('2014-12', 'Homeowners sue Roche. Roche brings the Township, Clifton and Deluxe Corporation into the case (ESX-L-8724-14)', '', 'https://davisenvironmentallaw.com/news/17-5-million-class-action-settlement/', '', ''),
+ ('2015-04-23', "Roche sues over the Board's vote declaring its land an area it could condemn (ESX-L-2771-15)", '', '2016-08-16_resolution', 12, 'ESX-L-2771-15'),
+ ('2016-08-16', "The Board settles that suit by promising never to condemn Roche's environmental rights in the land (RES 207-16)", 'Rogers, Evans and Scarpelli vote yes', '2016-08-16_resolution', 12, 'NON-CONDEMNATION AGREEMENT'),
+ ('2018-09-18', "The Board hires an appraiser for the homeowners' case, up to $5,000 (RES 204-18)", 'Introduced by Evans', '2018-09-18_agenda', 0, 'litigation support'),
+ ('2019-04-12', 'The court lets the homeowners sue as a class', '', 'https://davisenvironmentallaw.com/news/17-5-million-class-action-settlement/', '', ''),
+ ('2020-12-23', 'Lawyers for Roche and the homeowners agree on first settlement terms', '', '2021-10-05_resolution', 10, 'December 23, 2020'),
+ ('2021-10-05', "The Board approves the Township's settlement: it pays nothing and drops its own claims against Roche (RES 265-21). The item isn't on the agenda", 'Introduced by Evans; four vote yes, Tucci abstains', '2021-10-05_resolution', 11, 'in a form and content acceptable to counsel for the Township'),
+ ('2021-11-04', 'Four weeks later the Board votes to prepare to condemn the former Roche campus, now owned by Prism (RES 299-21)', 'Introduced by Tucci, 5-0', '2021-11-04_minutes', 45, 'piecemeal development'),
+ ('2022-06-20', 'The court gives final approval: $17.5 million for 427 homes in Nutley and Clifton', '', 'https://davisenvironmentallaw.com/news/final-approval-of-17-5-million-class-action-settlement/', '', '')]
+rows = []
+for d, what, votes, src, p, words in RL:
+    if src.startswith('http'): rows.append((d, what, votes, src, '')); continue
+    if not p:
+        f = sorted(x for x in FILES if x.startswith(src))[0]; p = next((i for i in range(1, 30) if words.lower() in page(f, i).lower()), 1)
+    rows.append((d, what, votes, found(src, p, words), p))
+save('roche_lawsuit_timeline.csv', ['date', 'what_happened', 'votes', 'source', 'page'], rows)
+_rv = lambda d, m: {c: v for c, v in q('select commissioner,max(vote) from votes where meeting_date=? and measure_id=? group by 1', d, m)}
+check('Roche settlement votes', _rv('2021-10-05', 'RES 265-21'), {'KELLY': 'AYE', 'EVANS': 'AYE', 'PETRACCO': 'AYE', 'SCARPELLI': 'AYE', 'TUCCI': 'ABSTAIN'})
+packet('2021-10-05_resolution', 10, 'ESX-L-8724-14'); packet('2021-10-05_resolution', 10, 'contribute'); packet('2014-08-05_minutes', 205, 'Commissioner Joseph P. Scarpelli'); packet('2014-08-05_minutes', 205, '$50,000.00')
+check('no Roche item on the October 5, 2021 agenda', any('roche' in page(f, p).lower() for f in FILES if f.startswith('2021-10-05_agenda') for p in range(1, 9)), False)
+check('paid to Mott MacDonald since 2016', paid("upper(vendor) like '%MOTT%MACDONALD%'"), 3005.25); check('appraiser for the case', paid("po_number='18-03362'"), 5375.0)
+for y in (2018, 2020, 2021): check(f'{y} audit names the case', 'roche' in re.sub(r'\s+', ' ', APDF.get(y) or '').lower() and 'class action' in (APDF.get(y) or '').lower(), False) if APDF.get(y) else SKIPPED.__setitem__(0, SKIPPED[0] + 1)
+
+# the vehicles bought as a storm emergency: which money was there, and which was used
+VM = [
+ ('2021-11-30', "The storm borrowing (ORD 3483) sets this aside for new vehicles", 910000.00, '2021-11-30_ordinance_BOC_Ord_3483', 2, '910,000'),
+ ('2023-12-19', 'Police salaries moved to police expenses (RES 333-23)', 80000.00, '2023-12-19_resolution', 22, '80,000'),
+ ('2023-12-19', 'Fire salaries moved to fire expenses (RES 328-23)', 200000.00, '2023-12-19_resolution', 16, '200,000'),
+ ('2023-12-19', 'The emergency purchase (RES 346-23)', 156579.00, '2023-12-19_resolution', 36, '156,579'),
+ ('2023-12-19', "  of it, charged to the yearly budget's police car line", 105000.00, '2023-12-19_resolution', 37, '105,000'),
+ ('2023-12-31', 'Still unspent in the storm borrowing', 641848.20, 'audit', 112, 2023),
+ ('2025-12-31', 'Still unspent two years later', 641164.20, 'audit', 112, 2025)]
+rows = []
+for d, what, a, src, p, words in VM:
+    if src == 'audit': in_audit(words, 'Due to Tropical Storm Ida', a); rows.append((d, what, f'{a:.2f}', AUD[words], p)); continue
+    rows.append((d, what, f'{a:.2f}', found(src, p, words), p))
+_kk = q("select po_number,round(sum(amount),2),min(meeting_date) from payments where upper(vendor) like 'KOCH%' group by 1 order by 1")
+_k4 = [r for r in _kk if r[0].startswith('22-')]
+check('Koch orders before the emergency', (round(sum(r[1] for r in _k4), 2), len(_k4), paid("upper(vendor) like 'KOCH%' and meeting_date='2023-06-08'")), (188718.00, 4, 114690.0))
+rows.append(('2022 to 2024', 'Four earlier orders from the same dealer, none named in a vote', '188718.00', 'payments: ' + ', '.join(r[0] for r in _k4), ''))
+save('vehicle_money_trail.csv', ['date', 'what', 'amount', 'source', 'page'], sorted(rows, key=lambda r: r[0]))
+packet('2023-12-19_minutes', 44, 'still part of the state bid'); packet('2023-12-19_minutes', 45, "they'll be gone")
+
+# the lumber yard, the brook and the flood study
+LY = [
+ ('2021-09-15', "After Storm Ida, the lumber yard's owner and residents of Elm Place and Hillside Avenue tell the Planning Board about water damage. They are told a study of the drainage system is under way", '2021-09-15_planning_board', 3, 'A hydraulic study of the Town'),
+ ('2021-11-30', "Scarpelli tells a flooded resident: \"We've commissioned our engineers to do a study\" of the pipes and the rivers. The Board votes on it seven weeks later", '2021-11-30_minutes', 114, 'commissioned our engineers to do a study'),
+ ('2022-01-18', 'The Board hires Pennoni, up to $85,000, to study flooding across the Township (RES 28-22)', '2022-01-18_resolution', 25, 'hydraulic and hydrologic study'),
+ ('2022-02-16', 'At a Planning Board hearing on Prism\'s campus, the lumber yard says flooding has been worse since the work there began. Prism\'s lawyer says drainage was already reviewed', '2022-02-16_planning_board', 3, 'more significant since the work'),
+ ('2022-09-20', 'Scarpelli, by then Mayor, says a first draft of the study is due "within the next week or so" and a final report "hopefully" within a month', '2022-09-20_minutes', 18, "we'll have the final report"),
+ ('2022-12-19', 'The lumber yard pays $690 for six records requests to be scanned', '2023-01-17_resolution', 12, '503-22 through 508-22'),
+ ('2025-01-22', "The Planning Board receives a subpoena in the lumber yard's lawsuit against the State's environmental agency and others", '2025-01-22_planning_board', 1, 'letter and subpoena'),
+ ('2025-05-02', "A judge dismisses the part of the suit against the State, Prism's lawyer later says. The State had argued the discharges are allowed", '2025-07-01_minutes', 67, 'May 2, 2025'),
+ ('2025-07-01', "The lumber yard's lawyers ask the Board not to weaken flood rules for the Prism site. One says of Pennoni's study: \"I don't know what they came to.\" No official who answers mentions a result", '2025-07-01_minutes', 90, 'you had hired Pennoni'),
+ ('2025-07-01', 'The Board adopts both Prism plans, 5-0', '2025-07-01_minutes', 105, 'measured step taken by the board'),
+ ('2025-09-03', "The Planning Board won't take the lumber yard's 128-page engineering report as an exhibit because it came in that evening; the chair says it will be added to the record", '2025-09-03_planning_board', 4, '128-page report'),
+ ('2026-03-18', "The Planning Board notes a letter dated February 3, 2026 denying insurance coverage for the lumber yard's litigation", '2026-03-18_planning_board', 1, 'Nutley Lumber Company litigation'),
+ ('2026-06-03', "The Planning Board's lawyer reports a second suit, over the Innovation Center approval. A lawyer from O'Toole Scrivo is also defending the approval", '2026-06-03_planning_board', 3, 'complaint in lieu of prerogative writs'),
+ ('2026-05-20', "The Planning Board hears that Township staff are trying to put together a study of drainage at single-family homes. The minutes don't mention the one already paid for", '2026-05-20_planning_board', 2, 'trying to put a study together'),
+ ('2026-10-21', "Pennoni talks to the Planning Board about stormwater rules for smaller projects. The minutes don't mention the study's findings", '2026-10-21_planning_board', 2, 'verbal presentation regarding stormwater')]
+rows = [(d, what, found(src, p, w), p) for d, what, src, p, w in LY]
+save('lumber_yard_timeline.csv', ['date', 'what_happened', 'source', 'page'], rows)
+_fs = q("select meeting_date,amount from payments where po_number='22-00266' order by 1")
+check('flood study', (len(_fs), round(sum(a for _, a in _fs), 2), _fs[0][0], _fs[-1][0]), (11, 85000.0, '2022-09-06', '2025-07-15'))
+check('flood study paid by date', tuple(round(sum(a for d, a in _fs if d <= x), 2) for x in ('2022-09-20', '2022-12-20', '2024-09-03')), (5185.0, 34000.0, 84085.0))
+packet('2022-09-20_minutes', 18, 'first draft of within the next week or so'); packet('2021-11-30_minutes', 114, 'not only all the collection system, but the rivers')
+_pl = q("select source_file,page_number,text from pages where source_file like '2025-07-01_attachment_%Redevelopment_Plan%'")
+check('the two approved plans and the flood study', (len({f for f, _, _ in _pl}), sum(bool(re.search(r'pennoni|hydrolog|hydraulic|third river|flood study', flat(t), re.I)) for _, _, t in _pl), sum('Flood Hazard' in flat(t) for _, _, t in _pl)), (2, 0, 2))
+packet('2022-01-18_resolution', 25, '$85,000.00'); packet('2025-07-01_minutes', 66, 'ESX-L006952-24'); packet('2025-07-01_minutes', 72, '89 million gallons of water fall from the sky')
+_after = [(f, p) for f, p, t in q("select source_file,page_number,text from pages where source_file>='2022-09-07' and source_file<'2027' and source_file not like '%bill%' and source_file not like '%ordinance%' and lower(text) like '%pennoni%' and (lower(text) like '%hydrologic%' or lower(text) like '%flood study%' or lower(text) like '%flooding%')")]
+check('pages naming Pennoni and flooding after the study was first paid', [(f[:10], p) for f, p in _after], [('2025-07-01', 90), ('2026-10-21', 2)])
+
+# what officials, companies and reporters said, against the record
+PR, JD, JB, SU = 'https://prismpartners.net/news/press-release/', 'https://jerseydigs.com/', 'https://jerseybee.org/', 'https://suedatacenters.org/data-centers/prism-on3-nutley-data-center-nj'
+P1 = PR + 'prism-capital-partners-secures-three-key-redevelopment-plan-approvals-for-on3-solidifying-campus-live-work-play-future/'
+P3 = PR + 'prisms-on3-from-vision-to-reality-10-years-of-progress-at-new-jerseys-largest-mixed-use-redevelopment/'
+P4 = PR + 'prism-capital-partners-announces-sale-of-flagship-office-tower-in-nutley-n-j/'
+SR = [  # date, who, kind, quote, what the record shows, result, source, page
+ ('2014-06-10', 'Commissioner Tucci', 'Township', 'It came from the Clifton sewer line and the Nutley sewer line', "Tucci was repeating Roche's mailings. Roche later brought both towns into the homeowners' lawsuit", 'Fits', '2014-06-10_minutes', 41),
+ ('2022-07-11', 'Prism', 'Company', '$131.7 million transaction', 'The State sale file prints $131,667,000. The Township then valued the tower at $66,953,600', 'Fits, but the value on the books is half', P4, ''),
+ ('2022-09-20', 'Mayor Scarpelli', 'Township', "hopefully within the - a month, we'll have the final report", 'No flood study is posted. The Township was still paying for it in July 2025, $85,000 in all', "Doesn't fit what's posted", '2022-09-20_minutes', 18),
+ ('2023-12-19', 'Commissioner Petracco', 'Township', "If you wait 'til tomorrow, they'll be gone", 'The same dealer had been paid $114,690 six months earlier, and $641,848.20 of storm borrowing sat unspent', "Doesn't explain a 27-month-old emergency", '2023-12-19_minutes', 45),
+ ('2024-12-02', 'Mayor Kelly', 'Township', 'only brings a 32-percent increase', 'The monthly garbage price rose 41%, from $81,000 to $114,500.66, before $269,892 a year for carts', "Doesn't fit, unless the unchanged recycling price is averaged in", '2024-12-02_news_20393', 1),
+ ('2024-12-02', 'Mayor Kelly', 'Township', 'expected to see savings at the dump by up to 20 percent', 'Dump costs fell about 9% to 11% in 2025', 'About half so far', '2024-12-02_news_20393', 1),
+ ('2025-01-03', 'Mayor Kelly', 'Township', 'It’s been claimed that we turned down a data center or assisted living facility for that site, but that is simply untrue', 'Six months later the Board approved a plan that allows a data center there', "Can't tell: no withdrawal letter is posted", '2025-01-03_news_20574', 1),
+ ('2025-03-06', 'Mayor Kelly', 'Township', 'We are confident of prevailing on appeal', 'The Board settled on June 3, 2025. I found no ruling on the appeal', 'Settled instead', '2025-03-06_news_20893', 1),
+ ('2025-03-10', 'Jersey Bee', 'News', 'found that Nutley had arbitrarily declared', "The Township's own post of March 6 says the court overturned its zoning decision", 'Fits', JB + '2025/03/10/nutley-filed-appeal-against-n-j-superior-court-ruling-to-consider-warehouse-development-application/', ''),
+ ('2025-05-06', 'Commissioner Evans', 'Township', 'it eliminated the need for an $80 million referendum to renovate the middle school', "The schools' 2023 list covered seven buildings. No posted school document I found prints a cost", "Can't confirm the $80 million, and it isn't the same work", '2025-05-06_minutes', 75),
+ ('2025-06-03', "The Board's special counsel", 'Township', 'a new anchor tenant that is a large publicly traded company', 'The company wasn\'t named that night. Reckitt was announced later', 'Fits, but residents weren\'t told who', '2025-06-03_minutes', 11),
+ ('2025-07-01', "The lumber yard's lawyer", 'Company', '89 million gallons have been discharged since Prism took ownership', "Prism's lawyer said the State found the discharges allowed and a judge dismissed that part of the suit", 'Disputed', '2025-07-01_minutes', 49),
+ ('2025-07-09', 'Prism', 'Company', 'an 11-acre parcel slated for a major data center or other permitted use', 'The plan adopted July 1 allows it. An agreement and a site plan are still needed', 'Partly', P1, ''),
+ ('2025-07-28', 'Jersey Digs', 'News', 'will benefit from tax abatement', "The Mayor's June 2026 address says the project brings increased tax revenue and doesn't mention the tax deal", 'Both can be true', JD + 'soho-park-residences-nutley/', ''),
+ ('2026-06-11', "The Mayor's address", 'Township', 'The town saved over $250,000 in fees at the dump', 'At most $159,346.42 less than 2024, and $671,899.92 a year more for collection and carts', "Doesn't fit", '2026-06-11_news_22824', 1),
+ ('2026-06-11', "The Mayor's address", 'Township', 'no such application has been filed', "A national tracker also listed no site plan as of November 4, 2026. But eight days earlier the Planning Board had talked about the data center's noise and water needs", 'Fits', '2026-06-11_news_22824', 1),
+ ('2026-07-07', 'Mayor Kelly', 'Township', 'zoning approved through the settlement agreement', "This matches Prism's words: the use is allowed, the building isn't approved", 'Fits', '2026-07-07_minutes', 54),
+ ('2026-09-28', 'Commissioner Evans', 'Township', 'Taking a three-story building down to its shell and rebuilding it', 'State permit data show $1,256,000 of declared work. The public was told about $7 million', "Doesn't fit the permits", '2026-09-28_news_23287', 1),
+ ('2026-10-06', 'Commissioner Petracco', 'Township', "data centers wasn't really a hot topic in America", 'Petracco was describing when the settlement was signed. The Zoning Board had asked for a definition in April 2024 and February 2025, and the Mayor had answered a claim about one in January 2025', 'Partly', '2026-10-06_minutes', 67),
+ ('2026-10-06', 'Commissioner Scarpelli', 'Township', "I won't answer that because I think that's a legal question", 'A resident had asked if the updated stormwater rules would apply at 275 Kingsland Street, the data center site. The draft exempts applications completed before January 1, 2026; I found no application there', 'Not answered', '2026-10-06_minutes', 13),
+ ('2026-10-08', 'Prism', 'Company', "all resolved in Prism’s favor", "One trial ruling went Prism's way. The rest was settled, and the lumber yard's suit over the campus was still open in June 2026", 'Partly', P3, ''),
+ ('2026-12-02', 'Commissioner Scarpelli', 'Township', 'might put the settlement agreement in jeopardy', 'Scarpelli asked the Planning Board to wait on defining a data center. The settlement isn\'t posted', "Can't check", '2026-12-02_planning_board', 3)]
+rows = []
+for d, who, kind, words, rec, res, src, p in SR:
+    rows.append((d, who, kind, words, rec, res, src if src.startswith('http') else found(src, p, words), p))
+save('statements_vs_records.csv', ['date', 'who', 'kind', 'exact_words', 'what_the_record_shows', 'result', 'source', 'page'], rows)
+check('garbage price rise', (round(100 * (114500.66 / 81000 - 1)), round(100 * ((114500.66 + 28750) / (81000 + 28750) - 1)), round(100 * ((12 * 114500.66 + 269892) / (12 * 81000) - 1))), (41, 31, 69))
+check('dump fall against 2024', (round(100 * 82027 / _s24), round(100 * 96578 / _s24)), (9, 11))
+packet('2024-04-24_planning_board', 2, 'data center definitions'); packet('2025-02-19_planning_board', 2, 'data center/computer facility definitions'); packet('2026-06-03_planning_board', 3, 'water demand for the data center'); packet('2026-06-03_planning_board', 2, 'potential of a data center')
+packet('2025-06-03_minutes', 12, 'Global Settlement Agreement'); packet('2025-07-01_minutes', 101, 'were not mailed'); packet('2025-07-01_minutes', 99, 'big budget for litigation who sued you')
+packet('2026-10-06_ordinance_BOC_Ord_3626', 1, 'submitted prior to January 1, 2026'); packet('2025-10-29_planning_board', 4, 'preliminary/final site plan application')
+check('no vote on a noise ordinance since June 2026', q("select count(*) from agenda_items where meeting_date>='2026-06-04' and lower(description) like '%noise%'")[0][0], 0)
+for d, p, w in (('2026-10-06', 65, "constricted as to what we can say"), ('2026-10-06', 66, 'having a muzzle on my mouth'), ('2026-10-06', 65, 'There is a lot of potential for litigation'), ('2026-10-06', 66, 'the Mayor and myself are on the redevelopment committee'), ('2026-10-06', 63, 'has been meeting with the developer'),
+                ('2026-10-20', 65, 'prejudicial to the settlement agreement'), ('2026-10-20', 65, 'MAYOR KELLY: Possibly'), ('2026-07-07', 70, 'requires the town to adopt the Kingsland Redevelopment Plan'), ('2026-07-07', 72, 'puts us back into litigation'), ('2026-07-07', 74, 'to remove the trucking depot and allow for the data center use along with other uses')): packet(d + '_minutes', p, w)
+packet('2026-09-25_news_23273', 1, 'The settlement agreement contemplates the construction of a data center')
+
 # ---------- twenty-sixth review: WEIGHTS_AND_DATA_FIXES.md ----------
 # (_BL is worked out before the test table above is saved; see bill_list_totals)
 # MMMMM two nights whose payees aren't posted
@@ -2898,7 +3243,7 @@ _kinds = {'Printed': 'printed', 'Math': 'math', 'Not found': 'not found', 'Match
 _has = lambda r, k: k in r['rests_on'].lower()
 _cnt = {k: sum(_has(r, k) for r in _ix) for k in _kinds.values()}
 # published claims I later had to correct, by the kind of evidence that failed (HOW_RELIABLE_IS_THIS.md)
-_WRONG = {'printed': 0, 'math': 7, 'not found': 6, 'match': 2}
+_WRONG = {'printed': 0, 'math': 10, 'not found': 6, 'match': 2}
 _w = lambda k, wrong: round(1 - (wrong + .5) / (_cnt[k] + 1), 2)
 WT = {k: _w(k, n) for k, n in _WRONG.items()}; WT.update({'outside': .90, 'law reading': .70})
 MAT = {'High': 1.0, 'Medium': .6, 'Low': .3}; ORD = {'Weak': .9, 'Possible': .6, 'Likely': .3}
@@ -2939,7 +3284,8 @@ for r, (l, ks, cov, m, o, cap) in zip(_ix, _pre):
     r['facts_sure'] = _band(p); r['chance_it_holds'] = f'{100 * p:.0f}%'; r['priority'] = f'{_sc[l]:.0f}'; r['rank'] = str(_pos[l]); r['how_steady'] = f'{100 * _top[l] / _N:.0f}%'
 save('findings_index.csv', list(_ix[0]), [list(r.values()) for r in _ix])
 # backtest: would the weights have flagged the claims I got wrong? Each mistake is left out of its own weight
-_loo = [_w(k, n - 1) for k, n in _WRONG.items() for _ in range(n)]; _all = [_facts(ks, cov, cap, WT) for l, ks, cov, m, o, cap in _pre]
+_loo = [_w(k, n - 1) for k, n in _WRONG.items() for _ in range(n)]; _loo[0] = round(_loo[0] * WT['law reading'], 2)   # the first is TT, which also leaned on my reading of a law
+_all = [_facts(ks, cov, cap, WT) for l, ks, cov, m, o, cap in _pre]
 _weak = sum(any(k in ks for k in ('math', 'not found', 'match')) for l, ks, *_ in _pre)
 print('weights', WT, '| kinds', _cnt, '| middle chance', round(_med(_all), 2), '| mistakes scored below it', sum(x < _med(_all) for x in _loo), 'of', len(_loo), '| findings resting on math, a match or a missing record', _weak)
 print('grades lowered', _moved); print('top', [(k, round(_sc[k]), f'{100 * _top[k] / _N:.0f}%') for k in _rk[:36]])
@@ -2949,7 +3295,7 @@ import collections as _c; print(_c.Counter((r['facts_sure'], r['matters']) for r
 _F = open(os.path.join(HERE, 'FINDINGS.md')).read()
 _lab = {}
 for l in _F.split('\n'):
-    m = re.match(r'\| ?\**([A-Z]{1,5}|\d+)\**(?:, ?[A-Z]{1,5})* ?\|', l)
+    m = re.match(r'\| ?\**([A-Z]{1,6}|\d+)\**(?:, ?[A-Z]{1,6})* ?\|', l)
     if m: c = [re.sub(r'\[([^]]*)\]\([^)]*\)', r'\1', x.strip()) for x in l.strip().strip('|').split('|')]; _lab[m[1]] = (c[1], c[2])
 _I = list(csv.DictReader(open(os.path.join(HERE, 'data', 'findings_index.csv'))))
 # findings B to J carry their letters only in FINDINGS.md

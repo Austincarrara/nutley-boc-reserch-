@@ -1,6 +1,6 @@
 # Start here
 
-This folder holds 28 rounds of research on the Nutley Board of Commissioners: 29 reports, 139 labelled findings and 138 tables. This page says what to read first and how to read it.
+This folder holds 29 rounds of research on the Nutley Board of Commissioners: 32 reports, 152 labelled findings and 154 tables. This page says what to read first and how to read it.
 
 **Want the story instead of a list?** Read [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md). It follows ten episodes from the first vote to the last payment, and says who decided, who came out ahead and who paid.
 
@@ -36,7 +36,7 @@ The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
 
 - **One finding:** findings B to J have letters only in [FINDINGS.md](FINDINGS.md). For the rest, search the report for the letters. For the grades, open [`data/findings_index.csv`](data/findings_index.csv). GitHub shows it as a table with a search box.
 - **A person or firm:** search this repository on GitHub for the name. Also try a misspelling, because many pages are scans.
-- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 138 tables holds and which report uses it.
+- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 154 tables holds and which report uses it.
 - **A topic:** use the list below.
 
 | Topic | Report |
@@ -55,6 +55,9 @@ The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
 | What outsiders say about the Board and each member | [THIRD_PARTY_VIEWS.md](THIRD_PARTY_VIEWS.md) |
 | Payroll, overtime and whether the cash adds up | [PAYROLL_AND_CASH_CHECK.md](PAYROLL_AND_CASH_CHECK.md) |
 | What officials said against the records | [CLAIMS_VS_RECORDS.md](CLAIMS_VS_RECORDS.md) |
+| What news outlets and companies said, checked | [NEWS_AND_BUSINESS_STATEMENTS.md](NEWS_AND_BUSINESS_STATEMENTS.md) |
+| What residents could see before and after a vote | [WHAT_RESIDENTS_COULD_SEE.md](WHAT_RESIDENTS_COULD_SEE.md) |
+| How Nutley's taxes and property values compare | [TAXES_AND_VALUES_COMPARED.md](TAXES_AND_VALUES_COMPARED.md) |
 | What the State was told | [STATE_CHECKLIST_LEAD_AND_HOUSING.md](STATE_CHECKLIST_LEAD_AND_HOUSING.md), [DISTRESS_AID_AND_CLOSED_SESSIONS.md](DISTRESS_AID_AND_CLOSED_SESSIONS.md) |
 | Taxes, debt and savings | [TAX_DEALS_AND_RESERVES.md](TAX_DEALS_AND_RESERVES.md), [DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md) |
 | Housing fund, sewer and water | [HOUSING_SEWER_AND_TRUST_FUNDS.md](HOUSING_SEWER_AND_TRUST_FUNDS.md), [WATER_AND_BUILDING_PERMITS.md](WATER_AND_BUILDING_PERMITS.md) |
@@ -76,10 +79,10 @@ The index answers several separate questions. Older pages mix them together in w
 | `ordinary_explanation` | How likely is an innocent answer? | Weak, Possible, Likely |
 | `records_posted` | For "not found" claims, what share of the needed records is on file? | 0 to 1 |
 | `chance_it_holds` | How likely is it that no part of the claim needs correcting? | Percent |
-| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 139 |
+| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 152 |
 | `how_steady` | How often it stays in the top 30 when I vary the weights | Percent |
 
-"High" in both means the facts are firm and the question is serious. 18 of the 139 findings are in that group. The scores show where to look first, not what is true.
+"High" in both means the facts are firm and the question is serious. Twelve of the 152 findings are in that group. The scores show where to look first, not what is true.
 
 | `rests_on` says | It means | The usual way it goes wrong |
 |---|---|---|

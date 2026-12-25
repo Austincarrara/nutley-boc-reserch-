@@ -1,6 +1,6 @@
 # Action plan: what to do next
 
-Written December 25, 2026. This turns the twenty-eight reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
+Written December 25, 2026. This turns the twenty-nine reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
 
 ## Before December 31, 2026
 
@@ -26,12 +26,16 @@ A ninth, on payroll: *"The November 5 and December 1 bill lists print grand tota
 
 A tenth, on how the 777 purchase began: *"When did Roche put 777 Bloomfield up for sale, and on what date did Commissioner Tucci step back from the school-space committee?"*
 
-Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract, Letter 14 for the housing papers, Letter 15 for the closed-session minutes, Letter 16 for the storm money, Letter 17 for the emergency vehicles and payrolls, Letter 18 for the pension case and the police settlement, Letter 19 for the unposted agreements and money certificates, and Letter 20 for the school board's closed sessions on property. The answers may be perfectly good.
+An eleventh, on flooding: *"In September 2022 residents were told the flood study's final report was about a month away. The Township has paid $85,000 for it. What did it find, and will you post it?"*
+
+A twelfth, on the data center: *"At least one resident has read the Prism settlement. Will the Township post it, so everyone can?"*
+
+Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract, Letter 14 for the housing papers, Letter 15 for the closed-session minutes, Letter 16 for the storm money, Letter 17 for the emergency vehicles and payrolls, Letter 18 for the pension case and the police settlement, Letter 19 for the unposted agreements and money certificates, Letter 20 for the school board's closed sessions on property, Letter 21 for the missing votes and the flood study, and Letter 22 for the Roche lawsuits. The answers may be perfectly good.
 
 ## What I recommend
 
 1. **Send Letters 1 and 9 first.** Letter 1 asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it. Letter 9 is about the December 31 deadline above.
-2. **Send Letters 2 to 5, then Letters 8 and 10 to 20, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
+2. **Send Letters 2 to 5, then Letters 8 and 10 to 22, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
 3. **Ask the State what only the State can answer** (Letters 6 and 7).
 4. **Look up the party committees by hand** on the State election commission's site, which blocks automated reading. Check gifts to the Nutley and Essex County committees of both parties from 2018 on, and compare the givers with Township vendors. Nobody has done this yet ([NNNN](PARTY_COMMITTEES_AND_SOURCES.md)).
 5. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
@@ -39,7 +43,7 @@ Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 pape
 
 ## The strongest findings, in order
 
-This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 21 are at the end only because they were added later. By score they rank first, tenth, twenty-fifth and sixth.
+This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 23 are at the end only because they were added later. By score they rank 1st, 10th, 27th, 6th, 47th and 21st.
 
 | | Finding | What would settle it | If it's innocent | If it isn't |
 |---|---|---|---|---|
@@ -49,7 +53,7 @@ This is the order I'd act in. It weighs how solid the records are, how much publ
 | 4 | Permits at 777 Bloomfield Avenue declare $1,256,000 of work. The public was told the renovation would take about $7 million ([IIII](WATER_AND_BUILDING_PERMITS.md)). Also, $2.5 million was listed before the bond ordinance took effect, and $770,000 of the price isn't on a posted bill list ([XXX, YYY](EARLIER_RESEARCH_REVIEW.md)) | The seller's cost breakdown, the payroll records, the purchase agreement and the April 15, 2025 bill list | The permits understate the job, or the price covers costs a permit leaves out | The Township may have paid far more than the work was worth |
 | 5 | The $1 million Owens turf job was awarded before the money was voted, and the State grant still showed as unpaid at the end of 2025 ([FFF](PARK_LAND_AND_EARLY_AWARDS.md)) | The funds certificate and the State agreement | An earlier vote I couldn't find | The contract may have lacked legal funding |
 | 6 | Three vehicles appear in both a sale and an insurance claim ([MM](PATTERNS_AND_PRICES.md)) | Sale receipts, titles and the claim file | The sale fell through, or the car was bought back | The claims covered vehicles already sold, or a car the Township then kept |
-| 7 | 200 Metro Boulevard paid $198,692 less than my calculation of its guaranteed minimum over 2023 and 2024 ([TT](TAX_DEALS_AND_RESERVES.md)) | The signed agreement and its payment schedule | A different start date or a land-tax credit | The Township under-billed |
+| 7 | Low priority now. The Township's papers give three figures for what 200 Metro Boulevard owed for 2023 ([TT](TAX_DEALS_AND_RESERVES.md)). I first said it paid $198,692 too little; that now looks wrong | The signed agreement and its payment schedule | The building opened in March 2022, later than I had assumed | The Township budgeted or billed the wrong amount |
 | 8 | Five orders just after Storm Ida, with no public award found ([2](FINDINGS.md#2-storm-ida-work)) | Emergency notices, contracts and invoices | Valid emergency papers that weren't posted | $2,155,113 spent without the required papers |
 | 9 | $9,045,000 of leftover budget money was moved after the period State law gives ([HH](CLAIMS_VS_RECORDS.md)) | A written answer from the State | The State allows late transfers | It should have gone back to surplus |
 | 10 | A losing bidder on the Bloomfield Avenue job became the winner's subcontractor ([III](OVERLAP_MAP.md)) | Bid tables, subcontractor approvals and ownership statements | Ordinary use of a local curb specialist | The bids may not have been independent |
@@ -64,6 +68,8 @@ This is the order I'd act in. It weighs how solid the records are, how much publ
 | 19 | Two lawyers gave to Tucci's campaign during their firm's no-bid contract ([1](FINDINGS.md#1-gifts-during-a-no-bid-contract)) | The firm's certification and ownership statement, and any refund | Neither owned more than 10% of the firm, or the gifts were refunded | State law barred the gifts, and the campaign shouldn't have taken them |
 | 20 | Seven parks and library contracts don't say the finance chief certified the money. The other 139 tested do ([UUUUU](HOW_IT_UNFOLDED.md#uuuuu-one-departments-contracts-left-out-the-money-certificate)) | The seven certificates | They were signed on time and simply not mentioned | $3,438,811 in contracts skipped a step State rules require |
 | 21 | The Board had studied 777 Bloomfield twice, and Tucci and Evans joined a school-space committee six months before a group including Tucci's brother bought it ([VVVVV](HOW_IT_UNFOLDED.md#vvvvv-the-board-had-studied-this-building-twice-and-a-school-space-committee-came-before-the-sale)) | The listing date, the contract date, the committee's notes and the date Tucci stepped out | The building was openly for sale and the studies were public | The buyers may have known a public buyer was coming |
+| 22 | The Township paid $85,000 for a flood study after Storm Ida. In September 2022 the final report was said to be about a month away, and I can't find it ([KKKKKK](NEWS_AND_BUSINESS_STATEMENTS.md)) | The study, its latest draft and its invoices | It was working models for engineers, or it fed the new stormwater rules | Residents near the brook weren't told what their own study found |
+| 23 | On 11 nights since 2024, nothing posted shows how anyone voted on 212 resolutions ([AAAAAA](WHAT_RESIDENTS_COULD_SEE.md)) | The minutes and signed copies for those nights | They exist and were never uploaded | The law's "promptly available" isn't being met |
 
 Also worth asking about later: the data center plan's 30-year rule and whether an agreement for that site exists ([NNN](SPILL_DATA_CENTER_AND_BIDS.md)), the tree contract's "low bidder" claim ([OOO](SPILL_DATA_CENTER_AND_BIDS.md)), the rescue money spent on the Board's own chambers ([X](PURCHASING_AND_GRANTS.md)), the unsigned vote sheet for RES 349-25 ([DD](ABSENCES_AND_ABSTENTIONS.md)), and the storm reserve ([VV](TAX_DEALS_AND_RESERVES.md)). The dates Commissioner Evans joined two hospital boards ([AAAA](EARLIER_RESEARCH_REVIEW.md)) and the school board president's Township job ([BBBB](EARLIER_RESEARCH_REVIEW.md)) are questions for the State's Local Finance Board and School Ethics Commission. Each report ends with its own full list.
 
@@ -169,7 +175,7 @@ These points come from the State's Open Public Records Act, as copied in this pr
 > Please send me electronic copies of these records about the tax agreements for 100 Metro Boulevard and 200 Metro Boulevard.
 >
 > 1. The signed financial agreement for each building, with all schedules and amendments.
-> 2. The yearly schedule of minimum annual service charges for each building.
+> 2. The yearly schedule of minimum annual service charges for each building, and the date each charge began.
 > 3. The bills sent and payments received for each building for 2022, 2023, 2024 and 2025, including any credit for land taxes.
 > 4. The billing analysis for tax agreements that the 2024 audit recommended.
 >
@@ -293,6 +299,7 @@ This is a question, not a records request. It goes to the office that oversees t
 > 15. Any recusal or conflict disclosure by a commissioner about 777 Bloomfield Avenue, with its date.
 > 16. The invoices and reports paid for under Resolution 271-24, and the appraisal of 777 Bloomfield Avenue.
 > 17. Minutes of the closed sessions of January 3 and March 21, 2023 on property acquisition, for matters that no longer need to be confidential.
+> 18. The assessor's file for Block 2304, Lots 17 and 18, for tax years 2023 to 2026, including any appeal and its result.
 >
 > If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
 >
@@ -470,6 +477,8 @@ You can also ask the State's Division of Local Government Services for items 1 t
 > 6. The payroll sheets for August 28 and September 11, 2026, and any corrected totals for the November 5 and December 1, 2026 bill lists.
 > 7. The September 1, 2026 bill list as first approved and as corrected on October 20, 2026.
 > 8. Any notice, minutes, recording or e-mail about the telephone call of November 19, 2021 that approved bills.
+> 9. A list of every vehicle bought under Ordinance 3483 (storm damage, $1,050,000), and any plan for its unspent balance.
+> 10. Orders 22-00933, 22-00960, 22-00984 and 22-00996 (Koch 33 Ford), with their contract numbers and delivery dates.
 >
 > If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction. Home street addresses may be redacted.
 >
@@ -552,6 +561,56 @@ You can also ask the State's Division of Local Government Services for items 1 t
 
 ---
 
+## Letter 21: missing votes, the flood study and the garbage savings
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records.
+>
+> 1. The minutes, and the signed resolutions with their vote sheets, for the Board of Commissioners meetings of April 16, August 20, September 3 and November 7, 2024; March 18, August 19 and September 2, 2025; and March 3, August 4, September 1 and November 5, 2026.
+> 2. The signed resolutions of February 4, 2025 (Resolutions 34-25 to 45-25). The link on the Township's website opens the January 7, 2025 set.
+> 3. The flood study by Pennoni authorized by Resolution 28-22, in its final or latest version; the first draft described by the Mayor at the September 20, 2022 meeting; and every invoice under order 22-00266.
+> 4. The tons of garbage taken to the dump each month from January 2023 to today, the price per ton, and the dump bills for January to April 2025.
+> 5. The calculation behind the statement of June 11, 2026 that the Township "saved over $250,000 in fees at the dump".
+> 6. The invoice, approval and contract number for order 25-00886 (Cifelli & Son, $199,093.50, July 1, 2025).
+> 7. The resolution or ordinance that approved the $550,000 for the middle school described in the Township's news post of September 28, 2026.
+> 8. The noise ordinance the Planning Board voted to send to the Board of Commissioners on June 3, 2026, and the letter that sent it.
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+---
+
+## Letter 22: the Roche and lumber yard lawsuits
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records.
+>
+> 1. The signed settlement agreements approved by Resolution 265-21 (October 5, 2021, the case with docket ESX-L-8724-14), and the December 23, 2020 memorandum it cites.
+> 2. The signed non-condemnation agreement with Hoffmann-La Roche Inc. approved by Resolution 207-16 (August 16, 2016).
+> 3. The letter from Summit Risk Services dated February 3, 2026 about coverage for the Nutley Lumber Company litigation.
+> 4. Any vote, engagement letter and invoice for the defense of that litigation, showing which firm represents the Township, which represents the Planning Board, and who pays.
+> 5. The 128-page engineering report Nutley Lumber Company gave the Planning Board on September 3, 2025, and the Township engineer's review of it.
+> 6. The worksheets used to value 100 and 200 Metro Boulevard for the 2023 tax list.
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+---
+
 ## What to do with the answers
 
 | If you get | Then |
@@ -579,6 +638,8 @@ You can also ask the State's Division of Local Government Services for items 1 t
 | Affordable housing tax credits | State Housing and Mortgage Finance Agency |
 | Who qualifies for the State health plan | State Division of Pensions and Benefits |
 | Refused records requests | Government Records Council, or Superior Court |
+| Minutes that aren't available | The Clerk first, then Superior Court (N.J.S.A. 10:4-16) |
+| Property tax values | The Township's assessor, then the Essex County Board of Taxation |
 
 You can also raise any of these in the public part of a Board meeting. A question like "Has the $250,000 for 434 Centre Street been received?" is fair and easy to answer.
 

@@ -35,6 +35,7 @@ Twenty-fourth review, December 25, 2026. "Not found" means not found in the post
 - The Board approved the bond sale on September 19, 2023 (RES 212-23 and 213-23), with bids due October 11. The written resolution names both storm ordinances (`2023-09-19_resolution_BOC_Resolutions_-_9-19-23_d300f2.pdf` p.4).
 - In the meeting, Evans called the sale "the annual commitment for capital spending that we do each year" (`2023-09-19_minutes_BOC_Minutes_-_9-19-23_270425.pdf` p.39). The storm isn't mentioned anywhere in that night's minutes.
 - **The cost.** The storm's share is 25.2% of the sale. That is about $273,000 of the roughly $1,082,000 in net interest over ten years. This is my estimate.
+- **Vehicle money sat unused.** ORD 3483 set aside $910,000 for new vehicles, and $641,164.20 of that ordinance is still unspent. Yet in December 2023 the Board bought police and fire vehicles as a storm "emergency", without bids, and charged the regular yearly budget ([finding 8](FINDINGS.md#8-the-december-2023-vehicle-emergency)).
 
 **What the law says about leftovers.** Bond money that isn't needed "shall be used to pay such outstanding obligations", or the Board may move it to another purpose "for which bonds may be issued" (N.J.S.A. 40A:2-39). I found no vote doing either. Since then the Board has approved more borrowing: up to $1,805,250 in August 2025 (ORD 3594) and $2,018,750 in June 2026 (ORD 3616).
 

@@ -6,7 +6,7 @@ Written December 25, 2026, as the twenty-fifth review, and updated in each revie
 
 - **Copying figures and votes: reliable.** Almost every payment and every vote sheet I tested matches its page.
 - **Having every payment: it wasn't, and now it nearly is.** About $12.2 million of payments were missing from the data. They are now added back, and 246 of 257 bill lists match their own printed totals.
-- **Working out what they mean: less reliable.** I found at least twenty-two mistakes in my own work, sixteen of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
+- **Working out what they mean: less reliable.** I found at least thirty mistakes in my own work, nineteen of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
 - **"Not found" is the weakest kind of claim here.** Many recent votes and minutes aren't posted, so it often means only that.
 
 ## What I tested
@@ -71,6 +71,14 @@ So for 2024 and 2026, "I found no vote" or "nobody explained it" is weak evidenc
 | The squad's dissolution plan was RES 140-21 (caught before publishing) | RES 195-21 | The agenda's number didn't match the signed copy | Use the signed copy's number |
 | A lawyer said the Board used the threat of condemnation (caught before publishing) | The lawyer was describing Morristown. On Franklin Avenue the Board chose not to have that power | I read one quote without the pages around it | Read the pages before and after a quote |
 | The Township Attorney was Evans's lawyer in the pension case (caught before publishing) | The minutes list the attorney as present and don't say for whom | I filled a gap with a guess | Quote the page, then say what it leaves open |
+| Searle Insurance's contract was approved 333 days late | It was approved before it began | The agenda printed the wrong year | Take dates from the signed copy |
+| Votes on items not on the agenda are rare and normal | 26 since June 2018 weren't on even the final agenda | I compared votes with an agenda that is posted hours before the meeting | Ask whether a test could have caught the problem at all |
+| 58 contracts were more than 30 days late (caught before publishing) | 53 | Same wrong-year agendas | Same |
+| 777 Bloomfield Avenue's tax values were one year off (caught before publishing) | The State's file holds the 2025 list | I assumed the newest file was this year's | Match a file to a printed tax rate before dating it |
+| A newsletter gave no result for November 5, 2026 (caught before publishing) | It says everything passed unanimously unless noted | I read the item, not the whole post | Read a source to the end |
+| The $85,000 flood study came up in public only once after it was hired (caught before publishing) | Several times. In September 2022 Scarpelli said the final report was about a month away | I searched only for pages that named the engineer | Search for the subject, not just the name |
+| Scarpelli was the first to tell residents the settlement limits what can be said (caught before publishing) | The Township Attorney, Tucci, Petracco and Kelly had said so in October 2026 | I read the last meeting first | Read every mention in date order |
+| 200 Metro Boulevard paid $198,692 less than its guaranteed minimum | It probably paid what it owed. The building was finished in March 2022, and its payments fit that start | I took the start year from the Township's budget, not from when the building opened | Check when a payment starts before adding up a shortfall |
 
 ## What I left out, and where it is
 
@@ -87,6 +95,8 @@ I don't want you to think you've seen everything. These are the kinds of facts I
 | Donors who share only a surname with an official or contractor | A shared surname proves nothing | State campaign finance site |
 | One common name that also appears on a State barred list | I couldn't tell if it was the same person. The Township paid that name $98, years after the listing ended | [State Treasury barred lists](https://www.nj.gov/treasury/revenue/debarment/) |
 | Police discipline cases | The records I saw aren't about the Board | The State's yearly major-discipline reports |
+| Private people named in lawsuits against companies the Township pays | They are workers or homeowners, not decision-makers | Court files, under the docket numbers in the reports |
+| Anything covered by the State privacy law for police, judges and prosecutors | The law bars publishing it | I didn't look into it further |
 
 If you want any of these looked at, name the one you mean and I can say what the record shows and how firm it is.
 
@@ -100,7 +110,7 @@ These sites block automated reading or need a sign-in. You can open them in a br
 | State disclosure site for local officials | Officials' outside jobs and property, such as Tucci's disclosures after 2020 |
 | New Jersey courts | Lawsuits, the affordable housing case and the rescue squad case |
 | Federal securities site (SEC) | The owner's filings on 200 Metro Boulevard |
-| State Labor Department | Its own list of barred contractors |
+| State Labor Department | Its list of contractors barred from public jobs. Its list of employers who owe wages can be read, and I checked it |
 | Several local news sites | Stories I saw only as search summaries, or not at all |
 
 ## How to use this fairly

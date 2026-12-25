@@ -1,9 +1,9 @@
 group,item,tested,wrong_or_missing,weight,basis,note
-Evidence,Printed,122,0,1.0,measured,"Findings that use it, and how many I later had to correct because of it"
-Evidence,Math,44,7,0.83,measured,Same
+Evidence,Printed,133,0,1.0,measured,"Findings that use it, and how many I later had to correct because of it"
+Evidence,Math,50,10,0.79,measured,Same
 Evidence,Match,17,2,0.86,measured,Same
-Evidence,Not found,32,6,0.8,measured,Same. It is then multiplied by the share of records on file for those years
-Evidence,Outside,17,,0.9,judged,"I know of no error, but my script can't recheck these sites"
+Evidence,Not found,38,6,0.83,measured,Same. It is then multiplied by the share of records on file for those years
+Evidence,Outside,21,,0.9,judged,"I know of no error, but my script can't recheck these sites"
 Evidence,Law reading,14,,0.7,judged,No lawyer or State office has confirmed any of them
 Single source,A signed vote sheet,4677,17,0.996,measured,Sheets that disagree with what was said aloud
 Single source,"A payment line, as printed",55018,140,0.997,measured,Its amount is on the page the table cites

@@ -6,48 +6,45 @@ Researched December 24, 2026. This is the eleventh review, after [FINDINGS.md](F
 
 | | Finding | Amount | How strong |
 |---|---|---:|---|
-| TT | One Roche-site building paid less than its guaranteed minimum in 2023 and 2024 | $198,692 under, then $29,175 over in 2025 | Strong on the figures; a land-tax credit or a later start date could explain it |
+| TT | The Township's papers give three figures for what 200 Metro Boulevard owed for 2023. I first said it paid $198,692 too little over two years; that now looks wrong | $1,270,740, $1,043,060.83 and $1,172,864.33 | Corrected; the signed agreement would settle it |
 | UU | The Township disputed a third of the bill for the rescue squad building and won all of it. The agenda called the settlement a "refund" and left out the $159,485.11 to be paid | $82,746.61 of $242,231.72 | On the record; the reason isn't stated |
 | VV | The storm reserve was filled mostly from non-storm budget lines, and I found no vote to spend it | $2,952,593.50 spent since 2020 | Strong on the money; the missing votes need a records request |
 | WW | Money set aside in five accounts more than tripled in nine years. Asked for the total in 2020, Evans said "Not at this time" | $5,117,483 to $16,975,141 | On the record |
 | XX | Public Safety moves salary money to spending almost every November or December | $2,599,156.46 since 2018 | On the record; mostly legal and mostly spent |
 | YY | Several agendas gave a different amount from the one approved | up to $340,000 | On the record; most look like typing errors |
 
-## TT. A guaranteed minimum that wasn't met
+## TT. What 200 Metro Boulevard owed
 
-**What was promised.** Two buildings at the former Roche site, 100 and 200 Metro Boulevard, pay a yearly charge instead of property tax. On March 5, 2019 the Township's redevelopment lawyer said the deals gave "downside protection with the minimum annual service charge payments" (p.92). Evans said "that's the minimum that we would collect" (p.95). Each audit prints the starting minimum, rising 2% a year: $927,241 for 100 Metro and $1,173,967 for 200 Metro (2025 audit pp.83–84).
+**Corrected December 25, 2026.** I first said this building paid $198,692 less than its guaranteed minimum over 2023 and 2024, and told you to look at that first. It was probably wrong. I counted the minimum from 2019, because the Township's budget did. The building wasn't finished until March 2022.
 
-**What came in.** Collections are from the audits. The minimum is my calculation, with 2019 as year one.
+**The deal.** Two buildings at the former Roche site, 100 and 200 Metro Boulevard, pay a yearly charge instead of property tax. Each owes a minimum that rises 2% a year, or a share of its revenue if that is larger. The first-year minimum is $927,241 for 100 Metro and $1,173,967 for 200 Metro (2025 audit pp.83–84). On March 5, 2019 Evans told residents "that's the minimum that we would collect" (p.95).
 
-| Building | Year | Minimum | Collected | Difference |
-|---|---:|---:|---:|---:|
-| 200 Metro | 2023 | $1,270,740 | $1,172,864 | **$97,875 under** |
-| 200 Metro | 2024 | $1,296,154 | $1,195,338 | **$100,817 under** |
-| 200 Metro | 2025 | $1,322,078 | $1,351,253 | $29,175 over |
-| 100 Metro | 2023 | $1,003,675 | $1,228,679 | $225,003 over |
-| 100 Metro | 2024 | $1,023,749 | $1,261,592 | $237,843 over |
-| 100 Metro | 2025 | $1,044,224 | $1,011,511 | **$32,713 under** |
+**Why 2022 is the right start for 200 Metro**
+- Eisai opened its headquarters there on March 14, 2022 ([Township post](https://www.nutleynj.org/news/post/14555/)). The next night the Board approved the building's completion certificate (RES 93-22).
+- Its first payment, $922,633.98 for 2022, is about nine and a half months of the first-year minimum. Mid-March to December is nine and a half months.
 
-200 Metro first appears in the 2022 audit, with $922,634 collected. That is $323,189 below a full year's minimum, but payments may have started partway through the year, so I left it out.
+**What it should have paid.** State law also gives the owner credit for land tax paid in the last four quarters (N.J.S.A. 40A:20-12). The tower's lot is only 1.119 acres (February 16, 2022 Planning Board papers p.19), so the credit is small. It is my estimate.
 
-**Why I think 2019 is the right start.**
-- The Township's own 2023 budget expected $1,003,675 and $1,270,740. Those are the 2019-based minimums to the dollar (2023 audit p.16).
-- In 2020, 100 Metro's payment less a separate $15,875.09 county item was $945,785.87. The 2019-based minimum for that year is $945,785.82.
+| Year | Minimum, counting from 2022 | Land-tax credit | Expected | Collected | Difference |
+|---|---:|---:|---:|---:|---:|
+| 2023 | $1,197,446 | $25,966 | $1,171,480 | $1,172,864 | $1,384 over |
+| 2024 | $1,221,395 | $28,343 | $1,193,052 | $1,195,338 | $2,286 over |
+| 2025 | $1,245,823 | $29,452 | $1,216,371 | $1,351,253 | $134,882 over |
 
-**Other signs of trouble.**
-- **The bill itself looks low.** The State form in the 2024 budget says 200 Metro was billed $1,043,060.83 for 2023 (p.7). That's $227,679 under the minimum, and also less than the audit says was collected.
+Without the credit, the first two years come out $24,582 and $26,058 short.
+
+**100 Metro Boulevard does count from 2019.** Its 2020 payment, less a separate $15,875.09 county item, was $945,785.87. That year's minimum is $945,785.82. It has paid $918,716 more than its minimums since 2020. In 2025 it was $32,713 under. A land-tax credit of about $36,000 would cover that, but it took no credit in 2020, so I can't be sure.
+
+**What still doesn't add up**
+- **Three figures for one bill.** For 2023 the Township's budget expected $1,270,740 from 200 Metro (2023 audit p.16). Its State form says it billed $1,043,060.83 (2024 budget p.7). It collected $1,172,864.33 (2023 audit p.84).
 - **The auditor saw a gap in the billing.** The 2024 audit says the Township "has not prepared a separate billing analysis that is agreed to the tax abatement contracts" (p.164). The next audit says that was resolved. I found no analysis posted.
 - **The 2% fee is uneven.** Evans said the deals include "a 2 percent annual fee" (November 1, 2022, p.135). Fees received were $31,308.14 in 2022, $7,931.84 in 2023, $55,604.36 in 2024 and $42,651.11 in 2025. Two percent of what the two buildings paid would be about $48,000 a year.
-- **No public explanation.** I found no statement at a meeting about a payment below the minimum.
 
 **A change of owner.** 200 Metro was sold in April 2022 for $131,667,000 to a company under Cantor Fitzgerald Income Trust. The Board approved moving the tax deal to it two months earlier (RES 58-22). The 2022 to 2025 audits still name the old owner.
 
-**Facts against.**
-- State law gives the owner a credit for land tax paid in the last four quarters (N.J.S.A. 40A:20-12). That could lower the payment lawfully. The Township's 2023 budget didn't expect it.
-- If 200 Metro's first year was really 2022, it was $24,582 under in 2023, $26,058 under in 2024 and $105,430 over in 2025, so there is no net shortfall.
-- Late quarterly payments could move money between years.
-- 100 Metro has paid well over its minimum in total since 2020.
-- The signed agreements aren't posted. In 2019 the Township Attorney said the payment schedule was on file with the Clerk (p.95).
+**What the owner told investors.** This comes from search summaries, because the federal site and the company's own site refuse automated reading. The filings say Eisai's lease runs to 2038 with rent rising 2% a year. They appear to list yearly rent of $7,245,828. The deal's 13.50% share of that is about $978,000, less than the minimum. So the minimum should be the number that counts.
+
+**What would settle it:** the signed agreement and its payment schedule, which aren't posted. In 2019 the Township Attorney said the schedule was on file with the Clerk (p.95).
 
 This is separate from finding II in [CLAIMS_VS_RECORDS.md](CLAIMS_VS_RECORDS.md), which compares the payments with full local tax.
 
@@ -143,14 +140,14 @@ The first one matters most. Anyone reading the agenda would have missed $340,000
 ## Smaller items
 
 - **Fireworks.** Garden State Fireworks was paid $40,000 on June 16, 2026, up from $24,200 the year before. The resolution that night gives no price (RES 153-26). The July show was called off after a storm. The Mayor said the company was called "right before they were about to leave with the fireworks" (July 7, p.12). The Township later named September 19 as the new date. That week the Board approved a $2,600 drone show for the same event (RES 257-26). I found no record of the fireworks taking place, or of a credit.
-- **Contracts approved months late.** Examples are Mott MacDonald in 2017 (275 days after the start date), Searle Insurance in 2021 (333), two Inglesino contracts in 2021 (263), and The Banker Group in 2024 (195). In 2026 the Board hired NW Financial in July for work dating from January 1.
+- **Contracts approved months late.** Examples are Mott MacDonald in 2017 (275 days after the start date), two Inglesino contracts in 2021 (263), and The Banker Group in 2024 (195). In 2026 the Board hired NW Financial in July for work dating from January 1. The full list has 53 ([DDDDDD](WHAT_RESIDENTS_COULD_SEE.md)). **Corrected December 25, 2026:** I also listed Searle Insurance (333 days). The agenda printed the wrong year. The signed copy extends that contract for 2022, before it began.
 - **Parking software.** The Board capped IPS Group at $35,000 a year in July 2026. Orders numbered for 2026 reached $35,687.77 by December 1, only $687.77 over. For 2027 the Board raised the cap to $50,000.
 - **Rescue-money advice came late.** In July 2026 the Board hired NW Financial to advise on "allowable uses, compliance and procedural issues" for the federal rescue money, about 19 months after the deadline to commit it. See finding X in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md).
 
 ## Checked, and it looks normal
 
 - **Bill lists mostly add up.** Corrected December 25, 2026. I first said the lists matched their printed totals from 2019 to 2025, apart from two and one with no total. The November 30, 2021 file held a second list, worth $2,830,058.62, that I had missed, and the January 17, 2023 file has no payees at all. After repairs, 246 of 257 lists from 2016 to 2026 match. See [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md).
-- **Votes on items not on the agenda** are rare: 41 since 2016, leaving out closed-session motions.
+- **Votes on items not on the agenda: no longer "normal".** Corrected December 25, 2026. I first called these rare. But I had compared the votes with the *final* agenda, which usually goes up hours before the meeting, so late additions were hidden from the test. Since June 2018, 26 votes weren't on even that final agenda ([CCCCCC](WHAT_RESIDENTS_COULD_SEE.md)).
 - **Missing resolution numbers** look like unused numbers.
 - **The $4.5 million jump** in "Sale of Municipal Assets" in 2025 is the known sale of the Franklin Avenue lots.
 - **The medical school's payments** roughly match its $379,663 base charge over 2019 to 2025.
@@ -158,7 +155,7 @@ The first one matters most. Anyone reading the agenda would have missed $340,000
 
 ## Records to request
 
-1. The signed tax agreements for 100 and 200 Metro Boulevard, with their minimum payment schedules and start dates.
+1. The signed tax agreements for 100 and 200 Metro Boulevard, with their minimum payment schedules and the date each charge began.
 2. Quarterly bills, payments and land-tax credits for both buildings since 2019, and the 2025 billing analysis.
 3. The yearly auditor's reports the owners must give the Mayor within 90 days of year end (N.J.S.A. 40A:20-9).
 4. Murray's proposal and line-item prices, the July 8, 2026 letter, Revised Invoice 4039, the consultant's report and the signed release.
@@ -169,11 +166,11 @@ The first one matters most. Anyone reading the agenda would have missed $340,000
 
 ## Limits
 
-- The minimum payments in TT are calculated from the audit's description, because the agreements aren't posted.
+- The minimum payments in TT are calculated from the audit's description, because the agreements aren't posted. The land-tax credits use the $672,000 land value in the State sale file for 2022. After that I used $1 million an acre, which is how the State parcel list values other lots on the campus.
 - Audit figures are the Township's own.
 - "No vote found" depends on searching scanned pages. A vote with garbled text could be missed. About 30 meeting pages, nearly all payment lists from 2009 to 2014, are stored backwards. I searched those the right way round too, and nothing changed.
 - Legal readings are mine. The State's Division of Local Government Services should confirm them.
-- The federal securities site refused automated access, so I couldn't read the 200 Metro owner's filings.
+- The federal securities site refused automated access, so I saw the 200 Metro owner's filings only as search summaries.
 
 ## Sources outside the Township's records
 
@@ -182,5 +179,6 @@ The first one matters most. Anyone reading the agenda would have missed $340,000
 - [State notice on storm reserves, 2021](https://nj.gov/dca/divisions/dlgs/lfns/21/2021-15.pdf)
 - [State notice on dedicated funds, 2026](https://www.nj.gov/dca/dlgs/lfns/2026/2026-04.pdf)
 - [Patch: sale of the 200 Metro tower](https://patch.com/new-jersey/belleville/firm-sells-flagship-office-tower-on3-nutley-131m)
+- Search summaries only: Cantor Fitzgerald Income Trust's federal filings, including its [2022 prospectus supplement](https://www.sec.gov/Archives/edgar/data/1666244/000156459022020579/cfit-424b3.htm) and [2023 annual report](https://www.sec.gov/Archives/edgar/data/1666244/000095017024038325/cfit-20231231.htm)
 
 Tables: `data/tax_deal_minimums.csv`, `data/rescue_building_timeline.csv`, `data/storm_reserve.csv`, `data/reserve_balances.csv`, `data/leftover_money_to_savings.csv`, `data/public_safety_shifts.csv`, `data/agenda_mismatches.csv`.

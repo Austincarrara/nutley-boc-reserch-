@@ -103,6 +103,8 @@ Two were still moving when the Board voted:
 - **The rescue squad.** The March 16, 2021 resolution says the squad handed over its assets "as outlined in the Memorandum of Agreement". The Township Attorney then said it was "only in draft" (minutes p.32). The squad signed 20 days later.
 - **The Prism settlement.** The Board approved it on June 3, 2025. Six weeks later it approved it again, because "the parties have made modifications". The resolution doesn't say what changed.
 
+**Two more, found in the twenty-ninth review.** Roche's 2016 "non-condemnation agreement" (RES 207-16) and the 2021 settlement of the homeowners' contamination lawsuit (RES 265-21) aren't posted either.
+
 **In fairness:** a resolution can lawfully approve an agreement it only describes, and anyone can ask the Clerk for a copy. Table: [`data/agreements_not_posted.csv`](data/agreements_not_posted.csv).
 
 ## WWWWW. A condemnation study, then a deal
@@ -110,7 +112,7 @@ Two were still moving when the Board voted:
 | Site | Condemnation step | What came next |
 |---|---|---|
 | Pool club | Studied October 2020, declared condemnable February 1, 2022 | Settled with the owners three months later |
-| Rest of the Roche site | Declared condemnable March 3, 2015. Appraisals, talks and condemnation authorized November 4, 2021 | Settled with Prism on June 3, 2025 |
+| Rest of the Roche site | Declared condemnable March 3, 2015. Appraisals, talks and condemnation authorized November 4, 2021 | Roche sued over the first vote and settled on August 16, 2016. Prism settled on June 3, 2025 |
 | 777 Bloomfield Avenue | Studied in 2014–15 and again in 2021. I found no result for the second study | Roche sold it privately in December 2023, and the Township bought it in 2025 |
 
 I found no property actually taken at any of them. The same planning firm worked on two of the studies, and Robert Grogan and John Canella were part-owners at two of the three sites.
@@ -151,8 +153,10 @@ On the last two: the ethics law's list of "immediate family" stops at a spouse o
 | Date | What residents heard | What the record shows |
 |---|---|---|
 | Nov 4, 2021 | Asked about the study of 800 Bloomfield and Kingsland Street, Mayor Tucci said "we are not trying to purchase the property" (p.11) | Later that night the Board authorized appraisals and talks "for purposes of securing title" to a list of Roche lots, including the corner lot beside 777. Tucci had said it "may become a bit clearer" that night, and then explained that resolution at length |
+| 2021 and 2022 | Officials promised a flood study after Storm Ida, and in September 2022 said the final report was about a month away | The Township paid $85,000 for it. I can't find it ([KKKKKK](NEWS_AND_BUSINESS_STATEMENTS.md)) |
 | Sept 19, 2023 | Evans called a bond sale "the annual commitment for capital spending" (p.39) | It included $1,294,881 for Storm Ida. In 2021 Evans had said that borrowing would depend on "insurance and FEMA settlement dollars" |
 | June 3, 2025 | Mayor Kelly, before the Prism vote: "I assume no one has any questions" (p.11) | Commissioners had been given the form "on or about June 2", and it was changed after the vote |
+| June 11, 2026 | The new garbage system "saved over $250,000 in fees at the dump" | At most $159,346.42, while collection rose $671,899.92 a year with the carts ([IIIIII](NEWS_AND_BUSINESS_STATEMENTS.md)) |
 | Sept 16, 2025 | Evans said Tucci abstained on "every item of the payments" for 777 (p.46) | Three bill lists with $3,180,000 for 777 have Tucci voting "Aye" with no exception |
 
 ## The firms that keep turning up
@@ -180,7 +184,7 @@ Table: [`data/case_firms.csv`](data/case_firms.csv).
 1. **2014 to 2015.** The Board had the old Roche land studied for condemnation. The planner left out three lots: 777 Bloomfield, 800 Bloomfield and 300 Kingsland. The corner lot beside 777 was included.
 2. **2021.** With Tucci as mayor, the Board ordered a new study of those same three lots and three others nearby. The Township Attorney called it redevelopment from the Roche site "extending outwards". The Township paid $20,298.41 for it. I can't find a result for 777.
 3. **November 2022 to March 2024.** The school board held 14 closed sessions on "property acquisition". The Township held two of its own in early 2023. None of the records names a property ([list](data/school_closed_sessions_property.csv)).
-4. **June 2023.** Tucci and Evans joined a committee with the schools. Tucci said it had discussed "additional sites for pre-K".
+4. **April to June 2023.** The school board voted to send the State a project list for "a proposed upcoming Referendum", covering seven schools. In June the superintendent's public goals called for a joint agreement with the commissioners, and Tucci and Evans joined a committee with the schools. Tucci said it had discussed "additional sites for pre-K".
 5. **December 18, 2023.** Roche sold 777 and the corner lot for $1,800,000. The buyers' group is a quarter owned by Gerard Tucci, and Commissioner Tucci has said a brother is one of the investors.
 6. **March 7, 2024.** The schools learned they were about $7 million short. Their last closed session on property was two days later. They then "immediately" told the commissioners.
 7. **October 1, 2024.** The Board approved up to $150,000 to look into buying an unnamed property. Tucci seconded it.
@@ -192,6 +196,7 @@ Table: [`data/case_firms.csv`](data/case_firms.csv).
 - **The sellers.** They paid $1.8 million and were paid $9.8 million. How much was profit depends on what the renovation cost. Evans said about $7 million, and the permits declare $1,256,000. So the margin could be anywhere from about $1.0 million to $6.7 million.
 - **The schools.** They pay $220,000 a year. That is about $5.08 a square foot on the 43,276 square feet in the ordinance, not the "$11 a square foot, for a 20,000-square-foot building" Evans described.
 - **Taxpayers** own the building and the debt. The 2026 interest alone was $340,104.37.
+- **The tax value fell while the price rose.** The four units were on the books at $3,072,300 when the investors bought them, and at $1,559,000 for 2025, the year the Township agreed to pay $9,800,000. The property now pays no tax ([FFFFFF](TAXES_AND_VALUES_COMPARED.md)).
 
 **Which explanation fits**
 
@@ -219,7 +224,7 @@ Table: [`data/case_firms.csv`](data/case_firms.csv).
 | Aug 22, 2024 | The deed is signed, for $6,150,000 |
 | Sept 3, 2024 | The Board grants the tax deal, which later moves to the buyer |
 
-**Who came out ahead.** The owners sold a site with approvals in hand. What they paid for it isn't on file. The Township ended a decade of lawsuits and was repaid $58,696.83.
+**Who came out ahead.** The owners sold a site with approvals in hand. What they paid for it isn't on file. The buyer is now building 85 apartments there with a $29.5 million bank loan, according to Jersey Digs. The Township ended a decade of lawsuits and was repaid $58,696.83.
 
 **Which explanation fits.** Condemnation ended the fight. The owners had been suing the Township, so favoritism is a weak explanation. The link to 777 is the people. Evans had named one partner, Grogan, in public 16 months before both partners bought into 777.
 
@@ -229,16 +234,22 @@ Table: [`data/case_firms.csv`](data/case_firms.csv).
 
 | Date | Step |
 |---|---|
-| Mar 3, 2015 | The Board declares the campus condemnable |
+| Aug 5, 2014 | The Board hires engineers to answer a claim by Roche over polluted groundwater. Homeowners sue Roche that December, and Roche brings the Township into the case |
+| Mar 3, 2015 | The Board declares the campus condemnable. Roche sues |
+| Aug 16, 2016 | The Board settles Roche's suit |
+| Oct 5, 2021 | It settles the homeowners' case and pays nothing. The item isn't on the agenda ([HHHHHH](NEWS_AND_BUSINESS_STATEMENTS.md)) |
 | Oct 19, 2021 | Prism has sued, and the Board hires the Inglesino firm |
 | Nov 4, 2021 | Sixteen days later the Board authorizes condemnation steps |
 | June 3, 2025 | It settles every lawsuit with Prism |
 | July 1, 2025 | It adopts two plans the settlement requires. One allows a data center and can't be changed for 30 years without the owner's consent |
 | July 15, 2025 | It approves the settlement again, after changes it doesn't describe |
+| July 9, 2025 | Prism advertises "an 11-acre parcel slated for a major data center or other permitted use" |
+| Oct 6, 2026 | Pressed by residents, Petracco speaks of "having a muzzle on my mouth" for fear of a lawsuit |
+| Dec 2, 2026 | Scarpelli says defining a data center "might put the settlement agreement in jeopardy" |
 
 **Who came out ahead.** Prism got two building plans, a 30-year promise, $177,996.71 and an end to the lawsuits. It gave up a truck warehouse. The Township ended its legal bills and was promised affordable housing.
 
-**Who carries the risk.** Neighbors of 275 Kingsland Street. The plan sets no limit on power or water. But the commissioners must still sign an agreement before anything can be built, so they may still have bargaining power ([SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md)).
+**Who carries the risk.** Neighbors of 275 Kingsland Street, and a lumber yard beside the brook that says the site's stormwater floods it. It has sued twice ([MMMMMM](NEWS_AND_BUSINESS_STATEMENTS.md)). The plan sets no limit on power or water. But the commissioners must still sign an agreement before anything can be built, so they may still have bargaining power ([SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md)).
 
 **What would settle it:** both versions of the settlement. Letter 9 asks for the final one, and Letter 19 for the June 2 form.
 
@@ -286,7 +297,7 @@ The Board voted the money in July 2024 for a generator, its own chambers and two
 In November 2021 Evans said borrowing would wait for insurance and federal money. In September 2023 the Board borrowed $1,294,881 for the storm on its usual schedule. The largest federal approval came five weeks after the bids. At the end of 2025 the storm accounts still held $1,785,700.64.
 
 - **Paid:** taxpayers, about $273,000 in interest over ten years, by my estimate. The leftover money still belongs to the Township.
-- **A side story:** in December 2023 the storm's date was used to buy $156,579 of police and fire vehicles without bids, 27 months later.
+- **A side story:** in December 2023 the storm's date was used to buy $156,579 of police and fire vehicles without bids, 27 months later. The storm borrowing had set aside $910,000 for vehicles and still held $641,848.20, but these were charged to the yearly budget ([finding 8](FINDINGS.md#8-the-december-2023-vehicle-emergency)).
 - More in [STORM_MONEY_AND_OLD_PROJECTS.md](STORM_MONEY_AND_OLD_PROJECTS.md). Letters 16 and 17 ask for the records.
 
 ## 7. The affordable housing fund

@@ -1,6 +1,6 @@
 # How to read the evidence
 
-What we have collected, eight ways to read it, and how to test a suspicion yourself. Written December 25, 2026, as part of the twenty-eighth review. The results are in [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md).
+What we have collected, eleven ways to read it, and how to test a suspicion yourself. Written December 25, 2026, as part of the twenty-eighth review, with three ways added in the twenty-ninth. The results are in [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md).
 
 ## What we have
 
@@ -18,11 +18,11 @@ What we have collected, eight ways to read it, and how to test a suspicion yours
 | Campaign gifts | 1,243 | Who gave to whom, and when | Why they gave |
 | School board minutes | 97 | The other side of shared deals | Closed sessions |
 
-County deeds and State and federal files were read by hand for the sites that needed them. How each kind joins to the others is in [`data/source_map.csv`](data/source_map.csv).
+News reports, company statements and other towns' records show what outsiders said and what is normal elsewhere. County deeds and State and federal files were read by hand for the sites that needed them. How each kind joins to the others is in [`data/source_map.csv`](data/source_map.csv).
 
 **The strongest links are numbers:** purchase orders, resolution numbers, vehicle IDs, and block and lot. **The weakest link is a name.**
 
-## Eight ways to read it
+## Eleven ways to read it
 
 ### 1. Put every step in date order
 
@@ -73,6 +73,24 @@ Then look for facts that fit only one of them. A fact that fits both tells you n
 - **Shows:** who keeps turning up when the subject changes.
 - **Example:** Robert Grogan and John Canella owned the pool club site and part of 777. DMR Architects worked on the studies of both.
 - **Blind spot:** Nutley is a small town, and a shared surname alone isn't a link.
+
+### 9. Date the paper, not just the event
+
+- **Shows:** whether residents could have seen it in time.
+- **Example:** 101 of 129 final agendas went up on the day of the meeting ([WHAT_RESIDENTS_COULD_SEE.md](WHAT_RESIDENTS_COULD_SEE.md)).
+- **Blind spot:** a draft often goes up earlier and is then replaced.
+
+### 10. Read what the other side told its own audience
+
+- **Shows:** things the Township didn't say.
+- **Example:** eight days after the vote, Prism advertised land "slated for a major data center" ([NEWS_AND_BUSINESS_STATEMENTS.md](NEWS_AND_BUSINESS_STATEMENTS.md)).
+- **Blind spot:** a company's statement is advertising.
+
+### 11. Ask whether the test could have caught the problem
+
+- **Shows:** when "it looks normal" means nothing.
+- **Example:** I once reported that nearly every vote was on the agenda. But I had used the final agenda, which already includes most last-minute additions.
+- **Blind spot:** it only works if you look for the weakness on purpose.
 
 **One idea that failed.** I tried measuring how much was said before each vote. The minutes are too uneven from year to year, so I didn't use it.
 

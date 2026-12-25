@@ -70,7 +70,9 @@ All eight are in `data/capital_fund_transfers.csv`.
 
 Yearly figures are in `data/roche_tax_deals.csv`.
 
-**Added in the eleventh review.** One of the buildings also paid less than its own guaranteed minimum in 2023 and 2024. See finding TT in [TAX_DEALS_AND_RESERVES.md](TAX_DEALS_AND_RESERVES.md).
+**Corrected in the twenty-ninth review.** I had added here that one building paid less than its guaranteed minimum in 2023 and 2024. That now looks wrong. See finding TT in [TAX_DEALS_AND_RESERVES.md](TAX_DEALS_AND_RESERVES.md).
+
+**Added in the twenty-ninth review.** The "without the deals" column uses the value the Township puts on each building. For 200 Metro Boulevard that is $66,953,600, about half the $131,667,000 it sold for in 2022. At the sale price, the deal would cost about $2.2 million a year instead of $455,825 ([EEEEEE](TAXES_AND_VALUES_COMPARED.md)).
 
 ## JJ. The audit advice left out
 
@@ -135,6 +137,12 @@ On April 7, 2026 the Township paid the police and fire pension system $721,172.3
 | April 2016 to April 2021 | "N/A" to paying for hotel stays (six State aid applications) | **Contradicted by the bill lists** | 12 to 27 hotel bills in the two years before each form ([BBBBB](DISTRESS_AID_AND_CLOSED_SESSIONS.md)) |
 | October 2, 2018 and April 21, 2020 | $21,525,000, then $28 million, of State aid received (Evans) | **Held up** | The State's page agrees |
 | November 4 and 30, 2021 | Insurance and FEMA money "will reduce the amount of ultimate bonding" for Storm Ida (Evans) | **Partly held up** | Bonds were $1,294,881, not the $6,412,500 allowed. But by the end of 2023 the work was covered without them ([GGGGG](STORM_MONEY_AND_OLD_PROJECTS.md)) |
+| December 2, 2024 | The new garbage system "only brings a 32-percent increase" (Kelly) | **Not quite** | The garbage price rose 41%, before $269,892 a year for carts ([IIIIII](NEWS_AND_BUSINESS_STATEMENTS.md)) |
+| June 11, 2026 | "The town saved over $250,000 in fees at the dump" (Mayor's address) | **Not supported** | At most $159,346.42 by the posted bills |
+| Six times since January 2025 | Buying 777 spared residents a school referendum of $70 to $80 million | **Can't be checked** | The 2023 project list covered seven schools and printed no price ([LLLLLL](NEWS_AND_BUSINESS_STATEMENTS.md)) |
+| January 3, 2025 | Claims the Township "turned down a data center" are "simply untrue" (Kelly) | **Can't tell** | Six months later the Board approved a plan that allows one there |
+
+More statements by officials and companies, 21 in all, are checked in [NEWS_AND_BUSINESS_STATEMENTS.md](NEWS_AND_BUSINESS_STATEMENTS.md).
 
 The housing, water and budget-slide rows were added in the twelfth review. Details are in [HOUSING_SEWER_AND_TRUST_FUNDS.md](HOUSING_SEWER_AND_TRUST_FUNDS.md). The ORD 3535 row was added in the thirteenth. Details are in [PARK_LAND_AND_EARLY_AWARDS.md](PARK_LAND_AND_EARLY_AWARDS.md). The seven rows from August 7, 2018 to October 20, 2026 were added in the fifteenth. Details are in [SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md). The four rows before the last two were added in the eighteenth. Details are in [DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md). The last two were added in the nineteenth. Details are in [WATER_AND_BUILDING_PERMITS.md](WATER_AND_BUILDING_PERMITS.md).
 

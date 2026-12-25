@@ -55,7 +55,7 @@ I compared 97 vehicle ID numbers printed in resolutions. Three appear in both a 
 
 This looks good for taxpayers on its face. The likely reason is a policy that pays replacement cost and covers fitted police equipment. For comparison, each new police vehicle bought in December 2023 at the lower price cost $38,200. The policy would show the basis.
 
-I found no vehicle project in the federal storm aid list, so nothing suggests federal money paid for these vehicles too.
+I found no vehicle project in the federal storm aid list, so nothing suggests federal money paid for these vehicles too. The Township's own storm borrowing set aside $910,000 for new vehicles, and more than half of it was never used ([finding 8](FINDINGS.md#8-the-december-2023-vehicle-emergency)).
 
 **This adds to finding 8 in [FINDINGS.md](FINDINGS.md).** The storm destroyed eight police vehicles and one motorcycle (RES 371-21). By the time of the December 2023 vehicle "emergency", Public Safety had already ordered what looks like eight cars and one motorcycle, on eight purchase orders worth $316,917.72. I count two cars on order 22-00984 because its $76,460 is exactly twice another order's price. I found no vote for those eight orders. In fairness, four of the eight cars were paid for on the same night as the "emergency" vehicles, February 20, 2024. That supports the claim that cars were hard to get. The emergency also covered fire vehicles.
 

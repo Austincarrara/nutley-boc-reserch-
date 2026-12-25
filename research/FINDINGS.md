@@ -122,11 +122,11 @@ This review compared records that should agree: vehicle ID numbers, prices for n
 
 ### Added in the eleventh review
 
-This review followed money the Township saves or is owed, and compared agendas with what was approved. Details, facts against and sources are in [TAX_DEALS_AND_RESERVES.md](TAX_DEALS_AND_RESERVES.md). TT is the one to look at first.
+This review followed money the Township saves or is owed, and compared agendas with what was approved. Details, facts against and sources are in [TAX_DEALS_AND_RESERVES.md](TAX_DEALS_AND_RESERVES.md). TT was the lead finding, but a later test found a likely innocent answer.
 
 | | Finding | Amount | How strong |
 |---|---|---:|---|
-| TT | A Roche-site building, 200 Metro Boulevard, paid less than its guaranteed minimum in 2023 and 2024 | $198,692 under, then $29,175 over in 2025 | Strong on the figures; a land-tax credit or a later start date could explain it |
+| TT | The Township's papers give three figures for what 200 Metro Boulevard owed for 2023. I first said it paid $198,692 too little over two years; that now looks wrong | $1,270,740, $1,043,060.83 and $1,172,864.33 | Corrected; the signed agreement would settle it |
 | UU | The Township disputed a third of the bill for the rescue squad building and won all of it. The agenda called the settlement a "refund" and left out what would be paid | $82,746.61 of $242,231.72 | On the record; the reason isn't stated |
 | VV | The storm reserve was filled mostly from non-storm budget lines, with no vote found to spend it | $2,952,593.50 spent since 2020 | Strong on the money; the votes need a records request |
 | WW | Five savings accounts more than tripled in nine years. Asked for the total in 2020, Evans said "Not at this time" | $5,117,483 to $16,975,141 | On the record |
@@ -141,7 +141,7 @@ This review covered areas not tested before: trust funds, water and sewer, tax a
 |---|---|---:|---|
 | ZZ | Developers were to pay $450,000 in place of nine affordable apartments. The housing fund shows only $200,000, and nothing from it has ever been spent on housing | $250,000 not shown; $0 of $1,482,699.14 spent on housing | Strong on the figures; the reason isn't stated |
 | AAA | Sewer costs came off the property tax bill, but the municipal levy still rose. Levy plus sewer charges are up 19.5% in two years | $8,209,976.85 more in 2025 than in 2023 | On the record, and Evans said taxes didn't fall |
-| BBB | Rates proposed in December 2026 raise the smallest users' bills the most | about $108 a year, or 51% on the minimum charges | Strong; whether they passed isn't known |
+| BBB | Rates proposed in December 2026 raise the smallest users' bills the most | about $108 a year, or 51% on the minimum charges | Strong; a newsletter says they were tabled on December 15 and are due back on December 31 |
 | CCC | A one-time payment for 777 Bloomfield Avenue raised the 2025 tax limit, though most of it came from savings | $1,862,161 | Weak to medium; State guidance seems to allow it |
 | DDD | The police forfeiture fund grew fivefold in four years, with no public discussion found | $191,427.03 to $991,817.90 | Solid; the money looks accounted for |
 
@@ -330,6 +330,26 @@ Details are in [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md). This round put ten epis
 | YYYYY | The Board or school board voted on 12 agreements in these episodes. None is posted, and two were still changing when the Board approved them | | Strong; copies may be available on request |
 | ZZZZZ | Ambulance bills brought in more than the service's own cost lines over four years, while fire pay rose 48% from 2020 to 2025 | $1,722,779.38 | Strong on the figures; the audits don't say how much fire pay is ambulance work |
 
+### Added in the twenty-ninth review
+
+Details are in [WHAT_RESIDENTS_COULD_SEE.md](WHAT_RESIDENTS_COULD_SEE.md) (AAAAAA to DDDDDD), [TAXES_AND_VALUES_COMPARED.md](TAXES_AND_VALUES_COMPARED.md) (EEEEEE to GGGGGG) and [NEWS_AND_BUSINESS_STATEMENTS.md](NEWS_AND_BUSINESS_STATEMENTS.md) (HHHHHH to MMMMMM). This round went beyond the Board's own papers, to what news outlets, developers and other towns' records say.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| AAAAAA | On 11 nights since 2024, no posted record shows how anyone voted on the resolutions. From 2020 to 2023 there were no such nights | 212 resolutions | Strong on what is posted; minutes may exist |
+| BBBBBB | The file posted as the February 4, 2025 resolutions is a copy of January's. It hides the signed copies of three legal increases | $178,000 in legal increases that night | Strong; it looks like a filing mistake |
+| CCCCCC | Most final agendas go up on the day of the meeting, and 26 votes since 2018 weren't on even that version | 101 of 129 agendas | Strong on the upload times; a draft often goes up earlier |
+| DDDDDD | The Board approved 53 contracts more than a month after they had begun | 53 of 360 contracts | Strong; many are small renewals |
+| EEEEEE | Two towers on the old Roche site are taxed on far less than they sold for, so their tax deals look less costly than they are | about $1.7 million a year for one tower | Strong on the figures; the value used can be defended |
+| FFFFFF | 777 Bloomfield Avenue's tax value was cut in half after the investors bought it, while the Township was agreeing to pay $9,800,000 for it renovated | $3,072,300 to $1,559,000 | Strong on the figures; the low purchase price could explain it |
+| GGGGGG | Nutley's municipal tax grew less than in 19 of 21 other Essex towns from 2018 to 2025. The school tax grew fourth-fastest, and the municipal tax jumped 7.2% in 2026 | 10.2% in seven years | Strong; mostly in the Board's favor |
+| HHHHHH | The Township was a defendant in the Roche homeowners' contamination lawsuit. The vote to settle wasn't on the agenda, and Evans and Tucci swapped positions between the two votes | $0 paid by the Township; $17.5 million paid to homeowners | Strong on the votes; no reason is recorded |
+| IIIIII | Two public claims about the new garbage system don't match the bills | $250,000 claimed; at most $159,346.42 shown | Strong on the bills; tonnage isn't published |
+| JJJJJJ | Commissioners say fear of a lawsuit limits what they can tell residents about the data center. The settlement behind that fear isn't posted | | On the record |
+| KKKKKK | The Township paid for a flood study after Storm Ida. In September 2022 Scarpelli said the final report was about a month away. I can't find it, or what it said | $85,000 | Strong on the words and payments; a report may exist |
+| LLLLLL | Officials say buying 777 Bloomfield Avenue spared residents a school referendum. The 2023 project list covered seven schools and gave no price | $70 to $80 million claimed | Strong on the words; an estimate may exist |
+| MMMMMM | A lumber yard has sued twice over stormwater from the old Roche site. A letter denying insurance coverage reached the Planning Board, and I found no Commissioners' vote on who pays for the defense | | Strong on the words; both sides' claims are disputed |
+
 ## 1. Gifts during a no-bid contract
 
 - **Contract.** RES 323-23 (December 19, 2023) hired Iacullo, Martino & Reinitz for tax appeals as "a non-fair and open contract", up to $42,000, "from January 1, 2024 through December 31, 2024". It says "the contract will prohibit them from making any reportable contributions through the term of the contract" (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.9). All five members voted yes, Tucci included.
@@ -353,7 +373,7 @@ Four more firms show a similar pattern, one of them more clearly than this. See 
 | 21-02824 | A. Gingerelli Construction | $290,250.00 |
 | 21-02825 | Cifelli & Son | $345,041.00 |
 
-- Cifelli & Son also has a later order with no vote that I can find: $199,093.50 in July 2025. Together the two come to $544,134.50 ([III](OVERLAP_MAP.md)).
+- Cifelli & Son also has a later order with no vote that I can find: $199,093.50 in July 2025. Together the two come to $544,134.50 ([III](OVERLAP_MAP.md)). That October the Board did vote on a smaller Cifelli curb job, $67,243.50 (RES 279-25).
 - No agenda, resolution or minutes page from September 2021 through 2022 names Gingerelli's firm. The others are named only for different contracts, with one exception: RES 204-22 (July 19, 2022) is a $61,110 change order to an Advanced Mechanical contract "due to Hurricane Ida". I found no award of that contract.
 - Five more orders from the same months may be storm work ($429,475.69; `data/storm_ida_orders.csv`). One went to First Call Environmental, which was named aloud on October 5, 2021, with no price.
 - **Against.** Emergency work can lawfully skip bidding (N.J.S.A. 40A:11-6). The bill lists don't say what each order was for; the tie to the storm rests on the order numbers, dates and RES 204-22. The Board did publish the storm bond ordinances ($5.7 million and $1.05 million). Auditors tested the federal storm money for 2022 and 2023 and reported no findings ([details](GIFT_LIMITS_AND_OVERSIGHT.md#q-storm-ida-where-the-money-came-from)).
@@ -425,6 +445,16 @@ RES 346-23 bought four vehicles from Koch 33 Ford for $156,579 without bids. It 
 
 **Replacements already ordered.** The storm destroyed eight police vehicles and one motorcycle. Before this emergency, Public Safety had already ordered what looks like eight cars and one motorcycle, for $316,917.72. Four of those cars were paid for on February 20, 2024, the same night as the emergency vehicles. That supports the claim that cars were scarce. See MM in [PATTERNS_AND_PRICES.md](PATTERNS_AND_PRICES.md).
 
+**Where the money was, and wasn't (added December 25, 2026).**
+
+- **Storm money for vehicles went unused.** In November 2021 the Board approved borrowing for storm damage and set aside $910,000 of it for new vehicles (ORD 3483). At the end of 2023, $641,848.20 of that ordinance was unspent. Two years later $641,164.20 still was.
+- **These vehicles were charged to the regular yearly budget instead.** $105,000 went to the police car line. The audit shows nothing had been spent from that line all year, and all of it was committed by December 31.
+- **The same night** the Board moved $80,000 of police pay and $200,000 of fire pay to other expenses.
+- **It wasn't the first order.** Four earlier orders from the same dealer, $188,718, were never named in a vote. The Township paid it $114,690 of that in June 2023, six months before Petracco said the vehicles would "be gone".
+- **What this suggests:** money left at year end, not the storm, may explain the timing. In fairness, the Township often orders cars in December, and delivery then took many months.
+
+Table: [`data/vehicle_money_trail.csv`](data/vehicle_money_trail.csv).
+
 **Against.** Petracco did notify the Purchasing Agent in writing, as the law requires, and the notice is open about the date. All five members voted yes.
 
 ## 9. Large orders to vendors never named
@@ -454,7 +484,7 @@ These are covered elsewhere, so I didn't repeat them: 777 Bloomfield Avenue (`re
 
 ## Records to request
 
-Seventeen letters covering the strongest findings are drafted in [ACTION_PLAN.md](ACTION_PLAN.md). Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), six in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md#records-to-request), six in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md#records-to-request), and nine in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md#records-to-request).
+Twenty-two letters covering the strongest findings are drafted in [ACTION_PLAN.md](ACTION_PLAN.md). Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), six in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md#records-to-request), six in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md#records-to-request), and nine in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md#records-to-request).
 
 1. Iacullo, Martino & Reinitz: the certification for RES 323-23, the signed contract and the ownership disclosure.
 2. Storm Ida: written emergency notices, contracts, quotes and vouchers for the ten orders in `data/storm_ida_orders.csv`.
