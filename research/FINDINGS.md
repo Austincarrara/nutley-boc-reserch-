@@ -215,6 +215,18 @@ This review compared the Township's budget slides, sworn debt statements, audits
 | GGGG | Money set aside for unused sick and vacation pay fell from 90% of what is owed to 31% | $1,999,219 short at the end of 2025 | Strong on the figures |
 | HHHH | Two contracts were paid past every limit found voted for them | $4,782.50 and $10,352.15 | Medium to weak |
 
+### Added in the nineteenth review
+
+This review tested the Township's statements against State building permits, the federal drinking-water file and the federal audit library. Details, facts against and sources are in [WATER_AND_BUILDING_PERMITS.md](WATER_AND_BUILDING_PERMITS.md).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| IIII | Permits at 777 Bloomfield Avenue declare 18% of the renovation cost the public was given | $1,256,000 against about $7,000,000 | Strong on the figures; permit costs are estimates |
+| JJJJ | Water notices to residents came 7 and 12 months after the State asked for them, and a third isn't posted. Nutley is the only larger New Jersey water system rated a federal enforcement priority for 12 straight quarters | | Strong on dates |
+| KKKK | Ten of the last eleven yearly water reports print the federal lead limit wrong, by 100 or 1,000 times | | Strong; probably a typing error. Actual lead results are very low |
+| LLLL | Four federal orders to the water department since 2022 don't appear in any posted Board record | no fines | Strong on the orders |
+| MMMM | The permit that matches the "emergency" roof is dated almost five months after the roofer was paid | $395,000 | Medium; matched by address and exact amount |
+
 ## 1. Gifts during a no-bid contract
 
 - **Contract.** RES 323-23 (December 19, 2023) hired Iacullo, Martino & Reinitz for tax appeals as "a non-fair and open contract", up to $42,000, "from January 1, 2024 through December 31, 2024". It says "the contract will prohibit them from making any reportable contributions through the term of the contract" (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.9). All five members voted yes, Tucci included.
@@ -337,7 +349,7 @@ These are covered elsewhere, so I didn't repeat them: 777 Bloomfield Avenue (`re
 
 ## Records to request
 
-Eleven letters covering the strongest findings are drafted in [ACTION_PLAN.md](ACTION_PLAN.md). Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), six in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md#records-to-request), six in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md#records-to-request), and nine in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md#records-to-request).
+Twelve letters covering the strongest findings are drafted in [ACTION_PLAN.md](ACTION_PLAN.md). Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), six in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md#records-to-request), six in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md#records-to-request), and nine in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md#records-to-request).
 
 1. Iacullo, Martino & Reinitz: the certification for RES 323-23, the signed contract and the ownership disclosure.
 2. Storm Ida: written emergency notices, contracts, quotes and vouchers for the ten orders in `data/storm_ida_orders.csv`.

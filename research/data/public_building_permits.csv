@@ -1,0 +1,27 @@
+address,job,permit,permit_date,declared_construction_cost,permit_fee,certificate_date,certificate
+777-789 Bloomfield Avenue,777 renovation,24-01255,2024-12-23,3000.00,356.00,2025-08-19,Certificate of Approval
+777-789 Bloomfield Avenue,777 renovation,25-00161,2025-02-20,150000.00,2634.00,2025-10-17,Certificate of Occupancy
+777-789 Bloomfield Avenue,777 renovation,25-00161+A,2025-04-01,58000.00,12910.00,2025-08-19,Certificate of Approval
+777-789 Bloomfield Avenue,777 renovation,25-00161+B,2025-04-24,690000.00,4691.00,2025-08-19,Certificate of Approval
+777-789 Bloomfield Avenue,777 renovation,25-00161+C,2025-04-24,242000.00,4115.00,2025-08-19,Certificate of Approval
+777-789 Bloomfield Avenue,777 renovation,25-00161+D,2025-06-06,1000.00,103.00,2025-08-19,Certificate of Approval
+777-789 Bloomfield Avenue,777 renovation,25-00161+E,2025-06-17,112000.00,880.00,2025-08-18,Certificate of Approval
+1 Kennedy Drive (Town Hall),Commission chambers,26-00183,2026-02-09,10000.00,0.00,2026-09-11,Certificate of Approval
+1 Kennedy Drive (Town Hall),Commission chambers,26-00205,2026-02-17,750000.00,0.00,2026-09-11,Certificate of Approval
+1 Kennedy Drive (Town Hall),Commission chambers,26-00205+A,2026-03-11,80000.00,0.00,2026-09-11,Certificate of Approval
+1 Cortland Street (Public Works),Heating and cooling after Storm Ida (matched by address and date),22-00170,2022-02-18,916000.00,0.00,,
+1 Cortland Street (Public Works),Heating and cooling after Storm Ida (matched by address and date),22-00170+A,2022-09-02,132100.00,0.00,,
+1 Cortland Street (Public Works),Emergency roof (matched by address and amount),26-01071,2026-09-29,395000.00,0.00,,
+325 Franklin Avenue (middle school),Middle school renovation,25-01080,2025-09-15,19000.00,0.00,2026-09-01,Certificate of Approval
+325 Franklin Avenue (middle school),Middle school renovation,25-01124,2025-09-24,18000.00,0.00,2026-09-01,Certificate of Approval
+325 Franklin Avenue (middle school),Middle school renovation,25-01538,2025-12-04,606000.00,0.00,2026-04-13,Certificate of Approval
+325 Franklin Avenue (middle school),Middle school renovation,25-01538+A,2025-12-04,214800.00,0.00,2026-04-13,Certificate of Approval
+325 Franklin Avenue (middle school),Middle school renovation,25-01080+A,2026-03-27,5000.00,0.00,2026-09-01,Certificate of Approval
+325 Franklin Avenue (middle school),Middle school renovation,26-00523+A,2026-05-07,12000.00,0.00,2026-09-01,Certificate of Approval
+325 Franklin Avenue (middle school),Middle school renovation,26-00523,2026-05-13,289400.00,0.00,,
+325 Franklin Avenue (middle school),Middle school renovation,26-00523+B,2026-05-13,12000.00,0.00,2026-09-01,Certificate of Approval
+325 Franklin Avenue (middle school),Middle school renovation,26-00523+C,2026-06-29,590000.00,0.00,,
+93 Booth Drive (library),Library,22-01124,2022-09-23,162950.00,0.00,2024-07-10,Certificate of Approval
+93 Booth Drive (library),Library,23-00113,2023-02-06,1200.00,0.00,2024-07-10,Certificate of Approval
+93 Booth Drive (library),Library,23-00300,2023-03-23,19602.00,0.00,2024-07-10,Certificate of Approval
+93 Booth Drive (library),Library,23-00307,2023-03-23,3500.00,0.00,,

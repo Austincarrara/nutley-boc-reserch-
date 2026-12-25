@@ -1,6 +1,6 @@
 # Action plan: what to do next
 
-Written December 25, 2026. This turns the eighteen reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
+Written December 25, 2026. This turns the nineteen reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
 
 ## Before December 31, 2026
 
@@ -12,12 +12,14 @@ A second fair question: *"Did the new water and sewer rates pass on December 15,
 
 A third, if there is time: *"Your slides say net debt was $25.4 million at the end of 2024. The audit says $13.6 million. Which is right?"*
 
-Letter 9 asks for the rescue-money papers in writing, and Letter 11 for the debt papers. The answers may be perfectly good.
+A fourth, on the school building: *"The public was told that renovating 777 Bloomfield would take about $7 million. The permits declare about $1.26 million of work. Can you post the breakdown?"*
+
+Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers and Letter 11 for the debt papers. The answers may be perfectly good.
 
 ## What I recommend
 
 1. **Send Letters 1 and 9 first.** Letter 1 asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it. Letter 9 is about the December 31 deadline above.
-2. **Send Letters 2 to 5, then Letters 8, 10 and 11, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
+2. **Send Letters 2 to 5, then Letters 8, 10, 11 and 12, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
 3. **Ask the State what only the State can answer** (Letters 6 and 7).
 4. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
 5. **When a reply comes, add it to this project** and update the matching report, whichever way it points.
@@ -31,14 +33,15 @@ I ranked these by three things: how solid the records are, how much public money
 | 1 | $250,000 owed to the housing fund for 434–438 Centre Street never shows up ([ZZ](HOUSING_SEWER_AND_TRUST_FUNDS.md)) | Receipt, waiver or court order | A deposit in another account, or a changed deal | Housing money was never collected |
 | 2 | $108,700 of federal rescue money was moved to a fuel-spill cleanup hired in October 2026, after the federal cutoff for new commitments ([MMM](SPILL_DATA_CENTER_AND_BIDS.md)) | A soil contract or order dated by December 31, 2024 | The work was already part of an older contract | The Township may have to return the money |
 | 3 | The labor law firm gave Petracco $1,000. Its next $75,000 contract says it gave nothing reportable ([R](DONORS_AND_CERTIFICATIONS.md)) | The signed certification, and any refund | A refund within 60 days, or a listing mistake | The firm's signed certification was wrong |
-| 4 | The $1 million Owens turf job was awarded before the money was voted, and the State grant still showed as unpaid at the end of 2025 ([FFF](PARK_LAND_AND_EARLY_AWARDS.md)) | The funds certificate and the State agreement | An earlier vote I couldn't find | The contract may have lacked legal funding |
-| 5 | Three vehicles appear in both a sale and an insurance claim ([MM](PATTERNS_AND_PRICES.md)) | Sale receipts, titles and the claim file | The sale fell through, or the car was bought back | The claims covered vehicles already sold, or a car the Township then kept |
-| 6 | 200 Metro Boulevard paid $198,692 less than my calculation of its guaranteed minimum over 2023 and 2024 ([TT](TAX_DEALS_AND_RESERVES.md)) | The signed agreement and its payment schedule | A different start date or a land-tax credit | The Township under-billed |
-| 7 | Five orders just after Storm Ida, with no public award found ([2](FINDINGS.md#2-storm-ida-work)) | Emergency notices, contracts and invoices | Valid emergency papers that weren't posted | $2,155,113 spent without the required papers |
-| 8 | $9,045,000 of leftover budget money was moved after the period State law gives ([HH](CLAIMS_VS_RECORDS.md)) | A written answer from the State | The State allows late transfers | It should have gone back to surplus |
-| 9 | A losing bidder on the Bloomfield Avenue job became the winner's subcontractor ([III](OVERLAP_MAP.md)) | Bid tables, subcontractor approvals and ownership statements | Ordinary use of a local curb specialist | The bids may not have been independent |
-| 10 | $2.5 million for 777 Bloomfield Avenue was listed before the bond ordinance took effect, and $770,000 of the price isn't on a posted bill list ([XXX, YYY](EARLIER_RESEARCH_REVIEW.md)) | The purchase agreement, payment dates and the April 15, 2025 bill list | The check went out later, and the missing list shows the $770,000 | Money moved ahead of its legal funding, or outside the public bill lists |
+| 4 | Permits at 777 Bloomfield Avenue declare $1,256,000 of work. The public was told the renovation would take about $7 million ([IIII](WATER_AND_BUILDING_PERMITS.md)). Also, $2.5 million was listed before the bond ordinance took effect, and $770,000 of the price isn't on a posted bill list ([XXX, YYY](EARLIER_RESEARCH_REVIEW.md)) | The seller's cost breakdown, the payroll records, the purchase agreement and the April 15, 2025 bill list | The permits understate the job, or the price covers costs a permit leaves out | The Township may have paid far more than the work was worth |
+| 5 | The $1 million Owens turf job was awarded before the money was voted, and the State grant still showed as unpaid at the end of 2025 ([FFF](PARK_LAND_AND_EARLY_AWARDS.md)) | The funds certificate and the State agreement | An earlier vote I couldn't find | The contract may have lacked legal funding |
+| 6 | Three vehicles appear in both a sale and an insurance claim ([MM](PATTERNS_AND_PRICES.md)) | Sale receipts, titles and the claim file | The sale fell through, or the car was bought back | The claims covered vehicles already sold, or a car the Township then kept |
+| 7 | 200 Metro Boulevard paid $198,692 less than my calculation of its guaranteed minimum over 2023 and 2024 ([TT](TAX_DEALS_AND_RESERVES.md)) | The signed agreement and its payment schedule | A different start date or a land-tax credit | The Township under-billed |
+| 8 | Five orders just after Storm Ida, with no public award found ([2](FINDINGS.md#2-storm-ida-work)) | Emergency notices, contracts and invoices | Valid emergency papers that weren't posted | $2,155,113 spent without the required papers |
+| 9 | $9,045,000 of leftover budget money was moved after the period State law gives ([HH](CLAIMS_VS_RECORDS.md)) | A written answer from the State | The State allows late transfers | It should have gone back to surplus |
+| 10 | A losing bidder on the Bloomfield Avenue job became the winner's subcontractor ([III](OVERLAP_MAP.md)) | Bid tables, subcontractor approvals and ownership statements | Ordinary use of a local curb specialist | The bids may not have been independent |
 | 11 | Residents were told debt fell $3.6 million in 2025. The audits show it rose about $8 million ([EEEE](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md)) | A corrected 2024 debt statement and the worksheet behind the slide | An early estimate was never replaced | Residents were given the wrong direction on debt |
+| 12 | Water notices reached residents 7 and 12 months after the State asked, and a third isn't posted ([JJJJ](WATER_AND_BUILDING_PERMITS.md)) | The State's violation notices and the Township's replies | A notice went out but wasn't posted | Residents weren't told in the time federal rules require |
 
 Also worth asking about later: the data center plan's 30-year rule and whether an agreement for that site exists ([NNN](SPILL_DATA_CENTER_AND_BIDS.md)), the tree contract's "low bidder" claim ([OOO](SPILL_DATA_CENTER_AND_BIDS.md)), the rescue money spent on the Board's own chambers ([X](PURCHASING_AND_GRANTS.md)), the unsigned vote sheet for RES 349-25 ([DD](ABSENCES_AND_ABSTENTIONS.md)), and the storm reserve ([VV](TAX_DEALS_AND_RESERVES.md)). The dates Commissioner Evans joined two hospital boards ([AAAA](EARLIER_RESEARCH_REVIEW.md)) and the school board president's Township job ([BBBB](EARLIER_RESEARCH_REVIEW.md)) are questions for the State's Local Finance Board and School Ethics Commission. Each report ends with its own full list.
 
@@ -257,6 +260,9 @@ This is a question, not a records request. It goes to the office that oversees t
 > 6. The plans and specifications the Township gave the seller, and the contract or invoice for whoever drew them.
 > 7. The sale results for the $8,000,000 notes dated March 14, 2025 and for their 2026 renewal, including the interest rates.
 > 8. The signed lease with the Nutley Board of Education for the building.
+> 9. The full construction permit file for Block 2304, Lot 18 since December 1, 2024 (permits 24-01255 and 25-00161 with its updates), including cost estimates and any temporary or final certificate of occupancy.
+> 10. The seller's construction contract and the certified payroll records for the renovation. Please redact workers' personal information.
+> 11. The breakdown of the $9.8 million price and the cost-per-square-foot comparison Commissioner Evans described on January 7 and May 6, 2025.
 >
 > If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
 >
@@ -294,6 +300,29 @@ This is a question, not a records request. It goes to the office that oversees t
 
 ---
 
+## Letter 12: water notices, federal orders and the roof permit
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records.
+>
+> 1. The State's notices of violation to the Nutley Water Department (NJ0716001) dated September 22, 2023, January 29, 2024, May 7, 2024, November 28, 2025 and January 26, 2026, and the Township's replies.
+> 2. Every notice sent to water customers about those violations, with the date and how it was delivered.
+> 3. The federal orders numbered SDWA-02-2022-8037, SDWA-02-2022-8039, SDWA-02-2023-8071 and SDWA-02-2027-8011, and the Township's certifications in reply. I am not asking for the risk assessment or emergency plan themselves.
+> 4. Any corrected version of the lead table in the yearly water reports for 2015 through 2025.
+> 5. The permit application, permit and inspection records for the 2026 roof work authorized by Resolution 58-26, including permit 26-01071 and any notice of emergency work.
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+---
+
 ## What to do with the answers
 
 | If you get | Then |
@@ -314,6 +343,8 @@ This is a question, not a records request. It goes to the office that oversees t
 | Affordable housing money | Division of Local Planning Services, Department of Community Affairs |
 | Insurance claims | The insurer. Tucci chairs the Suburban Metro insurance fund, which the Township belongs to, so ask the insurer too |
 | Bidding concerns, if the papers support them | The State Attorney General, or the U.S. Justice Department's Antitrust Division |
+| Drinking water notices and violations | State Department of Environmental Protection, Division of Water Supply; then EPA Region 2 |
+| Building permits | The Township's Construction Official first, then the State Department of Community Affairs, Division of Codes and Standards |
 | Refused records requests | Government Records Council, or Superior Court |
 
 You can also raise any of these in the public part of a Board meeting. A question like "Has the $250,000 for 434 Centre Street been received?" is fair and easy to answer.

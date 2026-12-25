@@ -1,0 +1,36 @@
+epa_violation_id,period_start,period_end,subject,kind,health_based,level_mg_per_l,state_notice_of_violation,public_notice_requested,public_notice_received,returned_to_compliance,epa_status
+5016,2015-07-01,,Yearly water report,Public notice or yearly report,N,,,,,2015-07-13,not in the five-year list
+5017,2017-07-01,2017-09-30,Chlorine,Missed test or report,N,,,,,2017-08-15,not in the five-year list
+5018,2018-01-01,,Lead and copper,Missed test or report,N,,2018-05-04,,,2022-03-08,Resolved
+5019,2018-09-20,,Haloacetic acids (HAA5),Missed test or report,N,,,,,2019-02-04,not in the five-year list
+5020,2018-10-01,2018-12-31,Haloacetic acids (HAA5),Over a health limit,Y,0.067,,,,2020-09-02,not in the five-year list
+5022,2019-01-01,2019-03-31,Haloacetic acids (HAA5),Over a health limit,Y,0.071,,,,2020-09-02,not in the five-year list
+5025,2019-01-01,2019-06-30,Lead and copper,Missed test or report,N,,,,,2022-06-30,not in the five-year list
+5021,2019-01-05,,Haloacetic acids (HAA5),Missed test or report,N,,,,,2019-02-04,not in the five-year list
+5024,2019-04-01,2019-06-30,Haloacetic acids (HAA5),Over a health limit,Y,0.084,,,,2020-09-02,not in the five-year list
+5026,2019-07-01,2019-09-30,Haloacetic acids (HAA5),Over a health limit,Y,0.077,,,,2020-09-02,not in the five-year list
+5030,2019-07-01,2019-12-31,Lead and copper,Missed test or report,N,,,,,2022-06-30,not in the five-year list
+5028,2019-10-01,2019-12-31,Haloacetic acids (HAA5),Over a health limit,Y,0.07,,,,2020-09-02,not in the five-year list
+5031,2020-01-01,2020-03-31,Haloacetic acids (HAA5),Over a health limit,Y,0.064,,,,2020-09-02,not in the five-year list
+5033,2020-01-01,2020-06-30,Lead and copper,Missed test or report,N,,,,,2023-06-30,not in the five-year list
+5032,2020-03-31,,Lead and copper,Missed test or report,N,,2020-05-08; 2020-05-08,,,2023-05-25,Resolved
+5034,2020-04-20,,Public notice,Public notice or yearly report,N,,,,,2021-03-30,not in the five-year list
+5036,2020-07-01,2020-12-31,Lead and copper,Missed test or report,N,,,,,2022-06-30,not in the five-year list
+5035,2020-09-29,,Lead and copper,Missed test or report,N,,,,,2023-05-25,Resolved
+5037,2021-04-01,,Lead and copper,Missed test or report,N,,2021-05-17,,,2023-05-25,Resolved
+5039,2021-07-01,2021-12-31,Lead and copper,Missed test or report,N,,2022-02-10,2022-02-10,,,Archived
+5041,2022-01-01,2022-06-30,Lead and copper,Missed test or report,N,,2022-08-23,2022-08-23,,,Archived
+5044,2022-07-01,2022-12-31,Lead and copper,Missed test or report,N,,2023-02-02,2023-02-02,,,Archived
+5045,2023-01-01,2023-06-30,Lead and copper,Treatment or required follow-up,Y,,2023-09-22,2023-09-22,2024-09-20,2024-06-30,Resolved
+5046,2023-01-01,2023-06-30,Lead and copper,Missed test or report,N,,2023-10-30,2023-10-30,,,Archived
+5049,2023-07-01,2023-09-30,Chlorine,Missed test or report,N,,2024-03-01,2024-03-01,,2024-08-28,Resolved
+5050,2023-07-01,2023-12-31,Lead and copper,Missed test or report,N,,2024-05-01,2024-05-01,,,Archived
+5048,2023-10-19,,Coliform bacteria,Treatment or required follow-up,Y,,2024-01-29,2024-01-29,2024-09-06,2024-09-05,Resolved
+5051,2023-10-28,,Public notice,Public notice or yearly report,N,,2024-05-07,,,2024-09-20,Resolved
+5052,2024-01-01,2024-06-30,Lead and copper,Missed test or report,N,,2024-11-04,2024-11-04,2025-06-26,,Archived
+5053,2024-07-01,2024-12-31,Lead and copper,Missed test or report,N,,2025-04-22,2025-04-22,2025-06-26,,Archived
+5054,2025-01-01,2025-06-30,Lead and copper,Treatment or required follow-up,Y,,2025-11-28,2025-11-28,,,Archived
+5056,2025-01-01,2025-06-30,Lead and copper,Missed test or report,N,,2026-02-02,2026-02-02,,,Archived
+5060,2025-07-01,2025-12-31,Lead and copper,Missed test or report,N,,2026-06-16,2026-06-16,,,Archived
+5059,2025-09-29,,Lead and copper,Missed test or report,N,,2026-03-17,,,2026-04-01,Resolved
+5055,2026-01-01,,Public notice,Public notice or yearly report,N,,2026-01-26,,,,Unaddressed

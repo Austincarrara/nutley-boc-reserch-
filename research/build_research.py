@@ -7,11 +7,12 @@ Opens the database read-only. The main quotations, votes and totals used in FIND
 ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTIFICATIONS.md,
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
 PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md,
-PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md, NOTICES_RATES_AND_PRICES.md, EARLIER_RESEARCH_REVIEW.md and
-DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild twelve hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
+PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md, NOTICES_RATES_AND_PRICES.md, EARLIER_RESEARCH_REVIEW.md,
+DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md and WATER_AND_BUILDING_PERMITS.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild sixteen hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
-IRS filings), rescue_plan_projects.csv (from Treasury), state_contaminated_sites.csv (from the State's map layer), rescue_plan_reclassified.csv (checked below) and earlier_claims_checked.csv. It does recheck the Township
+IRS filings), rescue_plan_projects.csv (from Treasury), state_contaminated_sites.csv (from the State's map layer), rescue_plan_reclassified.csv (checked below), earlier_claims_checked.csv, public_building_permits.csv (from the State's permit data), water_violations.csv and epa_water_orders.csv (from EPA)
+and water_report_lead_limit.csv (read from the Township's yearly water reports). It does recheck the Township
 page and words given in the second and third. It cannot recheck outside websites.
 """
 import csv, datetime as dt, os, random, re, sqlite3, sys
@@ -1870,6 +1871,45 @@ check('labor firm order', (_a, round(_a - 75000, 2)), (79782.5, 4782.5))
 save('contracts_over_cap.csv', ['firm', 'orders', 'limits_voted', 'limit_total', 'paid', 'over', 'likely_innocent_answer'],
      [('Antonelli, Kantor and Rivera', '24-00807', 'RES 305-23', '75000.00', f'{_a:.2f}', f'{_a - 75000:.2f}', 'Some bills may belong to the earlier contract, which ended $11,545.00 under its limit'),
       ('Topology LLC', 'all orders since 2017', '; '.join(TOP), f'{sum(TOP.values()):.2f}', f'{_t:.2f}', f'{_t - sum(TOP.values()):.2f}', 'Developer escrow money may sit outside the limit')])
+
+# ---------- nineteenth review: WATER_AND_BUILDING_PERMITS.md ----------
+M107 = _one("select distinct source_file from pages where source_file like '2025-01-07_minutes%'")
+quote(M107, 20, 'we\'re actually buying the asset -- the initial asset -- for about $2.8 million')
+quote(M107, 20, "The remaining amount, $7 million, is what it's going to take to gut the building and completely renovate it")
+quote(M107, 21, "we're saving about a million and a half to do it this way")
+quote(M107, 21, 'the payments will be made upon benchmarks being completed')
+quote('2025-01-09_news_20572.html', 1, 'for $9.8 million, including renovation costs and compliance with prevailing wage laws')
+quote('2025-05-06_minutes_BOC_Minutes_-_5-6-25_c1dd0a.pdf', 75, "it's a fixed contract price that basically says")
+quote('2025-05-06_minutes_BOC_Minutes_-_5-6-25_c1dd0a.pdf', 75, "which we're not required to do because it's a capital purchase")
+quote('2025-05-06_minutes_BOC_Minutes_-_5-6-25_c1dd0a.pdf', 74, 'was there a triple bid')
+quote('2025-09-02_news_21625.html', 1, 'On September 3, 2025, the Nutley Early Childhood Center will open its doors for the first time')
+quote('2026-09-28_news_23287.html', 1, 'The $1.9 million in middle school renovations')
+check('Tucci on the 777 purchase', sorted(q("select measure_id,vote from votes where meeting_date='2025-01-07' and commissioner like '%TUCCI%' and measure_id in ('RES 1-25','ORD 3574','ORD 3575')")), [('ORD 3574', 'ABSTAIN'), ('ORD 3575', 'ABSTAIN'), ('RES 1-25', 'ABSTAIN')])
+with open(os.path.join(HERE, 'data', 'public_building_permits.csv'), newline='') as f: PB = list(csv.DictReader(f))
+_s = lambda job: round(sum(float(r['declared_construction_cost']) for r in PB if r['job'].startswith(job)), 2)
+check('777 permits', (len([r for r in PB if r['job'].startswith('777')]), _s('777')), (7, 1256000.0))
+check('777 price left over', round(9800000 - 2800000 - _s('777')), 5744000)
+_g = paid("po_number='26-00590' and upper(vendor) like '%GARGIULO%'")
+check('chambers builder paid within its limit', (_g, _g <= 802000), (765003.78, True))
+JOBS = [('Commission chambers', 802000.0, 105), ('Middle school', 1900000.0, 93),
+        ('Heating and cooling', paid("po_number='21-02818' and upper(vendor) like '%ADVANCED%'"), 88), ('Library', paid("po_number='23-00726' and upper(vendor) like '%ADVANCED%'"), 23), ('777', 7000000.0, 18)]
+for job, cost, share in JOBS: check('permit share: ' + job, round(_s(job) / cost * 100), share)
+check('contract totals used', (JOBS[2][1], JOBS[3][1]), (1188205.0, 800000.0))
+check('777 cost at the library rate', round(_s('777') / (_s('Library') / 800000) / 1e6, 1), 5.4)
+quote(_one("select distinct source_file from pages where source_file like '2025-12-31_resolution%' and page_number=4"), 4, 'in an amount not to exceed $802,000.00')
+for y, f in ((2023, '2023-06-23_news_17458.html'), (2024, '2024-06-21_news_19526.html')): quote(f, 1, 'our drinking water is safe and meets all federal and state requirements')
+# no Township record posted since 2018 names the federal orders or their subjects (the town-wide storm plan is mentioned in 2015-2016)
+_w = ('risk and resilience', 'emergency response plan', 'UCMR', 'unregulated contaminant')
+check('no posted record on the federal orders', q("select source_file,page_number from pages where source_file>='2018' and source_file not like 'N.J.%' and (" + ' or '.join(['text like ?'] * len(_w)) + ')', *[f'%{k}%' for k in _w]), [])
+days = lambda a, b: (dt.date.fromisoformat(b) - dt.date.fromisoformat(a)).days
+with open(os.path.join(HERE, 'data', 'water_violations.csv'), newline='') as f: WV = {r['epa_violation_id']: r for r in csv.DictReader(f)}
+check('water notices', (len(WV), days(WV['5045']['public_notice_requested'], '2024-09-20'), days(WV['5048']['public_notice_requested'], '2024-09-05'), WV['5054']['public_notice_received'], WV['5055']['epa_status']), (35, 364, 220, '', 'Unaddressed'))
+check('missed corrosion tests, every half-year since July 2021', sorted(r['period_start'] for r in WV.values() if r['subject'] == 'Lead and copper' and r['kind'].startswith('Missed') and r['period_start'] >= '2021-07-01' and r['period_start'][5:] in ('01-01', '07-01')),
+      [f'{y}-{m}-01' for y in range(2021, 2026) for m in ('01', '07') if (y, m) != (2021, '01')])
+check('roof payment', q("select meeting_date,amount from payments where po_number='26-01296'"), [('2026-05-05', 393000.0)])
+check('roof permit gaps', (days('2026-03-03', '2026-09-29'), days('2026-05-05', '2026-09-29')), (210, 147))
+check('2021 federal spending (page scanned sideways, text stored backwards)', '196,744.60'[::-1] in page(AUD[2021], 149), True)
+check('training company', paid("upper(vendor) like '%STREET COP%'"), 5526.0)
 
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))
