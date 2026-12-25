@@ -45,7 +45,7 @@ ZZ is the one to look at first.
 **Promises that haven't shown up as spending.**
 - **Home repairs.** On June 16, 2020 Evans said the money would "help qualifying households do certain qualifying repairs", with ordinances "very, very shortly" (p.42). I found no such ordinance, program or application.
 - **Rooming house.** On March 16, 2021 the Board approved $65,000 for repairs, once deed restrictions were recorded (RES 64-21). The $0.00 line means it hadn't been paid by the end of 2025.
-- **310 Kingsland Street.** RES 98-24, dated April 16, 2024, commits up to $500,000 to a 65-apartment affordable project. Its vote box is blank and no minutes of that night are on file. The money also hadn't been paid by the end of 2025. Housing projects often take years to finance, so that isn't unusual by itself.
+- **310 Kingsland Street.** RES 98-24, dated April 16, 2024, commits up to $500,000 to a 65-apartment affordable project. Its vote box is blank and no minutes of that night are on file. The money also hadn't been paid by the end of 2025. Housing projects often take years to finance, so that isn't unusual by itself. Added in the twenty-second review: the project isn't on any posted State list of competitive tax credit applicants from 2024 to 2026 ([YYYY](STATE_CHECKLIST_LEAD_AND_HOUSING.md)).
 
 **The four-year clock.** State rules say housing fees must be spent or committed within four years, or the unspent part goes to the State (N.J.A.C. 5:99-5.5). By my count:
 

@@ -8,7 +8,7 @@ ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTI
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
 PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md,
 PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md, NOTICES_RATES_AND_PRICES.md, EARLIER_RESEARCH_REVIEW.md,
-DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md and HEALTH_COSTS_AND_AMBULANCE_BILLING.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild eighteen hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
+DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md and STATE_CHECKLIST_LEAD_AND_HOUSING.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild eighteen hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
 IRS filings), rescue_plan_projects.csv (from Treasury), state_contaminated_sites.csv (from the State's map layer), rescue_plan_reclassified.csv (checked below), earlier_claims_checked.csv, public_building_permits.csv (from the State's permit data), water_violations.csv and epa_water_orders.csv (from EPA)
@@ -2053,6 +2053,84 @@ quote('2015-12-01_minutes_Minutes_413703.pdf', 64, 'National Fuel')
 check('bank plan law', 'shall be approved annually by majority vote of the governing body' in law('N.J.S.A. 40A:5-14'), True)
 _bp = sorted({s[:4] for s, in q("select distinct source_file from pages where source_file>='2016-06' and source_file<'2027' and (lower(text) like '%cash management plan%' or lower(text) like '%bank depositories%' or lower(text) like '%designate as a depository%')")})
 check('bank plan years found', _bp, ['2020', '2024', '2026'])
+
+# ---------- twenty-second review: STATE_CHECKLIST_LEAD_AND_HOUSING.md ----------
+# Figures from State, federal and Census files are typed in; only the Township side is rechecked.
+# WWWW repeated audit advice
+A15 = 'undated_financial_2015_Audit_1d28e2.pdf'
+quote(A15, 155, '2a, 3a and 5a are included in the current year recommendations')
+quote(AUD[2016], 155, '2a and 3a are included in the current year recommendations'); quote(AUD[2016], 155, 'It is recommended that a Water Utility Collector be appointed')
+quote(AUD[2016], 154, 'all older unexpended improvement authorizations continue to be reviewed'); quote(AUD[2016], 154, 'assigned but not issued tickets and special complaints over six months old')
+quote(AUD[2017], 157, '2a and 3a are included in the current year recommendations la, 2a and 4a')
+quote(AUD[2018], 158, 'the unresolved portion of recommendation 1b are included in the current year audit report')
+quote(AUD[2019], 159, 'the unresolved portion of recommendation 1b are included in the current year audit report')
+quote(AUD[2024], 166, '1. The Township continue to implement the full capacity of the financial technology system'); quote(AUD[2024], 166, '2. The Township prepare a separate billing analysis')
+BP19 = '2019-10-15_report_2019_Best_Practices_Inventory_a44b98.pdf'
+quote(BP19, 4, 'Did Not Answer No'); quote(BP19, 14, 'the developer, Prism, has agreed to')
+quote('2017-11-08_minutes_Minutes_971b6e.pdf', 10, 'we have exceeded the minimum requirement')
+quote('2025-10-21_minutes_BOC_Minutes_-_10-21-25_da84a1.pdf', 17, 'We scored a 40 on it, and the minimum score was 32'); quote('2025-10-21_minutes_BOC_Minutes_-_10-21-25_da84a1.pdf', 17, "we've consistently operated above the minimum")
+quote('2024-10-15_minutes_BOC_Minutes_-_10-15-24_2fedb3.pdf', 9, 'our score was forty-one and a half')
+quote('2018-11-20_minutes_Minutes_ed21be.pdf', 39, 'We achieved an 87 percent'); check('87 percent is 53 of 61', round(100 * 53 / 61), 87)
+quote(FIN(2016, 'Adopted_User%'), 9, '$31,343.40 $62,686.80'); quote(FIN(2018, 'Adopted_User%'), 9, 'Subtotal 3.00 $80,099.06 3.00 $80,131.24'); quote(FIN(2017, 'Adopted_User%'), 8, '$80,131.00')
+quote('undated_financial_2017_Adopted_Municipal_Budget_90aa5f.pdf', 11, '179,300.00'); quote('undated_financial_2017_Adopted_Municipal_Budget_90aa5f.pdf', 11, '2,468,330.00')
+check('2017 aid at risk', (179300 + 2468330, round((179300 + 2468330) * .05 * .25, 2)), (2647630, 33095.38))
+quote('2012-09-18_minutes_Minutes_25af1c.pdf', 41, 'vehicle use policy prohibiting personal use'); quote('2013-11-07_minutes_Minutes_421ac4.pdf', 88, 'vehicle use policy prohibiting personal use')
+check('vehicle policy pages', q("select distinct source_file from pages where source_file not like 'N.J.%' and (lower(text) like '%vehicle use policy%' or lower(text) like '%vehicle policy%') order by 1"), [('2012-09-18_minutes_Minutes_25af1c.pdf',), ('2013-11-07_minutes_Minutes_421ac4.pdf',), (BP19,)])
+save('state_checklist_answers.csv', ['checklist_year', 'question', 'topic', 'answer_in_State_file', 'what_the_record_shows', 'record', 'effect_on_score'], [
+ (2016, 'Q10', 'audit findings not repeated (2014 to 2015)', 'Yes', 'four recommendations carried over', '2015 audit p.155', '23 to 22; minimum 22'),
+ (2017, 'Q9', 'audit findings not repeated (2015 to 2016)', 'Yes', 'three recommendations carried over', '2016 audit p.155', '21 to 20; minimum 21'),
+ (2017, 'Q17', 'part-time elected officials kept off the health plan', 'Yes', 'three elected officials covered', '2018 adopted user-friendly budget p.9, prior-year columns', '20 to 19; minimum 21'),
+ (2018, 'Q10', 'audit findings not repeated (2016 to 2017)', 'Yes', 'three recommendations carried over', '2017 audit p.157', '53 to 52; minimum 46'),
+ (2018, 'Q52', 'part-time elected officials kept off the health plan', 'Yes', 'three elected officials covered', '2018 adopted user-friendly budget p.9', '52 to 51; minimum 46'),
+ (2019, 'Q18', 'audit findings not repeated (2017 to 2018)', 'Yes', 'one recommendation and part of another carried over', '2018 audit p.158', 'still above the minimum'),
+ (2021, 'Q24', 'audit findings not repeated (2018 to 2019)', 'Yes', 'one recommendation and part of another carried over', '2019 audit p.159', 'still above the minimum'),
+ (2022, 'Q30', 'audit findings not repeated (2020 to 2021)', 'Yes', 'correct; the 2021 audit made none', '2021 audit', 'none'),
+ (2025, 'Q20', 'audit findings not repeated (2023 to 2024)', 'N/A', 'the 2024 audit made two recommendations', '2024 audit p.166', 'still above the minimum'),
+ (2025, 'Q3', 'budget adopted by the extended date', 'Yes', 'adopted June 17, 2025; next regular meeting after April 30 was May 6', 'RES 163-25', 'still above the minimum'),
+ ('2021-2023', 'Q16, Q37, Q47', 'anti-nepotism policy set by ordinance', 'Yes', 'a policy is cited, but no ordinance found', 'agendas October 2020 to October 2023', 'still above the minimum'),
+ ('2020-2022', 'Q21, Q15, Q20', 'old project balances reviewed', 'Yes', 'audits for 2020 to 2024 each suggest a review', 'audits', 'still above the minimum')])
+# AAAAA smaller answers
+for y, p in ((2020, 164), (2021, 165), (2022, 163), (2023, 161), (2024, 164)): quote(AUD[y], p, 'We suggest that the Township review these various older improvement authorizations')
+check('2025 budget adopted', q("select distinct meeting_date from votes where measure_id='RES 163-25'"), [('2025-06-17',)])
+check('regular meeting after April 30, 2025', _one("select min(meeting_date) from agenda_items where meeting_date>'2025-04-30'"), '2025-05-06')
+check('no nepotism ordinance on an agenda', _one("select count(*) from agenda_items where lower(description) like '%nepotism%'"), 0)
+quote('2024-08-06_resolution_BOC_Resolutions_-_8-6-24_860c2d.pdf', 22, 'Nepotism and Conflict of Interest Policy') if 'Nepotism and Conflict of Interest Policy' in page('2024-08-06_resolution_BOC_Resolutions_-_8-6-24_860c2d.pdf', 22) else quote('2024-08-06_resolution_BOC_Resolutions_-_8-6-24_860c2d.pdf', 21, 'Nepotism and Conflict of Interest Policy')
+
+# XXXX lead inspections
+quote('2023-07-06_minutes_BOC_Minutes_-_7-6-23_81eb37.pdf', 19, 'to offset the cost of lead investigations in homes')
+quote('2023-07-06_resolution_BOC_Resolutions_-_7-6-23_435701.pdf', 1, 'must hire a lead evaluation contractor')
+quote(AUD[2025], 102, 'Lead Program 28,500.00 28,500.00')
+check('no lead firm paid', _one("select count(*) from payments where meeting_date>='2022-07-01' and (upper(vendor) like '%LEAD %' or upper(vendor) like '%LEW ENV%' or upper(vendor) like '%LEAD-%')"), 0)
+_older = {'1960-1979': (26, 328), '1940-1959': (136, 472), '1939 or earlier': (150, 419)}   # one home; two to four homes
+check('older small-building rentals', (sum(a + b for a, b in _older.values()), 907 + 977 + 753), (1531, 2637)); check('share inspected', round(100 * 121 / 1531), 8)
+save('lead_inspection_answers.csv', ['checklist_year', 'own_inspection_agency', 'contractor_retained', 'visual_inspections_since_2022', 'lead_safe_certificates_since_2022', 'all_turnover_units_inspected', 'twenty_dollar_fee_collected'], [
+ (2022, 'No local agency', 'No', 0, 6, 'Yes, if an application was requested', 'not asked'), (2023, 'UCC Construction Code Enforcement', 'Yes', 20, 0, 'Yes', 'not asked'),
+ (2024, 'No local agency', 'N/A: currently in the process to retain one', 78, 0, 'Yes', 'Prospective'), (2025, 'No local agency', 'No', 121, 121, 'Yes', 'No')])
+
+# YYYY the 65 affordable apartments
+R98 = '2024-04-16_resolution_BOC_Resolutions_-_4-16-24_a5d86e.pdf'
+quote(R98, 9, 'the primary funding sources for this development are tax credits'); quote(R98, 9, 'on or about May 1, 2024'); quote(R98, 9, 'after conducting due diligence, the Township has selected a qualified developer'); quote(R98, 10, 'no more than $500,000.00')
+quote('2018-10-16_minutes_Minutes_430bd8.pdf', 45, 'our only obligation is the 55 units on that site')
+quote('2024-05-01_planning_board_Planning_Board_minutes_PB_Minutes_-_5-1-24_923f63.pdf', 2, 'Consent Order dated April 18, 2024'); quote('2025-05-06_minutes_BOC_Minutes_-_5-6-25_c1dd0a.pdf', 83, 'I have every expectation that we will, we will move on that')
+quote('2025-06-10_news_21305.html', 1, 'includes provisions for affordable housing')
+check('RES 57-24 vote', len(aye('RES 57-24')), 5); check('RES 98-24 votes on file', _one("select count(*) from votes where measure_id='RES 98-24'"), 0)
+check('no minutes for April 16, 2024', _one("select count(*) from pages where source_file like '2024-04-16_minutes%'"), 0)
+save('housing_tax_credit_lists.csv', ['State_round', 'applicant_projects_listed', 'Nutley_or_Kingsland_Street_listed', 'lists_read'], [
+ ('2024', 10, 'no', 'applicants, points, ranking, reservations; application letter F is missing from the list'), ('2025 spring', 6, 'no', 'applicants, points, ranking, reservations'),
+ ('2025 fall', 18, 'no', 'applicants, points, ranking, reservations'), ('2026 spring', 23, 'no', 'applicants, points, ranking, reservations')])
+
+# ZZZZ opioid settlement money
+_ov = {'RES 344-22': ('2022-12-06_resolution_BOC_Resolutions_-_12-6-22_567e8e.pdf', 12, 11796.50), 'RES 314-24': ('2024-11-07_resolution_BOC_Resolutions_-_11-7-24_307a8a.pdf', 17, 69437.92),
+       'RES 178-25': ('2025-07-01_resolution_BOC_Resolutions_-_7-1-25_0359db.pdf', 17, 20759.20), 'RES 200-26': ('2026-08-04_resolution_BOC_Resolutions_-_8-4-26_ab53d1.pdf', 20, 16504.14)}
+for f, p, a in _ov.values(): quote(f, p, f'{a:,.2f}')
+check('opioid votes', round(sum(a for f, p, a in _ov.values()), 2), 118497.76)
+quote(AUD[2023], 13, 'National Opioids Settlement 10,718.63'); quote(AUD[2023], 13, 'National Opioids Settlement 19,352.69'); quote(AUD[2024], 96, 'National Opioids Settlement 69,437.92 50,085.23 19,352.69')
+quote(AUD[2025], 95, 'National Opioids Settlement 20,759.20'); quote(AUD[2025], 102, '15,806.89'); quote(AUD[2025], 102, 'Prior Years 10,718.63 10,718.63'); quote(AUD[2025], 103, 'National Opioids Settlement 14,662.30')
+check('received by December 2025', round(11796.50 + 19352.69 + 50085.23 + 20759.20 + 14662.30, 2), 116655.92); check('spent by end of 2023', round(11796.50 - 10718.63, 2), 1077.87)
+check('State totals fall', round(146651.64 - 118497.74, 2), 28153.90)
+save('opioid_money.csv', ['State_report_through', 'received_in_period', 'total_received_since_2022', 'spent_in_period', 'unspent_reported', 'audits_total_received_by_December_2025'], [
+ ('2023-06-30', '', '24137.67', '0.00', '', ''), ('2024-06-30', '50664.31', '74801.98', '0.00', '66946.75', ''),
+ ('2025-06-30', '71849.66', '146651.64', '10718.63', '61131.03', '116655.92'), ('2026-06-30', '18006.42', '118497.74', '21308.97', '85266.16', '')])
 
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))

@@ -250,6 +250,18 @@ Details, facts against and sources are in [HEALTH_COSTS_AND_AMBULANCE_BILLING.md
 | UUUU | Vendors that pass the bid limit only when small orders are added up | fuel oil: $3,503,021.06 | Weak alone; probably State contracts |
 | VVVV | The yearly bank plan has a vote on file for three of the last ten years | | Weak; may be unposted |
 
+### Added in the twenty-second review
+
+Details, facts against and sources are in [STATE_CHECKLIST_LEAD_AND_HOUSING.md](STATE_CHECKLIST_LEAD_AND_HOUSING.md).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| WWWW | Five State checklists say audit problems weren't repeated. The Township's audits say they were. The 2017 score was exactly the minimum for full State aid | about $33,000 at risk in 2017 | Strong on the words; "findings" could be read narrowly |
+| XXXX | 121 lead-paint inspections of rental homes counted since 2022, against about 1,500 older rentals in small buildings. The State grant for this work sat unspent | $28,500 | Strong on the Township's answers; the 1,500 is an estimate |
+| YYYY | The 65 affordable apartments promised on the old Roche site aren't on any posted State tax credit list from 2024 to 2026 | up to $500,000 committed | Strong on the posted lists |
+| ZZZZ | Four State reports on opioid settlement money don't agree with each other or with the audits | $28,153.90 apart | Medium; probably bookkeeping |
+| AAAAA | Smaller checklist answers I couldn't match to the records | | Weak to medium |
+
 ## 1. Gifts during a no-bid contract
 
 - **Contract.** RES 323-23 (December 19, 2023) hired Iacullo, Martino & Reinitz for tax appeals as "a non-fair and open contract", up to $42,000, "from January 1, 2024 through December 31, 2024". It says "the contract will prohibit them from making any reportable contributions through the term of the contract" (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.9). All five members voted yes, Tucci included.

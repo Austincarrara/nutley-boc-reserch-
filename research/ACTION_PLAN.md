@@ -1,6 +1,6 @@
 # Action plan: what to do next
 
-Written December 25, 2026. This turns the twenty-one reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
+Written December 25, 2026. This turns the twenty-two reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
 
 ## Before December 31, 2026
 
@@ -16,12 +16,14 @@ A fourth, on the school building: *"The public was told that renovating 777 Bloo
 
 A fifth, on ambulance billing: *"The contract with the ambulance billing firm ended in May 2022. Which vote covers the payments since then?"*
 
-Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers and Letter 13 for the ambulance contract. The answers may be perfectly good.
+A sixth, on affordable housing: *"The 65-apartment Kingsland Street project isn't on the State's tax credit lists for 2024, 2025 or 2026. Has it applied, and when will it be built?"*
+
+Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract and Letter 14 for the housing papers. The answers may be perfectly good.
 
 ## What I recommend
 
 1. **Send Letters 1 and 9 first.** Letter 1 asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it. Letter 9 is about the December 31 deadline above.
-2. **Send Letters 2 to 5, then Letters 8 and 10 to 13, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
+2. **Send Letters 2 to 5, then Letters 8 and 10 to 14, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
 3. **Ask the State what only the State can answer** (Letters 6 and 7).
 4. **Look up the party committees by hand** on the State election commission's site, which blocks automated reading. Check gifts to the Nutley and Essex County committees of both parties from 2018 on, and compare the givers with Township vendors. Nobody has done this yet ([NNNN](PARTY_COMMITTEES_AND_SOURCES.md)).
 5. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
@@ -46,6 +48,8 @@ I ranked these by three things: how solid the records are, how much public money
 | 11 | Residents were told debt fell $3.6 million in 2025. The audits show it rose about $8 million ([EEEE](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md)) | A corrected 2024 debt statement and the worksheet behind the slide | An early estimate was never replaced | Residents were given the wrong direction on debt |
 | 12 | Water notices reached residents 7 and 12 months after the State asked, and a third isn't posted ([JJJJ](WATER_AND_BUILDING_PERMITS.md)) | The State's violation notices and the Township's replies | A notice went out but wasn't posted | Residents weren't told in the time federal rules require |
 | 13 | The ambulance billing contract ended in May 2022, but $291,578.50 has been paid since ([QQQQ](HEALTH_COSTS_AND_AMBULANCE_BILLING.md)) | The contract now in force and the vote behind it | An extension was approved but not posted | The firm was paid for over four years without a valid contract |
+| 14 | The 65 affordable apartments promised on the old Roche site aren't on any posted State tax credit list from 2024 to 2026 ([YYYY](STATE_CHECKLIST_LEAD_AND_HOUSING.md)) | The tax credit applications and the State's replies | It applied for another kind of credit, or withdrew to try again | A promise made to a court has stalled without the public being told |
+| 15 | Five State checklists say audit problems weren't repeated, and the audits say they were ([WWWW](STATE_CHECKLIST_LEAD_AND_HOUSING.md)) | The checklists as filed, with comments, and any State reply | The State accepted a narrow reading of "findings" | Officials certified wrong answers that affected State aid |
 
 Also worth asking about later: the data center plan's 30-year rule and whether an agreement for that site exists ([NNN](SPILL_DATA_CENTER_AND_BIDS.md)), the tree contract's "low bidder" claim ([OOO](SPILL_DATA_CENTER_AND_BIDS.md)), the rescue money spent on the Board's own chambers ([X](PURCHASING_AND_GRANTS.md)), the unsigned vote sheet for RES 349-25 ([DD](ABSENCES_AND_ABSTENTIONS.md)), and the storm reserve ([VV](TAX_DEALS_AND_RESERVES.md)). The dates Commissioner Evans joined two hospital boards ([AAAA](EARLIER_RESEARCH_REVIEW.md)) and the school board president's Township job ([BBBB](EARLIER_RESEARCH_REVIEW.md)) are questions for the State's Local Finance Board and School Ethics Commission. Each report ends with its own full list.
 
@@ -354,6 +358,32 @@ This is a question, not a records request. It goes to the office that oversees t
 
 ---
 
+## Letter 14: the State checklists, lead inspections and affordable apartments
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records.
+>
+> 1. The Best Practices Inventories the Township filed with the State for 2016, 2017, 2018 and 2025, with all comments and certifications, and any State reply, appeal or notice about the score or the final aid payment. Please leave out names of people with health coverage.
+> 2. The written vehicle-use policy and the written policy on reporting tax appeals that were in force on October 20, 2017.
+> 3. The ordinance that sets the Township's rule on hiring relatives, cited in the 2021, 2022 and 2023 inventories.
+> 4. The Township's list or schedule of rental dwellings subject to lead inspection under P.L. 2021, c. 182, with the date of each inspection since July 22, 2022. Please leave out tenants' names.
+> 5. Any contract, quote or invoice from a lead evaluation contractor since July 22, 2022, and the agreement for the $28,500 Lead Grant Assistance Program grant.
+> 6. The signed affordable housing agreement with Kingsland Street Associates, LP, the recorded vote on Resolution 98-24, and any request for proposals or comparison used to choose the developer.
+> 7. Every tax credit application made for 310 Kingsland Street since January 1, 2024, and the State's replies.
+> 8. The account ledger for National Opioids Settlement money since 2022, the yearly reports sent to the State, and any corrections.
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+---
+
 ## What to do with the answers
 
 | If you get | Then |
@@ -376,6 +406,9 @@ This is a question, not a records request. It goes to the office that oversees t
 | Bidding concerns, if the papers support them | The State Attorney General, or the U.S. Justice Department's Antitrust Division |
 | Drinking water notices and violations | State Department of Environmental Protection, Division of Water Supply; then EPA Region 2 |
 | Building permits | The Township's Construction Official first, then the State Department of Community Affairs, Division of Codes and Standards |
+| State checklist answers and State aid | Division of Local Government Services |
+| Lead paint inspections in rentals | The Township first, then the State Department of Community Affairs |
+| Affordable housing tax credits | State Housing and Mortgage Finance Agency |
 | Who qualifies for the State health plan | State Division of Pensions and Benefits |
 | Refused records requests | Government Records Council, or Superior Court |
 
