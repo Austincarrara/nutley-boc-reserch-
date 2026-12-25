@@ -1,6 +1,6 @@
 # Action plan: what to do next
 
-Written December 25, 2026. This turns the fifteen reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
+Written December 25, 2026. This turns the sixteen reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
 
 ## Before December 31, 2026
 
@@ -8,7 +8,9 @@ Written December 25, 2026. This turns the fifteen reviews in this folder into a 
 
 > "Which contract signed by December 31, 2024 lets the Township use rescue money for the soil cleanup behind the Public Safety Building, and will the $108,700 be spent by today?"
 
-Letter 9 asks for the same papers in writing. The answer may be perfectly good.
+A second fair question: *"Did the new water and sewer rates pass on December 15, and where is the notice?"*
+
+Letter 9 asks for the same papers in writing. The answers may be perfectly good.
 
 ## What I recommend
 
@@ -222,6 +224,8 @@ This is a question, not a records request. It goes to the office that oversees t
 > 4. The report to the State of the diesel spill at 228 Chestnut Street, and the 2023 findings from Viridian Environmental (order 23-00810).
 > 5. The signed settlement agreement with PB Nutclif Master, LLC authorized by Resolution 190-25, with all exhibits.
 > 6. Any signed redevelopment agreement for the Roche Southside Kingsland Street area.
+> 7. Proof of publication and the roll-call votes for Ordinances 3609, 3610, 3630 and 3631.
+> 8. The minutes or recordings of the November 23, December 3 and December 15, 2026 meetings, including the action taken on Ordinances 3634 and 3635 (water and sewer rates).
 >
 > If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
 >

@@ -44,6 +44,8 @@ Written December 25, 2026. This is the fifteenth review of the Nutley Board of C
 - Insurance or the State may pay some of the cost.
 - The posted copies of RES 136-24 and ORD 3554 have empty vote tables. I found no recorded vote for either, and none for the two December ordinances. That is a gap in the posted files, not proof of a missing vote.
 
+**Added in the sixteenth review.** Neither December ordinance has a legal notice on the Township's notices page, and the meeting notices gave the number of a parking ordinance. See [finding RRR](NOTICES_RATES_AND_PRICES.md#rrr-the-rescue-money-ordinances).
+
 **Ask now.** The Board next meets Thursday, December 31, 2026 at 9:00 a.m., the day the federal deadline falls (December 15 agenda, p.6). A fair public question: *"Which contract signed by December 31, 2024 lets the Township use rescue money for the soil cleanup, and will the $108,700 be spent by today?"*
 
 ## NNN. What the data center plan says, and what residents were told

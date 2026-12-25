@@ -7,7 +7,7 @@ Opens the database read-only. The main quotations, votes and totals used in FIND
 ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTIFICATIONS.md,
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
 PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md,
-PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md and SPILL_DATA_CENTER_AND_BIDS.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild eleven hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
+PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md and NOTICES_RATES_AND_PRICES.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild eleven hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
 IRS filings), rescue_plan_projects.csv (from Treasury), state_contaminated_sites.csv (from the State's map layer) and rescue_plan_reclassified.csv (checked below). It does recheck the Township
@@ -1552,6 +1552,107 @@ CHEST = q("select meeting_date,amount from payments where po_number='22-02709' o
 check('Chestnut Street paid against final price', (round(sum(a for _, a in CHEST), 2), round(sum(a for _, a in CHEST) - 645625.35, 2)), (647490.86, 1865.51))
 check('Chestnut Street change orders', (round(614652.50 + 46052.45, 2), round(614652.50 + 46052.45 - 15079.60, 2)), (660704.95, 645625.35))
 check('Cifelli & Son orders with no vote found', (paid("po_number='21-02825'"), paid("po_number='25-00886'"), round(345041 + 199093.5, 2)), (345041.0, 199093.5, 544134.5))
+
+# ---------- sixteenth review: NOTICES_RATES_AND_PRICES.md ----------
+def _one(sql, *a):
+    r = q(sql, *a); return r[0][0] if r else ''
+def _date(t, label):
+    m = re.search(label + r'[: ]+([A-Z][A-Za-z]+ \d{1,2},? ?20\d\d)', t, re.I)
+    for fm in ('%B %d, %Y', '%B %d %Y', '%B %d,%Y'):
+        try: return dt.datetime.strptime(m.group(1).title(), fm).date()
+        except (ValueError, AttributeError): pass
+_rows = []
+for k in range(3608, 3636):
+    ad = _one("select source_file from pages where source_file like ? limit 1", f'2026-%Ord_{k}%dopt%')
+    it = _one("select source_file from pages where source_file like ? order by source_file desc limit 1", f'2026-%Ord_{k}%ntro%')
+    t = page(ad or it, 1) if (ad or it) else ''
+    a, b = _date(t, 'INTRODUCED ON'), _date(t, 'PUBLIC HEARING')
+    ni = bool(q("select 1 from pages where source_file like ? limit 1", f'undated_public_notice%Ordinance_{k}_Introduction%'))
+    na = bool(q("select 1 from pages where source_file like ? limit 1", f'undated_public_notice%Ordinance_{k}_Adoption%'))
+    nv = q("select count(distinct commissioner) from votes where measure_id=? and meeting_date=?", f'ORD {k}', str(b))[0][0]
+    yn = lambda x: 'yes' if x else 'no'
+    _rows.append((k, str(a or ''), str(b or ''), (b - a).days if a and b else '', yn(ad), yn(ni), yn(na), nv, ad or it))
+save('ordinance_notices.csv', ['ordinance', 'introduced', 'hearing', 'days_between', 'adopted_copy_posted', 'introduction_notice', 'adoption_notice', 'members_with_a_recorded_vote', 'source'], _rows)
+_ad = [r for r in _rows if r[4] == 'yes' or r[6] == 'yes']
+check('ordinances adopted since March 2026', len(_ad), 25)
+check('adopted, no adoption notice', [r[0] for r in _ad if r[6] == 'no'], [3609, 3610, 3614, 3630, 3631])
+check('adopted, no vote posted anywhere', [r[0] for r in _ad if not r[7]], [3609, 3610, 3630, 3631])
+check('no notice of either kind', [r[0] for r in _rows if r[5] == 'no' and r[6] == 'no'], [3621, 3630, 3631])
+check('introduced, no adoption notice, December', [r[0] for r in _rows if r[0] > 3631 and r[6] == 'no'], [3634, 3635])
+_gap = []
+for f, t in q("select source_file, text from pages where source_file like '%_ordinance_%' and page_number=1 and source_file like '%dopt%'"):
+    a, b = _date(flat(t), 'INTRODUCED ON'), _date(flat(t), 'PUBLIC HEARING')
+    m = re.search(r'Ord_?-?_?(3\d{3})', f)
+    if a and b: _gap.append(((b - a).days, m.group(1) if m else f))
+check('adopted copies with both dates', len(_gap), 268)
+check('shortest gaps', sorted(_gap)[:3], [(10, '3630'), (10, '3631'), (12, '3614')])
+for f, w in (('%Special_Meeting_-_November_23_2026%', 'consider amendments to Ordinance No. 3534 (ARPA Grant Ordinance) and Ordinance No. 3625'),
+             ('%Special_Meeting_-_December_3_2026%', 'public hearing for the amendments to Ordinance No. 3534 (ARPA Grant Ordinance)'),
+             ('%Special_Meeting_-_December_3_2026%', 'at 9:30 A.M., via Zoom')):
+    quote(_one("select source_file from pages where source_file like ? limit 1", f), 1, w)
+quote('2026-12-03_ordinance_BOC_Ord_3630_-_Adopt_1a6520.pdf', 1, 'HERETOFORE ADOPTED ON JULY 2, 2024 (#3554)')
+check('ORD 3534 is about parking', bool(q("select 1 from agenda_items where measure_id='ORD 3534' and lower(description) like '%handicap%' limit 1")), True)
+for w in ('40:49-2',):
+    t = flat(_one("select text from law_sections where citation='N.J.S.A. 40:49-2'"))
+    check('law: 10 days', 'Final passage thereof shall be at least 10 days after the first reading' in t, True)
+    check('law: notice of passage', 'together with a notice of the date of passage or approval, or both, shall be published at least once' in t, True)
+t = flat(_one("select text from law_sections where citation='N.J.S.A. 35:3-2'"))
+check('law: website notices', "shall publish or advertise the legal notice on the public entity's official Internet website" in t.replace('’', "'"), True)
+check('roof paid', paid("po_number='26-01296'"), 393000.00)
+quote('2026-04-07_ordinance_BOC_Ord_3609_-_Adopt_3d6cfc.pdf', 1, '395,000 FROM THE CAPITAL IMPROVEMENT FUND')
+# rates
+quote('2026-04-07_agenda_BOC_Agenda_-_4-7-26_2c7c9a.pdf', 3, 'ORDINANCE NO. 3606 / COMMISSIONER JOSEPH P. SCARPELLI AND COMMISSIONER THOMAS J. EVANS (TABLED)')
+quote('2026-04-07_agenda_BOC_Agenda_-_4-7-26_2c7c9a.pdf', 3, 'ORDINANCE NO. 3607 / COMMISSIONER JOSEPH P. SCARPELLI AND COMMISSIONER THOMAS J. EVANS (TABLED)')
+quote('2026-03-03_ordinance_BOC_Ord_3606_-_Intro_e0413d.pdf', 2, 'Forty-nine dollars and sixty-two cents ($49.62) per 1,000 cubic feet')
+quote('2026-03-03_ordinance_BOC_Ord_3606_-_Intro_e0413d.pdf', 2, 'Thirty dollars ($30.00) minimum charge')
+quote('2026-12-01_ordinance_BOC_Ord_3634_-_Intro_58affd.pdf', 2, 'Forty-five dollars and ninety-four cents ($45.94) per 1,000 cubic feet')
+quote('2026-12-01_ordinance_BOC_Ord_3634_-_Intro_58affd.pdf', 2, 'Thirty-five dollar ($35.00) minimum charge')
+quote('2026-12-01_ordinance_BOC_Ord_3634_-_Intro_58affd.pdf', 3, 'shall apply to all water and sewer billing periods commencing on or after January 1, 2027')
+quote('2026-03-03_ordinance_BOC_Ord_3607_-_Intro_05ec8d.pdf', 1, 'Residential Tier 1 $6.22 $35.00 $5.72')
+# garbage and carts
+check('carts bought by October 2024', 'has purchased and will distribute new carts' in page('2024-10-28_news_20217.html', 1), True)
+BAS = "replace(upper(vendor),' ','') like '%BASSO%'"
+check('cart payments', q(f"select meeting_date, po_number, amount from payments where {BAS} and amount=269892 order by 1"),
+      [('2025-03-18', '25-00901', 269892.0), ('2026-07-07', '26-01956', 269892.0)])
+check('monthly fee paid many times', q(f"select count(*) from payments where {BAS} and amount=114500.66")[0][0] >= 20, True)
+check('contract = 60 months + 5 cart payments', round(60 * 114500.66 + 5 * 269892, 2), 8219499.60)
+check('collection only rise', round((60 * 114500.66 / 4692000 - 1) * 100), 46)
+check('four cart payments left', 4 * 269892, 1079568)
+quote('undated_financial_2026_Adopted_Municipal_Budget_7efcce.pdf', 81, 'PURCHASE OF GARBAGE CARTS 6 1,079,568.00')
+quote('undated_financial_2025_Adopted_Municipal_Budget_Presentation_4df622.pdf', 4, 'Trash Carts -First of 5 Installment Payments 270,000')
+quote('2026-05-05_ordinance_BOC_Ord_3610_-_Adopt_b78fbc.pdf', 1, 'purchase new garbage and recycling carts')
+quote('2026-05-19_ordinance_BOC_Ord_3613_-_Adopt_d94b8e.pdf', 1, "satisfy our 2026 obligation under the Township's carting system")
+# heating contract
+_h = []
+for yr, lim, add, po in ((2023, 100000, 20000, '23-00732'), (2024, 120000, 0, '24-00534'), (2025, 120000, 24000, '25-00817'), (2026, 120000, 24000, '26-00023')):
+    _h.append((yr, lim, add, lim + add, po, paid('po_number=?', po), round(lim + add - paid('po_number=?', po), 2)))
+save('heating_contract.csv', ['year', 'award', 'increase', 'limit', 'order', 'paid', 'left'], _h)
+check('heating 2025', _h[2][5:], (143996.56, 3.44))
+check('heating 2026 so far', _h[3][5], 101225.33)
+quote('2026-11-05_resolution_BOC_Resolutions_-_11-5-26_37c895.pdf', 27, 'with the option to renew for one additional term not to exceed two years')
+# pay ceilings
+_c = []
+for f, d in (('2018-06-19_ordinance_Ord_3385_Adopt_bc7fc8.pdf', '2018-06-19'), ('2020-01-02_ordinance_Ord_3431_Adopt_9f13ae.pdf', '2020-01-02'),
+             ('2025-08-19_ordinance_BOC_Ord_3597_-_Adopt_8c543a.pdf', '2025-08-19'), ('2026-08-18_ordinance_BOC_Ord_3620_-_Adopt_5697ec.pdf', '2026-08-18')):
+    for ti in ('Superintendent of Recreation', 'Township Clerk', 'Township Attorney', 'Chief Financial Officer'):
+        for p, t in q('select page_number, text from pages where source_file=?', f):
+            m = re.search(ti + r'\s+\$([\d,]+\.\d\d)\s+\$([\d,]+\.\d\d)', flat(t))
+            if m:
+                _c.append((d, ti, m.group(1).replace(',', ''), m.group(2).replace(',', ''), f, p)); break
+save('pay_ceilings.csv', ['adopted', 'title', 'minimum', 'maximum', 'source', 'page'], _c)
+_m = {(a, b): float(d) for a, b, _, d, _, _ in _c}
+check('pay ceilings found', len(_c), 16)
+check('recreation ceilings', [_m.get((d, 'Superintendent of Recreation')) for d in ('2018-06-19', '2020-01-02', '2025-08-19', '2026-08-18')], [122400.0, 140000.0, 191700.0, 195000.0])
+check('attorney ceilings', [_m.get((d, 'Township Attorney')) for d in ('2018-06-19', '2025-08-19', '2026-08-18')], [100000.0, 125000.0, 150000.0])
+check('finance chief ceilings', [_m.get((d, 'Chief Financial Officer')) for d in ('2018-06-19', '2025-08-19', '2026-08-18')], [155000.0, 165000.0, 185000.0])
+check('clerk ceilings', [_m.get((d, 'Township Clerk')) for d in ('2018-06-19', '2025-08-19', '2026-08-18')], [115000.0, 155000.0, 175000.0])
+# redevelopment counsel
+quote('2026-06-04_resolution_BOC_Resolutions_-_6-4-26_616019.pdf', 8, 'legal services provided in 2025')
+check('2027 counsel on three agendas', sorted({(d, m) for d, m in q("select meeting_date, measure_id from agenda_items where measure_id in ('RES 307-26','RES 367-26','RES 397-26') and description like '%Scrivo%'")}),
+      [('2026-11-05', 'RES 307-26'), ('2026-12-01', 'RES 367-26'), ('2026-12-15', 'RES 397-26')])
+# Windsor Place
+quote('2025-07-15_ordinance_BOC_Ord_3591_-_Adopt_c71e34.pdf', 1, 'following the execution of a settlement agreement between PB and the Township')
+quote('2025-07-15_ordinance_BOC_Ord_3591_-_Adopt_c71e34.pdf', 1, 'those rights or privileges are expressly reserved from vacation')
 
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))

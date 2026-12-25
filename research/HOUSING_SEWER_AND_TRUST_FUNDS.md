@@ -87,7 +87,7 @@ Until 2024 the property tax paid for sewers. The Board then set up a sewer utili
 
 ## BBB. The December 2026 rates
 
-ORD 3634 (water) and ORD 3635 (sewer) were introduced on December 1, 2026 by Scarpelli and Evans, with a hearing set for December 15. No minutes of that night are on file, so **I don't know if they passed**. They would apply from January 1, 2027.
+ORD 3634 (water) and ORD 3635 (sewer) were introduced on December 1, 2026 by Scarpelli and Evans, with a hearing set for December 15. No minutes of that night are on file, so **I don't know if they passed**. By December 25 neither had an adoption notice, though three other ordinances from that night did ([finding TTT](NOTICES_RATES_AND_PRICES.md#ttt-the-water-and-sewer-rates)). They would apply from January 1, 2027.
 
 For one- to four-family homes, each quarter:
 

@@ -1,6 +1,6 @@
 # Nutley Board of Commissioners: new findings
 
-Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md). Family, job and business links found outside the Township record are in [CONNECTIONS.md](CONNECTIONS.md). Gift limits, emergency work and outside rulings are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md). Large donors, gift certifications and a list of emergency contracts are in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md). Rescue-plan money, large orders and staff changes are in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md). Absences and abstentions are in [ABSENCES_AND_ABSTENTIONS.md](ABSENCES_AND_ABSTENTIONS.md). Public statements tested against the records are in [CLAIMS_VS_RECORDS.md](CLAIMS_VS_RECORDS.md). A map of who appears in more than one record, and road bidding, is in [OVERLAP_MAP.md](OVERLAP_MAP.md). The fuel spill, the data center plan and three sets of bids are in [SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md). **What to do next, with draft request letters, is in [ACTION_PLAN.md](ACTION_PLAN.md).**
+Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md). Family, job and business links found outside the Township record are in [CONNECTIONS.md](CONNECTIONS.md). Gift limits, emergency work and outside rulings are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md). Large donors, gift certifications and a list of emergency contracts are in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md). Rescue-plan money, large orders and staff changes are in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md). Absences and abstentions are in [ABSENCES_AND_ABSTENTIONS.md](ABSENCES_AND_ABSTENTIONS.md). Public statements tested against the records are in [CLAIMS_VS_RECORDS.md](CLAIMS_VS_RECORDS.md). A map of who appears in more than one record, and road bidding, is in [OVERLAP_MAP.md](OVERLAP_MAP.md). The fuel spill, the data center plan and three sets of bids are in [SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md). Missing notices, the new water rates and a price correction are in [NOTICES_RATES_AND_PRICES.md](NOTICES_RATES_AND_PRICES.md). **What to do next, with draft request letters, is in [ACTION_PLAN.md](ACTION_PLAN.md).**
 
 ## Short version
 
@@ -77,7 +77,7 @@ Details and sources for these are in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_G
 | X | The Board hired the builder for its own chambers with federal rescue money a year after the deadline to commit it, and counted on money it had already reported as mostly spent | $502,479.68 | Strong lead |
 | Y | A sound system for the chambers was bought on "a proposal", with no bid, State contract or co-op named | $147,974.38 | Strong question |
 | Z | Nutley's own bid limit may have stayed at $30,000 for eight years while large orders went unnamed | 65 more orders, $2,319,713 | Open question |
-| AA | One firm has held garbage and recycling since 2016; the 2024 garbage price rose 75% | $13,946,443 paid | On the record |
+| AA | One firm has held garbage and recycling since 2016; the 2024 garbage price rose 75%, or about 46% without the new carts | $13,946,443 paid | On the record |
 | BB | Money for a pond seems to have been credited to a much older flood grant | $522,000 | Likely bookkeeping error |
 | CC | The first "confirming orders" came three weeks after a new purchasing agent was hired | | Timing only |
 
@@ -176,6 +176,19 @@ This review followed one fuel spill through four years of records, read the data
 | OOO | A tree company was called "the low bidder" on four sizes. The posted bids don't show that | $40,000 contract | Strong; it was lowest overall on one of two options |
 | PPP | Promises that groundwater testing would soon end, and that oil-spill results would be shared, weren't followed by a public report | $347,891.84 to the testing firm | Medium |
 | QQQ | Seven firms bid on 2026 electrical work and I found no award | $16,125.00 in small jobs | Weak |
+
+### Added in the sixteenth review
+
+This review matched every 2026 ordinance against its posted notices and votes, and corrected the garbage price. Details, facts against and sources are in [NOTICES_RATES_AND_PRICES.md](NOTICES_RATES_AND_PRICES.md).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| RRR | The two ordinances that moved federal rescue money have no posted legal notice and no recorded vote. The meeting notices gave the number of a parking ordinance | $108,700 | Strong on what is posted; the Clerk may hold proof |
+| SSS | The ordinances for the emergency roof and the garbage carts have no posted vote or adoption notice | $395,000 and $1,030,000 | Medium |
+| TTT | The new water and sewer rates have no adoption notice, though three ordinances heard the same night do | — | Medium |
+| UUU | Correction: without the new carts, the garbage price rose about 46%, not 75% | $1,349,460 for carts | Strong |
+| VVV | The heating contractor was paid to within $3.44 of a limit raised by exactly 20% | $143,996.56 | Weak |
+| WWW | The Roche-site lawyer's 2027 contract was on three agendas in a row | $35,000 | Weak |
 
 ## 1. Gifts during a no-bid contract
 
