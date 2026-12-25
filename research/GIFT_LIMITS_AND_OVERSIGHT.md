@@ -87,7 +87,7 @@ These results cover only this ordinance. The later Iacullo and Martino gifts in 
 - The law allows this only when an emergency "requires the immediate delivery of goods or the performance of services" (N.J.S.A. 40A:11-6).
 - The contract was "subject to the adoption of Capital Ordinance No. 3609". That ordinance was introduced the same night and set for adoption on April 7, 35 days later. The firm was paid $393,000 on the May 5 bill list (order 26-01296).
 - The resolution says the garage "is over 35 years old". It gives no storm date and mentions no other quote.
-- The same firm already held the Township's regular roofing contract, capped at $100,000 for 2026 (RES 292-25). It was paid $88,450 on that order by September 1.
+- The same firm already held the Township's regular roofing contract, capped at $100,000 for 2026 (RES 292-25). It was paid $88,450 on that order by September 1, and $97,722.08 by October 20.
 - Neither the March 3 resolution nor the April 7 ordinance has a recorded vote on file, and no minutes are posted for either night.
 - **The permit.** The only State permit record that fits is dated September 29, 2026, almost five months after the payment ([finding MMMM](WATER_AND_BUILDING_PERMITS.md#mmmm-the-roof-permit)).
 - **Against.** The resolution describes "significant winter storm damage", leaks and staff moved out of Town Hall. It says the Construction Official confirmed the emergency and the Purchasing Agent was told in writing. The work was on a public agenda with a price. A roof can be an emergency and still take weeks to fund. The firm's only gift in its own name was $500 to Tucci in 2016.

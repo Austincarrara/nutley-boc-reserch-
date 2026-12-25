@@ -29,7 +29,7 @@ Nothing here proves that a rule was broken. "Not found" means not in the posted 
 | Apr 4, 2024 | The firm gives Petracco $1,000, during the second contract | ELEC row 316 |
 | Oct 15, 2024 | 194 days later, a third contract for $75,000. Petracco introduces it and reads the same statement aloud: the firm "has not made any reportable contributions" in the past year | RES 294-24, `2024-10-15_resolution_BOC_Resolutions_-_10-15-24_35b8d1.pdf` p.25; `2024-10-15_minutes_BOC_Minutes_-_10-15-24_2fedb3.pdf` pp.39–40 |
 
-ELEC lists the giver as the firm itself (type "BUSINESS/CORP"), not one of its lawyers. So unlike finding 1, there is no question about who owns it. Petracco received both gifts and voted yes all four times. The firm has been paid $276,805.00 since 2023.
+ELEC lists the giver as the firm itself (type "BUSINESS/CORP"), not one of its lawyers. So unlike finding 1, there is no question about who owns it. Petracco received both gifts and voted yes all four times. The firm has been paid $280,655.00 since 2023.
 
 The October 2024 resolution also cites a firm "proposal dated December 1, 2024", 47 days in the future. That may mean an old form was edited without a new certification in hand.
 

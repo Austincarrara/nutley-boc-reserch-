@@ -1,6 +1,6 @@
 # Action plan: what to do next
 
-Written December 25, 2026. This turns the twenty-five reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
+Written December 25, 2026. This turns the twenty-six reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
 
 ## Before December 31, 2026
 
@@ -22,12 +22,12 @@ A seventh, on closed meetings: *"The Board approves its closed-session minutes. 
 
 An eighth, on Storm Ida: *"The storm accounts still hold $1.79 million, more than the $1.29 million the Township borrowed for them. What will that money be used for?"*
 
-Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract, Letter 14 for the housing papers, Letter 15 for the closed-session minutes and Letter 16 for the storm money. The answers may be perfectly good.
+Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract, Letter 14 for the housing papers, Letter 15 for the closed-session minutes, Letter 16 for the storm money and Letter 17 for the emergency vehicles. The answers may be perfectly good.
 
 ## What I recommend
 
 1. **Send Letters 1 and 9 first.** Letter 1 asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it. Letter 9 is about the December 31 deadline above.
-2. **Send Letters 2 to 5, then Letters 8 and 10 to 16, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
+2. **Send Letters 2 to 5, then Letters 8 and 10 to 17, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
 3. **Ask the State what only the State can answer** (Letters 6 and 7).
 4. **Look up the party committees by hand** on the State election commission's site, which blocks automated reading. Check gifts to the Nutley and Essex County committees of both parties from 2018 on, and compare the givers with Township vendors. Nobody has done this yet ([NNNN](PARTY_COMMITTEES_AND_SOURCES.md)).
 5. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
@@ -35,7 +35,7 @@ Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 pape
 
 ## The strongest findings, in order
 
-I ranked these by three things: how solid the records are, how much public money or trust is involved, and whether one document could settle it.
+This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 and 19 are at the end only because they are new here. By score they rank first and eighth.
 
 | | Finding | What would settle it | If it's innocent | If it isn't |
 |---|---|---|---|---|
@@ -56,6 +56,8 @@ I ranked these by three things: how solid the records are, how much public money
 | 15 | Five State checklists say audit problems weren't repeated, and the audits say they were ([WWWW](STATE_CHECKLIST_LEAD_AND_HOUSING.md)) | The checklists as filed, with comments, and any State reply | The State accepted a narrow reading of "findings" | Officials certified wrong answers that affected State aid |
 | 16 | Six State aid applications leave out commissioners' health coverage and answer "N/A" on hotel stays. The Township's own records show both ([BBBBB](DISTRESS_AID_AND_CLOSED_SESSIONS.md)) | The signed applications with attachments, and any correction | The attachments disclosed them, or the State already knew | Officials certified incomplete answers while asking for millions in aid |
 | 17 | The Township borrowed $1,294,881 for Storm Ida work that insurance, FEMA and its own cash ended up covering. $1,785,700.64 is unused ([GGGGG](STORM_MONEY_AND_OLD_PROJECTS.md)) | Deposit dates, the 2023 borrowing worksheet and any plan for the leftover | The big payments came after the sale, or more storm work is planned | Residents are paying interest on money that has sat unused |
+| 18 | Police and fire vehicles were bought without bids as an "emergency". The signed notice dates the emergency 27 months earlier ([8](FINDINGS.md#8-the-december-2023-vehicle-emergency)) | The State or co-op contract, if there was one, and any quotes | A State contract covered the vehicles, so no emergency was needed | $156,579 skipped bidding under a law meant for immediate needs |
+| 19 | Two lawyers gave to Tucci's campaign during their firm's no-bid contract ([1](FINDINGS.md#1-gifts-during-a-no-bid-contract)) | The firm's certification and ownership statement, and any refund | Neither owned more than 10% of the firm, or the gifts were refunded | State law barred the gifts, and the campaign shouldn't have taken them |
 
 Also worth asking about later: the data center plan's 30-year rule and whether an agreement for that site exists ([NNN](SPILL_DATA_CENTER_AND_BIDS.md)), the tree contract's "low bidder" claim ([OOO](SPILL_DATA_CENTER_AND_BIDS.md)), the rescue money spent on the Board's own chambers ([X](PURCHASING_AND_GRANTS.md)), the unsigned vote sheet for RES 349-25 ([DD](ABSENCES_AND_ABSTENTIONS.md)), and the storm reserve ([VV](TAX_DEALS_AND_RESERVES.md)). The dates Commissioner Evans joined two hospital boards ([AAAA](EARLIER_RESEARCH_REVIEW.md)) and the school board president's Township job ([BBBB](EARLIER_RESEARCH_REVIEW.md)) are questions for the State's Local Finance Board and School Ethics Commission. Each report ends with its own full list.
 
@@ -440,6 +442,29 @@ You can also ask the State's Division of Local Government Services for items 1 t
 
 ---
 
+## Letter 17: the emergency vehicles, the tax lawyers and the missing bill lists
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records.
+>
+> 1. For Resolution 346-23 (December 19, 2023, Koch 33 Ford, $156,579): the quotes received, orders 23-04105, 23-04107, 23-04108 and 23-04109, their invoices, and the delivery date of each vehicle.
+> 2. Any State or cooperative contract number that covered those vehicles.
+> 3. For Resolution 323-23 (Iacullo, Martino & Reinitz, 2024 tax appeals): the signed contract, the Business Entity Disclosure Certification, the political contribution disclosure form and the ownership statement.
+> 4. Any letter or notice to the Township about a campaign contribution by that firm or its members, or a refund of one, from January 1, 2024 to December 31, 2024.
+> 5. The complete bill lists, with payees, for January 17, 2023, February 21, 2023, April 15, 2025, September 15, 2026 and December 15, 2026.
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction. Home street addresses may be redacted.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+---
+
 ## What to do with the answers
 
 | If you get | Then |
@@ -472,6 +497,6 @@ You can also raise any of these in the public part of a Board meeting. A questio
 
 ## Limits
 
-- I ranked these by judgment. Someone else could order them differently.
+- The order above is my judgment. Someone else could order them differently.
 - I took the records rules from the law's text. Check the Township's current form before you send anything.
 - `reports/opra_requests.md` holds older drafts about who owns the Township's vendors. Those are separate and still usable.

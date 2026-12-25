@@ -12,7 +12,7 @@ The Township has budgeted more for employee health insurance than it needed ever
 | RRRR | Health insurance was over-budgeted ten years running, and the leftovers were moved to other uses | about $7,755,873 | Strong; from the audits |
 | SSSS | The tax-cap worksheet claims the health increase in full and never subtracts what went unspent | $1,209,191 claimed in 2025 | Strong on the figures. The legal reading is mine. Probably no effect on the levy so far |
 | TTTT | Three commissioners have Township health coverage. The 2025 form shows them paying $148.57 toward $103,896 | $3,416.91 short, if the form is right | Medium; may be a form error |
-| UUUU | Vendors that pass the bid limit only when small orders are added up, and that no agenda names | fuel oil: $3,503,021.06 | Weak alone; probably State contracts |
+| UUUU | Vendors that pass the bid limit only when small orders are added up, and that no agenda names | fuel oil: $3,529,084.19 | Weak alone; probably State contracts |
 | VVVV | The yearly bank and investment plan has a vote on file for only three of the last ten years | | Weak; may be unposted |
 
 ## QQQQ. Ambulance billing
@@ -123,7 +123,7 @@ An earlier test looked for single large orders. This one adds up a vendor's smal
 
 | Vendor | Paid 2016–2026 | Largest order | Years over the State's bid limit |
 |---|---:|---:|---:|
-| National Fuel Oil | $3,503,021.06 | $27,315.94 | 11 of 11 |
+| National Fuel Oil | $3,529,084.19 | $27,315.94 | 11 of 11 |
 | Coronis Health (above) | $320,025.60 | $22,194.33 | 5 |
 | Morton Salt | $382,067.48 | $18,468.36 | 3 |
 | Setcon Industries | $416,598.45 | $15,162.00 | 2 |

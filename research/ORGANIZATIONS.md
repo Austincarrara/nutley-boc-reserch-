@@ -11,7 +11,7 @@ A shared name is not proof of a shared person. Rows marked `[LEAD-UNVERIFIED]` r
 | 1 | The rescue squad told the IRS a former officer had misappropriated money. The Board said publicly only that one person had done "some wrongdoings", though the Township took over the squad and its assets | $131,527 loss; $255,144 passed to the Township | On the record | The squad's audit, the transfer agreement, and any court order for repayment |
 | 2 | The Township couldn't give its auditors the tax agreement for a senior housing project. The group's board includes names matching the Public Works Manager, the Road Supervisor and a commissioner's son | $60,347 paid in 2025 instead of $260,189 | On the record; board names are matches | The signed 1998 agreement |
 | 3 | Published tax-deal billings are identical two years running and don't match what was collected | up to $234,937 apart | On the record | The billing analysis the auditor asked for |
-| 4 | A football booster club has been paid 123 times with no agreement found. The IRS lists a club of that name as having lost its tax exemption in 2014 | $259,075 since 2016 | Strong question | Invoices, the club's tax number, any agreement |
+| 4 | A football booster club has been paid 126 times with no agreement found. The IRS lists a club of that name as having lost its tax exemption in 2014 | $272,751 since 2016 | Strong question | Invoices, the club's tax number, any agreement |
 | 5 | A commissioner's civic association was run by people whose names match that commissioner's own staff | $6,600 revenue in 2022 | Strong on names; small money | Job titles and pay decisions in 2022 |
 | 6 | The Township Attorney's private firm did free work for a foundation Tucci started. Tucci has since voted on that attorney's contracts | $15,000 a year in outside work | On the record | Any written disclosure or ethics advice |
 
@@ -65,7 +65,7 @@ The full sequence is in `data/rescue_squad_timeline.csv`.
 
 ## 4. The Raiders booster club
 
-- **Payments.** 123 payments totalling $259,074.87 since 2016, all charged to Tucci's department, Parks and Public Property. The largest was $14,632.52 on December 19, 2023. The bill lists don't say what any of them bought.
+- **Payments.** 126 payments totalling $272,750.71 since 2016, all charged to Tucci's department, Parks and Public Property. The largest was $14,632.52 on December 19, 2023. The bill lists don't say what any of them bought.
 - **No agreement found.** The agendas list the club only for raffle licenses. In 2024 the payments came to $45,091.94. The bid limit that year was $44,000, but it applies to similar purchases, and these may not be similar.
 - **Tax status.** The IRS lists Nutley Jr Raiders Booster Club Inc (45-2061950) as losing its charity exemption on May 15, 2014, with no reinstatement. I found no newer filing. The club may now use a different tax number.
 - **Gifts.** The club gave Tucci's campaign $2,775 in 2023 and 2024. A charity with 501(c)(3) status may not give to a campaign, so it matters what status the club had at the time. I found no gift from the club to another commissioner.
@@ -102,7 +102,7 @@ The association's 2022 return lists these officers:
 
 | Organization | Township tie | People |
 |---|---|---|
-| Nutley Family Service Bureau | Paid $505,057.19 since 2016; $65,000 approved for 2027 | Treasurer James Kuchta chairs the Rent Leveling Board. Trustee Joseph Haines shares a name with an architect the Township pays |
+| Nutley Family Service Bureau | Paid $515,473.82 since 2016; $65,000 approved for 2027 | Treasurer James Kuchta chairs the Rent Leveling Board. Trustee Joseph Haines shares a name with an architect the Township pays |
 | Nutley Senior Citizens Housing (Parkside) | Its own tax deal appears to have ended around 2022 | Walter Smith (Planning Board), Gerard Parisi (Rent Leveling Board), Meredith Blank (registrar), Michelle Albert (Library director) |
 | Van Riper House Inc | Rents a Township house for $1 a year to 2039 | President Dante Intindola and vice president John Demmer both sit on the Historic Preservation Committee |
 

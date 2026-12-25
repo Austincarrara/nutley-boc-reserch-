@@ -1,31 +1,40 @@
 # Start here
 
-This folder holds 25 rounds of research on the Nutley Board of Commissioners: 24 reports, 126 labelled findings and 112 tables. This page says what to read first and how to read it.
+This folder holds 26 rounds of research on the Nutley Board of Commissioners: 25 reports, 127 labelled findings and 117 tables. This page says what to read first and how to read it.
 
 **Nothing here proves that anyone broke a rule.** Most findings show that two records disagree, or that a record is missing. One document can often settle which it is.
 
 ## If you have ten minutes
 
-These ten have the firmest records and the most at stake. The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
+The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
+
+**Act on these two first.** One receipt could settle the first, and the second has a deadline.
 
 | | In plain words | Amount | It might be fine because | Ask with |
 |---|---|---:|---|---|
 | ZZ | Two developers owed money in place of affordable apartments. Part of it never shows up in the housing fund | $250,000 | It may be due later, changed by the court, or held elsewhere | Letter 1 |
-| MMM, RRR | Federal rescue money went to a fuel-spill cleanup hired after the federal cutoff. The votes and legal notices aren't posted | $108,700 | An earlier contract may cover the work, and the Clerk may hold proof | Letter 9 |
-| R | The labor law firm gave to Commissioner Petracco, then its next contract said it had made no reportable gifts | $75,000 contract | The firm may have disclosed the gifts on its form | Letter 2 |
-| XXX, IIII | 777 Bloomfield Avenue: a large payment was listed early, and the permits show far less work than the public was told | $2,500,000; $1,256,000 against about $7,000,000 | The agreement may have required a deposit, and permit costs are estimates | Letter 10 |
-| MM | Three vehicles appear in both a sale and an insurance claim | $44,331.59 | The sale may have fallen through | Letter 4 |
-| TT | A Roche-site building paid less than its guaranteed minimum tax for two years | $198,692 | A land-tax credit or a later start date | Letter 5 |
-| HH | Leftover budget money was moved into savings after the three months the law gives | $9,045,000 | The State may allow it | Letter 6 |
-| EEEE | Residents were told debt went down in 2025. The audits show it went up | $7,965,498 | The slides match two sworn State filings, so the mistake may be there | Letter 11 |
-| QQQQ | The ambulance billing contract ended in 2022, but payments went on | $291,578.50 | An extension may exist that wasn't posted | Letter 13 |
-| GGGGG | The Township borrowed for storm repairs that other money ended up covering | $1,294,881 borrowed | More storm work may be planned | Letter 16 |
+| MMM, RRR | Federal rescue money went to a fuel-spill cleanup hired after the federal cutoff. The deadline to spend it is December 31, 2026 | $108,700 | An earlier contract may cover the work, and the Clerk may hold proof | Letter 9 |
+
+**These ten score highest.** The score combines how firm the facts are, how much it matters, and how likely an ordinary explanation is.
+
+| Rank | | In plain words | Amount | It might be fine because | Ask with |
+|---:|---|---|---:|---|---|
+| 1 | 8 | Police and fire vehicles were bought without bids as an "emergency", 27 months after the storm it cites | $156,579 | A State contract may have covered them, and cars were scarce | Letter 17 |
+| 2 | JJJJ | Water notices reached residents 7 and 12 months after the State asked for them |  | A notice may have gone out without being posted | Letter 12 |
+| 3 | EEEE | Residents were told debt went down in 2025. The audits show it went up | $7,965,498 | The slides match two sworn State filings, so the mistake may be there | Letter 11 |
+| 4 | BBBBB | State aid applications left out commissioners' health coverage and hotel stays | about $62,000 to $83,000 a year in coverage | Attachments may have disclosed them | Letter 15 |
+| 5 | CCCCC | Residents heard the medical school pays full local tax. The State heard it causes a permanent loss | over $3 million a year | Both can be true | Letter 15 |
+| 6 | WWWW | Five State checklists say audit problems weren't repeated. The audits say they were | about $33,000 at risk in 2017 | "Findings" could be read narrowly | Letter 14 |
+| 7 | XXX | A payment for 777 Bloomfield Avenue was listed before the money was borrowed or the deed signed | $2,500,000 | The agreement may have required a deposit | Letter 10 |
+| 8 | 1 | Two lawyers gave to Commissioner Tucci's campaign during their firm's no-bid contract | $2,000 | They may own 10% or less of the firm, or the gifts were refunded | Letter 17 |
+| 9 | III | A losing bidder on the Bloomfield Avenue job became the winner's subcontractor | $518,876.50 contract | Using a local curb specialist is ordinary | Letter 8 |
+| 10 | MM | Three vehicles appear in both a sale and an insurance claim | $44,331.59 | The sale may have fallen through | Letter 4 |
 
 ## How to find anything
 
 - **One finding:** findings B to J have letters only in [FINDINGS.md](FINDINGS.md). For the rest, search the report for the letters. For the grades, open [`data/findings_index.csv`](data/findings_index.csv). GitHub shows it as a table with a search box.
 - **A person or firm:** search this repository on GitHub for the name. Also try a misspelling, because many pages are scans.
-- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 112 tables holds and which report uses it.
+- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 117 tables holds and which report uses it.
 - **A topic:** use the list below.
 
 | Topic | Report |
@@ -33,6 +42,7 @@ These ten have the firmest records and the most at stake. The letters are drafts
 | All findings in one list | [FINDINGS.md](FINDINGS.md) |
 | What to do next, with letters | [ACTION_PLAN.md](ACTION_PLAN.md) |
 | How far to trust this work | [HOW_RELIABLE_IS_THIS.md](HOW_RELIABLE_IS_THIS.md) |
+| How findings are scored, and which payments I repaired | [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md) |
 | Family, job and business links | [CONNECTIONS.md](CONNECTIONS.md), [OVERLAP_MAP.md](OVERLAP_MAP.md) |
 | Nonprofits, clubs and party committees | [ORGANIZATIONS.md](ORGANIZATIONS.md), [PARTY_COMMITTEES_AND_SOURCES.md](PARTY_COMMITTEES_AND_SOURCES.md) |
 | Campaign gifts and contractors | [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md), [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md) |
@@ -50,15 +60,20 @@ These ten have the firmest records and the most at stake. The letters are drafts
 
 ## How to read a grade
 
-The index answers three separate questions. Older pages mix them together in words like "strong lead", so **trust the index where the two differ**.
+The index answers several separate questions. Older pages mix them together in words like "strong lead", so **trust the index where the two differ**.
 
 | Column | What it asks | Scale |
 |---|---|---|
 | `rests_on` | What kind of evidence is it? | See the next table |
 | `facts_sure` | How sure am I that the facts are right? | High, Medium, Low |
 | `matters` | If there is no good explanation, how much would it matter? | High, Medium, Low |
+| `ordinary_explanation` | How likely is an innocent answer? | Weak, Possible, Likely |
+| `records_posted` | For "not found" claims, what share of the needed records is on file? | 0 to 1 |
+| `chance_it_holds` | How likely is it that no part of the claim needs correcting? | Percent |
+| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 127 |
+| `how_steady` | How often it stays in the top 30 when I vary the weights | Percent |
 
-"High" in both means the facts are firm and the question is serious. It doesn't mean wrongdoing. 28 of the 126 findings are in that group.
+"High" in both means the facts are firm and the question is serious. It doesn't mean wrongdoing. 16 of the 127 findings are in that group. The scores show where to look first, not what is true.
 
 | `rests_on` says | It means | The usual way it goes wrong |
 |---|---|---|

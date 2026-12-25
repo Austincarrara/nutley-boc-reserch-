@@ -131,7 +131,7 @@ Both were brought by Tucci. Of 82 awards with readable bid dates, the usual wait
 
 ## SS. Contracts that start small
 
-Viridian Environmental, which tests Township land, has been paid $283,323.12 since 2016. Its professional contracts often start under $17,500, the level that triggers State campaign-gift rules, and then pass it.
+Viridian Environmental, which tests Township land, has been paid $350,949.65 since 2016. I first gave $283,323.12, which left out payments listed under misspelled versions of its name. Its professional contracts often start under $17,500, the level that triggers State campaign-gift rules, and then pass it.
 
 | First vote | Started at | Ended at |
 |---|---:|---:|

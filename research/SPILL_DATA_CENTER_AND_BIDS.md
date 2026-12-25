@@ -9,7 +9,7 @@ Written December 25, 2026. This is the fifteenth review of the Nutley Board of C
 | MMM | On December 3, 2026 two ordinances moved federal rescue money off a generator and onto a fuel-spill cleanup. The cleanup contract was signed almost two years after the federal cutoff for new commitments. The amount moved equals the unpaid balance on the generator, to the dollar | $108,700 | Strong on the facts; whether it's allowed depends on papers I haven't seen. **The deadline to spend it is December 31, 2026** |
 | NNN | The data center plan can't be changed for 30 years without the owner's consent. It also gives the commissioners two checkpoints before the Planning Board. A Township planner told a resident the decision isn't theirs | — | Strong on the text; the settlement behind it isn't in the posted files I have |
 | OOO | The Board was told a tree company "was the low bidder" on four sizes of work. The posted bids don't show that | $40,000 contract | Strong; the company was lowest overall on one of two options |
-| PPP | Two promises about contamination weren't followed by a public report: that groundwater testing would soon end, and that oil-spill results would be shared | $347,891.84 paid to the testing firm since 2016 | Medium; results may have been shared privately |
+| PPP | Two promises about contamination weren't followed by a public report: that groundwater testing would soon end, and that oil-spill results would be shared | $350,949.65 paid to the testing firm since 2016 | Medium; results may have been shared privately |
 | QQQ | Seven firms bid on 2026 electrical work. I found no award | $16,125.00 paid in small jobs | Weak; the bids may simply have been rejected |
 
 ## MMM. The generator, the spill and the rescue money

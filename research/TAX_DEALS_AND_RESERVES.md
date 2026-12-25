@@ -149,7 +149,7 @@ The first one matters most. Anyone reading the agenda would have missed $340,000
 
 ## Checked, and it looks normal
 
-- **Bill lists add up.** Printed totals match the line items from 2019 to 2025, apart from two lists and one with no printed total.
+- **Bill lists mostly add up.** Corrected December 25, 2026. I first said the lists matched their printed totals from 2019 to 2025, apart from two and one with no total. The November 30, 2021 file held a second list, worth $2,830,058.62, that I had missed, and the January 17, 2023 file has no payees at all. After repairs, 246 of 257 lists from 2016 to 2026 match. See [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md).
 - **Votes on items not on the agenda** are rare: 41 since 2016, leaving out closed-session motions.
 - **Missing resolution numbers** look like unused numbers.
 - **The $4.5 million jump** in "Sale of Municipal Assets" in 2025 is the known sale of the Franklin Avenue lots.

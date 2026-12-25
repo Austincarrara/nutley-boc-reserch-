@@ -42,7 +42,7 @@ I found no page where Commissioner Tucci tells the public about the brother's se
 - Chasan was on the approved list, and was being paid, before either gift. Each list names a dozen or more firms. The agendas don't show how anyone voted.
 - State ethics law defines immediate family as a spouse or dependent child in the same household, so a brother is outside that definition. Whether another part of the law applies is for the State's Local Finance Board.
 
-**The successor.** Joshua Zielinski, a partner at O'Toole Scrivo, took the seat in January 2026. That firm is the Township's outside counsel and has been paid $276,612.50 since 2024. The Governor nominated Zielinski and the Senate confirmed. I found no link between the two facts.
+**The successor.** Joshua Zielinski, a partner at O'Toole Scrivo, took the seat in January 2026. That firm is the Township's outside counsel and has been paid $276,907.50 since 2024. The Governor nominated Zielinski and the Senate confirmed. I found no link between the two facts.
 
 ## 2. Gerard Tucci
 

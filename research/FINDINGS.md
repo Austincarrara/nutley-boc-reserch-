@@ -28,7 +28,7 @@ Details and sources for these are in [ORGANIZATIONS.md](ORGANIZATIONS.md). I'd p
 | A | The rescue squad told the IRS a former officer had misappropriated money. The Board said publicly only that one person had done "some wrongdoings", but told the State of "a financial fraud" ([FFFFF](DISTRESS_AID_AND_CLOSED_SESSIONS.md)) | $131,527 | On the record |
 | B | Auditors say three years running that a senior housing tax agreement "was not available" | $199,842 less tax in 2025 | On the record |
 | C | Published tax-deal billings repeat to the cent and don't match collections | up to $234,937 apart | On the record |
-| D | A youth football booster club was paid 123 times with no agreement found; the IRS lists its exemption as revoked in 2014 | $259,075 | Strong question |
+| D | A youth football booster club was paid 126 times with no agreement found; the IRS lists its exemption as revoked in 2014 | $272,751 | Strong question |
 | E | A commissioner's civic association was run by people whose names match that commissioner's staff | small | Strong on names |
 | F | The Township Attorney's firm did free work for a foundation Tucci started; Tucci then voted on that attorney's contracts | $15,000 a year | On the record |
 
@@ -79,7 +79,7 @@ Details and sources for these are in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_G
 | X | The Board hired the builder for its own chambers with federal rescue money a year after the deadline to commit it, and counted on money it had already reported as mostly spent | $502,479.68 | Strong lead |
 | Y | A sound system for the chambers was bought on "a proposal", with no bid, State contract or co-op named | $147,974.38 | Strong question |
 | Z | Nutley's own bid limit may have stayed at $30,000 for eight years while large orders went unnamed | 65 more orders, $2,319,713 | Open question |
-| AA | One firm has held garbage and recycling since 2016; the 2024 garbage price rose 75%, or about 46% without the new carts | $13,946,443 paid | On the record |
+| AA | One firm has held garbage and recycling since 2016; the 2024 garbage price rose 75%, or about 46% without the new carts | $13,967,285 paid | On the record |
 | BB | Money for a pond seems to have been credited to a much older flood grant (fuller explanation in [HHHHH](STORM_MONEY_AND_OLD_PROJECTS.md)) | $522,000 | Likely bookkeeping error |
 | CC | The first "confirming orders" came three weeks after a new purchasing agent was hired | | Timing only |
 
@@ -176,7 +176,7 @@ This review followed one fuel spill through four years of records, read the data
 | MMM | Federal rescue money was moved from a generator to a fuel-spill cleanup whose contract came almost two years after the federal cutoff for new commitments. The amount equals the unpaid generator balance exactly | $108,700 | Strong on the facts; an earlier contract could explain it |
 | NNN | The data center plan can't be changed for 30 years without the owner's consent, and the commissioners get two checkpoints before the Planning Board. I found nobody telling residents about the 30-year rule | — | Strong on the text; the settlement isn't in the posted files I have |
 | OOO | A tree company was called "the low bidder" on four sizes. The posted bids don't show that | $40,000 contract | Strong; it was lowest overall on one of two options |
-| PPP | Promises that groundwater testing would soon end, and that oil-spill results would be shared, weren't followed by a public report | $347,891.84 to the testing firm | Medium |
+| PPP | Promises that groundwater testing would soon end, and that oil-spill results would be shared, weren't followed by a public report | $350,949.65 to the testing firm | Medium |
 | QQQ | Seven firms bid on 2026 electrical work and I found no award | $16,125.00 in small jobs | Weak |
 
 ### Added in the sixteenth review
@@ -249,7 +249,7 @@ Details, facts against and sources are in [HEALTH_COSTS_AND_AMBULANCE_BILLING.md
 | RRRR | Employee health insurance was over-budgeted ten years running, and the leftovers were moved to other uses | about $7,755,873 | Strong; from the audits |
 | SSSS | The tax-cap worksheet never subtracts unspent health money, which the law seems to require | $1,209,191 claimed in 2025 | Strong on the figures; the State must confirm the reading |
 | TTTT | Three commissioners have Township health coverage. The 2025 form shows them paying $148.57 toward $103,896 | $3,416.91 short, if right | Medium; may be a form error |
-| UUUU | Vendors that pass the bid limit only when small orders are added up | fuel oil: $3,503,021.06 | Weak alone; probably State contracts |
+| UUUU | Vendors that pass the bid limit only when small orders are added up | fuel oil: $3,529,084.19 | Weak alone; probably State contracts |
 | VVVV | The yearly bank plan has a vote on file for three of the last ten years | | Weak; may be unposted |
 
 ### Added in the twenty-second review
@@ -295,6 +295,14 @@ Details are in [ABSENCES_AND_ABSTENTIONS.md](ABSENCES_AND_ABSTENTIONS.md). This 
 | | Finding | Amount | How strong |
 |---|---|---:|---|
 | LLLLL | Mayor Kelly signed the sworn statement about the 2025 audit, then abstained on both audit votes the same night. Kelly had voted yes on eight earlier audit items |  | On the record; no reason was given |
+
+### Added in the twenty-sixth review
+
+Details are in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). This round measured how much each kind of evidence should count, repaired the payment lists and rescored every finding. Payment totals on this page now use the repaired lists.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| MMMMM | On two nights the Board approved bills with no payee list on file. The January 17, 2023 file holds only the payroll page, and there is no file for April 15, 2025 | $11,117,460.68 | Strong on the gap; about $7.7 million of it was regular school and sewer payments |
 
 ## 1. Gifts during a no-bid contract
 
@@ -344,7 +352,7 @@ The Board defines a confirming order as "a purchase made without the issuance of
 
 ## 4. Legal contracts that grew
 
-- Inglesino's firm received 25 change orders worth $1,221,161.04, and 23 of them took a contract more than 20% over its first price. Township payments to the firm since 2016 total $2,888,198.27, with a high of $525,877.13 in 2025.
+- Inglesino's firm received 25 change orders worth $1,221,161.04, and 23 of them took a contract more than 20% over its first price. Township payments to the firm since 2016 total $2,946,529.06, with a high of $525,877.13 in 2025.
 - Five contracts that began at $95,000:
 
 | Award | Term | Ended at | Over |
@@ -418,7 +426,7 @@ These are covered elsewhere, so I didn't repeat them: 777 Bloomfield Avenue (`re
 
 ## Records to request
 
-Twelve letters covering the strongest findings are drafted in [ACTION_PLAN.md](ACTION_PLAN.md). Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), six in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md#records-to-request), six in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md#records-to-request), and nine in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md#records-to-request).
+Seventeen letters covering the strongest findings are drafted in [ACTION_PLAN.md](ACTION_PLAN.md). Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), six in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md#records-to-request), six in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md#records-to-request), and nine in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md#records-to-request).
 
 1. Iacullo, Martino & Reinitz: the certification for RES 323-23, the signed contract and the ownership disclosure.
 2. Storm Ida: written emergency notices, contracts, quotes and vouchers for the ten orders in `data/storm_ida_orders.csv`.

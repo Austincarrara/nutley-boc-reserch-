@@ -46,6 +46,7 @@ Commissioner Tucci's brother is one of the four owners of the seller, 777 Nutley
 - The 2025 audit shows ORD 3574 fully spent: $9,800,000 "Paid or Charged", nothing left (p.116). The total of that column, $14,730,776.85, equals the cash paid out of the capital fund that year (p.110). So this was cash, not just a promise to pay.
 - Posted bill lists show $9,030,000 to 777 Nutley in 2025.
 - **Likely answer:** the April 15, 2025 bill list isn't posted. It falls between two payments on the same order. The Clerk read $4,404,195.99 for Revenue and Finance that night, which leaves room for $770,000 (minutes p.5). Tucci's vote on that list was "Aye", with no exception (p.6).
+- **Now more likely** (added December 25, 2026). The audits show that list should also hold a school payment of $2,825,516 and a sewer commission payment of $1,180,865.89. That leaves $1,020,949.10 under the two departments that pay those bills. No 2025 list has that much ordinary spending there; the range is $111,482 to $749,035. Take out $770,000 and $250,949.10 is left, which is normal. See [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md).
 - Other costs, such as the $24,442.00 to the title company, may also be part of it.
 - **A later payment.** 777 Nutley was paid another $15,000.00 on December 1, 2026, a year after the deed. If the audit is right, that is on top of the full price. An earlier report already lists that invoice as a record to request.
 

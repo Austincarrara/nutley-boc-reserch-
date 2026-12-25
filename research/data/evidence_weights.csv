@@ -1,0 +1,25 @@
+group,item,tested,wrong_or_missing,weight,basis,note
+Evidence,Printed,109,0,1.0,measured,"Findings that use it, and how many I later had to correct because of it"
+Evidence,Math,40,6,0.84,measured,Same
+Evidence,Match,17,2,0.86,measured,Same
+Evidence,Not found,28,5,0.81,measured,Same. It is then multiplied by the share of records on file for those years
+Evidence,Outside,15,,0.9,judged,"I know of no error, but my script can't recheck these sites"
+Evidence,Law reading,13,,0.7,judged,No lawyer or State office has confirmed any of them
+Single source,A signed vote sheet,4677,17,0.996,measured,Sheets that disagree with what was said aloud
+Single source,"A payment line, as printed",55018,140,0.997,measured,Its amount is on the page the table cites
+Single source,A donor who shares only a surname with a paid firm,45,19,0.58,measured,Donors who told the State where they work: 26 of 45 worked for that firm
+Single source,An official's public statement,,,,not scored,"I chose statements that looked doubtful, so counting them would be unfair"
+Records on file,2023 votes,316,8,0.97,measured,Agenda resolutions with a vote on file
+Records on file,2024 votes,352,91,0.74,measured,Agenda resolutions with a vote on file
+Records on file,2025 votes,363,44,0.88,measured,Agenda resolutions with a vote on file
+Records on file,2026 votes,396,194,0.51,measured,Agenda resolutions with a vote on file
+Records on file,2023 minutes,24,1,0.96,measured,Meeting nights with an agenda that have minutes
+Records on file,2024 minutes,24,15,0.38,measured,Meeting nights with an agenda that have minutes
+Records on file,2025 minutes,25,4,0.84,measured,Meeting nights with an agenda that have minutes
+Records on file,2026 minutes,24,15,0.38,measured,Meeting nights with an agenda that have minutes
+How much it matters,High,,,1.0,judged,If there is no good explanation
+How much it matters,Medium,,,0.6,judged,If there is no good explanation
+How much it matters,Low,,,0.3,judged,If there is no good explanation
+Ordinary explanation,Weak,,,0.9,judged,The chance a real question is left after the ordinary explanation
+Ordinary explanation,Possible,,,0.6,judged,The chance a real question is left after the ordinary explanation
+Ordinary explanation,Likely,,,0.3,judged,The chance a real question is left after the ordinary explanation

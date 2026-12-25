@@ -1,11 +1,12 @@
 # How reliable is this?
 
-Written December 25, 2026, as the twenty-fifth review. This time I tested my own reading instead of the Township's records. New to this folder? Start with [START_HERE.md](START_HERE.md).
+Written December 25, 2026, as the twenty-fifth review, and updated in the twenty-sixth. Here I tested my own reading instead of the Township's records. How much each kind of evidence counts is in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). New to this folder? Start with [START_HERE.md](START_HERE.md).
 
 ## Answer
 
 - **Copying figures and votes: reliable.** Almost every payment and every vote sheet I tested matches its page.
-- **Working out what they mean: less reliable.** I found at least twelve mistakes in my own work, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
+- **Having every payment: it wasn't, and now it nearly is.** About $12.2 million of payments were missing from the data. They are now added back, and 246 of 257 bill lists match their own printed totals.
+- **Working out what they mean: less reliable.** I found at least fourteen mistakes in my own work, thirteen of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
 - **"Not found" is the weakest kind of claim here.** Many recent votes and minutes aren't posted, so it often means only that.
 
 ## What I tested
@@ -14,7 +15,9 @@ The counts are in [`data/interpretation_tests.csv`](data/interpretation_tests.cs
 
 | Test | Result |
 |---|---|
-| Is each payment's amount printed on the page the table cites? | 54,636 of 54,742 (99.8%). The scan garbled the other 106 |
+| Is each payment's amount printed on the page the table cites? | 54,878 of 55,018 (99.7%). The scan garbled most of the other 140. This test can't see payments that were never loaded |
+| Do the lines on each bill list add up to its printed total? | 223 of 257 before my fixes, 246 after |
+| Do ten years of school payments match the audits? | Within $6 every year, after filling in three missing payments |
 | Do 24 random vote sheets match the table, by eye? | 24 of 24 |
 | Are the 38 vendor names behind [finding 9](FINDINGS.md#9-large-orders-to-vendors-never-named) still not named, if I allow for scan errors? | 38 of 38 |
 | Are abstentions spoken aloud also in the votes table? | All but two small ones, plus one known mismatch ([details](ABSENCES_AND_ABSTENTIONS.md#a-second-check-december-25-2026)) |
@@ -40,7 +43,7 @@ So for 2024 and 2026, "I found no vote" or "nobody explained it" is weak evidenc
 - **It proves** that I copied most of the words and figures correctly and added them correctly.
 - **It doesn't prove** that I chose the right things to compare, read a law correctly or guessed a reason correctly.
 - **It can't recheck** outside websites, such as FEMA, EPA, the IRS or State permit data.
-- **I overstated one thing.** I told you several times that the checks pass "on both database copies". The second copy has no audit PDFs beside it, so 125 checks of audit figures were skipped there. They do pass on the main copy. The script now says how many it skips.
+- **I overstated one thing.** I told you several times that the checks pass "on both database copies". The second copy has no audit PDFs beside it, so 125 checks of audit figures were skipped there. As I add checks, that count grows. They do pass on the main copy. The script now says how many it skips.
 
 ## My mistakes, and what each one taught
 
@@ -57,6 +60,8 @@ So for 2024 and 2026, "I found no vote" or "nobody explained it" is weak evidenc
 | Mixed hourly rates on one lawyer's bills looked odd | Probably separate contracts | I compared bills from different contracts | Match bills to contracts first |
 | Five Storm Ida orders were my second-ranked lead | They are weaker: federal aid and insurance paid much of the cost, and auditors reported no problem | I hadn't looked for the income side | Check who repaid the Township |
 | The cell tower timeline had six entries | It has twelve | The missing votes are titled "antenna", not "tower" | Search other names for the same thing |
+| Bill lists add up from 2019 to 2025, apart from two and one with no total | One file held a second list worth $2,830,058.62, and one has no payees | I tested the lines I had, not the totals on the page | Check every list against its own total |
+| Viridian Environmental was paid $283,323.12 | $350,949.65 | Its name is misspelled on several payments | Search with spaces removed and spelling variants |
 | 10 of 24 meetings in 2024 have minutes (caught before publishing) | 9 | I counted another board's minutes | Match the board as well as the date |
 
 ## What I left out, and where it is

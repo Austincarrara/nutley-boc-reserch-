@@ -1,5 +1,7 @@
 test,checked,matched,note
-Every payment: is its amount printed on the page the table cites?,54742,54636,The other 106 are lines the scan garbled. The database corrected them.
+Every payment: is its amount printed on the page the table cites?,55018,54878,Most of the other 140 are lines the scan garbled. This test cannot see payments that were never loaded.
+"Every bill list with a printed total: do its lines add up to it, before my fixes?",257,223,"The gaps came to $18,343,051.33."
+The same lists after my fixes,257,246,"The largest gap left is January 17, 2023, whose file has no payees at all."
 "Minutes pages, 2010 to 2018, that read cleanly",19060,15383,"A rough test. It also flags index pages, so the true share is better."
 "Minutes pages, 2019 to 2026, that read cleanly",8766,8423,Same rough test.
 2023 meeting nights with an agenda that also have minutes on file,24,23,What was said on the other nights is unknown.
