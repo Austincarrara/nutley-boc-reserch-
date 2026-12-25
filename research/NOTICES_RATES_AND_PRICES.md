@@ -96,7 +96,7 @@ Collection alone rose about 46%. The award resolution (RES 261-24) doesn't menti
 
 ## Checked, and it looks normal
 
-- **Pay limits.** The Board raised the top of several pay ranges sharply between 2018 and 2026: Superintendent of Recreation $122,400 to $195,000, Township Clerk $115,000 to $175,000, Township Attorney $100,000 to $150,000, and finance chief $155,000 to $185,000. These are limits, not pay. State pension records from September 2026 show lower pay for all four. I matched people by name, and the Clerk is listed there under a different form of the first name.
+- **Pay limits.** The Board raised the top of several pay ranges sharply between 2018 and 2026: Superintendent of Recreation $122,400 to $195,000, Township Clerk $115,000 to $175,000, Township Attorney $100,000 to $150,000, and finance chief $155,000 to $185,000. These are limits, not pay. State pension records from September 2026 show lower pay for three of the four. I matched people by name, and the Clerk is listed there under a different form of the first name. **Corrected December 25, 2026:** I first said all four. For Township Attorney I had looked up Alan Genitempo, who left that post in 2022. The current attorney, Jonathan Bruno, isn't in the file, so that pay is unknown.
 - **Windsor Place.** The July 2025 ordinance giving up part of the street keeps the Township's right to repair pipes there. It also says the land is no longer needed only after a settlement is signed.
 
 ## Records to request

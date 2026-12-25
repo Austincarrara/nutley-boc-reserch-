@@ -98,7 +98,7 @@ The rates are the same overall. The gaps for Rogers and Kelly are small enough t
 
 Three absences still stand out, because each skipped an awkward vote:
 
-- **Tucci, December 17, 2024.** The agenda introduced the 777 Bloomfield Avenue purchase (ORD 3575) and moved the Diamond Spring tax deal to a new owner (ORD 3576 and RES 383-24). Tucci's brother was an investor in 777 Bloomfield. Three weeks later Tucci abstained openly on the purchase, but voted yes on ORD 3576.
+- **Tucci, December 17, 2024.** The agenda introduced the 777 Bloomfield Avenue purchase (ORD 3575) and moved the Diamond Spring tax deal to a new owner (ORD 3576 and RES 383-24). Tucci's brother was an investor in 777 Bloomfield. Three weeks later Tucci abstained openly on the purchase, but voted yes on ORD 3576. The Diamond Spring land had already been sold in August 2024, so the brother's partners were out of it by then ([ZZZ](EARLIER_RESEARCH_REVIEW.md)).
 - **Tucci, November 1, 2022.** The agenda had the health network contract and the Martino tax-appeal contract. Tucci had abstained on both before.
 - **Kelly, November 17 and December 31, 2025.** Both nights had items on renovating the Board's chambers. Kelly then abstained openly on that project on January 20 and February 3, 2026.
 

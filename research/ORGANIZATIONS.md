@@ -45,7 +45,7 @@ The full sequence is in `data/rescue_squad_timeline.csv`.
 - The project is Nutley Episcopal Senior Housing, which the audits call Nutley Senior Manor. In 2025 it paid $60,347.35. Without the deal its tax would have been $260,189.00.
 - The 2026 budget summary lists the deal as running from July 7, 1998 to July 7, 2039. So the dates are known even though the agreement is missing.
 - The same budget summary gives the billing as $24,573.45. The audit and the group's own tax return both show about $60,347.
-- **Who is on the group's board (2025 return).** The names match these Township roles: Salvatore Ferraro, president (Public Works Manager); Thomas Sposato (Road Supervisor); Sal Scarpelli (Library trustee and Commissioner Scarpelli's son); Carl Thunell (Electrical Inspector in 2019); Jerry DelTufo (Planning Board); Brenda Sherman (Library Board treasurer). A 2021 return lists Alan Genitempo, who was then Township Attorney.
+- **Who is on the group's board (2025 return).** The names match these Township roles: Salvatore Ferraro, president (Public Works Manager, and also school board president: see [BBBB](EARLIER_RESEARCH_REVIEW.md)); Thomas Sposato (Road Supervisor); Sal Scarpelli (Library trustee and Commissioner Scarpelli's son); Carl Thunell (Electrical Inspector in 2019); Jerry DelTufo (Planning Board); Brenda Sherman (Library Board treasurer). A 2021 return lists Alan Genitempo, who was then Township Attorney.
 - **Against.** Reduced tax deals for affordable senior housing are common and lawful. This one predates the current Board. Nothing shows that a board member affected the billing.
 
 ## 3. Tax-deal billings that don't match collections

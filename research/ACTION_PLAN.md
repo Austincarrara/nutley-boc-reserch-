@@ -1,6 +1,6 @@
 # Action plan: what to do next
 
-Written December 25, 2026. This turns the sixteen reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
+Written December 25, 2026. This turns the seventeen reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice, and nothing in these reports proves a rule was broken.
 
 ## Before December 31, 2026
 
@@ -15,7 +15,7 @@ Letter 9 asks for the same papers in writing. The answers may be perfectly good.
 ## What I recommend
 
 1. **Send Letters 1 and 9 first.** Letter 1 asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it. Letter 9 is about the December 31 deadline above.
-2. **Send Letters 2 to 5, then Letter 8, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
+2. **Send Letters 2 to 5, then Letters 8 and 10, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
 3. **Ask the State what only the State can answer** (Letters 6 and 7).
 4. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
 5. **When a reply comes, add it to this project** and update the matching report, whichever way it points.
@@ -35,8 +35,9 @@ I ranked these by three things: how solid the records are, how much public money
 | 7 | Five orders just after Storm Ida, with no public award found ([2](FINDINGS.md#2-storm-ida-work)) | Emergency notices, contracts and invoices | Valid emergency papers that weren't posted | $2,155,113 spent without the required papers |
 | 8 | $9,045,000 of leftover budget money was moved after the period State law gives ([HH](CLAIMS_VS_RECORDS.md)) | A written answer from the State | The State allows late transfers | It should have gone back to surplus |
 | 9 | A losing bidder on the Bloomfield Avenue job became the winner's subcontractor ([III](OVERLAP_MAP.md)) | Bid tables, subcontractor approvals and ownership statements | Ordinary use of a local curb specialist | The bids may not have been independent |
+| 10 | $2.5 million for 777 Bloomfield Avenue was listed before the bond ordinance took effect, and $770,000 of the price isn't on a posted bill list ([XXX, YYY](EARLIER_RESEARCH_REVIEW.md)) | The purchase agreement, payment dates and the April 15, 2025 bill list | The check went out later, and the missing list shows the $770,000 | Money moved ahead of its legal funding, or outside the public bill lists |
 
-Also worth asking about later: the data center plan's 30-year rule and whether an agreement for that site exists ([NNN](SPILL_DATA_CENTER_AND_BIDS.md)), the tree contract's "low bidder" claim ([OOO](SPILL_DATA_CENTER_AND_BIDS.md)), the rescue money spent on the Board's own chambers ([X](PURCHASING_AND_GRANTS.md)), the unsigned vote sheet for RES 349-25 ([DD](ABSENCES_AND_ABSTENTIONS.md)), and the storm reserve ([VV](TAX_DEALS_AND_RESERVES.md)). Each report ends with its own full list.
+Also worth asking about later: the data center plan's 30-year rule and whether an agreement for that site exists ([NNN](SPILL_DATA_CENTER_AND_BIDS.md)), the tree contract's "low bidder" claim ([OOO](SPILL_DATA_CENTER_AND_BIDS.md)), the rescue money spent on the Board's own chambers ([X](PURCHASING_AND_GRANTS.md)), the unsigned vote sheet for RES 349-25 ([DD](ABSENCES_AND_ABSTENTIONS.md)), and the storm reserve ([VV](TAX_DEALS_AND_RESERVES.md)). The dates Commissioner Evans joined two hospital boards ([AAAA](EARLIER_RESEARCH_REVIEW.md)) and the school board president's Township job ([BBBB](EARLIER_RESEARCH_REVIEW.md)) are questions for the State's Local Finance Board and School Ethics Commission. Each report ends with its own full list.
 
 ## Before you send a request
 
@@ -226,6 +227,32 @@ This is a question, not a records request. It goes to the office that oversees t
 > 6. Any signed redevelopment agreement for the Roche Southside Kingsland Street area.
 > 7. Proof of publication and the roll-call votes for Ordinances 3609, 3610, 3630 and 3631.
 > 8. The minutes or recordings of the November 23, December 3 and December 15, 2026 meetings, including the action taken on Ordinances 3634 and 3635 (water and sewer rates).
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+---
+
+## Letter 10: how 777 Bloomfield Avenue was paid for
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records.
+>
+> 1. The signed Installment Purchase Agreement with 777 Nutley, LLC and 413 Nutley, LLC authorized by Resolution 1-25, with all exhibits and amendments.
+> 2. For orders 25-00211 and 25-00890, every invoice, benchmark certificate and approval, and the date each payment was sent.
+> 3. The bill list for April 15, 2025.
+> 4. The account detail showing every charge to Ordinance 3574, from January 1, 2025 to today.
+> 5. The invoice and approval for order 26-04166 ($15,000.00 to 777 Nutley, LLC, December 1, 2026).
+> 6. The plans and specifications the Township gave the seller, and the contract or invoice for whoever drew them.
+> 7. The sale results for the $8,000,000 notes dated March 14, 2025 and for their 2026 renewal, including the interest rates.
+> 8. The signed lease with the Nutley Board of Education for the building.
 >
 > If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
 >

@@ -1,6 +1,6 @@
 # Nutley Board of Commissioners: new findings
 
-Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md). Family, job and business links found outside the Township record are in [CONNECTIONS.md](CONNECTIONS.md). Gift limits, emergency work and outside rulings are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md). Large donors, gift certifications and a list of emergency contracts are in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md). Rescue-plan money, large orders and staff changes are in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md). Absences and abstentions are in [ABSENCES_AND_ABSTENTIONS.md](ABSENCES_AND_ABSTENTIONS.md). Public statements tested against the records are in [CLAIMS_VS_RECORDS.md](CLAIMS_VS_RECORDS.md). A map of who appears in more than one record, and road bidding, is in [OVERLAP_MAP.md](OVERLAP_MAP.md). The fuel spill, the data center plan and three sets of bids are in [SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md). Missing notices, the new water rates and a price correction are in [NOTICES_RATES_AND_PRICES.md](NOTICES_RATES_AND_PRICES.md). **What to do next, with draft request letters, is in [ACTION_PLAN.md](ACTION_PLAN.md).**
+Researched December 24, 2026, from the database restored from `seed/`. "Not found" means not found in the posted agendas, resolutions and minutes. It doesn't show that a record doesn't exist or that a rule was broken. To rebuild the tables and recheck the quotations and most totals here, run `python3 research/build_research.py`. Nonprofits, clubs and shared board members are in [ORGANIZATIONS.md](ORGANIZATIONS.md). Family, job and business links found outside the Township record are in [CONNECTIONS.md](CONNECTIONS.md). Gift limits, emergency work and outside rulings are in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md). Large donors, gift certifications and a list of emergency contracts are in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md). Rescue-plan money, large orders and staff changes are in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md). Absences and abstentions are in [ABSENCES_AND_ABSTENTIONS.md](ABSENCES_AND_ABSTENTIONS.md). Public statements tested against the records are in [CLAIMS_VS_RECORDS.md](CLAIMS_VS_RECORDS.md). A map of who appears in more than one record, and road bidding, is in [OVERLAP_MAP.md](OVERLAP_MAP.md). The fuel spill, the data center plan and three sets of bids are in [SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md). Missing notices, the new water rates and a price correction are in [NOTICES_RATES_AND_PRICES.md](NOTICES_RATES_AND_PRICES.md). A check of the earlier research repo, and how 777 Bloomfield Avenue was paid for, are in [EARLIER_RESEARCH_REVIEW.md](EARLIER_RESEARCH_REVIEW.md). **What to do next, with draft request letters, is in [ACTION_PLAN.md](ACTION_PLAN.md).**
 
 ## Short version
 
@@ -190,6 +190,20 @@ This review matched every 2026 ordinance against its posted notices and votes, a
 | VVV | The heating contractor was paid to within $3.44 of a limit raised by exactly 20% | $143,996.56 | Weak |
 | WWW | The Roche-site lawyer's 2027 contract was on three agendas in a row | $35,000 | Weak |
 
+### Added in the seventeenth review
+
+This review checked the older `Nutley-Political-Analysis` repo against official records and followed its best leads. Details, facts against and sources are in [EARLIER_RESEARCH_REVIEW.md](EARLIER_RESEARCH_REVIEW.md).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| XXX | A $2.5 million payment to the 777 Bloomfield sellers was listed before the bond ordinance took effect, before the Township borrowed and more than ten months before the deed | $2,500,000 | Strong on dates; the agreement isn't posted |
+| YYY | The audit shows $770,000 more spent on 777 Bloomfield in 2025 than the posted bill lists do | $770,000 | Strong on the gap; the missing April 15 list may explain it |
+| ZZZ | Two of the four 777 owners also owned Diamond Spring. Tucci voted yes on that project through July 2023, then abstained in 2024 | $6,150,000 sale | Strong on ownership and votes; medium on meaning |
+| AAAA | Evans sits on two Hackensack Meridian boards, and voted on and defended its medical school's tax deal | $204,964.87 short in 2025 | Strong on the seats and votes; start dates unknown |
+| BBBB | The school board president is also a senior Public Works employee of the Township | $700,000 in one vote | On the record; a question for the State |
+| CCCC | The 777 owners' architect got a no-bid contract from Tucci's department six weeks later | $19,750.00 | Weak |
+| DDDD | A retired official cast seven Planning Board votes from a seat reserved for a serving official | 7 votes | Medium; no result would change |
+
 ## 1. Gifts during a no-bid contract
 
 - **Contract.** RES 323-23 (December 19, 2023) hired Iacullo, Martino & Reinitz for tax appeals as "a non-fair and open contract", up to $42,000, "from January 1, 2024 through December 31, 2024". It says "the contract will prohibit them from making any reportable contributions through the term of the contract" (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.9). All five members voted yes, Tucci included.
@@ -267,7 +281,7 @@ The Board defines a confirming order as "a purchase made without the issuance of
 ## 6. Abstentions that don't line up
 
 - **Inglesino, December 16, 2025.** Evans told Tucci, "You have to abstain to that" on a $65,000 change order (RES 378-25). Tucci answered, "Oh, I'm sorry. I abstain on the issue" (`2025-12-16_minutes_BOC_Minutes_-_12-16-25_61206f.pdf` pp.32–33). That night Tucci voted yes on two other Inglesino items: $125,476.95 (RES 377-25) and $95,000 (RES 361-25). Tucci had also voted for the original contract and its first increase. No reason was given.
-- **Diamond Spring.** Tucci abstained on the tax agreement (ORD 3562, September 2024) but voted yes on assigning it to a new owner (ORD 3576, January 2025).
+- **Diamond Spring.** Tucci abstained on the tax agreement (ORD 3562, September 2024) but voted yes on assigning it to a new owner (ORD 3576, January 2025). The land had been sold on August 22, 2024, which may explain the change ([ZZZ](EARLIER_RESEARCH_REVIEW.md)).
 - **Foley equipment.** Kelly abstained on one purchase (RES 172-24) and voted yes on the next (RES 94-25).
 - **Against.** An abstention with no reason doesn't prove a conflict.
 
@@ -312,7 +326,7 @@ These are covered elsewhere, so I didn't repeat them: 777 Bloomfield Avenue (`re
 
 ## Records to request
 
-Nine letters covering the strongest findings are drafted in [ACTION_PLAN.md](ACTION_PLAN.md). Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), six in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md#records-to-request), six in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md#records-to-request), and nine in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md#records-to-request).
+Ten letters covering the strongest findings are drafted in [ACTION_PLAN.md](ACTION_PLAN.md). Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), six in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md#records-to-request), six in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md#records-to-request), and nine in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md#records-to-request).
 
 1. Iacullo, Martino & Reinitz: the certification for RES 323-23, the signed contract and the ownership disclosure.
 2. Storm Ida: written emergency notices, contracts, quotes and vouchers for the ten orders in `data/storm_ida_orders.csv`.

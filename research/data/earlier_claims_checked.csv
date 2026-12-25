@@ -1,0 +1,31 @@
+claim,what_the_older_repo_listed,result,what_our_records_show,source
+C01,Thomas Tucci Jr. is the commissioner's son,Wrong,"Brother, not son",research/CONNECTIONS.md section 1
+C02,Mayor Kelly has a sewer commission salary,No support found,No John Kelly is listed at the commission in the State file,"State pension member file, September 2026"
+C03,Mayor Kelly works for the insurance broker Alamo and abstains on its contract,No support found,"No Township vote, payment or page on file names Alamo Insurance",Database search
+C04,"Commissioner Tucci draws a $97,355 sewer commission pension",Wrong figure,"The State file shows $4,256.19 a month for a 2006 retirement",State pension payment file
+C05,A third Tucci brother is Zoning Board vice chair,Wrong,No Tucci is on the posted Zoning Board roster,undated_township_page_zoning-board-of-adjustment.html p.1
+C06,"The 777 Bloomfield sellers were ""777 Partners LLC""",Wrong,"777 Nutley, LLC and 413 Nutley, LLC",2025-01-07_ordinance_BOC_Ord_3575_-_Adopt_e93cb1.pdf p.1
+C07,RES 52-26 gave Gerard Tucci a contract,Wrong,It is a change order for Inglesino Taylor,"March 3, 2026 agenda"
+C08,Commissioner Scarpelli employs a named son in Public Works,Left out,The older repo's own check contradicts it,Not used
+C09,"Commissioner Scarpelli has a $75,551 Essex County Public Works job",Partly right,"The State file shows an Essex County job at $63,044. It does not give the department","State pension member file, September 2026"
+C10,Commissioner Evans is business administrator of the Belleville schools,No support found,No matching entry in the State file,"State pension member file, September 2026"
+C11,The Roche-site tax deals bring in $14.81 million a year,Wrong,About $2.9 million was billed for 2025,research/data/roche_tax_deals.csv; research/CLAIMS_VS_RECORDS.md
+C12,"Nutley pays the sewer commission $2,681,500 a year",Wrong,"$5,064,992.90 in the 2026 budget",undated_financial_2026_Introduced_Municipal_Budget_12a277.pdf p.80
+C13,Two Planning Board members voted yes on 777 Bloomfield,Wrong,Both were excused,2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf p.1
+C14,A Township purchasing agent holds a citizen Planning Board seat unlawfully,"Wrong, but led to a finding","Retired by September 2025, so the 2026 citizen seat is allowed. The 2025 official's seat is the real question","EARLIER_RESEARCH_REVIEW.md, DDDD"
+C15,Commissioner Tucci abstained on the $9.8 million purchase,Right,Abstained on ORD 3575 and RES 1-25,"2025-01-07_minutes_BOC_Meeting_Minutes_-_1-7-25_414b6d.pdf pp.24, 36"
+C16,The Township used bonds to avoid a referendum on the purchase,Misread,The release is about a $70 to $80 million school referendum,2026-09-28_news_23287.html p.1
+C17,777 Bloomfield is in Block 3100,Wrong,"Block 2304, Lots 17 and 18",2025-01-07_ordinance_BOC_Ord_3575_-_Adopt_e93cb1.pdf p.1
+C18,"Diamond Spring is Block 7100, Lot 1",Wrong,"Block 7400, Lots 1 and 13",2023-07-06_resolution_BOC_Resolutions_-_7-6-23_435701.pdf p.6
+C19,The Town Hall chambers contract was no-bid,Wrong,Awarded through a fair and open process (RES 389-25),"December 31, 2025 agenda"
+C20,The older repo's named tax assessor is current,Out of date,The older repo's own check found a different assessor on the Township site,Not rechecked
+C21,Thomas Tucci Jr. manages Cedar Grove in 2026,Out of date,Retired from Cedar Grove in January 2023,State pension payment file
+C22,"The Roche settlement is a fixed package of a data center, a hotel and 1,074 apartments",No support found,"The Township says the settlement ""contemplates"" a data center or other uses",2026-09-25_news_23273.html p.1
+C23,Two department heads supervise their sons,Partly supported,A resident raised one case at a 2017 meeting. No record shows who hired or supervises. The other has no support,"June 20, 2017 minutes"
+C24,Family networks based on shared surnames,Left out,A shared surname proves nothing,Not used
+C25,A board member is married to a board attorney,Left out,No record states it,Not used
+C26,"The Township Attorney's own firm got the $15,000 litigation contract",Right,"Tucci described the attorney's ""private law office"", and the contracts went to Bruno and Ferraro. The name match rests on the firm's own website","research/ORGANIZATIONS.md; RES 300-24, 283-25, 285-26"
+C27,A building inspector is related to a Township roofer,Left out,Shared surname only,Not used
+C28,ORD 3566 is the $9.8 million bond ordinance,Wrong number,ORD 3574 is. ORD 3566 is about parking meters,2025-01-07_ordinance_BOC_Ord_3574_-_Adopt_9a7f17.pdf p.1
+C29,Commissioner Scarpelli registered a grant firm as a lobbyist,Not checked,The election commission's site does not allow automated reading,Look up by hand
+C30,"The 777 Bloomfield approval was August 20, 2025",Wrong date,"August 27, 2025",2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf p.1

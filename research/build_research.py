@@ -7,10 +7,10 @@ Opens the database read-only. The main quotations, votes and totals used in FIND
 ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTIFICATIONS.md,
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
 PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md,
-PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md and NOTICES_RATES_AND_PRICES.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild eleven hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
+PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md, NOTICES_RATES_AND_PRICES.md and EARLIER_RESEARCH_REVIEW.md are listed below; the script exits with status 1 if any of them no longer matches. It does not rebuild twelve hand-made tables: organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
-IRS filings), rescue_plan_projects.csv (from Treasury), state_contaminated_sites.csv (from the State's map layer) and rescue_plan_reclassified.csv (checked below). It does recheck the Township
+IRS filings), rescue_plan_projects.csv (from Treasury), state_contaminated_sites.csv (from the State's map layer), rescue_plan_reclassified.csv (checked below) and earlier_claims_checked.csv. It does recheck the Township
 page and words given in the second and third. It cannot recheck outside websites.
 """
 import csv, datetime as dt, os, random, re, sqlite3, sys
@@ -1653,6 +1653,115 @@ check('2027 counsel on three agendas', sorted({(d, m) for d, m in q("select meet
 # Windsor Place
 quote('2025-07-15_ordinance_BOC_Ord_3591_-_Adopt_c71e34.pdf', 1, 'following the execution of a settlement agreement between PB and the Township')
 quote('2025-07-15_ordinance_BOC_Ord_3591_-_Adopt_c71e34.pdf', 1, 'those rights or privileges are expressly reserved from vacation')
+
+# ---------- seventeenth review: EARLIER_RESEARCH_REVIEW.md ----------
+_J = '2025-01-07_minutes_BOC_Meeting_Minutes_-_1-7-25_414b6d.pdf'
+_B = '2025-01-07_ordinance_BOC_Ord_3574_-_Adopt_9a7f17.pdf'
+_A = 'undated_financial_2025_Audit_14b4b2.pdf'
+S7 = "replace(upper(vendor),' ','') like '%777NUTLEY%'"
+SAID = {'2025-01-21': ('Aye, no exception', 6), '2025-04-01': ('Aye, no exception', 6), '2025-05-06': ('Abstained on this order', 6), '2025-05-20': ('Absent', 12),
+        '2025-06-03': ('Abstained on this order', 10), '2025-06-17': ('Abstained on this order', 14), '2025-07-01': ('Aye, no exception', 6),
+        '2025-07-15': ('Abstained on this order', 9), '2025-08-05': ('Absent', 6), '2026-02-03': ('Aye, no exception', 7)}
+_r, _run = [], 0
+for d, po, amt, src, pg in q(f'select meeting_date, po_number, amount, source_file, page_number from payments where {S7} order by meeting_date'):
+    _run += amt; said, mp = SAID.get(d, ('No minutes on file', ''))
+    _r.append((d, po, f'{amt:.2f}', f'{_run:.2f}', said, mp, src, pg))
+    if said.startswith('Abstained'):
+        t = flat(_one("select text from pages where source_file like ? and page_number=?", d + '_minutes%', mp))
+        check('tucci excluded the order ' + d, bool(re.search(r'exception of Item Number 25-?00890', t)), True)
+    elif said.startswith('Aye'):
+        t = flat(_one("select text from pages where source_file like ? and page_number=?", d + '_minutes%', mp))
+        check('tucci plain aye ' + d, 'COMMISSIONER TUCCI: Aye.' in t and 'exception of Item' not in t, True)
+    elif said == 'Absent':
+        check('tucci absent ' + d, q("select vote from votes where meeting_date=? and measure_id='BILLS' and commissioner='TUCCI'", d), [('ABSENT',)])
+save('purchase_777_timeline.csv', ['bill_list_date', 'order', 'amount', 'running_total', 'tucci_on_the_bill_list', 'minutes_page', 'source', 'page'], _r)
+check('777 paid in 2025', paid(S7 + " and meeting_date<'2026'"), 9030000.0)
+check('777 bill lists in 2025', len([x for x in _r if x[0] < '2026']), 11)
+check('777 first payment', _r[0][:3], ('2025-01-21', '25-00211', '2500000.00'))
+check('777 last payment', _r[-1][:3], ('2026-12-01', '26-04166', '15000.00'))
+check('bills Jan 21 all aye', sorted(x[0] for x in q("select vote from votes where meeting_date='2025-01-21' and measure_id='BILLS'")), ['AYE'] * 5)
+check('no April 15 bill list', q("select count(*) from pages where source_file like '2025-04-15_bill_list%'"), [(0,)])
+check('title company bill', q("select po_number, amount from payments where upper(vendor) like 'GUARDIAN TITLE%'"), [('25-04024', 24442.0)])
+quote('2025-12-02_minutes_BOC_Minutes_-_12-2-25_4d9c5b.pdf', 5, 'with the exception of Item Number 25-04024')
+quote(_B, 4, 'shall take effect twenty (20) days after the first publication thereof after final adoption')
+quote(_B, 1, 'PUBLISHED: JANUARY 16, 2025')
+quote(_B, 1, 'including the sum of $1,800,000 as the down payment')
+quote(_B, 1, 'the reimbursement of expenditures heretofore or hereafter made')
+quote(_B, 2, 'Lot 2304 in Block 18 and Lot 2304 in Block 17')
+check('bond ordinance start', (dt.date(2025, 1, 16) + dt.timedelta(20)).isoformat(), '2025-02-05')
+quote(_J, 19, "we're not going to buy the")
+quote(_J, 20, "building tomorrow, we will buy the building once it's fully renovated; however, we're advancing the costs to do the renovations")
+quote(_J, 20, "the initial asset -- for about $2.8 million")
+quote(_J, 21, "We're not actually financing the renovation. It will be work that's completed and then payments that are made")
+quote(_A, 55, 'General Improvements 03/14/25 03/14/26 4.25% $8,000,000')
+quote(_A, 110, 'Improvement Authorization Expenditures 14,730,776.85')
+check('audit: 3574 fully spent', '3574 Acquisition of Lands and the Buildings and Structures Thereon 01/07/25 9,800,000.00 $ 8,000,000.00 $ 1,800,000.00 9,800,000.00' in page(_A, 116)[::-1], True)
+check('audit: column total is the cash paid', '14,730,776.85' in page(_A, 116)[::-1], True)
+quote('2025-04-15_minutes_BOC_Minutes_-_4-15-25_0f0fae.pdf', 5, 'Revenue and Finance, $4,404,195.99')
+quote('2025-04-15_minutes_BOC_Minutes_-_4-15-25_0f0fae.pdf', 6, 'COMMISSIONER TUCCI: Aye.')
+quote('2025-01-21_minutes_BOC_Meeting_Minutes_-_1-21-25_9219d1.pdf', 11, "would be covered by the lease agreement with 777, so it won't affect the municipal budget")
+_M = 'undated_financial_2026_Adopted_Municipal_Budget_7efcce.pdf'
+quote(_M, 27, 'BOE Lease Payment - 777 Building 08-250 220,000.00')
+quote(_M, 27, 'Reserve Payment of Debt Service 08-227 98,752.00')
+quote(_M, 66, 'Interest on Notes 45-935 340,104.37')
+quote('undated_financial_2026_Adopted_Municipal_Budget_Presentation_with_Certified_Tax_Rate_b0b9f4.pdf', 14, '$340,104 ~2.5%')
+check('interest left', round(340104.37 - 98752 - 220000, 2), 21352.37)
+check('note repaid at 4.25%', (q("select amount from payments where po_number='26-00662' and amount>8000000"), round(8e6 + 8e6 * .0425 * 359 / 360, 1)), ([(8339055.55,)], 8339055.6))
+t = law('N.J.S.A. 40A:12-5')
+check('law: repairs as a condition', 'may require the construction or repair of any capital improvement as a condition of acquisition' in t, True)
+check('law: installment authorization', 'shall not be subject to any of the provisions of the "Local Bond Law,"' in t, True)
+# Diamond Spring
+quote('2025-08-27_planning_board_Planning_Board_attachment_777-789_Bloomfield_Avenue_5ad221.pdf', 2, 'Gerard Tucci')
+quote('2025-08-27_planning_board_Planning_Board_attachment_777-789_Bloomfield_Avenue_5ad221.pdf', 2, 'Robert Grogan')
+quote('2023-12-06_planning_board_Planning_Board_attachment_Diamond_Springs_-_Application_2a80aa.pdf', 2, 'Robert Grogan')
+quote('2023-12-06_planning_board_Planning_Board_attachment_Diamond_Springs_-_Application_2a80aa.pdf', 2, 'John Canolla')
+DS = [('2020-08-18', 'RES 184-20'), ('2020-10-06', 'RES 221-20'), ('2021-01-05', 'RES 6-21'), ('2021-07-20', 'RES 171-21'), ('2021-09-21', 'RES 250-21'),
+      ('2021-11-04', 'RES 290-21'), ('2022-02-01', 'RES 50-22'), ('2022-05-03', 'RES 137-22'), ('2022-06-21', 'ORD 3495'), ('2022-08-16', 'ORD 3497'),
+      ('2022-12-20', 'RES 371-22'), ('2023-07-06', 'RES 154-23'), ('2023-10-03', 'RES 228-23'), ('2024-03-19', 'RES 66-24'), ('2024-06-06', 'RES 144-24'),
+      ('2024-09-03', 'ORD 3562'), ('2024-12-17', 'RES 383-24'), ('2025-01-07', 'ORD 3576'), ('2025-04-01', 'RES 93-25')]
+_d = []
+for d, m in DS:
+    v, src, pg = q("select vote, source_file, page_number from votes where meeting_date=? and measure_id=? and commissioner='TUCCI' order by source_file limit 1", d, m)[0]
+    _d.append((d, m, flat(_one('select description from agenda_items where meeting_date=? and measure_id=? limit 1', d, m))[:180], v, src, pg))
+save('diamond_spring_votes.csv', ['date', 'measure', 'what', 'tucci', 'source', 'page'], _d)
+check('Diamond Spring votes', [x[3] for x in _d], ['AYE'] * 12 + ['ABSENT', 'AYE', 'ABSTAIN', 'ABSTAIN', 'ABSENT', 'AYE', 'AYE'])
+check('Diamond Spring sale', q("select event_date, price from property_deals where deal like '116 Harrison%' order by event_date limit 1"), [('2024-08-22', 6150000.0)])
+check('777 bought', q("select event_date, price from property_deals where buyer='777 Nutley, LLC'"), [('2023-12-18', 1700000.0)])
+quote(_J, 33, 'The Diamond Springs property was sold to a new owner')
+check('Tucci seconds 154-23 and 3576', ('SIONER TUCCI: Second.' in page('2023-07-06_minutes_BOC_Minutes_-_7-6-23_81eb37.pdf', 33), 'COMMISSIONER TUCCI: Second.' in page(_J, 34)), (True, True))
+# Evans and Hackensack Meridian
+quote('undated_township_page_commissioner-thomas-j-evans.html', 1, 'a current member of the Hackensack University Medical Center Foundation Board and the Advisory Board for the Hackensack Meridian Health - John Theurer Cancer Center')
+quote('2024-03-05_minutes_BOC_Minutes_-_3-5-24_7983f4.pdf', 33, "I'm a member of the advisory board")
+for d, m in (('2016-08-16', 'ORD 3346'), ('2018-05-15', 'RES 132-18')):
+    check('Evans ' + m, q("select distinct vote from votes where commissioner='EVANS' and measure_id=? and meeting_date=?", m, d), [('AYE',)])
+_t = [r for r in csv.DictReader(open(os.path.join(HERE, 'data', 'roche_tax_deals.csv'))) if r['year'] == '2025' and r['property'] == 'medical school'][0]
+check('medical school 2025', (_t['collected'], _t['municipal_and_school_part_of_full_tax'], _t['collected_minus_that_part'], _t['collected_as_share']), ('382454.88', '587419.75', '-204964.87', '65%'))
+check('Hackensack Meridian Works', paid("upper(vendor) like '%HACKENSACK MERIDIAN WORKS%'"), 32932.0)
+# Ferraro
+quote('2026-07-07_resolution_BOC_Resolutions_-_7-7-26_c38cec.pdf', 29, 'Salvatore Ferraro is hereby named the Public Works Manager')
+quote('2026-02-18_minutes_PB_Minutes_-_2-18-26_b988d7.pdf', 3, 'Commissioner Scarpelli asked Sal Ferraro to talk about the coalition')
+quote('2023-11-09_resolution_BOC_Resolutions_-_11-9-23_29358f.pdf', 19, 'Salvatore Ferraro is a full-time employee of the Township of Belleville')
+quote('2026-08-18_ordinance_BOC_Ord_3620_-_Adopt_5697ec.pdf', 4, 'Assistant Director of Public Works $100,000.00 $180,000.00')
+check('new pay line', q("select min(source_file) from pages where text like '%Assistant Director of Public Works $%' and source_file like '%ordinance%'")[0][0][:10], '2026-08-04')
+check('law: school officials', 'direct or indirect financial involvement that might reasonably be expected to impair his objectivity' in law('N.J.S.A. 18A:12-24'), True)
+check('law: who cannot serve', 'shall he hold office as mayor or as a member of the governing body of a municipality' in law('N.J.S.A. 18A:12-2'), True)
+# architect
+quote('2025-08-27_planning_board_Planning_Board_attachment_777-789_Bloomfield_Avenue_5ad221.pdf', 4, "Joseph Haines, AIA, PP, Dassa Haines Architectural Group")
+quote('2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf', 2, 'Mr. Haines was called up')
+quote('2025-10-07_resolution_BOC_Resolutions_-_10-7-25_93619a.pdf', 13, 'for the sum not to exceed $19,750.00')
+check('Tucci on RES 265-25', q("select distinct vote from votes where commissioner='TUCCI' and measure_id='RES 265-25'"), [('AYE',)])
+# the official seat
+quote(_one("select source_file from pages where source_file like '2025-08-19_resolution%' limit 1"), 12, 'due to the retirement of Kathy Rempusheski')
+check('law: Class II term', 'The terms of the members composing Class II and Class III shall be for one year or terminate at the completion of their respective terms of office, whichever occurs first' in law('N.J.S.A. 40:55D-23'), True)
+_k = {}
+for d in ('2025-10-29', '2025-11-06', '2025-11-12', '2025-12-03'):
+    t = ' '.join(flat(x) for x, in q("select text from pages where source_file like ? and source_file like '%Planning_Board_minutes%' order by page_number", d + '%'))
+    _k[d] = len(re.findall(r'Rempusheski\s*[-–—]+\s*Yes', t))
+check('votes after retiring', _k, {'2025-10-29': 1, '2025-11-06': 3, '2025-11-12': 1, '2025-12-03': 2})
+# older claims settled
+for p in (24, 36):
+    check(f'Tucci abstains p.{p}', bool(re.search(r'TUCCI: Abstain', page(_J, p))), True)
+check('ORD 3566 is parking meters', bool(q("select 1 from agenda_items where measure_id='ORD 3566' and lower(description) like '%parking%' limit 1")), True)
 
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))
