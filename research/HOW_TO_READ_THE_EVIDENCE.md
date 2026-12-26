@@ -7,7 +7,7 @@ What we have collected, eleven ways to read it, and how to test a suspicion your
 | Records | How many | Good for | Can't show |
 |---|---:|---|---|
 | Agendas | 503 | What was up for a vote, and who brought it | What was said |
-| Minutes | 457 | What was said, and by whom | Closed sessions. Only 9 of 24 meetings are on file in 2024, and 9 of 24 in 2026 |
+| Minutes | 457 | What was said, and by whom | Closed sessions. Only 8 of 25 nights are online for 2024, and 9 of 28 for 2026. The Board approved many of the rest without posting them, and some have audio ([list](MEETINGS_WITHOUT_MINUTES.md)) |
 | Signed resolutions | 289 files | The exact terms and the vote sheet | The agreement behind them |
 | Ordinances | 570 | Money voted, borrowing, zoning, tax deals | Whether the plan was followed |
 | Bill lists | 254 | Who was paid, how much and when | What was bought |

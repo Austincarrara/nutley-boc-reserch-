@@ -138,11 +138,16 @@ On April 7, 2026 the Township paid the police and fire pension system $721,172.3
 | October 2, 2018 and April 21, 2020 | $21,525,000, then $28 million, of State aid received (Evans) | **Held up** | The State's page agrees |
 | November 4 and 30, 2021 | Insurance and FEMA money "will reduce the amount of ultimate bonding" for Storm Ida (Evans) | **Partly held up** | Bonds were $1,294,881, not the $6,412,500 allowed. But by the end of 2023 the work was covered without them ([GGGGG](STORM_MONEY_AND_OLD_PROJECTS.md)) |
 | December 2, 2024 | The new garbage system "only brings a 32-percent increase" (Kelly) | **Not quite** | The garbage price rose 41%, before $269,892 a year for carts ([IIIIII](NEWS_AND_BUSINESS_STATEMENTS.md)) |
-| June 11, 2026 | "The town saved over $250,000 in fees at the dump" (Mayor's address) | **Not supported** | At most $159,346.42 by the posted bills |
+| June 11, 2026 | "The town saved over $250,000 in fees at the dump" (Mayor's address) | **Not supported** | About $75,000 to $90,000 in 2025, by the exact tons on the county's bills ([IIIIII](NEWS_AND_BUSINESS_STATEMENTS.md)) |
+| November 21, 2024 | Sealed carts "will result in a 20 reduction in our tipping fees" (Kelly, on a recording) | **About half came true** | Tons fell 8.9% to 10.6% |
+| May 2, 2023 | The ordinance raising the spending limit is "a paper entry that we do every year in the event that we face extraordinary cost increases" (Evans, at the public hearing) | **Contradicted by the budget** | The budget introduced four weeks earlier used all of that extra room, plus $1,029,096.71 saved from 2021. The adopted one used $181,721.24 of it ([OOOOOO](HOUSING_SEWER_AND_TRUST_FUNDS.md#oooooo-the-sewer-move-and-the-public-vote-it-avoided)) |
+| June 2024 onward | The new sewer bill is about fairness and use (Scarpelli, Evans, budget slides) | **Left something out** | On June 26, 2024 Evans told the Board the budget couldn't be adopted without moving sewer costs out of it (recording, OOOOOO) |
+| July 2, 2024 | "This is a capital bonding ordinance that we do every year" (Evans, on ORD 3554, on a recording) | **Contradicted by the agenda** | $2,593,645.68 of the $2,602,479.68 was federal rescue money, not bonds ([WWWWWW](MEETINGS_WITHOUT_MINUTES.md)) |
+| June 18, 2024 | "back to 1977, there has not been an overexpenditure of a budget and there's not been an operating deficit of a budget" (the Township's auditor, on a recording) | **Nothing against it** | I found neither in the ten audits I have, 2016 to 2025 |
 | Six times since January 2025 | Buying 777 spared residents a school referendum of $70 to $80 million | **Can't be checked** | The 2023 project list covered seven schools and printed no price ([LLLLLL](NEWS_AND_BUSINESS_STATEMENTS.md)) |
 | January 3, 2025 | Claims the Township "turned down a data center" are "simply untrue" (Kelly) | **Can't tell** | Six months later the Board approved a plan that allows one there |
 
-More statements by officials and companies, 21 in all, are checked in [NEWS_AND_BUSINESS_STATEMENTS.md](NEWS_AND_BUSINESS_STATEMENTS.md).
+More statements by officials and companies, 22 in all, are checked in [NEWS_AND_BUSINESS_STATEMENTS.md](NEWS_AND_BUSINESS_STATEMENTS.md).
 
 The housing, water and budget-slide rows were added in the twelfth review. Details are in [HOUSING_SEWER_AND_TRUST_FUNDS.md](HOUSING_SEWER_AND_TRUST_FUNDS.md). The ORD 3535 row was added in the thirteenth. Details are in [PARK_LAND_AND_EARLY_AWARDS.md](PARK_LAND_AND_EARLY_AWARDS.md). The seven rows from August 7, 2018 to October 20, 2026 were added in the fifteenth. Details are in [SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md). The four rows before the last two were added in the eighteenth. Details are in [DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md). The last two were added in the nineteenth. Details are in [WATER_AND_BUILDING_PERMITS.md](WATER_AND_BUILDING_PERMITS.md).
 
@@ -162,7 +167,7 @@ Two more claims checked out: the Township did receive $4,500,000 for the Ciccoli
 ## Limits
 
 - I chose statements that could be tested. They are not a random sample of what officials say, and most are Evans's because Evans handles finance.
-- Transcripts can mishear words or name the wrong speaker.
+- Transcripts can mishear words or name the wrong speaker. The three rows quoted from recordings are my own computer's transcripts, checked twice. See [MEETINGS_WITHOUT_MINUTES.md](MEETINGS_WITHOUT_MINUTES.md).
 - The reading of the transfer law is mine, from its text. A lawyer or the State may read it differently.
 - The local-tax test splits each full tax bill by that year's audited tax rates. The county share is an estimate.
 - The April 2026 amount is garbled in the text scan. I read it from the page image.

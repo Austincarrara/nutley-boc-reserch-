@@ -42,7 +42,7 @@ Tucci introduced all four resolutions and voted yes on each. All members present
 - The awards were advertised, and the State's own law exempts "fair and open" awards. Only the local ordinance was stricter.
 - The Township Attorney had told the Board something that points the other way (finding L).
 - The $40,000 came from the joint insurance fund, not the Township budget.
-- The agency has held this work since at least 2010, long before these gifts.
+- The agency has held this work since at least 2010, long before these gifts. Older bill lists show it was paid $10,000 a year from January 2011.
 
 **How this was tested.** I compared the names and employers on all 109 gifts ($64,025) in the period with agenda items and payments. This is the only case I found with gifts over $300 followed by a covered award within a year. A partner or spouse with a different name could be missed, and one $2,000 entry for Evans names the donor only as "VARIOUS" (ELEC row 194).
 

@@ -10,9 +10,10 @@ Researched December 25, 2026. This is the twelfth review, after [FINDINGS.md](FI
 | AAA | Sewer costs came off the property tax bill, but the municipal levy still rose. Levy plus sewer charges are up 19.5% in two years | $8,209,976.85 more in 2025 than in 2023 | On the record, and Evans said taxes didn't fall |
 | BBB | Rates proposed in December 2026 raise the smallest users' bills the most | about $108 a year, or 51% on the minimum charges | Strong; reported tabled on December 15, and due back on December 31 |
 | CCC | A one-time payment for 777 Bloomfield Avenue raised the 2025 tax limit by $1.86 million, though most of it came from savings | $1,862,161 | Weak to medium; State guidance seems to allow it |
+| OOOOOO | Evans said on tape that the 2024 budget couldn't pass without moving sewer costs off the tax bill, or it would go to a public vote. Residents were told the move was about fairness. That budget met the State's spending limit by $764.02, using more saved room than the posted sheets show | $2,859,674 moved; at least $961,381.83 of room unexplained | Strong on the words and the printed figures. The State may hold different ones |
 | DDD | The police forfeiture fund grew fivefold in four years, with no public discussion found | $191,427.03 to $991,817.90 | Solid; the money looks accounted for |
 
-ZZ is the one to look at first.
+ZZ and OOOOOO are the ones to look at first. OOOOOO was added in the thirtieth review, December 26, 2026.
 
 ## ZZ. The affordable housing fund
 
@@ -45,7 +46,7 @@ ZZ is the one to look at first.
 **Promises that haven't shown up as spending.**
 - **Home repairs.** On June 16, 2020 Evans said the money would "help qualifying households do certain qualifying repairs", with ordinances "very, very shortly" (p.42). I found no such ordinance, program or application.
 - **Rooming house.** On March 16, 2021 the Board approved $65,000 for repairs, once deed restrictions were recorded (RES 64-21). The $0.00 line means it hadn't been paid by the end of 2025.
-- **310 Kingsland Street.** RES 98-24, dated April 16, 2024, commits up to $500,000 to a 65-apartment affordable project. Its vote box is blank and no minutes of that night are on file. The money also hadn't been paid by the end of 2025. Housing projects often take years to finance, so that isn't unusual by itself. Added in the twenty-second review: the project isn't on any posted State list of competitive tax credit applicants from 2024 to 2026 ([YYYY](STATE_CHECKLIST_LEAD_AND_HOUSING.md)).
+- **310 Kingsland Street.** RES 98-24, dated April 16, 2024, commits up to $500,000 to a 65-apartment affordable project. Its vote box is blank, but the Township's recording has all five members voting yes. The money also hadn't been paid by the end of 2025. Housing projects often take years to finance, so that isn't unusual by itself. Added in the twenty-second review: the project isn't on any posted State list of competitive tax credit applicants from 2024 to 2026 ([YYYY](STATE_CHECKLIST_LEAD_AND_HOUSING.md)).
 
 **The four-year clock.** State rules say housing fees must be spent or committed within four years, or the unspent part goes to the State (N.J.A.C. 5:99-5.5). By my count:
 
@@ -57,6 +58,8 @@ ZZ is the one to look at first.
 | Older than four years, with no commitment I found | **$283,137.62** |
 
 The State must give notice and time to respond before taking money. I found no sign it has.
+
+**The Board knew about both problems.** This is from the Township's recording of April 16, 2024, which I transcribed. Kelly said of the fund, "It's a use them or lose them kind of thing". Evans said some of the money is for home repairs, "something that we have to do", under a program "which we have yet to deal with". That was almost four years after "very, very shortly". On losing the money, Evans said "historically, if you don't use the funds, you can lose them", but that the State had "not acted on" that.
 
 **Facts against.**
 - The $250,000 may be due later, may have been changed by the court, or may sit in an account I can't see. The posted records don't say.
@@ -75,11 +78,11 @@ Until 2024 the property tax paid for sewers. The Board then set up a sewer utili
 | Municipal tax levy | $42,043,801.46 | $42,828,417.20 | $43,876,408.12 | $47,024,396.68 |
 | New sewer charges collected | none | $1,745,072.51 in rents | $6,377,370.19 | not yet reported |
 
-- The Township's slides say $5,057,810 of cost came out of the tax budget: $2,673,760 in 2024 and $2,384,050 in 2025.
+- The Township's slides show $5,243,724 of cost came out of the tax budget: $2,859,674 in 2024 and $2,384,050 in 2025. *Corrected December 26, 2026: I had left out $185,914 of pay moved in 2024 (2024 slides, p.4).*
 - The levy rose $1,832,606.66 over the same two years. It rose another $3,147,988.56, or 7.2%, in 2026.
 - Together, the 2025 levy and sewer charges were **$50,253,778.31**. That is $8,209,976.85, or 19.5%, above the 2023 levy, which had included sewers.
 
-**In fairness.** Evans didn't hide this. On September 16, 2025 Evans said "the taxes did not go down", because other costs rose by more than the amount removed (p.50). Without the move, taxes would have risen more. State law required the Township to lower its tax limit for the move, and it did. Sewer charges are also paid by some properties that pay no property tax.
+**In fairness.** Evans didn't hide this. On September 16, 2025 Evans said "the taxes did not go down", because other costs rose by more than the amount removed (p.50). Without the move, taxes would have risen more. On June 26, 2024 Evans told the Board, "we didn't reduce the budget by $2.8 million. We transferred $2.8 million to another vehicle" (my transcription of the Township's recording). State law required the Township to lower its tax limit for the move, and it did. Sewer charges are also paid by some properties that pay no property tax. The move had a second purpose: see [OOOOOO](#oooooo-the-sewer-move-and-the-public-vote-it-avoided).
 
 **A claim that doesn't fit.** The 2026 budget slides say the utility "has zero impact on your tax levy". They also say $500,000 of water and sewer use by municipal and school buildings was "absorbed" without raising taxpayers' costs (p.16). Page 9 of the same slides lists that $500,000 among the reasons the budget went up.
 
@@ -117,6 +120,56 @@ State law caps how fast the levy can grow, but lets a town add increases in buil
 **Facts against.** A 2008 State guide says increases in this fund are left out of the limit, and doesn't say the money must come from taxes. The auditor told the Board on May 6, 2025 that "every year, you've been in compliance" (p.59). This is a question for the State, not a finding of error.
 
 **The record of unused room looks wrong.** A town can save unused levy room for three years. The 2024 budget says it used $1,718,050 of that room. The 2025 and 2026 budgets list some of the same room as still available. I found no year when this changed a tax bill.
+
+## OOOOOO. The sewer move and the public vote it avoided
+
+State law limits a town's budget in two ways: how fast the tax levy can grow, and how fast yearly spending can grow. The spending limit is 3.5% at most, and only if the Board passes an ordinance. Room a town doesn't use can be saved for two years. A budget past either limit has to be cut, or put to the voters (N.J.S.A. 40A:4-45.3a and 45.46).
+
+### What the Board heard, and what residents heard
+
+| When | Where | Words |
+|---|---|---|
+| March 23, 2022 | Budget workshop. Recording only; no minutes posted | Evans, on a draft over the limit: "we would have to do a referendum to allow the increase to go forward". On the next year: "we're at the limits of what statute allows us to do". Later a commissioner suggests "maybe a sewer utility, which will be a little bit more equitable towards our residents" |
+| May 2, 2023 | Public hearing on the ordinance that raises the limit | Evans: "It's a paper entry that we do every year in the event that we face extraordinary cost increases" (minutes p.12). The budget introduced four weeks earlier already used all of that extra room, plus $1,029,096.71 saved from 2021 |
+| December 19, 2023 and January 16, 2024 | Public meetings | The sewer utility is introduced and adopted. The minutes show no reason and no one speaking |
+| June 18, 2024 | Public hearing on sewer rates. Recording only | The new rates "make it more equitable as a consumption of what you use". A combined utility is "the preferred way to handle it" |
+| June 26, 2024 | Budget adoption, 9:35 on a Wednesday morning. Recording only | Evans: "we moved $2.8 million out of this budget … If we did not do that, we would not be able to adopt this budget … that would cause us to go out to the public question this year" |
+| Since then | A news post, budget slides and several later meetings | Fairness, and billing by use. None I found mentions the limit |
+
+So the plan to spread sewer costs by use was real, and it was talked about two years earlier. But by Evans's account the Board also needed the cost out of the tax budget, or it would have had to cut deeper or ask voters. I found that said once, at a meeting with no residents in the room and no minutes posted.
+
+The recordings are the Township's own. The transcription is mine, checked with a second, stronger pass.
+
+### The budget passed by $764.02, and the saved room doesn't add up
+
+- Spending under the limit grew **8.03%** in 2024. It grew 2.59% in 2022 and 4.36% in 2023.
+- To fit, the budget used $1,989,470.51 of saved room: $1,535,872.27 from 2022 and $453,598.24 from 2023 (2024 budget p.23).
+- The Township's own sheets for those years show less left over: $756,211.68 in 2022 and $271,877.00 in 2023.
+- That leaves **at least $961,381.83** I can't account for. Without it, the budget was $960,617.81 over the limit.
+- In March 2022 Evans had told the Board, "We will not create a bank for 22." That budget was trimmed before adoption, so some room did appear.
+
+I rebuilt the sum for each year from the printed budgets. It matches what the Township later printed for 2018 (within $700), 2019, 2020 and 2025 (to the cent or nearly). It fails only for 2022 and 2023, the two years used in 2024.
+
+**A likely cause, not confirmed.** In November 2021 the Board cancelled a $750,000 storm emergency so it "will not be funded in the 2022 Budget" (RES 336-21). Leave that $750,000 in the 2022 starting figure and the answer comes within $5 of the amount used. The 2023 amount is exactly the extra 1% that year's ordinance allowed, but the 2023 sheet shows $181,721.24 of it was already used.
+
+### Who came out ahead, and who paid
+
+- **The Board** adopted its budget without deeper cuts and without asking voters.
+- **Sewer users** now pay by how much water they use. That includes owners who pay no property tax. Large users pay more. Small households in valuable homes can pay less.
+
+### Facts against
+
+- The State reviewed this budget and certified it on July 18, 2024. The auditor certified "full compliance". The State may have figures I haven't seen.
+- The State's review made Nutley tighten its numbers. The room claimed from 2023 fell from $951,805.87 to $453,598.24, and the Board cut $775,948.00 from spending under the limit (RES 168-24).
+- The largest sewer cost, the regional authority's $2.2 million, was already outside the spending limit. So the move freed at most $665,239 there. The Township also had to lower its tax limit by $2,679,858.40 because of the move.
+- On June 18 residents were told the saved room was needed "to actually conform the budget to meet with the state standards". The link to the sewer move wasn't made.
+- Billing sewers separately is legal, and the Township said it was the only one of 18 comparable towns that paid for them entirely through property tax.
+
+**What would settle it:** the State's limit calculations for 2022 to 2024, the Township's 2024 workbook, and the State's review letter.
+
+**2025, checked.** The 2025 budget adds $2,110,000 to its limit as "PILOT Revenue". That matches three Roche-site tax-deal lines to the dollar, and State law seems to allow it. Without it, the budget was $1,559,872.80 over.
+
+Table: [`data/spending_limit_sheets.csv`](data/spending_limit_sheets.csv).
 
 ## DDD. Police forfeiture money
 
@@ -158,6 +211,7 @@ Police departments get a share of cash and property seized in federal cases. Nut
 5. The rate study behind ORD 3634 and 3635, and the yearly cost for a home that uses little water.
 6. The final 2025 levy-limit workbook and any State comments on it.
 7. The police department's yearly federal sharing reports since 2021, and the invoice behind the $14,648.28.
+8. For the 2022, 2023 and 2024 budgets: the State's spending-limit calculations, the Township's workbooks and any State review letters. Also a line-by-line list of the $2,859,674 moved to the sewer utility in 2024.
 
 ## Limits
 

@@ -28,7 +28,7 @@ Details and sources for these are in [ORGANIZATIONS.md](ORGANIZATIONS.md). I'd p
 | A | The rescue squad told the IRS a former officer had misappropriated money. The Board said publicly only that one person had done "some wrongdoings", but told the State of "a financial fraud" ([FFFFF](DISTRESS_AID_AND_CLOSED_SESSIONS.md)) | $131,527 | On the record |
 | B | Auditors say three years running that a senior housing tax agreement "was not available" | $199,842 less tax in 2025 | On the record |
 | C | Published tax-deal billings repeat to the cent and don't match collections | up to $234,937 apart | On the record |
-| D | A youth football booster club was paid 126 times with no agreement found; the IRS lists its exemption as revoked in 2014 | $272,751 | Strong question |
+| D | A youth football booster club was paid 144 times since October 2012 with no agreement found; the IRS lists its exemption as revoked in 2014 | $304,789 | Strong question |
 | E | A commissioner's civic association was run by people whose names match that commissioner's staff | small | Strong on names |
 | F | The Township Attorney's firm did free work for a foundation Tucci started; Tucci then voted on that attorney's contracts | $15,000 a year | On the record |
 
@@ -336,7 +336,7 @@ Details are in [WHAT_RESIDENTS_COULD_SEE.md](WHAT_RESIDENTS_COULD_SEE.md) (AAAAA
 
 | | Finding | Amount | How strong |
 |---|---|---:|---|
-| AAAAAA | On 11 nights since 2024, no posted record shows how anyone voted on the resolutions. From 2020 to 2023 there were no such nights | 212 resolutions | Strong on what is posted; minutes may exist |
+| AAAAAA | On 11 nights since 2024, nothing posted in writing shows how anyone voted on the resolutions. Recordings fill in six of them. For the other five I found nothing | 212 resolutions; 83 with no record at all | Strong; the Board approved or listed these minutes but never posted them |
 | BBBBBB | The file posted as the February 4, 2025 resolutions is a copy of January's. It hides the signed copies of three legal increases | $178,000 in legal increases that night | Strong; it looks like a filing mistake |
 | CCCCCC | Most final agendas go up on the day of the meeting, and 26 votes since 2018 weren't on even that version | 101 of 129 agendas | Strong on the upload times; a draft often goes up earlier |
 | DDDDDD | The Board approved 53 contracts more than a month after they had begun | 53 of 360 contracts | Strong; many are small renewals |
@@ -344,11 +344,29 @@ Details are in [WHAT_RESIDENTS_COULD_SEE.md](WHAT_RESIDENTS_COULD_SEE.md) (AAAAA
 | FFFFFF | 777 Bloomfield Avenue's tax value was cut in half after the investors bought it, while the Township was agreeing to pay $9,800,000 for it renovated | $3,072,300 to $1,559,000 | Strong on the figures; the low purchase price could explain it |
 | GGGGGG | Nutley's municipal tax grew less than in 19 of 21 other Essex towns from 2018 to 2025. The school tax grew fourth-fastest, and the municipal tax jumped 7.2% in 2026 | 10.2% in seven years | Strong; mostly in the Board's favor |
 | HHHHHH | The Township was a defendant in the Roche homeowners' contamination lawsuit. The vote to settle wasn't on the agenda, and Evans and Tucci swapped positions between the two votes | $0 paid by the Township; $17.5 million paid to homeowners | Strong on the votes; no reason is recorded |
-| IIIIII | Two public claims about the new garbage system don't match the bills | $250,000 claimed; at most $159,346.42 shown | Strong on the bills; tonnage isn't published |
+| IIIIII | Two public claims about the new garbage system don't match the bills | $250,000 claimed; $75,399 to $89,951 shown | Strong; the county's price per ton gives the exact tons |
 | JJJJJJ | Commissioners say fear of a lawsuit limits what they can tell residents about the data center. The settlement behind that fear isn't posted | | On the record |
 | KKKKKK | The Township paid for a flood study after Storm Ida. In September 2022 Scarpelli said the final report was about a month away. I can't find it, or what it said | $85,000 | Strong on the words and payments; a report may exist |
 | LLLLLL | Officials say buying 777 Bloomfield Avenue spared residents a school referendum. The 2023 project list covered seven schools and gave no price | $70 to $80 million claimed | Strong on the words; an estimate may exist |
 | MMMMMM | A lumber yard has sued twice over stormwater from the old Roche site. A letter denying insurance coverage reached the Planning Board, and I found no Commissioners' vote on who pays for the defense | | Strong on the words; both sides' claims are disputed |
+
+### Added in the thirtieth review
+
+Details are in [MEETINGS_WITHOUT_MINUTES.md](MEETINGS_WITHOUT_MINUTES.md) (NNNNNN, TTTTTT, WWWWWW), [SUGGESTED_QUERIES_TESTED.md](SUGGESTED_QUERIES_TESTED.md) (PPPPPP, RRRRRR, VVVVVV, XXXXXX), [LIMITS_LIFTED.md](LIMITS_LIFTED.md) (QQQQQQ, SSSSSS, UUUUUU) and [HOUSING_SEWER_AND_TRUST_FUNDS.md](HOUSING_SEWER_AND_TRUST_FUNDS.md) (OOOOOO). This round lifted eight limits I had been working under. I played the Township's recordings, read bill lists back to 2010, opened property applications and tested five queries another AI suggested.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| NNNNNN | The Board approved minutes that were never posted online. Of 53 sets missing since 2014, 43 were listed for approval and I found the vote for 26 | 400 agenda items with no vote on file | Strong; the Clerk should hold them all |
+| OOOOOO | Evans said on tape that the 2024 budget couldn't pass without moving sewer costs off the tax bill, or it would go to a public vote. Residents were told the move was about fairness. That budget met the State's spending limit by $764.02, using more saved room than the posted sheets show | $2,859,674 moved; at least $961,381.83 of room unexplained | Strong on the words and the printed figures. The State may hold different ones |
+| PPPPPP | One builder got three Parks orders in 2024, each under the bid limit. Two sit next to a building supplier's orders, and two were first charged to the chambers' rescue money. No vote or notice names the firm | $66,925 to the builder | Strong on the bills; what was built isn't stated |
+| QQQQQQ | The Township used a house for fire training and agreed to cover its owners even for their own negligence. One owner is an architect the Township hires | $120,950 in later contracts to the firm | Strong on the words; the training is normal, the terms aren't |
+| RRRRRR | The firm later hired for the 537 Franklin emergency demolition had an earlier order $13 under the bid limit | $29,987 | Weak alone |
+| SSSSSS | Two Zoning Board members have ties to firms the Township has paid for years without naming them on any agenda | $259,026.10 and $60,337.03 | Strong on the payments; both members disclosed the firms |
+| TTTTTT | Evans is reported to have voted "no" on a consultant Evans had sponsored since 2015, citing its work in other towns | $178,885 paid | Weak; one outside source |
+| UUUUUU | The contract to defend the Zoning Board names one lawsuit in the copy read aloud and another in the signed copy | up to $15,000 | Strong on the words; probably a typing error |
+| VVVVVV | The contractor who runs purchasing was hired for three years as a professional service. State law gives such contracts 12 months | $1,500 a month | Strong on the words; lawyers may read the rule differently |
+| WWWWWW | At its public hearing, an ordinance spending federal rescue money was called "a capital bonding ordinance that we do every year" | $2,593,645.68 | Strong; the printed agenda had it right |
+| XXXXXX | Fifteen groups of matching or back-to-back orders were each under the bid limit and together over it | 9 vendors | Medium; many have ordinary explanations |
 
 ## 1. Gifts during a no-bid contract
 
@@ -460,6 +478,7 @@ Table: [`data/vehicle_money_trail.csv`](data/vehicle_money_trail.csv).
 ## 9. Large orders to vendors never named
 
 - **Corrected.** 56 orders above the State's maximum bid limit, worth $4,861,625.08, went to vendors named in no agenda, resolution, ordinance or notice from a year before the order to the last payment (`data/large_orders_vendor_not_named.csv`). I first reported 24 orders worth $2,302,455.37, from a hand-picked vendor list that missed the largest case, Ocean Computer Group. The full test is in [finding Z](PURCHASING_AND_GRANTS.md#z-large-orders-no-vote-named).
+- **Nutley's own limit was lower than the State's:** $17,500 until November 8, 2017, $30,000 until September 2025, then $53,000. Smaller orders tested against it are in [SUGGESTED_QUERIES_TESTED.md](SUGGESTED_QUERIES_TESTED.md).
 - Seven of the first 24 ($727,911.82) are Public Safety orders from the end of 2024, led by Mobile Techtronics at $234,302.00 and $170,622.49.
 - **Likely innocent reason.** Each year the Board lets the Purchasing Agent buy from "any approved New Jersey State Contract Vendor" without naming one. That makes the purchases possible, but the public can't see them.
 - **Pairs to check.** Two Nielsen Ford orders of $46,482.50 were paid on the same day, and there are two Frank's Truck Center orders of $48,479.86. Each is under the $53,000 limit alone and over it as a pair.
@@ -475,7 +494,7 @@ Overtime rose from $1,060,611 (2019) to $1,865,599 (2025), and from 5.0% to 7.0%
 - **Possible wrong payee.** Order 25-00278 is Inglesino's, but $7,396.00 of it is printed to Gaccione Pomaco (`2025-04-01_bill_list_BOC_Bill_List_-_4-1-25_dac12c.pdf` p.1). The voucher would show whether it is a typing error.
 - **Gifts from Township staff.** 85 gifts worth $19,395 list the Township or one of its departments as employer: Tucci $7,850, Scarpelli $5,350, Petracco $4,555, Evans $1,390, Kelly $250. Some came in groups on one day, such as nine to Petracco on April 4, 2024. Staff may lawfully give. Names are in `data/gifts_from_township_employees.csv`.
 - **Appointees who gave.** Alan Genitempo gave Petracco $300 on February 23, 2012, while appointed Municipal Prosecutor. Genitempo was later Township Attorney and then municipal judge. A Daniel Tolve gave Tucci $500 in 2019, and a person of that name has served on the Zoning Board; that is a name match.
-- **Almost no dissent.** Since February 20, 2019, the record shows 16,468 yes votes, 49 abstentions and one no: Kelly's, on an artificial intelligence resolution (RES 254-26).
+- **Almost no dissent.** Since February 20, 2019, the record shows 16,468 yes votes, 49 abstentions and one no: Kelly's, on an artificial intelligence resolution (RES 254-26). A newsletter reports a second, by Evans on December 1, 2026 (RES 343-26). No official record of it is posted yet ([TTTTTT](MEETINGS_WITHOUT_MINUTES.md)).
 - **One bidder.** Turnout Uniforms was the only bidder for police uniforms in 2018, February 2021 and February 2023. It has held the work since at least 2010.
 
 ## Already in the repo
@@ -484,7 +503,7 @@ These are covered elsewhere, so I didn't repeat them: 777 Bloomfield Avenue (`re
 
 ## Records to request
 
-Twenty-two letters covering the strongest findings are drafted in [ACTION_PLAN.md](ACTION_PLAN.md). Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), six in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md#records-to-request), six in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md#records-to-request), and nine in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md#records-to-request).
+Twenty-five letters covering the strongest findings are drafted in [ACTION_PLAN.md](ACTION_PLAN.md). Six more are listed in [ORGANIZATIONS.md](ORGANIZATIONS.md#records-to-request), six in [GIFT_LIMITS_AND_OVERSIGHT.md](GIFT_LIMITS_AND_OVERSIGHT.md#records-to-request), six in [DONORS_AND_CERTIFICATIONS.md](DONORS_AND_CERTIFICATIONS.md#records-to-request), and nine in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md#records-to-request).
 
 1. Iacullo, Martino & Reinitz: the certification for RES 323-23, the signed contract and the ownership disclosure.
 2. Storm Ida: written emergency notices, contracts, quotes and vouchers for the ten orders in `data/storm_ida_orders.csv`.
@@ -501,4 +520,4 @@ Twenty-two letters covering the strongest findings are drafted in [ACTION_PLAN.m
 - No minutes are on file for 15 meetings in 2025 and 2026 that had bill lists: March 18, August 19 and September 2, 2025; and March 3, April 7, April 21, May 5, May 19, June 4, July 21, August 4, August 18, September 1, November 5 and December 1, 2026. What members said that night is unknown.
 - ELEC data comes from the export on file and may be incomplete.
 - Two web searches found no news of a lawsuit or investigation involving the Board. That is not a full news search.
-- The large-order test uses the State's maximum bid limits. Nutley's own limit may have been $30,000 from November 2017 to fall 2025, which would add 65 orders.
+- The large-order test uses the State's maximum bid limits. Nutley's own limit was $30,000 from November 2017 to September 2025, as far as the posted votes show. That would add 65 orders.

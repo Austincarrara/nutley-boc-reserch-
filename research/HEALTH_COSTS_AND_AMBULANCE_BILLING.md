@@ -72,6 +72,8 @@ A larger company, Coronis Health, announced in July 2021 that it had bought Reve
 
 **What the public was told.** The Township's May 8, 2026 budget post calls health benefits "the most significant factor driving the cost increase". Its auditor told the May 6, 2025 meeting, "You had extraordinary increases in health insurance" (p.59). The line had gone up $1,272,994.40 for 2025. The money needed went up $850,604.51 at most. I found no public statement of how much was left over in any recent year.
 
+**The Board knew there was slack in it.** *Added December 26, 2026.* At a budget workshop on March 23, 2022, the mayor, then Tucci, said of health benefits, "we always leave a little extra in there because there are changes during the course of the year … Maybe we scrub that out". This is from the Township's recording, which I transcribed. No name is spoken, but the next speaker answers "Mayor", and Tucci also runs employee insurance.
+
 Commissioner Petracco questioned the line on March 10, 2017. It was going up $466,000 while "The rate actually came down" (pp.18–19). Tucci answered that Medicare costs had gone up 25%. That year ended with $664,900.19 left.
 
 **Facts against.**

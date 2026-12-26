@@ -1,10 +1,10 @@
 # Action plan: what to do next
 
-Written December 25, 2026. This turns the twenty-nine reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
+Written December 25, 2026, and updated December 26. This turns the thirty reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
 
 ## Before December 31, 2026
 
-**The Board meets Thursday, December 31 at 9:00 a.m., the same day the federal deadline to spend rescue money falls.** If you go, or can send a question, this one is fair and short:
+**The Board meets Thursday, December 31 at 9:00 a.m., the same day the federal deadline to spend rescue money falls.** If you can ask only one question, use this one. The others are here to choose from:
 
 > "Which contract signed by December 31, 2024 lets the Township use rescue money for the soil cleanup behind the Public Safety Building, and will the $108,700 be spent by today?"
 
@@ -30,12 +30,16 @@ An eleventh, on flooding: *"In September 2022 residents were told the flood stud
 
 A twelfth, on the data center: *"At least one resident has read the Prism settlement. Will the Township post it, so everyone can?"*
 
-Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract, Letter 14 for the housing papers, Letter 15 for the closed-session minutes, Letter 16 for the storm money, Letter 17 for the emergency vehicles and payrolls, Letter 18 for the pension case and the police settlement, Letter 19 for the unposted agreements and money certificates, Letter 20 for the school board's closed sessions on property, Letter 21 for the missing votes and the flood study, and Letter 22 for the Roche lawsuits. The answers may be perfectly good.
+A thirteenth, on missing minutes: *"The Board has approved minutes for at least 26 meetings that aren't on the website. When will they be posted?"*
+
+A fourteenth, on sewer bills: *"On June 26, 2024 the Board was told the budget couldn't be adopted without moving sewer costs out of it, or it would need a public vote. Why weren't residents told that?"*
+
+Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract, Letter 14 for the housing papers, Letter 15 for the closed-session minutes, Letter 16 for the storm money, Letter 17 for the emergency vehicles and payrolls, Letter 18 for the pension case and the police settlement, Letter 19 for the unposted agreements and money certificates, Letter 20 for the school board's closed sessions on property, Letter 21 for the missing votes and the flood study, Letter 22 for the Roche lawsuits, Letter 23 for approved minutes that were never posted, Letter 24 for the 2024 limit calculations, and Letter 25 for the under-limit orders. The answers may be perfectly good.
 
 ## What I recommend
 
 1. **Send Letters 1 and 9 first.** Letter 1 asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it. Letter 9 is about the December 31 deadline above.
-2. **Send Letters 2 to 5, then Letters 8 and 10 to 22, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
+2. **Send Letters 2 to 5, then Letters 8 and 10 to 25, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
 3. **Ask the State what only the State can answer** (Letters 6 and 7).
 4. **Look up the party committees by hand** on the State election commission's site, which blocks automated reading. Check gifts to the Nutley and Essex County committees of both parties from 2018 on, and compare the givers with Township vendors. Nobody has done this yet ([NNNN](PARTY_COMMITTEES_AND_SOURCES.md)).
 5. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
@@ -43,7 +47,7 @@ Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 pape
 
 ## The strongest findings, in order
 
-This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 23 are at the end only because they were added later. By score they rank 1st, 10th, 27th, 6th, 47th and 21st.
+This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 25 are at the end only because they were added later. By score they rank 1st, 10th, 26th, 6th, 47th, 16th, 56th and 48th.
 
 | | Finding | What would settle it | If it's innocent | If it isn't |
 |---|---|---|---|---|
@@ -69,7 +73,9 @@ This is the order I'd act in. It weighs how solid the records are, how much publ
 | 20 | Seven parks and library contracts don't say the finance chief certified the money. The other 139 tested do ([UUUUU](HOW_IT_UNFOLDED.md#uuuuu-one-departments-contracts-left-out-the-money-certificate)) | The seven certificates | They were signed on time and simply not mentioned | $3,438,811 in contracts skipped a step State rules require |
 | 21 | The Board had studied 777 Bloomfield twice, and Tucci and Evans joined a school-space committee six months before a group including Tucci's brother bought it ([VVVVV](HOW_IT_UNFOLDED.md#vvvvv-the-board-had-studied-this-building-twice-and-a-school-space-committee-came-before-the-sale)) | The listing date, the contract date, the committee's notes and the date Tucci stepped out | The building was openly for sale and the studies were public | The buyers may have known a public buyer was coming |
 | 22 | The Township paid $85,000 for a flood study after Storm Ida. In September 2022 the final report was said to be about a month away, and I can't find it ([KKKKKK](NEWS_AND_BUSINESS_STATEMENTS.md)) | The study, its latest draft and its invoices | It was working models for engineers, or it fed the new stormwater rules | Residents near the brook weren't told what their own study found |
-| 23 | On 11 nights since 2024, nothing posted shows how anyone voted on 212 resolutions ([AAAAAA](WHAT_RESIDENTS_COULD_SEE.md)) | The minutes and signed copies for those nights | They exist and were never uploaded | The law's "promptly available" isn't being met |
+| 23 | The Board has approved minutes for at least 26 meetings that were never posted ([NNNNNN](MEETINGS_WITHOUT_MINUTES.md)). On five of those nights nothing at all shows how anyone voted ([AAAAAA](WHAT_RESIDENTS_COULD_SEE.md)) | The approved minutes, asked for by approval date | They exist and were never uploaded | The law's "promptly available" isn't being met |
+| 24 | Evans told the Board the 2024 budget couldn't pass without moving sewer costs off the tax bill. Residents weren't told. The budget met the State's limit by $764.02, using $961,381.83 of room I can't trace ([OOOOOO](HOUSING_SEWER_AND_TRUST_FUNDS.md#oooooo-the-sewer-move-and-the-public-vote-it-avoided)) | The State's limit calculations for 2022 to 2024 | The State has figures that weren't posted | The budget should have been cut, or put to the voters |
+| 25 | One builder got three Parks orders just under the bid limit, two of them beside a supplier's and two first charged to the chambers' rescue money ([PPPPPP](SUGGESTED_QUERIES_TESTED.md)) | The quotes, orders and invoices | Separate jobs, properly quoted | One job was divided to avoid public bids |
 
 Also worth asking about later: the data center plan's 30-year rule and whether an agreement for that site exists ([NNN](SPILL_DATA_CENTER_AND_BIDS.md)), the tree contract's "low bidder" claim ([OOO](SPILL_DATA_CENTER_AND_BIDS.md)), the rescue money spent on the Board's own chambers ([X](PURCHASING_AND_GRANTS.md)), the unsigned vote sheet for RES 349-25 ([DD](ABSENCES_AND_ABSTENTIONS.md)), and the storm reserve ([VV](TAX_DEALS_AND_RESERVES.md)). The dates Commissioner Evans joined two hospital boards ([AAAA](EARLIER_RESEARCH_REVIEW.md)) and the school board president's Township job ([BBBB](EARLIER_RESEARCH_REVIEW.md)) are questions for the State's Local Finance Board and School Ethics Commission. Each report ends with its own full list.
 
@@ -263,7 +269,7 @@ This is a question, not a records request. It goes to the office that oversees t
 > 5. The signed settlement agreement with PB Nutclif Master, LLC authorized by Resolution 190-25, with all exhibits.
 > 6. Any signed redevelopment agreement for the Roche Southside Kingsland Street area.
 > 7. Proof of publication and the roll-call votes for Ordinances 3609, 3630 and 3631, and the record of any vote to rescind Ordinance 3610.
-> 8. The minutes or recordings of the November 23, December 3 and December 15, 2026 meetings, including the action taken on Ordinances 3634 and 3635 (water and sewer rates), and the rate study behind them.
+> 8. The action taken on Ordinances 3634 and 3635 (water and sewer rates) in December 2026, and the rate study behind them.
 >
 > If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
 >
@@ -568,10 +574,10 @@ You can also ask the State's Division of Local Government Services for items 1 t
 >
 > Please send me electronic copies of these records.
 >
-> 1. The minutes, and the signed resolutions with their vote sheets, for the Board of Commissioners meetings of April 16, August 20, September 3 and November 7, 2024; March 18, August 19 and September 2, 2025; and March 3, August 4, September 1 and November 5, 2026.
+> 1. The signed resolutions, with their vote sheets, for the Board of Commissioners meetings of April 16, August 20, September 3 and November 7, 2024; March 18, August 19 and September 2, 2025; and March 3, August 4, September 1 and November 5, 2026.
 > 2. The signed resolutions of February 4, 2025 (Resolutions 34-25 to 45-25). The link on the Township's website opens the January 7, 2025 set.
 > 3. The flood study by Pennoni authorized by Resolution 28-22, in its final or latest version; the first draft described by the Mayor at the September 20, 2022 meeting; and every invoice under order 22-00266.
-> 4. The tons of garbage taken to the dump each month from January 2023 to today, the price per ton, and the dump bills for January to April 2025.
+> 4. The dump bills for March 2025 and August 2026, and any record explaining why the September 2025 bill is for exactly 1,000 tons.
 > 5. The calculation behind the statement of June 11, 2026 that the Township "saved over $250,000 in fees at the dump".
 > 6. The invoice, approval and contract number for order 25-00886 (Cifelli & Son, $199,093.50, July 1, 2025).
 > 7. The resolution or ordinance that approved the $550,000 for the middle school described in the Township's news post of September 28, 2026.
@@ -602,6 +608,89 @@ You can also ask the State's Division of Local Government Services for items 1 t
 > 6. The worksheets used to value 100 and 200 Metro Boulevard for the 2023 tax list.
 >
 > If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+---
+
+## Letter 23: minutes the Board has already approved
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these Board of Commissioners minutes. The Board has already approved them, or listed them for approval, and I can't find them on the Township's website.
+>
+> 1. Minutes the Board approved, by approval date:
+>    - June 6, 2024: the minutes of May 7 and May 10, 2024
+>    - August 20, 2024: June 26, 2024
+>    - October 1, 2024: July 16, August 6, August 20 and September 3, 2024
+>    - October 15, 2024: September 17 and September 20, 2024
+>    - January 7 and January 21, 2025: December 3 and December 17, 2024
+>    - April 15, 2025: March 18, 2025
+>    - October 7, 2025: August 19, September 2 and September 3, 2025
+>    - February 3, 2026: December 31, 2025
+>    - July 7, 2026: April 20, April 21, May 5, May 19 and June 4, 2026
+>    - October 20, 2026: September 1 and September 15, 2026
+> 2. Minutes listed for approval on an agenda: April 2, April 16, May 21, June 6, June 18, July 2, November 7 and November 21, 2024; and March 3, March 5, March 10, April 7, July 21, August 4, August 18, November 5 and November 23, 2026.
+> 3. The audio or video of these meetings, which I can't find online: November 7, 2024; March 18, August 19 and September 2, 2025; and March 3, 2026.
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction. If you would rather post them on the website, a reply with the links is fine.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+---
+
+## Letter 24: the 2024 budget limit and the sewer move
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records.
+>
+> 1. The appropriation limit ("1977 cap") and tax levy limit calculations for the 2022, 2023 and 2024 municipal budgets, as introduced, amended and adopted, including the cap bank balances carried from each year.
+> 2. The State Division of Local Government Services' review comments on the 2024 budget, and the Township's replies, up to the certification of July 18, 2024.
+> 3. The list, line by line, of the costs moved from the 2024 municipal budget to the water and sewer utility.
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+The State holds the same calculations. If the Township has none, ask the Division of Local Government Services.
+
+---
+
+## Letter 25: small orders, the training house and the Zoning Board's lawsuit
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records.
+>
+> 1. The quotes, purchase orders and invoices, and any State or cooperative contract number, for these orders:
+>    - Manor Construction Services: 24-01428, 24-02374 and 24-04141
+>    - Viola Brothers: 24-02244, 24-02375 and 24-04140
+>    - National Business Furniture: 24-02130 and 24-02235
+>    - J & B Ceramic Tile: 16-02223 and 16-02800
+>    - The Kennedy Companies: 23-00502, 23-01364 and 23-01466
+>    - Caravella Demolition: 20-01020
+> 2. For Resolution 263-25 (JB General Contracting): the date the work was ordered and any quotes.
+> 3. The signed contract with Dynamic Municipal Consulting under Resolution 247-25, and any notice to the auditor or the State about the vacant purchasing agent's job in 2025.
+> 4. For 285 Nutley Avenue: the Historic Preservation Committee's letter to the Planning Board after April 21, 2022; the signed training agreement under Resolution 202-22; the insurance certificate; and any claim.
+> 5. For Resolution 10-25 (Gaccione Pomaco): any note correcting the docket number, and each certification of available funds.
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction. Home street addresses may be redacted.
 >
 > These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
 >

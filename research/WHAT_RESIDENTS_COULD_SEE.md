@@ -4,36 +4,39 @@ Twenty-ninth review, December 25, 2026. I checked when the Township puts its pap
 
 ## Answer
 
-- **On 11 nights since 2024, no posted record shows how anyone voted on the resolutions.** Those nights cover 212 resolutions. From 2020 to 2023 there were no such nights.
+- **On 11 nights since 2024, nothing posted in writing shows how anyone voted on the resolutions.** Those nights cover 212 resolutions. From 2020 to 2023 there were no such nights. Recordings fill in six of them. For the other five, 83 resolutions, I found nothing at all.
 - **The file posted as the February 4, 2025 resolutions is the wrong one.** It holds January's. February's signed resolutions aren't posted anywhere I could find.
 - **Final agendas usually go up the same day.** Of 129 Commissioners' agendas, 101 were loaded on the day of the meeting and 22 after that day. The Zoning Board's go up about 10 days before.
 - **53 contracts were approved more than a month after they had begun.**
 
 State law says minutes must show "the vote of each member" and be "promptly available to the public" (N.J.S.A. 10:4-14). I found no law that says they must be online. So each gap below can be filled by asking the Clerk.
 
-## AAAAAA. Eleven nights with no posted record of the vote
+## AAAAAA. Eleven nights with no written record of the vote online
 
-For these nights I found an agenda and an unsigned draft of the resolutions. I found no minutes and no signed copy, so nothing posted shows who voted which way on the resolutions.
+*Corrected December 26, 2026.* The first version said nothing posted showed these votes, and that the minutes "may already exist". Both were wrong. I hadn't listened to the Township's recordings, and I hadn't checked later agendas, where all 11 sets of minutes are listed for approval.
 
-| Meeting | Resolutions | What was on the list |
-|---|---:|---|
-| April 16, 2024 | 14 | An acting finance chief; the affordable housing agreement |
-| August 20, 2024 | 16 | Dental insurance, $375,000; the redevelopment finance adviser |
-| September 3, 2024 | 8 | The garbage contract, voted two weeks later |
-| November 7, 2024 | 23 | A boiler contract, $831,110; an architect |
-| March 18, 2025 | 8 | Paving, $465,184.16; a $28.29 million temporary budget |
-| August 19, 2025 | 17 | A change to the Franklin Avenue redevelopment agreement |
-| September 2, 2025 | 9 | $35,000 more for the O'Toole Scrivo law firm |
-| March 3, 2026 | 26 | The Public Safety roof "emergency", $395,000 |
-| August 4, 2026 | 27 | A redeveloper named for 507 Franklin Avenue |
-| September 1, 2026 | 14 | Fourteen items |
-| November 5, 2026 | 50 | The 2027 law and audit contracts; an $82,746.61 builder's refund |
+For these nights I found an agenda and an unsigned draft of the resolutions. I found no minutes and no signed copy online.
+
+| Meeting | Resolutions | What was on the list | Board approved the minutes | Recording |
+|---|---:|---|---|---|
+| April 16, 2024 | 14 | An acting finance chief; the affordable housing agreement | Listed May 7; vote not found | Township audio: all passed |
+| August 20, 2024 | 16 | Dental insurance, $375,000; the redevelopment finance adviser | October 1, 2024, 5–0 | Township audio: all passed |
+| September 3, 2024 | 8 | The garbage contract, voted two weeks later | October 1, 2024, 5–0 | Township audio: seven passed, the garbage contract was tabled |
+| November 7, 2024 | 23 | A boiler contract, $831,110; an architect | Listed December 17; vote not found | **None found** |
+| March 18, 2025 | 8 | Paving, $465,184.16; a $28.29 million temporary budget | April 15, 2025, 5–0 | **None found** |
+| August 19, 2025 | 17 | A change to the Franklin Avenue redevelopment agreement | October 7, 2025, 5–0 | **None found** |
+| September 2, 2025 | 9 | $35,000 more for the O'Toole Scrivo law firm | October 7, 2025, 5–0 | **None found** |
+| March 3, 2026 | 26 | The Public Safety roof "emergency", $395,000 | Listed April 7; vote not found | **None found** |
+| August 4, 2026 | 27 | A redeveloper named for 507 Franklin Avenue | Listed September 1; vote not found | YouTube video; a newsletter reports the votes |
+| September 1, 2026 | 14 | Fourteen items | October 20, 2026, 5–0 | YouTube video; a newsletter reports the votes |
+| November 5, 2026 | 50 | The 2027 law and audit contracts; an $82,746.61 builder's refund | Listed December 15; vote not found | YouTube video; a newsletter reports the votes |
 
 - **It is new.** That is 11 of the 69 meetings with resolutions from 2024 to November 2026, against none of the 95 from 2020 to 2023.
 - **The drafts are part of it.** Since 2020, 50 of 167 posted resolution files are unsigned. One is titled "04.15.25 DRAFT RESOLUTIONS".
-- **The minutes may already exist.** Every year since 2015, half of the posted minutes files were made within 17 days of the meeting. For many recent meetings I found none at all.
+- **The minutes exist.** The Board voted 5–0 to approve six of the sets, and the other five were listed for approval. They just aren't online. The same is true of dozens more ([NNNNNN](MEETINGS_WITHOUT_MINUTES.md#nnnnnn-minutes-approved-then-never-posted)).
+- **What the tapes show.** On the three nights with audio, I heard 37 resolutions pass with no "no" vote or abstention. List: [`data/votes_heard_on_recordings.csv`](data/votes_heard_on_recordings.csv).
 
-**In fairness.** The Board records its meetings and the Township has a [YouTube channel](https://www.youtube.com/channel/UC_skdjed4LdlxAPp118olWg). A resident's newsletter reported the August 4 and September 1, 2026 votes as 5–0. It said of November 5, 2026 that resolutions were "read by number/title only due to the late hour" and "All passed unanimously unless noted". On some of these nights one or two *ordinance* votes are posted. I found nothing for the seven nights in 2024 and 2025, or for March 3, 2026.
+**In fairness.** The Board records its meetings and the Township has a [YouTube channel](https://www.youtube.com/channel/UC_skdjed4LdlxAPp118olWg). A resident's newsletter reported the August 4 and September 1, 2026 votes as 5–0. It said of November 5, 2026 that resolutions were "read by number/title only due to the late hour" and "All passed unanimously unless noted". On some of these nights one or two *ordinance* votes are posted.
 
 Tables: [`data/nights_without_vote_record.csv`](data/nights_without_vote_record.csv), [`data/unsigned_packets.csv`](data/unsigned_packets.csv).
 
@@ -73,6 +76,8 @@ Some big nights:
 **In fairness.** These are the times of the *final* files. A draft agenda often goes up earlier and is then written over. The Township Attorney said so on October 2, 2018: "Generally, we try to have the agenda completed by Friday". The attorney added that "sometimes we have to add things too because they're last minute things" (minutes pp.64–65). And 240 agendas print "The agenda and resolutions are tentative". The law asks for 48 hours' notice of the agenda, "to the extent known" (N.J.S.A. 10:4-8).
 
 **What this means for residents:** a paper copy of the draft agenda, or a Friday email to the Clerk, may be the only way to see an item before the day of the vote.
+
+**A lawyer for agenda policy.** On November 5, 2026 the Board had a contract on its agenda to pay Inglesino Taylor up to $20,000, at $295 an hour, for "developing policies regarding Board of Commissioners agendas" (RES 341-26, sponsored by Kelly). Ask for whatever it writes.
 
 Tables: [`data/posting_times.csv`](data/posting_times.csv), [`data/posting_times_summary.csv`](data/posting_times_summary.csv).
 
@@ -135,7 +140,7 @@ This is what you'd expect if big items are finished last. It doesn't show anyone
 
 ## Records to request
 
-[Letter 21](ACTION_PLAN.md) asks for the minutes and signed resolutions for the 11 nights, and February 4, 2025's signed resolutions.
+[Letter 21](ACTION_PLAN.md) asks for signed resolutions for the 11 nights and February 4, 2025. Letter 23 asks for the approved minutes, by the date the Board approved them, and for the audio of the five nights with no recording online.
 
 ## Limits
 

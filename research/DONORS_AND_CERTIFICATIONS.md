@@ -51,12 +51,13 @@ I compared the 421 resolution pages since 2016 that mention a gift certification
 
 | Firm | Gifts | Contract | Weak point |
 |---|---|---|---|
-| **Dassa-Haines Architectural Group** | $250 from the firm and $250 from Joseph Haines to Tucci, Mar 21, 2024 | RES 323-24, 231 days later: $38,000, introduced by Tucci. Says the firm made no reportable gifts | Only just over the $200 line. No vote or minutes are on file |
+| **Dassa-Haines Architectural Group** | $250 from the firm and $250 from Joseph Haines to Tucci, Mar 21, 2024 | RES 323-24, 231 days later: $38,000, introduced by Tucci. Says the firm made no reportable gifts | Only just over the $200 line. No vote or minutes are on file. Haines also co-owned [285 Nutley Avenue](LIMITS_LIFTED.md#qqqqqq-the-house-at-285-nutley-avenue), where the Township agreed in 2022 to cover the owners' own negligence |
 | **O'Toole Scrivo** | $1,000 each from Kevin O'Toole and Thomas Scrivo to Tucci, June 4, 2024 | Given during RES 296-23 ($25,000, no-bid). RES 361-24, 8-25 and 9-25 followed within 217 days, up to $117,000 in all | The gifts count as the firm's only if each owns more than 10%. No record on file says |
 | **Bruno & Ferraro** (Township Attorney's firm) | $300 from the firm to Petracco, Oct 19, 2023 | Two days after RES 259-23, and 362 days before RES 300-24 | Each contract is capped at $15,000, under the $17,500 line, so the State ban may not apply |
 
 - The Dassa-Haines resolution says the contract will bar "Viridian Environmental Consultants" from giving. That is a different company, so the wording was probably copied from another contract (`2024-11-07_resolution_BOC_Resolutions_-_11-7-24_307a8a.pdf` p.11).
 - Tucci seconded RES 296-23 and RES 361-24, and voted yes on both.
+- The statement was read aloud. On the Township's recording of December 3, 2024, RES 361-24 says the firm and its owners "have not made any reportable disqualifying contributions to a political or candidate committee … in the previous one year". The two $1,000 gifts were six months old. The Board also added $25,000 to the firm's contract on August 20, 2024 (RES 214-24), 77 days after the gifts.
 - **What this suggests.** The Township may be accepting these statements without checking them against ELEC's public file. That check takes minutes.
 - **Against.** Some of these donors gave long before their firms were hired. Thomas Scrivo gave Tucci $1,000 in March 2020, and Steven Martino (finding 1) gave Tucci $1,750 between 2012 and 2020. Their firms' first Township contracts I found were in November 2023 and April 2022.
 - **A second test.** I also looked for every individual donor of $100 or more since 2015 among the people named in 1,514 contract pages. It found only Martino and the insurance agency in [finding K](GIFT_LIMITS_AND_OVERSIGHT.md#k-the-insurance-agency-and-nutleys-gift-limit).
@@ -137,7 +138,7 @@ RES 85-24 (April 2, 2024) says the finance chief "abruptly departed his position
 
 ## Records to request
 
-1. The signed Business Entity Disclosure Certifications for RES 305-23, 294-24, 323-24, 296-23, 361-24, 8-25 and 9-25, and any gift refunds.
+1. The signed Business Entity Disclosure Certifications for RES 305-23, 294-24, 323-24, 296-23, 214-24, 361-24, 8-25 and 9-25, and any gift refunds.
 2. The ownership disclosures for O'Toole Scrivo and Iacullo, Martino & Reinitz.
 3. Petracco's ELEC reports for October 2023, April 2024 and June 2026, which should show the checks themselves.
 4. For the riverbank: the emergency notice, any contract or invoice, and photos from before and after.

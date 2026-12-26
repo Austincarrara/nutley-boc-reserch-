@@ -32,15 +32,27 @@ Researched December 24, 2026. This is the seventh review, after [FINDINGS.md](FI
 
 **Three questions this raises**
 
-1. **What committed the money by the deadline?** I found the architect's $38,000 and nothing else for the chambers. The builder was hired exactly a year late.
+1. **What committed the money by the deadline?** *(Updated in the thirtieth review.)* For the chambers I found the architect's $38,000 and five 2024 orders charged to this account, $56,135.95 in all: furniture, paint and a small builder. The Board moved every one of those five off the account in March 2026. So the architect's contract is the only 2024 commitment for the chambers still there that I can see. The main builder was hired exactly a year late.
 2. **How was the full amount still there?** In March 2025 the Township reported $408,235.57 of the $502,479.68 as spent. Nine months later the resolution counted on all of it, and says the finance chief "has certified that sufficient funds are available".
 3. **What was moved, and why then?** The largest item moved, $115,168.40, has the same date and cents as a $265,168.40 plaza payment to Zuccaro. The plaza contract was signed before the deadline; the chambers contract wasn't. The payments went to the Township's 2025 operating budget, including $31,460.95 of bills paid in 2024. The part of the $176,320.28 dated before April 2025 is $146,629.35, within $474 of the drop in the Treasury figure. The match suggests the two are linked but doesn't prove it (`data/rescue_plan_reclassified.csv`).
+
+**The five small orders** *(added in the thirtieth review)*
+
+| Order | Vendor | Charged to the chambers' rescue account |
+|---|---|---:|
+| 24-02130 and 24-02235 | National Business Furniture | $13,395.75 |
+| 24-02374 | Manor Construction Services | $17,850.00 |
+| 24-03632 | A paint supplier | $215.20 |
+| 24-04141 | Manor Construction Services | $24,675.00 |
+| Total | | $56,135.95 |
+
+I had listed the $13,395.75 as "none found". It's one check that paid two furniture orders. No vote or notice on file names Manor, whose three 2024 orders came to $66,925, each under the bid limit. See [PPPPPP](SUGGESTED_QUERIES_TESTED.md).
 
 **Local money came first too.** The award relied on $299,520.32 from an ordinance not adopted until five weeks later. N.J.S.A. 40A:4-57 bars contracts "for which no appropriation is provided". Two months later the Board's roof contract said it was "subject to the adoption of Capital Ordinance No. 3609" (RES 58-26). The chambers resolution has no such words.
 
 **Votes.** RES 389-25 passed 4-0 at a December 31 Zoom meeting, with Kelly absent. Kelly abstained on ORD 3605 both times and gave no reason. For RES 47-26, the posted copy has an empty vote table. I found no recorded votes or minutes for any item that night.
 
-**What the public was told.** The Township said the project was "funded through federal American Rescue Plan allocations" (`2026-11-10_news_23494.html`). By my count, contracts and payments tied to the chambers come to $985,866.24, and about half was to be local money: $299,520.32 for the builder and $184,857.46 for screens and sound. The architect's share may include work on the emergency building.
+**What the public was told.** *(First two lines added in the thirtieth review, from the Township's recordings.)* On June 6, 2024 Evans introduced ORD 3554 as "arp money which is federal money". At the July 2 public hearing Evans called it "a capital bonding ordinance that we do every year". I didn't hear the chambers mentioned on either night ([WWWWWW](MEETINGS_WITHOUT_MINUTES.md)). Later the Township said the project was "funded through federal American Rescue Plan allocations" (`2026-11-10_news_23494.html`). By my count, contracts and payments tied to the chambers come to $985,866.24, and about half was to be local money: $299,520.32 for the builder and $184,857.46 for screens and sound. The architect's share may include work on the emergency building.
 
 **Late changes.** Ordinances 3630 and 3631 moved $108,700 of rescue money to a soil cleanup behind the Public Safety Building. They came up on December 3, 2026, 28 days before the federal deadline to spend the money. That cleanup contract dates from October 6, 2026 (RES 263-26), also after the 2024 deadline. The $108,700 is exactly what was left unpaid on the $1,124,000 generator contract. The full timeline is in [MMM](SPILL_DATA_CENTER_AND_BIDS.md). The public notices for both meetings said the change was to "Ordinance No. 3534", which is a handicapped-parking ordinance (`2026-11-20_news_23542.html`, `2026-11-23_news_23555.html`). The ordinances themselves name the right one, 3554.
 
@@ -86,6 +98,7 @@ Researched December 24, 2026. This is the seventh review, after [FINDINGS.md](FI
 - **Ocean Computer Group.** It has been paid $1,928,060.18 since 2016. Eleven orders, $1,009,838.85, are on this list. The first resolution I found naming it is from July 2026. Dell lists Ocean as a seller under a State contract, which may explain all of it. I found no gifts from the firm.
 - **Cifelli & Son, order 25-00886.** Public Works paid $199,093.50 on July 1, 2025. The Board names Cifelli's other jobs, but I found no vote for this one. It may be county co-op curb work. The firm was also a subcontractor on Township road jobs around then: see [III](OVERLAP_MAP.md#iii-the-losing-bidder-that-became-the-subcontractor).
 - **Nutley's own limit.** The Board voted for a $30,000 bid limit in November 2017 (RES 237-17) and $53,000 in October 2025 (RES 262-25). I found no vote in between, though the State maximum rose to $44,000. If $30,000 still applied, 65 more orders worth $2,319,712.97 were over it with no vendor named. A vote may sit in a file I don't have, and State-contract purchases don't need bids at any size.
+- **The $30,000 was meant to be temporary** *(added in the thirtieth review)*. Evans told the Board it was "increasing the bidding threshold from 17,500 to 30,000 temporarily" and "We'll evaluate this at the first of the year" (November 8, 2017 minutes, pp.3 and 23). Before that vote the limit was $17,500. Orders tested against these lower limits are in [SUGGESTED_QUERIES_TESTED.md](SUGGESTED_QUERIES_TESTED.md).
 
 ## AA. Garbage and recycling
 
@@ -95,7 +108,9 @@ F. Basso Jr. has been paid $13,967,284.67 since 2016 (`data/garbage_contracts.cs
 - **Price.** The five-year contract went from $4,692,000 in 2019 (RES 247-19) to $8,219,500 in 2024 (RES 261-24), up 75%. **Corrected in the sixteenth review:** the new price includes $1,349,460 for carts, so collection alone rose about 46% ([finding UUU](NOTICES_RATES_AND_PRICES.md#uuu-correction-the-garbage-price)). The Board tabled the award on September 3, 2024 and passed it two weeks later.
 - **Competition.** The 2019 and 2024 resolutions don't say how many firms bid. In 2018 the only other recycling bid named was rejected as "non-compliant", with no detail (RES 17-18).
 - **Schools.** The school district's yearly share rose from $12,500 to $39,900, then $49,900 (RES 255-19 and 112-25).
-- **What it costs now (added December 25, 2026).** Garbage costs the Township $671,899.92 a year more than before January 2025, counting the carts. Against neighbors the price looks normal: about $168 a home for garbage alone, against $178 in Verona. Two of the savings claims made for the new system don't fit the bills ([IIIIII](NEWS_AND_BUSINESS_STATEMENTS.md)).
+- **What it costs now (added December 25, 2026).** Garbage costs the Township $671,899.92 a year more than before January 2025, counting the carts. Against neighbors the price looks normal: about $168 a home for garbage alone, against $178 in Verona. Two of the savings claims made for the new system don't fit the bills. By the exact tons on the county's bills, the dump saving was about $75,000 to $90,000, not "over $250,000" ([IIIIII](NEWS_AND_BUSINESS_STATEMENTS.md)).
+- **When residents heard** *(added in the thirtieth review)*. The Board awarded the contract on September 17, 2024. The first public explanation I can find was on November 21, 2024, two months later, when residents questioned the carts and the price (recording).
+- **The consultant who ran the bid.** DeFeo Associates advises the Township on garbage (RES 298-23, up to $30,000). It also has a contract with the county authority that sets the dump price Nutley pays ([county minutes, January 16, 2024](https://www.ecuanj.com/wp-content/uploads/2024/01/1066_001.pdf)). Scarpelli told a resident in 2015 that the consultant "may attend those meetings in a different capacity, not on our behalf" (September 1, 2015 minutes p.56). I found no gifts from the firm, and no sign the two jobs conflicted.
 - **Against.** Garbage prices rose widely in these years. The later contracts were bid, and I found no gifts from the firm.
 
 ## BB. The pond money and the old flood grant
@@ -110,6 +125,7 @@ F. Basso Jr. has been paid $13,967,284.67 since 2016 (`data/garbage_contracts.cs
 ## CC. Staff changes in purchasing and finance
 
 - **Purchasing.** The Board hired a new purchasing agent on September 16, 2025, after "a recent retirement" (RES 247-25). The first "confirming order" I can find in any posted agenda or resolution came three weeks later, on October 7. Late paperwork may have gone unreported before then.
+- **The contract itself** *(added in the thirtieth review)*. It runs three years, though State law limits professional-service contracts to 12 months ([VVVVVV](SUGGESTED_QUERIES_TESTED.md)). The purchasing agent is married to the Fire Chief, which both disclosed ([CONNECTIONS.md](CONNECTIONS.md)). While the job was vacant, the bid limit may have dropped to $17,500.
 - **Finance.** Deyanira Bartlett became finance chief on February 2, 2026 (RES 21-26), the fifth since early 2022. The 2025 audit mentions a "transition in personnel in December of 2025" (p.163), the month the chambers contract was certified.
 - **The audit disagrees with itself.** Page 161 says of violations "None were noted". Page 163 says there were "two instances where public contracts law was not properly followed".
 
@@ -128,17 +144,18 @@ F. Basso Jr. has been paid $13,967,284.67 since 2016 (`data/garbage_contracts.cs
 4. Advice from NW Financial, the Township's rescue-plan consultant, on the 2024 deadline. The Board hired it for "compliance and procedural issues" on July 21, 2026, backdated to January 1 (RES 175-26), and again for 2027 (RES 309-26).
 5. The State or co-op contract number for the SHI sound system.
 6. The State or co-op contract number for each of the 56 orders, starting with Ocean and Cifelli order 25-00886.
-7. Any resolution raising Nutley's bid limit between November 2017 and October 2025.
+7. Any resolution raising Nutley's bid limit between November 2017 and October 2025, and any notice to the auditor that the purchasing job was vacant in September 2025.
 8. The bid tabulations for garbage in 2019 and 2024.
 9. The FEMA payment notice for the $522,000.
+10. The quotes, orders and invoices for 24-01428, 24-02130, 24-02235, 24-02374, 24-02375, 24-04140 and 24-04141.
 
 ## Limits
 
 - Treasury's figures are what the Township reported. I haven't seen its working papers.
-- Vendors in the RES 47-26 table were matched by date and amount. Two of the seven weren't matched.
-- No minutes are on file for the June 6 and July 2, 2024, March 3 or August 18, 2026 meetings, or for the two rescue-plan meetings in November and December 2026.
+- Vendors in the RES 47-26 table were matched by date and amount. One of the seven, $615.93, isn't matched, because that night's bill list isn't posted.
+- No minutes are on file for the June 6 and July 2, 2024, March 3 or August 18, 2026 meetings, or for the two rescue-plan meetings in November and December 2026. I've since transcribed the Township's audio for the two 2024 nights.
 - The 56-order test reads scanned text. A misspelled vendor name could make an order look unnamed.
-- I used the State's bid limits for that test: $40,000 from July 2015, $44,000 from July 2020 and $53,000 from July 2025.
+- I used the State's bid limits for that test: $40,000 from July 2015, $44,000 from July 2020 and $53,000 from July 2025. Nutley's own limits were lower.
 
 ## Sources outside the Township record
 

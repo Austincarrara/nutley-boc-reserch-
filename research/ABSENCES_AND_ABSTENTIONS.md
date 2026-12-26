@@ -120,6 +120,7 @@ Added December 25, 2026.
 - **What the law asks.** Members must swear that they "personally reviewed" the audit's comments and recommendations (`2026-07-07_resolution_BOC_Resolutions_-_7-7-26_c38cec.pdf` p.17).
 - **What Kelly did.** On July 7, 2026 Kelly's signature is on that statement, and on a second copy with the auditor's action plan (pp.17 and 23). The same night Kelly said "Abstain" on certifying the audit (RES 168-26) and on the action plan (RES 169-26) (`2026-07-07_minutes_BOC_Minutes_-_7-7-26_e10b64.pdf` pp.23–24). The signed sheets agree.
 - **Why it stands out.** Kelly had voted yes on all eight earlier audit items I found with a recorded vote, from July 2020 to August 2025.
+- **A change of tone.** On July 2, 2024, on the 2023 audit, Kelly had said "everything is in great shape" with "very little" in the way of recommendations (Township recording, my transcription).
 - **What the audit said.** It told the Township to collect old grants and to "ensure proper record retention and adherence to public contracts law" (p.21). Before the second vote Evans said of the items, "None of them significant."
 - **Facts against.** The minutes give no reason, so I can't say it was a protest. Both items passed 4 to 0. An abstention isn't a "no".
 - **What would settle it.** Kelly's own answer.
@@ -138,7 +139,7 @@ On September 16, 2025, Evans said that on every 777 Bloomfield payment on the bi
 
 1. The signed vote sheet for RES 349-25, and any correction to it.
 2. The Clerk's own roll-call notes for August 16, 2022 and July 1, 2025.
-3. Minutes or recordings for December 3 and 17, 2024.
+3. The minutes of December 3 and 17, 2024. The Board approved both 5–0 in January 2025. The audio of December 3 is on the Township's site, and on it Tucci says "I abstain" on the first 777 Bloomfield Avenue vote. I found no recording of December 17.
 4. Any written excuse for Tucci on November 1, 2022 and December 17, 2024, and for Kelly on November 17 and December 31, 2025.
 5. Any written rule on when the Clerk marks "Not Voting" or "Absent/Excused".
 

@@ -113,7 +113,7 @@ Scarpelli works for Essex County (State pension file: $63,044) and serves as "Ex
 
 - **Finance chief.** Deyanira Bartlett was a Township consultant in 2025 ($14,935 paid on that order) and became Chief Financial Officer in February 2026. Both votes were 5-0. Bartlett disclosed outside income from Montclair and Livingston.
 - **Rescue squad.** Federal records show two pandemic loans to the squad in 2020: $113,109 on April 28 and $150,000 on June 12. The squad told the IRS that a former officer misappropriated money in 2019 and 2020. I found nothing that ties the loans to the loss, and no outcome in the criminal case.
-- **Zoning member's firm.** John Cafone's 2026 disclosure confirms ownership of Artistic Fence, which the Township has paid $32,076.77. The posted term ended December 31, 2025.
+- **Zoning member's firm.** John Cafone's 2026 disclosure confirms ownership of Artistic Fence, which the Township has paid $32,076.77 since 2016, or $60,337.03 since 2010 counting older bill lists ([SSSSSS](LIMITS_LIFTED.md#ssssss-firms-tied-to-zoning-board-members)). The posted term ended December 31, 2025.
 - **Former Township lawyers on the State payroll.** Joanne Cocchiola and Angelo Servidio are Superior Court judges. Angelo Cifelli is a deputy attorney general.
 
 ## Checked, with nothing found

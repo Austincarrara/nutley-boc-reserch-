@@ -42,7 +42,7 @@ Written December 25, 2026. This is the fifteenth review of the Nutley Board of C
 - An earlier contract may cover the soil work. ORD 3554 includes "site work" that is "necessary therefor or incidental thereto", so the Township may say the cleanup is part of the generator job. Treasury also lets towns amend older contracts "within substantially the same scope" (FAQ 17.16).
 - The State listing suggests the contamination was reported. The building also had three old underground tanks, now removed from use, so the listing may be about those instead.
 - Insurance or the State may pay some of the cost.
-- The posted copies of RES 136-24 and ORD 3554 have empty vote tables. I found no recorded vote for either, and none for the two December ordinances. That is a gap in the posted files, not proof of a missing vote.
+- The posted copies of RES 136-24 and ORD 3554 have empty vote tables. *Updated December 26, 2026:* the Township's recording of July 2, 2024 has the vote on ORD 3554. Evans, Tucci, Scarpelli and Kelly said yes ([WWWWWW](MEETINGS_WITHOUT_MINUTES.md#wwwwww-the-rescue-money-ordinance-was-called-yearly-bonding-at-its-hearing)). I still found none for RES 136-24 or the two December ordinances. That is a gap in the posted files, not proof of a missing vote.
 
 **Added in the sixteenth review.** Neither December ordinance has a legal notice on the Township's notices page, and the meeting notices gave the number of a parking ordinance. See [finding RRR](NOTICES_RATES_AND_PRICES.md#rrr-the-rescue-money-ordinances).
 

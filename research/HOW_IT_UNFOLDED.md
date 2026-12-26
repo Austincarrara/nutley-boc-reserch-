@@ -156,7 +156,7 @@ On the last two: the ethics law's list of "immediate family" stops at a spouse o
 | 2021 and 2022 | Officials promised a flood study after Storm Ida, and in September 2022 said the final report was about a month away | The Township paid $85,000 for it. I can't find it ([KKKKKK](NEWS_AND_BUSINESS_STATEMENTS.md)) |
 | Sept 19, 2023 | Evans called a bond sale "the annual commitment for capital spending" (p.39) | It included $1,294,881 for Storm Ida. In 2021 Evans had said that borrowing would depend on "insurance and FEMA settlement dollars" |
 | June 3, 2025 | Mayor Kelly, before the Prism vote: "I assume no one has any questions" (p.11) | Commissioners had been given the form "on or about June 2", and it was changed after the vote |
-| June 11, 2026 | The new garbage system "saved over $250,000 in fees at the dump" | At most $159,346.42, while collection rose $671,899.92 a year with the carts ([IIIIII](NEWS_AND_BUSINESS_STATEMENTS.md)) |
+| June 11, 2026 | The new garbage system "saved over $250,000 in fees at the dump" | About $75,000 to $90,000, while collection rose $671,899.92 a year with the carts ([IIIIII](NEWS_AND_BUSINESS_STATEMENTS.md)) |
 | Sept 16, 2025 | Evans said Tucci abstained on "every item of the payments" for 777 (p.46) | Three bill lists with $3,180,000 for 777 have Tucci voting "Aye" with no exception |
 
 ## The firms that keep turning up
@@ -205,6 +205,8 @@ Table: [`data/case_firms.csv`](data/case_firms.csv).
 | The schools were first in line, ran out of money, and the Township stepped in | Best | Their closed sessions end the week they learned of the shortfall, and the Township's search starts that October |
 | The investors saw a cheap building and guessed right | Good | They bought 38 condos next door the same day, which the Township hasn't bought. Tucci says there was a for-sale sign |
 | Someone told the investors a public buyer was coming | Can't rule out | Tucci sat on the committee six months before the sale. But nothing on file shows anyone told anyone anything, and the 2021 study was public |
+
+**What the tape adds** *(thirtieth review)*. The purchase was introduced on December 3, 2024, a night with no posted minutes. On the recording Evans says "for $9.8 million dollars we will be able to acquire uh 777 … fully improved and ready for use by the school district in time for september of 2025". A school official says "Two years ago, our boards through subcommittees began an open dialogue", which puts the start near December 2022. Tucci says "I abstain".
 
 **In fairness:** Tucci abstained on every direct vote on 777 that I can find, says "I have no interest whatsoever in that building", and says they stepped out of the school meetings about it. I found no campaign gifts from the owners.
 
@@ -289,6 +291,8 @@ In public, Petracco mentioned "some wrongdoings" by one person. The resolutions 
 The Board voted the money in July 2024 for a generator, its own chambers and two other jobs. It hired the chambers builder on December 31, 2025, a year after the federal deadline to commit the money. On December 3, 2026 it moved $108,700 left from the generator to a fuel-spill cleanup, four weeks before the deadline to spend it.
 
 - **Came out ahead:** the Board's chambers, with $502,479.68 set aside, and the Public Safety Building, with a $1,015,300 generator.
+- **Bought early, then moved off the account** *(thirtieth review)*. In 2024 the chambers' share was charged for furniture ($13,395.75) and for two orders to a small builder, Manor Construction ($42,525). In March 2026 the Board moved all of them to the yearly budget. A third Manor order brought that firm to $66,925 for the year, each order under the $30,000 bid limit and none named in public ([PPPPPP](SUGGESTED_QUERIES_TESTED.md)).
+- **What residents heard:** at the hearing, the ordinance was called yearly bonding ([WWWWWW](MEETINGS_WITHOUT_MINUTES.md)).
 - **Carries the risk:** local taxpayers, if the Treasury asks for any of it back.
 - **What would settle it:** the contracts signed by December 31, 2024. Letter 9 asks for them. More in [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md).
 
@@ -352,7 +356,7 @@ These are now in the letters in [ACTION_PLAN.md](ACTION_PLAN.md). None has been 
 # Limits
 
 - **I can show order, not motive.** One thing coming after another doesn't mean the first caused it.
-- **Minutes are thin** for 2024 and 2026. Only 9 of 24 meetings are on file in each year, so a missing explanation may have been given out loud.
+- **Minutes are thin** for 2024 and 2026. Only 8 of 25 meeting nights in 2024 and 9 of 28 in 2026 have them online, so a missing explanation may have been given out loud. I have since listened to the 10 nights of 2024 that have Township audio ([MEETINGS_WITHOUT_MINUTES.md](MEETINGS_WITHOUT_MINUTES.md)).
 - **Closed sessions are closed.** I know the topics listed, not what was said. The school sessions may have been about another property.
 - **The legal readings are mine** and need confirming.
 - School board votes were read by hand from 97 sets of minutes, so the count of split votes is a minimum.

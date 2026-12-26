@@ -73,6 +73,8 @@ The older repo pointed out that Robert Grogan and John Canella appear in both ow
 | Sept 3, 2024 | Tax deal for Diamond Spring (ORD 3562), 12 days after the land was sold | **Abstain** |
 | Jan 7, 2025 | Moving the tax deal to the new owner (ORD 3576) | Yes, and seconded |
 
+**The plan wasn't public when it was introduced.** On July 19, 2022 a resident asked to see the Diamond Spring plan the Board had just introduced. The answer was "there is a plan that will be available i believe after this meeting" (Township recording, my transcription).
+
 **What this may mean.** Another report here called the abstain-then-yes pattern inconsistent. This timeline offers an ordinary reason: once the brother's partners had sold, there was no conflict left. No minutes are on file for June 6 or September 3, 2024, so no reason is recorded.
 
 **The open question** is when the partnership began. If it was before July 6, 2023, Tucci seconded and voted for an agreement with the brother's business partners. 777 Nutley's formation papers and its contract with Roche would settle that. I found nothing showing that Tucci or the brother had a stake in Diamond Spring.

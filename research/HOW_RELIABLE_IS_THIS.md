@@ -6,7 +6,7 @@ Written December 25, 2026, as the twenty-fifth review, and updated in each revie
 
 - **Copying figures and votes: reliable.** Almost every payment and every vote sheet I tested matches its page.
 - **Having every payment: it wasn't, and now it nearly is.** About $12.2 million of payments were missing from the data. They are now added back, and 246 of 257 bill lists match their own printed totals.
-- **Working out what they mean: less reliable.** I found at least thirty mistakes in my own work, nineteen of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
+- **Working out what they mean: less reliable.** I found at least thirty-five mistakes in my own work, twenty-four of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
 - **"Not found" is the weakest kind of claim here.** Many recent votes and minutes aren't posted, so it often means only that.
 
 ## What I tested
@@ -27,14 +27,14 @@ The retest also found records I had missed: six more votes on bids for the [Owen
 
 ## Where the records run out
 
-| Year | Meeting nights with an agenda | With Board minutes on file | Agenda resolutions | With a vote on file |
+| Year | Nights the Board met | With minutes posted | Agenda resolutions | With a vote on file |
 |---|---:|---:|---:|---:|
 | 2023 | 24 | 23 | 316 | 308 |
-| 2024 | 24 | 9 | 352 | 261 |
-| 2025 | 25 | 21 | 363 | 319 |
-| 2026 | 24 | 9 | 396 | 202 |
+| 2024 | 25 | 8 | 352 | 261 |
+| 2025 | 26 | 21 | 363 | 319 |
+| 2026 | 28 | 9 | 396 | 202 |
 
-So for 2024 and 2026, "I found no vote" or "nobody explained it" is weak evidence by itself. There are also no separate bill lists on file before 2016.
+So for 2024 and 2026, "I found no vote" or "nobody explained it" is weak evidence by itself. The Township's recordings help: I transcribed 16 nights, and three of them show what happened to 38 more resolutions from 2024 ([MEETINGS_WITHOUT_MINUTES.md](MEETINGS_WITHOUT_MINUTES.md)). There are no separate bill lists on file before 2016. Older ones sit inside the minutes, and I have now read 113 of them.
 
 ## What the checking script proves
 
@@ -42,7 +42,7 @@ So for 2024 and 2026, "I found no vote" or "nobody explained it" is weak evidenc
 
 - **It proves** that I copied most of the words and figures correctly and added them correctly.
 - **It doesn't prove** that I chose the right things to compare, read a law correctly or guessed a reason correctly.
-- **It can't recheck** outside websites, such as FEMA, EPA, the IRS or State permit data.
+- **It can't recheck** outside websites, such as FEMA, EPA, the IRS or State permit data, or the recordings.
 - **I overstated one thing.** I told you several times that the checks pass "on both database copies". The second copy has no audit PDFs beside it, so 125 checks of audit figures were skipped there. As I add checks, that count grows. They do pass on the main copy. The script now says how many it skips.
 
 ## My mistakes, and what each one taught
@@ -79,6 +79,11 @@ So for 2024 and 2026, "I found no vote" or "nobody explained it" is weak evidenc
 | The $85,000 flood study came up in public only once after it was hired (caught before publishing) | Several times. In September 2022 Scarpelli said the final report was about a month away | I searched only for pages that named the engineer | Search for the subject, not just the name |
 | Scarpelli was the first to tell residents the settlement limits what can be said (caught before publishing) | The Township Attorney, Tucci, Petracco and Kelly had said so in October 2026 | I read the last meeting first | Read every mention in date order |
 | 200 Metro Boulevard paid $198,692 less than its guaranteed minimum | It probably paid what it owed. The building was finished in March 2022, and its payments fit that start | I took the start year from the Township's budget, not from when the building opened | Check when a payment starts before adding up a shortfall |
+| On 11 nights since 2024 no posted record shows how anyone voted | Recordings fill in six of them | I had never opened the Township's audio files | List every kind of record before saying one isn't there |
+| There was no sign of orders split to stay under the bid limit | Fifteen groups are each under Nutley's limit and together over it | I looked only for bunching near the line, and used the State's maximum | Use the town's own limit, and read neighboring order numbers |
+| $5,057,810 of sewer costs left the tax bill in two years | $5,243,724 | I left out $185,914 of pay printed on the same slide | Add every line on the page |
+| $13,395.75 of the chambers' rescue money matched no payment | It was two furniture orders paid with one check | I matched payments one at a time | Try adding payments made on the same day |
+| 9 of 24 meetings in 2024 have minutes | 8 of 25 | One file posted as minutes holds resolutions, and I missed a meeting | Open a file before counting it |
 
 ## What I left out, and where it is
 
@@ -91,7 +96,8 @@ I don't want you to think you've seen everything. These are the kinds of facts I
 | Names in medical leave, sick-day and tax-exemption votes | Private health and family facts | Resolution packets on the Township's website |
 | Rank-and-file employees | They don't make the decisions | Resolution packets and State pension data |
 | Home addresses, including the 8,303 in your older repo's app | Safety | Your own copy of that repo |
-| Residents who spoke, bought surplus items or got refunds | They are private people | Minutes and bill lists |
+| Residents who spoke, bought surplus items or got refunds | They are private people | Minutes, recordings and bill lists |
+| What was said on the recordings about health, families and deaths | Private, even for officials | The recordings on the Township's site |
 | Donors who share only a surname with an official or contractor | A shared surname proves nothing | State campaign finance site |
 | One common name that also appears on a State barred list | I couldn't tell if it was the same person. The Township paid that name $98, years after the listing ended | [State Treasury barred lists](https://www.nj.gov/treasury/revenue/debarment/) |
 | Police discipline cases | The records I saw aren't about the Board | The State's yearly major-discipline reports |
@@ -111,6 +117,7 @@ These sites block automated reading or need a sign-in. You can open them in a br
 | New Jersey courts | Lawsuits, the affordable housing case and the rescue squad case |
 | Federal securities site (SEC) | The owner's filings on 200 Metro Boulevard |
 | State Labor Department | Its list of contractors barred from public jobs. Its list of employers who owe wages can be read, and I checked it |
+| YouTube | Full videos of most 2026 meetings. Its rules bar programs from downloading them. [How to get the words by hand](MEETINGS_WITHOUT_MINUTES.md#meetings-i-still-cant-fill-in) |
 | Several local news sites | Stories I saw only as search summaries, or not at all |
 
 ## How to use this fairly

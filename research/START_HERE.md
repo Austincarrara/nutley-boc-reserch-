@@ -1,6 +1,6 @@
 # Start here
 
-This folder holds 29 rounds of research on the Nutley Board of Commissioners: 32 reports, 152 labelled findings and 154 tables. This page says what to read first and how to read it.
+This folder holds 30 rounds of research on the Nutley Board of Commissioners: 35 reports, 163 labelled findings and 169 tables. This page says what to read first and how to read it.
 
 **Want the story instead of a list?** Read [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md). It follows ten episodes from the first vote to the last payment, and says who decided, who came out ahead and who paid.
 
@@ -19,6 +19,8 @@ The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
 
 **These ten score highest.** The score combines how firm the facts are, how much it matters, and how likely an ordinary explanation is.
 
+**New in the thirtieth round:** Evans told the Board the 2024 budget couldn't pass without moving sewer costs off the tax bill, and residents weren't told ([OOOOOO](HOUSING_SEWER_AND_TRUST_FUNDS.md#oooooo-the-sewer-move-and-the-public-vote-it-avoided)).
+
 | Rank | | In plain words | Amount | It might be fine because | Ask with |
 |---:|---|---|---:|---|---|
 | 1 | 8 | Police and fire vehicles were bought without bids as an "emergency", 27 months after the storm it cites | $156,579 | A State contract may have covered them, and cars were scarce | Letter 17 |
@@ -36,7 +38,7 @@ The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
 
 - **One finding:** findings B to J have letters only in [FINDINGS.md](FINDINGS.md). For the rest, search the report for the letters. For the grades, open [`data/findings_index.csv`](data/findings_index.csv). GitHub shows it as a table with a search box.
 - **A person or firm:** search this repository on GitHub for the name. Also try a misspelling, because many pages are scans.
-- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 154 tables holds and which report uses it.
+- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 169 tables holds and which report uses it.
 - **A topic:** use the list below.
 
 | Topic | Report |
@@ -66,6 +68,9 @@ The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
 | Health costs and ambulance billing | [HEALTH_COSTS_AND_AMBULANCE_BILLING.md](HEALTH_COSTS_AND_AMBULANCE_BILLING.md) |
 | Legal notices and new rates | [NOTICES_RATES_AND_PRICES.md](NOTICES_RATES_AND_PRICES.md) |
 | Your earlier research, checked | [EARLIER_RESEARCH_REVIEW.md](EARLIER_RESEARCH_REVIEW.md) |
+| Missing minutes, and what the recordings say | [MEETINGS_WITHOUT_MINUTES.md](MEETINGS_WITHOUT_MINUTES.md) |
+| The five database searches another AI suggested, tested | [SUGGESTED_QUERIES_TESTED.md](SUGGESTED_QUERIES_TESTED.md) |
+| Which limits on this research I lifted, and what that turned up | [LIMITS_LIFTED.md](LIMITS_LIFTED.md) |
 
 ## How to read a grade
 
@@ -79,10 +84,10 @@ The index answers several separate questions. Older pages mix them together in w
 | `ordinary_explanation` | How likely is an innocent answer? | Weak, Possible, Likely |
 | `records_posted` | For "not found" claims, what share of the needed records is on file? | 0 to 1 |
 | `chance_it_holds` | How likely is it that no part of the claim needs correcting? | Percent |
-| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 152 |
+| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 163 |
 | `how_steady` | How often it stays in the top 30 when I vary the weights | Percent |
 
-"High" in both means the facts are firm and the question is serious. Twelve of the 152 findings are in that group. The scores show where to look first, not what is true.
+"High" in both means the facts are firm and the question is serious. Twelve of the 163 findings are in that group. The scores show where to look first, not what is true.
 
 | `rests_on` says | It means | The usual way it goes wrong |
 |---|---|---|
@@ -92,6 +97,7 @@ The index answers several separate questions. Older pages mix them together in w
 | Match | Two names, dates, amounts or addresses are the same | Different people share names |
 | Law reading | It depends on how I read a law or rule | A lawyer or the State may read it differently |
 | Outside | It comes from a federal, State or other outside record | It can be out of date, and my script can't recheck it |
+| Recording | I transcribed it from a Township recording with a computer program | The program can mishear a word, and voices aren't always named |
 
 ## How to check a claim yourself
 

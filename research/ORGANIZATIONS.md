@@ -65,10 +65,10 @@ The full sequence is in `data/rescue_squad_timeline.csv`.
 
 ## 4. The Raiders booster club
 
-- **Payments.** 126 payments totalling $272,750.71 since 2016, all charged to Tucci's department, Parks and Public Property. The largest was $14,632.52 on December 19, 2023. The bill lists don't say what any of them bought.
+- **Payments.** 126 payments totalling $272,750.71 since 2016, all charged to Tucci's department, Parks and Public Property. Older bill lists take it to 144 payments and $304,789.33 since October 2012 ([`data/raiders_by_year.csv`](data/raiders_by_year.csv)). The largest was $14,632.52 on December 19, 2023. The bill lists don't say what any of them bought.
 - **No agreement found.** The agendas list the club only for raffle licenses. In 2024 the payments came to $45,091.94. The bid limit that year was $44,000, but it applies to similar purchases, and these may not be similar.
 - **Tax status.** The IRS lists Nutley Jr Raiders Booster Club Inc (45-2061950) as losing its charity exemption on May 15, 2014, with no reinstatement. I found no newer filing. The club may now use a different tax number.
-- **Gifts.** The club gave Tucci's campaign $2,775 in 2023 and 2024. A charity with 501(c)(3) status may not give to a campaign, so it matters what status the club had at the time. I found no gift from the club to another commissioner.
+- **Gifts.** The club gave Tucci's campaign $2,775 in 2023 and 2024. A charity with 501(c)(3) status may not give to a campaign, so it matters what status the club had at the time. I found no gift from the club to another commissioner. It got $39,920.24 in the three years before its first gift and $114,521.07 in the three years after. The earlier years include the pandemic, and it got $39,904.23 in 2017 with no gifts.
 - **It stands alone.** I compared the names of the 94 local groups still on the IRS revoked list with the bill lists. I found no substantial payments to any of the others.
 - **Against.** The club supports a Township youth program, and Tucci has thanked it in public. Paying a parents' club for uniforms or referees could be routine.
 

@@ -8,7 +8,7 @@ Twenty-ninth review, December 25, 2026. I read what news outlets, developers, th
 - **A flood study with no answer.** The Township paid Pennoni $85,000 to study flooding after Storm Ida. In September 2022 Scarpelli told a resident the final report was about a month away. I can't find it, and nobody said what it found when the Board voted on Prism's plans in 2025.
 - **A neighbor's lawsuits.** A lumber yard says water from the old Roche site floods it. It has sued twice. A letter denying insurance coverage for its case reached the Planning Board in 2026.
 - **An older Roche lawsuit residents may not know about.** Homeowners got $17.5 million in a settlement over contamination. The Township was pulled into the case and settled for $0, in a vote that wasn't on the agenda.
-- **Two garbage claims don't fit.** The price rose more than residents were told, and the savings at the dump were smaller.
+- **Two garbage claims don't fit.** The price rose more than residents were told, and the savings at the dump were about a third of what was claimed.
 
 ## The statements, checked
 
@@ -21,7 +21,7 @@ Twenty-ninth review, December 25, 2026. I read what news outlets, developers, th
 | Mar 6, 2025 | Mayor Kelly | "We are confident of prevailing on appeal" | The Board settled three months later |
 | May 6, 2025 | Evans | The 777 deal "eliminated the need for an $80 million referendum" | I can't find a school document with that figure |
 | July 9, 2025 | Prism | "slated for a major data center or other permitted use" | Partly right. The plan allows it, but an agreement and a site plan are still needed |
-| June 11, 2026 | Mayor's address | "The town saved over $250,000 in fees at the dump" | At most $159,346.42 |
+| June 11, 2026 | Mayor's address | "The town saved over $250,000 in fees at the dump" | About $75,000 to $90,000, from the exact tons on the county's bills |
 | Sept 28, 2026 | Evans, on 777 | "Taking a three-story building down to its shell and rebuilding it" | Permits declare $1,256,000 of work |
 | Oct 6, 2026 | Petracco, on when the settlement was signed | "data centers wasn't really a hot topic in America" | The Zoning Board had asked for a definition twice before then, and the Mayor had answered a claim about one |
 | Oct 8, 2026 | Prism | Legal challenges "all resolved in Prism’s favor" | Partly right. One ruling was, and the rest settled. The lumber yard's suit was still open in June 2026 |
@@ -59,15 +59,16 @@ All 22, with sources: [`data/statements_vs_records.csv`](data/statements_vs_reco
 | November 30, 2021 | Scarpelli, to a flooded resident: "We've commissioned our engineers to do a study of not only all the collection system, but the rivers" |
 | January 18, 2022 | The Board votes to hire Pennoni for it, without bids, for up to $85,000 (RES 28-22) |
 | **September 20, 2022** | Scarpelli, by then Mayor, says a first draft is due "within the next week or so", and "hopefully within the - a month, we'll have the final report" |
+| **February 21, 2023** | A Board member, asked by a resident: "We have a draft of the report from our engineers. We're going through it at present and I would hope within the next two or three weeks we'll be able to make that public" (recording, from 1,959 seconds) |
 | July 1, 2025 | A lawyer for the lumber yard, on Pennoni's study: "I don't know what they came to". No official who answers mentions a result. The Board then approves both of Prism's plans, 5–0 |
 | July 15, 2025 | The last payment. The total is **$85,000.00 in 11 payments** |
 | May 20, 2026 | The Planning Board hears that Township staff "are trying to put a study together" on drainage at single-family homes. The minutes don't mention the one already paid for |
 
 I searched the minutes, agendas, news posts and attachments since 2022. **I found no report, no draft and no statement of what the study found.** No later vote gives it as a reason, and neither of the plans approved for Prism mentions it. They tell the developer to follow State flood rules.
 
-**In fairness.** Only $5,185 had been paid when Scarpelli spoke of a draft. Most of the rest came over the next two years, so the work may simply have run late. In October 2026 Pennoni told the Planning Board it is looking at stronger rules for smaller projects, which may have grown out of the study.
+**In fairness.** Only $5,185 had been paid when Scarpelli spoke of a draft. Most of the rest came over the next two years, so the work may have run late. *(Added in the thirtieth review: the February 2023 recording weakens this. By then the Board had a draft in hand and meant to publish it within weeks.)* In October 2026 Pennoni told the Planning Board it is looking at stronger rules for smaller projects, which may have grown out of the study.
 
-**What would settle it:** the first draft Scarpelli described, and the latest version.
+**What would settle it:** the draft the Board was reading in February 2023, and the latest version.
 
 ## MMMMMM. The lumber yard's lawsuits
 
@@ -123,20 +124,23 @@ Nutley switched to a semi-automated system with new carts in January 2025.
 
 **"Only brings a 32-percent increase."** The hauler's monthly garbage price went from $81,000 to $114,500.66, which is **41%**. The figure is close to 32% only if the unchanged recycling price is averaged in, and the carts are left out. With the carts, garbage costs the Township **$671,899.92 more a year**.
 
-**"Saved over $250,000 in fees at the dump."**
+**"Saved over $250,000 in fees at the dump."** *(Updated in the thirtieth review, with the actual tons.)* The Township has never published how much trash it dumps, though a resident asked on May 6, 2025. The bills give it away. The county charged **$74.00 a ton** in both 2024 and 2025, and all 32 dump bills since January 2024 are exact tons at that price.
 
-| Dump bills by month of service | Amount |
-|---|---:|
-| 2024 | $916,624.68 |
-| 2025, as posted, with one bill list missing | $757,278.26 to $771,829.62 |
-| **Most it could have saved** | **$159,346.42** |
-| Likely saving, with an average bill added for the missing list | $82,027 to $96,578 |
+| | 2024 | 2025 | Change |
+|---|---:|---:|---|
+| Tons, over the 11 months I can compare | 11,449.04 | 10,233.49 to 10,430.13 | Down 8.9% to 10.6% |
+| **Saved on those months** | | | **$75,399 to $89,951** |
+| What the promised 20% would have been | 12,386.82 for the year | | $183,325 |
 
-**In fairness.** Dump bills did fall, by about 9% to 11%. If the dump's price per ton also rose, less trash was thrown out than the bills suggest. The Township hasn't published tonnage, though a resident asked for it on May 6, 2025.
+- **The promise.** On November 21, 2024 Kelly told residents that sealed carts would mean "a 20 reduction in our tipping fees" (recording). The Township's own post said "up to 20 percent".
+- **The result.** Tons fell by about half of that, and the saving is about a third of the $250,000 claimed.
+- **One bill looks like an estimate.** September 2025 is exactly 1,000.00 tons.
+
+**In fairness.** The drop is real, and tons in 2026 were still 6.9% below the same months of 2024. March 2025 is left out because that night's bill list isn't posted, and one 2026 list holds two bills whose months aren't clear, which is why there is a range. The $250,000 may count something other than county bills.
 
 **The price itself looks normal.** Nutley pays about $168 a home for garbage alone, against about $178 in Verona. With recycling it pays about $210, or $243 counting the carts. Cedar Grove pays $220 and Belleville $266. Cedar Grove uses the same hauler, and its price also covers yard waste.
 
-Tables: [`data/garbage_and_dump_by_year.csv`](data/garbage_and_dump_by_year.csv), [`data/garbage_price_by_town.csv`](data/garbage_price_by_town.csv).
+Tables: [`data/dump_tons_by_month.csv`](data/dump_tons_by_month.csv), [`data/garbage_and_dump_by_year.csv`](data/garbage_and_dump_by_year.csv), [`data/garbage_price_by_town.csv`](data/garbage_price_by_town.csv).
 
 ## LLLLLL. The $80 million school referendum
 
@@ -144,7 +148,7 @@ Officials have said at least six times since January 2025 that buying 777 Bloomf
 
 - **There was a real plan.** On April 24, 2023 the school board voted to send the State a project list for "a proposed upcoming Referendum".
 - **It covered seven schools,** not one. It included a middle school addition, auditoriums at four elementary schools and stair towers at the high school.
-- **It gives no price,** and I found no school document that does.
+- **It gives no price,** and I found no school document that does. On December 3, 2024 a school official told the Board a middle school expansion was "estimated just a few years ago at over $80 million" (recording, from 1,293 seconds). So the figure did come from the school side, but the estimate itself isn't posted.
 - **So it isn't the same work.** The 777 purchase and $1.9 million of middle school work replace part of that list. What happened to the rest isn't stated.
 
 **A date worth knowing.** On June 26, 2023 the superintendent's goals called for a joint agreement with the Commissioners and a referendum by June 2024. That was public six months before the investors bought 777.
@@ -163,7 +167,7 @@ Officials have said at least six times since January 2025 that buying 777 Bloomf
 
 ## Records to request
 
-[Letter 21](ACTION_PLAN.md) asks for the flood study and the dump tonnage. [Letter 22](ACTION_PLAN.md) asks for the insurance letter and the Roche settlements. [Letter 9](ACTION_PLAN.md) already asks for the Prism settlement.
+[Letter 21](ACTION_PLAN.md) asks for the flood study and for the two months of dump bills that are missing. [Letter 22](ACTION_PLAN.md) asks for the insurance letter and the Roche settlements. [Letter 9](ACTION_PLAN.md) already asks for the Prism settlement.
 
 ## Limits
 

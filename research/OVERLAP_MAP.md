@@ -94,7 +94,7 @@ I listed every road contract I found that was awarded after sealed bids since 20
 
 **Facts against.** A few local pavers splitting a town's road work is what you'd expect. In both tables the highest bid is more than 30% above the lowest, which fits real competition. Testing for turn-taking needs the losing bids.
 
-**A shared address.** Another paving firm, Cross Roads Pavement Maintenance, printed 81 Franklin Avenue on its Township papers from 2012 to 2017. Cifelli & Son has used the same address since 2014. In 2017 Parks "received two quotes" and hired Cross Roads (RES 134-17). The resolution doesn't say who gave the other quote. The two may simply share a building. `[LEAD-UNVERIFIED]`
+**A shared address.** Another paving firm, Cross Roads Pavement Maintenance, printed 81 Franklin Avenue on its Township papers from 2012 to 2017. Cifelli & Son has used the same address since 2014. In 2017 Parks "received two quotes" and hired Cross Roads for $17,400 (RES 134-17). That was $100 under Nutley's limit at the time, $17,500, so no sealed bids were needed. The resolution doesn't say who gave the other quote. The two may simply share a building. `[LEAD-UNVERIFIED]`
 
 **Credit where due.** In late 2025 the Township began posting some bid tallies. There are four on file, including Bloomfield Avenue. That is the only reason this finding was possible.
 

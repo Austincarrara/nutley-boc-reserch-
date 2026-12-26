@@ -1,10 +1,11 @@
 group,item,tested,wrong_or_missing,weight,basis,note
-Evidence,Printed,133,0,1.0,measured,"Findings that use it, and how many I later had to correct because of it"
-Evidence,Math,50,10,0.79,measured,Same
-Evidence,Match,17,2,0.86,measured,Same
-Evidence,Not found,38,6,0.83,measured,Same. It is then multiplied by the share of records on file for those years
-Evidence,Outside,21,,0.9,judged,"I know of no error, but my script can't recheck these sites"
-Evidence,Law reading,14,,0.7,judged,No lawyer or State office has confirmed any of them
+Evidence,Printed,143,0,1.0,measured,"Findings that use it, and how many I later had to correct because of it"
+Evidence,Math,54,13,0.75,measured,Same
+Evidence,Match,18,2,0.87,measured,Same
+Evidence,Not found,43,8,0.81,measured,Same. It is then multiplied by the share of records on file for those years
+Evidence,Outside,22,,0.9,judged,"I know of no error, but my script can't recheck these sites"
+Evidence,Law reading,16,,0.7,judged,No lawyer or State office has confirmed any of them
+Evidence,Recording,2,,0.95,judged,"Township audio, transcribed by my computer. Key quotes were checked with a second, stronger pass"
 Single source,A signed vote sheet,4677,17,0.996,measured,Sheets that disagree with what was said aloud
 Single source,"A payment line, as printed",55018,140,0.997,measured,Its amount is on the page the table cites
 Single source,A donor who shares only a surname with a paid firm,45,19,0.58,measured,Donors who told the State where they work: 26 of 45 worked for that firm
@@ -13,10 +14,10 @@ Records on file,2023 votes,316,8,0.97,measured,Agenda resolutions with a vote on
 Records on file,2024 votes,352,91,0.74,measured,Agenda resolutions with a vote on file
 Records on file,2025 votes,363,44,0.88,measured,Agenda resolutions with a vote on file
 Records on file,2026 votes,396,194,0.51,measured,Agenda resolutions with a vote on file
-Records on file,2023 minutes,24,1,0.96,measured,Meeting nights with an agenda that have minutes
-Records on file,2024 minutes,24,15,0.38,measured,Meeting nights with an agenda that have minutes
-Records on file,2025 minutes,25,4,0.84,measured,Meeting nights with an agenda that have minutes
-Records on file,2026 minutes,24,15,0.38,measured,Meeting nights with an agenda that have minutes
+Records on file,2023 minutes,24,1,0.96,measured,"Nights the Board met, and those with minutes posted"
+Records on file,2024 minutes,25,17,0.32,measured,"Nights the Board met, and those with minutes posted"
+Records on file,2025 minutes,26,5,0.81,measured,"Nights the Board met, and those with minutes posted"
+Records on file,2026 minutes,28,19,0.32,measured,"Nights the Board met, and those with minutes posted"
 How much it matters,High,,,1.0,judged,If there is no good explanation
 How much it matters,Medium,,,0.6,judged,If there is no good explanation
 How much it matters,Low,,,0.3,judged,If there is no good explanation
