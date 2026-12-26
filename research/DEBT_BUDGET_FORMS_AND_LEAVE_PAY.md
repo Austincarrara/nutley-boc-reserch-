@@ -91,7 +91,7 @@ When staff leave, the Township pays them for some unused sick and vacation days.
 
 - **Total paid out over ten years: $4,019,415.04.** The 2025 payout was the largest.
 - **The public was told it was nearly covered.** On May 1, 2018, Evans said "80 percent of it is fully funded. There is another 20 percent that we will fund over time" (minutes p.15). That was right for 2017. It has gone the other way since. The yearly report Evans was presenting that night is the only one I found posted.
-- **Required boxes are blank.** The 2024, 2025 and 2026 forms leave out the amount set aside and the number of employees covered by the State's 2007 and 2010 limits. The rules ask for both (N.J.A.C. 5:30-15.3).
+- **Required boxes are blank.** The 2024, 2025 and 2026 forms leave out the amount set aside and the number of employees covered by the State's 2007 and 2010 limits. The rules ask for both (N.J.A.C. 5:30-15.3). The yearly project plans were blank too, in 2022 and 2023 ([AAAAAAAA](WATER_MONEY_AND_SUPPLY.md#aaaaaaaa-no-plan-then-4974027-of-projects)).
 - **Some counts can't be right.** The 2025 form values 12,060.53 Public Safety sick days at $137,880.97, about $11 a day. The 2024 form values 1,068.50 Public Works sick days at $7,639.50, about $7 a day.
 - **Copied totals.** The 2009, 2010 and 2011 budgets print the same total, $2,016,510.12. The 2012, 2013 and 2014 budgets all print $2,341,691.43.
 

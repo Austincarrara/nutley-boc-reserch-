@@ -85,7 +85,7 @@ Until 2024 the property tax paid for sewers. The Board then set up a sewer utili
 
 **In fairness.** Evans didn't hide this. On September 16, 2025 Evans said "the taxes did not go down", because other costs rose by more than the amount removed (p.50). Without the move, taxes would have risen more. On June 26, 2024 Evans told the Board, "we didn't reduce the budget by $2.8 million. We transferred $2.8 million to another vehicle" (my transcription of the Township's recording). State law required the Township to lower its tax limit for the move, and it did. Sewer charges are also paid by some properties that pay no property tax. The move had a second purpose: see [OOOOOO](#oooooo-the-sewer-move-and-the-public-vote-it-avoided).
 
-**A claim that doesn't fit.** The 2026 budget slides say the utility "has zero impact on your tax levy". They also say $500,000 of water and sewer use by municipal and school buildings was "absorbed" without raising taxpayers' costs (p.16). Page 9 of the same slides lists that $500,000 among the reasons the budget went up.
+**A claim that doesn't fit.** The 2026 budget slides say the utility "has zero impact on your tax levy". They also say $500,000 of water and sewer use by municipal and school buildings was "absorbed" without raising taxpayers' costs (p.16). Page 9 of the same slides lists that $500,000 among the reasons the budget went up. *Added December 26, 2026:* the vote behind it dropped $702,982.53 of planned rate increases the same night ([ZZZZZZZ](WATER_MONEY_AND_SUPPLY.md#zzzzzzz-the-2026-swap)).
 
 **An open question for seniors.** On January 21, 2025 a resident asked about the State's senior tax freeze, which covers property tax but not a separate sewer bill. Evans said "we don't have an answer yet" (pp.39–41). I found no later answer.
 
@@ -109,6 +109,8 @@ For one- to four-family homes, each quarter:
 - On October 1, 2024 Evans defended the new system by saying small households in nice homes "are subsidizing the use elsewhere" (p.36). These rates move the other way.
 
 **In fairness.** Utilities have fixed costs no matter how much water people use, so a higher base charge is common. The change to averaging should help people who water lawns.
+
+*Added December 26, 2026:* more than a third of the water Nutley buys is never billed, so customers pay for it through these prices ([NNNNNNN](WATER_MONEY_AND_SUPPLY.md#nnnnnnn-more-than-a-third-is-never-billed)). The Board approved up to $12,000 for a rate study, and I can't find it posted ([VVVVVVV](WATER_MONEY_AND_SUPPLY.md#vvvvvvv-the-water-model-and-the-rate-study)).
 
 ## CCC. The 2025 tax limit
 

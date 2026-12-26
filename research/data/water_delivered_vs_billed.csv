@@ -1,0 +1,11 @@
+year,bills_found,million_gallons_delivered,water_rents_levied,price_per_1000_cubic_feet,million_gallons_billed_at_most,not_billed_at_least,percent_not_billed_at_least,delivery_charge_on_the_gap,note
+2016,12,1114.14,4304710.64,40.48,795.5,318.6,28.6,175067,
+2017,12,1087.37,4039454.03,40.48,746.5,340.9,31.3,196644,
+2018,11,1181.7,3979957.88,40.48,735.5,446.2,37.8,262557,"the two years average 1,181.70: one bill for July 2018 came late"
+2019,13,1181.7,4049518.86,40.48,748.3,433.4,36.7,255026,"the two years average 1,181.70"
+2020,12,1190.01,4360863.36,40.48,805.9,384.1,32.3,240948,
+2021,12,1211.83,4144246.32,40.48,765.8,446.0,36.8,288184,
+2022,12,1177.28,4165922.34,40.48,769.8,407.5,34.6,268542,
+2023,11,1171.16,4153868.76,40.48,767.6,403.6,34.5,281915,
+2024,12,1172.03,4356379.97,40.48,805.0,367.0,31.3,241884,"price rose July 1, 2024; the old price is used all year, so the true gap is larger"
+2025,10,1151.35,4323229.8,45.94,704.0,447.3,38.9,351129,January and February bills not found; the lowest volumes of 2021-2024 used

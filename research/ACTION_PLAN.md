@@ -1,6 +1,6 @@
 # Action plan: what to do next
 
-Written December 25, 2026, and updated December 26. This turns the thirty-two reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
+Written December 25, 2026, and updated December 26. This turns the thirty-three reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
 
 ## Before December 31, 2026
 
@@ -38,12 +38,16 @@ A fifteenth, on the yearly spending limit: *"Residents have been told many times
 
 A sixteenth, on what the Board keeps private: *"In February 2019 residents were told a $1,000,000 settlement with an apartment builder had already been signed. Which vote approved it?"*
 
-Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract, Letter 14 for the housing papers, Letter 15 for the closed-session minutes, Letter 16 for the storm money, Letter 17 for the emergency vehicles and payrolls, Letter 18 for the pension case and the police settlement, Letter 19 for the unposted agreements and money certificates, Letter 20 for the school board's closed sessions on property, Letter 21 for the missing votes and the flood study, Letter 22 for the Roche lawsuits, Letter 23 for approved minutes that were never posted, Letter 24 for the spending limit calculations, Letter 25 for the under-limit orders, Letter 26 for longevity and pay ordinances, and Letter 27 for the apartments settlement, the medical school agreements and six closed sessions. The answers may be perfectly good.
+A seventeenth, on water: *"In 2021 about 1.21 billion gallons were delivered to Nutley and at most about 0.77 billion were billed. Where did the rest go, and has the State been told?"*
+
+An eighteenth, because it's due the same day: *"State law makes the mayor sign a yearly water certification and post it online. Has this year's been signed, and will you post it?"*
+
+Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract, Letter 14 for the housing papers, Letter 15 for the closed-session minutes, Letter 16 for the storm money, Letter 17 for the emergency vehicles and payrolls, Letter 18 for the pension case and the police settlement, Letter 19 for the unposted agreements and money certificates, Letter 20 for the school board's closed sessions on property, Letter 21 for the missing votes and the flood study, Letter 22 for the Roche lawsuits, Letter 23 for approved minutes that were never posted, Letter 24 for the spending limit calculations, Letter 25 for the under-limit orders, Letter 26 for longevity and pay ordinances, Letter 27 for the apartments settlement, the medical school agreements and six closed sessions, and Letter 28 for the water records and the 2022 and 2023 project plans. The answers may be perfectly good.
 
 ## What I recommend
 
 1. **Send Letters 1 and 9 first.** Letter 1 asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it. Letter 9 is about the December 31 deadline above.
-2. **Send Letters 2 to 5, then Letters 8 and 10 to 27, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
+2. **Send Letters 2 to 5, then Letters 8 and 10 to 28, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
 3. **Ask the State what only the State can answer** (Letters 6 and 7).
 4. **Look up the party committees by hand** on the State election commission's site, which blocks automated reading. Check gifts to the Nutley and Essex County committees of both parties from 2018 on, and compare the givers with Township vendors. Nobody has done this yet ([NNNN](PARTY_COMMITTEES_AND_SOURCES.md)).
 5. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
@@ -51,7 +55,7 @@ Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 pape
 
 ## The strongest findings, in order
 
-This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 28 are at the end only because they were added later. By score they rank 1st, 10th, 29th, 6th, 51st, 18th, 60th, 55th, 24th, 15th and 17th.
+This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 31 are at the end only because they were added later. By score they rank 1st, 11th, 32nd, 6th, 57th, 26th, 64th, 55th, 22nd, 15th, 25th, 29th, 10th and 107th.
 
 | | Finding | What would settle it | If it's innocent | If it isn't |
 |---|---|---|---|---|
@@ -83,6 +87,9 @@ This is the order I'd act in. It weighs how solid the records are, how much publ
 | 26 | Residents were told on ten nights that the spending room saved each year had never been used or needed. The budget sheets show five budgets that used it ([YYYYYY](HOUSING_SEWER_AND_TRUST_FUNDS.md#yyyyyy-the-spending-room-residents-were-told-was-never-used)) | The State's limit worksheets for 2010 to 2024 | Evans meant the Board never chose to spend it, because the oldest room expires anyway | Residents heard the wrong history at seven public hearings on raising the limit |
 | 27 | A $1,000,000 settlement with an apartment builder was signed before residents heard of it. The Township's lawyer had said it needed a public vote, and I found none ([CCCCCCC](WHAT_WAS_WITHHELD.md)) | The agreement, who signed it and any Board authorization | The Board authorized it in closed session and the money was used well | A deal over the Township's own mistakes was closed without a vote |
 | 28 | The Board approved the medical school's tax and bond agreements while residents were told they couldn't read them. No signed copy is posted ([DDDDDDD](WHAT_WAS_WITHHELD.md)) | The five signed agreements | They were always available at Town Hall once signed | Residents have lived ten years with tax terms they can't read online |
+| 29 | At least 37% of the water delivered in 2021 was never billed. The State's usual figure is about 12% to 13% ([NNNNNNN](WATER_MONEY_AND_SUPPLY.md#nnnnnnn-more-than-a-third-is-never-billed)) | Gallons billed by type of customer, and the water loss audit | Water passed through to another town, or billing I can't see | Customers have paid for years for water that leaks or goes unbilled |
+| 30 | The State lists Nutley as over its approved water supply. A resident was told in 2022 that it wasn't at its limit, during a redevelopment hearing ([PPPPPPP](WATER_MONEY_AND_SUPPLY.md#ppppppp-over-the-approved-supply)) | The supply contracts, and the State's latest review | The State counts only one contract, and another may cover the rest | Large projects were approved without telling residents about the shortage |
+| 31 | The required project plans were blank in 2022 and 2023. The Board then approved $4,974,027 of projects, including two bond ordinances ([AAAAAAAA](WATER_MONEY_AND_SUPPLY.md#aaaaaaaa-no-plan-then-4974027-of-projects)) | The plans as sent to the State, and any amendment | An amendment was filed but not posted | Bonds were approved without the plan State rules call for |
 
 Also worth asking about later: the data center plan's 30-year rule and whether an agreement for that site exists ([NNN](SPILL_DATA_CENTER_AND_BIDS.md)), the tree contract's "low bidder" claim ([OOO](SPILL_DATA_CENTER_AND_BIDS.md)), the rescue money spent on the Board's own chambers ([X](PURCHASING_AND_GRANTS.md)), the unsigned vote sheet for RES 349-25 ([DD](ABSENCES_AND_ABSTENTIONS.md)), and the storm reserve ([VV](TAX_DEALS_AND_RESERVES.md)). The dates Commissioner Evans joined two hospital boards ([AAAA](EARLIER_RESEARCH_REVIEW.md)) and the school board president's Township job ([BBBB](EARLIER_RESEARCH_REVIEW.md)) are questions for the State's Local Finance Board and School Ethics Commission. Each report ends with its own full list.
 
@@ -756,6 +763,36 @@ The State holds the same calculations. If the Township has none, ask the Divisio
 
 ---
 
+## Letter 28: water delivered, water billed and the supply limit
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records.
+>
+> 1. The monthly statements from Passaic Valley Water Commission and North Jersey District Water Supply Commission showing the gallons delivered to Nutley, from January 2016 to now.
+> 2. Reports showing the total water billed each year from 2016 to now, by type of customer. Totals are enough. I don't need any account or address.
+> 3. Any water loss audit, any report of "unaccounted-for" water, and any State letter about water losses, from 2016 to now.
+> 4. The yearly certifications and capital improvement reports sent to the State under the Water Quality Accountability Act, for each year since 2018.
+> 5. The water system's asset management plan, including the total miles of water main and the schedule for renewing them.
+> 6. The water supply and delivery contracts now in force. Also the December 5, 2006 water sale agreement with the Town of Kearny, its extensions, and any letter ending it. Also any 2013 or 2014 letter from North Jersey District Water Supply Commission offering more water, with any reply.
+> 7. The State water permit applications as filed, and any supply capacity review, for 35 Evergreen Avenue, 531 Franklin Avenue, and 340 and 430 Kingsland Street.
+> 8. The final report of the water system model under Resolution 273-19, any developer repayment of its cost, and the rate study under Resolution 67-23.
+> 9. A list of what was charged to each of these ordinances: 3370, 3409, 3424, 3457, 3478, 3523 and 3556.
+> 10. The capital budget and capital program for 2022 and 2023 as sent to the State, and any amendment filed with Ordinances 3523 and 3524.
+> 11. The meter readings or estimates behind the $500,000 for Township and school water and sewer use in Resolution 134-26.
+> 12. Any quote or letter showing that only Badger Meter can supply its meters (Resolutions 99-26 and 329-26).
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction. Security details of the water system may be redacted.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+---
+
 ## What to do with the answers
 
 | If you get | Then |
@@ -776,7 +813,7 @@ The State holds the same calculations. If the Township has none, ask the Divisio
 | Affordable housing money | Division of Local Planning Services, Department of Community Affairs |
 | Insurance claims | The insurer. Tucci chairs the Suburban Metro insurance fund, which the Township belongs to, so ask the insurer too |
 | Bidding concerns, if the papers support them | The State Attorney General, or the U.S. Justice Department's Antitrust Division |
-| Drinking water notices and violations | State Department of Environmental Protection, Division of Water Supply; then EPA Region 2 |
+| Drinking water notices, violations, supply limits and yearly certifications | State Department of Environmental Protection, Division of Water Supply; then EPA Region 2 |
 | Building permits | The Township's Construction Official first, then the State Department of Community Affairs, Division of Codes and Standards |
 | State checklist answers, aid applications and State aid | Division of Local Government Services |
 | Lead paint inspections in rentals | The Township first, then the State Department of Community Affairs |

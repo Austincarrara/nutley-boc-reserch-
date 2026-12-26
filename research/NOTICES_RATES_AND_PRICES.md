@@ -62,7 +62,7 @@ This adds to [finding MMM](SPILL_DATA_CENTER_AND_BIDS.md#mmm-the-generator-the-s
 | Water minimum | $22.97 | $30.00 | $35.00 |
 | Water use, per 1,000 cubic feet | $45.94 | $49.62 | $45.94 |
 
-The March version spread the water increase over use as well. The December version puts all of it on the minimum, which weighs most on homes that use little water. See [finding BBB](HOUSING_SEWER_AND_TRUST_FUNDS.md#bbb-the-december-2026-rates).
+The March version spread the water increase over use as well. The December version puts all of it on the minimum, which weighs most on homes that use little water. See [finding BBB](HOUSING_SEWER_AND_TRUST_FUNDS.md#bbb-the-december-2026-rates). For what the water itself costs, and how much is never billed, see [WATER_MONEY_AND_SUPPLY.md](WATER_MONEY_AND_SUPPLY.md).
 
 ## UUU. Correction: the garbage price
 

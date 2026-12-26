@@ -8,10 +8,10 @@ ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTI
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
 PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md,
 PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md, NOTICES_RATES_AND_PRICES.md, EARLIER_RESEARCH_REVIEW.md,
-DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md, DISTRESS_AID_AND_CLOSED_SESSIONS.md, STORM_MONEY_AND_OLD_PROJECTS.md, WEIGHTS_AND_DATA_FIXES.md, THIRD_PARTY_VIEWS.md, PAYROLL_AND_CASH_CHECK.md, HOW_IT_UNFOLDED.md, HOW_TO_READ_THE_EVIDENCE.md, MEETINGS_WITHOUT_MINUTES.md, SUGGESTED_QUERIES_TESTED.md, LIMITS_LIFTED.md, WHAT_RESIDENTS_COULD_SEE.md, TAXES_AND_VALUES_COMPARED.md, NEWS_AND_BUSINESS_STATEMENTS.md, PAY_ORDINANCES.md, WHAT_WAS_WITHHELD.md, START_HERE.md and HOW_RELIABLE_IS_THIS.md are listed below; the script exits with status 1 if any of them no longer matches. It proves that words and
+DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md, DISTRESS_AID_AND_CLOSED_SESSIONS.md, STORM_MONEY_AND_OLD_PROJECTS.md, WEIGHTS_AND_DATA_FIXES.md, THIRD_PARTY_VIEWS.md, PAYROLL_AND_CASH_CHECK.md, HOW_IT_UNFOLDED.md, HOW_TO_READ_THE_EVIDENCE.md, MEETINGS_WITHOUT_MINUTES.md, SUGGESTED_QUERIES_TESTED.md, LIMITS_LIFTED.md, WHAT_RESIDENTS_COULD_SEE.md, TAXES_AND_VALUES_COMPARED.md, NEWS_AND_BUSINESS_STATEMENTS.md, PAY_ORDINANCES.md, WHAT_WAS_WITHHELD.md, WATER_MONEY_AND_SUPPLY.md, START_HERE.md and HOW_RELIABLE_IS_THIS.md are listed below; the script exits with status 1 if any of them no longer matches. It proves that words and
 figures were copied correctly. It cannot prove that I read them the right way. Checks against audit
 figures need the audit PDFs in data/pdfs; without them the script skips those checks and says how many.
-It does not rebuild thirty-eight hand-made tables: pay_ceilings_by_job.csv (read from four pay ordinances; every figure is looked up on its page below), old_bill_list_totals.csv and old_payments_named_firms.csv (read from the scanned minutes of 2010 to 2015; the totals and amounts are checked against the pages below), posting_times.csv (upload times given by the Township's and the schools' file servers), essex_tax_comparison.csv, assessment_evenness.csv and property_values_vs_sales.csv (from State tax and sale files), garbage_price_by_town.csv (from three towns' papers and one news summary), payroll_by_pay_date.csv (every amount is looked up on its page below), overtime_by_department.csv, cash_paid_vs_approved.csv, cash_paid_lines.csv (from the audits, looked up on each page below), newsletter_votes_2026.csv, meeting_recordings_2026.csv, essex_tax_rates.csv (from State tables), pension_case_timeline.csv and third_party_views.csv (from outside websites), payment_fixes.csv (applied to the payments before any check runs), bill_list_check.csv, findings_index.csv (the script fills in its last four columns) and table_guide.csv (all checked below), organizations.csv (from IRS files), shared_officers.csv,
+It does not rebuild forty-one hand-made tables: state_water_loss.csv and state_water_reports.csv (from Jersey WaterCheck, a public site that uses the State's water figures) and essex_water_supply.csv (from the State's supply sheets; all three have their sums or rankings checked below), pay_ceilings_by_job.csv (read from four pay ordinances; every figure is looked up on its page below), old_bill_list_totals.csv and old_payments_named_firms.csv (read from the scanned minutes of 2010 to 2015; the totals and amounts are checked against the pages below), posting_times.csv (upload times given by the Township's and the schools' file servers), essex_tax_comparison.csv, assessment_evenness.csv and property_values_vs_sales.csv (from State tax and sale files), garbage_price_by_town.csv (from three towns' papers and one news summary), payroll_by_pay_date.csv (every amount is looked up on its page below), overtime_by_department.csv, cash_paid_vs_approved.csv, cash_paid_lines.csv (from the audits, looked up on each page below), newsletter_votes_2026.csv, meeting_recordings_2026.csv, essex_tax_rates.csv (from State tables), pension_case_timeline.csv and third_party_views.csv (from outside websites), payment_fixes.csv (applied to the payments before any check runs), bill_list_check.csv, findings_index.csv (the script fills in its last four columns) and table_guide.csv (all checked below), organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
 IRS filings), rescue_plan_projects.csv (from Treasury), state_contaminated_sites.csv (from the State's map layer), rescue_plan_reclassified.csv (checked below), earlier_claims_checked.csv, public_building_permits.csv (from the State's permit data), water_violations.csv and epa_water_orders.csv (from EPA)
@@ -3997,6 +3997,343 @@ for _c, _w in (('47:1A-5', 'Government records shall be made available to the pu
     ('10:4-7', 'purely advisory bodies with no effective authority are not covered'), ('10:4-12', 'a right to receive funds from the Government of the United States'), ('10:4-13', 'the general nature of the subject to be discussed')):
     check(f'law {_c}: {_w[:40]}', _w in flat(law('N.J.S.A. ' + _c)), True)
 
+# ---------- thirty-third review: WATER_MONEY_AND_SUPPLY.md (NNNNNNN to BBBBBBBB) ----------
+# 1. every Passaic Valley Water delivery bill over $30,000 since 2016. Each is one yearly price per million gallons times a volume in steps of 0.01.
+_RATE33 = {2015: 523.26, 2016: 549.42, 2017: 576.89, 2018: 588.43, 2019: 588.43, 2020: 627.29, 2021: 646.11, 2022: 659.03, 2023: 698.57, 2024: 659.03, 2025: 784.91, 2026: 818.66}
+_FIRST33 = {2016: '16-00706', 2017: '17-00737', 2018: '18-00771', 2019: '19-00711', 2020: '20-00793', 2021: '21-00489', 2022: '22-00673', 2023: '23-00768', 2024: '24-00680', 2025: '25-01394', 2026: '26-00559'}
+_ODD33 = {'18-03239': 99.19, '19-00711': 91.69, '19-00804': 83.33, '23-00768': 90.61}      # a few cents to $3 off a whole step
+_USE33 = {'21-00627': 2020, '19-03557': 2019, '19-04133': 2019, '19-04067': 2019, '23-01824': 2022}   # paid out of order
+rows = []
+for d, po, v, a, f, p in q("""select meeting_date,po_number,vendor,amount,source_file,page_number from payments where replace(upper(vendor),' ','') like 'PASSAICVALLEYWATER%' and amount>30000 and po_number is not null order by po_number"""):
+    y = _USE33.get(po) or max((k for k, s in _FIRST33.items() if s <= po), default=2015)
+    r = _RATE33[y]; n = round(a / r, 2); off = round(a - round(n * r, 2), 2)
+    if po in _ODD33: check(f'odd bill {po}', n, _ODD33[po])
+    elif abs(off) > 0.011: bad.append(f'delivery bill {po}: ${a:,.2f} is not a whole step at {r}')
+    rows.append((d, po, round(a, 2), y, r, n, off, f, p))
+save('water_delivery_bills.csv', ['paid_on', 'order_number', 'amount', 'year_of_use', 'price_per_million_gallons', 'million_gallons', 'cents_off_a_whole_step', 'file', 'page'], rows)
+_mg33 = {y: (sum(r[3] == y for r in rows), round(sum(r[5] for r in rows if r[3] == y), 2)) for y in range(2015, 2027)}
+check('bills and million gallons by year', _mg33, {2015: (2, 174.21), 2016: (12, 1114.14), 2017: (12, 1087.37), 2018: (11, 1083.52), 2019: (13, 1279.88), 2020: (12, 1190.01), 2021: (12, 1211.83), 2022: (12, 1177.28), 2023: (11, 1171.16), 2024: (12, 1172.03), 2025: (10, 977.41), 2026: (8, 811.36)})
+_vol33 = {r[1]: r[5] for r in rows}
+# the nine 2018 months whose bills the Board had seen by December 4, 2018, against the same months of 2017
+_nine18 = [_vol33[k] for k in ('18-00771', '18-00944', '18-01203', '18-01578', '18-01995', '18-02267', '18-02950', '18-03239', '18-03675')]
+_nine17 = [_vol33[k] for k in ('17-00737', '17-01144', '17-01638', '17-02073', '17-02370', '17-02386', '17-02907', '17-03386', '17-03807')]
+check('nine months of 2018 and of 2017', (round(sum(_nine18), 2), round(sum(_nine17), 2), round(sum(_nine18) / sum(_nine17) - 1, 3), max(r[0] for r in rows if r[1] == '18-03675')), (858.91, 802.54, 0.07, '2018-12-04'))
+check('2024 at the 2022 price', (_RATE33[2024] == _RATE33[2022], round(round(784.91 / 1.06, 2) * 1172.03 - 659.03 * 1172.03), round(698.57 * 1.06, 2), round(740.48 * 1.06, 2)), (True, 95462, 740.48, 784.91))
+
+# 2. delivered against billed: water rents levied (audits), one flat price per 1,000 cubic feet, 7.48052 gallons a cubic foot
+_LEVY33 = {2016: 4304710.64, 2017: 4039454.03, 2018: 3979957.88, 2019: 4049518.86, 2020: 4360863.36, 2021: 4144246.32, 2022: 4165922.34, 2023: 4153868.76, 2024: 4356379.97, 2025: 4323229.80}
+_GAL33 = 7.48052
+rows = []
+for y, a in _LEVY33.items():
+    in_audit(y, 'Water Rents Levied' if y != 2018 else 'er Rents Levied', a)
+    price = 45.94 if y == 2025 else 40.48                                 # the old price for all of 2024 gives the highest possible volume
+    billed = round(a / price * _GAL33 / 1000, 1)
+    got = {2018: 1181.70, 2019: 1181.70, 2025: round(977.41 + 90.61 + 83.33, 2)}.get(y, _mg33[y][1])   # 2018 and 2019 averaged; January and February 2025 taken from 2023, the lowest of the four years before
+    rows.append((y, _mg33[y][0], got, a, price, billed, round(got - billed, 1), round(100 * (got - billed) / got, 1), round((got - billed) * _RATE33[y]), {2018: 'the two years average 1,181.70: one bill for July 2018 came late', 2019: 'the two years average 1,181.70', 2024: 'price rose July 1, 2024; the old price is used all year, so the true gap is larger', 2025: 'January and February bills not found; the lowest volumes of 2021-2024 used'}.get(y, '')))
+save('water_delivered_vs_billed.csv', ['year', 'bills_found', 'million_gallons_delivered', 'water_rents_levied', 'price_per_1000_cubic_feet', 'million_gallons_billed_at_most', 'not_billed_at_least', 'percent_not_billed_at_least', 'delivery_charge_on_the_gap', 'note'], rows)
+_gap33 = {r[0]: (r[5], r[6], r[7], r[8]) for r in rows}
+check('gap by year', {y: v[2] for y, v in _gap33.items()}, {2016: 28.6, 2017: 31.3, 2018: 37.8, 2019: 36.7, 2020: 32.3, 2021: 36.8, 2022: 34.6, 2023: 34.5, 2024: 31.3, 2025: 38.9})
+check('2021 and 2025 gaps', (_gap33[2021], _gap33[2025]), ((765.8, 446.0, 36.8, 288184), (704.0, 447.3, 38.9, 351129)))
+check('at the usual loss the same billed use fits the limit', (round(765.8 / (1 - .1213)), 1095, round(446.0 / 116.833, 1), round(446.0 / 365, 2)), (872, 1095, 3.8, 1.22))
+check('value at the price residents pay', (round(446.0 * 1000 / _GAL33 * 40.48), round(447.3 * 1000 / _GAL33 * 45.94)), (2413479, 2746996))
+# other water income: fire lines and "other miscellaneous". Even if every dollar were for water, it would add at most 19 million gallons in a year
+_OT33 = {2016: (22446.84,), 2017: (42934.09,), 2018: (16589.64,), 2019: (58074.30,), 2020: (51164.55,), 2021: (77217.68,), 2022: (70451.00, 30471.09), 2023: (44168.37, 33030.22), 2024: (7360.11, 61380.28), 2025: (18147.00, 35197.69)}
+for y, v in _OT33.items():
+    in_audit(y, 'Other Miscellaneous', v[0])
+    if len(v) > 1: in_audit(y, 'Fire Line', v[1])
+_ot33 = max(_OT33.items(), key=lambda x: sum(x[1])); check('other water income at the regular price', (_ot33[0], round(sum(_ot33[1]), 2), round(sum(_ot33[1]) / 40.48 * _GAL33 / 1000, 1)), (2022, 100922.09, 18.6))
+# what the unbilled water cost to supply in 2025, by volume. North Jersey charges a fixed share, so most of it would not fall if the loss did
+in_audit(2025, 'NJ Water Supply', 1294113.00); in_audit(2025, 'Passaic Valley Water Commission', 873288.49)
+check('supply cost of unbilled water, 2025', (round(1294113.00 + 873288.49, 2), round((1294113.00 + 873288.49) * _gap33[2025][1] / 1151.35, -3)), (2167401.49, 842000.0))
+# the town-wide meter replacement was almost finished in February 2017, before the unbilled share rose
+packet('2017-02-21_minutes', 8, "about 99.5 percent done with our water meter installation")
+packet('2011-06-07_minutes', 115, '6,400 antiquated and malfunctioning water meters')
+
+# 3. yearly water bond ordinances: approved, meant for water mains, still unspent at the end of 2025 (2025 audit, schedule D-12)
+_WM33 = [('3370', '2017-11-08', 169000.00, 169000.00, 169000.00, '2017-11-08_ordinance_Ord_3370_Adopt', 1, 'The estimated cost of said purpose is $169,000', (8000.00, 161000.00)),
+         ('3409', '2018-12-20', 256600.00, 183600.00, 234128.76, '2018-12-18_ordinance_Ord_3409_Adopt', 2, '183,600 174,750', (234128.76,)),
+         ('3424', '2019-08-06', 257250.00, 187250.00, 232836.00, '2019-08-06_ordinance_Ord_3424_Adopt', 2, '187,250 177,890', (232836.00,)),
+         ('3457', '2020-11-05', 255000.00, 185000.00, 235000.60, '2020-11-05_ordinance_Ord_3457_Adopt', 2, 'upgrade of the water main linings', (235000.60,)),
+         ('3478', '2021-10-05', 285000.00, 185000.00, 231718.60, '2021-10-05_ordinance_BOC_Ord_3478_Adopt', 2, 'upgrade of the water main linings', (231718.60,)),
+         ('3523', '2023-08-15', 288750.00, 163750.00, 246149.50, '2023-08-15_ordinance_BOC_Ord_3523_Adopt', 2, '163,750 163,750', (246149.50,)),
+         ('3556', '2024-07-02', 285000.00, 160000.00, 280138.70, '2024-07-02_ordinance_BOC_Ord_3556_Adopt', 2, '160,000 152,300', (8888.70, 271250.00))]
+rows = []
+for o, d, ap, mains, left, pre, p, w, parts in _WM33:
+    f = found(pre, p, w); near(2025, o, ap, *parts); check(f'{o} left', round(sum(parts), 2), left)
+    rows.append((f'ORD {o}', d, f'{ap:.2f}', f'{mains:.2f}', f'{ap - left:.2f}', f'{left:.2f}', round(100 * left / ap, 1), f, p, AUD[2025], 133))
+save('water_main_money.csv', ['ordinance', 'adopted', 'approved', 'of_which_for_water_mains', 'used_by_end_2025', 'left_at_end_2025', 'percent_left', 'ordinance_file', 'ordinance_page', 'audit_file', 'audit_page'], rows)
+check('seven water ordinances', (round(sum(x[2] for x in _WM33), 2), round(sum(x[4] for x in _WM33), 2), round(sum(x[2] - x[4] for x in _WM33), 2), round(100 * sum(x[4] for x in _WM33) / sum(x[2] for x in _WM33), 1), sum(x[3] for x in _WM33[1:]), all(x[4] >= x[3] for x in _WM33)), (1796600.00, 1628972.16, 167627.84, 90.7, 1064600.0, True))
+_paid33 = {2018: 13133.00, 2019: 32524.94, 2020: 67945.99, 2021: 97776.50, 2022: 88401.42, 2023: 116448.71, 2024: 70032.69, 2025: 109245.32}
+for y, a in _paid33.items(): in_audit(y, f'{a:,.2f}', a)   # the schedule's total line
+check('eight years of water projects', (round(sum(_paid33.values()), 2), round(sum(_paid33.values()) / 8, -2), 225000 / 3), (595508.57, 74400.0, 75000.0))
+near(2025, 3322, 297000.00, 23851.65); near(2025, 3343, 178000.00, 34121.01); near(2025, 3140, 3100000.00, 73877.87, 1638303.00); check('meter ordinance', (73877.87 + 1638303.00, 3100000 - 73877.87 - 1638303), (1712180.87, 1387819.13))
+packet('2021-10-05_minutes', 16, 'which is mainly water pipeline relining and various equipment, including a vehicle'); packet('2018-12-18_minutes', 66, 'our annual bonding with the water utility'); packet('2023-08-15_minutes', 10, 'the annual bond ordinance for the water utility'); packet('2019-01-15_report_Multi', 4, 'will in fact require cleaning and relining of water mains')
+check('water main work on any agenda since 2010 (one item, paid for by Bloomfield)', sorted({m for m, in q("select measure_id from agenda_items where meeting_date>='2010' and description not like '%sewer%' and (replace(description,'-',' ') like '%water main%' or description like '%watermain%' or description like '%main lining%' or description like '%relining%')")}), ['RES 107-16'])
+packet('2016-04-19_resolution', 11, 'shall be paid by the Township of Bloomfield')
+packet('2020-03-17_resolution', 6, 'remain dedicated to projects now completed'); near(2025, 3296, 104500.00, 9500.00)   # $9,500 the Board voted to cancel in 2020
+
+# 4. what the water department held back, and what property taxes paid in (audits; two printed columns, this year and last year)
+_SA33 = {  # set aside unspent, accounts payable, set-asides released, old payables cancelled, paid in by the general budget, surplus at year end, page of the balance sheet
+ 2016: (518776.30, 11000.00, 87327.69, 0, 0, 331229.08, 39), 2017: (672087.61, 11000.00, 356236.58, 0, 0, 177788.34, 40), 2018: (480690.97, 368874.67, 29954.43, 0, 280663.25, 7788.34, 40), 2019: (398110.75, 27303.88, 217261.37, 368874.67, 0, 880024.57, 41),
+ 2020: (405557.26, 374.94, 65112.95, 0, 0, 806646.29, 42), 2021: (195702.94, 98.92, 17970.73, 0, 0, 607080.14, 42), 2022: (395486.50, 98.92, 89385.85, 0, 0, 397497.97, 42), 2023: (251006.50, 10941.17, 207629.77, 0, 0, 286715.68, 39), 2024: (160607.51, 10941.17, 73774.67, 0, 513000.00, 391600.89, 40), 2025: (548440.06, 10941.17, 46069.91, 0, 0, 561730.67, 39)}
+for y, (s, ap, rel, can, gb, fb, p) in _SA33.items():
+    in_audit(y, 'Total Appropriation Reserves', s); in_audit(y, 'Accounts Payable', ap); in_audit(y, 'Appropriation Reserves Lapsed', rel); in_audit(y, 'Fund Balance', fb)
+    if can: in_audit(y, 'Accounts Payable Canceled', can)
+    if gb: in_audit(y, 'Deficit - General Budget', gb)
+save('water_set_asides.csv', ['year', 'budget_left_unspent_and_held', 'accounts_payable_at_year_end', 'held_money_released_to_surplus', 'old_payables_cancelled', 'paid_in_by_property_taxes', 'water_surplus_at_year_end', 'audit_page'], [(y, *(f'{v:.2f}' for v in x[:6]), x[6]) for y, x in _SA33.items()])
+in_audit(2018, 'Accounts Payable', 357874.67); in_audit(2017, 'Salaries and Wages', 1610000.00, 259605.64); in_audit(2018, 'Salaries and Wages', 1610000.00, 154525.07)
+check('held at the end of 2018, released in 2019', (round(480690.97 + 368874.67, 2), round(368874.67 + 217261.37, 2), round((368874.67 + 217261.37) / 280663.25, 1)), (849565.64, 586136.04, 2.1))
+packet('2019-12-31_minutes', 9, 'it has been determined that these accounts payable should be canceled'); packet('2018-12-04_minutes', 15, 'We should have some reserves to roll over'); packet('2018-11-07_minutes', 33, 'we had it included in the property tax increase')
+
+# 5. water rents collected, 2007 to 2025, with the price per 1,000 cubic feet
+_WC33 = {2007: (3288074.60, 'undated_financial_2008_Adopted_Municipal_Budget', 55), 2008: (3709164.51, 'undated_financial_2009_Adopted_Municipal_Budget', 50), 2009: (3596577.14, 'undated_financial_2010_Adopted_Municipal_Budget', 49), 2010: (3708904.80, '2011-05-03_minutes', 113), 2011: (3706720.61, '2012-04-03_minutes', 139),
+ 2012: (3743425.61, '2013-03-19_minutes', 210), 2013: (3805128.40, '2014-04-01_minutes', 132), 2014: (4365411.40, 'undated_financial_2014_Audit', 40), 2015: (4173271.28, 'undated_financial_2016_Audit', 40), 2016: (4293202.96, 'undated_financial_2016_Audit', 40), 2017: (4036881.65, 'undated_financial_2018_Audit', 41), 2018: (3983533.14, 'undated_financial_2018_Audit', 41),
+ 2019: (4223780.53, 'undated_financial_2019_Audit', 42), 2020: (4141064.76, 'undated_financial_2020_Audit', 43), 2021: (4079471.84, 'undated_financial_2021_Audit', 43), 2022: (4180107.47, 'undated_financial_2022_Audit', 43), 2023: (4061774.69, 'undated_financial_2023_Audit', 40), 2024: (4478789.65, 'undated_financial_2024_Audit', 129), 2025: (4446696.51, 'undated_financial_2025_Audit', 40)}
+rows = []
+for y, (a, pre, p) in _WC33.items():
+    f = found(pre, p, f'{a:,.2f}'); price = '35.98' if y < 2013 else '35.98, then 40.48 from April 1' if y == 2013 else '40.48' if y < 2024 else '40.48, then 45.94 from July 1' if y == 2024 else '45.94'
+    fee = {2019: 299290.02, 2020: 268336.23, 2021: 237540.91, 2022: 275553.91, 2023: 274678.29, 2024: 349693.67, 2025: 409881.33}.get(y)
+    if fee: in_audit(y, 'Utility Maintenance Fee', fee)
+    rows.append((y, f'{a:.2f}', price, f'{fee:.2f}' if fee else '', f, p))
+save('water_rents_collected.csv', ['year', 'water_rents_collected', 'price_per_1000_cubic_feet', 'maintenance_fee_collected', 'file', 'page'], rows)
+_c33 = {y: v[0] for y, v in _WC33.items()}
+check('2014 to 2018, and the fee', (round(_c33[2014] - _c33[2018], 2), round(100 * (_c33[2014] - _c33[2018]) / _c33[2014], 1), round(sum(float(r[3]) for r in rows if r[3]), 2)), (381878.26, 8.7, 2114974.36))
+packet('2019-03-05_minutes', 26, "over the last four years we've lost a million dollars in revenue"); packet('2019-03-05_minutes', 26, 'a quarter of our revenue'); packet('2018-12-04_minutes', 10, '4.3 million in 2005'); packet('2018-12-04_minutes', 10, "we're down to $3.7 million in revenue"); packet('2018-12-04_minutes', 14, "The rate hasn't changed"); packet('2018-12-04_minutes', 12, 'The $3 a month should generate about $304,000 a year')
+packet('2013-03-05_minutes', 39, '40.48'); packet('2024-06-18_ordinance_BOC_Ord_3552', 2, '$45.94'); check('collected at the old price', (round(_c33[2011] / 35.98 * _GAL33 / 1000, 1), round(_c33[2012] / 35.98 * _GAL33 / 1000, 1)), (770.7, 778.3))
+
+# 6. what redevelopment plans require about drinking water. One planner signed all five.
+_PL33 = [('Diamond Spring', '2022-08-16', 'ORD 3497', 'DMR Architects', '2022-07-19_attachment_Diamond_Springs_Redevelopment_Plan', 19), ('Franklin Avenue', '2022-11-01', 'ORD 3501', 'DMR Architects', '2022-10-04_attachment_Franklin_Ave_Redevelopment_Plan', 28),
+         ('Roche Innovation Center', '2025-07-01', 'ORD 3589', 'FAR Planning', '2025-07-01_attachment_Innovation_Center_Redevelopment_Plan', 0), ('Roche Southside Kingsland Street (allows a data center)', '2025-07-01', 'ORD 3590', 'FAR Planning', '2025-07-01_attachment_Kingsland_Street_Redevelopment_Plan', 0), ('Roche Townhome (Windsor Place)', '2026-07-07', 'ORD 3617', 'FAR Planning', '2026-07-01_planning_board_Planning_Board_attachment_Windsor_Place_Redevelopment', 0)]
+rows = []
+for name, d, m, firm, pre, p in _PL33:
+    f = next(x for x in sorted(FILES) if x.startswith(pre)); T = {n: flat(t) for n, t in q('select page_number,text from pages where source_file=?', f)}
+    for w in (firm, 'Reiner, LLA - PP', 'LI00616700'): packet(pre, 1, w)
+    hits = [n for n, t in sorted(T.items()) if re.search(r'potable|drinking water|water supply|water service|water main|gallon', t, re.I)]
+    check(f'{name}: pages that mention drinking water', hits, [p] if p else [])
+    if p: packet(pre, p, 'shall provide adequate potable water')
+    v = {c: x for c, x in q('select commissioner,vote from votes where measure_id=? and meeting_date=?', m, d)}
+    rows.append((name, d, m, firm, len(T), 'adequate potable water, to the satisfaction of the Township Engineer' if p else 'nothing', p or '', sum(x == 'AYE' for x in v.values()), sum(x not in ('AYE', 'ABSENT') for x in v.values()), f))
+save('water_in_redevelopment_plans.csv', ['plan', 'adopted', 'ordinance', 'planning_firm', 'pages', 'what_it_requires_about_drinking_water', 'page', 'yes_votes', 'no_votes_or_abstentions', 'file'], rows)
+check('votes on the plans', [(r[2], r[7], r[8]) for r in rows], [('ORD 3497', 4, 0), ('ORD 3501', 4, 0), ('ORD 3589', 5, 0), ('ORD 3590', 5, 0), ('ORD 3617', 5, 0)])
+packet('2018-05-02_planning', 8, 'an interconnection for emergency water services using the supply provided by Jersey City'); packet('2021-11-16_news_13763', 1, 'The request for a water interconnect in case of water supply issues (Prism has failed to provide this)')
+check('later mentions of that interconnection', [f for f, t in q("select source_file,text from pages where source_file>'2021-11-17' and source_file<'2027' and text like '%interconnect%' and source_file not like '%Diamond%'") if re.search(r'prism|on3|nutclif|jersey city', t, re.I)], [])
+
+# 7. State sewer approvals the Board voted on. There is no matching vote on a State water permit.
+_SV33 = [('2011-02-15', 'RES 33-11', 'State sewer (treatment works) application'), ('2015-10-06', 'RES 297-15', 'Roche: discharge of construction and storm water'), ('2017-04-18', 'RES 99-17', 'Medical school, 340 Kingsland Street'), ('2018-06-19', 'RES 159-18', 'PB Nutclif Master, 340 Kingsland Street'),
+         ('2018-09-18', 'RES 207-18', 'Quest Diagnostics, Clifton side of the Roche site'), ('2022-01-18', 'RES 25-22', '200 Metro Boulevard'), ('2022-02-01', 'RES 49-22', '200 Metro Boulevard, second vote'), ('2025-04-01', 'RES 93-25', '85 apartments, 35 Evergreen Avenue (Diamond Spring)'),
+         ('2025-12-16', 'RES 370-25', '158 apartments and shops, 531 Franklin Avenue'), ('2026-05-05', 'RES 116-26', 'Roche Innovation Center, 340 and 430 Kingsland Street'), ('2026-12-15', 'RES 407-26', 'Sewer metering, Metro Boulevard and Kingsland Street')]
+rows = []
+for d, m, what in _SV33:
+    r = q("select source_file,page_number,description from agenda_items where meeting_date=? and measure_id=? order by 1", d, m); check(f'{m} is a State sewer item', bool(r) and bool(re.search('treatment works', r[0][2], re.I)), True); rows.append((d, m, what, r[0][0], r[0][1]))
+save('state_sewer_votes.csv', ['meeting', 'resolution', 'what_it_was_for', 'agenda_file', 'page'], rows)
+check('every State sewer item on an agenda since 2010', sorted({m for m, in q("select measure_id from agenda_items where meeting_date>='2010' and description like '%treatment works%'")}), sorted(r[1] for r in rows))
+check('State water permit items on an agenda', q("select count(*) from agenda_items where description like '%water permit%' or description like '%safe drinking water%' or description like '%water allocation%' or description like '%water connection permit%' or description like '%BWSE%'")[0][0], 0)
+
+# 8. the 2019 water model: 15 payments that add up to the full contract
+_pm33 = q("select meeting_date,po_number,amount,source_file,page_number from payments where po_number='19-03438' and vendor like 'PENNONI%' order by 1")
+save('water_model_payments.csv', ['paid_on', 'order_number', 'amount', 'file', 'page'], [(d, po, f'{a:.2f}', f, p) for d, po, a, f, p in _pm33])
+check('water model paid in full', (len(_pm33), round(sum(r[2] for r in _pm33), 2), _pm33[0][0], _pm33[-1][0]), (15, 92500.0, '2020-05-05', '2023-12-05'))
+packet('2019-11-07_resolution', 23, 'will be reimbursed by escrow accounts set up by each respective developer of the property'); packet('2019-11-07_resolution', 23, 'preparing a hydraulic model and analysis of the Nutley Water System'); packet('2019-11-07_minutes', 5, 'to see what it would take to get off North Water')
+packet('2023-03-07_resolution', 1, 'establish an appropriate rate schedule for the next five years'); packet('2023-06-23_news_17458', 1, 'examining our ability to access other sources of water'); packet('2024-06-21_news_19526', 1, 'examining our ability to access other sources of water')
+
+# 9. bills from the City of Newark for the homes it supplies
+_nk33 = q("select meeting_date,po_number,amount,source_file,page_number from payments where vendor like 'CITY OF NEWARK%WATER%' order by 1,2")
+save('newark_water_bills.csv', ['paid_on', 'order_number', 'amount', 'file', 'page'], [(d, po, f'{a:.2f}', f, p) for d, po, a, f, p in _nk33])
+_ny33 = {y: round(sum(r[2] for r in _nk33 if r[0][:4] == y), 2) for y in ('2021', '2022', '2023', '2024', '2025', '2026')}
+check('Newark bills', (len(_nk33), _ny33, [r[2] for r in _nk33[-5:]]), (101, {'2021': 118593.56, '2022': 99022.36, '2023': 44887.38, '2024': 52508.98, '2025': 54062.07, '2026': 33462.64}, [1450.72, 30.84, 30.84, 30.84, 31.76]))
+packet('2019-08-20_minutes', 13, 'There are 436 homes of our approximate 8,000 residents that receive Newark water')
+
+# 10. Badger meters: bid once, then bought without bids
+rows = []
+for d, m, seller, a, how, pre, p, w in [('2009-01-20', 'number not read', 'L/B Water Service', '', 'Bids opened December 30, 2008; lowest bidder', '2009-01-20_minutes', 20, 'was the lowest bidder'), ('2009-12-15', 'RES 315-09', 'L/B Water Service', 19637.00, 'Purchase approved; method not stated on the agenda', '2009-12-15_agenda', 2, '$19,637.00'),
+        ('2010-08-03', 'RES 201-10', 'L/B Water Service', 30000.00, 'Bids opened July 13, 2010; lowest bidder', '2010-08-03_minutes', 3, 'was the lowest bidder'), ('2011-08-16', 'RES 169-11', 'Badger Meter', 1671850.00, 'Bids advertised for June 21, 2011; town-wide replacement', '2011-08-16_minutes', 115, '$1,671,850.00'),
+        ('2026-04-21', 'RES 99-26', 'Badger Meter', 83040.00, 'No bids: called proprietary', '2026-04-21_resolution', 13, 'can only be provided by Badger Meter, Inc.'), ('2026-11-05', 'RES 329-26', 'Badger Meter', 88059.20, 'No bids: called proprietary', '2026-11-05_resolution', 36, 'can only be provided by Badger Meter, Inc.')]:
+    rows.append((d, m, seller, f'{a:.2f}' if a else 'by the unit', how, found(pre, p, w), p))
+save('badger_meter_purchases.csv', ['meeting', 'resolution', 'seller', 'amount', 'how_it_was_bought', 'file', 'page'], rows)
+for d, m, a in (('2026-04-21', 'RES 99-26', '83,040.00'), ('2026-11-05', 'RES 329-26', '88,059.20')): check(f'{m} amount', any(a in flat(t) for t, in q("select text from pages where source_file like ?", d + '_resolution%')), True)
+check('two no-bid meter orders', round(83040 + 88059.20, 2), 171099.20)
+
+# 11. what officials said about water, tested against the bills, the audits and the State's sheet
+_CL33 = [
+ ('2018-03-20', 'Scarpelli', 'we had a decrease in consumption that we normally don\'t have', '2018-03-20_minutes', 68, 'In 2017 water delivered fell 2.4%. Water billed fell 6.2%.', 'Partly right'),
+ ('2018-12-04', 'Scarpelli', 'since our consumption has gone down, our revenue has gone down', '2018-12-04_minutes', 10, 'Nine 2018 bills on hand that night show 858.91 million gallons delivered, up 7.0% from 802.54 in the same months of 2017.', 'Records say otherwise'),
+ ('2018-12-04', 'Scarpelli', 'Our consumption has gone down from 4,173,100 cubic feet of water', '2018-12-04_minutes', 10, 'That number matches dollars, not water: $4,173,271.28 was collected in 2015.', 'Records say otherwise'),
+ ('2018-12-04', 'Evans', "actual consumption is less -- it's actually declined now", '2018-12-04_minutes', 16, 'Same nine bills: deliveries were up 7.0%.', 'Records say otherwise'),
+ ('2018-12-04', 'Scarpelli', 'our revenue has decreased from 4.3 million in 2005', '2018-12-04_minutes', 10, 'The $3.7 million covered part of 2018. The full year came to $3,983,533.14. Collections in 2007, the earliest year on file, were $3,288,074.60.', 'Overstated'),
+ ('2018-12-04', 'Scarpelli', "The rate hasn't changed", '2018-12-04_minutes', 14, 'True of the price per cubic foot. The new fee added $36 a year to every bill, 44% more for the smallest users.', 'True but incomplete'),
+ ('2019-03-05', 'Scarpelli', "over the last four years we've lost a million dollars in revenue", '2019-03-05_minutes', 26, 'Collections fell $381,878.26, or 8.7%, from 2014 to 2018.', 'Overstated'),
+ ('2019-03-05', 'Scarpelli', "it doesn't seem like we're bringing in less water", '2019-03-05_minutes', 27, 'Right: deliveries rose in 2018.', 'Right'),
+ ('2019-09-17', 'Scarpelli', 'we were able to find some unaccounted water through leak detection', '2019-09-17_minutes', 42, 'No amount was given. By the bills, at least 32.3% of water still went unbilled in 2020 and 38.9% in 2025.', 'No figure given'),
+ ('2019-11-07', 'Scarpelli (resolution)', 'will be reimbursed by escrow accounts set up by each respective developer of the property', '2019-11-07_resolution', 23, 'The $92,500 was paid from water funds. I found no developer repayment in the water pages of six audits.', 'Not found'),
+ ('2021-10-05', 'Evans', 'which is mainly water pipeline relining and various equipment, including a vehicle', '2021-10-05_minutes', 16, 'Of $285,000 approved, $231,718.60 was unspent at the end of 2025. $185,000 of it was for main linings.', 'Mostly not done'),
+ ('2021-11-16', 'Township post', 'The request for a water interconnect in case of water supply issues (Prism has failed to provide this)', '2021-11-16_news_13763', 1, 'No later mention found in the records on file.', 'Unanswered'),
+ ('2022-11-01', 'Scarpelli', 'We are not at our maximum water capacity at the present time.', '2022-11-01_minutes', 54, 'The State counts 1,211.833 million gallons in 2021 against a limit of 1,095, and August 2022 as the peak month, 120.952 against 111.6.', 'Records say otherwise'),
+ ('2026-04-21', 'Scarpelli (resolution)', 'is proprietary in nature and can only be provided by Badger Meter, Inc.', '2026-04-21_resolution', 13, 'Another seller, L/B Water Service, was the low bidder for Badger meters in 2008 and 2010.', 'Earlier records say otherwise')]
+for d, who, w, pre, p, got, res in _CL33: packet(pre, p, w)
+save('water_claims_checked.csv', ['date', 'who', 'what_was_said', 'file', 'page', 'what_the_records_show', 'result'], [(d, who, w, found(pre, p, w), p, got, res) for d, who, w, pre, p, got, res in _CL33])
+_n33 = {r: sum(x[6] == r for x in _CL33) for r in {x[6] for x in _CL33}}
+check('water claims', (len(_CL33), _n33['Records say otherwise'], _n33['Overstated']), (14, 4, 2))
+check('2017 against 2016', (round(100 * (1087.37 / 1114.14 - 1), 1), round(100 * (4039454.03 / 4304710.64 - 1), 1)), (-2.4, -6.2)); check('fee on the smallest bill', round(100 * 36 / (4 * 20.24)), 44)
+check('mayor\'s numbers match dollars', (_c33[2015], _c33[2017]), (4173271.28, 4036881.65))
+# the other exchanges quoted in the report
+for pre, p, w in [('2018-12-04_minutes', 16, 'I have to attribute most of'), ('2018-12-04_minutes', 17, "we're doing pretty well with that"), ('2018-12-04_minutes', 17, 'Probably been leaking a while before it surfaced'), ('2018-12-04_minutes', 15, 'we pay a wheeling fee to Passaic Valley based on consumption'), ('2019-03-05_minutes', 27, "We're just billing less."), ('2019-03-05_minutes', 27, 'unaccounted for water?'),
+        ('2019-03-05_minutes', 28, 'the question then becomes why is that difference coming'), ('2019-03-05_minutes', 29, "That suggests there's a metering problem."), ('2019-03-05_minutes', 131, '3 million gallons a day that is our allocation'), ('2019-03-05_minutes', 131, "that's what they consider your allocation"), ('2011-12-05_minutes', 29, "since you guys don't pay for water, but we're paying for it on the other end"),
+        ('2018-02-20_minutes', 23, 'relative the existing water supply'), ('2026-06-03_planning', 3, 'how the water demand for the data center'), ('2025-07-30_planning', 5, 'Bureau of Water Safety Engineering'), ('2026-10-06_minutes', 59, 'Who gets water priority? What happens in a drought?'), ('2026-10-06_minutes', 55, 'water use, electricity consumption'), ('2019-01-15_report_Multi', 4, 'could prove to be problematic should additional units'),
+        ('2017-02-21_minutes', 8, 'about 99.5 percent done with our water meter installation'), ('2023-12-06_planning_board_Planning_Board_minutes', 2, '14,325'), ('2010-08-03_minutes', 3, 'was the lowest bidder priced at 5/8'), ('2010-06-15_agenda', 2, 'Badger Water Meters'), ('2011-05-17_agenda', 2, 'Supply Water Meters'), ('2014-05-06_minutes', 9, 'we have a wheeling charge')]: packet(pre, p, w)
+_dw33 = '2023-12-06_planning_board_Planning_Board_attachment_Diamond'
+for p, w in [(1, 'NUTLEY WATER DEPARTMENT'), (2, 'The applicant shall be the Public Water System and not a developer'), (7, 'the application package will be returned'), (8, 'firm source capacity and allocation analysis')]: packet(_dw33, p, w)
+packet('2025-07-01_attachment_Kingsland_Street_Redevelopment_Plan', 32, 'extensive transportation and utility infrastructure')
+
+# 12. two hand-made tables from State pages: recheck their sums and rankings
+_WL33 = rd(os.path.join(HERE, 'data', 'state_water_loss.csv')); _ES33 = rd(os.path.join(HERE, 'data', 'essex_water_supply.csv'))
+check('State water loss list', {int(r['year']): (int(r['usable_figures']), float(r['middle_percent_not_billed']), int(r['systems_as_high_or_higher']), r['nutley_listed']) for r in _WL33 if r['year'] in ('2021', '2025')}, {2021: (206, 12.1, 11, 'no'), 2025: (214, 12.9, 9, 'no')})
+check('my estimates in that table', {int(r['year']): float(r['nutley_percent_at_least_my_estimate']) for r in _WL33}, {y: _gap33[y][2] for y in range(2019, 2026)}); check('Nutley is in none of the seven years', {r['nutley_listed'] for r in _WL33}, {'no'})
+_short33 = lambda k: sorted(r['system'].split()[0] for r in _ES33 if float(r[k]) < 0)
+check('short on all three State measures', sorted(set(_short33('daily_surplus_or_shortage')) & set(_short33('monthly_surplus_or_shortage')) & set(_short33('yearly_surplus_or_shortage'))), ['Fairfield', 'Nutley'])
+check('Essex supply sheets', (len(_ES33), len(_short33('daily_surplus_or_shortage')), len(_short33('monthly_surplus_or_shortage')), _short33('yearly_surplus_or_shortage')), (19, 9, 6, ['Cedar', 'Fairfield', 'Nutley']))
+_nu33 = next(r for r in _ES33 if r['system'].startswith('Nutley')); check('Nutley sheet', (round(float(_nu33['yearly_limit_million_gallons']) - float(_nu33['yearly_demand_million_gallons']), 3), round(3.6 - 3.902, 3), round(111.6 - 120.952, 3)), (-116.833, -0.302, -9.352))
+check('the 20% cushion is already in the daily and monthly limits, not in the yearly one', ('includes 120% overdraft provision' in _nu33['state_engineers_comment'], round(3.0 * 1.2, 1), round(3.6 * 31, 1), 3 * 365), (True, float(_nu33['firm_capacity_million_gallons_a_day']), 111.6, 1095))
+check('the State\'s yearly demand is the sum of the twelve 2021 bills', (_mg33[2021][1], round(float(_nu33['yearly_demand_million_gallons']), 2), _vol33['23-01824']), (1211.83, 1211.83, 120.95))
+check('years over the 1,095 limit by the bills', [y for y in range(2016, 2025) if (1181.70 if y in (2018, 2019) else _mg33[y][1]) > 1095], [2016, 2018, 2019, 2020, 2021, 2022, 2023, 2024])
+# 13. words that never turn up again in the records on file
+_only33 = lambda w: sorted({f[:10] for f, in q("select distinct source_file from pages where text like ? and source_file like '20%'", f'%{w}%')})
+check('files that mention the water model, the rate study and the Accountability Act', (_only33('hydraulic model'), _only33('water rate study'), _only33('Accountability Act')), (['2019-11-07'], ['2023-03-07'], []))
+
+# 14. the budget change of May and June 2026: planned water and sewer increases out, general-budget money in (ZZZZZZZ)
+_WS33, _GB33 = 'water and sewer budget', 'general budget'
+_SW33 = [
+ (_WS33, 'income', 'Operating Surplus Anticipated', 31730.67, 350000.00, 3), (_WS33, 'income', 'Water Rents', 4415000.00, 4283877.06, 3), (_WS33, 'income', 'Sewer Rents', 6000000.00, 6015836.14, 3),
+ (_WS33, 'income', 'Local Government Rents - Water & Sewer Usage', 0.0, 500000.00, 3), (_WS33, 'income', 'Water Rate Increase', 397146.39, 0.0, 3), (_WS33, 'income', 'Sewer Rents Increase', 305836.14, 0.0, 3),
+ (_GB33, 'income', 'Surplus Anticipated', 5250000.00, 5500000.00, 1), (_GB33, 'income', 'Nutley Board of Education - Fiber Optics Cable', 7500.00, 0.0, 1),
+ (_GB33, 'spending', 'Group Insurance for Employee', 9899944.00, 9805464.00, 2), (_GB33, 'spending', 'Local Government Rents - Water & Sewer Use', 0.0, 500000.00, 2), (_GB33, 'spending', 'Social Security', 1028000.00, 1003000.00, 2),
+ (_GB33, 'spending', 'Unemployment Compensation Insurance', 250000.00, 125000.00, 2), (_GB33, 'spending', 'Group Insurance Plan for Employees', 3035922.00, 3030402.00, 2), (_GB33, 'spending', 'Nutley Board of Education - Fiber Optics Cable', 7500.00, 0.0, 2)]
+_r134 = '2026-06-04_resolution_BOC_Resolutions_-_6-4-26'
+for b, k, w, a, z, p in _SW33: packet(_r134, p, w + ' ' + ' '.join(f'{x:,.2f}' if x else '-0-' for x in (a, z)) if w not in ('Surplus Anticipated', 'Social Security', 'Water Rents') else f'{a:,.2f}')
+_net33 = lambda b, k: round(sum(z - a for bb, kk, w, a, z, p in _SW33 if (bb, kk) == (b, k)), 2)
+check('the 2026 change nets out', (_net33(_WS33, 'income'), _net33(_GB33, 'income'), _net33(_GB33, 'spending'), round(67904322.05 - 67661822.05, 2), round(397146.39 + 305836.14, 2)), (0.0, 242500.0, 242500.0, 242500.0, 702982.53))
+save('utility_budget_swap_2026.csv', ['budget', 'side', 'line_as_printed', 'before', 'after', 'change', 'file', 'page'], [(b, k, w, f'{a:.2f}', f'{z:.2f}', f'{z - a:.2f}', found(_r134, p, f'{(z or a):,.2f}'), p) for b, k, w, a, z, p in _SW33])
+_sl33 = 'undated_financial_2026_Adopted_Municipal_Budget_Presentation_with_Certified'
+for p, w in ((16, 'is funded entirely by user rates'), (16, 'and has zero impact on your tax levy'), (16, 'This entire amount has been absorbed in the municipal budget without increasing the cost to taxpayers'), (9, 'Municipal & School W/S Usage 500,000'), (9, 'Municipal levy up $3,147,989 (+7.2%)'), (17, 'There will be no rate increase for 2026')): packet(_sl33, p, w)
+packet('2024-06-18_ordinance_BOC_Ord_3553', 3, 'Commercial $10.00 $105.00 $52.50'); packet('2024-06-18_ordinance_BOC_Ord_3553', 3, 'Residential $5.76 $53.00 $26.50')
+_own33 = [round(500000 / (45.94 + s) * _GAL33 / 1000, 1) for s in (105, 53)]
+check('what $500,000 of water and sewer use would be, in million gallons, and its share of the 2025 gap', (_own33, [round(100 * x / 447.3, 1) for x in _own33]), ([24.8, 37.8], [5.5, 8.5]))
+
+# 15. the yearly project plans: every year since 2008, and the two blank ones (AAAAAAAA)
+_YP33 = [(2008, 'Adopted_Municipal_Budget_3', 67, 1356000.00, ''), (2009, 'Adopted_Municipal_Budget_7', 61, 1743500.00, 'eye'), (2010, 'Adopted_Municipal_Budget_1', 60, 1095000.00, 'eye'), (2011, 'Introduced_Municipal_Budget_d', 60, 2133000.00, ''), (2012, 'Adopted_Municipal_Budget_with', 62, 1565500.00, ''),
+ (2013, 'Adopted_Municipal_Budget_f', 66, 2921700.00, ''), (2014, 'Adopted_Municipal_Budget_3', 63, 3507000.00, ''), (2015, 'Adopted_Municipal_Budget_7', 62, 2996830.00, 'eye'), (2016, 'Adopted_Municipal_Budget_b', 61, 1814500.00, ''), (2017, 'Adopted_Municipal_Budget_9', 61, 1853600.00, ''), (2018, 'Introduced_Municipal_Budget_5', 61, 2714580.00, ''),
+ (2019, 'Adopted_Municipal_Budget_9', 61, 2355000.00, ''), (2020, 'Adopted_Municipal_Budget_1', 119, 3169964.00, ''), (2021, 'Adopted_Municipal_Budget_a', 154, 2682027.00, ''), (2022, 'Adopted_Municipal_Budget_4', 92, 0, ''), (2023, 'Adopted_Municipal_Budget_6', 106, 0, ''), (2024, 'Adopted_Municipal_Budget_c', 97, 4827479.68, ''), (2025, 'Adopted_Municipal_Budget_b', 89, 9259000.00, ''), (2026, 'Adopted_Municipal_Budget_7', 83, 11749568.00, '')]
+_ch33 = {}
+for d, m in q("select distinct meeting_date,measure_id from agenda_items where measure_id like 'RES %' and (description like '%capital budget%' or description like '%capital program%') order by 1"): _ch33.setdefault(int(d[:4]), []).append(f'{m} ({d})')
+out = []
+for y, b, p, tot, how in _YP33:
+    f = [x for x in FILES if x.startswith(f'undated_financial_{y}_{b}')]; check(f'{y} budget on file', len(f), 1)
+    if tot and not how: check(f'{y} plan total', f'{tot:,.2f}' in page(f[0], p), True)
+    if how: check(f'{y} plan page has projects', len(re.findall(r'\d{1,3},\d{3}', page(f[0], p))) > 6, True)
+    out.append((y, f'{tot:.2f}' if tot else 'blank', '; '.join(_ch33.get(y, [])) or 'none found', ('Total read from the page image; the scan garbles it. ' if how else '') + ('First version of the budget; the final one is not on file. ' if b.startswith('Intro') else ''), f[0], p))
+save('project_plans_by_year.csv', ['year', 'plan_total', 'votes_that_changed_the_plan', 'note', 'file', 'page'], out)
+check('only two years are blank, and neither has a vote changing the plan', ([r[0] for r in out if r[1] == 'blank'], [y for y in (2022, 2023) if y in _ch33]), ([2022, 2023], []))
+_blank33 = [(f, p, t) for f, p, t in q("select source_file,page_number,text from pages where (source_file like 'undated_financial_2022_%Municipal_Budget%' or source_file like 'undated_financial_2023_%Municipal_Budget%') and (text like '%Current Year Action%' or text like '%6 YEAR CAPITAL PROGRAM%')")]
+check('no amount on any plan page of any 2022 or 2023 version', (len({f for f, p, t in _blank33}) >= 5, sum(len(re.findall(r'\d{1,3},\d{3}', t)) for f, p, t in _blank33)), (True, 0))
+packet('undated_financial_2022_Adopted_Municipal_Budget', 89, 'reflect the estimated needs for the Township of Nutley for the years 2022 through 2027'); packet('undated_financial_2023_Adopted_Municipal_Budget', 103, 'reflect the estimated needs for the Township of Nutley for the years 2023 through 2028')
+check('law on project plans', 'only after the adoption of a capital budget and in accordance with such budget' in law('N.J.S.A. 40A:4-44'), True)
+_PR33 = [('2022-01-18', 'ORD 3484', 'Chestnut Street roadway', 461269.00, 'State grant', 'before the 2022 budget'), ('2022-03-01', 'ORD 3487', 'Technology', 302000.00, 'Capital Improvement Fund', 'before the 2022 budget'), ('2023-05-02', 'ORD 3513', 'Technology', 134000.00, 'Capital Improvement Fund', 'before the 2023 budget'),
+ ('2023-08-01', 'ORD 3519', 'School buildings, facilities and fields', 600000.00, 'Capital Improvement Fund', 'after it'), ('2023-08-15', 'ORD 3523', 'Water improvements', 288750.00, 'Bonds or notes', 'after it'), ('2023-08-15', 'ORD 3524', 'Various improvements', 2073750.00, 'Bonds or notes, plus $103,850 from the Capital Improvement Fund', 'after it'),
+ ('2023-09-05', 'ORD 3527', 'School buildings, facilities and fields', 450000.00, 'Capital Improvement Fund', 'after it'), ('2023-10-03', 'ORD 3528', 'Vreeland Avenue roadway', 532772.00, 'State grant', 'after it'), ('2023-12-19', 'ORD 3535', 'Owens Park', 1028755.00, 'State grant', 'after it')]
+out = []
+for d, m, w, a, s, k in _PR33:
+    if m != 'ORD 3523': in_audit(int(d[:4]), d[5:7] + '/' + d[8:] + '/' + d[2:4], a)
+    V = q("select commissioner,vote from votes where measure_id=? and meeting_date=? and action='adoption'", m, d); check(f'{m} vote', len({c for c, v in V}), 5)
+    out.append((d, m, w, f'{a:.2f}', s, k, sum(v == 'AYE' for c, v in V), '; '.join(sorted(c.title() for c, v in V if v != 'AYE')) or 'none'))
+save('projects_approved_2022_2023.csv', ['adopted', 'ordinance', 'what_for', 'amount', 'paid_from', 'before_or_after_that_years_budget', 'ayes', 'absent_or_not_voting'], out)
+check('projects approved after the 2023 budget, bond ordinances among them, all of 2023, and 2022', (sum(x[3] for x in _PR33 if x[5] == 'after it'), sum(x[3] for x in _PR33 if x[4].startswith('Bonds')), sum(x[3] for x in _PR33 if x[0][:4] == '2023'), sum(x[3] for x in _PR33 if x[0][:4] == '2022')), (4974027.0, 2362500.0, 5108027.0, 763269.0))
+for y, p, w in ((2022, 118, '$5,964,908.69'), (2022, 118, '$7,641,227.16'), (2022, 118, '$7,247,015.89'), (2023, 115, '$3,669,397.84')):
+    if APDF[y] is None: SKIPPED[0] += 1
+    else: check(f'{y} audit p.{p} {w}', w.replace('$', '') in APDF[y].split('\f')[p - 1], True)
+check('project money on hand when 2022 began', round(7641227.16 + 7247015.89, 2), 14888243.05)
+packet('2023-08-15_ordinance_BOC_Ord_3524', 6, 'showing all detail of the amended capital budget or temporary capital budget and capital program'); packet('2023-07-18_minutes', 12, 'part of our ongoing capital and management program so that we do this every year')
+check('2022 and 2023 budgets were adopted', sorted({(m, d) for m, d in q("select measure_id,meeting_date from agenda_items where measure_id in ('RES 167-22','RES 141-23') and description like 'Final Adoption%'")}), [('RES 141-23', '2023-06-20'), ('RES 167-22', '2022-06-07')])
+
+# 16. water lines in the yearly plans, and the $7 million added in June 2025 (SSSSSSS)
+_CP33 = [(2015, 'final', 'Purchase of Water Main Linings', 500000, 'that year', 'undated_financial_2015_Adopted_Municipal_Budget', 62), (2016, 'final', 'Purchase of Water Main Linings', 150000, 'that year', 'undated_financial_2016_Adopted_Municipal_Budget', 61), (2017, 'final', 'Water Distribution System Upgrade', 150000, 'that year', 'undated_financial_2017_Adopted_Municipal_Budget', 61),
+ (2018, 'first', 'Water Improvements', 256600, 'that year', 'undated_financial_2018_Introduced_Municipal_Budget', 61), (2019, 'final', 'Water Main Lining', 175000, 'that year', 'undated_financial_2019_Adopted_Municipal_Budget', 61), (2020, 'final', 'Water Main Linings', 175000, 'that year', 'undated_financial_2020_Adopted_Municipal_Budget', 112), (2021, 'final', 'Water Main Linings', 175000, 'that year', 'undated_financial_2021_Adopted_Municipal_Budget', 147),
+ (2024, 'final', 'WATER MAIN IMPROVEMENTS', 150000, 'that year', 'undated_financial_2024_Adopted_Municipal_Budget', 95), (2025, 'first', 'PUMP STATION PROJECT', 2000000, 'that year, from the Capital Improvement Fund', 'undated_financial_2025_Introduced_Municipal_Budget', 83), (2025, 'first', 'WATER INFRASTRUCTURE, VEHICLES AND EQUPMENT', 225000, 'that year', 'undated_financial_2025_Introduced_Municipal_Budget', 84),
+ (2025, 'final', 'LEAD SERVICE LINE REPLACEMENT', 1000000, 'future years', 'undated_financial_2025_Adopted_Municipal_Budget', 88), (2025, 'final', 'TRANSMISSION AND DISTRIBUTION MAIN', 1000000, 'future years', 'undated_financial_2025_Adopted_Municipal_Budget', 88), (2025, 'final', 'PUMP STATION PROJECT', 5000000, 'future years', 'undated_financial_2025_Adopted_Municipal_Budget', 88),
+ (2026, 'final', 'FIREHYDRANTS REPAIRS AND UPGRADES', 100000, 'that year', 'undated_financial_2026_Adopted_Municipal_Budget_7', 82), (2026, 'final', 'WATER SYSTEM UPDRADES AND IMPROVEMENTS', 100000, 'that year', 'undated_financial_2026_Adopted_Municipal_Budget_7', 82), (2026, 'final', 'PUMP STATIONS', 500000, 'that year', 'undated_financial_2026_Adopted_Municipal_Budget_7', 82),
+ (2026, 'final', 'LEAD SERVICE LINE REPLACEMENT', 1000000, '2027', 'undated_financial_2026_Adopted_Municipal_Budget_7', 85), (2026, 'final', 'TRANSMISSION AND DISTRIBUTION MAIN', 1000000, '2027', 'undated_financial_2026_Adopted_Municipal_Budget_7', 85), (2026, 'final', 'PUMP STATION PROJECT', 5000000, '2027', 'undated_financial_2026_Adopted_Municipal_Budget_7', 85)]
+for y, v, w, a, k, f, p in _CP33:
+    packet(f, p, f'{a:,}.00')
+    if y >= 2024: packet(f, p, w)
+save('water_capital_plans.csv', ['year', 'version_of_the_budget', 'project_as_printed', 'amount', 'when_it_would_be_paid_for', 'file', 'page'], [(y, v, w, a, k, found(f, p, f'{a:,}.00'), p) for y, v, w, a, k, f, p in _CP33])
+check('main lining lines and the $7 million', (sum(x[3] for x in _CP33 if 'Lining' in x[2]), sum(x[3] for x in _CP33 if x[4] == 'future years'), sum(x[3] for x in _CP33 if x[4] == '2027')), (1175000, 7000000, 7000000))
+packet('2025-06-17_minutes', 28, 'which is a new requirement by the State of New Jersey'); packet('2025-06-17_minutes', 28, 'This is not a binding commitment of spending')
+packet('undated_financial_2025_Adopted_Municipal_Budget', 91, '7,218,000.00'); packet('undated_financial_2026_Adopted_Municipal_Budget_7', 85, '7,000,000.00')
+check('law on water systems', 'shall identify the infrastructure improvements to be undertaken in accordance with' in law('N.J.S.A. 40A:4-43') and 'amended 2021, c.184, s.7' in law('N.J.S.A. 40A:4-43'), True)
+# the 2026 ordinance has two amounts the other way round from the budget
+_o3615 = '2026-06-16_ordinance_BOC_Ord_3615_-_Adopt'
+packet(_o3615, 2, 'and the upgrade of the pump stations'); packet(_o3615, 3, 'Totals $1,050,000 $997,500'); packet('2026-06-16_minutes', 22, 'the bulk of those monies go towards the sewer system improvements as well as the water system')
+check('ORD 3615 adds up, water share first', (50000 + 100000 + 100000 + 500000, 50000 + 100000 + 100000 + 500000 + 50000 + 250000), (750000, 1050000))
+# the 2017 fee ordinance that was never adopted (UUUUUUU)
+for p, w in ((9, 'Fourteen dollars and twenty-four cents ($14.24) minimum charge'), (9, 'the Township will assume full cost for the maintenance and repair of the water supply line')): packet('2017-03-07_ordinance_Ord_3352_Intro', p, w)
+check('ORD 3352 was never adopted', q("select count(*) from votes where measure_id='ORD 3352' and action='adoption'")[0][0], 0)
+
+# ---- BBBBBBBB: the extra supply Nutley bought from Kearny until 2012, and the 2014 offer
+_kc33 = found('2011-03-01_minutes', 96, 'additional two (2) years through 2012')
+packet('2011-03-01_minutes', 96, 'has a surplus of potable water'); packet('2011-03-01_minutes', 96, 'dated December 5, 2006')
+check('RES 44-11 ayes', len(aye('RES 44-11')), 5)
+packet('2013-01-03_minutes', 40, 'Town of Kearny Water 0.00')
+packet('2014-05-06_minutes', 10, 'you actually could increase your allocation from North Jersey directly')
+packet('2014-05-06_minutes', 10, "it's take or pay"); packet('2014-05-06_minutes', 10, 'letters went out to all the Wanaque South communities')
+packet('2014-05-06_minutes', 11, 'not allocation, just actual Wanaque South water')
+packet('2013-03-19_minutes', 71, 'That has not been done since 2007')
+# year: page and amounts in that year's audit (Kearny, North Jersey, Passaic Valley delivery), delivery price that fits every bill, audit page and amount of water billed
+_KY33 = [(2010, 45, 242365.48, 1224619.08, 431619.66, 417.90, 112, 3795081.18), (2011, 42, 241497.32, 1218963.00, 443411.52, 438.80, 109, 3678621.36),
+         (2012, 43, 233242.12, 1218962.72, 470662.99, 460.74, 108, 3803268.44), (2013, 43, 0.0, 1209474.52, 559215.35, 479.17, 110, 4223734.61),
+         (2014, 43, 0.0, 1208591.00, 609379.77, 503.13, 111, 4259634.11)]
+_ky33 = []
+for y, p, k, nj, pv, r, p2, lev in _KY33:
+    f = next(x for x in FILES if x.startswith(f'undated_financial_{y}_Audit'))
+    for a in (k, nj, pv):
+        if a: quote(f, p, f'{a:,.2f}')
+    quote(f, p2, f'{lev:,.2f}')
+    if not k: check(f'no Kearny purchase in the {y} audit', bool(re.search('Kea[rm]n?y', page(f, p))), False)
+    _ky33.append((y, k or '', nj, pv, r, round(pv / r), '' if y == 2013 else round(lev / (35.98 if y < 2013 else 40.48) * _GAL33 / 1000), f, p, p2))
+save('kearny_water_supply.csv', ['year', 'paid_to_kearny_for_water', 'paid_to_north_jersey_for_water', 'paid_to_passaic_valley_for_delivery', 'delivery_price_per_million_gallons',
+     'million_gallons_delivered_at_most', 'million_gallons_billed_at_most', 'audit_file', 'audit_page', 'audit_page_for_water_billed'], _ky33)
+quote(next(x for x in FILES if x.startswith('undated_financial_2009_Audit')), 44, '241,340.20')
+check('delivered at most, 2010-2014', [x[5] for x in _ky33], [1033, 1011, 1022, 1167, 1211])
+check('billed at most, 2010-2014', [x[6] for x in _ky33], [789, 765, 791, '', 787])
+check('about what Kearny sold, by North Jersey\'s price', round(241497.32 / (1218963.00 / 1095)), 217)
+# the older delivery prices fit every bill to the cent: (paid on, page, amount, price year)
+_OB33 = [('2010-10-05', 22, 34167.5, 2010), ('2010-11-09', 27, 39884.38, 2010), ('2010-12-07', 90, 31041.61, 2010), ('2010-12-21', 89, 30757.44, 2010), ('2011-02-01', 110,
+         30506.7, 2010), ('2011-03-01', 79, 34068.43, 2011), ('2011-04-07', 54, 30132.4, 2011), ('2011-05-03', 43, 37219.02, 2011), ('2011-06-07', 75, 31738.4, 2011),
+         ('2011-06-21', 53, 40470.52, 2011), ('2011-08-16', 101, 39276.99, 2011), ('2011-08-16', 101, 42208.17, 2011), ('2011-10-04', 141, 46969.15, 2011), ('2011-10-18', 45,
+         37416.48, 2011), ('2011-12-06', 90, 39224.33, 2011), ('2012-03-06', 52, 48833.83, 2012), ('2012-04-03', 77, 34841.16, 2012), ('2012-05-01', 37, 33256.21, 2012),
+         ('2012-06-05', 75, 40254.85, 2012), ('2012-10-02', 51, 39006.25, 2012), ('2012-11-08', 38, 34947.13, 2012), ('2012-12-18', 76, 39079.97, 2012), ('2013-01-15', 46,
+         25501.96, 2012), ('2013-02-05', 43, 41010.47, 2012), ('2013-03-05', 33, 35626.29, 2013), ('2013-04-02', 30, 41611.12, 2013), ('2013-04-25', 65, 39176.94, 2013),
+         ('2013-06-04', 65, 45161.77, 2013), ('2013-07-02', 49, 45410.94, 2013), ('2013-08-06', 75, 48209.29, 2013), ('2013-10-01', 45, 57706.44, 2013), ('2013-10-01', 46,
+         56594.77, 2013), ('2013-11-07', 68, 36987.13, 2013), ('2013-12-17', 71, 50034.93, 2013), ('2014-02-18', 35, 46163.24, 2013), ('2014-02-18', 35, 46594.49, 2013),
+         ('2014-03-18', 80, 44083.64, 2013), ('2014-04-01', 62, 45422.58, 2014), ('2014-06-10', 83, 47153.34, 2014), ('2014-06-10', 83, 52838.71, 2014), ('2014-07-01', 143,
+         49110.52, 2014), ('2014-08-05', 180, 57653.67, 2014), ('2014-08-19', 31, 54116.66, 2014), ('2015-02-03', 154, 58896.4, 2014)]
+_op33 = {x[0] % 100 + 2000: x[4] for x in _ky33}
+for d, p, a, y in _OB33:
+    r = _op33[y]
+    if abs(round(r * round(a / r, 2), 2) - a) > .011: bad.append(f'delivery bill {d} {a} does not fit the {y} price')
+    packet(d + '_', p, f'{a:,.2f}')
+check('older delivery bills', len(_OB33), 44)
+
+# 18. what Nutley's yearly State reports say, beside other systems' (hand-made table; NNNNNNN, QQQQQQQ, SSSSSSS)
+_SR33 = {(r['measure_number_on_the_site'], int(r['year'])): r for r in rd(os.path.join(HERE, 'data', 'state_water_reports.csv'))}
+check('State reports: planned projects', [(_SR33['123', y]['nutley'], int(_SR33['123', y]['systems_with_a_lower_figure']), int(_SR33['123', y]['systems_listed'])) for y in (2023, 2025)], [('225000', 11, 220), ('225000', 13, 247)])
+check('State reports: middle planned amount, 2025', _SR33['123', 2025]['middle_figure'], '4689400')
+check('State reports: homes share, and systems with no loss figure', (float(_SR33['126', 2025]['nutley']), int(_SR33['126', 2025]['systems_listed']) - int(_SR33['126', 2025]['of_those_listed_how_many_also_show_a_water_loss_figure'])), (0.86, 60))
+check('State reports: no loss figure for Nutley in any year', {_SR33['2', y]['nutley'] for y in range(2019, 2026)}, {'not listed'})
+check('State reports: lead and unknown lines', (_SR33['120', 2025]['nutley'], _SR33['121', 2022]['nutley'], _SR33['121', 2025]['nutley'], _SR33['28', 2024]['nutley']), ('109', '3233', '2250', '24'))
+# 19. wording used in the report and not checked above
+for f, p, w in (('2018-09-18_minutes', 76, 'You admitted that we were at the maximum capacity for water usage'), ('2019-03-05_minutes', 131, 'you said we were already at that limit'), ('2018-12-04_minutes', 13, "it's $1,200. That's the average cost"), ('2018-12-04_minutes', 17, 'it to weather'), ('2019-03-05_minutes', 26, 'analysis')): packet(f, p, w)
+check('votes that changed a project plan', sum(len(v) for v in _ch33.values()), 21)
+check('held back and released, against the tax money', (round(849565.64 / 280663.25, 2), round(586136.04 / 280663.25, 2)), (3.03, 2.09))
+check('water main share by ordinance adds up', sum((169000, 183600, 187250, 185000, 185000, 163750, 160000)), 1233600)
+
 # ---------- twenty-sixth review: WEIGHTS_AND_DATA_FIXES.md ----------
 # (_BL is worked out before the test table above is saved; see bill_list_totals)
 # MMMMM two nights whose payees aren't posted
@@ -4119,7 +4456,7 @@ import collections as _c; print(_c.Counter((r['facts_sure'], r['matters']) for r
 _F = open(os.path.join(HERE, 'FINDINGS.md')).read()
 _lab = {}
 for l in _F.split('\n'):
-    m = re.match(r'\| ?\**([A-Z]{1,7}|\d+)\**(?:, ?[A-Z]{1,7})* ?\|', l)
+    m = re.match(r'\| ?\**([A-Z]{1,9}|\d+)\**(?:, ?[A-Z]{1,9})* ?\|', l)
     if m: c = [re.sub(r'\[([^]]*)\]\([^)]*\)', r'\1', x.strip()) for x in l.strip().strip('|').split('|')]; _lab[m[1]] = (c[1], c[2])
 _I = list(csv.DictReader(open(os.path.join(HERE, 'data', 'findings_index.csv'))))
 # findings B to J carry their letters only in FINDINGS.md
@@ -4153,11 +4490,11 @@ for f, said_there in [
 # ranks quoted in two pages: the plan's later rows, the starting page's top ten, and how steady the top 14 are
 _place = {r['label']: int(r['rank']) for r in _ix}
 _nth = lambda n: f'{n}' + ('th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th'))
-_late = [_nth(_place[re.search(r'\[([A-Z]{1,7}|\d+)\]\(', l).group(1)]) for l in _md('ACTION_PLAN.md').split('\n') if re.match(r'\| (?:1[89]|2\d|3\d) \| ', l)]
+_late = [_nth(_place[re.search(r'\[([A-Z]{1,9}|\d+)\]\(', l).group(1)]) for l in _md('ACTION_PLAN.md').split('\n') if re.match(r'\| (?:1[89]|2\d|3\d) \| ', l)]
 for f, said_there in [('ACTION_PLAN.md', f'Rows 18 to {17 + len(_late)} are at the end only because they were added later. By score they rank {", ".join(_late[:-1])} and {_late[-1]}.'),
                       ('WEIGHTS_AND_DATA_FIXES.md', f'The top 14 stayed in the top 30 at least {min(round(100 * _top[k] / _N) for k in _rk[:14])}% of the time')]:
     if said_there not in _md(f): bad.append(f'{f} should now say: {said_there}')
-_ten = [m.group(2) for m in re.finditer(r'(?m)^\| (\d+) \| ([A-Z]{1,7}|\d+) \| ', _md('START_HERE.md'))]
+_ten = [m.group(2) for m in re.finditer(r'(?m)^\| (\d+) \| ([A-Z]{1,9}|\d+) \| ', _md('START_HERE.md'))]
 check("START_HERE.md's top ten are ranks 1 to 10, in order", _ten, _rk[:10])
 
 # ---------- votes and other totals ----------

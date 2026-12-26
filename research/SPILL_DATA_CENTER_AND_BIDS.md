@@ -64,7 +64,7 @@ Written December 25, 2026. This is the fifteenth review of the Nutley Board of C
 | 13, 28 | A noise study is required with any application. A second study after construction only "should" be done, which the plan defines as "encouraged … but is not required" |
 | 23 | Generators "should" run on something other than diesel, so that isn't required either |
 
-I found **no limit on power or water use** anywhere in the plan.
+I found **no limit on power or water use** anywhere in the plan. *Added December 26, 2026:* the State lists Nutley as over its approved water supply ([PPPPPPP](WATER_MONEY_AND_SUPPLY.md#ppppppp-over-the-approved-supply)). Both 2022 plans by the same planner require adequate drinking water, and this one doesn't mention it ([YYYYYYY](WATER_MONEY_AND_SUPPLY.md#yyyyyyy-the-rule-thats-in-some-plans-and-not-others)).
 
 **The 30-year lock is new.** Nutley's Diamond Springs plan (2022) "may be amended from time to time", and its Franklin Avenue plan (2022) simply lasts 30 years. The owner-consent wording appears only in the plans for this owner's land from 2025 and 2026. The Kingsland plan's table of contents still lists a "Procedure for Amending the Approved Plan", but the plan has no such section.
 

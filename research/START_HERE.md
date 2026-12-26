@@ -1,6 +1,6 @@
 # Start here
 
-This folder holds 32 rounds of research on the Nutley Board of Commissioners: 37 reports, 178 labelled findings and 181 tables. This page says what to read first and how to read it.
+This folder holds 33 rounds of research on the Nutley Board of Commissioners: 38 reports, 193 labelled findings and 200 tables. This page says what to read first and how to read it.
 
 **Want the story instead of a list?** Read [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md). It follows ten episodes from the first vote to the last payment, and says who decided, who came out ahead and who paid.
 
@@ -19,9 +19,9 @@ The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
 
 **These ten score highest.** The score combines how firm the facts are, how much it matters, and how likely an ordinary explanation is.
 
-**New in this round:** I looked for times the Township kept something from the public, and why. I found 33 cases. The biggest is a $1,000,000 settlement with an apartment builder, signed before residents heard of it. The Township's lawyer had said it should be approved in public, and I found no vote ([CCCCCCC](WHAT_WAS_WITHHELD.md)).
+**New in this round:** I followed Nutley's water from the supplier to the bill. At least 37% of what was delivered in 2021 was never billed, against a usual figure of about 12% to 13%. The State lists the Township as over its approved supply, and the lost water is bigger than that shortage. In 2022 a resident was told the Township wasn't at its limit ([WATER_MONEY_AND_SUPPLY.md](WATER_MONEY_AND_SUPPLY.md)).
 
-**From the two rounds before:** residents were told many times that the spending room the Board saves each year had never been used. The budget sheets show five budgets that used it ([YYYYYY](HOUSING_SEWER_AND_TRUST_FUNDS.md#yyyyyy-the-spending-room-residents-were-told-was-never-used)). In 2024 Evans told the Board the budget couldn't pass without moving sewer costs off the tax bill, and residents weren't told that either ([OOOOOO](HOUSING_SEWER_AND_TRUST_FUNDS.md#oooooo-the-sewer-move-and-the-public-vote-it-avoided)).
+**From the rounds before:** a $1,000,000 settlement was signed before residents heard of it, and I found no vote ([CCCCCCC](WHAT_WAS_WITHHELD.md)). Residents were told many times that the spending room the Board saves had never been used, but five budgets used it ([YYYYYY](HOUSING_SEWER_AND_TRUST_FUNDS.md#yyyyyy-the-spending-room-residents-were-told-was-never-used)).
 
 | Rank | | In plain words | Amount | It might be fine because | Ask with |
 |---:|---|---|---:|---|---|
@@ -34,13 +34,13 @@ The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
 | 7 | WWWW | Five State checklists say audit problems weren't repeated. The audits say they were | about $33,000 at risk in 2017 | "Findings" could be read narrowly | Letter 14 |
 | 8 | XXX | A payment for 777 Bloomfield Avenue was listed before the money was borrowed or the deed signed | $2,500,000 | The agreement may have required a deposit | Letter 10 |
 | 9 | NNNNN | The Township Attorney attended the State pension board meeting on Commissioner Evans's personal pension case. Evans later voted for contracts for that attorney's firm | $210,500 | It may have been Township work, or paid privately and unrelated | Letter 18 |
-| 10 | 1 | Two lawyers gave to Commissioner Tucci's campaign during their firm's no-bid contract | $2,000 | They may own 10% or less of the firm, or the gifts were refunded | Letter 17 |
+| 10 | PPPPPPP | The State lists Nutley as over its approved water supply. A resident was told in 2022 that the Township wasn't at its limit | 116.8 million gallons over in 2021 | The State counts one supply contract, and may have newer papers | Letter 28 |
 
 ## How to find anything
 
 - **One finding:** findings B to J have letters only in [FINDINGS.md](FINDINGS.md). For the rest, search the report for the letters. For the grades, open [`data/findings_index.csv`](data/findings_index.csv). GitHub shows it as a table with a search box.
 - **A person or firm:** search this repository on GitHub for the name. Also try a misspelling, because many pages are scans.
-- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 181 tables holds and which report uses it.
+- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 200 tables holds and which report uses it.
 - **A topic:** use the list below.
 
 | Topic | Report |
@@ -66,7 +66,8 @@ The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
 | How Nutley's taxes and property values compare | [TAXES_AND_VALUES_COMPARED.md](TAXES_AND_VALUES_COMPARED.md) |
 | What the State was told | [STATE_CHECKLIST_LEAD_AND_HOUSING.md](STATE_CHECKLIST_LEAD_AND_HOUSING.md), [DISTRESS_AID_AND_CLOSED_SESSIONS.md](DISTRESS_AID_AND_CLOSED_SESSIONS.md) |
 | Taxes, debt and savings | [TAX_DEALS_AND_RESERVES.md](TAX_DEALS_AND_RESERVES.md), [DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md) |
-| Housing fund, sewer and water | [HOUSING_SEWER_AND_TRUST_FUNDS.md](HOUSING_SEWER_AND_TRUST_FUNDS.md), [WATER_AND_BUILDING_PERMITS.md](WATER_AND_BUILDING_PERMITS.md) |
+| Water delivered, billed and paid for | [WATER_MONEY_AND_SUPPLY.md](WATER_MONEY_AND_SUPPLY.md) |
+| Housing fund, sewer and drinking water notices | [HOUSING_SEWER_AND_TRUST_FUNDS.md](HOUSING_SEWER_AND_TRUST_FUNDS.md), [WATER_AND_BUILDING_PERMITS.md](WATER_AND_BUILDING_PERMITS.md) |
 | Parks, land and the data center | [PARK_LAND_AND_EARLY_AWARDS.md](PARK_LAND_AND_EARLY_AWARDS.md), [SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md) |
 | Storm money and old projects | [STORM_MONEY_AND_OLD_PROJECTS.md](STORM_MONEY_AND_OLD_PROJECTS.md) |
 | Health costs and ambulance billing | [HEALTH_COSTS_AND_AMBULANCE_BILLING.md](HEALTH_COSTS_AND_AMBULANCE_BILLING.md) |
@@ -88,11 +89,11 @@ The index answers several separate questions. Older pages mix them together in w
 | `ordinary_explanation` | How likely is an innocent answer? | Weak, Possible, Likely |
 | `records_posted` | For "not found" claims, what share of the needed records is on file? | 0 to 1 |
 | `chance_it_holds` | How likely is it that no part of the claim needs correcting? | Percent |
-| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 178 |
+| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 193 |
 | `how_steady` | How often it stays in the top 30 when I vary the weights | Percent |
 | `my_first_grade` | How sure was I before scoring? | High, Medium, Low |
 
-"High" in both means the facts are firm and the question is serious. Twelve of the 178 findings are in that group. The scores show where to look first, not what is true.
+"High" in both means the facts are firm and the question is serious. Thirteen of the 193 findings are in that group. The scores show where to look first, not what is true.
 
 | `rests_on` says | It means | The usual way it goes wrong |
 |---|---|---|

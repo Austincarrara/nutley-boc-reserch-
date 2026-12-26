@@ -2,6 +2,8 @@
 
 Nineteenth review, December 25, 2026. It tests what the Township has said against three government databases this project hadn't used: the State's construction permits, the federal drinking-water file and the federal audit library. "Not found" means not found in the posted records.
 
+For how much water is delivered, billed and paid for, see [WATER_MONEY_AND_SUPPLY.md](WATER_MONEY_AND_SUPPLY.md).
+
 ## Answer
 
 The Township paid for a renovation of 777 Bloomfield Avenue that Commissioner Evans put at about $7 million. The permits for that building declare $1,256,000 of work. Separately, federal records rate Nutley's water system an enforcement priority for three years running, while residents were told the water "meets all federal and state requirements". Test results for lead are very low, and I found nothing that says the water is unsafe to drink now.

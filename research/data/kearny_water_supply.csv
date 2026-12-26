@@ -1,0 +1,6 @@
+year,paid_to_kearny_for_water,paid_to_north_jersey_for_water,paid_to_passaic_valley_for_delivery,delivery_price_per_million_gallons,million_gallons_delivered_at_most,million_gallons_billed_at_most,audit_file,audit_page,audit_page_for_water_billed
+2010,242365.48,1224619.08,431619.66,417.9,1033,789,undated_financial_2010_Audit_6721c1.pdf,45,112
+2011,241497.32,1218963.0,443411.52,438.8,1011,765,undated_financial_2011_Audit_dae8db.pdf,42,109
+2012,233242.12,1218962.72,470662.99,460.74,1022,791,undated_financial_2012_Audit_c5f3f8.pdf,43,108
+2013,,1209474.52,559215.35,479.17,1167,,undated_financial_2013_Audit_daea24.pdf,43,110
+2014,,1208591.0,609379.77,503.13,1211,787,undated_financial_2014_Audit_63f5a5.pdf,43,111

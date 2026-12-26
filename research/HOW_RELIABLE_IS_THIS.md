@@ -6,7 +6,7 @@ Written December 25, 2026, as the twenty-fifth review, and updated in each revie
 
 - **Copying figures and votes: reliable.** Almost every payment and every vote sheet I tested matches its page.
 - **Having every payment: it wasn't, and now it nearly is.** About $12.2 million of payments were missing from the data. They are now added back, and 246 of 257 bill lists match their own printed totals.
-- **Working out what they mean: less reliable.** I found at least forty-four mistakes in my own work, twenty-eight of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
+- **Working out what they mean: less reliable.** I found at least forty-six mistakes in my own work, twenty-eight of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
 - **"Not found" is the weakest kind of claim here.** Many recent votes and minutes aren't posted, so it often means only that.
 
 ## What I tested
@@ -94,6 +94,8 @@ So for 2024 and 2026, "I found no vote" or "nobody explained it" is weak evidenc
 | Nutley had eight complaints at the State records council | Nine | I missed one that was settled by mediation | Check a list by town and again by year |
 | A check showed no zoning file names the 18 apartments (caught before publishing) | The search was mistyped and could never have failed. Fixed, it gives the same answer | I never tried it on a page that should match | Test every search on a page I know matches |
 | The terms of a rail crossing settlement were read aloud (caught before publishing) | Only the background was. The full text is in the posted resolutions | I wrote from my notes | Reread the page before writing the sentence |
+| Scarpelli agreed in 2018 that the town was at its water limit (caught before publishing) | A resident said so, and Scarpelli answered "Thank you" | I read politeness as an answer | Quote the reply, and don't add a meaning to it |
+| 18 votes changed a yearly project plan (caught before publishing) | 21 | I copied a count from my notes | Count from the table each time |
 
 ## What I left out, and where it is
 
@@ -125,6 +127,7 @@ These sites block automated reading or need a sign-in. You can open them in a br
 | State election commission (ELEC) | Full campaign reports, party committee donors and contractors' yearly gift reports |
 | State disclosure site for local officials | Officials' outside jobs and property, such as Tucci's disclosures after 2020 |
 | New Jersey courts | Lawsuits, the affordable housing case and the rescue squad case |
+| State environment department: water system report cards, violations and the lead line map. Look up system NJ0716001 | Nutley's water loss, its signed certifications and any open violation |
 | Federal securities site (SEC) | The owner's filings on 200 Metro Boulevard |
 | State Labor Department | Its list of contractors barred from public jobs. Its list of employers who owe wages can be read, and I checked it |
 | YouTube | Full videos of most 2026 meetings. Its rules bar programs from downloading them. [How to get the words by hand](MEETINGS_WITHOUT_MINUTES.md#meetings-i-still-cant-fill-in) |

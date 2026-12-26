@@ -397,6 +397,28 @@ Details are in [WHAT_WAS_WITHHELD.md](WHAT_WAS_WITHHELD.md). This round searched
 | LLLLLLL | Three times a resident said the Township had answered that no record existed, and an official then said there was one | three cases | Medium; it rests on residents' accounts |
 | MMMMMMM | Ten of 298 closed-session notices name what was discussed. The rest only list permitted topics, such as "litigation". A judge rejected that kind of notice in 1995 | 298 nights since 2009 | Strong on the count; the legal reading is mine |
 
+### Added in the thirty-third review
+
+Details are in [WATER_MONEY_AND_SUPPLY.md](WATER_MONEY_AND_SUPPLY.md). This round compared the bills from the Township's water suppliers with its audits, budgets, minutes and redevelopment plans, and with State records.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| NNNNNNN | At least 37% of the water delivered to Nutley in 2021 was never billed, and at least 39% in 2025. The State's usual figure is about 12% to 13%. Nutley isn't on the State's yearly list | at least 446 million gallons in 2021 | Strong on the method; the cause is unknown |
+| OOOOOOO | In 2018 Scarpelli blamed a water shortfall on people using less water, and Evans repeated it. The delivery bills show 7% more water came in | 56.4 million gallons more in nine months | Strong |
+| PPPPPPP | The State lists Nutley as over its approved water supply by the day, the month and the year. In November 2022 Scarpelli told a resident the Township was not at its limit | 116.8 million gallons over in 2021 | Strong; the State counts one supply contract |
+| QQQQQQQ | State law makes the mayor sign a yearly water certification and post it online. I found none on the Township's water pages. The next is due December 31 | not a dollar finding | Medium; it may be filed with the State or posted elsewhere |
+| RRRRRRR | The Township's State water form for an 85-unit project leaves every page on supply and capacity blank, yet ticks "yes" to having enough | 85 units | Medium; it may be a draft |
+| SSSSSSS | The Board approved $1,796,600 in seven water ordinances since 2017, mostly for water mains. At the end of 2025, 91% was unspent, and I found no contract to reline a main | $1,628,972.16 unspent | Strong on the money |
+| TTTTTTT | Property taxes put $280,663.25 into the water budget in 2018 to cover a shortfall. That year the Water Department held back three times as much, and most of it was released the next year | $849,565.64 held back | Strong on the figures; the reason is unknown |
+| UUUUUUU | The new $3 monthly water fee was adopted after residents were told revenue had dropped to $3.7 million. The full year came to $3.98 million. A later claim of "a million dollars" lost in four years was $381,878.26 in the audits | $2,114,974.36 in fees since 2019 | Strong |
+| VVVVVVV | The Township paid $92,500 for a computer model of its water system and approved up to $12,000 for a rate study. Neither is mentioned in any later record on file | up to $104,500 | Medium; they may exist and not be posted |
+| WWWWWWW | The Board twice bought Badger water meters in 2026 without bids, calling them available only from the maker. In 2008 and 2010 another company was the low bidder for the same brand | $171,099.20 | Strong on the words; the legal reading is mine |
+| XXXXXXX | Passaic Valley billed all of 2024 at its 2022 price. The Township may have been undercharged and could be billed later | about $95,462 | Medium |
+| YYYYYYY | Both 2022 redevelopment plans require developers to provide adequate drinking water. The three Roche-site plans adopted in 2025 and 2026, by the same planner, don't mention it. One allows a data center | five plans | Strong on the text |
+| ZZZZZZZ | In May 2026 the Board dropped planned water and sewer rate increases of $702,982.53 and put $500,000 of general-budget money into the utility the same night. The budget slides then said the utility has "zero impact on your tax levy" | $500,000 | Strong |
+| AAAAAAAA | The 2022 and 2023 budgets left every line of the required project plan blank. In 2023 the Board then approved $4,974,027 of projects, including two bond ordinances that State rules allow only after a plan | $4,974,027 | Strong on the blank pages; the rule is my reading |
+| BBBBBBBB | Nutley bought extra water from Kearny's share until 2012, for about $240,000 a year. The deal ran out, and in 2014 the Board was told it could buy more elsewhere. I found no vote on either, and the State now lists a shortage | about $240,000 a year | Strong on the dates; the reason isn't recorded |
+
 ## 1. Gifts during a no-bid contract
 
 - **Contract.** RES 323-23 (December 19, 2023) hired Iacullo, Martino & Reinitz for tax appeals as "a non-fair and open contract", up to $42,000, "from January 1, 2024 through December 31, 2024". It says "the contract will prohibit them from making any reportable contributions through the term of the contract" (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.9). All five members voted yes, Tucci included.
