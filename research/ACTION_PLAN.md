@@ -1,6 +1,6 @@
 # Action plan: what to do next
 
-Written December 25, 2026, and updated December 26. This turns the thirty reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
+Written December 25, 2026, and updated December 26. This turns the thirty-one reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
 
 ## Before December 31, 2026
 
@@ -30,16 +30,18 @@ An eleventh, on flooding: *"In September 2022 residents were told the flood stud
 
 A twelfth, on the data center: *"At least one resident has read the Prism settlement. Will the Township post it, so everyone can?"*
 
-A thirteenth, on missing minutes: *"The Board has approved minutes for at least 26 meetings that aren't on the website. When will they be posted?"*
+A thirteenth, on missing minutes: *"The Board has approved minutes for at least 27 meetings that aren't on the website. When will they be posted?"*
 
 A fourteenth, on sewer bills: *"On June 26, 2024 the Board was told the budget couldn't be adopted without moving sewer costs out of it, or it would need a public vote. Why weren't residents told that?"*
 
-Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract, Letter 14 for the housing papers, Letter 15 for the closed-session minutes, Letter 16 for the storm money, Letter 17 for the emergency vehicles and payrolls, Letter 18 for the pension case and the police settlement, Letter 19 for the unposted agreements and money certificates, Letter 20 for the school board's closed sessions on property, Letter 21 for the missing votes and the flood study, Letter 22 for the Roche lawsuits, Letter 23 for approved minutes that were never posted, Letter 24 for the 2024 limit calculations, and Letter 25 for the under-limit orders. The answers may be perfectly good.
+A fifteenth, on the yearly spending limit: *"Residents have been told many times that the spending room the Board saves had never been used. The 2010, 2011, 2014, 2016 and 2017 budget sheets show spending over the normal limit. Which is right?"*
+
+Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract, Letter 14 for the housing papers, Letter 15 for the closed-session minutes, Letter 16 for the storm money, Letter 17 for the emergency vehicles and payrolls, Letter 18 for the pension case and the police settlement, Letter 19 for the unposted agreements and money certificates, Letter 20 for the school board's closed sessions on property, Letter 21 for the missing votes and the flood study, Letter 22 for the Roche lawsuits, Letter 23 for approved minutes that were never posted, Letter 24 for the spending limit calculations, Letter 25 for the under-limit orders, and Letter 26 for longevity and pay ordinances. The answers may be perfectly good.
 
 ## What I recommend
 
 1. **Send Letters 1 and 9 first.** Letter 1 asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it. Letter 9 is about the December 31 deadline above.
-2. **Send Letters 2 to 5, then Letters 8 and 10 to 25, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
+2. **Send Letters 2 to 5, then Letters 8 and 10 to 26, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
 3. **Ask the State what only the State can answer** (Letters 6 and 7).
 4. **Look up the party committees by hand** on the State election commission's site, which blocks automated reading. Check gifts to the Nutley and Essex County committees of both parties from 2018 on, and compare the givers with Township vendors. Nobody has done this yet ([NNNN](PARTY_COMMITTEES_AND_SOURCES.md)).
 5. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
@@ -47,7 +49,7 @@ Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 pape
 
 ## The strongest findings, in order
 
-This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 25 are at the end only because they were added later. By score they rank 1st, 10th, 26th, 6th, 47th, 16th, 56th and 48th.
+This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 26 are at the end only because they were added later. By score they rank 1st, 10th, 27th, 6th, 48th, 16th, 57th, 52nd and 22nd.
 
 | | Finding | What would settle it | If it's innocent | If it isn't |
 |---|---|---|---|---|
@@ -73,9 +75,10 @@ This is the order I'd act in. It weighs how solid the records are, how much publ
 | 20 | Seven parks and library contracts don't say the finance chief certified the money. The other 139 tested do ([UUUUU](HOW_IT_UNFOLDED.md#uuuuu-one-departments-contracts-left-out-the-money-certificate)) | The seven certificates | They were signed on time and simply not mentioned | $3,438,811 in contracts skipped a step State rules require |
 | 21 | The Board had studied 777 Bloomfield twice, and Tucci and Evans joined a school-space committee six months before a group including Tucci's brother bought it ([VVVVV](HOW_IT_UNFOLDED.md#vvvvv-the-board-had-studied-this-building-twice-and-a-school-space-committee-came-before-the-sale)) | The listing date, the contract date, the committee's notes and the date Tucci stepped out | The building was openly for sale and the studies were public | The buyers may have known a public buyer was coming |
 | 22 | The Township paid $85,000 for a flood study after Storm Ida. In September 2022 the final report was said to be about a month away, and I can't find it ([KKKKKK](NEWS_AND_BUSINESS_STATEMENTS.md)) | The study, its latest draft and its invoices | It was working models for engineers, or it fed the new stormwater rules | Residents near the brook weren't told what their own study found |
-| 23 | The Board has approved minutes for at least 26 meetings that were never posted ([NNNNNN](MEETINGS_WITHOUT_MINUTES.md)). On five of those nights nothing at all shows how anyone voted ([AAAAAA](WHAT_RESIDENTS_COULD_SEE.md)) | The approved minutes, asked for by approval date | They exist and were never uploaded | The law's "promptly available" isn't being met |
+| 23 | The Board has approved minutes for at least 27 meetings that were never posted ([NNNNNN](MEETINGS_WITHOUT_MINUTES.md)). On five of those nights nothing at all shows how anyone voted ([AAAAAA](WHAT_RESIDENTS_COULD_SEE.md)) | The approved minutes, asked for by approval date | They exist and were never uploaded | The law's "promptly available" isn't being met |
 | 24 | Evans told the Board the 2024 budget couldn't pass without moving sewer costs off the tax bill. Residents weren't told. The budget met the State's limit by $764.02, using $961,381.83 of room I can't trace ([OOOOOO](HOUSING_SEWER_AND_TRUST_FUNDS.md#oooooo-the-sewer-move-and-the-public-vote-it-avoided)) | The State's limit calculations for 2022 to 2024 | The State has figures that weren't posted | The budget should have been cut, or put to the voters |
 | 25 | One builder got three Parks orders just under the bid limit, two of them beside a supplier's and two first charged to the chambers' rescue money ([PPPPPP](SUGGESTED_QUERIES_TESTED.md)) | The quotes, orders and invoices | Separate jobs, properly quoted | One job was divided to avoid public bids |
+| 26 | Residents were told on ten nights that the spending room saved each year had never been used or needed. The budget sheets show five budgets that used it ([YYYYYY](HOUSING_SEWER_AND_TRUST_FUNDS.md#yyyyyy-the-spending-room-residents-were-told-was-never-used)) | The State's limit worksheets for 2010 to 2024 | Evans meant the Board never chose to spend it, because the oldest room expires anyway | Residents heard the wrong history at seven public hearings on raising the limit |
 
 Also worth asking about later: the data center plan's 30-year rule and whether an agreement for that site exists ([NNN](SPILL_DATA_CENTER_AND_BIDS.md)), the tree contract's "low bidder" claim ([OOO](SPILL_DATA_CENTER_AND_BIDS.md)), the rescue money spent on the Board's own chambers ([X](PURCHASING_AND_GRANTS.md)), the unsigned vote sheet for RES 349-25 ([DD](ABSENCES_AND_ABSTENTIONS.md)), and the storm reserve ([VV](TAX_DEALS_AND_RESERVES.md)). The dates Commissioner Evans joined two hospital boards ([AAAA](EARLIER_RESEARCH_REVIEW.md)) and the school board president's Township job ([BBBB](EARLIER_RESEARCH_REVIEW.md)) are questions for the State's Local Finance Board and School Ethics Commission. Each report ends with its own full list.
 
@@ -625,6 +628,7 @@ You can also ask the State's Division of Local Government Services for items 1 t
 > Please send me electronic copies of these Board of Commissioners minutes. The Board has already approved them, or listed them for approval, and I can't find them on the Township's website.
 >
 > 1. Minutes the Board approved, by approval date:
+>    - June 16, 2020: the minutes of the 7 p.m. meeting of May 19, 2020 (only the noon meeting's are posted)
 >    - June 6, 2024: the minutes of May 7 and May 10, 2024
 >    - August 20, 2024: June 26, 2024
 >    - October 1, 2024: July 16, August 6, August 20 and September 3, 2024
@@ -635,7 +639,7 @@ You can also ask the State's Division of Local Government Services for items 1 t
 >    - February 3, 2026: December 31, 2025
 >    - July 7, 2026: April 20, April 21, May 5, May 19 and June 4, 2026
 >    - October 20, 2026: September 1 and September 15, 2026
-> 2. Minutes listed for approval on an agenda: April 2, April 16, May 21, June 6, June 18, July 2, November 7 and November 21, 2024; and March 3, March 5, March 10, April 7, July 21, August 4, August 18, November 5 and November 23, 2026.
+> 2. Minutes listed for approval on an agenda: April 2, April 16, May 21 (both the noon and the 7 p.m. meetings), June 6, June 18, July 2, November 7 and November 21, 2024; and March 3, March 5, March 10, April 7, July 21, August 4, August 18, November 5 and November 23, 2026.
 > 3. The audio or video of these meetings, which I can't find online: November 7, 2024; March 18, August 19 and September 2, 2025; and March 3, 2026.
 >
 > If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction. If you would rather post them on the website, a reply with the links is fine.
@@ -648,14 +652,14 @@ You can also ask the State's Division of Local Government Services for items 1 t
 
 ---
 
-## Letter 24: the 2024 budget limit and the sewer move
+## Letter 24: the yearly budget limit and the 2024 sewer move
 
 > To: Municipal Clerk and Custodian of Records, Township of Nutley  
 > Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
 >
 > Please send me electronic copies of these records.
 >
-> 1. The appropriation limit ("1977 cap") and tax levy limit calculations for the 2022, 2023 and 2024 municipal budgets, as introduced, amended and adopted, including the cap bank balances carried from each year.
+> 1. The appropriation limit ("1977 cap") and tax levy limit calculations for each municipal budget from 2010 to 2024, as introduced, amended and adopted, including the cap bank balances carried into and out of each year.
 > 2. The State Division of Local Government Services' review comments on the 2024 budget, and the Township's replies, up to the certification of July 18, 2024.
 > 3. The list, line by line, of the costs moved from the 2024 municipal budget to the water and sewer utility.
 >
@@ -691,6 +695,30 @@ The State holds the same calculations. If the Township has none, ask the Divisio
 > 5. For Resolution 10-25 (Gaccione Pomaco): any note correcting the docket number, and each certification of available funds.
 >
 > If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction. Home street addresses may be redacted.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+---
+
+## Letter 26: longevity and pay ordinances
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records.
+>
+> 1. Records showing longevity paid to employees outside the unions, by job title and year, from 2012 to 2026. Names aren't needed.
+> 2. Chapter 103 of the Township Code as it stood on November 19, 2013, each change to it since 2004, and Ordinance 2830.
+> 3. Any 2012 ordinance or resolution ending longevity for non-union employees as of May 1, 2012.
+> 4. The answers on longevity in the State Best Practices checklists the Township filed for 2012 and 2013, with any comments.
+> 5. The drafts of Ordinances 3505 and 3526, and any memo or message on why the ceiling for department directors changed from $2,250 to $6,250 and back.
+> 6. The list of positions the Township treats as managerial, executive or confidential under N.J.S.A. 40A:9-165.
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
 >
 > These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
 >

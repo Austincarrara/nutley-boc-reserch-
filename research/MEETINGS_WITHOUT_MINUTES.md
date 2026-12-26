@@ -1,31 +1,34 @@
 # Meetings with no posted minutes
 
-Thirtieth review, December 26, 2026. I listed every Commissioners' meeting since 2014 that has no minutes on the Township's website. Then I looked for what could stand in: the Board's own approval votes, its audio files, its YouTube videos and a resident's newsletter.
+Thirtieth review, December 26, 2026, updated in the thirty-first. I listed every Commissioners' meeting since 2014 that has no minutes on the Township's website. Then I looked for what could stand in: the Board's own approval votes, its audio files, its YouTube videos and a resident's newsletter.
 
 ## Answer
 
-- **The Board approved minutes it never posted.** Fifty-three sets are missing. Later agendas list 43 of them for approval, and I can point to the vote that approved 26. So the minutes exist, and one letter can ask for them.
-- **Almost all of it is recent.** From 2014 to 2023, 10 of 264 meeting nights have no minutes online. Since January 2024 it's 41 of 79, plus two sessions the Township's meeting list leaves out.
-- **I was wrong about the tapes.** An earlier report said no record showed the votes on 11 nights, and told you to ask for the recordings. For three of those nights the audio was already on the Township's website. I've now transcribed all 16 audio files.
+- **The Board approved minutes it never posted.** Fifty-five sets are missing. Later agendas list 45 of them for approval, and I can point to the vote that approved 27. So the minutes exist, and one letter can ask for them.
+- **Almost all of it is recent.** From 2014 to 2023, 10 of 264 meeting nights have no minutes online. Since January 2024 it's 41 of 79, plus two sessions the Township's meeting list leaves out. Two other nights held two meetings each.
+- **I was wrong about the tapes.** An earlier report said no record showed the votes on 11 nights, and told you to ask for the recordings. For three of those nights the audio was already on the Township's website. I've now transcribed all 17 meetings that have audio.
 - **The tapes changed three findings.** They show how the rescue-money ordinance was described to the public, why the 2024 budget moved sewer costs out, and what was promised about 777 Bloomfield Avenue.
 
 ## NNNNNN. Minutes approved, then never posted
 
 | Year | Meeting nights on the Township's list | Minutes posted | Sets missing | Listed for approval | Approval vote found |
 |---|---:|---:|---:|---:|---:|
-| 2014 to 2021 | 215 | 209 | 6 | 0 | 0 |
+| 2014 to 2021 | 215 | 209 | 7 | 1 | 1 |
 | 2022 | 25 | 22 | 3 | 2 | 2 |
 | 2023 | 24 | 23 | 1 | 1 | 1 |
-| 2024 | 25 | 8 | 19 | 19 | 11 |
+| 2024 | 25 | 8 | 20 | 20 | 11 |
 | 2025 | 26 | 21 | 5 | 5 | 5 |
 | 2026, to December 15 | 28 | 9 | 19 | 16 | 7 |
 
 In 2024 the missing sets include two sessions that aren't on the meeting list, May 10 and June 26.
 
-**The clearest cases.** Each vote below is on page 4 of minutes that *are* posted:
+**Two nights held two meetings, at noon and at 7 p.m.** For May 19, 2020, only the noon minutes are posted. The Board approved both sets on June 16, 2020. For May 21, 2024, neither is posted. I first counted each night once, so my earlier total was 53.
+
+**The clearest cases.** Each vote below is in minutes that *are* posted, on page 4 unless the row says otherwise:
 
 | The Board voted on | To approve the minutes of | Vote |
 |---|---|---|
+| June 16, 2020 (pp.6–7) | May 19, 2020, the 7 p.m. meeting | 5–0 |
 | October 1, 2024 | July 16, August 6, August 20 and September 3, 2024 | 5–0 |
 | October 15, 2024 | September 17 and 20, 2024 | 5–0 |
 | January 7 and 21, 2025 | December 3 and 17, 2024 | 5–0 each |
@@ -34,7 +37,7 @@ In 2024 the missing sets include two sessions that aren't on the meeting list, M
 | July 7, 2026 | April 20 and 21, May 5 and 19, June 4, 2026 | 5–0 |
 | October 20, 2026 | September 1 and 15, 2026 | 5–0 |
 
-**What it hides.** Those 53 nights had 752 agenda items. For 400 of them no vote is on file, and 393 of the 400 are since 2024. Not one of the 30 items on March 3, 2026, or the 52 on November 5, 2026, has one.
+**What it hides.** Those 55 meetings had 759 agenda items. For 400 of them no vote is on file, and 393 of the 400 are since 2024. Not one of the 30 items on March 3, 2026, or the 52 on November 5, 2026, has one.
 
 **One file is mislabelled.** The "minutes" posted for May 21, 2024 are the unsigned resolutions from the night Kelly became mayor. I had counted them as minutes. So 2024 has eight sets posted, not nine.
 
@@ -45,11 +48,11 @@ In 2024 the missing sets include two sessions that aren't on the meeting list, M
 
 **What would settle it:** the approved minutes themselves. Letter 23 asks for them by date.
 
-Tables: [`data/meetings_without_minutes.csv`](data/meetings_without_minutes.csv) (all 53, with what to listen for), [`data/minutes_posted_by_year.csv`](data/minutes_posted_by_year.csv).
+Tables: [`data/meetings_without_minutes.csv`](data/meetings_without_minutes.csv) (all 55, with what to listen for), [`data/minutes_posted_by_year.csv`](data/minutes_posted_by_year.csv).
 
 ## The recordings I transcribed
 
-The Township's website holds audio for 16 of the 53 nights: December 31, 2018; January 14, 2020; March 23, July 19 and December 6, 2022; February 21, 2023; and ten nights in 2024 (April 2 and 16, June 6, 18 and 26, July 2, August 20, September 3, November 21, December 3).
+The Township's website holds audio for 17 of the 55 meetings: December 31, 2018; January 14 and the evening of May 19, 2020; March 23, July 19 and December 6, 2022; February 21, 2023; and ten nights in 2024 (April 2 and 16, June 6, 18 and 26, July 2, August 20, September 3, November 21, December 3).
 
 I transcribed them by computer and checked the quotes below with a second, stronger pass. A voice is named only when the clerk or mayor names it, or the business makes it plain.
 
@@ -65,7 +68,9 @@ I transcribed them by computer and checked the quotes below with a second, stron
 | November 21, 2024 | Evans | "Can we for a moment stop talking about funny business, please? We're not there" | Evans's answer |
 | June 18, 2024 | Evans | "the FAQs that were released, I helped craft those" | A commissioner helped write the school district's public account of its shortfall |
 
-All 33 statements, with the file and the second to start listening: [`data/recording_statements.csv`](data/recording_statements.csv).
+All 34 statements, with the file and the second to start listening: [`data/recording_statements.csv`](data/recording_statements.csv).
+
+**Do posted minutes match the tapes?** Yes. I compared 127 nights that have both, by the number of words for each minute of tape. All but one looked complete. The exception was May 19, 2020, which is how I found that its evening minutes are missing.
 
 **Votes heard.** For April 16, August 20 and September 3, 2024, I could follow every item on the agenda: 37 resolutions passed with no "no" or abstention that I could hear, and the garbage contract was tabled after a closed session. Tucci abstained once, on an ordinance. List: [`data/votes_heard_on_recordings.csv`](data/votes_heard_on_recordings.csv).
 

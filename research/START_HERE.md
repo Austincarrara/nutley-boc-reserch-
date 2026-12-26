@@ -1,6 +1,6 @@
 # Start here
 
-This folder holds 30 rounds of research on the Nutley Board of Commissioners: 35 reports, 163 labelled findings and 169 tables. This page says what to read first and how to read it.
+This folder holds 31 rounds of research on the Nutley Board of Commissioners: 36 reports, 167 labelled findings and 175 tables. This page says what to read first and how to read it.
 
 **Want the story instead of a list?** Read [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md). It follows ten episodes from the first vote to the last payment, and says who decided, who came out ahead and who paid.
 
@@ -19,7 +19,7 @@ The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
 
 **These ten score highest.** The score combines how firm the facts are, how much it matters, and how likely an ordinary explanation is.
 
-**New in the thirtieth round:** Evans told the Board the 2024 budget couldn't pass without moving sewer costs off the tax bill, and residents weren't told ([OOOOOO](HOUSING_SEWER_AND_TRUST_FUNDS.md#oooooo-the-sewer-move-and-the-public-vote-it-avoided)).
+**New in the last two rounds:** residents were told many times that the spending room the Board saves each year had never been used. The budget sheets show five budgets that used it ([YYYYYY](HOUSING_SEWER_AND_TRUST_FUNDS.md#yyyyyy-the-spending-room-residents-were-told-was-never-used)). In 2024 Evans told the Board the budget couldn't pass without moving sewer costs off the tax bill, and residents weren't told that either ([OOOOOO](HOUSING_SEWER_AND_TRUST_FUNDS.md#oooooo-the-sewer-move-and-the-public-vote-it-avoided)).
 
 | Rank | | In plain words | Amount | It might be fine because | Ask with |
 |---:|---|---|---:|---|---|
@@ -38,7 +38,7 @@ The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
 
 - **One finding:** findings B to J have letters only in [FINDINGS.md](FINDINGS.md). For the rest, search the report for the letters. For the grades, open [`data/findings_index.csv`](data/findings_index.csv). GitHub shows it as a table with a search box.
 - **A person or firm:** search this repository on GitHub for the name. Also try a misspelling, because many pages are scans.
-- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 169 tables holds and which report uses it.
+- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 175 tables holds and which report uses it.
 - **A topic:** use the list below.
 
 | Topic | Report |
@@ -55,6 +55,7 @@ The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
 | Bids, prices and purchases | [PURCHASING_AND_GRANTS.md](PURCHASING_AND_GRANTS.md), [PATTERNS_AND_PRICES.md](PATTERNS_AND_PRICES.md) |
 | Votes, absences and conflicts | [ABSENCES_AND_ABSTENTIONS.md](ABSENCES_AND_ABSTENTIONS.md) |
 | What outsiders say about the Board and each member | [THIRD_PARTY_VIEWS.md](THIRD_PARTY_VIEWS.md) |
+| Pay ordinances, longevity pay and pay ceilings | [PAY_ORDINANCES.md](PAY_ORDINANCES.md) |
 | Payroll, overtime and whether the cash adds up | [PAYROLL_AND_CASH_CHECK.md](PAYROLL_AND_CASH_CHECK.md) |
 | What officials said against the records | [CLAIMS_VS_RECORDS.md](CLAIMS_VS_RECORDS.md) |
 | What news outlets and companies said, checked | [NEWS_AND_BUSINESS_STATEMENTS.md](NEWS_AND_BUSINESS_STATEMENTS.md) |
@@ -84,10 +85,11 @@ The index answers several separate questions. Older pages mix them together in w
 | `ordinary_explanation` | How likely is an innocent answer? | Weak, Possible, Likely |
 | `records_posted` | For "not found" claims, what share of the needed records is on file? | 0 to 1 |
 | `chance_it_holds` | How likely is it that no part of the claim needs correcting? | Percent |
-| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 163 |
+| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 167 |
 | `how_steady` | How often it stays in the top 30 when I vary the weights | Percent |
+| `my_first_grade` | How sure was I before scoring? | High, Medium, Low |
 
-"High" in both means the facts are firm and the question is serious. Twelve of the 163 findings are in that group. The scores show where to look first, not what is true.
+"High" in both means the facts are firm and the question is serious. Twelve of the 167 findings are in that group. The scores show where to look first, not what is true.
 
 | `rests_on` says | It means | The usual way it goes wrong |
 |---|---|---|

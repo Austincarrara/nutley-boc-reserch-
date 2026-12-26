@@ -104,7 +104,7 @@ When staff leave, the Township pays them for some unused sick and vacation days.
 | July 16, 2019 | ORD 3421 | Non-union staff who had $15,000 or less on March 22, 2010 |
 | January 2, 2020 | ORD 3431 | Only employees hired after May 21, 2010 |
 
-Tucci missed the first vote. On September 4, 2018 Tucci said the sick-pay section "has since been struck. And it's back to the way that I believe it should have been from the beginning" (minutes p.4).
+Tucci missed the first vote. On September 4, 2018 Tucci said the sick-pay section "has since been struck. And it's back to the way that I believe it should have been from the beginning" (minutes p.4). The same ordinances also changed longevity pay back and forth: see [ZZZZZZ](PAY_ORDINANCES.md).
 
 **The open question.** A separate 2007 State law also limits elected officials, department heads and some others to $15,000 or what they had already earned, whatever their hire date (N.J.A.C. 5:30-15.6). None of these ordinances mentions it. The 2020, 2021 and 2022 audits all suggested that the Township Attorney check that its leave policies follow State law. I found no sign that anyone was overpaid, and I found no list of payouts that would show it either way.
 

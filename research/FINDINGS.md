@@ -356,7 +356,7 @@ Details are in [MEETINGS_WITHOUT_MINUTES.md](MEETINGS_WITHOUT_MINUTES.md) (NNNNN
 
 | | Finding | Amount | How strong |
 |---|---|---:|---|
-| NNNNNN | The Board approved minutes that were never posted online. Of 53 sets missing since 2014, 43 were listed for approval and I found the vote for 26 | 400 agenda items with no vote on file | Strong; the Clerk should hold them all |
+| NNNNNN | The Board approved minutes that were never posted online. Of 55 sets missing since 2014, 45 were listed for approval and I found the vote for 27 | 400 agenda items with no vote on file | Strong; the Clerk should hold them all |
 | OOOOOO | Evans said on tape that the 2024 budget couldn't pass without moving sewer costs off the tax bill, or it would go to a public vote. Residents were told the move was about fairness. That budget met the State's spending limit by $764.02, using more saved room than the posted sheets show | $2,859,674 moved; at least $961,381.83 of room unexplained | Strong on the words and the printed figures. The State may hold different ones |
 | PPPPPP | One builder got three Parks orders in 2024, each under the bid limit. Two sit next to a building supplier's orders, and two were first charged to the chambers' rescue money. No vote or notice names the firm | $66,925 to the builder | Strong on the bills; what was built isn't stated |
 | QQQQQQ | The Township used a house for fire training and agreed to cover its owners even for their own negligence. One owner is an architect the Township hires | $120,950 in later contracts to the firm | Strong on the words; the training is normal, the terms aren't |
@@ -367,6 +367,17 @@ Details are in [MEETINGS_WITHOUT_MINUTES.md](MEETINGS_WITHOUT_MINUTES.md) (NNNNN
 | VVVVVV | The contractor who runs purchasing was hired for three years as a professional service. State law gives such contracts 12 months | $1,500 a month | Strong on the words; lawyers may read the rule differently |
 | WWWWWW | At its public hearing, an ordinance spending federal rescue money was called "a capital bonding ordinance that we do every year" | $2,593,645.68 | Strong; the printed agenda had it right |
 | XXXXXX | Fifteen groups of matching or back-to-back orders were each under the bid limit and together over it | 9 vendors | Medium; many have ordinary explanations |
+
+### Added in the thirty-first review
+
+Details are in [HOUSING_SEWER_AND_TRUST_FUNDS.md](HOUSING_SEWER_AND_TRUST_FUNDS.md) (YYYYYY) and [PAY_ORDINANCES.md](PAY_ORDINANCES.md) (the other three). This round compared what residents were told about the yearly spending limit with every budget sheet from 2008 to 2021, and read every non-union pay ordinance since 2012.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| YYYYYY | Residents were told on ten nights that the spending room the Board saves each year had never been used or needed. The Township's own budget sheets show it was used in at least five budgets | $4,249,668.86 over the normal limit | Strong on the words and the printed figures. The State's worksheets would settle it |
+| ZZZZZZ | The Township has given conflicting answers on whether non-union staff still get longevity pay. It told the State twice that it had ended it, while its pay ordinances still included it | Who was paid isn't shown | Strong on the words |
+| AAAAAAA | In January 2023 the Board raised the ceiling on its own members' pay from $2,250 to $6,250 a year. Nobody mentioned it at the introduction or the hearing. Eight months later it was put back | $20,000 a year allowed; $0 extra paid | Strong; it may have been a slip or a dropped idea |
+| BBBBBBB | Most pay ordinances pass months after they take effect. None of the 12 mentions that voters can petition against some raises | up to 731 days late | Strong on the dates; it reaches few jobs |
 
 ## 1. Gifts during a no-bid contract
 
@@ -439,6 +450,7 @@ The Board defines a confirming order as "a purchase made without the issuance of
 - Since November 2021, Thomas Greco Publishing of Nutley has held the work under seven awards. The fee rose from $5,000 to $7,250 a month.
 - Every resolution I read describes a consultant for "government relations and support primarily related to the ongoing redevelopments of the Hoffmann-LaRoche site". Since 2024 the agenda has called it "Local Public Relations and Proactive Media Support".
 - In October 2022 the agenda printed $5,000; the resolution says $6,000 a month.
+- **Where the cost sits** *(added in the thirty-first review)*. The firm has been paid $379,250 in 57 payments. Most were divided evenly over the five commissioners' offices. For a year, from March 2023 to February 2024, Revenue and Finance paid all of it. No budget or audit on file names the work. The five-way split came back in March 2024, and that year's budget raised four of the five offices' allowances for "other expenses" from between $1,000 and $6,000 to $16,000 each. Table: [`data/commissioner_office_lines.csv`](data/commissioner_office_lines.csv).
 - The awards cite the professional-services exemption. State law describes that as work by a person "authorized by law to practice a recognized profession" that is regulated by law. The resolutions don't say how publishing or public relations fits that.
 - **Gifts.** Greco or the firm gave $2,750 to Tucci, Scarpelli and Petracco from 2012 to March 2020. All of it came more than a year before the first award, so the one-year ban doesn't reach it.
 

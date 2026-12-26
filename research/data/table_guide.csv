@@ -17,6 +17,8 @@ board_member_firms_paid.csv,31,"Yearly payments to two firms tied to Zoning Boar
 budget_form_errors.csv,8,Figures on the residents' budget forms that don't match the audits or budgets,DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md,rebuilt by the script
 bulky_waste_bills.csv,68,"Every bill from the bulky-waste plant, with the county price and the tons it implies",SUGGESTED_QUERIES_TESTED.md,rebuilt by the script
 campaign_spending_vs_gifts.csv,11,Reported campaign spending against the named gifts on file,OVERLAP_MAP.md,rebuilt by the script
+cap_bank_by_year.csv,14,"The yearly spending limit, spending under it and saved room, as printed in each budget, 2008 to 2021",HOUSING_SEWER_AND_TRUST_FUNDS.md,rebuilt by the script
+cap_bank_statements.csv,15,"What Evans said about the saved spending room, by night, 2010 to 2025, and what the budget sheets show",HOUSING_SEWER_AND_TRUST_FUNDS.md,rebuilt by the script
 capital_fund_transfers.csv,8,"Votes moving leftover budget money into the capital fund, with days past March 31",CLAIMS_VS_RECORDS.md,rebuilt by the script
 case_explanations.csv,17,"Competing explanations for each episode, with facts for and against",HOW_IT_UNFOLDED.md,rebuilt by the script
 case_firms.csv,14,"Firms that appear in the ten episodes, and what the Township has paid them since 2016",HOW_IT_UNFOLDED.md,rebuilt by the script
@@ -32,6 +34,7 @@ change_order_forms.csv,36,What the yearly State form says about contracts that g
 change_orders.csv,227,"Every contract increase found, with the starting and new price",SPILL_DATA_CENTER_AND_BIDS.md,rebuilt by the script
 claims_checked.csv,11,Officials' public statements and what the records show,CLAIMS_VS_RECORDS.md; EARLIER_RESEARCH_REVIEW.md,rebuilt by the script
 closed_sessions.csv,180,Nights with a closed session and when its minutes were later approved,DISTRESS_AID_AND_CLOSED_SESSIONS.md,rebuilt by the script
+commissioner_office_lines.csv,5,"""Other expenses"" budgeted and spent for each commissioner's office, 2023 to 2025",FINDINGS.md,rebuilt by the script
 confirming_orders.csv,4,Purchases the Board approved after they were made,FINDINGS.md,rebuilt by the script
 connections.csv,15,"Links between people and firms, what each rests on and the facts against",CONNECTIONS.md,made by hand
 contracts_over_cap.csv,2,Contracts paid past every limit found voted for them,DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md,rebuilt by the script
@@ -50,7 +53,7 @@ essex_tax_comparison.csv,22,"Tax levies, rates and budgets for all 22 Essex Coun
 essex_tax_rates.csv,22,"State effective tax rates for all 22 Essex County towns, 2016 to 2025",THIRD_PARTY_VIEWS.md,made by hand
 evidence_weights.csv,25,"How much each kind of evidence counts, and whether I measured that or judged it",WEIGHTS_AND_DATA_FIXES.md,rebuilt by the script
 fema_ida_projects.csv,11,FEMA's Storm Ida projects for Nutley,GIFT_LIMITS_AND_OVERSIGHT.md,made by hand
-findings_index.csv,163,"Every labelled finding, graded on one scale",ACTION_PLAN.md; FINDINGS.md,rebuilt by the script
+findings_index.csv,167,"Every labelled finding, graded on one scale",ACTION_PLAN.md; FINDINGS.md,rebuilt by the script
 flood_grant_trail.csv,13,"A flood grant shown as owed, year by year",PURCHASING_AND_GRANTS.md,rebuilt by the script
 garbage_and_dump_by_year.csv,11,Payments to the county dump and the garbage hauler by year,NEWS_AND_BUSINESS_STATEMENTS.md,rebuilt by the script
 garbage_contracts.csv,7,Garbage and recycling contracts and prices,PURCHASING_AND_GRANTS.md,rebuilt by the script
@@ -72,15 +75,16 @@ housing_trust_fund.csv,6,Money in and out of the affordable housing fund,HOUSING
 housing_unit_payments.csv,2,Payments owed in place of affordable apartments,HOUSING_SEWER_AND_TRUST_FUNDS.md,rebuilt by the script
 income_budgeted_vs_collected.csv,20,Four kinds of income budgeted against what came in,STORM_MONEY_AND_OLD_PROJECTS.md,rebuilt by the script
 insurance_agency_votes.csv,30,"Every vote on the insurance agency, by member",GIFT_LIMITS_AND_OVERSIGHT.md,rebuilt by the script
-interpretation_tests.csv,17,The tests of my own reading and their results,HOW_RELIABLE_IS_THIS.md,rebuilt by the script
+interpretation_tests.csv,18,The tests of my own reading and their results,HOW_RELIABLE_IS_THIS.md,rebuilt by the script
 large_orders_vendor_not_named.csv,56,Orders over the State bid limit whose vendor no vote or notice names,FINDINGS.md; PURCHASING_AND_GRANTS.md,rebuilt by the script
 late_start_contracts.csv,53,"Contracts approved more than 30 days after they began, checked against the signed copy",WHAT_RESIDENTS_COULD_SEE.md,rebuilt by the script
 lead_inspection_answers.csv,4,The Township's yearly answers to the State on lead-paint inspections,STATE_CHECKLIST_LEAD_AND_HOUSING.md,rebuilt by the script
 leaf_recycling_by_department.csv,6,Leaf and brush orders by department against the voted limit,PATTERNS_AND_PRICES.md,rebuilt by the script
 leftover_money_to_savings.csv,8,Leftover budget money moved into savings accounts,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
+longevity_timeline.csv,19,"What each ordinance, State checklist and official said about longevity pay, 2011 to 2026",PAY_ORDINANCES.md,rebuilt by the script
 lumber_yard_timeline.csv,15,"The lumber yard's lawsuits, letters and hearings, by date",NEWS_AND_BUSINESS_STATEMENTS.md,rebuilt by the script
 meeting_recordings_2026.csv,19,"Links to recordings of 19 meetings in 2026, and whether minutes are on file",THIRD_PARTY_VIEWS.md,made by hand
-meetings_without_minutes.csv,53,"Every meeting since 2014 with no minutes posted, the vote to approve them, any recording, and what to listen for",MEETINGS_WITHOUT_MINUTES.md,rebuilt by the script
+meetings_without_minutes.csv,55,"Every meeting since 2014 with no minutes posted, the vote to approve them, any recording, and what to listen for",MEETINGS_WITHOUT_MINUTES.md,rebuilt by the script
 minutes_posted_by_year.csv,13,Meetings held and minutes posted in each year since 2014,MEETINGS_WITHOUT_MINUTES.md,rebuilt by the script
 missing_records_estimated.csv,12,"What the missing lists and votes probably hold, how I estimated it and how far to trust it",WEIGHTS_AND_DATA_FIXES.md,rebuilt by the script
 near_limit_orders.csv,23,"Orders within 3.5% under Nutley's own bid limit, 2015 to 2026",SUGGESTED_QUERIES_TESTED.md,rebuilt by the script
@@ -104,6 +108,8 @@ owens_turf_timeline.csv,7,Steps in the Owens turf job,PARK_LAND_AND_EARLY_AWARDS
 partial_absences.csv,42,Nights a member voted on some items and missed others,ABSENCES_AND_ABSTENTIONS.md,rebuilt by the script
 party_committee_overlap.csv,15,People in public roles who were elected to local party committees,PARTY_COMMITTEES_AND_SOURCES.md,made by hand
 pay_ceilings.csv,16,Highest pay allowed by ordinance for certain jobs,NOTICES_RATES_AND_PRICES.md,rebuilt by the script
+pay_ceilings_by_job.csv,117,"The highest pay allowed for 117 jobs in four pay ordinances, October 2016 to December 2026",PAY_ORDINANCES.md,made by hand
+pay_ordinances.csv,12,"The 12 non-union pay ordinances since October 2016: dates, votes, days late and what they say about longevity",PAY_ORDINANCES.md,rebuilt by the script
 payment_fixes.csv,1437,"Every correction to the payment lists: lines added, removed, changed or moved to another department, with the page",WEIGHTS_AND_DATA_FIXES.md,made by hand
 payroll_by_pay_date.csv,511,"Every payroll from 2018 to November 2026 by pay date, with the page each amount is on",PAYROLL_AND_CASH_CHECK.md,made by hand
 pension_case_timeline.csv,14,"Dates in Evans's State pension case, beside the Township Attorney's contracts",THIRD_PARTY_VIEWS.md,made by hand
@@ -117,7 +123,7 @@ public_relations_contracts.csv,7,Public relations contracts and votes,FINDINGS.m
 public_safety_shifts.csv,12,Late-year moves of Public Safety salary money,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 purchase_777_timeline.csv,13,Payments for 777 Bloomfield Avenue,EARLIER_RESEARCH_REVIEW.md,rebuilt by the script
 raiders_by_year.csv,15,"Payments to the youth football booster club by year since 2012, and its gifts to Tucci",LIMITS_LIFTED.md; ORGANIZATIONS.md,rebuilt by the script
-recording_statements.csv,33,"33 statements from the Township's recordings, with the second to start listening",MEETINGS_WITHOUT_MINUTES.md,rebuilt by the script
+recording_statements.csv,34,"33 statements from the Township's recordings, with the second to start listening",MEETINGS_WITHOUT_MINUTES.md,rebuilt by the script
 repeat_orders_by_year.csv,28,Vendors whose orders in one year passed Nutley's bid limit without any vote naming them,SUGGESTED_QUERIES_TESTED.md,rebuilt by the script
 rescue_building_timeline.csv,12,"The rescue squad building contract, dispute and settlement",TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 rescue_plan_projects.csv,8,The Township's rescue-money projects as reported to the Treasury,PURCHASING_AND_GRANTS.md,made by hand
@@ -150,7 +156,7 @@ storm_ida_money.csv,5,Storm Ida spending and where the money came from,STORM_MON
 storm_ida_orders.csv,10,Large orders placed just after Storm Ida,FINDINGS.md,rebuilt by the script
 storm_reserve.csv,9,Money in and out of the storm reserve,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 surplus_cycle.csv,13,"Money left over each year, how much was used the next year and the balance",HOW_IT_UNFOLDED.md,rebuilt by the script
-table_guide.csv,169,This guide,START_HERE.md,made by hand
+table_guide.csv,175,This guide,START_HERE.md,made by hand
 tax_agreements.csv,8,Tax-deal billings printed in the budgets against collections,ORGANIZATIONS.md,rebuilt by the script
 tax_deal_minimums.csv,10,Tax deals against their guaranteed minimums,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 third_party_views.csv,13,"What outsiders have said about the Board or a member, how I read it and how it tested",THIRD_PARTY_VIEWS.md,made by hand

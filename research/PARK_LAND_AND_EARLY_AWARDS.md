@@ -149,7 +149,7 @@ Ready-to-send letters for items 1 to 4 are in [ACTION_PLAN.md](ACTION_PLAN.md).
 - Legal readings are mine. A lawyer or the State should confirm them.
 - I matched contracts to ordinances by job name and amount. I could have missed an earlier vote with different wording.
 - I didn't open two newspaper stories because I saw them only in search results.
-- I haven't tested salary ordinances or school district unit prices.
+- Pay ordinances are now covered in [PAY_ORDINANCES.md](PAY_ORDINANCES.md). I also tried comparing school and Township prices, but the posted lists don't give enough detail for a fair test.
 
 ## Sources outside the voting record
 

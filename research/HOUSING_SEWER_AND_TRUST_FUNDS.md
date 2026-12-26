@@ -11,9 +11,10 @@ Researched December 25, 2026. This is the twelfth review, after [FINDINGS.md](FI
 | BBB | Rates proposed in December 2026 raise the smallest users' bills the most | about $108 a year, or 51% on the minimum charges | Strong; reported tabled on December 15, and due back on December 31 |
 | CCC | A one-time payment for 777 Bloomfield Avenue raised the 2025 tax limit by $1.86 million, though most of it came from savings | $1,862,161 | Weak to medium; State guidance seems to allow it |
 | OOOOOO | Evans said on tape that the 2024 budget couldn't pass without moving sewer costs off the tax bill, or it would go to a public vote. Residents were told the move was about fairness. That budget met the State's spending limit by $764.02, using more saved room than the posted sheets show | $2,859,674 moved; at least $961,381.83 of room unexplained | Strong on the words and the printed figures. The State may hold different ones |
+| YYYYYY | Residents were told on ten nights that the spending room the Board saves each year had never been used or needed. The Township's own budget sheets show it was used in at least five budgets | $4,249,668.86 over the normal limit | Strong on the words and the printed figures. The State's worksheets would settle it |
 | DDD | The police forfeiture fund grew fivefold in four years, with no public discussion found | $191,427.03 to $991,817.90 | Solid; the money looks accounted for |
 
-ZZ and OOOOOO are the ones to look at first. OOOOOO was added in the thirtieth review, December 26, 2026.
+ZZ, OOOOOO and YYYYYY are the ones to look at first. The last two go together: YYYYYY is the history behind OOOOOO. They were added in the thirtieth and thirty-first reviews, December 26, 2026.
 
 ## ZZ. The affordable housing fund
 
@@ -171,6 +172,78 @@ I rebuilt the sum for each year from the printed budgets. It matches what the To
 
 Table: [`data/spending_limit_sheets.csv`](data/spending_limit_sheets.csv).
 
+## YYYYYY. The spending room residents were told was never used
+
+State law limits how fast a town's yearly spending can grow. The normal limit is 2.5% or the State's yearly rate, whichever is lower. Each spring the Board passes an ordinance that raises it to 3.5% and saves any room it doesn't use for two years. Evans calls the saved room the "cap bank".
+
+Residents were told for years that it was paperwork and had never been used. **The Township's own budget sheets show it was used in the 2010, 2011, 2014, 2016 and 2017 budgets.**
+
+### What residents were told
+
+| When | Evans's words | What the sheets show |
+|---|---|---|
+| May 6, 2014, pp.51 and 54 | "we didn't use it this year" and "Historically, we've never used a cap" | That budget was $799,149.07 over the normal limit |
+| May 17, 2016, p.9 | "We did not have to do that this year" | $770,012.83 over |
+| March 21, 2017, p.7 | "We've stayed within the cap" | $903,691.65 over |
+| April 18, 2017, p.18 | "Fortunately, we have never had the need to use it" | Same budget |
+| May 7, 2019, p.23 | "We have never had to use it" | Used in five budgets by then |
+| May 4, 2021, p.16 | "we've never had to use the cap banks" | The same five, and probably 2021 too |
+| May 6, 2025, pp.32–33 | "We did have a need to use it coming out of COVID, but that's the first time in 20-something years" | The same five |
+
+Evans called it never used or never needed on ten nights from 2014 to 2021. Seven of those were the public hearings on the ordinance itself.
+
+**One resident got the wrong rate too.** On May 6, 2014 a resident asked what the ordinance did. Evans said it went from "Two and a half percent" to three and a half. The ordinance on the table that night said the State's rate was 0.5% (p.154).
+
+### How the sheets show it
+
+**The saved room shrank before it could expire.** Each budget prints the room left from the past two years. If nobody used it, the same amount would appear twice. It didn't.
+
+| Room saved in | First shown as | Shown a year later as | Gone |
+|---|---:|---:|---:|
+| 2009 | $872,685.98 | $675,351.28 | $197,334.70 |
+| 2010 | $1,188,991.76 | $585,525.90 | $603,465.86 |
+
+The missing amounts fit the budgets they paid for. The 2010 budget was $498,406.91 over the normal limit. The room saved in 2008 plus the $197,334.70 covers that to within 44 cents.
+
+**Five budgets went over the normal limit.**
+
+| Budget | Normal limit | Spending under the limit | Over |
+|---|---:|---:|---:|
+| 2010 | $34,110,173.79 | $34,608,580.70 | $498,406.91 |
+| 2011 | $35,953,083.60 | $37,231,492.00 | $1,278,408.40 |
+| 2014 | $37,894,913.93 | $38,694,063.00 | $799,149.07 |
+| 2016 | $39,140,721.17 | $39,910,734.00 | $770,012.83 |
+| 2017 | $40,225,064.35 | $41,128,756.00 | $903,691.65 |
+| Total | | | **$4,249,668.86** |
+
+**One simple rule explains the figures.** I used the oldest saved room first and compared the result with the next year's sheet. It matches 20 of 26 printed balances to within $1. The other six are off by $6.00 to $15,767.50.
+
+**It was visible at the time.** The 2014 budget was already $664,066.07 over when it was introduced, weeks before Evans said "we didn't use it this year".
+
+### Could there be an innocent reason?
+
+- **Evans may not have noticed.** The oldest room is used first, and it drops off the next sheet anyway, used or not. On March 21, 2017 Evans explained a missing year with "15 dropped off". Only the 2010 and 2011 budgets, which reached into a second year's room, left a printed trace.
+- **Maybe Evans meant each budget stayed inside the 3.5% the ordinance allows.** That is true of 2010, 2014, 2016 and 2017. It isn't true of 2011, which was $751,896.06 past even 3.5%.
+- **But then the savings were overstated.** If the 2014 budget used that year's own extra room, there was less left to save. The next sheet lists all $1,127,818.68 of it as still saved, which is $799,149.07 too much. So either older savings paid for that budget, or the Township carried forward room it had already used.
+
+### Why it matters
+
+- Residents were told a yearly ordinance was "a paper entry". It let spending grow faster than the State's normal limit in at least five years, without a public vote.
+- By 2024 the saved room was all used, and sewer costs had to come out of the tax budget. That is finding OOOOOO.
+
+### Facts against
+
+- This is legal. Each ordinance had a public hearing and a vote, and the State certifies each budget.
+- The State's rate was very low in four of the five years: 0% for 2010 and 2016, 0.5% for 2014 and 2017. Ordinary costs were rising faster than that.
+- The 2016 ordinance prints a rate of 1.0%, though the State's notice for that year says 0%. At 1.0% the 2016 budget was still $380,257.51 over.
+- This limit covers spending, not the tax levy. A separate 2% limit covers the levy.
+- In May 2025 Evans did tell residents the room had been used once.
+- The 2021 budget was $529,619.53 over as well. I left it out of the total because the next year's sheet leaves those lines blank.
+
+**What would settle it:** the State's spending-limit worksheets for 2010 to 2024. They should show how much saved room each budget used.
+
+Tables: [`data/cap_bank_by_year.csv`](data/cap_bank_by_year.csv) (2008 to 2021, with the page for each figure), [`data/cap_bank_statements.csv`](data/cap_bank_statements.csv) (all 15 statements).
+
 ## DDD. Police forfeiture money
 
 Police departments get a share of cash and property seized in federal cases. Nutley's fund for this and similar money went from $191,427.03 at the end of 2021 to $991,817.90 at the end of 2025.
@@ -211,14 +284,14 @@ Police departments get a share of cash and property seized in federal cases. Nut
 5. The rate study behind ORD 3634 and 3635, and the yearly cost for a home that uses little water.
 6. The final 2025 levy-limit workbook and any State comments on it.
 7. The police department's yearly federal sharing reports since 2021, and the invoice behind the $14,648.28.
-8. For the 2022, 2023 and 2024 budgets: the State's spending-limit calculations, the Township's workbooks and any State review letters. Also a line-by-line list of the $2,859,674 moved to the sewer utility in 2024.
+8. For the 2010 to 2024 budgets: the State's spending-limit calculations, the Township's workbooks and any State review letters. Also a line-by-line list of the $2,859,674 moved to the sewer utility in 2024.
 
 ## Limits
 
 - The fund reports and audits are the Township's own figures.
 - Justice Department years run October to September, so they don't line up exactly with the audits.
 - Legal readings are mine. The State should confirm them.
-- I haven't tested school district prices against Township prices, salary ordinances, or liquor licenses against donors beyond ShopRite.
+- Pay ordinances are now covered in [PAY_ORDINANCES.md](PAY_ORDINANCES.md). School and Township prices can't be compared fairly, because the posted school lists show totals and not unit prices.
 
 ## Sources outside the Township's records
 
@@ -229,5 +302,6 @@ Police departments get a share of cash and property seized in federal cases. Nut
 - [State guide to the levy limit, 2008](https://www.nj.gov/dca/divisions/dlgs/resources/fiscal_docs/generalpubs/propertytaxlevycapadministration.pdf)
 - Justice Department payments to New Jersey police: [2022](https://www.justice.gov/media/1271396/dl), [2023](https://www.justice.gov/afp/media/1336201/dl), [2024](https://www.justice.gov/afp/media/1387161/dl), [2025](https://www.justice.gov/afp/media/1424941/dl)
 - [Federal sharing agreement form](https://www.justice.gov/media/1339416/dl)
+- State notices on the yearly spending rate: [2013](https://www.nj.gov/dca/divisions/dlgs/lfns/12/2012-23.pdf), [2014](https://www.nj.gov/dca/divisions/dlgs/lfns/13/2013-23.pdf), [2015](https://www.nj.gov/dca/divisions/dlgs/lfns/14/2014-18.pdf), [2016](https://www.nj.gov/dca/divisions/dlgs/lfns/15/2015-22.pdf), [2017](https://www.nj.gov/dca/divisions/dlgs/lfns/16/2016-18.pdf), [2018](https://www.nj.gov/dca/divisions/dlgs/lfns/17/2017-22.pdf), [2020](https://nj.gov/dca/dlgs/lfns/2019/2019-13.pdf)
 
 Tables: `data/housing_trust_fund.csv`, `data/housing_unit_payments.csv`, `data/sewer_shift.csv`, `data/december_2026_rates.csv`, `data/police_forfeiture_fund.csv`, `data/hazmat_fund.csv`.

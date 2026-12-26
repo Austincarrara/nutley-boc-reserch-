@@ -6,7 +6,7 @@ Written December 25, 2026, as the twenty-fifth review, and updated in each revie
 
 - **Copying figures and votes: reliable.** Almost every payment and every vote sheet I tested matches its page.
 - **Having every payment: it wasn't, and now it nearly is.** About $12.2 million of payments were missing from the data. They are now added back, and 246 of 257 bill lists match their own printed totals.
-- **Working out what they mean: less reliable.** I found at least thirty-five mistakes in my own work, twenty-four of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
+- **Working out what they mean: less reliable.** I found at least forty mistakes in my own work, twenty-six of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
 - **"Not found" is the weakest kind of claim here.** Many recent votes and minutes aren't posted, so it often means only that.
 
 ## What I tested
@@ -21,6 +21,7 @@ The counts are in [`data/interpretation_tests.csv`](data/interpretation_tests.cs
 | Do 24 random vote sheets match the table, by eye? | 24 of 24 |
 | Are the 38 vendor names behind [finding 9](FINDINGS.md#9-large-orders-to-vendors-never-named) still not named, if I allow for scan errors? | 38 of 38 |
 | Are abstentions spoken aloud also in the votes table? | All but two small ones, plus one known mismatch ([details](ABSENCES_AND_ABSTENTIONS.md#a-second-check-december-25-2026)) |
+| Do posted minutes look complete against the Township's recordings? | 126 of 127 nights. The other, May 19, 2020, lacks its evening minutes |
 | Do the minutes pages read cleanly? | About 81% of pages from 2010 to 2018, and 96% since 2019, on a rough test |
 
 The retest also found records I had missed: six more votes on bids for the [Owens Park cell tower](PARK_LAND_AND_EARLY_AWARDS.md), an October 2017 exchange about it, and the mayor's two [abstentions on the 2025 audit](ABSENCES_AND_ABSTENTIONS.md). They're now in those reports.
@@ -34,7 +35,7 @@ The retest also found records I had missed: six more votes on bids for the [Owen
 | 2025 | 26 | 21 | 363 | 319 |
 | 2026 | 28 | 9 | 396 | 202 |
 
-So for 2024 and 2026, "I found no vote" or "nobody explained it" is weak evidence by itself. The Township's recordings help: I transcribed 16 nights, and three of them show what happened to 38 more resolutions from 2024 ([MEETINGS_WITHOUT_MINUTES.md](MEETINGS_WITHOUT_MINUTES.md)). There are no separate bill lists on file before 2016. Older ones sit inside the minutes, and I have now read 113 of them.
+So for 2024 and 2026, "I found no vote" or "nobody explained it" is weak evidence by itself. The Township's recordings help: I transcribed 17 meetings, and three of them show what happened to 38 more resolutions from 2024 ([MEETINGS_WITHOUT_MINUTES.md](MEETINGS_WITHOUT_MINUTES.md)). There are no separate bill lists on file before 2016. Older ones sit inside the minutes, and I have now read 113 of them.
 
 ## What the checking script proves
 
@@ -84,6 +85,11 @@ So for 2024 and 2026, "I found no vote" or "nobody explained it" is weak evidenc
 | $5,057,810 of sewer costs left the tax bill in two years | $5,243,724 | I left out $185,914 of pay printed on the same slide | Add every line on the page |
 | $13,395.75 of the chambers' rescue money matched no payment | It was two furniture orders paid with one check | I matched payments one at a time | Try adding payments made on the same day |
 | 9 of 24 meetings in 2024 have minutes | 8 of 25 | One file posted as minutes holds resolutions, and I missed a meeting | Open a file before counting it |
+| 53 sets of minutes are missing, and 43 were listed for approval | 55 and 45 | Two nights held two meetings, and I counted each night once | Count meetings, not dates |
+| The top 20 findings stay in the top 30 at least 98% of the time | 87% for the least steady one | I kept a sentence for two rounds without testing it again | The script now checks the counts these pages quote |
+| Two clerks' pay ceilings rose 75% and 80% (caught before publishing) | Those compared different jobs that share a title | I matched on the title alone | Match the department too |
+| The 2012 rule sparing long-serving staff was in a non-union pay ordinance (caught before publishing) | It was in a union one. The non-union ones that year don't mention longevity | I read the rule and not which staff it covered | Read an ordinance's title before its details |
+| The public relations bill has been split five ways only since 2024 (caught before publishing) | It was split that way in 2022 too, with a year in between when Finance paid it all | I looked at recent years only | Follow an account from its first payment |
 
 ## What I left out, and where it is
 

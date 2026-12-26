@@ -8,10 +8,10 @@ ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTI
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
 PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md,
 PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md, NOTICES_RATES_AND_PRICES.md, EARLIER_RESEARCH_REVIEW.md,
-DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md, DISTRESS_AID_AND_CLOSED_SESSIONS.md, STORM_MONEY_AND_OLD_PROJECTS.md, WEIGHTS_AND_DATA_FIXES.md, THIRD_PARTY_VIEWS.md, PAYROLL_AND_CASH_CHECK.md, HOW_IT_UNFOLDED.md, HOW_TO_READ_THE_EVIDENCE.md, MEETINGS_WITHOUT_MINUTES.md, SUGGESTED_QUERIES_TESTED.md, LIMITS_LIFTED.md, WHAT_RESIDENTS_COULD_SEE.md, TAXES_AND_VALUES_COMPARED.md, NEWS_AND_BUSINESS_STATEMENTS.md, START_HERE.md and HOW_RELIABLE_IS_THIS.md are listed below; the script exits with status 1 if any of them no longer matches. It proves that words and
+DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md, DISTRESS_AID_AND_CLOSED_SESSIONS.md, STORM_MONEY_AND_OLD_PROJECTS.md, WEIGHTS_AND_DATA_FIXES.md, THIRD_PARTY_VIEWS.md, PAYROLL_AND_CASH_CHECK.md, HOW_IT_UNFOLDED.md, HOW_TO_READ_THE_EVIDENCE.md, MEETINGS_WITHOUT_MINUTES.md, SUGGESTED_QUERIES_TESTED.md, LIMITS_LIFTED.md, WHAT_RESIDENTS_COULD_SEE.md, TAXES_AND_VALUES_COMPARED.md, NEWS_AND_BUSINESS_STATEMENTS.md, PAY_ORDINANCES.md, START_HERE.md and HOW_RELIABLE_IS_THIS.md are listed below; the script exits with status 1 if any of them no longer matches. It proves that words and
 figures were copied correctly. It cannot prove that I read them the right way. Checks against audit
 figures need the audit PDFs in data/pdfs; without them the script skips those checks and says how many.
-It does not rebuild thirty-seven hand-made tables: old_bill_list_totals.csv and old_payments_named_firms.csv (read from the scanned minutes of 2010 to 2015; the totals and amounts are checked against the pages below), posting_times.csv (upload times given by the Township's and the schools' file servers), essex_tax_comparison.csv, assessment_evenness.csv and property_values_vs_sales.csv (from State tax and sale files), garbage_price_by_town.csv (from three towns' papers and one news summary), payroll_by_pay_date.csv (every amount is looked up on its page below), overtime_by_department.csv, cash_paid_vs_approved.csv, cash_paid_lines.csv (from the audits, looked up on each page below), newsletter_votes_2026.csv, meeting_recordings_2026.csv, essex_tax_rates.csv (from State tables), pension_case_timeline.csv and third_party_views.csv (from outside websites), payment_fixes.csv (applied to the payments before any check runs), bill_list_check.csv, findings_index.csv (the script fills in its last four columns) and table_guide.csv (all checked below), organizations.csv (from IRS files), shared_officers.csv,
+It does not rebuild thirty-eight hand-made tables: pay_ceilings_by_job.csv (read from four pay ordinances; every figure is looked up on its page below), old_bill_list_totals.csv and old_payments_named_firms.csv (read from the scanned minutes of 2010 to 2015; the totals and amounts are checked against the pages below), posting_times.csv (upload times given by the Township's and the schools' file servers), essex_tax_comparison.csv, assessment_evenness.csv and property_values_vs_sales.csv (from State tax and sale files), garbage_price_by_town.csv (from three towns' papers and one news summary), payroll_by_pay_date.csv (every amount is looked up on its page below), overtime_by_department.csv, cash_paid_vs_approved.csv, cash_paid_lines.csv (from the audits, looked up on each page below), newsletter_votes_2026.csv, meeting_recordings_2026.csv, essex_tax_rates.csv (from State tables), pension_case_timeline.csv and third_party_views.csv (from outside websites), payment_fixes.csv (applied to the payments before any check runs), bill_list_check.csv, findings_index.csv (the script fills in its last four columns) and table_guide.csv (all checked below), organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
 IRS filings), rescue_plan_projects.csv (from Treasury), state_contaminated_sites.csv (from the State's map layer), rescue_plan_reclassified.csv (checked below), earlier_claims_checked.csv, public_building_permits.csv (from the State's permit data), water_violations.csv and epa_water_orders.csv (from EPA)
@@ -158,7 +158,9 @@ spoken = [(s[:10], flat(t).lower()) for s, t in q(f"select source_file,text from
 memo = {}
 def said(pat, where, docs):
     if (pat, where) not in memo:
-        r = re.compile(pat); memo[pat, where] = [d for d, t in docs if r.search(t)]
+        r = re.compile(pat); must = re.fullmatch(r'\\b([a-z0-9]+)(?:\[\^a-z0-9\]\{1,4\}\(\?:and \|of \|& \)\?([a-z0-9]+))?', pat)
+        w = max((x for x in must.groups() if x), key=len) if must else ''   # a page must hold this word, so look for it first: same answer, much faster
+        memo[pat, where] = [d for d, t in docs if w in t and r.search(t)]
     return memo[pat, where]
 # State maximum in force at the end of the order's year. Nutley's own limit may have been lower: see bid_limits.csv
 limit = lambda d: 40000 if d < '2020-07' else 44000 if d < '2025-07' else 53000
@@ -2424,7 +2426,7 @@ _M = {f[:10] for f, in q("select distinct source_file from pages where source_fi
 _A = {f[:10] for f, in q("select distinct source_file from pages where source_file like '20%_agenda_%'") if f[10:18] == '_agenda_'}
 for y, want in (('2023', (24, 23)), ('2024', (24, 9)), ('2025', (25, 21)), ('2026', (24, 9))):
     d = [x for x in _A if x[:4] == y]; got = (len(d), sum(x in _M for x in d)); check(f'{y} nights with minutes', got, want)
-    _T.append((f'{y} meeting nights with an agenda that also have minutes on file', *got, 'What was said on the other nights is unknown.'))
+    _T.append((f'{y} meeting nights with an agenda that also have minutes on file', *got, 'What was said on the other nights is unknown.' + (' One of the nine, for May 21, 2024, holds resolutions and not minutes.' if y == '2024' else '')))
 _V = {(d, m) for d, m in q('select distinct meeting_date,measure_id from votes')}
 for y, want in (('2023', (316, 308)), ('2024', (352, 261)), ('2025', (363, 319)), ('2026', (396, 202))):
     d = q("select distinct meeting_date,measure_id from agenda_items where measure_id like 'RES %' and meeting_date like ?", y + '%'); got = (len(d), sum(x in _V for x in d)); check(f'{y} agenda resolutions with a vote', got, want)
@@ -2432,6 +2434,7 @@ for y, want in (('2023', (316, 308)), ('2024', (352, 261)), ('2025', (363, 319))
 _T += [('24 vote sheets picked at random, 2016 to 2025, compared by eye with the page image', 24, 24, 'Done once by hand on December 25, 2026.'),
        ('The 38 vendor names I called "not named", searched again allowing for scan errors', 38, 38, 'Done once. "Matched" means the claim held. I read the look-alikes on the page. CEMCO and Safe-T are too short for this test, so I searched only their exact spelling.'),
        ('Payroll amounts from 2018 to 2026, looked up on the page I cite', len(_PAY), sum(r['how_read'] == 'printed text' for r in _PAY), 'The rest were read by eye from poor scans.'),
+       ('Nights with both a Township recording and posted minutes: do the minutes look complete against the tape?', 127, 126, 'Done once, by words of minutes for each minute of tape, with a speech detector on the ten lowest nights. The one that failed, May 19, 2020, lacks its evening minutes.'),
        ('Vote counts in the 2026 newsletter, compared with the official count', 114, 114, '111 more have no official count on file.')]
 _T.insert(1, ('Every bill list with a printed total: do its lines add up to it, before my fixes?', *_BL[:2], 'The gaps came to $18,343,051.33.'))
 _T.insert(2, ('The same lists after my fixes', _BL[0], _BL[2], 'The largest gap left is January 17, 2023, whose file has no payees at all.'))
@@ -3197,6 +3200,11 @@ check('no roll call in it', (len(re.findall(r'(?:COMMISSIONER|MAYOR) [A-Z]+: ', 
 _gone['2024-05-21'] = "The posted file holds that night's resolutions, not minutes"
 _gone['2024-05-10'] = _gone['2024-06-26'] = "No file posted. The session isn't on the Township's meeting list"
 check('sessions not on the list', [d for d in ('2024-05-10', '2024-06-26', '2024-11-08') if d in _held], [])
+# two nights held two meetings, each with its own agenda and its own minutes
+_two = {'2020-05-19': [('7:00 p.m.', '2020-05-19_agenda_Agenda_444dc6.pdf')], '2024-05-21': [('noon', '2024-05-21_agenda_BOC_Reorg_Agenda_-_5-21-24_bfd88b.pdf'), ('7:00 p.m.', '2024-05-21_agenda_BOC_Agenda_-_5-21-24_429bf7.pdf')]}
+_gone['2020-05-19'] = 'The posted minutes cover only the noon meeting that seated the new Board'
+_m20 = ' '.join(flat(t) for t, in q('select text from pages where source_file=? order by page_number', next(f for f in _MF['2020-05-19'])))
+check('the May 19, 2020 minutes hold none of the evening items', [n for n in range(110, 117) if re.search(rf'\b{n}-(20)?20\b', _m20)], [])
 found('2024-06-18_agenda', 3, 'June 26, 2024'); found('2024-06-18_resolution', 14, 'June 26, 2024'); found('2024-12-17_agenda', 1, 'continued on November 8, 2024')
 # which later agenda listed each night's minutes for approval
 _MO = 'january february march april may june july august september october november december'.split()
@@ -3216,6 +3224,7 @@ _OK = {}
 def _approve(nights, when, vote, where, pg='', words=''):
     if words: where = found(where, pg, words)
     for d in nights.split(): _OK[d] = (when, vote, where, pg)
+_approve('2020-05-19', '2020-06-16', '5-0', '2020-06-16_minutes', 6, 'regular meeting minutes for the May 19, 2020')   # the clerk names the noon meeting separately
 _approve('2022-07-19', '2022-08-16', '4-0', '2022-08-16_minutes', 4, 'We have minutes for July 19th, 2021. Motion please.')   # the clerk says 2021; the agenda says 2022
 _approve('2022-12-06', '2023-01-03', '5-0', '2023-01-03_minutes', 4, 'We have minutes for December 6, 2022.')
 _approve('2023-02-21', '2023-03-21', '4-0', '2023-03-21_minutes', 4, 'We have regular meeting minutes for February 21st, 2023.')
@@ -3234,6 +3243,7 @@ _approve('2026-09-01 2026-09-15', '2026-10-20', '5-0', '2026-10-20_minutes', 4, 
 _au = {}
 for d, u in q("select meeting_date,url from media_links where url not like '%youtu%' order by url"): _au.setdefault(d, []).append(u)
 _au['2024-06-26'] = [u for u in _au['2024-06-18'] if u.endswith('3045.wma')]; _au['2024-06-18'] = [u for u in _au['2024-06-18'] if not u.endswith('3045.wma')]
+_au['2020-05-19'] = [u for u in _au['2020-05-19'] if 'Reorganization' not in u]
 _yt = {'2026-04-07': 'NgVbneFJ_Q4', '2026-04-20': 'NgVbneFJ_Q4', '2026-04-21': 'YcQexL2_NSo', '2026-05-05': 'xZjlYeaIqyc', '2026-05-19': 'z3TUrWALwC4', '2026-06-04': 'M8ey7M1sdGE',
        '2026-07-21': 'Y9Rot1Lvw5g', '2026-08-04': 'rX89lTOamU0', '2026-08-18': 'oWRlS5grmoE', '2026-09-01': '6Jyy6hDVt-o', '2026-09-15': 'LqadYd9EQug', '2026-11-05': 'Pei0PdLjVBs',
        '2026-11-23': 'mBzk5Uzn2a4', '2026-12-01': 'rqoE-gUL7VM', '2026-12-03': 'bTHXIWxmLnw', '2026-12-15': 'UIxLgGyWo20'}
@@ -3257,23 +3267,25 @@ _agn, _voted = {}, {}
 for d, m in q('select distinct meeting_date,measure_id from agenda_items'): _agn.setdefault(d, set()).add(m)
 for d, m in q('select distinct meeting_date,measure_id from votes'): _voted.setdefault(d, set()).add(m)
 rows = []
-for d in sorted(_gone):
-    a, v = _agn.get(d, set()), _voted.get(d, set()); ok = _OK.get(d, ('', '', '', '')); later = sorted(x for x in _listed.get(d, ()) if x > d)
+for d, _se in [(d, k) for d in sorted(_gone) for k in _two.get(d, [('', '')])]:
+    a, v = _agn.get(d, set()) if not _se[1] else {m for m, in q('select distinct measure_id from agenda_items where source_file=?', _se[1])}, _voted.get(d, set()); ok = _OK.get(d, ('', '', '', '')); later = sorted(x for x in _listed.get(d, ()) if x > d)
     rec = ('Township audio file. I transcribed it', ' '.join(_au[d])) if d in _au else ("The Township's YouTube video. Not transcribed", 'https://www.youtube.com/watch?v=' + _yt[d]) if d in _yt else ('None found', '')
     n = _news.get(d); hole = len(a - v)
-    rows.append((d, _gone[d], len(a), hole, later[0] if later else '', ok[0], ok[1], ok[2] + (f' p.{ok[3]}' if ok[2].endswith('.pdf') else f', {ok[3]}' if ok[2] else ''), *rec,
+    rows.append((d, _se[0], _gone[d], len(a), hole, later[0] if later else '', ok[0], ok[1], ok[2] + (f' p.{ok[3]}' if ok[2].endswith('.pdf') else f', {ok[3]}' if ok[2] else ''), *rec,
                  f'{len(n[0])} votes: {n[1]}' if n else '', _hear.get(d, '')))
-save('meetings_without_minutes.csv', ['meeting_date', 'what_is_missing', 'agenda_items', 'agenda_items_with_no_vote_on_file', 'first_listed_for_approval', 'approved_on', 'vote_to_approve', 'where_the_approval_is', 'recording', 'recording_link', 'votes_reported_by_a_newsletter', 'what_to_listen_for'], rows)
-_ap = [r for r in rows if r[4]]; _cf = [r for r in rows if r[5]]
-check('sets of minutes missing, listed for approval, approved', (len(rows), len(_ap), len(_cf), [r[0] for r in _cf if not r[4]]), (53, 43, 26, []))
-check('missing sets by year', dict(sorted(_c28.Counter(r[0][:4] for r in rows).items())), {'2015': 1, '2016': 2, '2018': 1, '2020': 1, '2021': 1, '2022': 3, '2023': 1, '2024': 19, '2025': 5, '2026': 19})
-check('recordings for them', dict(_c28.Counter(r[8] for r in rows)), {'None found': 21, 'Township audio file. I transcribed it': 16, "The Township's YouTube video. Not transcribed": 16})
-check('not listed', [r[0] for r in rows if not r[4]], ['2015-03-13', '2016-01-22', '2016-03-23', '2018-12-31', '2020-01-14', '2021-03-10', '2022-03-23', '2026-12-01', '2026-12-03', '2026-12-15'])
-print('agenda items with no vote on file', sum(r[3] for r in rows), 'of', sum(r[2] for r in rows), '| 2024 on', sum(r[3] for r in rows if r[0] >= '2024'))
+save('meetings_without_minutes.csv', ['meeting_date', 'which_meeting', 'what_is_missing', 'agenda_items', 'agenda_items_with_no_vote_on_file', 'first_listed_for_approval', 'approved_on', 'vote_to_approve', 'where_the_approval_is', 'recording', 'recording_link', 'votes_reported_by_a_newsletter', 'what_to_listen_for'], rows)
+_ap = [r for r in rows if r[5]]; _cf = [r for r in rows if r[6]]
+check('sets of minutes missing, listed for approval, approved', (len(rows), len(_ap), len(_cf), [r[0] for r in _cf if not r[5]]), (55, 45, 27, []))
+check('missing sets by year', dict(sorted(_c28.Counter(r[0][:4] for r in rows).items())), {'2015': 1, '2016': 2, '2018': 1, '2020': 2, '2021': 1, '2022': 3, '2023': 1, '2024': 20, '2025': 5, '2026': 19})
+check('recordings for them', dict(_c28.Counter(r[9] for r in rows)), {'None found': 22, 'Township audio file. I transcribed it': 17, "The Township's YouTube video. Not transcribed": 16})
+check('not listed', [r[0] for r in rows if not r[5]], ['2015-03-13', '2016-01-22', '2016-03-23', '2018-12-31', '2020-01-14', '2021-03-10', '2022-03-23', '2026-12-01', '2026-12-03', '2026-12-15'])
+print('agenda items with no vote on file', sum(r[4] for r in rows), 'of', sum(r[3] for r in rows), '| 2024 on', sum(r[4] for r in rows if r[0] >= '2024'))
+check('agenda items on those nights', (sum(r[4] for r in rows), sum(r[3] for r in rows), sum(r[4] for r in rows if r[0] >= '2024')), (400, 759, 393))
 rows = []
 for y in range(2014, 2027):
     y = str(y); h = [d for d in _held if d[:4] == y]; g = [d for d in _gone if d[:4] == y]
-    own = [d for d in h if d not in _gone]; rows.append((y, len(h), len(own), len(g), sum(bool(_listed.get(d)) for d in g), sum(d in _OK for d in g)))
+    own = [d for d in h if d not in _gone or d == '2020-05-19']; _k = lambda d: len(_two.get(d, [0]))
+    rows.append((y, len(h), len(own), sum(map(_k, g)), sum(_k(d) for d in g if _listed.get(d)), sum(_k(d) for d in g if d in _OK)))
 save('minutes_posted_by_year.csv', ['year', 'meeting_nights_on_the_Township_list', 'nights_with_minutes_posted', 'sets_of_minutes_missing', 'of_those_listed_for_approval', 'of_those_with_an_approval_vote_I_can_point_to'], rows)
 check('minutes posted by year', {r[0]: (r[1], r[2]) for r in rows if r[0] >= '2020'}, {'2020': (25, 24), '2021': (25, 24), '2022': (25, 22), '2023': (24, 23), '2024': (25, 8), '2025': (26, 21), '2026': (28, 9)})
 
@@ -3299,6 +3311,7 @@ save('votes_heard_on_recordings.csv', ['meeting_date', 'measure', 'sponsor', 're
 for d in _A: check(f'every item on the {d} agenda was heard', sorted(m for x, i, t, m, r, n in _say if x == d), sorted(_agn[d]))
 check('resolutions heard', dict(_c28.Counter(r for d, i, t, m, r, n in _say if m.startswith('RES'))), {'Passed': 37, 'Tabled to September 17': 1})
 _st = [   # date, file, second, who, how the speaker is known, words, why it matters, report
+ ('2020-05-19', 0, 353, 'Kelly', 'Named by the clerk', 'Abstain', "The bill list on Kelly's first night in office. The signed sheets don't cover this vote and the evening minutes aren't posted", 'ABSENCES_AND_ABSTENTIONS.md'),
  ('2022-03-23', 0, 1799, 'Tucci, then mayor', 'By topic: Tucci runs employee insurance', 'we always leave a little extra in there because there are changes during the course of the year', 'The health insurance budget has run well over its cost', 'HEALTH_COSTS_AND_AMBULANCE_BILLING.md'),
  ('2022-03-23', 0, 1885, 'A commissioner', 'Voice not identified', "I think we're at least looking at maybe a sewer utility, which will be a little bit more equitable towards our residents", 'The sewer move was planned two years ahead, as a fairness step', 'HOUSING_SEWER_AND_TRUST_FUNDS.md'),
  ('2022-03-23', 0, 1082, 'Evans', 'By department: Evans runs finance', 'we would have to do a referendum to allow the increase to go forward', 'The Board knew two years ahead that the legal spending limit was close', 'HOUSING_SEWER_AND_TRUST_FUNDS.md'),
@@ -3580,6 +3593,203 @@ found('2020-06-04_resolution', 22, 'Wayne DeFeo'); found('2023-11-21_agenda', 4,
 check('DeFeo: no recorded gifts', q("select count(*) from campaign_contributions where upper(contributor||' '||coalesce(employer,'')) like '%DEFEO%'")[0][0], 0)
 found('2026-11-05_resolution', 56, 'POLICIES REGARDING BOARD OF COMMISSIONERS AGENDAS')
 
+# ---------- thirty-first review: HOUSING_SEWER_AND_TRUST_FUNDS.md (YYYYYY) ----------
+# the State's spending limit rebuilt for each year from the printed budgets: was the saved room ever used?
+# year: starting amount, State's normal rate, new construction, spending under the limit, {year saved: amount listed}, limit sheet, page, page with the spending total
+_CB = {
+ 2008: (30107177.00, 2.5, 187295.00, 31074616.95, {2007: 144570.07}, '_371d38', 9, 51),
+ 2009: (33482408.95, 2.5, 200169.87, 33971193.15, {2007: 117104.80, 2008: 301071.77}, '_7f0a15', 8, 49),
+ 2010: (33971193.15, 0.0, 138980.64, 34608580.70, {2008: 301071.77, 2009: 872685.98}, '_186d0b', 7, None),   # spending from the 2011 sheet
+ 2011: (35100822.16, 2.0, 150245.00, 37231492.00, {2009: 675351.28, 2010: 1188991.76}, '_dbd386', 7, 48),
+ 2012: (37231492.00, 2.5, 207326.83, 36983316.00, {2010: 585525.90, 2011: 526506.33}, '_e96bf7', 10, 52),
+ 2013: (36983316.00, 2.0, 120320.86, 37593956.00, {2011: 526506.33, 2012: 1742837.55}, '_f0ac57', 8, 52),
+ 2014: (37593956.00, 0.5, 112988.15, 38694063.00, {2012: 1742837.55, 2013: 804096.92}, '_36dd0a', 7, 37),
+ 2015: (38694063.00, 1.5, 166192.49, 38975532.00, {2013: 804096.92, 2014: 1127818.68}, '_7cea48', 7, 36),
+ 2016: (38975532.00, 0.0, 165189.17, 39910734.00, {2014: 1127818.68, 2015: 1239015.70}, '_b5229d', 7, 48),
+ 2017: (39910734.00, 0.5, 114776.68, 41128756.00, {2015: 1239015.70, 2016: 1364143.62}, '_90aa5f', 7, 35),
+ 2018: (41128756.00, 2.5, 202478.50, 41400629.00, {2016: 1364143.62, 2017: 1196136.66}, '_51638f', 7, None),  # spending from the 2019 sheet
+ 2019: (41400629.00, 2.5, 117996.19, 42214274.00, {2017: 1196136.66, 2018: 1369411.96}, '_9dffd7', 7, 35),
+ 2020: (42214274.00, 2.5, 124186.03, 43087811.00, {2018: 1369411.96, 2019: 753373.21}, '_128666', 6, 95),
+ 2021: (43087811.00, 1.0, 164336.36, 44212645.00, {2019: 753373.21, 2020: 728148.62}, '_ae07bc', 21, 110)}
+_cbf = {y: next(f for f in FILES if f.startswith(f'undated_financial_{y}_') and f.endswith(v[5] + '.pdf')) for y, v in _CB.items()}
+_dig = lambda s: re.sub(r'\D', '', s)
+_byeye = {(2018, 1196136.66), (2019, 117996.19)}          # the scan misreads these two; read from the page image
+for _y, (_b, _r, _newc, _h, _k, _s, _p, _t) in _CB.items():
+    for _amt in [_b, _newc, *_k.values()]:
+        if (_y, _amt) not in _byeye: check(f'{_y} limit sheet prints {_amt:,.2f}', _dig(f'{_amt:.2f}') in _dig(page(_cbf[_y], _p)), True)
+    if _t: check(f'{_y} spending total', str(int(_h)) in _dig(page(_cbf[_y], _t)), True)
+    if _y + 1 in _CB and _y not in (2008, 2010): check(f'{_y + 1} starts from {_y}', _CB[_y + 1][0], _h)
+check('2019 new construction, from its own parts', round(9687700 * 1.218 / 100, 2), 117996.19)
+check('2010 spending on the 2011 sheet', (round(47045050.70 - 12436470.00, 2), all(_dig(x) in _dig(page(_cbf[2011], 7)) for x in ('47045050.70', '12436470.00'))), (34608580.70, True))
+rows = []; _fit = []
+for _y, (_b, _r, _newc, _h, _k, _s, _p, _t) in _CB.items():
+    _norm, _top = _b * (1 + _r / 100) + _newc, _b * 1.035 + _newc
+    _over = max(0, _h - _norm); _o2, _o1 = _k.get(_y - 2, 0), _k.get(_y - 1, 0)
+    _u2 = min(_over, _o2); _u1 = min(_over - _u2, _o1); _rest = _over - _u2 - _u1
+    _own = _top - _h if _h < _norm else _b * (3.5 - _r) / 100 - _rest
+    _nx = _CB.get(_y + 1, (0, 0, 0, 0, {}))[4]
+    if _nx: _fit += [(_y, 'older', round(_o1 - _u1 - _nx[_y - 1], 2)), (_y, 'own', round(_own - _nx[_y], 2))]
+    rows.append((_y, _r, f'{_b:.2f}', f'{_newc:.2f}', f'{_norm:.2f}', f'{_h:.2f}', f'{_h - _norm:.2f}', f'{_h - _top:.2f}', f'{_o2:.2f}' if _y - 2 in _k else '', f'{_o1:.2f}', f'{_u2 + _u1:.2f}',
+                 f'{_o1 - _u1:.2f}', f'{_nx[_y - 1]:.2f}' if _nx else '', f'{_own:.2f}', f'{_nx[_y]:.2f}' if _nx else '', _cbf[_y], _p))
+save('cap_bank_by_year.csv', ['year', 'states_normal_rate_percent', 'starting_amount', 'new_construction', 'normal_limit', 'spending_under_the_limit', 'over_or_under_normal_limit', 'over_or_under_3_5_percent_line',
+     'room_saved_two_years_before', 'room_saved_last_year', 'saved_room_used_if_oldest_goes_first', 'last_years_room_left', 'last_years_room_left_as_next_sheet_prints_it', 'new_room_saved', 'new_room_saved_as_next_sheet_prints_it', 'sheet', 'sheet_page'], rows)
+check('one rule against 26 printed balances', (len(_fit), sum(abs(x[2]) <= 1 for x in _fit), sorted(abs(x[2]) for x in _fit if abs(x[2]) > 1)), (26, 20, [6.0, 408.74, 700.0, 1185.36, 10584.0, 15767.5]))
+_ov = {int(r[0]): float(r[6]) for r in rows}
+check('years over the normal limit', {y: v for y, v in _ov.items() if v > 0}, {2008: 27465.53, 2010: 498406.91, 2011: 1278408.40, 2014: 799149.07, 2016: 770012.83, 2017: 903691.65, 2021: 529619.53})
+check('five budgets, then six', (round(sum(_ov[y] for y in (2010, 2011, 2014, 2016, 2017)), 2), round(sum(_ov[y] for y in (2010, 2011, 2014, 2016, 2017, 2021)), 2)), (4249668.86, 4779288.39))
+# the State's normal rate, in the words of each year's own ordinance (2015: State notice only; 2016: the ordinance says 1.0%, the State's notice 0%)
+for f, p, w in (('2010-05-04_minutes', 64, 'said budget to 0.0% unless'), ('2011-06-07_minutes', 105, 'said budget up to 2.0% unless'), ('2012-04-03_minutes', 85, 'said budget up to 2.5% unless'),
+                ('2013-04-25_minutes', 73, 'said budget up to 2.0% unless'), ('2014-05-06_minutes', 154, 'said budget up to .5% unless'), ('2016-05-17_ordinance_Ord_3337', 1, 'said budget up to 1.0% unless'),
+                ('2017-04-18_ordinance_Ord_3355', 1, 'said budget up to .5% unless'), ('2018-04-17_ordinance_Ord_3382', 1, 'said budget up to 2.5% unless'), ('2019-05-07_ordinance_Ord_3418', 1, 'said budget up to 2.5% unless'),
+                ('2020-06-04_ordinance_Ord_3443', 1, 'said budget up to 2.5% unless'), ('2021-05-04_ordinance_BOC_Ord_3469', 1, 'said budget up to 1.0% unless')): found(f, p, w)
+check("2016 at the ordinance's own 1.0%", round(39910734.00 - (38975532.00 * 1.01 + 165189.17), 2), 380257.51)
+check('the whole 2014 allowance was carried forward', (round(37593956.00 * .03, 2), round(1127818.68 - 328669.61, 2)), (1127818.68, 799149.07))
+# room that shrank before it could expire: printed on two sheets
+check('printed falls', (round(144570.07 - 117104.80, 2), round(872685.98 - 675351.28, 2), round(1188991.76 - 585525.90, 2)), (27465.27, 197334.70, 603465.86))
+check('2010 and 2011: the older room plus the printed fall against the overage', (round(301071.77 + 197334.70 - _ov[2010], 2), round(675351.28 + 603465.86 - _ov[2011], 2)), (-0.44, 408.74))
+# kinder readings: a flat 2.5% limit, and the full 3.5%
+check('over a flat 2.5% line', {y: round(v[3] - (v[0] * 1.025 + v[2]), 2) for y, v in _CB.items() if y >= 2010 and v[3] > v[0] * 1.025 + v[2]}, {2011: 1102904.29, 2014: 47269.95, 2017: 105476.97})
+check('over the 3.5% line', {int(r[0]): float(r[7]) for r in rows if float(r[7]) > 0}, {2011: 751896.06})
+# what the budget on the table already showed when three of the statements were made
+for _y, _s, _p, _amt in ((2014, '_c529f7', 37, '38,558,980.00'), (2016, '_f04d45', 35, '39,910,734.00'), (2017, '_4cebc6', 35, '41,128,756.00')):
+    quote(next(f for f in FILES if f.startswith(f'undated_financial_{_y}_Introduced') and f.endswith(_s + '.pdf')), _p, _amt)
+check('introduced 2014 budget over the normal limit', round(38558980.00 - (37593956.00 * 1.005 + 112988.15), 2), 664066.07)
+# what residents were told
+_say = [
+ ('2010-04-06', '_minutes', 14, "we're below the cap limit as per the calculation this year", 'Over the normal limit by $498,406.91, though under 3.5%'),
+ ('2011-06-07', '_minutes', 12, 'We did not do that this year', 'Over the normal limit by $1,278,408.40 and past even 3.5% by $751,896.06'),
+ ('2014-05-06', '_minutes', 51, "we didn't use it this year", 'Over the normal limit by $799,149.07'),
+ ('2014-05-06', '_minutes', 54, "Historically, we've never used a cap", 'Room saved in 2009 and 2010 had already shrunk before it expired'),
+ ('2015-04-21', '_minutes', 8, 'Historically, though, we have not had a need to do that', 'Used in 2010, 2011 and 2014'),
+ ('2016-05-17', '_minutes', 9, 'We did not have to do that this year', 'Over the normal limit by $770,012.83, though under 3.5%'),
+ ('2017-03-21', '_minutes', 7, "We've stayed within the cap", 'Over the normal limit by $903,691.65'),
+ ('2017-04-18', '_minutes', 18, 'Fortunately, we have never had the need to use it', 'Used in 2010, 2011, 2014 and 2016, and in the budget then on the table'),
+ ('2018-04-17', '_minutes', 29, 'We have not had a need to use it', 'Used in five earlier budgets'),
+ ('2019-04-02', '_minutes', 7, "But we've never used it", 'Used in five earlier budgets'),
+ ('2019-05-07', '_minutes', 23, 'We have never had to use it', 'Used in five earlier budgets'),
+ ('2020-05-05', '_minutes', 10, "We've never had a need to do that", 'Used in five earlier budgets'),
+ ('2020-06-04', '_minutes', 25, 'We have never had that event, including Sandy', 'Used in five earlier budgets'),
+ ('2021-05-04', '_minutes', 16, "we've never had to use the cap banks", 'Used in five earlier budgets, and probably in the 2021 one'),
+ ('2025-05-06', '_minutes', 32, "that's the first time", 'Used in five earlier budgets since 2010; the sentence ends on p.33, "in 20-something years"')]
+rows = [(d, found(d + k, p, w), p, 'Evans', w, s) for d, k, p, w, s in _say]
+save('cap_bank_statements.csv', ['meeting_date', 'file', 'page', 'speaker', 'words', 'what_the_budget_sheets_show'], rows)
+found('2025-05-06_minutes', 33, 'in 20-something years that we'); found('2014-05-06_minutes', 51, 'Two and a half percent, and this would allow us to increase to three and a half percent')
+found('2017-03-21_minutes', 6, '15 dropped off'); found('2017-03-21_minutes', 6, 'a half a percent'); found('2016-05-17_minutes', 12, 'About 900 grand'); found('2016-05-17_minutes', 9, '1.93 percent')
+check('nights it was called never needed or never used', len({r[0] for r in rows if '2014' <= r[0][:4] <= '2021' and r[0] != '2016-05-17'}), 10)
+
+# ---------- thirty-first review: PAY_ORDINANCES.md (ZZZZZZ, AAAAAAA, BBBBBBB) ----------
+# the non-union pay ordinances: dates, votes, the commissioners' own ceiling, longevity and the petition right
+_PO = [  # ordinance, file, effective, introduced, adopted, vote, department directors' ceiling, page with the longevity section
+ ('3342', '2016-10-18_ordinance_Ord_3342_Adopt_44e1c2.pdf', '2016-10-18', '2016-10-04', '2016-10-18', '3-0, Petracco and Tucci absent', 2250, 8),
+ ('3385', '2018-06-19_ordinance_Ord_3385_Adopt_bc7fc8.pdf', '2017-01-01', '2018-05-15', '2018-06-19', '4-0, Tucci absent', 2250, 8),
+ ('3393', '2018-10-02_ordinance_Ord_3393_Adopt_b7e5ea.pdf', '2017-01-01', '2018-09-04', '2018-10-02', '4-0, Rogers absent', '', 2),
+ ('3431', '2020-01-02_ordinance_Ord_3431_Adopt_9f13ae.pdf', '2018-01-01', '2019-11-18', '2020-01-02', '4-0, Rogers absent', 2250, 8),
+ ('3468', '2021-04-06_ordinance_BOC_Ord_3468_Adopt_b33377.pdf', '2020-01-01', '2021-03-16', '2021-04-06', '5-0', 2250, 8),
+ ('3485', '2022-02-01_ordinance_BOC_Ord_3485_Adopt_edf55e.pdf', '2022-01-01', '2022-01-04', '2022-02-01', '5-0', 2250, 8),
+ ('3505', '2023-01-03_ordinance_BOC_Ord_3505_Adopt_d7f613.pdf', '2023-01-01', '2022-12-06', '2023-01-03', '5-0', 6250, 7),
+ ('3526', '2023-09-05_ordinance_BOC_Ord_3526_Adopt_2268f0.pdf', '2023-01-01', '2023-08-15', '2023-09-05', '5-0', 2250, None),
+ ('3561', '2024-09-17_ordinance_BOC_Ord_3561_Adopt_f853fa.pdf', '2024-01-01', '2024-08-20', '2024-09-17', '4-0, Petracco absent', 2250, 7),
+ ('3597', '2025-08-19_ordinance_BOC_Ord_3597_-_Adopt_8c543a.pdf', '2025-01-01', '2025-07-15', '2025-08-19', '3-0, Kelly abstaining, Petracco absent', 2250, 7),
+ ('3620', '2026-08-18_ordinance_BOC_Ord_3620_-_Adopt_5697ec.pdf', '2026-01-01', '2026-08-04', '2026-08-18', '3-0, Petracco and Tucci absent', 2250, 7),
+ ('3629', 'undated_public_notice_Public_Notices_Ordinance_3629_Adoption_54d3e4.pdf', '2026-01-01', '2026-12-01', '2026-12-15', '5-0', 2250, 6)]
+_long = lambda d: dt.date.fromisoformat(d).strftime('%B %-d, %Y').upper()
+rows = []
+for _num, _f, _e, _i, _adp, _v, _c, _p in _PO:
+    _al = ' '.join(flat(t) for t, in q('select text from pages where source_file=? order by page_number', _f))
+    check(f'ORD {_num} dates', (f'INTRODUCED ON: {_long(_i)}' in _al, f'PUBLIC HEARING: {_long(_adp)}' in _al, f'EFFECTIVE {_long(_e)}' in _al.upper()), (True, True, True))
+    check(f'ORD {_num} says 20 days and nothing about a petition', ('twenty (20) days after final passage' in _al, re.search('petition|referendum', _al, re.I)), (True, None))
+    _d = {int(x.replace(',', '')) for x in re.findall(r'\$ ?(2,?250|6,?250)', _al)}
+    if _c: check(f"ORD {_num} directors' ceiling", max(_d), _c)
+    _w = '' if not _p else next((w for w in ('will include longevity as set forth in', 'will remain as stated in Ordinance No. 2830', 'is eliminated as of May 1, 2012') if w in page(_f, _p)), 'NOT FOUND')
+    if not _p: check(f'ORD {_num} drops the section', 'ongevity' in _al, False)
+    _vt = q("select commissioner,vote from votes where measure_id=? and meeting_date=? and action='adoption'", 'ORD ' + _num, _adp)
+    check(f'ORD {_num} vote', sum(v == 'AYE' for _, v in set(_vt)), int(_v[0]))
+    rows.append((_num, _e, _i, _adp, (dt.date.fromisoformat(_adp) - dt.date.fromisoformat(_e)).days, _v, 2250 if _c else '', _c, _w or 'no section on longevity', 'no', _f, _p or ''))
+save('pay_ordinances.csv', ['ordinance', 'in_force_from', 'introduced', 'adopted', 'days_late', 'vote', 'directors_minimum', 'directors_ceiling', 'what_it_says_about_longevity', 'mentions_the_petition_right', 'file', 'longevity_page'], rows)
+check('days between the start date and the vote', {r[0]: r[4] for r in rows if r[4] > 200}, {'3385': 534, '3393': 639, '3431': 731, '3468': 461, '3526': 247, '3561': 260, '3597': 230, '3620': 229, '3629': 348})
+# the ceilings, by department and job title (read by hand; every number is checked against its page)
+_PC = list(csv.DictReader(open(os.path.join(HERE, 'data', 'pay_ceilings_by_job.csv')))); _pf = {n: f for n, f, *_ in _PO}
+# the four jobs also listed in pay_ceilings.csv (sixteenth review) must show the same ceilings
+_o4 = {(r['adopted'], r['title']): float(r['maximum']) for r in csv.DictReader(open(os.path.join(HERE, 'data', 'pay_ceilings.csv')))}
+_pcj = {r['job_title']: r for r in _PC}
+check('two pay tables agree', [(d, t) for (d, t), m in _o4.items() for c in [{'2025-08-19': 'ceiling_aug_2025_ord_3597', '2026-08-18': 'ceiling_aug_2026_ord_3620'}.get(d)] if c and float(_pcj[t][c] or 0) != m], [])
+_pf['3629'] = next(f for f in FILES if f.startswith('2026-12-01_ordinance') and '3629' in f)
+for r in _PC:
+    for _num, _k, _p in (('3342', 'ceiling_2016_ord_3342', 'page_2016'), ('3597', 'ceiling_aug_2025_ord_3597', 'page_aug_2025'), ('3620', 'ceiling_aug_2026_ord_3620', 'page_aug_2026'), ('3629', 'ceiling_dec_2026_ord_3629', 'page_dec_2026'), ('3629', 'minimum_dec_2026_ord_3629', 'page_dec_2026')):
+        if r[_k] and r[_k] not in _dig(page(_pf[_num], int(r[_p]))): bad.append(f"pay ceiling {r['department']} {r['job_title']} {_k} {r[_k]}")
+_g = lambda k: [float(r[k]) for r in _PC if r[k] != '']
+_med = lambda v: sorted(v)[len(v) // 2] if len(v) % 2 else round((sorted(v)[len(v) // 2 - 1] + sorted(v)[len(v) // 2]) / 2, 1)
+_up, _yr = _g('rise_2016_to_dec_2026_percent'), _g('rise_aug_2025_to_dec_2026_percent')
+_infl = round((365.629 / 264.738 - 1) * 100, 1)          # New York area prices, October 2016 to November 2026 (Bureau of Labor Statistics)
+check('yearly pay ceilings', (len(_PC), len(_up), _med(_up), sum(x == 0 for x in _up), sum(x > _infl for x in _up), _infl), (117, 59, 35.3, 4, 28, 38.1))
+check('changes since August 2025', (len(_yr), sum(x > 0 for x in _yr), sum(x < 0 for x in _yr), sum(x == 0 for x in _yr)), (110, 43, 3, 64))
+_pj = {r['job_title']: float(r['rise_2016_to_dec_2026_percent']) for r in _PC if r['department'] == 'Police Department' and r['rise_2016_to_dec_2026_percent']}
+check('police civilian jobs', (len(_pj), sorted(_pj.values())), (6, [27.3, 59.1, 64.1, 64.7, 77.1, 86.6]))
+# January 2023: the commissioners' own ceiling as department directors
+_o5 = _pf['3505']
+check('five lines at $6,250', len(re.findall(r'6,?250', ' '.join(page(_o5, p) for p in range(1, 8)))), 5)
+packet('2022-12-06_ordinance', 2, '$6,250'); found('2022-12-06_agenda', 2, '3505')
+found('2023-01-03_minutes', 10, 'Anybody like to be heard on Ordinance Number 3505? Seeing none'); found('2023-08-15_minutes', 8, '3526'); found('2023-09-05_minutes', 12, '3526')
+check('nobody mentions the pay of directors that night', [p for p in range(1, 40) if re.search(r'6,?250|director.{0,40}(salary|pay\b)', page(found('2023-01-03_minutes', 10, '3505'), p), re.I)], [])
+_b24 = next(f for f in FILES if f.startswith('undated_financial_2024_Adopted_Municipal_Budget_c1bd9d'))
+for _p, _w in ((43, '20-101 1 2,250.00 2,500.00 2,500.00 2,250.00'), (45, '20-110 1 2,250.00 2,250.00 2,250.00 2,250.00'), (47, '20-110 1 2,250.00 2,250.00 2,250.00 2,250.00'), (49, '20-102 1 2,250.00 2,250.00 2,250.00 2,163.50'), (51, '20-103 1 2,250.00 2,250.00 2,250.00 2,250.00')): quote(_b24, _p, _w)
+packet('undated_financial_2024_Adopted_User_Friendly', 8, '$11,700.00'); packet('undated_financial_2025_Adopted_User_Friendly', 9, '$11,700.00'); packet('undated_financial_2026_Adopted_User_Friendly', 9, '$11,750.00')
+# longevity for non-union staff, told three ways
+_L = [
+ ('2011-06-07', '2011-06-07_minutes', 124, 'Longevity will be eliminated for all new employees', 'RES 134-11, passed 5-0', 'New hires only'),
+ ('2012-03-06', '2012-03-06_minutes', 59, 'Ordinance No. 3195', 'ORD 3195, the 2012 non-union pay ordinance', 'Says nothing'),
+ ('2012-07-03', '2012-07-03_minutes', 65, 'Ordinance No. 3211', 'ORD 3211, which changed it two months after May 1, 2012', 'Says nothing'),
+ ('2012-09-18', '2012-09-18_minutes', 50, 'longevity awards, bonuses or payments for non-union employees', "State checklist: has the town adopted a policy eliminating longevity for non-union staff? Answer: Yes", 'Eliminated'),
+ ('2013-11-07', '2013-11-07_minutes', 99, 'longevity awards, bonuses or payments', 'The same State question a year later. Answer: Yes', 'Eliminated'),
+ ('2013-11-19', '2013-11-19_minutes', 70, 'hired after June 7, 2011, as set forth in the Township of Nutley Collective Bargaining Agreement, Teamsters Local 97', 'ORD 3254, 3255 and 3256, the union pay ordinances passed that night', 'Included, except for new hires'),
+ ('2013-11-19', '2013-11-19_minutes', 62, 'all total salaries per annum will include longevity', 'ORD 3252, the 2013 non-union pay ordinance, passed 4-0', 'Included'),
+ ('2013-11-19', '2013-11-19_minutes', 68, 'all total salaries per annum will include longevity', 'ORD 3253, the 2014 non-union pay ordinance, passed 4-0', 'Included'),
+ ('2014-12-16', '2014-11-06_minutes', 151, 'all total salaries per annum will include longevity', 'ORD 3301, the 2015 non-union pay ordinance, passed 5-0 (page from its introduction)', 'Included'),
+ ('2016-10-18', '2016-10-18_ordinance', 8, 'all total salaries per annum will include longevity', 'ORD 3342, passed 3-0', 'Included'),
+ ('2018-06-19', '2018-06-19_ordinance', 8, 'is eliminated as of May 1, 2012', 'ORD 3385, passed 4-0', 'Eliminated for all, back to 2012'),
+ ('2018-06-19', '2018-06-19_minutes', 18, "am I to understand that we don't pay longevity any more", 'A resident asks at the hearing. Evans: "That\'s correct."', 'No longer paid'),
+ ('2018-06-19', '2018-06-19_minutes', 33, 'due to a longevity raise', 'Scarpelli, that same night, on why two employees went up', 'Still paid'),
+ ('2018-06-19', '2018-06-19_minutes', 35, 'this Board of Commissioners eliminated longevity for all new hires', 'Scarpelli, that same night', 'New hires only'),
+ ('2018-09-04', '2018-09-04_minutes', 59, 'reinstated longevity for certain employees', 'Tucci, on what ORD 3385 had done', 'The reverse of its text'),
+ ('2018-10-02', '2018-10-02_ordinance', 2, 'eliminating longevity for any employee hired after 3-22-04', 'ORD 3393, passed 4-0, repeals the June section', 'Allowed again for staff hired by March 22, 2004'),
+ ('2018-10-02', '2018-10-02_minutes', 41, 'It\'s Section 4 which relates to some previously adopted ordinances', "Tucci's whole description of that change at its public hearing", 'Not explained'),
+ ('2019-05-07', '2019-05-07_minutes', 59, 'there are people here that actually still get longevity', 'Evans', 'Still paid'),
+ ('2020-01-02', '2020-01-02_ordinance', 8, 'is eliminated as of May 1, 2012', 'ORD 3431, passed 4-0, in force from January 1, 2018', 'Eliminated for all, back to 2012')]
+save('longevity_timeline.csv', ['date', 'file', 'page', 'words', 'what_it_is', 'what_it_says_about_longevity'], [(d, found(f, p, w), p, w, x, y) for d, f, p, w, x, y in _L])
+found('2018-06-19_minutes', 18, "That's correct"); found('2018-10-02_minutes', 41, 'lowers the salaries'); found('2018-10-02_minutes', 41, 'Seeing none')
+_may = {m: flat(t) for m, t in q("select measure_id,description from agenda_items where meeting_date='2012-05-01' and measure_id like 'ORD%'")}
+check('ordinances on the May 1, 2012 agenda; the one on pay covers union communications operators', (sorted(_may), [m for m, t in _may.items() if re.search('salar|longevity', t, re.I)], 'Communications Ope' in _may['ORD 3199']), (['ORD 3199', 'ORD 3200', 'ORD 3201', 'ORD 3209', 'ORD 3210'], ['ORD 3199'], True))
+_m12, _j12 = (next(f for f in FILES if f.startswith(x)) for x in ('2012-03-06_minutes', '2012-07-03_minutes'))
+check('the two 2012 non-union pay ordinances never mention longevity', [(f[:10], p) for f, ps in ((_m12, range(59, 67)), (_j12, range(65, 68))) for p in ps if 'longev' in page(f, p).lower()], [])
+packet('2012-03-06_agenda', 2, '(Non-Union)')
+found('2018-06-19_minutes', 18, "COMMISSIONER EVANS: That's correct."); found('2018-06-19_minutes', 35, "they've kept that benefit")
+found('2012-09-18_minutes', 51, '45 Score (Yes+ N/A + Prospective)'); found('2013-11-07_minutes', 101, 'N/A + Prospective) 48')
+# the same night in 2013: three Teamsters ordinances exclude new hires, the two non-union ones don't
+_n13 = next(f for f in FILES if f.startswith('2013-11-19_minutes'))
+check('who is excluded', [(p, 'Teamsters Local 97' in page(_n13, p), 'Non-Union Employees' in page(_n13, p), 'except for' in page(_n13, p) and 'hired after June 7, 2011' in page(_n13, p)) for p in (62, 68, 70, 72, 74)],
+      [(62, False, True, False), (68, False, True, False), (70, True, False, True), (72, True, False, True), (74, True, False, True)])
+# signatures a petition would need, from the State's count of 23,584 registered voters in November 2026
+check('five and ten percent of voters', (-(-23584 * 5 // 100), -(-23584 * 10 // 100)), (1180, 2359))
+check('the pay law', ('petition signed by voters of such municipality, equal in number to at least 5%' in law('N.J.S.A. 40A:9-165'), 'managerial, executive or confidential employee' in law('N.J.S.A. 40A:9-165')), (True, True))
+# the commissioners' office lines since the public relations contract was split five ways
+_OF = {'Public Affairs': ('20-101', 43, 35, 29), 'Revenue and Finance': ('20-110', 45, 37, 31), 'Public Safety': ('20-110', 47, 39, 33), 'Public Works': ('20-102', 49, 41, 35), 'Parks and Public Property': ('20-103', 51, 43, 37)}
+_b25 = next(f for f in FILES if f.startswith('undated_financial_2025_Adopted_Municipal_Budget_b4cf49')); _b26 = next(f for f in FILES if f.startswith('undated_financial_2026_Adopted_Municipal_Budget_7efcce'))
+rows = []
+for _o, (_code, *_ps) in _OF.items():
+    _r = [_o]
+    for _y, _f, _p in zip((2023, 2024, 2025), (_b24, _b25, _b26), _ps):
+        _T = page(_f, _p); _T = _T[_T.index('Director of'):]
+        m = re.search(r'Other Expenses ' + _code + r' 2 ([\d,.]+) ([\d,.]+) ([\d,.]+) ([\d,.]+)', _T); _r += [m[2].replace(',', ''), m[4].replace(',', '')]
+    rows.append((*_r, _ps[0], _ps[1], _ps[2]))
+save('commissioner_office_lines.csv', ['office', 'budgeted_2023', 'spent_2023', 'budgeted_2024', 'spent_2024', 'budgeted_2025', 'spent_2025', 'page_in_2024_budget', 'page_in_2025_budget', 'page_in_2026_budget'], rows)
+check('spent by the five offices', [round(sum(float(r[k]) for r in rows), 2) for k in (2, 4, 6)], [16073.08, 80047.48, 89451.91])
+
+# where the public relations cost is charged: five ways in 2022, Finance alone for a year, five ways again
+_g = q("select meeting_date,amount,public_affairs,revenue_finance,public_safety,public_works,parks_property from payments where replace(upper(vendor),' ','') like '%GRECO%PUBLISH%' order by 1")
+check('public relations payments', (len(_g), round(sum(r[1] for r in _g), 2)), (57, 379250.0))
+_go = [r[0] for r in _g if len({float(x or 0) for x in r[2:]}) > 1]
+check('charged to Finance alone', (_go[0], _go[-1], len(_go), all(float(r[3] or 0) == r[1] for r in _g if r[0] in _go)), ('2023-03-07', '2024-02-20', 12, True))
+
 # ---------- twenty-sixth review: WEIGHTS_AND_DATA_FIXES.md ----------
 # (_BL is worked out before the test table above is saved; see bill_list_totals)
 # MMMMM two nights whose payees aren't posted
@@ -3648,7 +3858,7 @@ _kinds = {'Printed': 'printed', 'Math': 'math', 'Not found': 'not found', 'Match
 _has = lambda r, k: k in r['rests_on'].lower()
 _cnt = {k: sum(_has(r, k) for r in _ix) for k in _kinds.values()}
 # published claims I later had to correct, by the kind of evidence that failed (HOW_RELIABLE_IS_THIS.md)
-_WRONG = {'printed': 0, 'math': 13, 'not found': 8, 'match': 2}
+_WRONG = {'printed': 0, 'math': 14, 'not found': 8, 'match': 2}
 _w = lambda k, wrong: round(1 - (wrong + .5) / (_cnt[k] + 1), 2)
 WT = {k: _w(k, n) for k, n in _WRONG.items()}; WT.update({'outside': .90, 'law reading': .70, 'recording': .95})
 MAT = {'High': 1.0, 'Medium': .6, 'Low': .3}; ORD = {'Weak': .9, 'Possible': .6, 'Likely': .3}
@@ -3669,7 +3879,7 @@ rows += [('How much it matters', k, '', '', v, 'judged', 'If there is no good ex
 rows += [('Ordinary explanation', k, '', '', v, 'judged', 'The chance a real question is left after the ordinary explanation') for k, v in ORD.items()]
 save('evidence_weights.csv', ['group', 'item', 'tested', 'wrong_or_missing', 'weight', 'basis', 'note'], rows)
 CAP = {'High': 1.0, 'Medium': .79, 'Low': .54}   # a doubt I noted by hand can only lower the score
-_pre = [(r['label'], [k for k in _kinds.values() if _has(r, k)], float(r['records_posted'] or 1), r['matters'], r['ordinary_explanation'], CAP[r['facts_sure']]) for r in _ix]
+_pre = [(r['label'], [k for k in _kinds.values() if _has(r, k)], float(r['records_posted'] or 1), r['matters'], r['ordinary_explanation'], CAP[r['my_first_grade']]) for r in _ix]   # my own grade before scoring, kept in its own column so a rerun gives the same answer
 def _facts(ks, cov, cap, wt):
     x = cov
     for k in ks: x *= wt[k]
@@ -3687,7 +3897,7 @@ _pos = {k: i + 1 for i, k in enumerate(_rk)}; _band = lambda p: 'High' if p >= .
 _moved = []
 for r, (l, ks, cov, m, o, cap) in zip(_ix, _pre):
     p = _facts(ks, cov, cap, WT)
-    if _band(p) != r['facts_sure']: _moved.append((l, r['facts_sure'], _band(p)))
+    if _band(p) != r['my_first_grade']: _moved.append((l, r['my_first_grade'], _band(p)))
     r['facts_sure'] = _band(p); r['chance_it_holds'] = f'{100 * p:.0f}%'; r['priority'] = f'{_sc[l]:.0f}'; r['rank'] = str(_pos[l]); r['how_steady'] = f'{100 * _top[l] / _N:.0f}%'
 save('findings_index.csv', list(_ix[0]), [list(r.values()) for r in _ix])
 # backtest: would the weights have flagged the claims I got wrong? Each mistake is left out of its own weight
@@ -3702,7 +3912,7 @@ import collections as _c; print(_c.Counter((r['facts_sure'], r['matters']) for r
 _F = open(os.path.join(HERE, 'FINDINGS.md')).read()
 _lab = {}
 for l in _F.split('\n'):
-    m = re.match(r'\| ?\**([A-Z]{1,6}|\d+)\**(?:, ?[A-Z]{1,6})* ?\|', l)
+    m = re.match(r'\| ?\**([A-Z]{1,7}|\d+)\**(?:, ?[A-Z]{1,7})* ?\|', l)
     if m: c = [re.sub(r'\[([^]]*)\]\([^)]*\)', r'\1', x.strip()) for x in l.strip().strip('|').split('|')]; _lab[m[1]] = (c[1], c[2])
 _I = list(csv.DictReader(open(os.path.join(HERE, 'data', 'findings_index.csv'))))
 # findings B to J carry their letters only in FINDINGS.md
@@ -3717,6 +3927,22 @@ check('tables in the guide', set(_U), _D)
 for f in _D & set(_U):
     n = sum(1 for _ in csv.reader(open(os.path.join(HERE, 'data', f)))) - 1
     if n != int(_U[f]['rows']): bad.append(f"{f} has {n} rows, the guide says {_U[f]['rows']}")
+
+# the counts quoted in the pages must match the ones worked out above
+_md = lambda f: open(os.path.join(HERE, f)).read()
+def _nw(n):   # 0 to 99 in words
+    a = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(); t = 'twenty thirty forty fifty sixty seventy eighty ninety'.split()
+    return a[n] if n < 20 else t[n // 10 - 2] + ('-' + a[n % 10] if n % 10 else '')
+_hh = _nw(sum(r['facts_sure'] == r['matters'] == 'High' for r in _ix)).capitalize(); _floor = min(round(100 * _top[k] / _N) for k in _rk[:20])
+_mis = [l for l in _md('HOW_RELIABLE_IS_THIS.md').split('## My mistakes')[1].split('\n## ')[0].split('\n') if l.startswith('| ') and not l.startswith('| What I first')]
+_pub = [l for l in _mis if 'caught before publishing' not in l]; _low = _nw(sum(x < _med(_all) for x in _loo))
+_reports = sum(f.endswith('.md') for f in os.listdir(HERE)) - 2   # START_HERE.md and HOW_RELIABLE_IS_THIS.md aren't counted as reports
+for f, said_there in [
+        ('START_HERE.md', f'{_reports} reports, {len(_I)} labelled findings and {len(_D)} tables'), ('START_HERE.md', f'each of the {len(_D)} tables'), ('START_HERE.md', f'rank 1 of {len(_I)}'), ('START_HERE.md', f'{_hh} of the {len(_I)} findings'),
+        ('HOW_RELIABLE_IS_THIS.md', f'at least {_nw(len(_mis))} mistakes in my own work, {_nw(len(_pub))} of them already published')] + [('WEIGHTS_AND_DATA_FIXES.md', w) for w in (
+        f'There are now {len(_I)}.', f'{_hh} of {len(_I)} score "High"', f"my sums now stand at {WT['math']:.2f}", f'Measured: {_cnt["printed"]} findings use it', *(f'{WT[k]:.2f} | Measured: {_WRONG[k]} of {_cnt[k]}' for k in ('match', 'math')),
+        f'{WT["not found"]:.2f}, then cut again for missing records | Measured: {_WRONG["not found"]} of {_cnt["not found"]}', f'flagged only {_low} of the {len(_loo)} past mistakes', f'Only {_low} of the {len(_loo)} fell below', f'All {len(_loo)} came from', f'{_weak} of the {len(_I)} findings rest on', f'at least {_floor}% of the time')]:
+    if said_there not in _md(f): bad.append(f'{f} should now say: {said_there}')
 
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))

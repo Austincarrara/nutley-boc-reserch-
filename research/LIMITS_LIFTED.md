@@ -12,7 +12,7 @@ Thirtieth review, December 26, 2026. You asked me to review my own rules and adj
 
 | The limit | What it hid |
 |---|---|
-| I had never played a recording | The Township's site holds audio for 16 meetings with no posted minutes. All are now transcribed. See [MEETINGS_WITHOUT_MINUTES.md](MEETINGS_WITHOUT_MINUTES.md) |
+| I had never played a recording | The Township's site holds audio for 17 meetings with no posted minutes. All are now transcribed. See [MEETINGS_WITHOUT_MINUTES.md](MEETINGS_WITHOUT_MINUTES.md) |
 | I took "not posted" at face value | The Board's own later agendas show it approved many of the missing minutes ([NNNNNN](MEETINGS_WITHOUT_MINUTES.md)) |
 | Payments began in 2016 | Older bill lists sit inside the minutes files. I read 113 of them: 28,486 payments, $480.7 million, September 2010 to December 2015 |
 | 413 property-application files were listed but never opened | Owners, lawyers and architects behind business projects. See QQQQQQ below |
