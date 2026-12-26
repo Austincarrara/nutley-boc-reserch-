@@ -122,7 +122,7 @@ I found no property actually taken at any of them. The same planning firm worked
 
 ## Where the legal line is
 
-"Legal" and "fair to residents" are two different tests. This sorts the ten episodes by which one they raise.
+"Legal" and "fair to residents" are two different tests. This sorts the ten episodes by which one they raise. Rows marked * were added later from [WHAT_WAS_WITHHELD.md](WHAT_WAS_WITHHELD.md).
 
 **May break a written rule.** One document could settle each.
 
@@ -135,6 +135,8 @@ I found no property actually taken at any of them. The same planning firm worked
 | The labor law firm gave Petracco $300 and then $1,000. Its contracts say it gave nothing reportable | State gift limits for no-bid contracts (N.J.S.A. 19:44A-20.5) |
 | Tucci voted "Aye" on three bill lists with $3,180,000 for a group that includes a brother | No official may act where a "personal involvement" might reasonably be expected to impair their judgment (N.J.S.A. 40A:9-22.5) |
 | Evans introduced contracts for the firm of a lawyer who had attended the State meeting on Evans's personal pension case three months earlier. I found no mention of it at the vote | The same ethics rule |
+| * 288 of 298 closed-session notices since 2009 only list permitted topics, such as "litigation" | The notice must state "the general nature of the subject to be discussed" (N.J.S.A. 10:4-13). A judge rejected such a list in 1995 |
+| * The budget was a closed-session subject on five nights | A budget isn't on the law's list of private subjects (N.J.S.A. 10:4-12(b)) |
 
 On the last two: the ethics law's list of "immediate family" stops at a spouse or dependent child, so a brother isn't on it. The "personal involvement" test is wider. The State's Local Finance Board decides who meets it, and anyone can file a complaint there.
 
@@ -145,6 +147,9 @@ On the last two: the ethics law's list of "immediate family" stops at a spouse o
 - The Township told the State the rescue squad had "a financial fraud". It told residents of "some wrongdoings" by one person.
 - $15,347,000 of unneeded budget money went into savings accounts from 2018 to 2025, while the yearly tax levy rose, from $38.4 million in 2014 to $45.7 million in 2025.
 - The Township borrowed $1,294,881 for a storm and has more than that left over.
+
+- * A $1,000,000 settlement with an apartment builder was announced after it was signed. I found no public vote.
+- * The medical school's tax agreements were approved while residents were told they couldn't read them yet.
 
 **Ordinary when I checked.** Using a condemnation study to bring an owner to the table, and the change orders on the seven parks and library contracts.
 

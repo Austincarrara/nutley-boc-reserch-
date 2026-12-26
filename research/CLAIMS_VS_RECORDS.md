@@ -133,7 +133,7 @@ On April 7, 2026 the Township paid the police and fire pension system $721,172.3
 | May 6, 2025 | "I have every expectation that we will, we will move on that" (Evans, on the 65 affordable apartments) | **Not borne out so far** | On no posted State tax credit list from 2024 to 2026 ([YYYY](STATE_CHECKLIST_LEAD_AND_HOUSING.md)) |
 | October 16, 2018 | The deal "results in this medical school paying full taxation on the site" (special counsel Inglesino) | **Only half the picture** | The State was told of a "Permanent Tax Loss" from the same school ([CCCCC](DISTRESS_AID_AND_CLOSED_SESSIONS.md)) |
 | May 5, 2020 | The Township "has historically been financially very strong" (budget presentation) | **Told differently to the State** | 32 days earlier: "under financial distress" ([DDDDD](DISTRESS_AID_AND_CLOSED_SESSIONS.md)) |
-| February 15, 2022 | "the closed session minutes are made public" (Mayor Tucci) | **No example found** | No release on any agenda or in any posted file since 2015 ([EEEEE](DISTRESS_AID_AND_CLOSED_SESSIONS.md)) |
+| February 15, 2022 | "the closed session minutes are made public" (Mayor Tucci) | **Only if you ask** (corrected) | The Township Attorney said in 2018 and 2019 that people who file a request get them, sometimes with parts blacked out. None is posted ([EEEEE](DISTRESS_AID_AND_CLOSED_SESSIONS.md)) |
 | April 2016 to April 2021 | "N/A" to paying for hotel stays (six State aid applications) | **Contradicted by the bill lists** | 12 to 27 hotel bills in the two years before each form ([BBBBB](DISTRESS_AID_AND_CLOSED_SESSIONS.md)) |
 | October 2, 2018 and April 21, 2020 | $21,525,000, then $28 million, of State aid received (Evans) | **Held up** | The State's page agrees |
 | November 4 and 30, 2021 | Insurance and FEMA money "will reduce the amount of ultimate bonding" for Storm Ida (Evans) | **Partly held up** | Bonds were $1,294,881, not the $6,412,500 allowed. But by the end of 2023 the work was covered without them ([GGGGG](STORM_MONEY_AND_OLD_PROJECTS.md)) |
@@ -150,6 +150,9 @@ On April 7, 2026 the Township paid the police and fire pension system $721,172.3
 | June 18, 2024 | "back to 1977, there has not been an overexpenditure of a budget and there's not been an operating deficit of a budget" (the Township's auditor, on a recording) | **Nothing against it** | I found neither in the ten audits I have, 2016 to 2025 |
 | Six times since January 2025 | Buying 777 spared residents a school referendum of $70 to $80 million | **Can't be checked** | The 2023 project list covered seven schools and printed no price ([LLLLLL](NEWS_AND_BUSINESS_STATEMENTS.md)) |
 | January 3, 2025 | Claims the Township "turned down a data center" are "simply untrue" (Kelly) | **Can't tell** | Six months later the Board approved a plan that allows one there |
+| August 2, 2016 | Once signed, the medical school agreements "will be available to the public" (special counsel Inglesino) | **Not posted** | No signed copy found in ten years ([DDDDDDD](WHAT_WAS_WITHHELD.md)) |
+| June 19, 2018 | The apartments settlement has "to be formally approved by the board, which means that it should be in public" (Township Attorney Genitempo) | **No vote found** | It was announced as already signed on February 5, 2019 ([CCCCCCC](WHAT_WAS_WITHHELD.md)) |
+| February 5, 2019 | The settlement "will be made public starting tomorrow" (Genitempo) | **Held up** | Two weeks later residents had "requested it and received it" |
 
 More statements by officials and companies, 22 in all, are checked in [NEWS_AND_BUSINESS_STATEMENTS.md](NEWS_AND_BUSINESS_STATEMENTS.md).
 

@@ -13,7 +13,7 @@ All six leave out two things the form asked for by name: commissioners' health c
 | BBBBB | Six State aid applications list only the commissioners' pay when asked about health benefits, and answer "N/A" on hotel stays. The Township's own records show both | about $62,000 to $83,000 a year in coverage; $3,493 to $11,745 in hotel bills per form | Strong on the words and payments; whether the State cared is unknown |
 | CCCCC | Residents were told the medical school pays full local tax. The State was told it causes a permanent loss | over $3 million a year | Strong on the words; both can be true |
 | DDDDD | The Township told the State it was in "financial distress". Thirty-two days later residents heard it "has historically been financially very strong". Its savings and surplus grew while the aid came in | up $6.1 million, 2016 to 2020 | Strong on the figures; much of it was set aside for tax appeals |
-| EEEEE | Closed meetings: one stock sentence about when the public can learn more, approvals up to 203 days later, and no sign that any minutes were ever released | 180 nights since 2015 | Medium; posted records are incomplete |
+| EEEEE | Closed meetings: one stock sentence about when the public can learn more, approvals up to 203 days later, and minutes given only to people who ask (corrected) | 180 nights since 2015 | Medium; posted records are incomplete |
 | FFFFF | The State was told the rescue squad ended partly because of "a financial fraud". Residents heard only of "some wrongdoings up there by one person" | $131,527 | Strong on the words |
 
 ## The aid, year by year
@@ -136,6 +136,8 @@ The minutes on file show closed sessions on **180 nights** from January 2015 to 
 
 **Were minutes ever released?** On February 15, 2022 Mayor Tucci told a resident that once business is done "the closed session minutes are made public" (p.36). I found no agenda, vote or posted file since 2015 that releases any.
 
+*Corrected December 26, 2026. I first took that to mean none had been released. They have been, on request. Township Attorney Genitempo told residents "you get the executive session minutes" (May 1, 2018, p.69), and that they "may be redacted" (August 6, 2019, p.66). None is posted. More on what the notices say is in [WHAT_WAS_WITHHELD.md](WHAT_WAS_WITHHELD.md#mmmmmmm-what-closed-session-notices-say).*
+
 **How long does approval take?** I found later approval for 128 of the 180 nights. The middle wait was 37 days. The slowest are recent:
 
 | Closed session | Approved | Days |
@@ -151,7 +153,7 @@ The minutes on file show closed sessions on **180 nights** from January 2015 to 
 **Facts against**
 
 - Closed sessions for lawsuits, contracts and personnel are legal and normal.
-- Approval of minutes isn't the same as release. A resident who asked for them might get them.
+- Approval of minutes isn't the same as release. Residents who file a records request do get them, sometimes with parts blacked out.
 - 52 nights have no approval on file, but many agendas and minutes from 2026 aren't posted.
 
 ## FFFFF. What the State heard about the rescue squad

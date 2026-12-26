@@ -33,6 +33,8 @@ certifications_vs_gifts.csv,19,Gifts from firms later described as having made n
 change_order_forms.csv,36,What the yearly State form says about contracts that grew more than 20%,PATTERNS_AND_PRICES.md,rebuilt by the script
 change_orders.csv,227,"Every contract increase found, with the starting and new price",SPILL_DATA_CENTER_AND_BIDS.md,rebuilt by the script
 claims_checked.csv,11,Officials' public statements and what the records show,CLAIMS_VS_RECORDS.md; EARLIER_RESEARCH_REVIEW.md,rebuilt by the script
+closed_minutes_approved_late.csv,11,"Closed-session minutes from 2005 to 2014 that waited for approval, and for how long",WHAT_WAS_WITHHELD.md,rebuilt by the script
+closed_session_subjects.csv,298,"What each closed-session notice since 2009 says it was about, and the ten that name something specific",WHAT_WAS_WITHHELD.md,rebuilt by the script
 closed_sessions.csv,180,Nights with a closed session and when its minutes were later approved,DISTRESS_AID_AND_CLOSED_SESSIONS.md,rebuilt by the script
 commissioner_office_lines.csv,5,"""Other expenses"" budgeted and spent for each commissioner's office, 2023 to 2025",FINDINGS.md,rebuilt by the script
 confirming_orders.csv,4,Purchases the Board approved after they were made,FINDINGS.md,rebuilt by the script
@@ -53,7 +55,7 @@ essex_tax_comparison.csv,22,"Tax levies, rates and budgets for all 22 Essex Coun
 essex_tax_rates.csv,22,"State effective tax rates for all 22 Essex County towns, 2016 to 2025",THIRD_PARTY_VIEWS.md,made by hand
 evidence_weights.csv,25,"How much each kind of evidence counts, and whether I measured that or judged it",WEIGHTS_AND_DATA_FIXES.md,rebuilt by the script
 fema_ida_projects.csv,11,FEMA's Storm Ida projects for Nutley,GIFT_LIMITS_AND_OVERSIGHT.md,made by hand
-findings_index.csv,167,"Every labelled finding, graded on one scale",ACTION_PLAN.md; FINDINGS.md,rebuilt by the script
+findings_index.csv,178,"Every labelled finding, graded on one scale",ACTION_PLAN.md; FINDINGS.md,rebuilt by the script
 flood_grant_trail.csv,13,"A flood grant shown as owed, year by year",PURCHASING_AND_GRANTS.md,rebuilt by the script
 garbage_and_dump_by_year.csv,11,Payments to the county dump and the garbage hauler by year,NEWS_AND_BUSINESS_STATEMENTS.md,rebuilt by the script
 garbage_contracts.csv,7,Garbage and recycling contracts and prices,PURCHASING_AND_GRANTS.md,rebuilt by the script
@@ -101,7 +103,7 @@ opioid_money.csv,4,Opioid settlement money in the State reports and the audits,S
 ordinance_notices.csv,28,Each 2026 ordinance and whether its notices and votes are posted,NOTICES_RATES_AND_PRICES.md,rebuilt by the script
 organizations.csv,274,Local nonprofits in IRS records,ORGANIZATIONS.md,made by hand
 overlap_map_firms.csv,26,Firms that appear in three or more kinds of record,OVERLAP_MAP.md,rebuilt by the script
-oversight_rulings.csv,16,State and court rulings that name Nutley,GIFT_LIMITS_AND_OVERSIGHT.md,made by hand
+oversight_rulings.csv,18,State and court rulings that name Nutley,GIFT_LIMITS_AND_OVERSIGHT.md,made by hand
 overtime_by_department.csv,8,"Overtime by large department, 2018 to 2025",PAYROLL_AND_CASH_CHECK.md,made by hand
 overtime_by_year.csv,9,Overtime and regular pay by year,PAYROLL_AND_CASH_CHECK.md,rebuilt by the script
 owens_turf_timeline.csv,7,Steps in the Owens turf job,PARK_LAND_AND_EARLY_AWARDS.md,rebuilt by the script
@@ -117,6 +119,7 @@ permit_fees_and_costs.csv,10,Building permit fees and the office's direct costs,
 police_forfeiture_fund.csv,5,Money in and out of the police forfeiture fund,HOUSING_SEWER_AND_TRUST_FUNDS.md,rebuilt by the script
 posting_times.csv,996,"When each file was made and loaded, against the start of its meeting, 2021 to early 2026",WHAT_RESIDENTS_COULD_SEE.md,made by hand
 posting_times_summary.csv,10,Posting times by kind of paper: how many went up before and after the meeting,WHAT_RESIDENTS_COULD_SEE.md,rebuilt by the script
+promises_to_release.csv,11,"11 promises to make something public, and what happened to each",WHAT_WAS_WITHHELD.md,rebuilt by the script
 property_values_vs_sales.csv,7,"Tax value against sale price for 777 Bloomfield Avenue, the Roche-site buildings and the pool club",TAXES_AND_VALUES_COMPARED.md,made by hand
 public_building_permits.csv,26,State permit records for public buildings,WATER_AND_BUILDING_PERMITS.md,made by hand
 public_relations_contracts.csv,7,Public relations contracts and votes,FINDINGS.md,rebuilt by the script
@@ -124,6 +127,7 @@ public_safety_shifts.csv,12,Late-year moves of Public Safety salary money,TAX_DE
 purchase_777_timeline.csv,13,Payments for 777 Bloomfield Avenue,EARLIER_RESEARCH_REVIEW.md,rebuilt by the script
 raiders_by_year.csv,15,"Payments to the youth football booster club by year since 2012, and its gifts to Tucci",LIMITS_LIFTED.md; ORGANIZATIONS.md,rebuilt by the script
 recording_statements.csv,34,"33 statements from the Township's recordings, with the second to start listening",MEETINGS_WITHOUT_MINUTES.md,rebuilt by the script
+records_law_contracts.csv,20,"Every approval found for the Township's outside records and open-meetings lawyer, by contract year",WHAT_WAS_WITHHELD.md,rebuilt by the script
 repeat_orders_by_year.csv,28,Vendors whose orders in one year passed Nutley's bid limit without any vote naming them,SUGGESTED_QUERIES_TESTED.md,rebuilt by the script
 rescue_building_timeline.csv,12,"The rescue squad building contract, dispute and settlement",TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 rescue_plan_projects.csv,8,The Township's rescue-money projects as reported to the Treasury,PURCHASING_AND_GRANTS.md,made by hand
@@ -138,6 +142,7 @@ roche_lawsuit_timeline.csv,12,"The Roche homeowners' contamination lawsuit and t
 roche_tax_deals.csv,17,What each Roche-site tax deal paid against the full tax,CLAIMS_VS_RECORDS.md,rebuilt by the script
 school_closed_sessions_property.csv,14,"School board closed sessions on ""property acquisition"", 2022 to 2024",HOW_IT_UNFOLDED.md,rebuilt by the script
 school_payments_vs_audits.csv,10,"Payments to the schools each year, compared with the audits",WEIGHTS_AND_DATA_FIXES.md,rebuilt by the script
+settlement_money.csv,7,"The $1,000,000 apartments settlement as it arrived and was used, audit by audit",WHAT_WAS_WITHHELD.md,rebuilt by the script
 sewer_commission_payments.csv,54,Payments to the regional sewer commission,CONNECTIONS.md,rebuilt by the script
 sewer_commission_shared_firms.csv,5,Law firms that work for both the commission and the Township,CONNECTIONS.md,made by hand
 sewer_shift.csv,4,"Tax levy and sewer charges, 2022 to 2025",HOUSING_SEWER_AND_TRUST_FUNDS.md,rebuilt by the script
@@ -156,7 +161,7 @@ storm_ida_money.csv,5,Storm Ida spending and where the money came from,STORM_MON
 storm_ida_orders.csv,10,Large orders placed just after Storm Ida,FINDINGS.md,rebuilt by the script
 storm_reserve.csv,9,Money in and out of the storm reserve,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 surplus_cycle.csv,13,"Money left over each year, how much was used the next year and the balance",HOW_IT_UNFOLDED.md,rebuilt by the script
-table_guide.csv,175,This guide,START_HERE.md,made by hand
+table_guide.csv,181,This guide,START_HERE.md,made by hand
 tax_agreements.csv,8,Tax-deal billings printed in the budgets against collections,ORGANIZATIONS.md,rebuilt by the script
 tax_deal_minimums.csv,10,Tax deals against their guaranteed minimums,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 third_party_views.csv,13,"What outsiders have said about the Board or a member, how I read it and how it tested",THIRD_PARTY_VIEWS.md,made by hand
@@ -174,3 +179,4 @@ votes_heard_on_recordings.csv,42,42 votes heard on three taped nights with no po
 votes_not_on_the_agenda.csv,26,"Votes that weren't on even the final agenda, since June 2018",WHAT_RESIDENTS_COULD_SEE.md,rebuilt by the script
 water_report_lead_limit.csv,11,The lead limit as printed in each yearly water report,WATER_AND_BUILDING_PERMITS.md,made by hand
 water_violations.csv,35,Drinking water violations in EPA records,WATER_AND_BUILDING_PERMITS.md,made by hand
+withheld_cases.csv,33,"33 times information was refused or delayed, with the reason given, whether it held up and the likely motive",WHAT_WAS_WITHHELD.md,rebuilt by the script

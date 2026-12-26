@@ -6,7 +6,7 @@ Written December 25, 2026, as the twenty-fifth review, and updated in each revie
 
 - **Copying figures and votes: reliable.** Almost every payment and every vote sheet I tested matches its page.
 - **Having every payment: it wasn't, and now it nearly is.** About $12.2 million of payments were missing from the data. They are now added back, and 246 of 257 bill lists match their own printed totals.
-- **Working out what they mean: less reliable.** I found at least forty mistakes in my own work, twenty-six of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
+- **Working out what they mean: less reliable.** I found at least forty-four mistakes in my own work, twenty-eight of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
 - **"Not found" is the weakest kind of claim here.** Many recent votes and minutes aren't posted, so it often means only that.
 
 ## What I tested
@@ -86,10 +86,14 @@ So for 2024 and 2026, "I found no vote" or "nobody explained it" is weak evidenc
 | $13,395.75 of the chambers' rescue money matched no payment | It was two furniture orders paid with one check | I matched payments one at a time | Try adding payments made on the same day |
 | 9 of 24 meetings in 2024 have minutes | 8 of 25 | One file posted as minutes holds resolutions, and I missed a meeting | Open a file before counting it |
 | 53 sets of minutes are missing, and 43 were listed for approval | 55 and 45 | Two nights held two meetings, and I counted each night once | Count meetings, not dates |
-| The top 20 findings stay in the top 30 at least 98% of the time | 87% for the least steady one | I kept a sentence for two rounds without testing it again | The script now checks the counts these pages quote |
+| The top 20 findings stay in the top 30 at least 98% of the time | 87% for the least steady one when I checked, and 79% now | I kept a sentence for two rounds without testing it again | The script now checks the counts these pages quote |
 | Two clerks' pay ceilings rose 75% and 80% (caught before publishing) | Those compared different jobs that share a title | I matched on the title alone | Match the department too |
 | The 2012 rule sparing long-serving staff was in a non-union pay ordinance (caught before publishing) | It was in a union one. The non-union ones that year don't mention longevity | I read the rule and not which staff it covered | Read an ordinance's title before its details |
 | The public relations bill has been split five ways only since 2024 (caught before publishing) | It was split that way in 2022 too, with a year in between when Finance paid it all | I looked at recent years only | Follow an account from its first payment |
+| No closed-session minutes were ever released | People who file a request get them, sometimes with parts blacked out | I searched agendas and files, not what the lawyer had told residents | Search for how officials describe a practice, not only for proof of it |
+| Nutley had eight complaints at the State records council | Nine | I missed one that was settled by mediation | Check a list by town and again by year |
+| A check showed no zoning file names the 18 apartments (caught before publishing) | The search was mistyped and could never have failed. Fixed, it gives the same answer | I never tried it on a page that should match | Test every search on a page I know matches |
+| The terms of a rail crossing settlement were read aloud (caught before publishing) | Only the background was. The full text is in the posted resolutions | I wrote from my notes | Reread the page before writing the sentence |
 
 ## What I left out, and where it is
 

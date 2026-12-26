@@ -8,7 +8,7 @@ question matters and how likely an innocent answer is. It is not the same as urg
 "Sure" is how sure I am of the facts. "Matters" is how much it would matter if there is no
 good explanation. The letters in brackets are the finding code used in the reports.
 
-Urgent: ZZ (rank 23, Letter 1), then MMM and RRR (ranks 32 and 24, Letter 9). No letter has been sent.
+Urgent: ZZ (rank 25, Letter 1), then MMM and RRR (ranks 34 and 26, Letter 9). No letter has been sent.
 
 ============================================================================================
 TOP 20
@@ -142,7 +142,18 @@ TOP 20
      What would settle it: Signed certifications and ownership lists
      Details: DONORS_AND_CERTIFICATIONS.md
 
- 15. [AAAAAA] On 11 nights since 2024, nothing posted in writing shows how anyone voted on
+ 15. [CCCCCCC] A $1,000,000 settlement with an apartment builder was signed before residents
+     heard of it. The Township's lawyer had said the Board should approve it in public. I
+     found no vote and no zoning hearing.
+     Amount: $1,000,000
+     Sure: Medium.  Matters: High.
+     Might be fine because: Residents were given the terms and the agreement when they
+       asked, and the Board may have authorized it in closed session
+     What would settle it: The signed agreement, who signed it and any Board authorization
+     Note: Letter 27 asks for the agreement and any Board authorization.
+     Details: WHAT_WAS_WITHHELD.md
+
+ 16. [AAAAAA] On 11 nights since 2024, nothing posted in writing shows how anyone voted on
      the resolutions. Recordings fill in six of them. For the other five I found nothing.
      Amount: 212 resolutions; 83 with no record at all
      Sure: Medium.  Matters: High.
@@ -152,7 +163,17 @@ TOP 20
      Note: Letter 23 asks for the minutes. Letter 21 asks for the signed copies.
      Details: WHAT_RESIDENTS_COULD_SEE.md
 
- 16. [NNNNNN] The Board approved minutes that were never posted online. Of 55 sets missing
+ 17. [DDDDDDD] The Board approved the medical school's tax and bond agreements while telling
+     residents they couldn't read them. No signed copy is posted.
+     Amount: up to 30 years of tax terms
+     Sure: Medium.  Matters: High.
+     Might be fine because: The main terms were read aloud, and several parties had to sign
+       at once
+     What would settle it: The signed agreements and the dates residents could read them
+     Note: Letter 27 asks for the signed agreements.
+     Details: WHAT_WAS_WITHHELD.md
+
+ 18. [NNNNNN] The Board approved minutes that were never posted online. Of 55 sets missing
      since 2014, 45 were listed for approval and I found the vote for 27.
      Amount: 400 agenda items with no vote on file
      Sure: Medium.  Matters: High.
@@ -162,7 +183,7 @@ TOP 20
      Note: Letter 23 asks for the minutes by approval date.
      Details: MEETINGS_WITHOUT_MINUTES.md
 
- 17. [5] A Roche "government relations" contract held by a local publisher since 2021, never
+ 19. [5] A Roche "government relations" contract held by a local publisher since 2021, never
      bid.
      Amount: $379,250 paid
      Sure: Medium.  Matters: High.
@@ -170,7 +191,7 @@ TOP 20
      What would settle it: Monthly work product
      Details: FINDINGS.md
 
- 18. [DDDDD] The State was told of "financial distress". Residents heard "very strong" 32
+ 20. [DDDDD] The State was told of "financial distress". Residents heard "very strong" 32
      days later. Savings and surplus grew while the aid came in.
      Amount: up $6,109,755, 2016 to 2020
      Sure: Medium.  Matters: High.
@@ -178,7 +199,11 @@ TOP 20
      What would settle it: The State's review file
      Details: DISTRESS_AID_AND_CLOSED_SESSIONS.md
 
- 19. [GGGGG] The Township borrowed for Storm Ida repairs that insurance, federal aid and its
+============================================================================================
+RANKS 21 TO 50
+============================================================================================
+
+ 21. [GGGGG] The Township borrowed for Storm Ida repairs that insurance, federal aid and its
      own cash ended up covering. More than the whole loan is unused, with no vote found to
      use it.
      Amount: $1,294,881 borrowed; $1,785,700.64 unused
@@ -188,18 +213,14 @@ TOP 20
      What would settle it: A vote or plan for the unused money
      Details: STORM_MONEY_AND_OLD_PROJECTS.md
 
- 20. [II] The Roche-site tax deals matched local tax through 2022, then fell short.
+ 22. [II] The Roche-site tax deals matched local tax through 2022, then fell short.
      Amount: $1,354,898, 2023–2025
      Sure: Medium.  Matters: High.
      Might be fine because: The owners may pay land tax on top
      What would settle it: The signed agreements and land-tax bills
      Details: CLAIMS_VS_RECORDS.md
 
-============================================================================================
-RANKS 21 TO 50
-============================================================================================
-
- 21. [XXXX] 121 lead-paint inspections of rental homes counted since 2022, against about
+ 23. [XXXX] 121 lead-paint inspections of rental homes counted since 2022, against about
      1,500 older rentals in small buildings. The State grant for this work sat unspent.
      Amount: $28,500
      Sure: Medium.  Matters: High.
@@ -207,7 +228,7 @@ RANKS 21 TO 50
      What would settle it: The inspection list
      Details: STATE_CHECKLIST_LEAD_AND_HOUSING.md
 
- 22. [YYYYYY] Residents were told on ten nights that the spending room the Board saves each
+ 24. [YYYYYY] Residents were told on ten nights that the spending room the Board saves each
      year had never been used or needed. The Township's own budget sheets show it was used
      in at least five budgets.
      Amount: $4,249,668.86 over the normal limit
@@ -218,7 +239,7 @@ RANKS 21 TO 50
      Note: Letter 24 asks for the limit worksheets from 2010 to 2024.
      Details: HOUSING_SEWER_AND_TRUST_FUNDS.md
 
- 23. [ZZ] Developers were to pay $450,000 in place of nine affordable apartments. The
+ 25. [ZZ] Developers were to pay $450,000 in place of nine affordable apartments. The
      housing fund shows only $200,000, and nothing from it has ever been spent on housing.
      Amount: $250,000 not shown; $0 of $1,482,699.14 spent on housing
      Sure: Medium.  Matters: High.
@@ -228,7 +249,7 @@ RANKS 21 TO 50
      Note: Send Letter 1 first: one receipt could settle it.
      Details: HOUSING_SEWER_AND_TRUST_FUNDS.md
 
- 24. [RRR] The two ordinances that moved federal rescue money have no posted legal notice
+ 26. [RRR] The two ordinances that moved federal rescue money have no posted legal notice
      and no recorded vote. The meeting notices gave the number of a parking ordinance.
      Amount: $108,700
      Sure: Medium.  Matters: High.
@@ -237,7 +258,7 @@ RANKS 21 TO 50
      Note: Time-sensitive: the federal deadline is December 31, 2026. Send Letter 9.
      Details: NOTICES_RATES_AND_PRICES.md
 
- 25. [HH] Unspent money from closed budgets was voted into a capital fund. Seven of eight
+ 27. [HH] Unspent money from closed budgets was voted into a capital fund. Seven of eight
      votes came after the three months State law gives, and the public was told the move was
      "required".
      Amount: $9,045,000 voted late
@@ -248,7 +269,7 @@ RANKS 21 TO 50
        Services
      Details: CLAIMS_VS_RECORDS.md
 
- 26. [SSSS] The tax-cap worksheet never subtracts unspent health money, which the law seems
+ 28. [SSSS] The tax-cap worksheet never subtracts unspent health money, which the law seems
      to require.
      Amount: $1,209,191 claimed in 2025
      Sure: Medium.  Matters: High.
@@ -256,7 +277,7 @@ RANKS 21 TO 50
      What would settle it: A written State answer
      Details: HEALTH_COSTS_AND_AMBULANCE_BILLING.md
 
- 27. [UUUUU] Seven parks and library contracts don't say the finance chief certified the
+ 29. [UUUUU] Seven parks and library contracts don't say the finance chief certified the
      money, which a State rule requires. The other 139 contracts tested all do.
      Amount: $3,438,811
      Sure: Medium.  Matters: High.
@@ -266,7 +287,7 @@ RANKS 21 TO 50
      Note: Letter 19 asks for the seven certificates.
      Details: HOW_IT_UNFOLDED.md
 
- 28. [QQQQ] The ambulance billing contract ended May 4, 2022. Payments went on, to a company
+ 30. [QQQQ] The ambulance billing contract ended May 4, 2022. Payments went on, to a company
      no vote names.
      Amount: $291,578.50
      Sure: Medium.  Matters: High.
@@ -274,7 +295,7 @@ RANKS 21 TO 50
      What would settle it: The contract in force since May 4, 2022
      Details: HEALTH_COSTS_AND_AMBULANCE_BILLING.md
 
- 29. [IIII] Permits at 777 Bloomfield Avenue declare 18% of the renovation cost the public
+ 31. [IIII] Permits at 777 Bloomfield Avenue declare 18% of the renovation cost the public
      was given.
      Amount: $1,256,000 against about $7,000,000
      Sure: Medium.  Matters: High.
@@ -282,7 +303,7 @@ RANKS 21 TO 50
      What would settle it: The cost breakdown and all permits
      Details: WATER_AND_BUILDING_PERMITS.md
 
- 30. [YYYY] The 65 affordable apartments promised on the old Roche site aren't on any posted
+ 32. [YYYY] The 65 affordable apartments promised on the old Roche site aren't on any posted
      State tax credit list from 2024 to 2026.
      Amount: up to $500,000 committed
      Sure: Medium.  Matters: High.
@@ -290,7 +311,7 @@ RANKS 21 TO 50
      What would settle it: The funding application
      Details: STATE_CHECKLIST_LEAD_AND_HOUSING.md
 
- 31. [N] A $395,000 emergency roof contract skipped bidding, though its money came from an
+ 33. [N] A $395,000 emergency roof contract skipped bidding, though its money came from an
      ordinance that came up for adoption 35 days later.
      Amount: $393,000 paid
      Sure: Medium.  Matters: High.
@@ -298,7 +319,7 @@ RANKS 21 TO 50
      What would settle it: The written emergency notice and engineer's report
      Details: GIFT_LIMITS_AND_OVERSIGHT.md
 
- 32. [MMM] Federal rescue money was moved from a generator to a fuel-spill cleanup whose
+ 34. [MMM] Federal rescue money was moved from a generator to a fuel-spill cleanup whose
      contract came almost two years after the federal cutoff for new commitments. The amount
      equals the unpaid generator balance exactly.
      Amount: $108,700
@@ -308,7 +329,7 @@ RANKS 21 TO 50
      Note: Time-sensitive: the federal deadline is December 31, 2026. Send Letter 9.
      Details: SPILL_DATA_CENTER_AND_BIDS.md
 
- 33. [X] The Board hired the builder for its own chambers with federal rescue money a year
+ 35. [X] The Board hired the builder for its own chambers with federal rescue money a year
      after the deadline to commit it, and counted on money it had already reported as mostly
      spent.
      Amount: $502,479.68
@@ -317,7 +338,7 @@ RANKS 21 TO 50
      What would settle it: The 2024 purchase orders behind the $502,479.68
      Details: PURCHASING_AND_GRANTS.md
 
- 34. [K] An insurance agency gave Tucci more than Nutley's own $300 limit, then won Township
+ 36. [K] An insurance agency gave Tucci more than Nutley's own $300 limit, then won Township
      awards within a year, twice.
      Amount: $2,250 in gifts; awards of up to $50,000 a year
      Sure: Medium.  Matters: High.
@@ -325,14 +346,14 @@ RANKS 21 TO 50
      What would settle it: The sworn gift statements for the four resolutions
      Details: GIFT_LIMITS_AND_OVERSIGHT.md
 
- 35. [3] Four purchases approved after they were made or ordered.
+ 37. [3] Four purchases approved after they were made or ordered.
      Amount: $304,376
      Sure: High.  Matters: Medium.
      Might be fine because: The Board voted on them openly once it found out
      What would settle it: Original invoices and dates
      Details: FINDINGS.md
 
- 36. [B] Auditors say three years running that a senior housing tax agreement "was not
+ 38. [B] Auditors say three years running that a senior housing tax agreement "was not
      available".
      Amount: $199,842 less tax in 2025
      Sure: High.  Matters: Medium.
@@ -340,7 +361,7 @@ RANKS 21 TO 50
      What would settle it: The signed tax agreement
      Details: ORGANIZATIONS.md
 
- 37. [DD] Tucci said "Abstain" on a contract for a nonprofit Tucci once ran; the posted,
+ 39. [DD] Tucci said "Abstain" on a contract for a nonprofit Tucci once ran; the posted,
      unsigned vote sheet says "Absent/Excused".
      Amount: $20,000
      Sure: High.  Matters: Medium.
@@ -348,7 +369,15 @@ RANKS 21 TO 50
      What would settle it: The signed sheet for RES 349-25
      Details: ABSENCES_AND_ABSTENTIONS.md
 
- 38. [F] The Township Attorney's firm did free work for a foundation Tucci started; Tucci
+ 40. [EEEEEEE] A commissioner's economic advisory committee stopped keeping minutes after a
+     records request reached them. "I no longer have a public document," Evans said.
+     Amount: $17,200 for its consultant
+     Sure: High.  Matters: Medium.
+     Might be fine because: A purely advisory committee needn't keep minutes
+     What would settle it: Any notes or reports the committee made after 2014
+     Details: WHAT_WAS_WITHHELD.md
+
+ 41. [F] The Township Attorney's firm did free work for a foundation Tucci started; Tucci
      then voted on that attorney's contracts.
      Amount: $15,000 a year
      Sure: High.  Matters: Medium.
@@ -356,7 +385,7 @@ RANKS 21 TO 50
      What would settle it: Disclosure forms and any recusal letter
      Details: ORGANIZATIONS.md
 
- 39. [FFF] The Owens turf job was awarded, and called finished, before the Board voted the
+ 42. [FFF] The Owens turf job was awarded, and called finished, before the Board voted the
      money. The State grants still showed as unpaid at the end of 2025.
      Amount: $1,001,196.86 contract
      Sure: High.  Matters: Medium.
@@ -364,7 +393,7 @@ RANKS 21 TO 50
      What would settle it: The grant agreements and State payments
      Details: PARK_LAND_AND_EARLY_AWARDS.md
 
- 40. [FFFFF] The State was told the rescue squad ended partly because of "a financial
+ 43. [FFFFF] The State was told the rescue squad ended partly because of "a financial
      fraud". Residents heard only of "some wrongdoings".
      Amount: $131,527
      Sure: High.  Matters: Medium.
@@ -372,7 +401,7 @@ RANKS 21 TO 50
      What would settle it: Nothing: both statements are on file
      Details: DISTRESS_AID_AND_CLOSED_SESSIONS.md
 
- 41. [I] The Township's Purchasing Agent and Fire Chief are married; the record of the hire
+ 44. [I] The Township's Purchasing Agent and Fire Chief are married; the record of the hire
      doesn't say so.
      Amount: $1,500 a month
      Sure: High.  Matters: Medium.
@@ -381,13 +410,13 @@ RANKS 21 TO 50
      What would settle it: Conflict policy and approval records
      Details: CONNECTIONS.md
 
- 42. [JJ] The public summary of the 2024 audit left out the advice about those tax deals.
+ 45. [JJ] The public summary of the 2024 audit left out the advice about those tax deals.
      Sure: High.  Matters: Medium.
      Might be fine because: A speaker may shorten a report
      What would settle it: Nothing: the audit is on file
      Details: CLAIMS_VS_RECORDS.md
 
- 43. [JJJJJJ] Commissioners say fear of a lawsuit limits what they can tell residents about
+ 46. [JJJJJJ] Commissioners say fear of a lawsuit limits what they can tell residents about
      the data center. The settlement behind that fear isn't posted.
      Sure: High.  Matters: Medium.
      Might be fine because: Staying quiet when a lawsuit is possible is ordinary legal
@@ -396,7 +425,7 @@ RANKS 21 TO 50
      Note: Letter 9 asks for the settlement.
      Details: NEWS_AND_BUSINESS_STATEMENTS.md
 
- 44. [LLLLL] Mayor Kelly signed the sworn statement about the 2025 audit, then abstained on
+ 47. [LLLLL] Mayor Kelly signed the sworn statement about the 2025 audit, then abstained on
      both audit votes the same night. Kelly had voted yes on eight earlier audit items.
      Sure: High.  Matters: Medium.
      Might be fine because: The reason isn't recorded, and the mayor did sign the sworn
@@ -404,7 +433,7 @@ RANKS 21 TO 50
      What would settle it: The mayor's own explanation
      Details: ABSENCES_AND_ABSTENTIONS.md
 
- 45. [M] Petracco abstained seven times on that agency over a business tie, then voted yes
+ 48. [M] Petracco abstained seven times on that agency over a business tie, then voted yes
      12 times.
      Amount: $1,200 in gifts
      Sure: High.  Matters: Medium.
@@ -412,7 +441,7 @@ RANKS 21 TO 50
      What would settle it: The date the tie ended
      Details: GIFT_LIMITS_AND_OVERSIGHT.md
 
- 46. [NN] A State form in the budget says no contract went more than 20% over its price in
+ 49. [NN] A State form in the budget says no contract went more than 20% over its price in
      2020. The Board had doubled one.
      Amount: $60,000
      Sure: High.  Matters: Medium.
@@ -420,7 +449,7 @@ RANKS 21 TO 50
      What would settle it: The change-order notices sent to the State
      Details: PATTERNS_AND_PRICES.md
 
- 47. [QQ] One library job was cut by $150,000 after award; another was re-awarded 342 days
+ 50. [QQ] One library job was cut by $150,000 after award; another was re-awarded 342 days
      after bids opened.
      Amount: $800,000 and $280,400 paid
      Sure: High.  Matters: Medium.
@@ -428,7 +457,11 @@ RANKS 21 TO 50
      What would settle it: The change request and bid-hold letters
      Details: PATTERNS_AND_PRICES.md
 
- 48. [KKKKKK] The Township paid for a flood study after Storm Ida. In September 2022
+============================================================================================
+RANKS 51 TO 90
+============================================================================================
+
+ 51. [KKKKKK] The Township paid for a flood study after Storm Ida. In September 2022
      Scarpelli said the final report was about a month away. I can't find it, or what it
      said.
      Amount: $85,000
@@ -439,7 +472,7 @@ RANKS 21 TO 50
      Note: Letter 21 asks for the draft and the latest version.
      Details: NEWS_AND_BUSINESS_STATEMENTS.md
 
- 49. [A] The rescue squad told the IRS a former officer had misappropriated money. The Board
+ 52. [A] The rescue squad told the IRS a former officer had misappropriated money. The Board
      said publicly only that one person had done "some wrongdoings", but told the State of
      "a financial fraud" (FFFFF).
      Amount: $131,527
@@ -448,7 +481,7 @@ RANKS 21 TO 50
      What would settle it: The squad's audit and the court file
      Details: ORGANIZATIONS.md
 
- 50. [AAAA] Evans sits on two Hackensack Meridian boards, and voted on and defended its
+ 53. [AAAA] Evans sits on two Hackensack Meridian boards, and voted on and defended its
      medical school's tax deal.
      Amount: $204,964.87 short in 2025
      Sure: High.  Matters: Medium.
@@ -456,18 +489,14 @@ RANKS 21 TO 50
      What would settle it: Start dates and any disclosure
      Details: EARLIER_RESEARCH_REVIEW.md
 
-============================================================================================
-RANKS 51 TO 90
-============================================================================================
-
- 51. [P] The Township said in 2010 that the rescue squad had no audits and needed none.
+ 54. [P] The Township said in 2010 that the rescue squad had no audits and needed none.
      Amount: $131,527 later lost
      Sure: High.  Matters: Medium.
      Might be fine because: The answer may have been true under the rules at the time
      What would settle it: The squad's audits
      Details: GIFT_LIMITS_AND_OVERSIGHT.md
 
- 52. [PPPPPP] One builder got three Parks orders in 2024, each under the bid limit. Two sit
+ 55. [PPPPPP] One builder got three Parks orders in 2024, each under the bid limit. Two sit
      next to a building supplier's orders, and two were first charged to the chambers'
      rescue money. No vote or notice names the firm.
      Amount: $66,925 to the builder
@@ -478,7 +507,7 @@ RANKS 51 TO 90
      Note: Letter 25 asks for the quotes and invoices.
      Details: SUGGESTED_QUERIES_TESTED.md
 
- 53. [VV] The storm reserve was filled mostly from non-storm budget lines, with no vote
+ 56. [VV] The storm reserve was filled mostly from non-storm budget lines, with no vote
      found to spend it.
      Amount: $2,952,593.50 spent since 2020
      Sure: Low.  Matters: High.
@@ -486,7 +515,7 @@ RANKS 51 TO 90
      What would settle it: Any resolution creating or spending the storm reserve
      Details: TAX_DEALS_AND_RESERVES.md
 
- 54. [BBBB] The school board president is also a senior Public Works employee of the
+ 57. [BBBB] The school board president is also a senior Public Works employee of the
      Township.
      Amount: $700,000 in one vote
      Sure: High.  Matters: Medium.
@@ -494,7 +523,7 @@ RANKS 51 TO 90
      What would settle it: A State ethics opinion
      Details: EARLIER_RESEARCH_REVIEW.md
 
- 55. [QQQQQQ] The Township used a house for fire training and agreed to cover its owners
+ 58. [QQQQQQ] The Township used a house for fire training and agreed to cover its owners
      even for their own negligence. One owner is an architect the Township hires.
      Amount: $120,950 in later contracts to the firm
      Sure: High.  Matters: Medium.
@@ -504,7 +533,7 @@ RANKS 51 TO 90
        certificate
      Details: LIMITS_LIFTED.md
 
- 56. [ZZZ] Two of the four 777 owners also owned Diamond Spring. Tucci voted yes on that
+ 59. [ZZZ] Two of the four 777 owners also owned Diamond Spring. Tucci voted yes on that
      project through July 2023, then abstained in 2024.
      Amount: $6,150,000 sale
      Sure: High.  Matters: Medium.
@@ -512,7 +541,7 @@ RANKS 51 TO 90
      What would settle it: Dates of ownership in both companies
      Details: EARLIER_RESEARCH_REVIEW.md
 
- 57. [OOOOOO] Evans said on tape that the 2024 budget couldn't pass without moving sewer
+ 60. [OOOOOO] Evans said on tape that the 2024 budget couldn't pass without moving sewer
      costs off the tax bill, or it would go to a public vote. Residents were told the move
      was about fairness. That budget met the State's spending limit by $764.02, using more
      saved room than the posted sheets show.
@@ -525,7 +554,7 @@ RANKS 51 TO 90
      Note: Letter 24 asks for the limit calculations.
      Details: HOUSING_SEWER_AND_TRUST_FUNDS.md
 
- 58. [H] A Gerard Tucci bought a 2020 Parks vehicle at sealed bid; an older truck with no
+ 61. [H] A Gerard Tucci bought a 2020 Parks vehicle at sealed bid; an older truck with no
      bids brought more as scrap.
      Amount: $200 against $425
      Sure: Medium.  Matters: Medium.
@@ -535,14 +564,16 @@ RANKS 51 TO 90
      Note: [LEAD-UNVERIFIED] The buyer is matched by name only.
      Details: CONNECTIONS.md
 
- 59. [U] A 2022 riverbank "emergency" shows no payment to the contractor.
-     Amount: $100,000 cap
+ 62. [IIIIIII] A police study was finished before the Board voted to pay for it, then
+     refused to the police union.
+     Amount: $12,000
      Sure: Medium.  Matters: Medium.
-     Might be fine because: The work may have been done by someone else, or not needed
-     What would settle it: Invoices or a cancellation
-     Details: DONORS_AND_CERTIFICATIONS.md
+     Might be fine because: A police captain's claim was open, and the study may have been a
+       draft
+     What would settle it: The refusal letter and the full study
+     Details: WHAT_WAS_WITHHELD.md
 
- 60. [MMMM] The permit that matches the "emergency" roof is dated almost five months after
+ 63. [MMMM] The permit that matches the "emergency" roof is dated almost five months after
      the roofer was paid.
      Amount: $395,000
      Sure: Medium.  Matters: Medium.
@@ -550,7 +581,14 @@ RANKS 51 TO 90
      What would settle it: The permit file
      Details: WATER_AND_BUILDING_PERMITS.md
 
- 61. [EEE] Rent for a cell tower at State-funded Owens Park stayed at exactly $18,000 for 14
+ 64. [U] A 2022 riverbank "emergency" shows no payment to the contractor.
+     Amount: $100,000 cap
+     Sure: Medium.  Matters: Medium.
+     Might be fine because: The work may have been done by someone else, or not needed
+     What would settle it: Invoices or a cancellation
+     Details: DONORS_AND_CERTIFICATIONS.md
+
+ 65. [EEE] Rent for a cell tower at State-funded Owens Park stayed at exactly $18,000 for 14
      years, then rose 67% with no lease vote found.
      Amount: $18,000.00 to $30,009.68 a year
      Sure: Medium.  Matters: Medium.
@@ -558,7 +596,16 @@ RANKS 51 TO 90
      What would settle it: The tower lease and any amendment
      Details: PARK_LAND_AND_EARLY_AWARDS.md
 
- 62. [MMMMM] On two nights the Board approved bills with no payee list on file. The January
+ 66. [HHHHHHH] The Township bought an occupied building with an open fire alarm violation. I
+     found no word of it to residents until one asked for the file.
+     Amount: $900,000 purchase
+     Sure: Medium.  Matters: Medium.
+     Might be fine because: Wired alarms covered the building, the basement was emptied and
+       money was held back for the repair
+     What would settle it: What the tenants were told, and the fire inspection file
+     Details: WHAT_WAS_WITHHELD.md
+
+ 67. [MMMMM] On two nights the Board approved bills with no payee list on file. The January
      17, 2023 file holds only the payroll page, and there is no file for April 15, 2025.
      Amount: $11,117,460.68
      Sure: Medium.  Matters: Medium.
@@ -567,7 +614,7 @@ RANKS 51 TO 90
      What would settle it: The two bill lists, with payees
      Details: WEIGHTS_AND_DATA_FIXES.md
 
- 63. [QQQQQ] A 2021 bill list is marked approved by telephone, 11 days before the public
+ 68. [QQQQQ] A 2021 bill list is marked approved by telephone, 11 days before the public
      vote.
      Amount: $3,727,497.62
      Sure: Medium.  Matters: Medium.
@@ -576,7 +623,7 @@ RANKS 51 TO 90
      What would settle it: Any notice or record of the November 19, 2021 call
      Details: PAYROLL_AND_CASH_CHECK.md
 
- 64. [TTTTT] The 2017 police settlement dropped the Township's claim that officers were
+ 69. [TTTTT] The 2017 police settlement dropped the Township's claim that officers were
      overpaid. Nobody said so at the public vote.
      Amount: $86,385
      Sure: Medium.  Matters: Medium.
@@ -585,7 +632,7 @@ RANKS 51 TO 90
      What would settle it: How the $86,385 was worked out and who bore it
      Details: PAYROLL_AND_CASH_CHECK.md
 
- 65. [YYYYY] The Board or school board voted on 12 agreements in these episodes. None is
+ 70. [YYYYY] The Board or school board voted on 12 agreements in these episodes. None is
      posted, and two were still changing when the Board approved them.
      Sure: Medium.  Matters: Medium.
      Might be fine because: A resolution can lawfully approve an agreement it only
@@ -593,14 +640,14 @@ RANKS 51 TO 90
      What would settle it: The signed agreements
      Details: HOW_IT_UNFOLDED.md
 
- 66. [10] Overtime up 76% from 2019 to 2025; regular pay up 26% (corrected).
+ 71. [10] Overtime up 76% from 2019 to 2025; regular pay up 26% (corrected).
      Amount: $1,865,599 in 2025
      Sure: Medium.  Matters: Medium.
      Might be fine because: Vacancies, storms and public events raise overtime
      What would settle it: Overtime by department and reason
      Details: FINDINGS.md
 
- 67. [4] Legal contracts set at about $95,000 a year, then raised by 59% to 171%.
+ 72. [4] Legal contracts set at about $95,000 a year, then raised by 59% to 171%.
      Amount: $1,221,161 in increases for one firm
      Sure: Medium.  Matters: Medium.
      Might be fine because: Lawsuits and redevelopment work can grow in ways nobody can
@@ -608,7 +655,7 @@ RANKS 51 TO 90
      What would settle it: Invoices and the dates they arrived
      Details: FINDINGS.md
 
- 68. [AA] One firm has held garbage and recycling since 2016; the 2024 garbage price rose
+ 73. [AA] One firm has held garbage and recycling since 2016; the 2024 garbage price rose
      75%, or about 46% without the new carts.
      Amount: $13,967,285 paid
      Sure: Medium.  Matters: Medium.
@@ -617,7 +664,7 @@ RANKS 51 TO 90
      What would settle it: The bid papers for 2016, 2019 and 2024
      Details: PURCHASING_AND_GRANTS.md
 
- 69. [AAA] Sewer costs came off the property tax bill, but the municipal levy still rose.
+ 74. [AAA] Sewer costs came off the property tax bill, but the municipal levy still rose.
      Levy plus sewer charges are up 19.5% in two years.
      Amount: $8,209,976.85 more in 2025 than in 2023
      Sure: Medium.  Matters: Medium.
@@ -625,7 +672,7 @@ RANKS 51 TO 90
      What would settle it: Nothing: the figures are on file
      Details: HOUSING_SEWER_AND_TRUST_FUNDS.md
 
- 70. [BBB] Rates proposed in December 2026 raise the smallest users' bills the most.
+ 75. [BBB] Rates proposed in December 2026 raise the smallest users' bills the most.
      Amount: about $108 a year, or 51% on the minimum charges
      Sure: Medium.  Matters: Medium.
      Might be fine because: A higher minimum charge covers fixed costs
@@ -634,7 +681,7 @@ RANKS 51 TO 90
        2026.
      Details: HOUSING_SEWER_AND_TRUST_FUNDS.md
 
- 71. [FFFF] The plain-language budget forms are wrong by millions on pensions, debt and
+ 76. [FFFF] The plain-language budget forms are wrong by millions on pensions, debt and
      retiree health costs.
      Amount: about $12 million to $13 million a year on pensions, 2023–2025
      Sure: Medium.  Matters: Medium.
@@ -642,7 +689,7 @@ RANKS 51 TO 90
      What would settle it: Corrected forms
      Details: DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md
 
- 72. [GGGG] Money set aside for unused sick and vacation pay fell from 90% of what is owed
+ 77. [GGGG] Money set aside for unused sick and vacation pay fell from 90% of what is owed
      to 31%.
      Amount: $1,999,219 short at the end of 2025
      Sure: Medium.  Matters: Medium.
@@ -650,7 +697,7 @@ RANKS 51 TO 90
      What would settle it: The funding plan
      Details: DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md
 
- 73. [IIIIII] Two public claims about the new garbage system don't match the bills.
+ 78. [IIIIII] Two public claims about the new garbage system don't match the bills.
      Amount: $250,000 claimed; $75,399 to $89,951 shown
      Sure: Medium.  Matters: Medium.
      Might be fine because: Dump bills did fall, and the figure may count something I can't
@@ -658,7 +705,17 @@ RANKS 51 TO 90
      What would settle it: The Township's own calculation of the saving
      Details: NEWS_AND_BUSINESS_STATEMENTS.md
 
- 74. [OO] Two departments bought from one leaf and brush contract, but only one's spending
+ 79. [KKKKKKK] Residents were told every document needs a records request, even some already
+     public. The Board approved 3.3 times as much for its outside records lawyer in 2025 as
+     in 2019.
+     Amount: $791,399.58 over seven years
+     Sure: Medium.  Matters: Medium.
+     Might be fine because: About 700 requests a year need tracking, and the contracts cover
+       other legal work
+     What would settle it: The law firm's bills by task
+     Details: WHAT_WAS_WITHHELD.md
+
+ 80. [OO] Two departments bought from one leaf and brush contract, but only one's spending
      was counted against its limit.
      Amount: $122,325.95 on a $75,000 limit, 2020
      Sure: Medium.  Matters: Medium.
@@ -666,7 +723,7 @@ RANKS 51 TO 90
      What would settle it: The bid papers and both departments' orders
      Details: PATTERNS_AND_PRICES.md
 
- 75. [RRRR] Employee health insurance was over-budgeted ten years running, and the leftovers
+ 81. [RRRR] Employee health insurance was over-budgeted ten years running, and the leftovers
      were moved to other uses.
      Amount: about $7,755,873
      Sure: Medium.  Matters: Medium.
@@ -674,7 +731,7 @@ RANKS 51 TO 90
      What would settle it: The broker's yearly estimates
      Details: HEALTH_COSTS_AND_AMBULANCE_BILLING.md
 
- 76. [D] A youth football booster club was paid 144 times since October 2012 with no
+ 82. [D] A youth football booster club was paid 144 times since October 2012 with no
      agreement found; the IRS lists its exemption as revoked in 2014.
      Amount: $304,789
      Sure: Medium.  Matters: Medium.
@@ -683,7 +740,7 @@ RANKS 51 TO 90
      What would settle it: The agreement and the payment vouchers
      Details: ORGANIZATIONS.md
 
- 77. [Y] A sound system for the chambers was bought on "a proposal", with no bid, State
+ 83. [Y] A sound system for the chambers was bought on "a proposal", with no bid, State
      contract or co-op named.
      Amount: $147,974.38
      Sure: Medium.  Matters: Medium.
@@ -691,7 +748,7 @@ RANKS 51 TO 90
      What would settle it: The proposal and contract number
      Details: PURCHASING_AND_GRANTS.md
 
- 78. [DDDD] A retired official cast seven Planning Board votes from a seat reserved for a
+ 84. [DDDD] A retired official cast seven Planning Board votes from a seat reserved for a
      serving official.
      Amount: 7 votes
      Sure: Medium.  Matters: Medium.
@@ -699,7 +756,17 @@ RANKS 51 TO 90
      What would settle it: The appointment letters
      Details: EARLIER_RESEARCH_REVIEW.md
 
- 79. [GGG] Four other jobs were awarded two to five weeks before the Board voted the money
+ 85. [FFFFFFF] The Township budget was a closed-session subject on at least five nights. The
+     law's list of private subjects doesn't include a budget.
+     Amount: five nights, 2019 to 2022
+     Sure: Medium.  Matters: Medium.
+     Might be fine because: State aid ends in a signed agreement, so talks about it may
+       count as contract negotiations
+     What would settle it: The closed-session minutes for the five nights
+     Note: Letter 27 asks for the closed-session minutes.
+     Details: WHAT_WAS_WITHHELD.md
+
+ 86. [GGG] Four other jobs were awarded two to five weeks before the Board voted the money
      for them.
      Amount: $2,878,565.74 in contracts
      Sure: Medium.  Matters: Medium.
@@ -707,14 +774,14 @@ RANKS 51 TO 90
      What would settle it: The funding certificates for the four awards
      Details: PARK_LAND_AND_EARLY_AWARDS.md
 
- 80. [L] The Board was told the gift-limit ordinance didn't cover a contract type that its
+ 87. [L] The Board was told the gift-limit ordinance didn't cover a contract type that its
      text does cover.
      Sure: Medium.  Matters: Medium.
      Might be fine because: The attorney may have been reading a different section
      What would settle it: The attorney's written opinion
      Details: GIFT_LIMITS_AND_OVERSIGHT.md
 
- 81. [NNNN] Three commissioners have been elected to local party committees. Contractors'
+ 88. [NNNN] Three commissioners have been elected to local party committees. Contractors'
      gifts to those committees stopped counting under State law in 2023, and our data never
      covered them.
      Amount: up to $14,400 a year per giver allowed
@@ -723,7 +790,7 @@ RANKS 51 TO 90
      What would settle it: State reports for the local party committees
      Details: PARTY_COMMITTEES_AND_SOURCES.md
 
- 82. [HHHHHH] The Township was a defendant in the Roche homeowners' contamination lawsuit.
+ 89. [HHHHHH] The Township was a defendant in the Roche homeowners' contamination lawsuit.
      The vote to settle wasn't on the agenda, and Evans and Tucci swapped positions between
      the two votes.
      Amount: $0 paid by the Township; $17.5 million paid to homeowners
@@ -733,7 +800,7 @@ RANKS 51 TO 90
      What would settle it: The settlement agreements and the reasons for the two abstentions
      Details: NEWS_AND_BUSINESS_STATEMENTS.md
 
- 83. [NNN] The data center plan can't be changed for 30 years without the owner's consent,
+ 90. [NNN] The data center plan can't be changed for 30 years without the owner's consent,
      and the commissioners get two checkpoints before the Planning Board. I found nobody
      telling residents about the 30-year rule.
      Sure: Low.  Matters: High.
@@ -741,7 +808,11 @@ RANKS 51 TO 90
      What would settle it: The settlement and any developer agreement
      Details: SPILL_DATA_CENTER_AND_BIDS.md
 
- 84. [EEEEEE] Two towers on the old Roche site are taxed on far less than they sold for, so
+============================================================================================
+RANKS 91 TO 178
+============================================================================================
+
+ 91. [EEEEEE] Two towers on the old Roche site are taxed on far less than they sold for, so
      their tax deals look less costly than they are.
      Amount: about $1.7 million a year for one tower
      Sure: Medium.  Matters: Medium.
@@ -750,7 +821,14 @@ RANKS 51 TO 90
      What would settle it: The revaluation company's worksheets for both towers
      Details: TAXES_AND_VALUES_COMPARED.md
 
- 85. [PPP] Promises that groundwater testing would soon end, and that oil-spill results
+ 92. [HHHH] Two contracts were paid past every limit found voted for them.
+     Amount: $4,782.50 and $10,352.15
+     Sure: Medium.  Matters: Medium.
+     Might be fine because: Some bills may belong to an earlier contract
+     What would settle it: Invoices by contract
+     Details: DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md
+
+ 93. [PPP] Promises that groundwater testing would soon end, and that oil-spill results
      would be shared, weren't followed by a public report.
      Amount: $350,949.65 to the testing firm
      Sure: Medium.  Matters: Medium.
@@ -758,14 +836,7 @@ RANKS 51 TO 90
      What would settle it: The test reports and any letters to neighbors
      Details: SPILL_DATA_CENTER_AND_BIDS.md
 
- 86. [HHHH] Two contracts were paid past every limit found voted for them.
-     Amount: $4,782.50 and $10,352.15
-     Sure: Medium.  Matters: Medium.
-     Might be fine because: Some bills may belong to an earlier contract
-     What would settle it: Invoices by contract
-     Details: DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md
-
- 87. [JJJ] Four firms won 25 of 28 road jobs since 2016. No award resolution says how many
+ 94. [JJJ] Four firms won 25 of 28 road jobs since 2016. No award resolution says how many
      firms bid or who lost.
      Amount: $9,524,344.50 in awards
      Sure: Medium.  Matters: Medium.
@@ -773,15 +844,16 @@ RANKS 51 TO 90
      What would settle it: All 28 bid tables
      Details: OVERLAP_MAP.md
 
- 88. [EEEEE] Closed meetings: a stock sentence on when the public can learn more, approvals
-     up to 203 days later, and no release of minutes found.
+ 95. [EEEEE] Closed meetings: a stock sentence on when the public can learn more, approvals
+     up to 203 days later, and minutes given only to people who ask (corrected).
      Amount: 180 nights since 2015
      Sure: Medium.  Matters: Medium.
-     Might be fine because: Minutes may be released on request
+     Might be fine because: Minutes are given out on request, and closed sessions for
+       lawsuits and contracts are normal
      What would settle it: A log of closed-session minutes and release dates
      Details: DISTRESS_AID_AND_CLOSED_SESSIONS.md
 
- 89. [LLLLLL] Officials say buying 777 Bloomfield Avenue spared residents a school
+ 96. [LLLLLL] Officials say buying 777 Bloomfield Avenue spared residents a school
      referendum. The 2023 project list covered seven schools and gave no price.
      Amount: $70 to $80 million claimed
      Sure: Medium.  Matters: Medium.
@@ -789,7 +861,7 @@ RANKS 51 TO 90
      What would settle it: The cost estimate behind the figure
      Details: NEWS_AND_BUSINESS_STATEMENTS.md
 
- 90. [XXXXXX] Fifteen groups of matching or back-to-back orders were each under the bid
+ 97. [XXXXXX] Fifteen groups of matching or back-to-back orders were each under the bid
      limit and together over it.
      Amount: 9 vendors
      Sure: Low.  Matters: Medium.
@@ -798,11 +870,7 @@ RANKS 51 TO 90
      What would settle it: The quotes and invoices, or a State contract number
      Details: SUGGESTED_QUERIES_TESTED.md
 
-============================================================================================
-RANKS 91 TO 167
-============================================================================================
-
- 91. [Z] Nutley's own bid limit may have stayed at $30,000 for eight years while large
+ 98. [Z] Nutley's own bid limit may have stayed at $30,000 for eight years while large
      orders went unnamed.
      Amount: 65 more orders, $2,319,713
      Sure: Low.  Matters: Medium.
@@ -810,7 +878,16 @@ RANKS 91 TO 167
      What would settle it: The Purchasing Agent's certificate and any limit vote
      Details: PURCHASING_AND_GRANTS.md
 
- 92. [6] Tucci abstained on one Inglesino item and voted yes on two others the same night.
+ 99. [MMMMMMM] Ten of 298 closed-session notices name what was discussed. The rest only list
+     permitted topics, such as "litigation". A judge rejected that kind of notice in 1995.
+     Amount: 298 nights since 2009
+     Sure: Low.  Matters: Medium.
+     Might be fine because: Short notices are common, and naming a subject can tip off the
+       other side
+     What would settle it: A court ruling on this wording
+     Details: WHAT_WAS_WITHHELD.md
+
+100. [6] Tucci abstained on one Inglesino item and voted yes on two others the same night.
      Amount: $285,477 across the three
      Sure: High.  Matters: Low.
      Might be fine because: The abstention may have been about something specific to that
@@ -818,7 +895,7 @@ RANKS 91 TO 167
      What would settle it: A stated reason
      Details: FINDINGS.md
 
- 93. [BBBBBB] The file posted as the February 4, 2025 resolutions is a copy of January's. It
+101. [BBBBBB] The file posted as the February 4, 2025 resolutions is a copy of January's. It
      hides the signed copies of three legal increases.
      Amount: $178,000 in legal increases that night
      Sure: High.  Matters: Medium.
@@ -827,14 +904,31 @@ RANKS 91 TO 167
      What would settle it: The signed resolutions of February 4, 2025
      Details: WHAT_RESIDENTS_COULD_SEE.md
 
- 94. [HHH] Older State park grants have been owed to the Township since 2017 or earlier.
+102. [GGGGGGG] Closed-session minutes from 2005 weren't approved until October 2014. Some of
+     2008 to 2013 also waited years.
+     Amount: up to 9.7 years
+     Sure: High.  Matters: Medium.
+     Might be fine because: A backlog left by earlier officials, cleared in 2014
+     What would settle it: The original notes, and when each set was written up
+     Details: WHAT_WAS_WITHHELD.md
+
+103. [HHH] Older State park grants have been owed to the Township since 2017 or earlier.
      Amount: $412,586
      Sure: High.  Matters: Medium.
      Might be fine because: The grants may have been closed out and never written off
      What would settle it: State grant close-out letters
      Details: PARK_LAND_AND_EARLY_AWARDS.md
 
- 95. [UU] The Township disputed a third of the bill for the rescue squad building and won
+104. [JJJJJJJ] The Board adopted a redevelopment plan for its Franklin Avenue land while
+     still withholding the developers' proposals for it.
+     Amount: three proposals
+     Sure: High.  Matters: Medium.
+     Might be fine because: Talks were open, and releasing offers can weaken the Township's
+       position
+     What would settle it: The dates the commissioners reviewed the proposals
+     Details: WHAT_WAS_WITHHELD.md
+
+105. [UU] The Township disputed a third of the bill for the rescue squad building and won
      all of it. The agenda called the settlement a "refund" and left out what would be paid.
      Amount: $82,746.61 of $242,231.72
      Sure: High.  Matters: Medium.
@@ -842,7 +936,7 @@ RANKS 91 TO 167
      What would settle it: The settlement and the disputed invoice
      Details: TAX_DEALS_AND_RESERVES.md
 
- 96. [W] An April 2024 "emergency" for accounting help came three months after the finance
+106. [W] An April 2024 "emergency" for accounting help came three months after the finance
      chief left, and names no one to be paid.
      Amount: $25,000 cap
      Sure: High.  Matters: Low.
@@ -851,7 +945,7 @@ RANKS 91 TO 167
      What would settle it: The purchase order and invoice
      Details: DONORS_AND_CERTIFICATIONS.md
 
- 97. [ZZZZZZ] The Township has given conflicting answers on whether non-union staff still
+107. [ZZZZZZ] The Township has given conflicting answers on whether non-union staff still
      get longevity pay. It told the State twice that it had ended it, while its pay
      ordinances still included it.
      Amount: Who was paid isn't shown
@@ -863,7 +957,7 @@ RANKS 91 TO 167
      Note: Letter 26 asks for the payments and the Code chapter.
      Details: PAY_ORDINANCES.md
 
- 98. [WWWWWW] At its public hearing, an ordinance spending federal rescue money was called
+108. [WWWWWW] At its public hearing, an ordinance spending federal rescue money was called
      "a capital bonding ordinance that we do every year".
      Amount: $2,593,645.68
      Sure: High.  Matters: Medium.
@@ -872,7 +966,25 @@ RANKS 91 TO 167
      What would settle it: The minutes of July 2, 2024 and any correction made that night
      Details: MEETINGS_WITHOUT_MINUTES.md
 
- 99. [2] Five orders placed just after Storm Ida, with no public award found for any of
+109. [E] A commissioner's civic association was run by people whose names match that
+     commissioner's staff.
+     Amount: small
+     Sure: Medium.  Matters: Low.
+     Might be fine because: The group is tiny and raises money for autism programs
+     What would settle it: The group's own officer list
+     Note: [LEAD-UNVERIFIED] Rests on matching names.
+     Details: ORGANIZATIONS.md
+
+110. [TTTTTT] Evans is reported to have voted "no" on a consultant Evans had sponsored since
+     2015, citing its work in other towns.
+     Amount: $178,885 paid
+     Sure: Medium.  Matters: Medium.
+     Might be fine because: It is one newsletter's account, and Evans may simply have been
+       cautious about renewing
+     What would settle it: The December 1, 2026 video or minutes, and any memo from Evans
+     Details: MEETINGS_WITHOUT_MINUTES.md
+
+111. [2] Five orders placed just after Storm Ida, with no public award found for any of
      them.
      Amount: $2,155,113
      Sure: Medium.  Matters: Medium.
@@ -882,25 +994,7 @@ RANKS 91 TO 167
      Note: Weakened by finding Q: insurance and federal aid covered much of this work.
      Details: FINDINGS.md
 
-100. [E] A commissioner's civic association was run by people whose names match that
-     commissioner's staff.
-     Amount: small
-     Sure: Medium.  Matters: Low.
-     Might be fine because: The group is tiny and raises money for autism programs
-     What would settle it: The group's own officer list
-     Note: [LEAD-UNVERIFIED] Rests on matching names.
-     Details: ORGANIZATIONS.md
-
-101. [TTTTTT] Evans is reported to have voted "no" on a consultant Evans had sponsored since
-     2015, citing its work in other towns.
-     Amount: $178,885 paid
-     Sure: Medium.  Matters: Medium.
-     Might be fine because: It is one newsletter's account, and Evans may simply have been
-       cautious about renewing
-     What would settle it: The December 1, 2026 video or minutes, and any memo from Evans
-     Details: MEETINGS_WITHOUT_MINUTES.md
-
-102. [G] Tucci's brother chaired the regional sewer commission the Township pays. A law firm
+112. [G] Tucci's brother chaired the regional sewer commission the Township pays. A law firm
      that works for the commission gave only to Tucci.
      Amount: $31,240,366 paid from 2016 to the change of chair; $3,800 in gifts
      Sure: Medium.  Matters: Medium.
@@ -908,14 +1002,14 @@ RANKS 91 TO 167
      What would settle it: Recusal letters and the firm's client list
      Details: CONNECTIONS.md
 
-103. [C] Published tax-deal billings repeat to the cent and don't match collections.
+113. [C] Published tax-deal billings repeat to the cent and don't match collections.
      Amount: up to $234,937 apart
      Sure: Medium.  Matters: Medium.
      Might be fine because: An old table may have been reused by mistake
      What would settle it: The bills sent to each owner
      Details: ORGANIZATIONS.md
 
-104. [CCCCCC] Most final agendas go up on the day of the meeting, and 26 votes since 2018
+114. [CCCCCC] Most final agendas go up on the day of the meeting, and 26 votes since 2018
      weren't on even that version.
      Amount: 101 of 129 agendas
      Sure: Medium.  Matters: Medium.
@@ -924,7 +1018,7 @@ RANKS 91 TO 167
      What would settle it: The agenda as first posted for each meeting
      Details: WHAT_RESIDENTS_COULD_SEE.md
 
-105. [DDDDDD] The Board approved 53 contracts more than a month after they had begun.
+115. [DDDDDD] The Board approved 53 contracts more than a month after they had begun.
      Amount: 53 of 360 contracts
      Sure: Medium.  Matters: Medium.
      Might be fine because: Many are renewals of small yearly contracts, and an old contract
@@ -932,14 +1026,14 @@ RANKS 91 TO 167
      What would settle it: The dates work began and the invoices from each gap
      Details: WHAT_RESIDENTS_COULD_SEE.md
 
-106. [JJJJJ] Meters, court fines, interest and permits keep coming in well above budget.
+116. [JJJJJ] Meters, court fines, interest and permits keep coming in well above budget.
      Amount: $4,144,604 over five years
      Sure: Medium.  Matters: Medium.
      Might be fine because: Low estimates are legal and cautious
      What would settle it: Nothing further needed
      Details: STORM_MONEY_AND_OLD_PROJECTS.md
 
-107. [LLL] Tucci's campaigns reported spending far more than the gifts the public can see.
+117. [LLL] Tucci's campaigns reported spending far more than the gifts the public can see.
      Amount: $252,599.35 gap
      Sure: Medium.  Matters: Medium.
      Might be fine because: Small gifts, loans and carried-over money aren't in the public
@@ -947,7 +1041,7 @@ RANKS 91 TO 167
      What would settle it: The full State campaign reports
      Details: OVERLAP_MAP.md
 
-108. [TTTT] Three commissioners have Township health coverage. The 2025 form shows them
+118. [TTTT] Three commissioners have Township health coverage. The 2025 form shows them
      paying $148.57 toward $103,896.
      Amount: $3,416.91 short, if right
      Sure: Medium.  Matters: Medium.
@@ -955,7 +1049,7 @@ RANKS 91 TO 167
      What would settle it: Total contributions withheld in 2025
      Details: HEALTH_COSTS_AND_AMBULANCE_BILLING.md
 
-109. [WW] Five savings accounts more than tripled in nine years. Asked for the total in
+119. [WW] Five savings accounts more than tripled in nine years. Asked for the total in
      2020, Evans said "Not at this time".
      Amount: $5,117,483 to $16,975,141
      Sure: Medium.  Matters: Medium.
@@ -963,7 +1057,7 @@ RANKS 91 TO 167
      What would settle it: A written policy for each account
      Details: TAX_DEALS_AND_RESERVES.md
 
-110. [XXXXX] No commissioner voted "no" in 9,623 votes on file from January 2022 to August
+120. [XXXXX] No commissioner voted "no" in 9,623 votes on file from January 2022 to August
      2026. The school board split at least 8 times.
      Sure: Medium.  Matters: Medium.
      Might be fine because: Each commissioner runs a department, and deferring to a
@@ -971,7 +1065,7 @@ RANKS 91 TO 167
      What would settle it: Any vote of no that the posted records leave out
      Details: HOW_IT_UNFOLDED.md
 
-111. [ZZZZZ] Ambulance bills brought in more than the service's own cost lines over four
+121. [ZZZZZ] Ambulance bills brought in more than the service's own cost lines over four
      years, while fire pay rose 48% from 2020 to 2025.
      Amount: $1,722,779.38
      Sure: Medium.  Matters: Medium.
@@ -979,7 +1073,7 @@ RANKS 91 TO 167
      What would settle it: The share of fire pay that is ambulance work
      Details: HOW_IT_UNFOLDED.md
 
-112. [TTT] The new water and sewer rates have no adoption notice. A newsletter says they
+122. [TTT] The new water and sewer rates have no adoption notice. A newsletter says they
      were tabled and return on December 31.
      Sure: Medium.  Matters: Low.
      Might be fine because: A newsletter reports they were tabled, so no notice was due
@@ -987,7 +1081,7 @@ RANKS 91 TO 167
      Note: Mostly settled, if the newsletter is right. No official record on file yet.
      Details: NOTICES_RATES_AND_PRICES.md
 
-113. [ZZZZ] Four State reports on opioid settlement money don't agree with each other or
+123. [ZZZZ] Four State reports on opioid settlement money don't agree with each other or
      with the audits.
      Amount: $28,153.90 apart
      Sure: Medium.  Matters: Medium.
@@ -995,7 +1089,7 @@ RANKS 91 TO 167
      What would settle it: The ledger for the fund
      Details: STATE_CHECKLIST_LEAD_AND_HOUSING.md
 
-114. [RR] A uniform contract was "extended" at 2.6 times its first amount; electrical bids
+124. [RR] A uniform contract was "extended" at 2.6 times its first amount; electrical bids
      led to no vote found.
      Amount: $159,500; $16,125
      Sure: Medium.  Matters: Low.
@@ -1003,14 +1097,14 @@ RANKS 91 TO 167
      What would settle it: The award for the electrical bids
      Details: PATTERNS_AND_PRICES.md
 
-115. [LL] An extra police and fire pension bill was paid with no public explanation found.
+125. [LL] An extra police and fire pension bill was paid with no public explanation found.
      Amount: $721,172.35
      Sure: Low.  Matters: Medium.
      Might be fine because: It may be a one-time State bill for past years
      What would settle it: The State's billing letter
      Details: CLAIMS_VS_RECORDS.md
 
-116. [SSSSSS] Two Zoning Board members have ties to firms the Township has paid for years
+126. [SSSSSS] Two Zoning Board members have ties to firms the Township has paid for years
      without naming them on any agenda.
      Amount: $259,026.10 and $60,337.03
      Sure: Medium.  Matters: Medium.
@@ -1020,7 +1114,7 @@ RANKS 91 TO 167
        fence orders
      Details: LIMITS_LIFTED.md
 
-117. [MMMMMM] A lumber yard has sued twice over stormwater from the old Roche site. A letter
+127. [MMMMMM] A lumber yard has sued twice over stormwater from the old Roche site. A letter
      denying insurance coverage reached the Planning Board, and I found no Commissioners'
      vote on who pays for the defense.
      Sure: Medium.  Matters: Medium.
@@ -1029,7 +1123,7 @@ RANKS 91 TO 167
      What would settle it: The coverage letter and the invoices for the defense
      Details: NEWS_AND_BUSINESS_STATEMENTS.md
 
-118. [LLLL] Four federal orders to the water department since 2022 don't appear in any
+128. [LLLL] Four federal orders to the water department since 2022 don't appear in any
      posted Board record.
      Amount: no fines
      Sure: Low.  Matters: Medium.
@@ -1037,7 +1131,7 @@ RANKS 91 TO 167
      What would settle it: The orders and the Township's replies
      Details: WATER_AND_BUILDING_PERMITS.md
 
-119. [TT] The Township's papers give three figures for what 200 Metro Boulevard owed for
+129. [TT] The Township's papers give three figures for what 200 Metro Boulevard owed for
      2023. I first said it paid $198,692 too little over two years; that now looks wrong.
      Amount: $1,270,740, $1,043,060.83 and $1,172,864.33
      Sure: Low.  Matters: Medium.
@@ -1046,14 +1140,14 @@ RANKS 91 TO 167
      What would settle it: The signed agreement and payment schedule
      Details: TAX_DEALS_AND_RESERVES.md
 
-120. [7] Towing contracts extended four times in 2026, each time after they had lapsed.
+130. [7] Towing contracts extended four times in 2026, each time after they had lapsed.
      Amount: no price stated
      Sure: High.  Matters: Low.
      Might be fine because: New bids can take longer than planned
      What would settle it: The new bid papers and the reason for the delay
      Details: FINDINGS.md
 
-121. [EE] Eight vote sheets say "Yes" for members who were out of the room or absent,
+131. [EE] Eight vote sheets say "Yes" for members who were out of the room or absent,
      including one paving contract.
      Amount: $311,643.01 for the paving
      Sure: High.  Matters: Low.
@@ -1061,13 +1155,13 @@ RANKS 91 TO 167
      What would settle it: Corrected sheets
      Details: ABSENCES_AND_ABSTENTIONS.md
 
-122. [GG] Three times a member seconded a motion, then abstained on it.
+132. [GG] Three times a member seconded a motion, then abstained on it.
      Sure: High.  Matters: Low.
      Might be fine because: Members may have seconded before thinking of the conflict
      What would settle it: Nothing further needed
      Details: ABSENCES_AND_ABSTENTIONS.md
 
-123. [KKK] Lawyers gave most of the money that opened Tucci's 2028 campaign, three weeks
+133. [KKK] Lawyers gave most of the money that opened Tucci's 2028 campaign, three weeks
      after the 2024 election was over.
      Amount: $6,800 of $12,375
      Sure: High.  Matters: Low.
@@ -1075,7 +1169,7 @@ RANKS 91 TO 167
      What would settle it: Nothing further needed
      Details: OVERLAP_MAP.md
 
-124. [OOO] A tree company was called "the low bidder" on four sizes. The posted bids don't
+134. [OOO] A tree company was called "the low bidder" on four sizes. The posted bids don't
      show that.
      Amount: $40,000 contract
      Sure: High.  Matters: Low.
@@ -1083,7 +1177,7 @@ RANKS 91 TO 167
      What would settle it: The award memo
      Details: SPILL_DATA_CENTER_AND_BIDS.md
 
-125. [PP] A lawyer's $250 hourly rate was called an error and raised to $295 four months
+135. [PP] A lawyer's $250 hourly rate was called an error and raised to $295 four months
      after the vote.
      Amount: 18% more an hour
      Sure: High.  Matters: Low.
@@ -1091,7 +1185,7 @@ RANKS 91 TO 167
      What would settle it: The firm's original proposal
      Details: PATTERNS_AND_PRICES.md
 
-126. [PPPP] The signed 2026 uniform contract gives a different reason than the one read
+136. [PPPP] The signed 2026 uniform contract gives a different reason than the one read
      aloud and voted on.
      Amount: $168,500 limit
      Sure: High.  Matters: Low.
@@ -1099,7 +1193,7 @@ RANKS 91 TO 167
      What would settle it: The bid papers
      Details: PARTY_COMMITTEES_AND_SOURCES.md
 
-127. [UUUUUU] The contract to defend the Zoning Board names one lawsuit in the copy read
+137. [UUUUUU] The contract to defend the Zoning Board names one lawsuit in the copy read
      aloud and another in the signed copy.
      Amount: up to $15,000
      Sure: High.  Matters: Low.
@@ -1107,14 +1201,14 @@ RANKS 91 TO 167
      What would settle it: Any note of the correction and a second money certificate
      Details: LIMITS_LIFTED.md
 
-128. [WWW] The Roche-site lawyer's 2027 contract was on three agendas in a row.
+138. [WWW] The Roche-site lawyer's 2027 contract was on three agendas in a row.
      Amount: $35,000
      Sure: High.  Matters: Low.
      Might be fine because: Items often carry over between meetings
      What would settle it: Nothing further needed
      Details: NOTICES_RATES_AND_PRICES.md
 
-129. [WWWWW] At three sites a condemnation study was followed by a private deal, and I found
+139. [WWWWW] At three sites a condemnation study was followed by a private deal, and I found
      no property taken.
      Sure: High.  Matters: Low.
      Might be fine because: Using a study to bring an owner to the table is a standard legal
@@ -1122,14 +1216,14 @@ RANKS 91 TO 167
      What would settle it: The signed settlement agreements
      Details: HOW_IT_UNFOLDED.md
 
-130. [YY] Several agendas gave a different amount from the one approved.
+140. [YY] Several agendas gave a different amount from the one approved.
      Amount: up to $340,000
      Sure: High.  Matters: Low.
      Might be fine because: Most look like typing errors
      What would settle it: Nothing further needed
      Details: TAX_DEALS_AND_RESERVES.md
 
-131. [AAAAAAA] In January 2023 the Board raised the ceiling on its own members' pay from
+141. [AAAAAAA] In January 2023 the Board raised the ceiling on its own members' pay from
      $2,250 to $6,250 a year. Nobody mentioned it at the introduction or the hearing. Eight
      months later it was put back.
      Amount: $20,000 a year allowed; $0 extra paid
@@ -1138,7 +1232,7 @@ RANKS 91 TO 167
      What would settle it: The drafts of ORD 3505 and 3526
      Details: PAY_ORDINANCES.md
 
-132. [KKKK] Ten of the last eleven yearly water reports print the federal lead limit wrong,
+142. [KKKK] Ten of the last eleven yearly water reports print the federal lead limit wrong,
      by 100 or 1,000 times.
      Sure: High.  Matters: Low.
      Might be fine because: A typing error copied each year; actual lead results are very
@@ -1146,7 +1240,7 @@ RANKS 91 TO 167
      What would settle it: Nothing further needed
      Details: WATER_AND_BUILDING_PERMITS.md
 
-133. [T] A national transit union gave Petracco the State maximum twice, for no reason I
+143. [T] A national transit union gave Petracco the State maximum twice, for no reason I
      could find.
      Amount: $32,800
      Sure: High.  Matters: Low.
@@ -1154,14 +1248,14 @@ RANKS 91 TO 167
      What would settle it: The union's own explanation
      Details: DONORS_AND_CERTIFICATIONS.md
 
-134. [CC] The first "confirming orders" came three weeks after a new purchasing agent was
+144. [CC] The first "confirming orders" came three weeks after a new purchasing agent was
      hired.
      Sure: High.  Matters: Low.
      Might be fine because: A new hire may simply have started enforcing the rule
      What would settle it: Older orders without approval
      Details: PURCHASING_AND_GRANTS.md
 
-135. [CCCC] The 777 owners' architect got a no-bid contract from Tucci's department six
+145. [CCCC] The 777 owners' architect got a no-bid contract from Tucci's department six
      weeks later.
      Amount: $19,750.00
      Sure: High.  Matters: Low.
@@ -1169,7 +1263,7 @@ RANKS 91 TO 167
      What would settle it: The contract file
      Details: EARLIER_RESEARCH_REVIEW.md
 
-136. [V] ShopRite gave to all five commissioners, who later approved its liquor license
+146. [V] ShopRite gave to all five commissioners, who later approved its liquor license
      transfer.
      Amount: $15,600 in gifts
      Sure: High.  Matters: Low.
@@ -1177,20 +1271,28 @@ RANKS 91 TO 167
      What would settle it: Nothing further needed
      Details: DONORS_AND_CERTIFICATIONS.md
 
-137. [J] Tucci drew a full State pension while managing Belleville.
+147. [J] Tucci drew a full State pension while managing Belleville.
      Amount: $51,074 a year
      Sure: Medium.  Matters: Low.
      Might be fine because: State rules allow some retirees to work
      What would settle it: The State pension board's ruling
      Details: CONNECTIONS.md
 
-138. [OOOO] Seven of 12 current Planning Board names have been on party committee ballots.
+148. [LLLLLLL] Three times a resident said the Township had answered that no record existed,
+     and an official then said there was one.
+     Amount: three cases
+     Sure: Medium.  Matters: Low.
+     Might be fine because: They look like errors or narrow answers
+     What would settle it: The Clerk's three reply letters
+     Details: WHAT_WAS_WITHHELD.md
+
+149. [OOOO] Seven of 12 current Planning Board names have been on party committee ballots.
      Sure: Medium.  Matters: Low.
      Might be fine because: Party members often volunteer for boards
      What would settle it: Nothing further needed
      Details: PARTY_COMMITTEES_AND_SOURCES.md
 
-139. [SSSSS] An architect's contract was extended six months after it had ended, and a
+150. [SSSSS] An architect's contract was extended six months after it had ended, and a
      second was replaced rather than changed.
      Amount: $38,000 and $27,700
      Sure: Medium.  Matters: Low.
@@ -1198,7 +1300,7 @@ RANKS 91 TO 167
      What would settle it: The contract and the invoices from the gap
      Details: PAYROLL_AND_CASH_CHECK.md
 
-140. [RRRRRR] The firm later hired for the 537 Franklin emergency demolition had an earlier
+151. [RRRRRR] The firm later hired for the 537 Franklin emergency demolition had an earlier
      order $13 under the bid limit.
      Amount: $29,987
      Sure: Medium.  Matters: Low.
@@ -1206,7 +1308,7 @@ RANKS 91 TO 167
      What would settle it: The 2020 quotes, order and invoice
      Details: SUGGESTED_QUERIES_TESTED.md
 
-141. [FFFFFF] 777 Bloomfield Avenue's tax value was cut in half after the investors bought
+152. [FFFFFF] 777 Bloomfield Avenue's tax value was cut in half after the investors bought
      it, while the Township was agreeing to pay $9,800,000 for it renovated.
      Amount: $3,072,300 to $1,559,000
      Sure: Low.  Matters: Medium.
@@ -1215,7 +1317,7 @@ RANKS 91 TO 167
      What would settle it: The assessor's file for 2023 to 2026
      Details: TAXES_AND_VALUES_COMPARED.md
 
-142. [BB] Money for a pond seems to have been credited to a much older flood grant (fuller
+153. [BB] Money for a pond seems to have been credited to a much older flood grant (fuller
      explanation in HHHHH).
      Amount: $522,000
      Sure: Medium.  Matters: Low.
@@ -1224,7 +1326,7 @@ RANKS 91 TO 167
      Note: See finding HHHHH for the fuller explanation.
      Details: PURCHASING_AND_GRANTS.md
 
-143. [DDD] The police forfeiture fund grew fivefold in four years, with no public discussion
+154. [DDD] The police forfeiture fund grew fivefold in four years, with no public discussion
      found.
      Amount: $191,427.03 to $991,817.90
      Sure: Medium.  Matters: Low.
@@ -1232,14 +1334,14 @@ RANKS 91 TO 167
      What would settle it: The spending plan for the fund
      Details: HOUSING_SEWER_AND_TRUST_FUNDS.md
 
-144. [FF] Members were absent on 10% of nights with a matter they abstain on, and 10% of
+155. [FF] Members were absent on 10% of nights with a matter they abstain on, and 10% of
      other nights.
      Sure: Medium.  Matters: Low.
      Might be fine because: This test found nothing unusual
      What would settle it: Nothing further needed
      Details: ABSENCES_AND_ABSTENTIONS.md
 
-145. [HHHHH] A flood buyout finished in 2013 is still on the books, with a federal grant
+156. [HHHHH] A flood buyout finished in 2013 is still on the books, with a federal grant
      "owed" that probably isn't coming.
      Amount: $1,069,012.20, now $547,012.20
      Sure: Medium.  Matters: Low.
@@ -1247,7 +1349,7 @@ RANKS 91 TO 167
      What would settle it: The grant close-out letter
      Details: STORM_MONEY_AND_OLD_PROJECTS.md
 
-146. [IIIII] Ten other old projects haven't moved in at least four years, despite yearly
+157. [IIIII] Ten other old projects haven't moved in at least four years, despite yearly
      audit advice.
      Amount: $415,930.50
      Sure: Medium.  Matters: Low.
@@ -1255,7 +1357,7 @@ RANKS 91 TO 167
      What would settle it: A cleanup vote
      Details: STORM_MONEY_AND_OLD_PROJECTS.md
 
-147. [KK] The 2023 bonds cost about 3.5%, not the 2.5% forecast, and debt rose after the
+158. [KK] The 2023 bonds cost about 3.5%, not the 2.5% forecast, and debt rose after the
      Board heard it wouldn't.
      Amount: $3,515,000 rise
      Sure: Medium.  Matters: Low.
@@ -1263,7 +1365,7 @@ RANKS 91 TO 167
      What would settle it: The bond adviser's forecast
      Details: CLAIMS_VS_RECORDS.md
 
-148. [Q] Insurance and federal money covered much of the Storm Ida work, and auditors
+159. [Q] Insurance and federal money covered much of the Storm Ida work, and auditors
      reported no findings on the federal part. This weakens finding 2.
      Amount: $4,898,482
      Sure: Medium.  Matters: Low.
@@ -1271,7 +1373,7 @@ RANKS 91 TO 167
      What would settle it: Nothing: it narrows finding 2
      Details: GIFT_LIMITS_AND_OVERSIGHT.md
 
-149. [SS] One environmental firm's contracts often started under $17,500 and ended well over
+160. [SS] One environmental firm's contracts often started under $17,500 and ended well over
      it.
      Amount: up to $42,383.75
      Sure: Medium.  Matters: Low.
@@ -1279,35 +1381,35 @@ RANKS 91 TO 167
      What would settle it: Nothing further needed
      Details: PATTERNS_AND_PRICES.md
 
-150. [UUU] Correction: without the new carts, the garbage price rose about 46%, not 75%.
+161. [UUU] Correction: without the new carts, the garbage price rose about 46%, not 75%.
      Amount: $1,349,460 for carts
      Sure: Medium.  Matters: Low.
      Might be fine because: My own correction to AA
      What would settle it: Nothing further needed
      Details: NOTICES_RATES_AND_PRICES.md
 
-151. [VVV] The heating contractor was paid to within $3.44 of a limit raised by exactly 20%.
+162. [VVV] The heating contractor was paid to within $3.44 of a limit raised by exactly 20%.
      Amount: $143,996.56
      Sure: Medium.  Matters: Low.
      Might be fine because: Firms often bill up to the limit
      What would settle it: The invoices
      Details: NOTICES_RATES_AND_PRICES.md
 
-152. [XX] Public Safety moves salary money to spending almost every November or December.
+163. [XX] Public Safety moves salary money to spending almost every November or December.
      Amount: $2,599,156.46 since 2018
      Sure: Medium.  Matters: Low.
      Might be fine because: The law allows these moves late in the year
      What would settle it: Nothing further needed
      Details: TAX_DEALS_AND_RESERVES.md
 
-153. [9] Large orders to vendors no vote or notice named (corrected: 56 orders, not 24).
+164. [9] Large orders to vendors no vote or notice named (corrected: 56 orders, not 24).
      Amount: $4,861,625
      Sure: Medium.  Matters: Low.
      Might be fine because: Most were probably State or co-op contract purchases
      What would settle it: Contract number for each order
      Details: FINDINGS.md
 
-154. [BBBBBBB] Most pay ordinances pass months after they take effect. None of the 12
+165. [BBBBBBB] Most pay ordinances pass months after they take effect. None of the 12
      mentions that voters can petition against some raises.
      Amount: up to 731 days late
      Sure: Medium.  Matters: Low.
@@ -1317,7 +1419,7 @@ RANKS 91 TO 167
        confidential
      Details: PAY_ORDINANCES.md
 
-155. [CCC] A one-time payment for 777 Bloomfield Avenue raised the 2025 tax limit, though
+166. [CCC] A one-time payment for 777 Bloomfield Avenue raised the 2025 tax limit, though
      most of it came from savings.
      Amount: $1,862,161
      Sure: Medium.  Matters: Low.
@@ -1325,14 +1427,14 @@ RANKS 91 TO 167
      What would settle it: The State's budget review
      Details: HOUSING_SEWER_AND_TRUST_FUNDS.md
 
-156. [O] Contracts cite a gift-limit ordinance that didn't exist before December 2018 and
+167. [O] Contracts cite a gift-limit ordinance that didn't exist before December 2018 and
      has been repealed.
      Sure: Medium.  Matters: Low.
      Might be fine because: Old wording may simply have been copied forward
      What would settle it: The Clerk's template
      Details: GIFT_LIMITS_AND_OVERSIGHT.md
 
-157. [VVVVVV] The contractor who runs purchasing was hired for three years as a professional
+168. [VVVVVV] The contractor who runs purchasing was hired for three years as a professional
      service. State law gives such contracts 12 months.
      Amount: $1,500 a month
      Sure: Medium.  Matters: Low.
@@ -1341,7 +1443,7 @@ RANKS 91 TO 167
      What would settle it: The signed contract and the State's view of the term
      Details: SUGGESTED_QUERIES_TESTED.md
 
-158. [GGGGGG] Nutley's municipal tax grew less than in 19 of 21 other Essex towns from 2018
+169. [GGGGGG] Nutley's municipal tax grew less than in 19 of 21 other Essex towns from 2018
      to 2025. The school tax grew fourth-fastest, and the municipal tax jumped 7.2% in 2026.
      Amount: 10.2% in seven years
      Sure: Medium.  Matters: Low.
@@ -1350,7 +1452,7 @@ RANKS 91 TO 167
      What would settle it: The State's 2026 tax table for all 22 towns
      Details: TAXES_AND_VALUES_COMPARED.md
 
-159. [OOOOO] Nutley's effective property tax rate fell less than in most neighboring towns,
+170. [OOOOO] Nutley's effective property tax rate fell less than in most neighboring towns,
      and passed Bloomfield's in 2025.
      Amount: 2.426 against 2.391
      Sure: Medium.  Matters: Low.
@@ -1359,7 +1461,7 @@ RANKS 91 TO 167
      What would settle it: Nothing further needed
      Details: THIRD_PARTY_VIEWS.md
 
-160. [SSS] The ordinances for the emergency roof and the garbage carts have no posted vote
+171. [SSS] The ordinances for the emergency roof and the garbage carts have no posted vote
      or adoption notice. A newsletter says the cart one was rescinded.
      Amount: $395,000 and $1,030,000
      Sure: Medium.  Matters: Low.
@@ -1370,7 +1472,7 @@ RANKS 91 TO 167
        rescinded.
      Details: NOTICES_RATES_AND_PRICES.md
 
-161. [PPPPP] Two late-2026 bill lists print a grand total that leaves out a payroll, and two
+172. [PPPPP] Two late-2026 bill lists print a grand total that leaves out a payroll, and two
      more payrolls appear on no list on file.
      Amount: $2,236,549.71
      Sure: Low.  Matters: Medium.
@@ -1379,7 +1481,7 @@ RANKS 91 TO 167
      What would settle it: Corrected totals and the two missing payroll sheets
      Details: PAYROLL_AND_CASH_CHECK.md
 
-162. [YYY] The audit shows $770,000 more spent on 777 Bloomfield in 2025 than the posted
+173. [YYY] The audit shows $770,000 more spent on 777 Bloomfield in 2025 than the posted
      bill lists do.
      Amount: $770,000
      Sure: Low.  Matters: Medium.
@@ -1388,34 +1490,34 @@ RANKS 91 TO 167
      Note: Probably explained: the unposted April 15, 2025 bill list likely holds it.
      Details: EARLIER_RESEARCH_REVIEW.md
 
-163. [KKKKK] Building permit fees must pay only for permit work. No posted report proves it.
+174. [KKKKK] Building permit fees must pay only for permit work. No posted report proves it.
      Amount: $6,215,817 in ten years
      Sure: Medium.  Matters: Low.
      Might be fine because: Fees roughly match likely costs
      What would settle it: The yearly State report on the office
      Details: STORM_MONEY_AND_OLD_PROJECTS.md
 
-164. [VVVV] The yearly bank plan has a vote on file for three of the last ten years.
-     Sure: Low.  Matters: Low.
-     Might be fine because: The votes may be unposted
-     What would settle it: The missing bank resolutions
-     Details: HEALTH_COSTS_AND_AMBULANCE_BILLING.md
-
-165. [UUUU] Vendors that pass the bid limit only when small orders are added up.
+175. [UUUU] Vendors that pass the bid limit only when small orders are added up.
      Amount: fuel oil: $3,529,084.19
      Sure: Low.  Matters: Low.
      Might be fine because: Probably State contracts
      What would settle it: The contract numbers
      Details: HEALTH_COSTS_AND_AMBULANCE_BILLING.md
 
-166. [QQQ] Seven firms bid on 2026 electrical work and I found no award.
+176. [VVVV] The yearly bank plan has a vote on file for three of the last ten years.
+     Sure: Low.  Matters: Low.
+     Might be fine because: The votes may be unposted
+     What would settle it: The missing bank resolutions
+     Details: HEALTH_COSTS_AND_AMBULANCE_BILLING.md
+
+177. [QQQ] Seven firms bid on 2026 electrical work and I found no award.
      Amount: $16,125.00 in small jobs
      Sure: Low.  Matters: Low.
      Might be fine because: The award may be unposted
      What would settle it: The award resolution
      Details: SPILL_DATA_CENTER_AND_BIDS.md
 
-167. [AAAAA] Smaller checklist answers I couldn't match to the records.
+178. [AAAAA] Smaller checklist answers I couldn't match to the records.
      Sure: Low.  Matters: Low.
      Might be fine because: The proof may be in the office
      What would settle it: Backup for each answer

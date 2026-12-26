@@ -1,14 +1,14 @@
 # Weights and data fixes
 
-Written December 25, 2026, as the twenty-sixth review, and rescored in each review since. I measured how much each kind of evidence should count, repaired the payment lists, filled some gaps with labelled estimates and rescored every finding. There are now 167.
+Written December 25, 2026, as the twenty-sixth review, and rescored in each review since. I measured how much each kind of evidence should count, repaired the payment lists, filled some gaps with labelled estimates and rescored every finding. There are now 178.
 
 ## Answer
 
 - **The payment data had real holes.** About $12.2 million of payments were missing, and $3.3 million of payroll lines were counted as bills. Both are now fixed in a separate table.
 - **The findings mostly held.** About a dozen published totals moved, nearly all by about 5% or less. One firm's total was 24% too low, because I had missed misspelled versions of its name.
 - **Known schedules can fill some gaps.** School and sewer bills are paid in fixed amounts, so I can work out what two missing bill lists mostly held. That makes an innocent answer to the missing $770,000 for 777 Bloomfield Avenue more likely.
-- **Weights now rank every finding.** Twelve of 167 score "High" on both scales. Before the weights it was 28 of 127. My own mistakes keep that number low: each one I find lowers the weight on that kind of evidence, and my sums now stand at 0.74, under the 0.80 line for "High".
-- **The weights aren't a lie detector.** They would have flagged only one of the 24 past mistakes I tested. They show where to look first, not what is true.
+- **Weights now rank every finding.** Twelve of 178 score "High" on both scales. Before the weights it was 28 of 127. My own mistakes keep that number low: each one I find lowers the weight on that kind of evidence, and my sums now stand at 0.75, under the 0.80 line for "High".
+- **The weights aren't a lie detector.** They would have flagged only one of the 25 past mistakes I tested. They show where to look first, not what is true.
 
 ## What I fixed in the data
 
@@ -82,11 +82,11 @@ Each finding gets three numbers, multiplied together:
 
 | Evidence | Weight | Where it comes from |
 |---|---:|---|
-| Printed words, votes and figures | 1.00 | Measured: 147 findings use it, and none failed because a page was misread |
+| Printed words, votes and figures | 1.00 | Measured: 158 findings use it, and none failed because a page was misread |
 | My transcript of a recording | 0.95 | My judgment. I checked the key quotes with a second, stronger program |
 | Two names, dates or IDs match | 0.87 | Measured: 2 of 18 needed correcting |
-| My own sums and comparisons | 0.74 | Measured: 14 of 55 |
-| "Not found" | 0.81, then cut again for missing records | Measured: 8 of 43 |
+| My own sums and comparisons | 0.75 | Measured: 14 of 57 |
+| "Not found" | 0.80, then cut again for missing records | Measured: 9 of 46 |
 | Outside records | 0.90 | My judgment. The script can't recheck them |
 | My reading of a law | 0.70 | My judgment. No lawyer or State office has confirmed any |
 
@@ -107,9 +107,9 @@ Each finding gets three numbers, multiplied together:
 
 Rank isn't the same as urgency. Letters 1 and 9 still go first, because one receipt can settle ZZ and a federal deadline falls on December 31.
 
-**How steady is the ranking?** I changed every weight at random 2,000 times. The top 14 stayed in the top 30 at least 97% of the time, and the whole top 20 at least 87% of the time. (I had written 98% for all 20, and that stopped being true when I added findings.) Below about rank 25 it is close to a toss-up, so don't read much into small differences there.
+**How steady is the ranking?** I changed every weight at random 2,000 times. The top 14 stayed in the top 30 at least 96% of the time, and the whole top 20 at least 79% of the time. (I had written 98% for all 20, and that stopped being true when I added findings.) Below about rank 25 it is close to a toss-up, so don't read much into small differences there.
 
-**Would it have caught my mistakes?** Almost never. I scored each past mistake without letting it count toward its own weight. Only one of the 24 fell below the middle score: TT, the tax-deal shortfall, which also leaned on my reading of a law. The weights had moved it out of my top ten before I found the innocent answer. All 24 came from sums, matches or missing records, but 106 of the 167 findings rest on at least one of those. Checking the source is still the only real test.
+**Would it have caught my mistakes?** Almost never. I scored each past mistake without letting it count toward its own weight. Only one of the 25 fell below the middle score: TT, the tax-deal shortfall, which also leaned on my reading of a law. The weights had moved it out of my top ten before I found the innocent answer. All 25 came from sums, matches or missing records, but 111 of the 178 findings rest on at least one of those. Checking the source is still the only real test.
 
 ## My errors this round corrected
 

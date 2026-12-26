@@ -135,7 +135,7 @@ Petracco runs Public Safety, which includes police, fire and dispatch. Labor gro
 ## Checked, and nothing found
 
 - **Barred contractors.** I compared 921 entries on the State Treasury's [barred, suspended and denied lists](https://www.nj.gov/treasury/revenue/debarment/) with every paid vendor. Two loose matches came up: one is a different company, and the other is a common personal name paid $98 years after that listing ended. The Labor Department keeps two lists. I have since checked the one of 433 employers who owe wages, benefits or taxes. One, Skyline Cleaning, once worked for the Township, but it was last paid in 2021 and was listed in 2025 ([NEWS_AND_BUSINESS_STATEMENTS.md](NEWS_AND_BUSINESS_STATEMENTS.md)). The other, of contractors barred from public jobs over pay, still couldn't be read.
-- **Records complaints.** I found eight to the State council since 2010. None ended in a finding that Nutley wrongly denied access.
+- **Records complaints.** I found nine to the State council since 2010 (I first said eight). None ended in a finding that Nutley wrongly denied access.
 - **A court did rule against the Township.** In February 2022 a judge found the police department in violation of the records law over a 1996 case file. The Township appealed, then settled for $22,500 with no admission (RES 116-22). Other rulings are in `data/oversight_rulings.csv`.
 - **State aid terms.** The State's model agreement for aid towns caps vendor gifts and requires State approval of consultants. Nutley's own 2020 agreement is a short version that says only that it "will comply with all laws" and State orders. So I can't say those tighter terms applied. The Board approved that agreement on November 17, 2020, the same night as the second insurance award in K.
 

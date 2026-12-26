@@ -273,7 +273,7 @@ Details, facts against and sources are in [DISTRESS_AID_AND_CLOSED_SESSIONS.md](
 | BBBBB | Six applications for State distress aid list only the commissioners' pay when asked about health benefits, and answer "N/A" on hotel stays. The Township's records show both | about $62,000 to $83,000 a year in coverage; $3,493 to $11,745 in hotel bills per form | Strong on the words and payments |
 | CCCCC | Residents were told the medical school pays full local tax. The State was told it causes a permanent loss | over $3 million a year | Strong on the words; both can be true |
 | DDDDD | The State was told of "financial distress". Residents heard "very strong" 32 days later. Savings and surplus grew while the aid came in | up $6,109,755, 2016 to 2020 | Strong on the figures; much was set aside for tax appeals |
-| EEEEE | Closed meetings: a stock sentence on when the public can learn more, approvals up to 203 days later, and no release of minutes found | 180 nights since 2015 | Medium; posted records are incomplete |
+| EEEEE | Closed meetings: a stock sentence on when the public can learn more, approvals up to 203 days later, and minutes given only to people who ask (corrected) | 180 nights since 2015 | Medium; posted records are incomplete |
 | FFFFF | The State was told the rescue squad ended partly because of "a financial fraud". Residents heard only of "some wrongdoings" | $131,527 | Strong on the words |
 
 ### Added in the twenty-fourth review
@@ -378,6 +378,24 @@ Details are in [HOUSING_SEWER_AND_TRUST_FUNDS.md](HOUSING_SEWER_AND_TRUST_FUNDS.
 | ZZZZZZ | The Township has given conflicting answers on whether non-union staff still get longevity pay. It told the State twice that it had ended it, while its pay ordinances still included it | Who was paid isn't shown | Strong on the words |
 | AAAAAAA | In January 2023 the Board raised the ceiling on its own members' pay from $2,250 to $6,250 a year. Nobody mentioned it at the introduction or the hearing. Eight months later it was put back | $20,000 a year allowed; $0 extra paid | Strong; it may have been a slip or a dropped idea |
 | BBBBBBB | Most pay ordinances pass months after they take effect. None of the 12 mentions that voters can petition against some raises | up to 731 days late | Strong on the dates; it reaches few jobs |
+
+### Added in the thirty-second review
+
+Details are in [WHAT_WAS_WITHHELD.md](WHAT_WAS_WITHHELD.md). This round searched all posted minutes from 2008 to 2026 for refusals, tested each reason and weighed why it was given.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| CCCCCCC | A $1,000,000 settlement with an apartment builder was signed before residents heard of it. The Township's lawyer had said the Board should approve it in public. I found no vote and no zoning hearing | $1,000,000 | Strong on the words and the money. A private authorization may exist |
+| DDDDDDD | The Board approved the medical school's tax and bond agreements while telling residents they couldn't read them. No signed copy is posted | up to 30 years of tax terms | Strong; the main terms were read aloud |
+| EEEEEEE | A commissioner's economic advisory committee stopped keeping minutes after a records request reached them. "I no longer have a public document," Evans said | $17,200 for its consultant | Strong on the words; the law may allow it |
+| FFFFFFF | The Township budget was a closed-session subject on at least five nights. The law's list of private subjects doesn't include a budget | five nights, 2019 to 2022 | Strong on the words. State aid was probably part of it |
+| GGGGGGG | Closed-session minutes from 2005 weren't approved until October 2014. Some of 2008 to 2013 also waited years | up to 9.7 years | Strong |
+| HHHHHHH | The Township bought an occupied building with an open fire alarm violation. I found no word of it to residents until one asked for the file | $900,000 purchase | Strong; money was held back for the repair |
+| IIIIIII | A police study was finished before the Board voted to pay for it, then refused to the police union | $12,000 | Strong on the dates; the refusal rests on the union's account |
+| JJJJJJJ | The Board adopted a redevelopment plan for its Franklin Avenue land while still withholding the developers' proposals for it | three proposals | Strong; talks were still open |
+| KKKKKKK | Residents were told every document needs a records request, even some already public. The Board approved 3.3 times as much for its outside records lawyer in 2025 as in 2019 | $791,399.58 over seven years | Strong on the words and the contracts |
+| LLLLLLL | Three times a resident said the Township had answered that no record existed, and an official then said there was one | three cases | Medium; it rests on residents' accounts |
+| MMMMMMM | Ten of 298 closed-session notices name what was discussed. The rest only list permitted topics, such as "litigation". A judge rejected that kind of notice in 1995 | 298 nights since 2009 | Strong on the count; the legal reading is mine |
 
 ## 1. Gifts during a no-bid contract
 

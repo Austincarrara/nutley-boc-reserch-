@@ -1,6 +1,6 @@
 # Action plan: what to do next
 
-Written December 25, 2026, and updated December 26. This turns the thirty-one reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
+Written December 25, 2026, and updated December 26. This turns the thirty-two reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
 
 ## Before December 31, 2026
 
@@ -18,7 +18,7 @@ A fifth, on ambulance billing: *"The contract with the ambulance billing firm en
 
 A sixth, on affordable housing: *"The 65-apartment Kingsland Street project isn't on the State's tax credit lists for 2024, 2025 or 2026. Has it applied, and when will it be built?"*
 
-A seventh, on closed meetings: *"The Board approves its closed-session minutes. Which ones since 2015 have been released to the public, and where can residents read them?"*
+A seventh, on closed meetings: *"The Township gives closed-session minutes only to people who file a request. Which ones since 2015 no longer need to be secret, and will you post them?"*
 
 An eighth, on Storm Ida: *"The storm accounts still hold $1.79 million, more than the $1.29 million the Township borrowed for them. What will that money be used for?"*
 
@@ -36,12 +36,14 @@ A fourteenth, on sewer bills: *"On June 26, 2024 the Board was told the budget c
 
 A fifteenth, on the yearly spending limit: *"Residents have been told many times that the spending room the Board saves had never been used. The 2010, 2011, 2014, 2016 and 2017 budget sheets show spending over the normal limit. Which is right?"*
 
-Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract, Letter 14 for the housing papers, Letter 15 for the closed-session minutes, Letter 16 for the storm money, Letter 17 for the emergency vehicles and payrolls, Letter 18 for the pension case and the police settlement, Letter 19 for the unposted agreements and money certificates, Letter 20 for the school board's closed sessions on property, Letter 21 for the missing votes and the flood study, Letter 22 for the Roche lawsuits, Letter 23 for approved minutes that were never posted, Letter 24 for the spending limit calculations, Letter 25 for the under-limit orders, and Letter 26 for longevity and pay ordinances. The answers may be perfectly good.
+A sixteenth, on what the Board keeps private: *"In February 2019 residents were told a $1,000,000 settlement with an apartment builder had already been signed. Which vote approved it?"*
+
+Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract, Letter 14 for the housing papers, Letter 15 for the closed-session minutes, Letter 16 for the storm money, Letter 17 for the emergency vehicles and payrolls, Letter 18 for the pension case and the police settlement, Letter 19 for the unposted agreements and money certificates, Letter 20 for the school board's closed sessions on property, Letter 21 for the missing votes and the flood study, Letter 22 for the Roche lawsuits, Letter 23 for approved minutes that were never posted, Letter 24 for the spending limit calculations, Letter 25 for the under-limit orders, Letter 26 for longevity and pay ordinances, and Letter 27 for the apartments settlement, the medical school agreements and six closed sessions. The answers may be perfectly good.
 
 ## What I recommend
 
 1. **Send Letters 1 and 9 first.** Letter 1 asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it. Letter 9 is about the December 31 deadline above.
-2. **Send Letters 2 to 5, then Letters 8 and 10 to 26, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
+2. **Send Letters 2 to 5, then Letters 8 and 10 to 27, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
 3. **Ask the State what only the State can answer** (Letters 6 and 7).
 4. **Look up the party committees by hand** on the State election commission's site, which blocks automated reading. Check gifts to the Nutley and Essex County committees of both parties from 2018 on, and compare the givers with Township vendors. Nobody has done this yet ([NNNN](PARTY_COMMITTEES_AND_SOURCES.md)).
 5. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
@@ -49,7 +51,7 @@ Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 pape
 
 ## The strongest findings, in order
 
-This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 26 are at the end only because they were added later. By score they rank 1st, 10th, 27th, 6th, 48th, 16th, 57th, 52nd and 22nd.
+This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 28 are at the end only because they were added later. By score they rank 1st, 10th, 29th, 6th, 51st, 18th, 60th, 55th, 24th, 15th and 17th.
 
 | | Finding | What would settle it | If it's innocent | If it isn't |
 |---|---|---|---|---|
@@ -79,6 +81,8 @@ This is the order I'd act in. It weighs how solid the records are, how much publ
 | 24 | Evans told the Board the 2024 budget couldn't pass without moving sewer costs off the tax bill. Residents weren't told. The budget met the State's limit by $764.02, using $961,381.83 of room I can't trace ([OOOOOO](HOUSING_SEWER_AND_TRUST_FUNDS.md#oooooo-the-sewer-move-and-the-public-vote-it-avoided)) | The State's limit calculations for 2022 to 2024 | The State has figures that weren't posted | The budget should have been cut, or put to the voters |
 | 25 | One builder got three Parks orders just under the bid limit, two of them beside a supplier's and two first charged to the chambers' rescue money ([PPPPPP](SUGGESTED_QUERIES_TESTED.md)) | The quotes, orders and invoices | Separate jobs, properly quoted | One job was divided to avoid public bids |
 | 26 | Residents were told on ten nights that the spending room saved each year had never been used or needed. The budget sheets show five budgets that used it ([YYYYYY](HOUSING_SEWER_AND_TRUST_FUNDS.md#yyyyyy-the-spending-room-residents-were-told-was-never-used)) | The State's limit worksheets for 2010 to 2024 | Evans meant the Board never chose to spend it, because the oldest room expires anyway | Residents heard the wrong history at seven public hearings on raising the limit |
+| 27 | A $1,000,000 settlement with an apartment builder was signed before residents heard of it. The Township's lawyer had said it needed a public vote, and I found none ([CCCCCCC](WHAT_WAS_WITHHELD.md)) | The agreement, who signed it and any Board authorization | The Board authorized it in closed session and the money was used well | A deal over the Township's own mistakes was closed without a vote |
+| 28 | The Board approved the medical school's tax and bond agreements while residents were told they couldn't read them. No signed copy is posted ([DDDDDDD](WHAT_WAS_WITHHELD.md)) | The five signed agreements | They were always available at Town Hall once signed | Residents have lived ten years with tax terms they can't read online |
 
 Also worth asking about later: the data center plan's 30-year rule and whether an agreement for that site exists ([NNN](SPILL_DATA_CENTER_AND_BIDS.md)), the tree contract's "low bidder" claim ([OOO](SPILL_DATA_CENTER_AND_BIDS.md)), the rescue money spent on the Board's own chambers ([X](PURCHASING_AND_GRANTS.md)), the unsigned vote sheet for RES 349-25 ([DD](ABSENCES_AND_ABSTENTIONS.md)), and the storm reserve ([VV](TAX_DEALS_AND_RESERVES.md)). The dates Commissioner Evans joined two hospital boards ([AAAA](EARLIER_RESEARCH_REVIEW.md)) and the school board president's Township job ([BBBB](EARLIER_RESEARCH_REVIEW.md)) are questions for the State's Local Finance Board and School Ethics Commission. Each report ends with its own full list.
 
@@ -728,6 +732,30 @@ The State holds the same calculations. If the Township has none, ask the Divisio
 
 ---
 
+## Letter 27: the apartments settlement, the medical school agreements and six closed sessions
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records.
+>
+> 1. The settlement agreement on the apartments at 113 East Centre Street, announced on February 5, 2019, with Exhibit A, and any resolution or minutes showing that the Board authorized it.
+> 2. Any report, memo or recommendations from the outside legal review of the Code Enforcement Department under Resolutions 8-19 and 214-19.
+> 3. The signed agreements for the medical school approved in August 2016: the financial agreement (Ordinance 3346), the redevelopment agreement (Resolution 199-16), and the project structure, redeveloper contribution and pledge agreements (Resolution 198-16).
+> 4. Minutes of the closed sessions of September 17, 2019, June 4, 2020, February 2, 2021, March 16, 2021, June 15, 2021 and February 1, 2022, as far as they concern the municipal budget or State aid.
+> 5. The proposals received by October 1, 2021 for the Township's property on Franklin Avenue, as released in 2022.
+> 6. Any written policy on which records residents may have without a written request.
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction. Tenants' names and home addresses may be redacted.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+---
+
 ## What to do with the answers
 
 | If you get | Then |
@@ -755,7 +783,7 @@ The State holds the same calculations. If the Township has none, ask the Divisio
 | Affordable housing tax credits | State Housing and Mortgage Finance Agency |
 | Who qualifies for the State health plan | State Division of Pensions and Benefits |
 | Refused records requests | Government Records Council, or Superior Court |
-| Minutes that aren't available | The Clerk first, then Superior Court (N.J.S.A. 10:4-16) |
+| Minutes that aren't available, or closed-session notices that don't say what is discussed | The Clerk first, then Superior Court (N.J.S.A. 10:4-16) |
 | Property tax values | The Township's assessor, then the Essex County Board of Taxation |
 
 You can also raise any of these in the public part of a Board meeting. A question like "Has the $250,000 for 434 Centre Street been received?" is fair and easy to answer.

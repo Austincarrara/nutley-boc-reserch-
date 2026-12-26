@@ -8,7 +8,7 @@ ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTI
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
 PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md,
 PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md, NOTICES_RATES_AND_PRICES.md, EARLIER_RESEARCH_REVIEW.md,
-DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md, DISTRESS_AID_AND_CLOSED_SESSIONS.md, STORM_MONEY_AND_OLD_PROJECTS.md, WEIGHTS_AND_DATA_FIXES.md, THIRD_PARTY_VIEWS.md, PAYROLL_AND_CASH_CHECK.md, HOW_IT_UNFOLDED.md, HOW_TO_READ_THE_EVIDENCE.md, MEETINGS_WITHOUT_MINUTES.md, SUGGESTED_QUERIES_TESTED.md, LIMITS_LIFTED.md, WHAT_RESIDENTS_COULD_SEE.md, TAXES_AND_VALUES_COMPARED.md, NEWS_AND_BUSINESS_STATEMENTS.md, PAY_ORDINANCES.md, START_HERE.md and HOW_RELIABLE_IS_THIS.md are listed below; the script exits with status 1 if any of them no longer matches. It proves that words and
+DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md, DISTRESS_AID_AND_CLOSED_SESSIONS.md, STORM_MONEY_AND_OLD_PROJECTS.md, WEIGHTS_AND_DATA_FIXES.md, THIRD_PARTY_VIEWS.md, PAYROLL_AND_CASH_CHECK.md, HOW_IT_UNFOLDED.md, HOW_TO_READ_THE_EVIDENCE.md, MEETINGS_WITHOUT_MINUTES.md, SUGGESTED_QUERIES_TESTED.md, LIMITS_LIFTED.md, WHAT_RESIDENTS_COULD_SEE.md, TAXES_AND_VALUES_COMPARED.md, NEWS_AND_BUSINESS_STATEMENTS.md, PAY_ORDINANCES.md, WHAT_WAS_WITHHELD.md, START_HERE.md and HOW_RELIABLE_IS_THIS.md are listed below; the script exits with status 1 if any of them no longer matches. It proves that words and
 figures were copied correctly. It cannot prove that I read them the right way. Checks against audit
 figures need the audit PDFs in data/pdfs; without them the script skips those checks and says how many.
 It does not rebuild thirty-eight hand-made tables: pay_ceilings_by_job.csv (read from four pay ordinances; every figure is looked up on its page below), old_bill_list_totals.csv and old_payments_named_firms.csv (read from the scanned minutes of 2010 to 2015; the totals and amounts are checked against the pages below), posting_times.csv (upload times given by the Township's and the schools' file servers), essex_tax_comparison.csv, assessment_evenness.csv and property_values_vs_sales.csv (from State tax and sale files), garbage_price_by_town.csv (from three towns' papers and one news summary), payroll_by_pay_date.csv (every amount is looked up on its page below), overtime_by_department.csv, cash_paid_vs_approved.csv, cash_paid_lines.csv (from the audits, looked up on each page below), newsletter_votes_2026.csv, meeting_recordings_2026.csv, essex_tax_rates.csv (from State tables), pension_case_timeline.csv and third_party_views.csv (from outside websites), payment_fixes.csv (applied to the payments before any check runs), bill_list_check.csv, findings_index.csv (the script fills in its last four columns) and table_guide.csv (all checked below), organizations.csv (from IRS files), shared_officers.csv,
@@ -3790,6 +3790,213 @@ check('public relations payments', (len(_g), round(sum(r[1] for r in _g), 2)), (
 _go = [r[0] for r in _g if len({float(x or 0) for x in r[2:]}) > 1]
 check('charged to Finance alone', (_go[0], _go[-1], len(_go), all(float(r[3] or 0) == r[1] for r in _g if r[0] in _go)), ('2023-03-07', '2024-02-20', 12, True))
 
+# ---------- thirty-second review: WHAT_WAS_WITHHELD.md (CCCCCCC to MMMMMMM) ----------
+# 1. closed sessions since 2009: the subject each notice gives, read from the minutes and the signed forms by one method
+_SUB32 = re.compile(r'(?:move[sd]?\s+into|proceed to|go(?:ing)? into|into) (?:a |an )?(?:closed|executive)[^.]{0,30}sess\w*,?(?: in order)?(?: to)?(?: for)?(?: the purpose of)?(?: discuss\w*)?:?(?=(.{0,420}))', re.I)
+_END32 = re.compile(r'BE IT FURTHER|FURTHER RESOLVED|BE IT RESOLVED|COMMISSIONER|MAYOR|MADAM|THE CLERK|DEPUTY|MR\. |MS\. |WHEREAS|adversely', re.I)
+_KIND32 = {'litigation': 'litigat', 'contract_talks': 'negotiat|contract', 'personnel': 'personnel', 'legal_advice': 'legal|attorney', 'property': r'propert|acquisition|real estate', 'budget': 'budget', 'safety': 'safety|security'}
+_nights32, _stock32 = {}, set()
+for f, p, t in q("""select source_file,page_number,text from pages where source_file GLOB '20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*' and source_file>='2009' and source_file not like '%lanning%'
+        and source_file not like '%oning%' and source_file not like '%_agenda_%' and (lower(text) like '%closed%sess%' or lower(text) like '%executive%sess%') order by 1,2"""):
+    _T = flat(t); _U = _T + ' ' + page(f, p + 1)[:1500]
+    for m in _SUB32.finditer(_U):
+        if m.start() > len(_T): break
+        s = _END32.split(m.group(1))[0].strip(' .,;:')[:300]
+        if re.search('|'.join(_KIND32.values()), s, re.I): _nights32.setdefault(f[:10], []).append((f, p, s))
+    if re.search(r'adversely\s+affect', _U, re.I): _stock32.add(f[:10])
+_NAMED32 = {   # nights whose notice names a company, a case, a site or an ordinance (read by eye; the words are checked)
+    '2015-07-07': ('2015-07-07_minutes', 16, 'legal advice regarding Hoffman LaRoche', 'the Roche site and affordable housing'), '2015-09-15': ('2015-09-15_minutes', 74, 'Ongoing Litigation with Hoffman La Roche', 'the Roche lawsuit'),
+    '2015-09-23': ('2015-09-23_minutes', 20, 'Ongoing Litigation with Hoffman La Roche', 'the Roche lawsuit'), '2017-03-07': ('2017-03-07_resolution', 4, 'Contract Negotiations - Prism', 'Prism, affordable housing and a cell tower'),
+    '2017-08-15': ('2017-08-15_resolution', 13, 'Potential Litigation - COAH', 'the affordable housing case'), '2018-07-03': ('2018-07-03_minutes', 5, 'Phase IIA Redevelopment Plan of the Roche site', 'a plan for the Roche site'),
+    '2019-03-05': ('2019-03-05_resolution', 13, 'Redevelopment of the Ciccolini Property', 'the Ciccolini property'), '2020-02-18': ('2020-02-18_resolution', 17, 'Diamond Springs', 'the Diamond Spring lawsuit'),
+    '2022-02-01': ('2022-02-01_minutes', 52, 'contract negotiations for the Ciccolini Property and 2022 Municipal Budget', 'the Ciccolini property and the 2022 budget'), '2022-11-01': ('2022-11-01_resolution', 52, 'Legal Advice on Ordinance No. 3501', 'Ordinance 3501')}
+for d, (pre, p, w, _) in _NAMED32.items(): packet(pre, p, w)
+_yn32 = lambda x: 'yes' if x else 'no'
+rows = []
+for d, L in sorted(_nights32.items()):
+    s = ' | '.join(x[2] for x in L)
+    rows.append((d, *(_yn32(re.search(k, s, re.I)) for k in _KIND32.values()), _yn32(d in _NAMED32), _NAMED32.get(d, ('',) * 4)[3], _yn32(d in _stock32), L[0][0], L[0][1]))
+save('closed_session_subjects.csv', ['night', *_KIND32, 'names_what_it_was_about', 'what_it_names', 'stock_sentence_on_release', 'file', 'page'], rows)
+check('closed nights with a stated subject since 2009', (len(rows), min(_nights32), max(_nights32), len(_NAMED32), sum(d in _stock32 for d in _nights32), set(_NAMED32) <= set(_nights32)), (298, '2009-05-05', '2026-10-20', 10, 297, True))
+check('closed nights naming the budget', sorted(d for d, L in _nights32.items() if re.search('budget', ' '.join(x[2] for x in L), re.I)), ['2019-09-17', '2021-02-02', '2021-03-16', '2021-06-15', '2022-02-01'])
+_kel = sorted(d for d in _nights32 if '2020-05-19' <= d <= '2022-11-01')
+check('closed nights from Kelly joining to November 1, 2022', (len(_kel), [d for d in _kel if d in _NAMED32], [d for d in _kel if re.search(_KIND32['property'], ' '.join(x[2] for x in _nights32[d]), re.I)]), (49, ['2022-02-01', '2022-11-01'], ['2022-02-01']))
+
+# 2. closed minutes approved years late (GGGGGGG)
+_LATE32 = [  # sessions held in, oldest night listed, nights listed, what happened, date, file, page, words
+    ('January to June 2008', '2008-01-02', 6, 'listed on the agenda; no minutes of that night are on file', '2008-12-02', '2008-12-02_agenda', 1, 'January 2, 2008'),
+    ('July to October 2008', '2008-07-01', 5, 'listed on the agenda; no minutes of that night are on file', '2008-12-16', '2008-12-16_agenda', 1, 'July 1, 2008'),
+    ('2012', '2012-01-20', 18, 'approved 5-0', '2014-04-15', '2014-04-15_minutes', 3, 'January 20th, January 25th, February 7th'),
+    ('2013', '2013-01-15', 18, 'approved 5-0', '2014-04-15', '2014-04-15_minutes', 4, 'January 15th, February 19th, March 5th'),
+    ('2011', '2011-02-01', 7, 'approved 5-0', '2014-08-05', '2014-08-05_agenda', 1, '2/1/11, 4/7/11, 8/16/11'),
+    ('2014, to May', '2014-02-04', 7, 'approved 5-0', '2014-08-05', '2014-08-05_agenda', 1, '2/4/14, 2/18/14, 3/4/14'),
+    ('2005', '2005-01-18', '', 'approved on two yes votes (Tucci and Evans, each excepting some nights); three abstained', '2014-10-07', '2014-10-07_minutes', 41, 'January 18th, March 14th, May 3rd, and August 2nd'),
+    ('2007', '2007-02-07', '', 'approved on two yes votes (Tucci and Evans); three abstained', '2014-10-07', '2014-10-07_minutes', 43, 'February 7th and August 20th'),
+    ('2008', '2008-03-04', '', 'approved on three yes votes; two abstained', '2014-10-07', '2014-10-07_minutes', 44, 'March 4th and March 18th'),
+    ('2009', '2009-01-06', '', 'approved on four yes votes; one abstained', '2014-10-07', '2014-10-07_minutes', 44, 'with the exception of January 6th'),
+    ('2010', '2010-01-26', '', 'approved on four yes votes; one abstained', '2014-10-07', '2014-10-07_minutes', 45, 'January 26th, August 17th, and November 9th')]
+rows = []
+for a, old, n, w, d, pre, p, words in _LATE32:
+    rows.append((a, old, n, w, d, (dt.date.fromisoformat(d) - dt.date.fromisoformat(old)).days, found(pre, p, words), p))
+save('closed_minutes_approved_late.csv', ['sessions_held', 'oldest_night_named', 'nights_listed', 'what_happened', 'date', 'days_after_the_oldest_night', 'file', 'page'], rows)
+check('days late', [r[5] for r in rows], [335, 168, 816, 455, 1281, 182, 3549, 2799, 2408, 2100, 1715])
+check('2005 minutes in years', round(3549 / 365.25, 1), 9.7)
+packet('2008-01-02_minutes', 12, 'within the next thirty days'); packet('2014-10-07_minutes', 41, 'clean up some of the things that had not been done in the past'); packet('2014-10-07_minutes', 42, 'A simple majority of those not abstaining is enough')
+packet('2014-10-07_agenda', 1, 'Executive Session Minutes 2005, 2007, 2008, 2009 & 2010'); check('minutes on file for December 2008', [f for f in FILES if f.startswith('2008-12') and 'minutes' in f and 'other_board' not in f], [])
+
+# 3. the $1 million settlement (CCCCCCC): the money in seven audits, and no vote among the resolution numbers
+_SET32 = {2019: (300000, 300000, 0), 2020: (250000, 440000, 110000), 2021: (250000, 580000, 110000), 2022: (200000, 670000, 110000), 2023: (0, 560000, 110000), 2024: (0, 450000, 110000), 2025: (0, 340000, 110000)}
+_bal = 0
+for y, (got, end, used) in _SET32.items():
+    if got: in_audit(y, 'Litigation Settlement', got)
+    in_audit(y, 'Litigation Settlement', end)
+    if used: in_audit(y, 'Reserve for Litigation Settlement', used)
+    _bal += got - used; check(f'settlement balance {y}', _bal, end)
+save('settlement_money.csv', ['year', 'received', 'used_in_the_budget', 'left_at_year_end'], [(y, a, c, b) for y, (a, b, c) in _SET32.items()])
+check('settlement totals', (sum(v[0] for v in _SET32.values()), sum(v[2] for v in _SET32.values()), round(700000 / 18, 2)), (1000000, 660000, 38888.89))
+_num32 = set()
+for t, in q("select text from pages where source_file>='2018-12-01' and source_file<'2019-12-31' and (source_file like '%_agenda_%' or source_file like '%_resolution_%') and source_file not like '%lanning%' and source_file not like '%oning%'"):
+    _num32 |= {(m.group(2), int(m.group(1))) for m in re.finditer(r'\b0*(\d{1,3}) ?- ?(18|19)\b', flat(t))}
+check('every number from December 18, 2018 to March 2019 is on file', [f'{n}-{y}' for y, a, b in (('18', 307, 336), ('19', 1, 98)) for n in range(a, b + 1) if (y, n) not in _num32], [])
+check('items about a settlement, June 19, 2018 to the end of 2019', sorted({(d, m) for d, m in q("select meeting_date,measure_id from agenda_items where meeting_date between '2018-06-19' and '2019-12-31' and lower(description) like '%settle%'")}),
+      [('2018-10-16', 'RES 238-18'), ('2019-03-05', 'RES 69-19'), ('2019-12-03', 'RES 324-19')])
+for pre, p, w in [('2018-06-19_minutes', 85, 'Permits were issued. Application was submitted. It was reviewed.'), ('2018-06-19_minutes', 85, 'you need to go to the Board of Adjustment to address it'), ('2018-06-19_minutes', 86, 'whether or not there was a miss in that evaluation at that time'),
+        ('2018-06-19_minutes', 100, "it's going to have to be formally approved by the board, which means that it should be in public"), ('2018-09-18_minutes', 49, "it's a potential litigation matter, and I'm not at liberty to discuss it in detail"), ('2018-12-18_minutes', 58, "There's no formal agreement"),
+        ('2019-02-05_minutes', 29, "we've now reached a settlement, and that settlement agreement has been signed"), ('2019-02-05_minutes', 34, 'there were some mistakes that were made'), ('2019-02-05_minutes', 34, 'what are the legal risks that we face'),
+        ('2019-02-05_minutes', 37, 'it will be made public starting tomorrow'), ('2019-02-05_minutes', 38, 'an appropriate settlement of the potential litigation'), ('2018-12-31_agenda', 2, '336-18'), ('2019-01-02_resolution', 11, 'Archer'), ('2019-05-21_minutes', 21, 'It is fully funded')]: packet(pre, p, w)
+check('paid for the Code Department review', paid("replace(upper(vendor),' ','') like 'ARCHER%GREINER%' and po_number in ('19-01154','20-03091')"), 15200.19)
+
+_zon32 = q("select source_file,text from pages where source_file GLOB '20[0-9][0-9]-*' and source_file like '%oning%' and source_file>='2018-06' and source_file<'2021'")
+_SITE32 = re.compile(r'\b(109|113|117|119)\b[^.]{0,12}East Cent', re.I)
+check('the search finds the site in the 2018-2019 agendas and minutes', any(_SITE32.search(flat(t)) for t, in q("select text from pages where source_file GLOB '201[89]-*' and lower(text) like '%east cent%' and source_file not like '%oning%'")), True)
+check('zoning files after June 2018 that name the site', (len({f for f, _ in _zon32}), sorted({f for f, t in _zon32 if _SITE32.search(flat(t))})), (66, []))
+_pl32 = q("select source_file,text from pages where source_file GLOB '20[0-9][0-9]-*' and lower(source_file) like '%planning%' and source_file>='2018-06' and source_file<'2021'")
+check('planning files after June 2018 that name the site; none from 2020 is on hand', (len({f for f, _ in _pl32}), max(f[:4] for f, _ in _pl32), sorted({f for f, t in _pl32 if _SITE32.search(flat(t))})), (65, '2019', []))
+# the settlement was to pay for the revaluation, which cost about half the estimate
+for y, a in ((2019, 550000.00), (2021, 435775.71), (2023, 31210.00), (2025, 31210.00)): in_audit(y, 'Revaluation of Property', a) if y != 2019 else in_audit(y, 'Reserve for Revaluation of Property', a)
+check('revaluation cost', round(550000 - 31210.00, 2), 518790.00)
+found('undated_financial_2026_Adopted_Municipal_Budget', 27, 'Reserve for Litigation Settlement 08-246 110,000.00 110,000.00 110,000.00')
+found('2019-02-05_minutes', 36, 'the monies that we collect will be set aside to offset that cost'); found('2019-02-05_minutes', 36, 'almost a million dollars in costs')
+
+# 4. the outside lawyer for records and open-meetings law (KKKKKKK), from the signed or read-out resolutions
+_LAW32 = [(2019, '276-18', 35000, '2018-12-04_resolution', 4), (2019, '248-19', 5000, '2019-10-15_resolution', 8), (2019, '339-19', 8500, '2019-12-17_resolution', 18), (2019, '72-20', 7100, '2020-03-17_resolution', 25),
+    (2020, '294-19', 35000, '2019-11-18_resolution', 25), (2020, '171-20', 15000, '2020-08-11_resolution', 5), (2020, '193-20', 60000, '2020-09-01_resolution', 8), (2021, '300-20', 65000, '2020-12-15_resolution', 3), (2021, '297-21', 45000, '2021-11-04_resolution', 31),
+    (2022, '346-21', 85000, '2021-12-07_minutes', 23), (2022, '351-22', 50000, '2022-12-06_resolution', 20), (2023, '322-22', 85000, '2022-11-14_resolution', 3), (2024, '265-23', 60000, '2023-11-09_minutes', 20), (2024, '36-25', 53000, '2025-02-04_minutes', 24),
+    (2025, '291-24', 75000, '2024-10-15_minutes', 25), (2025, '246-25', 25000, '2025-09-16_resolution', 3), (2025, '378-25', 65000, '2025-12-16_resolution', 50), (2025, '52-26', 17799.58, '2026-03-03_resolution', 12), (2026, '301-25', 75000, '2025-11-05_minutes', 30), (2027, '297-26', 75000, '2026-11-05_resolution', 5)]
+rows = [(y, 'RES ' + r, f'{a:.2f}', found(pre, p, f'{a:,.2f}' if a % 1 else f'{a:,}'), p) for y, r, a, pre, p in _LAW32]
+save('records_law_contracts.csv', ['contract_year', 'resolution', 'approved', 'file', 'page'], rows)
+_ly = {y: round(sum(x[2] for x in _LAW32 if x[0] == y), 2) for y in range(2019, 2028)}
+check('records-law contracts by year', _ly, {2019: 55600, 2020: 110000, 2021: 110000, 2022: 135000, 2023: 85000, 2024: 113000, 2025: 182799.58, 2026: 75000, 2027: 75000})
+check('2025 against 2019', (round(_ly[2025] / _ly[2019], 1), round(sum(_ly[y] for y in range(2019, 2026)), 2), round(_ly[2025] / 700)), (3.3, 791399.58, 261))
+for pre, p, w in [('2020-09-01_resolution', 8, 'significant volume of the OPRA requests'), ('2018-11-20_minutes', 42, 'so we can track when we produce documents to the public'), ('2019-02-19_minutes', 84, 'the need to file an OPRA request is a standard policy'), ('2020-02-04_minutes', 83, "Every document has to be OPRA'd"),
+        ('2016-12-20_minutes', 41, 'all issues have to be OPRA'), ('2018-04-17_minutes', 57, "You don't have to OPRA it"), ('2024-10-15_minutes', 24, '700 individual requests'), ('2014-12-31_minutes', 14, 'available by an OPRA request')]: packet(pre, p, w)
+
+# 5. every refusal, delay or "can't discuss" worth listing, with the reason given and a test of that reason
+_LAWYER, _TALKS, _DRAFT, _NOTPUB, _NOREC, _ASK, _PERS, _ORDER, _NONE = ('a lawsuit or lawyer\'s advice', 'talks still under way', 'not final yet', 'not a public document or not before the Board',
+    'no such record', 'file a records request', 'personnel or police records', 'a court, State or prosecutor\'s limit', 'no reason recorded')
+# label, case, date, who, a lawyer said it, words, file prefix, page, kind of reason, how it came out, what it then showed, does the reason hold up, why or why not, my reading of why, how sure
+_CASE32 = [
+ ('CCCCCCC', 'Talks over 18 apartments built without zoning approval, then the $1,000,000 settlement', '2018-09-18', 'Township Attorney Genitempo', 1, "it's a potential litigation matter, and I'm not at liberty to discuss it in detail", '2018-09-18_minutes', 49, _LAWYER, 'the Township told residents', 'a mistake, late step or wrong answer', 'partly', 'Lawsuit talks may be private. Genitempo had also said the deal should be approved in public, and no vote is on file', 'Legal risk: the Township had issued the permits itself', 'high'),
+ ('DDDDDDD', 'The medical school tax and bond agreements the Board approved that night', '2016-08-02', 'special counsel Inglesino', 1, "They're still deliberative", '2016-08-02_minutes', 33, _DRAFT, 'not found', 'not known', 'partly', 'Drafts may be withheld, but the Board voted on these the same night "in the forms attached"', 'Papers held until every party signed, so residents could question a summary and not the text', 'medium'),
+ ('EEEEEEE', 'What the economic advisory committee discussed', '2016-08-16', 'Evans', 0, 'I no longer have a public document', '2016-08-16_minutes', 62, _NOREC, 'not found', 'not known', 'partly', 'An advisory body need not keep minutes. Evans said the minutes stopped after a request had reached them', 'To keep the discussion from being requested', 'high'),
+ ('EEEEEEE', 'The $17,200 inventory, survey and plan from the committee\'s consultant', '2016-08-16', 'Township Attorney Genitempo', 1, "You OPRA'd it and you received it", '2016-08-16_minutes', 65, _ASK, 'a records request', 'nothing unusual', 'partly', 'It was released to the person who asked. Nothing stopped the Township from posting it', 'Habit: papers go out one request at a time', 'medium'),
+ ('FFFFFFF', 'That the 2021 budget was the subject of a closed session', '2021-06-15', 'the signed notice', 0, 'Contract Negotiations 2021 Municipal Budget', '2021-06-15_resolution', 26, _TALKS, 'not found', 'not known', 'partly', 'Contract talks are on the law\'s list of private subjects. A budget is not', 'State aid. Minutes after the session Evans said "We have made a lot of progress in negotiating our state aid"', 'medium'),
+ ('FFFFFFF', 'The Board\'s talks about a possible tax shortfall', '2020-06-04', 'Evans', 0, 'Because it involves contract negotiations, potential personnel', '2020-06-04_minutes', 36, _TALKS, 'not found', 'not known', 'partly', 'Union talks may be private. A plan for a shortfall is budget policy, and Evans then said the contracts were "in place"', 'State aid, union costs and a budget the State had not cleared', 'medium'),
+ ('GGGGGGG', 'Minutes of closed meetings from 2005 to 2010', '2014-10-07', 'Township Attorney Genitempo', 1, 'clean up some of the things that had not been done in the past', '2014-10-07_minutes', 41, _NONE, 'not found', 'not known', 'none given', 'Approved in 2014, nearly four to nearly ten years late. I found no posted copy', 'Neglect', 'high'),
+ ('HHHHHHH', 'An open fire alarm violation in the occupied building the Township bought', '2017-05-16', 'Township Attorney Genitempo', 1, "everything was confidential, as you know, when we're dealing with a contract", '2017-05-16_minutes', 59, _TALKS, 'a records request', 'a mistake, late step or wrong answer', 'partly', 'Contract talks may be private. The sale closed on June 27, 2016, and I found no word of the violation then', 'Caution during the purchase, then nobody spoke up', 'medium'),
+ ('IIIIIII', 'A $12,000 police study and who had ordered it', '2013-07-16', 'an unnamed lawyer for the Township', 1, "If Mayor sees to release the report, I'm happy to release it", '2013-07-16_minutes', 27, _NONE, 'a records request', 'a mistake, late step or wrong answer', 'none given', 'No reason is on record for refusing the police union in June 2013', 'A fight over police ranks, with a captain\'s legal claim pending', 'medium'),
+ ('JJJJJJJ', 'Developers\' proposals for the Township\'s land on Franklin Avenue', '2021-11-04', 'Township Attorney Genitempo', 1, "It would affect the town's ability to negotiate", '2021-11-04_minutes', 49, _TALKS, 'a records request', 'nothing unusual', 'partly', 'Talks may be private "until an agreement is reached", as Genitempo later put it. A copy was promised once the commissioners had reviewed them, but the plan was adopted first', 'Bargaining position', 'medium'),
+ ('KKKKKKK', 'The name of the Township\'s housing officer', '2016-12-20', 'Mayor Scarpelli', 0, "That's what I'm telling you", '2016-12-20_minutes', 41, _ASK, 'already public', 'nothing unusual', 'no', 'The Board had appointed a housing liaison by name at a public meeting on July 1, 2008', 'Habit, and a way to end the exchange', 'medium'),
+ ('KKKKKKK', 'The State\'s yearly best-practices checklist', '2018-11-20', 'Township Attorney Genitempo', 1, "it has to be OPRA'd so we can track when we produce documents to the public", '2018-11-20_minutes', 42, _ASK, 'already public', 'nothing unusual', 'partly', 'Tracking is a reason to log a request, not to require one. The Township posted the next year\'s checklist itself', 'To keep track of what goes out', 'high'),
+ ('KKKKKKK', 'The employee handbook', '2020-02-04', 'Township Attorney Genitempo', 1, "Whether or not it's a public document is another issue", '2020-02-04_minutes', 83, _NOTPUB, 'not found', 'not known', 'no', 'Genitempo had answered the same question "Yeah, sure, of course" in March 2018, and "It has to be OPRA\'d" in February 2019', 'Control over what goes out', 'medium'),
+ ('LLLLLLL', 'Closed meetings between some commissioners and school officials', '2014-10-21', 'the Clerk\'s letter, as a resident read it', 0, 'saying that there were no joint meetings', '2014-10-21_minutes', 39, _NOREC, 'a resident asked aloud', 'nothing unusual', 'partly', 'Without a quorum of both boards it was not a "joint meeting", but officials had met twice about buying property', 'A narrow reading of the question', 'medium'),
+ ('LLLLLLL', 'Developer fees collected in 2016', '2018-06-19', 'a records reply, as a resident described it', 0, 'no records existed', '2018-06-19_minutes', 61, _NOREC, 'a resident asked aloud', 'a mistake, late step or wrong answer', 'no', 'Evans said "That\'s not true" and that the reply may have been made in error', 'An error', 'medium'),
+ ('LLLLLLL', 'A police report on a minor crash of a rented fire truck', '2018-04-17', 'a records reply, as a resident described it', 0, 'the OPRA said there was no police report', '2018-04-17_minutes', 56, _NOREC, 'a resident asked aloud', 'not known', 'no', 'Petracco said "as far as I know, there was a police report" and offered it', 'An error or a misunderstanding', 'low'),
+ ('', 'Which property the Board and the school board were looking at', '2016-12-06', 'Township Attorney Genitempo', 1, 'if it gets out it could affect the ability to negotiate a deal', '2016-12-06_minutes', 68, _TALKS, 'not found', 'not known', 'yes', 'Buying property is on the law\'s list of private subjects', 'To keep the price down', 'high'),
+ ('', 'The buyer of the Roche site', '2015-06-16', 'Township Attorney Genitempo', 1, "That's not public knowledge yet", '2015-06-16_minutes', 55, _TALKS, 'the press', 'nothing unusual', 'yes', 'The sale was private and unsigned. The press named the buyer within three weeks', 'Someone else\'s deal', 'high'),
+ ('', 'What the Board said in closed session about parking on two streets', '2017-02-21', 'Township Attorney Genitempo', 1, "I'm not going to discuss in public what was discussed in executive", '2017-02-21_minutes', 57, _LAWYER, 'the Township told residents', 'nothing unusual', 'partly', 'Genitempo said legal advice and contracts came into it, and that some of it "may not be confidential"', 'Public business talked through in private first', 'medium'),
+ ('', 'The name of a degree course on the bill list', '2018-09-18', 'Evans', 0, "it's not a matter before the board or the public, because it was voted down", '2018-09-18_minutes', 50, _NOTPUB, 'the Township told residents', 'nothing unusual', 'no', 'Tucci named it minutes later and said "it\'s no secret"', 'A dispute between two commissioners', 'high'),
+ ('', 'How much the Township held in reserve', '2020-06-04', 'Evans', 0, "they're under guidance from the state", '2020-06-04_minutes', 35, _ORDER, 'already public', 'a mistake, late step or wrong answer', 'no', 'The 2018 audit had already printed $6,487,522.57 for one account alone. Evans had just said "a few million dollars" for all of them', 'The State still had to approve part of that year\'s distress aid', 'low'),
+ ('', 'Terms of the Passaic River pollution settlement', '2013-03-19', 'the resolution', 0, 'continue to remain strictly confidential', '2013-03-19_minutes', 79, _ORDER, 'a court or the State', 'nothing unusual', 'yes', 'The Township\'s lawyer had signed a confidentiality agreement in a State lawsuit', 'A legal duty', 'high'),
+ ('PPP', 'Results from the 2021 oil spill', '2021-11-30', 'Mayor Tucci', 0, 'happy to share everything and anything that he has', '2021-11-30_minutes', 104, _NONE, 'not found', 'not known', 'none given', 'This was an offer to share, and no public report follows it', "Can't tell", 'low'),
+ ('KKKKKK', 'The flood study after Storm Ida', '2022-09-20', 'Mayor Scarpelli', 0, "a month, we'll have the final report", '2022-09-20_minutes', 18, _DRAFT, 'not found', 'not known', 'partly', 'It was a draft then. More than four years have passed', "Can't tell", 'low'),
+ ('', 'How many employees lost their jobs during COVID', '2021-12-21', 'Township Attorney Genitempo', 1, "That's confidential information relative to personnel files", '2021-12-21_minutes', 35, _PERS, 'not found', 'not known', 'partly', 'Names in personnel files are private. A count is not a name', 'A real duty, stretched to cover a number', 'medium'),
+ ('', 'An old traffic study of the Roche site', '2022-01-04', 'Township Attorney Genitempo', 1, "I'm not sure if it's a public document", '2022-01-04_minutes', 29, _NOTPUB, 'not found', 'not known', "can't tell", 'Genitempo said Roche had it done, for a plan eight or nine years old', "Someone else's document", 'medium'),
+ ('JJJJJJ', 'What the data center settlement commits the Township to', '2026-10-20', 'Mayor Kelly', 0, "the attorney's communications to us are privileged communications", '2026-10-20_minutes', 58, _LAWYER, 'not found', 'not known', 'partly', 'A lawyer\'s advice is private. The signed settlement is a different document, and it isn\'t posted', 'Fear of another lawsuit', 'high'),
+ ('', 'The amount of a settlement with a railroad company', '2026-05-19', 'the resolution', 0, 'a proposed settlement agreement is being negotiated', '2026-05-19_resolution', 15, _TALKS, 'not found', 'not known', 'partly', 'Talks may be private, but the Board authorized the deal before it had a figure', 'Voted before the deal was finished', 'medium'),
+ ('', 'Records of a criminal investigation (ESX-L-1217-22)', '2022-03-15', 'the resolution', 0, "exempt from public disclosure under OPRA's criminal investigatory records exemption", '2022-03-15_minutes', 29, _PERS, 'not found', 'not known', "can't tell", 'Settled for up to $1,750 with no admission', 'Rules on police records', 'medium'),
+ ('', 'Part of a 1996 police case file (ESX-L-5996-20)', '2022-04-19', 'the resolution', 0, 'the Township produced records which were not subject to any privilege or exemption', '2022-04-19_resolution', 7, _PERS, 'a court or the State', 'a mistake, late step or wrong answer', 'no', 'A judge ruled against the Township on February 11, 2022. It appealed, then settled for up to $22,500', 'Rules on police records, read too widely', 'high'),
+ ('', 'Which property a zoning law firm was being hired to study', '2017-06-26', 'Township Attorney Genitempo', 1, "I'm not at liberty to reveal", '2017-06-26_minutes', 9, _LAWYER, 'not found', 'not known', 'partly', 'An owner had questioned the zoning, and Genitempo feared a lawsuit. The Board was voting to spend public money on it', 'Fear of a lawsuit', 'medium'),
+ ('', 'A rumored investigation', '2018-11-07', 'Township Attorney Genitempo', 1, 'I am not at liberty to comment on it', '2018-11-07_minutes', 118, _NONE, 'not found', 'not known', 'none given', 'No reason was stated', "Can't tell", 'low'),
+ ('', 'Records of the 2017 fire engine crash inquiry', '2017-08-15', 'Township Attorney Genitempo', 1, "now that we know that it's been closed", '2017-08-15_minutes', 48, _ORDER, 'a records request', 'not known', 'yes', 'The county prosecutor\'s inquiry was open until about then', 'A prosecutor\'s inquiry', 'high')]
+_GR32 = ["A deal still being talked over or unsigned", "Control over what goes out, or habit", "A duty to keep it private", "Fear of a lawsuit or of its own mistakes", "State aid being decided", "Neglect, error or a narrow answer", "A fight inside the Township", "Can't tell"]
+_MOT32 = [3, 0, 1, 1, 4, 4, 5, 0, 6, 0, 1, 1, 1, 5, 5, 5, 0, 0, 1, 6, 4, 2, 7, 7, 2, 2, 3, 0, 2, 2, 3, 7, 2]   # one group per row above, in order
+check('a motive for every case', len(_MOT32), len(_CASE32))
+rows = [(a, b, c, d, w, found(f, p, w), p, k, o, s, h, y, _GR32[g], m, u) for (a, b, c, d, _, w, f, p, k, o, s, h, y, m, u), g in zip(_CASE32, _MOT32)]
+save('withheld_cases.csv', ['finding', 'what_was_kept_back', 'date', 'who_gave_the_reason', 'their_words', 'file', 'page', 'kind_of_reason', 'how_it_came_out', 'what_it_then_showed', 'does_the_reason_hold_up', 'why_or_why_not', 'likely_motive', 'my_reading_of_why', 'how_sure'], rows)
+def _tally(i):
+    c = {}
+    for r in _CASE32: c[r[i]] = c.get(r[i], 0) + 1
+    return dict(sorted(c.items(), key=lambda x: (-x[1], str(x[0]))))
+_out32 = [r for r in _CASE32 if r[9] != 'not found']
+check('cases, spoken by a lawyer, by Genitempo', (len(_CASE32), sum(r[4] for r in _CASE32), _tally(3)['Township Attorney Genitempo']), (33, 17, 15))
+check('how the cases came out', _tally(9), {'not found': 16, 'a records request': 5, 'a resident asked aloud': 3, 'already public': 3, 'the Township told residents': 3, 'a court or the State': 2, 'the press': 1})
+check('what the 17 that came out showed', {k: sum(r[10] == k for r in _out32) for k in ('a mistake, late step or wrong answer', 'nothing unusual', 'not known')}, {'a mistake, late step or wrong answer': 6, 'nothing unusual': 9, 'not known': 2})
+check('does the reason hold up', _tally(11), {'partly': 16, 'no': 7, 'none given': 4, 'yes': 4, "can't tell": 2})
+check('likely motives', [_MOT32.count(i) for i in range(8)], [6, 6, 6, 3, 3, 4, 2, 3])
+check('how sure of the motive', _tally(14), {'medium': 17, 'high': 11, 'low': 5})
+# facts used to test the reasons
+for pre, p, w in [('2008-07-01_minutes', 26, 'is hereby appointed by the governing body of the Township of Nutley as the municipal housing liaison'), ('2016-12-20_minutes', 40, 'Dr. Joe'), ('2018-03-20_minutes', 64, 'Yeah, sure, of course'), ('2019-02-19_minutes', 87, "It has to be OPRA'd"),
+        ('2016-08-02_resolution', 7, 'in the forms attached hereto as Exhibits A, B and C'), ('2021-10-05_minutes', 41, 'we received two proposals'), ('2021-10-05_minutes', 42, "once we do, we'll provide you with a copy"), ('2022-02-15_minutes', 36, 'similar to closed session minutes'), ('2022-02-15_minutes', 37, "we're entitled to maintain until an agreement is reached"), ('2021-06-15_minutes', 13, 'We have made a lot of progress in negotiating our state aid'), ('2020-06-04_minutes', 36, 'But the contracts are in place'), ('2020-06-04_minutes', 39, 'once we get clearance from the state'), ('2020-05-05_report_2020_Intro', 4, '15% is Pending Final Approval'), ('2019-02-19_minutes', 85, 'have requested it and received it'), ('2019-02-19_minutes', 85, 'we did negotiate on the terms that the settlement agreement would be available to the public'), ('2018-05-01_minutes', 69, 'you get the executive session minutes'), ('2019-08-06_minutes', 66, 'we give them to you from the executive sessions'), ('2017-06-26_minutes', 10, "that's why I don't want to reveal everything"), ('2022-11-01_minutes', 133, 'Over a year ago we received three proposals'),
+        ('2018-04-17_minutes', 57, 'as far as I know, there was a police report'), ('2018-06-19_minutes', 62, 'they may have made that statement in error'), ('2014-10-21_minutes', 41, 'first of all, yes, there was meetings'), ('2015-07-07_minutes', 38, 'chosen to buy and redevelop the 116-acre Roche campus'), ('2018-09-18_minutes', 52, "But it's no secret"),
+        ('2020-06-04_minutes', 34, 'We have a few million dollars'), ('2020-06-04_minutes', 35, 'Not at this time'), ('2019-09-03_minutes', 4, 'the corrective action plan on the audit'), ('2022-04-19_minutes', 14, 'the court ruled in favor of'), ('2017-02-21_minutes', 57, 'Budget. We can talk about contract, budget'), ('2017-02-21_minutes', 57, 'only because those things may not be confidential'),
+        ('2016-07-19_minutes', 13, 'had signed their presale agreement'), ('2014-09-16_minutes', 44, 'there was things that were awarded before the vote'), ('2016-12-06_minutes', 69, 'like we did with the Davis property'), ('2017-05-16_minutes', 61, 'We knew there was a violation'), ('2017-06-08_minutes', 84, "You're correct"), ('2026-10-20_minutes', 59, 'unanimous consent of all 30,000 people')]: packet(pre, p, w)
+check('the 2019 checklist is posted', len([f for f in FILES if f.startswith('2019-10-15_report_2019_Best_Pr')]), 1)
+in_audit(2018, 'Pending Tax Appeals', 6487522.57)
+
+# 6. promises to release something later
+_PROM32 = [('Minutes of closed sessions', '2008-01-02', 'Mayor Cocchiola', 'within the next thirty days', '2008-01-02_minutes', 12, 'late', 'First listed for approval on December 2, 2008, 335 days later'),
+ ('Facts behind a plan to change police ranks', '2012-11-20', 'Mayor Petracco', 'I will give everyone the information that they are seeking', '2012-11-20_minutes', 13, 'partly', 'A study was done, then refused to the police union. A resident later got a two-page draft by request'),
+ ('The committee\'s notes', '2014-11-25', 'a Township lawyer the minutes don\'t name', 'we will produce those documents regardless of whether they are subject to OPRA or not', '2014-11-25_minutes', 54, 'kept', 'Released on request. The committee then stopped keeping minutes'),
+ ('Subjects of a closed meeting with school officials', '2015-07-07', 'Township Attorney Genitempo', 'Once that information is available to the public, we will release it', '2015-07-07_minutes', 41, 'not found', 'I found no release naming the subjects. The Board voted on buying two properties that fall, which may be what was discussed'),
+ ('The medical school agreements', '2016-08-02', 'special counsel Inglesino', 'at that time those documents will be available to the public', '2016-08-02_minutes', 34, 'not found', 'No signed copy is posted'),
+ ('A public vote on the apartments settlement', '2018-06-19', 'Township Attorney Genitempo', "it's going to have to be formally approved by the board, which means that it should be in public", '2018-06-19_minutes', 100, 'not found', 'Announced as already signed on February 5, 2019'),
+ ('A study of what new apartments cost the Township', '2018-08-07', 'Tucci', 'it will be for public consumption', '2018-08-07_minutes', 36, 'kept', 'Presented and put on the website in January 2019'),
+ ('The apartments settlement itself', '2019-02-05', 'Township Attorney Genitempo', 'it will be made public starting tomorrow', '2019-02-05_minutes', 37, 'kept', 'By February 19, 2019 residents had "requested it and received it"'),
+ ('Developers\' proposals for Franklin Avenue', '2021-10-05', 'Township Attorney Genitempo', "once we do, we'll provide you with a copy", '2021-10-05_minutes', 42, 'late', 'Released on request in 2022, after the redevelopment plan was adopted'),
+ ('Oil spill results', '2021-11-30', 'Mayor Tucci', 'happy to share everything and anything that he has', '2021-11-30_minutes', 104, 'not found', 'No public report found'),
+ ('The flood study', '2022-09-20', 'Mayor Scarpelli', "a month, we'll have the final report", '2022-09-20_minutes', 18, 'not found', 'No report found, though the engineer was paid $85,000')]
+save('promises_to_release.csv', ['what', 'date', 'who', 'their_words', 'file', 'page', 'result', 'what_happened'], [(a, b, c, w, found(f, p, w), p, r, h) for a, b, c, w, f, p, r, h in _PROM32])
+check('promises', [sum(x[6] == k for x in _PROM32) for k in ('kept', 'late', 'partly', 'not found')], [3, 2, 1, 5]); packet('2019-01-15_minutes', 24, 'on the website tomorrow')
+
+# 7. do refusals bunch up in the year before an election?
+_EL32 = ['2012-05-08', '2016-05-10', '2020-05-12', '2024-05-14']
+_near = lambda d: any(0 < days(d, e) <= 365 for e in _EL32)
+_mn32 = sorted({f[:10] for f in FILES if re.match(r'20(1[3-9]|2[0-6])-\d\d-\d\d_minutes_', f)}); _rn32 = sorted({r[2] for r in _CASE32 if r[2] >= '2013'})
+check('dates in the year before an election: refusals, meetings with minutes', (sum(map(_near, _rn32)), len(_rn32), sum(map(_near, _mn32)), len(_mn32)), (2, 30, 75, 317))
+
+# every other sentence WHAT_WAS_WITHHELD.md quotes from the Township's own files
+_Q32 = [('2019-02-05_minutes', 34, "on our side, there were some mistakes that were made"), ('2019-02-05_minutes', 34, "some of the things that occurred in the past can't happen again"),
+    ('2019-02-05_minutes', 35, 'the outcome was unclear as to the fact of whether or not we would prevail'), ('2018-07-03_minutes', 115, "It's with counsel. That's all I can say at this time"),
+    ('2017-06-08_minutes', 82, 'everything gets deflected to Mr. Genitempo. He is not the elected official'), ('2020-05-05_minutes', 13, 'has historically been financially very strong'),
+    ('2021-03-16_minutes', 30, 'some wrongdoings'), ('2016-08-02_minutes', 33, 'the documents themselves will not be available for public view at this time until they are executed'),
+    ('2016-08-16_minutes', 25, "are these documents available on Nutley NJ.org? MAYOR SCARPELLI: No, they're not."), ('2016-08-02_ordinance_Ord_3346', 3, 'in accordance with the terms set forth in the financial agreement'),
+    ('2019-03-05_minutes', 95, 'been on file with the clerks for the last two weeks'), ('2016-08-16_minutes', 61, "There's no minutes that are required."),
+    ('2016-08-16_minutes', 62, 'I had a document, a public document. I no longer have a public document.'), ('2016-08-16_minutes', 62, "So you don't take minutes anymore"), ('2016-08-16_minutes', 62, 'Right. I have a good memory.'),
+    ('2016-08-16_minutes', 61, "There's nothing to hide."), ('2016-08-16_minutes', 58, "I know what you're doing is not wrong by law"), ('2019-09-17_resolution', 16, 'Municpal Budget Negotiations (2019)'),
+    ('2021-03-16_minutes', 18, 'budgetary items'), ('2020-06-04_minutes', 36, "Because it involves contract negotiations, potential personnel, and we need to follow very specific guidance and rules to protect everyone's interests"),
+    ('2020-06-04_minutes', 36, 'But the contracts are in place'), ('2014-10-07_minutes', 41, 'had to summarize and put together for us other minutes'), ('2015-11-23_minutes', 23, 'currently occupied with tenants'),
+    ('2017-06-08_minutes', 84, "until I OPRA'd it. MR. GENITEMPO: You're correct."), ('2017-06-08_minutes', 83, 'I thanked you for filing your OPRA request'), ('2017-05-16_minutes', 59, "At the time, everything was confidential, as you know, when we're dealing with a contract"),
+    ('2013-07-16_minutes', 26, 'a secret study'), ('2014-09-16_minutes', 37, 'basically a two-page draft'), ('2014-09-16_minutes', 44, 'the vote should have been taken before we did it'), ('2014-09-16_minutes', 44, 'there was things that were awarded before the vote'),
+    ('2021-11-04_minutes', 49, "there's a legal reason why we're not turning them over yet"), ('2022-11-01_minutes', 130, 'practically since my first day'), ('2022-11-01_minutes', 51, 'I got them from the OPRA office when you got in'),
+    ('2016-12-20_minutes', 41, "And that all issues have to be OPRA'd? MAYOR SCARPELLI: Correct."), ('2019-02-19_minutes', 84, "the need to file an OPRA request is a standard policy we've adopted about every single document"),
+    ('2018-08-07_minutes', 36, "You don't even have to OPRA it"), ('2015-10-06_minutes', 142, 'Litigation and contract negotiations'), ('2021-08-17_resolution', 14, 'the Highfield Lane crossing will remain open'),
+    ('2019-08-06_minutes', 66, 'They may be redacted'), ('2018-05-01_minutes', 69, 'you get the executive session minutes')]
+for _pre, _p, _w in _Q32: found(_pre, _p, _w)
+for _c, _w in (('47:1A-5', 'Government records shall be made available to the public on a publicly available website to the extent feasible.'), ('47:1A-5', 'Immediate access ordinarily shall be granted to budgets, bills, vouchers, contracts'),
+    ('10:4-7', 'purely advisory bodies with no effective authority are not covered'), ('10:4-12', 'a right to receive funds from the Government of the United States'), ('10:4-13', 'the general nature of the subject to be discussed')):
+    check(f'law {_c}: {_w[:40]}', _w in flat(law('N.J.S.A. ' + _c)), True)
+
 # ---------- twenty-sixth review: WEIGHTS_AND_DATA_FIXES.md ----------
 # (_BL is worked out before the test table above is saved; see bill_list_totals)
 # MMMMM two nights whose payees aren't posted
@@ -3858,7 +4065,7 @@ _kinds = {'Printed': 'printed', 'Math': 'math', 'Not found': 'not found', 'Match
 _has = lambda r, k: k in r['rests_on'].lower()
 _cnt = {k: sum(_has(r, k) for r in _ix) for k in _kinds.values()}
 # published claims I later had to correct, by the kind of evidence that failed (HOW_RELIABLE_IS_THIS.md)
-_WRONG = {'printed': 0, 'math': 14, 'not found': 8, 'match': 2}
+_WRONG = {'printed': 0, 'math': 14, 'not found': 9, 'match': 2}
 _w = lambda k, wrong: round(1 - (wrong + .5) / (_cnt[k] + 1), 2)
 WT = {k: _w(k, n) for k, n in _WRONG.items()}; WT.update({'outside': .90, 'law reading': .70, 'recording': .95})
 MAT = {'High': 1.0, 'Medium': .6, 'Low': .3}; ORD = {'Weak': .9, 'Possible': .6, 'Likely': .3}
@@ -3943,6 +4150,15 @@ for f, said_there in [
         f'There are now {len(_I)}.', f'{_hh} of {len(_I)} score "High"', f"my sums now stand at {WT['math']:.2f}", f'Measured: {_cnt["printed"]} findings use it', *(f'{WT[k]:.2f} | Measured: {_WRONG[k]} of {_cnt[k]}' for k in ('match', 'math')),
         f'{WT["not found"]:.2f}, then cut again for missing records | Measured: {_WRONG["not found"]} of {_cnt["not found"]}', f'flagged only {_low} of the {len(_loo)} past mistakes', f'Only {_low} of the {len(_loo)} fell below', f'All {len(_loo)} came from', f'{_weak} of the {len(_I)} findings rest on', f'at least {_floor}% of the time')]:
     if said_there not in _md(f): bad.append(f'{f} should now say: {said_there}')
+# ranks quoted in two pages: the plan's later rows, the starting page's top ten, and how steady the top 14 are
+_place = {r['label']: int(r['rank']) for r in _ix}
+_nth = lambda n: f'{n}' + ('th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th'))
+_late = [_nth(_place[re.search(r'\[([A-Z]{1,7}|\d+)\]\(', l).group(1)]) for l in _md('ACTION_PLAN.md').split('\n') if re.match(r'\| (?:1[89]|2\d|3\d) \| ', l)]
+for f, said_there in [('ACTION_PLAN.md', f'Rows 18 to {17 + len(_late)} are at the end only because they were added later. By score they rank {", ".join(_late[:-1])} and {_late[-1]}.'),
+                      ('WEIGHTS_AND_DATA_FIXES.md', f'The top 14 stayed in the top 30 at least {min(round(100 * _top[k] / _N) for k in _rk[:14])}% of the time')]:
+    if said_there not in _md(f): bad.append(f'{f} should now say: {said_there}')
+_ten = [m.group(2) for m in re.finditer(r'(?m)^\| (\d+) \| ([A-Z]{1,7}|\d+) \| ', _md('START_HERE.md'))]
+check("START_HERE.md's top ten are ranks 1 to 10, in order", _ten, _rk[:10])
 
 # ---------- votes and other totals ----------
 v = dict(q("select vote,count(*) from votes where meeting_date>='2019-02-20' group by 1"))
