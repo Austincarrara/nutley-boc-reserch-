@@ -61,5 +61,6 @@ You may ask without giving your name, but then you can't appeal a refusal. This 
 | 28 | [Where does the unbilled water go?](28-unbilled-water.md) | Township Clerk |
 | 29 | [What were the terms of the Franklin Avenue land sale?](29-franklin-avenue-sale.md) | Township Clerk |
 | 30 | [Who owns the big contractors, and what did board members disclose?](30-owners-seats-disclosures.md) | Township Clerk |
+| 31 | [Who profits from the ON3 tax deals, and what did residents get?](31-who-benefits-on3.md) | Township Clerk |
 
 When an answer comes, [What to do with the answers](../ACTION_PLAN.md#what-to-do-with-the-answers) says which office handles what.

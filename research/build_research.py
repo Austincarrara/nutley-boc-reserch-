@@ -4670,6 +4670,29 @@ for d, m in q("select distinct meeting_date,measure_id from agenda_items where m
 check('votes on Prism and Roche items', (_k38, sum(n for (w, v), n in _V38.items() if v in ('NAY', 'ABSTAIN')), [_V38.get((w, 'ABSENT'), 0) for w in ('TUCCI', 'PETRACCO', 'KELLY', 'EVANS', 'SCARPELLI')]), (66, 0, [13, 9, 4, 0, 0]))
 check('no gifts found from Prism\'s side', sum(q("select count(*) from campaign_contributions where upper(contributor) like ? or upper(coalesce(employer,'')) like ?", '%' + w + '%', '%' + w + '%')[0][0] for w in ('PRISM', 'NUTCLIF', 'BAUPOST', 'DIAZ', 'GONCHAR', 'FAIELLA', 'SILLS', 'REINER', 'DMR ARCH', 'FAR PLAN', 'KOZYRA')), 0)
 
+# ---------- thirty-ninth review: WHO_BENEFITS_FROM_ON3.md (EEEEEEEEE to GGGGGGGGG) ----------
+_A39 = 'undated_financial_2025_Audit_14b4b2'
+_t39 = [('medical school', 82, 688725.42, 234508.58, 382454.88, 21082.28), ('100 Metro Boulevard', 83, 1487051.84, 506335.92, 1011510.57, 56593.63), ('200 Metro Boulevard', 84, 1776848.86, 605010.78, 1351252.85, 66256.00)]
+_r39 = []
+for b, p, full, muni, got, cty in _t39:
+    for x in (full, muni, got, cty): packet(_A39, p, f'${x:,.2f}')
+    _r39.append((b, 2025, full, got, round(full - got, 2), muni, round(got - cty, 2), round(got - cty - muni, 2), round(full * .397 / 2.699, 2), cty, round(full * 1.383 / 2.699, 2), p))
+for w in ('0.919', '0.397', '1.383', '2.699'): packet(_A39, 71, w)
+_s39 = [round(sum(r[i] for r in _r39)) for i in range(2, 11)]
+check('who gained in 2025', _s39, [3952626, 2745218, 1207408, 1345855, 2601286, 1255431, 581398, 143932, 2025373])
+check('county gets less', _s39[6] - _s39[7], 437466)
+save('on3_who_benefits.csv', ['property', 'year', 'full_tax_without_deal', 'owner_paid', 'owner_saved', 'township_share_of_full_tax', 'township_kept', 'township_kept_above_its_share', 'county_share_of_full_tax_my_estimate', 'county_owed_per_audit', 'school_share_of_full_tax_my_estimate', 'audit_page'], _r39)
+check('no profit reports in posted papers', q("select count(*) from pages where source_file not like 'N.J%' and (lower(text) like '%excess profit%' or lower(text) like '%excess net profit%' or lower(text) like '%allowable net profit%' or lower(text) like '%allowable profit%')")[0][0], 0)
+for a, w in (('40A:20-9', 'submit annually, within 90 days after the close of its fiscal year, its auditor'), ('40A:20-15', 'pay the excess net profits to the municipality'), ('40A:20-3', 'the greater of 12%'), ('40A:20-12', 'shall remit five percent of the annual service charge'), ('40A:12A-9', 'without the written consent of the municipality'), ('40A:9-22.5', 'direct or indirect financial or personal involvement')):
+    check(a + ' says so', w in re.sub(r'\s+', ' ', q("select text from law_sections where citation=?", 'N.J.S.A. ' + a)[0][0]), True)
+for p, w in ((31, "we've hired two Nutley residents from Roche"), (33, 'first source employment for certain levels of jobs'), (33, 'we highly support that')): packet('2017-06-08_minutes', p, w)
+for f in ('2025-07-01_attachment_Kingsland_Street_Redev', '2025-07-01_attachment_Innovation_Center'):
+    packet(f, 7, 'employment growth'); check(f + ' has no hiring rule', q("select count(*) from pages where source_file like ? and (lower(text) like '%first source%' or lower(text) like '%first-source%' or lower(text) like '%local hir%')", f + '%')[0][0], 0)
+check('gifts from people who list Eisai', (q("select count(distinct contributor),sum(amount),min(contribution_date),max(contribution_date),group_concat(distinct member_key) from campaign_contributions where upper(coalesce(employer,'')) like '%EISAI%'")[0]), (2, 825.0, '2023-06-21', '2024-02-08', 'KELLY'))
+check('Banker Group paid', q("select round(sum(amount),2) from payments where upper(vendor) like '%BANKER GROUP%'")[0][0], 176860.0)
+check('RES 58-22, five yes', sorted(set(q("select commissioner,vote from votes where measure_id='RES 58-22'"))), [(n, 'AYE') for n in ('EVANS', 'KELLY', 'PETRACCO', 'SCARPELLI', 'TUCCI')])
+check('no payments to or gifts from the bank and funds', sum(q("select count(*) from payments where upper(vendor) like ?", '%' + w + '%')[0][0] + q("select count(*) from campaign_contributions where upper(contributor||' '||coalesce(employer,'')) like ?", '%' + w + '%')[0][0] for w in ('PEAPACK', 'BAUPOST', 'CANTOR')), 0)
+
 # ---------- twenty-sixth review: WEIGHTS_AND_DATA_FIXES.md ----------
 # (_BL is worked out before the test table above is saved; see bill_list_totals)
 # MMMMM two nights whose payees aren't posted
@@ -4822,7 +4845,7 @@ _reports = sum(f.endswith('.md') and f not in _guides for f in os.listdir(HERE))
 _lk = _md('LOOK_UP.md').split('## Every finding, by topic')[1]
 check('findings in the lookup, once each', sorted(re.findall(r'\(([A-Z]{1,9}|\d+), rank \d+', _lk)), sorted(r['label'] for r in _ix))
 check('ranks in the lookup', {(a, b) for a, b in re.findall(r'\(([A-Z]{1,9}|\d+), rank (\d+)', _lk)}, {(r['label'], str(r['rank'])) for r in _ix})
-_let = sorted(f for f in os.listdir(os.path.join(HERE, 'letters')) if f[:2].isdigit()); check('letters 1 to 30, one file each', [int(f[:2]) for f in _let], list(range(1, 31)))
+_let = sorted(f for f in os.listdir(os.path.join(HERE, 'letters')) if f[:2].isdigit()); check('letters 1 to 31, one file each', [int(f[:2]) for f in _let], list(range(1, 32)))
 for f in _let:
     _lt = _md(os.path.join('letters', f))
     if not f.startswith('06'): check(f + ' has what the form asks for', [w for w in ('To: ', 'Re: Request under the Open Public Records Act', '[HAVE / HAVE NOT] been convicted of any indictable offense', '[WILL / WILL NOT] use the requested records for a commercial purpose', '[AM / AM NOT] seeking these records', '[Signature]', '[First and last name]', '[Mailing address]', '[E-mail address]', '[Telephone]', '[Date]') if w not in _lt], [])

@@ -1,6 +1,6 @@
 # Action plan: what to do next
 
-Written December 25, 2026, and updated December 27. This turns the thirty-eight reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
+Written December 25, 2026, and updated December 27. This turns the thirty-nine reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
 
 ## Before December 31, 2026
 
@@ -21,7 +21,7 @@ All twenty questions, sorted by topic and ready to read aloud, are in [QUESTIONS
 
 ## The strongest findings, in order
 
-This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 33 are at the end only because they were added later. By score they rank 1st, 11th, 35th, 6th, 64th, 18th, 68th, 44th, 23rd, 15th, 17th, 30th, 10th, 126th, 40th and 72nd.
+This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 33 are at the end only because they were added later. By score they rank 1st, 11th, 37th, 6th, 66th, 18th, 70th, 46th, 24th, 15th, 17th, 32nd, 10th, 128th, 42nd and 74th.
 
 | | Finding | What would settle it | If it's innocent | If it isn't |
 |---|---|---|---|---|
@@ -110,6 +110,7 @@ Each letter has its own page now, ready to copy. [How to send one](letters/READM
 | 28 | [Where does the unbilled water go?](letters/28-unbilled-water.md) | Township Clerk |
 | 29 | [What were the terms of the Franklin Avenue land sale?](letters/29-franklin-avenue-sale.md) | Township Clerk |
 | 30 | [Who owns the big contractors, and what did board members disclose?](letters/30-owners-seats-disclosures.md) | Township Clerk |
+| 31 | [Who profits from the ON3 tax deals, and what did residents get?](letters/31-who-benefits-on3.md) | Township Clerk |
 
 ## What to do with the answers
 

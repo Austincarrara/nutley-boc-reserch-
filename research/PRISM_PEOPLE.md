@@ -1,6 +1,6 @@
 # The people and firms behind the Prism deal
 
-Thirty-eighth review, December 27, 2026. This goes with [PRISM_DEAL.md](PRISM_DEAL.md), which tells the story. This page says who took part, who pays them, and what ties the records show.
+Thirty-eighth review, December 27, 2026. This goes with [PRISM_DEAL.md](PRISM_DEAL.md), which tells the story, and [WHO_BENEFITS_FROM_ON3.md](WHO_BENEFITS_FROM_ON3.md), which follows the money. This page says who took part, who pays them, and what ties the records show.
 
 ## Answer
 

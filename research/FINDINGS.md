@@ -453,6 +453,16 @@ This round worked the five open targets in the research brief: owners, State bus
 | UUUUUUUU | The Franklin Avenue developer's company was 14 days old when the Board named it, and its name already pointed to a tax exemption | 14 days | Strong; parent firms often form one company per project |
 | VVVVVVVV | Bidders hand in ownership and contribution forms, but none is posted. I couldn't find the best-paid contractor in the State's company list | $13,946,443.01 | Not found; the exact legal name may differ |
 
+### Added in the thirty-ninth review
+
+This round followed the money at the old Roche campus ([WHO_BENEFITS_FROM_ON3.md](WHO_BENEFITS_FROM_ON3.md)).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| EEEEEEEEE | Three tax deals saved the owners $1.2 million in 2025, yet the Township kept $1.26 million more than its normal share, because the county and school shares mostly stay with it | $1,255,431 more in 2025 | Strong on the audit's figures; the split by tax rate is my calculation |
+| FFFFFFFFF | State law makes the campus owners give the Mayor audited reports every year and limits their profit. I found no mention of a report in posted records | none | Medium: the reports may be on file unposted |
+| GGGGGGGGG | Prism said in 2017 it backed a local-hiring rule in the redevelopment plan. Neither plan adopted for it in 2025 has one | none | Strong on the plans; an unposted agreement may have one |
+
 ### Added in the thirty-eighth review
 
 This round looked at the people and firms behind the Prism deal ([PRISM_PEOPLE.md](PRISM_PEOPLE.md)).
