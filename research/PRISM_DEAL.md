@@ -45,6 +45,18 @@ Dates and pages: [`data/prism_timeline.csv`](data/prism_timeline.csv). Earlier d
 
 **What each side got.** Prism got a plan that can't be changed for 30 years without the owner's consent, redeveloper status, and the end of the lawsuits. A separate settlement refunded it $177,996.71. The Township got rid of the truck depot and its court costs, and lower limits on height and coverage than the old zoning.
 
+## What was planned before, and what is planned now
+
+| Site | Before | Now |
+|---|---|---|
+| 275 Kingsland Street, 11 acres | A one-story, 147,900-square-foot warehouse with 40 loading docks and 24 truck spaces (November 2020 plans; June 21, 2021 Zoning Board minutes p.5). Withdrawn November 6, 2025 | Prism is marketing a 65-megawatt, 250,000-square-foot data center. No application is on file |
+| Windsor Place and 340 to 438 Kingsland Street | I haven't traced an earlier proposal | The Innovation Center: a three-story lab building of about 147,000 square feet. The Planning Board approved it on November 6, 2025 |
+| 300 Kingsland Street | The old Roche daycare, empty for more than ten years | Up to 12 townhomes. Plan adopted July 7, 2026, with no site plan yet ([PRISM_PEOPLE.md](PRISM_PEOPLE.md)) |
+
+The 2025 plan for 275 Kingsland Street also allows offices, senior and assisted living, labs, technology assembly and self storage, up to 75 feet high (pp.18-20). In December 2025 Evans said the plan "would not allow for any form of housing" (p.46), but senior and assisted living is on its list.
+
+The warehouse may have been redesigned after 2020. I found no later size on file.
+
 ## What the settlement says, as far as the public record shows
 
 I haven't seen the settlement. I searched the Township's posted files, Clifton's minutes, the residents' petition and the web, and found no copy. These are the terms that people or papers describe:

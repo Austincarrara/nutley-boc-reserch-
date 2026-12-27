@@ -4629,13 +4629,13 @@ _w38 = [('Eugene Diaz', 'developer', 'Prism principal, spoke to the Board', '202
         ('Baupost Private Investments BVIV-3, L.L.C.', 'developer', 'Owns 36.71% of PB Nutclif I, LLC', '2022-02-16_planning_board_Planning_Board_attachment_150_and_200', 17, '36.71%'),
         ('Meryl Gonchar, Sills Cummis & Gross', 'developer', "Prism's lawyer at the July 1, 2025 hearing", '2025-07-01_minutes', 64, 'Sills Cummis & Gross, representing PB Nutclif Master'),
         ('Adam Faiella, Sills Cummis & Gross', 'developer', "Prism's lawyer at the Planning Board", '2021-09-15_planning_board_Planning_Board_minutes', 2, 'Adam Faiella'),
-        ('Colliers Engineering & Design', 'developer', "Prism's engineers for the truck depot", '2025-07-15_minutes', 28, 'Colliers Engineering and Design'),
+        ('Colliers Engineering & Design', 'developer', "Prism's engineers for the Innovation Center", '2025-07-15_minutes', 28, 'Colliers Engineering and Design'),
         ("Joshua Zielinski, O'Toole Scrivo", 'Township', 'Described the settlement to the Board', '2025-06-03_minutes', 10, 'redevelopment counselors, Mr. Josh Zielinski'),
         ('Francis Reiner, FAR Planning', 'Township', 'Redevelopment planner', '2025-06-18_planning_board_Planning_Board_minutes', 2, 'Francis Reiner, FAR Planning'),
         ('Inglesino Taylor', 'Township', 'Told to negotiate with Prism in 2023', '2023-06-20_minutes', 26, 'to engage in settlement negotiations with Pb Nutclif'),
         ('Barry Kozyra', 'Planning Board', "Billed for a call about Prism's application", '2025-07-30_planning_board_Planning_Board_minutes', 1, '$800.00'),
-        ('Paul Ricci', 'Planning Board', 'Reviewed the truck depot plan', '2025-07-30_planning_board_Planning_Board_minutes', 3, 'Paul Ricci'),
-        ('Pennoni Associates', 'Planning Board', 'Reviewed the truck depot engineering', '2025-07-30_planning_board_Planning_Board_minutes', 3, 'Pennoni Associates'),
+        ('Paul Ricci', 'Planning Board', 'Billed for reviewing the truck depot', '2025-11-06_planning_board_Planning_Board_minutes', 2, 'Ricci Planning, LLC'),
+        ('Pennoni Associates', 'Planning Board', 'Billed for reviewing the truck depot', '2025-07-30_planning_board_Planning_Board_minutes', 1, 'Pennoni Associates'),
         ('Klein Traffic Consulting', 'Township', 'Traffic engineer', '2023-06-20_minutes', 23, 'Klein Traffic Consulting'),
         ('Commissioner Petracco', 'Board', 'Redevelopment committee, in Petracco\'s words', '2026-10-06_minutes', 66, 'the Mayor and myself are on the redevelopment committee'),
         ('Commissioner Evans', 'Board', 'Redevelopment committee, in Evans\'s words', '2026-01-06_minutes', 22, "who's on the redevelopment committee, and myself")]
@@ -4648,6 +4648,9 @@ for f, p, w in (('2021-06-02_planning_board_Planning_Board_attachment_100_200', 
                 ('2026-07-07_ordinance_BOC_Ord_3617', 1, 'by Resolution dated February 4, 2026, the Board of Commissioners declared'),
                 ('2022-07-19_attachment_Diamond_Springs', 17, 'Age Restricted Residential Units'), ('2022-07-19_attachment_Diamond_Springs', 11, 'restricted upon the basis of age'),
                 ('2022-10-04_attachment_Franklin_Ave', 23, 'Age Restricted Residential'), ('2022-10-04_attachment_Franklin_Ave', 13, 'restricted upon the basis of age')): packet(f, p, w)
+for f, p, w in (('2021-06-21_other_board_Zoning_Board_of_Adjustment_minutes', 5, '147,900 square foot building'), ('2021-06-21_other_board_Zoning_Board_of_Adjustment_minutes', 5, '40 loading docks'), ('2025-12-02_minutes', 46, '65-megawatt facility, 250,000 square feet'),
+                ('2025-12-02_minutes', 46, 'would not allow for any form of housing'), ('2025-07-01_attachment_Kingsland_Street_Redev', 18, 'Senior and assisted living'), ('2025-07-01_attachment_Kingsland_Street_Redev', 18, 'Self Storage'), ('2025-07-01_attachment_Kingsland_Street_Redev', 20, "75'-0"),
+                ('2025-07-30_planning_board_Planning_Board_minutes', 3, '147,067 sq. feet'), ('2025-11-06_planning_board_Planning_Board_minutes', 3, 'approve the Innovation Center application'), ('2025-11-06_planning_board_Planning_Board_minutes', 3, 'formally withdrew')): packet(f, p, w)
 check('Baupost share and what is left', (round(19.10 + 36.71, 2), round(100 - 19.10 - 36.71, 2)), (55.81, 44.19))
 check('pages naming Baupost', q("select count(*) from pages where text like '%baupost%'")[0][0], 2)
 check('townhome plan never says senior, 55 or age-restricted', [q("select count(*) from pages where source_file like ? and lower(text) like ?", _TH + '%', w)[0][0] for w in ('%senior%', '%age-restrict%', '%age restrict%', '%55 and%', '%55 or%', '%active adult%')], [0] * 6)
