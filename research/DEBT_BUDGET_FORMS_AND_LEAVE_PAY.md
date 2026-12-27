@@ -133,7 +133,7 @@ I first read the budget forms as showing a 42% jump in unused leave during 2025.
 
 ## Records to request
 
-[Letter 11](ACTION_PLAN.md#letter-11-the-debt-figures-the-budget-forms-and-leave-pay) asks for these.
+[Letter 11](letters/11-debt-figures.md) asks for these.
 
 1. Any corrected 2023 or 2024 debt statement, and any State letters about them.
 2. The worksheet behind the budget slides' debt chart.

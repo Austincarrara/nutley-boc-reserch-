@@ -4712,7 +4712,18 @@ def _nw(n):   # 0 to 99 in words
 _hh = _nw(sum(r['facts_sure'] == r['matters'] == 'High' for r in _ix)).capitalize(); _floor = min(round(100 * _top[k] / _N) for k in _rk[:20])
 _mis = [l for l in _md('HOW_RELIABLE_IS_THIS.md').split('## My mistakes')[1].split('\n## ')[0].split('\n') if l.startswith('| ') and not l.startswith('| What I first')]
 _pub = [l for l in _mis if 'caught before publishing' not in l]; _low = _nw(sum(x < _med(_all) for x in _loo))
-_reports = sum(f.endswith('.md') for f in os.listdir(HERE)) - 2   # START_HERE.md and HOW_RELIABLE_IS_THIS.md aren't counted as reports
+_guides = {'README.md', 'START_HERE.md', 'HOW_RELIABLE_IS_THIS.md', 'LOOK_UP.md', 'QUESTIONS_TO_ASK.md'}   # these point to the reports, so they aren't counted as reports
+_reports = sum(f.endswith('.md') and f not in _guides for f in os.listdir(HERE))
+# the pages for newcomers: every finding is in the lookup, and every letter has what the request form asks for
+_lk = _md('LOOK_UP.md').split('## Every finding, by topic')[1]
+check('findings in the lookup, once each', sorted(re.findall(r'\(([A-Z]{1,9}|\d+), rank \d+', _lk)), sorted(r['label'] for r in _ix))
+check('ranks in the lookup', {(a, b) for a, b in re.findall(r'\(([A-Z]{1,9}|\d+), rank (\d+)', _lk)}, {(r['label'], str(r['rank'])) for r in _ix})
+_let = sorted(f for f in os.listdir(os.path.join(HERE, 'letters')) if f[:2].isdigit()); check('letters 1 to 30, one file each', [int(f[:2]) for f in _let], list(range(1, 31)))
+for f in _let:
+    _lt = _md(os.path.join('letters', f))
+    if not f.startswith('06'): check(f + ' has what the form asks for', [w for w in ('To: ', 'Re: Request under the Open Public Records Act', '[HAVE / HAVE NOT] been convicted of any indictable offense', '[WILL / WILL NOT] use the requested records for a commercial purpose', '[AM / AM NOT] seeking these records', '[Signature]', '[First and last name]', '[Mailing address]', '[E-mail address]', '[Telephone]', '[Date]') if w not in _lt], [])
+    if f not in _md('ACTION_PLAN.md') or f not in _md(os.path.join('letters', 'README.md')): bad.append(f + ' is missing from a letter list')
+check('twenty questions, each with its letter', len(re.findall(r'(?m)^\| \d+ \| ".*\| \[\d+\]\(letters/', _md('QUESTIONS_TO_ASK.md'))), 20)
 for f, said_there in [
         ('START_HERE.md', f'{_reports} reports, {len(_I)} labelled findings and {len(_D)} tables'), ('START_HERE.md', f'each of the {len(_D)} tables'), ('START_HERE.md', f'rank 1 of {len(_I)}'), ('START_HERE.md', f'{_hh} of the {len(_I)} findings'),
         ('HOW_RELIABLE_IS_THIS.md', f'at least {_nw(len(_mis))} mistakes in my own work, {_nw(len(_pub))} of them already published')] + [('WEIGHTS_AND_DATA_FIXES.md', w) for w in (
@@ -4722,7 +4733,7 @@ for f, said_there in [
 # ranks quoted in two pages: the plan's later rows, the starting page's top ten, and how steady the top 14 are
 _place = {r['label']: int(r['rank']) for r in _ix}
 _nth = lambda n: f'{n}' + ('th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th'))
-_late = [_nth(_place[re.search(r'\[([A-Z]{1,9}|\d+)\]\(', l).group(1)]) for l in _md('ACTION_PLAN.md').split('\n') if re.match(r'\| (?:1[89]|2\d|3\d) \| ', l)]
+_late = [_nth(_place[re.search(r'\[([A-Z]{1,9}|\d+)\]\(', l).group(1)]) for l in _md('ACTION_PLAN.md').split('\n') if re.match(r'\| (?:1[89]|2\d|3\d) \| ', l) and '](letters/' not in l]
 for f, said_there in [('ACTION_PLAN.md', f'Rows 18 to {17 + len(_late)} are at the end only because they were added later. By score they rank {", ".join(_late[:-1])} and {_late[-1]}.'),
                       ('WEIGHTS_AND_DATA_FIXES.md', f'The top 14 stayed in the top 30 at least {min(round(100 * _top[k] / _N) for k in _rk[:14])}% of the time')]:
     if said_there not in _md(f): bad.append(f'{f} should now say: {said_there}')

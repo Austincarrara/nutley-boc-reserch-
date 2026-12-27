@@ -6,7 +6,7 @@ Written December 25, 2026, as the twenty-fifth review, and updated in each revie
 
 - **Copying figures and votes: reliable.** Almost every payment and every vote sheet I tested matches its page.
 - **Having every payment: it wasn't, and now it nearly is.** About $12.2 million of payments were missing from the data. They are now added back, and 246 of 257 bill lists match their own printed totals.
-- **Working out what they mean: less reliable.** I found at least forty-eight mistakes in my own work, twenty-eight of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
+- **Working out what they mean: less reliable.** I found at least forty-nine mistakes in my own work, twenty-nine of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
 - **"Not found" is the weakest kind of claim here.** Many recent votes and minutes aren't posted, so it often means only that.
 
 ## What I tested
@@ -98,6 +98,7 @@ So for 2024 and 2026, "I found no vote" or "nobody explained it" is weak evidenc
 | 18 votes changed a yearly project plan (caught before publishing) | 21 | I copied a count from my notes | Count from the table each time |
 | The developer paid Franklin Avenue neighbors four times what the Township got, which looked like a giveaway (caught before publishing) | The assessor values that land about four times higher too | I compared prices without comparing the land | Check a second measure of value first |
 | The Franklin Avenue lots held about 120 parking spaces (caught before publishing) | At least 128 | I missed a row in the photo | Count twice, on two sources |
+| My request letters included every statement the law requires | They left out a signed statement about convictions, plus a phone number and a mailing address. The Clerk could have refused them | I read the law but not the form | Compare a letter with the form itself |
 
 ## What I left out, and where it is
 

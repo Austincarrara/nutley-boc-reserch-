@@ -1,5 +1,7 @@
 # Start here
 
+**In a hurry?** The [front page](README.md) is shorter and points you to the right place. This page is the full guide.
+
 This folder holds 35 rounds of research on the Nutley Board of Commissioners: 40 reports, 213 labelled findings and 217 tables. This page says what to read first and how to read it.
 
 **Want the story instead of a list?** Read [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md). It follows ten episodes from the first vote to the last payment, and says who decided, who came out ahead and who paid.
@@ -8,14 +10,14 @@ Most findings show that two records disagree, or that a record is missing. One d
 
 ## If you have ten minutes
 
-The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
+The letters are drafts, [one page each](letters/README.md). None has been sent.
 
 **Act on these two first.** One receipt could settle the first, and the second has a deadline.
 
 | | In plain words | Amount | It might be fine because | Ask with |
 |---|---|---:|---|---|
-| ZZ | Two developers owed money in place of affordable apartments. Part of it never shows up in the housing fund | $250,000 | It may be due later, changed by the court, or held elsewhere | Letter 1 |
-| MMM, RRR | Federal rescue money went to a fuel-spill cleanup hired after the federal cutoff. The deadline to spend it is December 31, 2026 | $108,700 | An earlier contract may cover the work, and the Clerk may hold proof | Letter 9 |
+| ZZ | Two developers owed money in place of affordable apartments. Part of it never shows up in the housing fund | $250,000 | It may be due later, changed by the court, or held elsewhere | [Letter 1](letters/01-affordable-housing-money.md) |
+| MMM, RRR | Federal rescue money went to a fuel-spill cleanup hired after the federal cutoff. The deadline to spend it is December 31, 2026 | $108,700 | An earlier contract may cover the work, and the Clerk may hold proof | [Letter 9](letters/09-rescue-money-and-data-center.md) |
 
 **These ten score highest.** The score combines how firm the facts are, how much it matters, and how likely an ordinary explanation is.
 
@@ -28,21 +30,21 @@ The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
 
 | Rank | | In plain words | Amount | It might be fine because | Ask with |
 |---:|---|---|---:|---|---|
-| 1 | 8 | Police and fire vehicles were bought without bids as an "emergency", 27 months after the storm it cites | $156,579 | A State contract may have covered them, and cars were scarce | Letter 17 |
-| 2 | JJJJ | Water notices reached residents 7 and 12 months after the State asked for them |  | A notice may have gone out without being posted | Letter 12 |
-| 3 | EEEE | Residents were told debt went down in 2025. The audits show it went up | $7,965,498 | The slides match two sworn State filings, so the mistake may be there | Letter 11 |
-| 4 | BBBBB | State aid applications left out commissioners' health coverage and hotel stays | about $62,000 to $83,000 a year in coverage | Attachments may have disclosed them | Letter 15 |
-| 5 | CCCCC | Residents heard the medical school pays full local tax. The State heard it causes a permanent loss | over $3 million a year | Both can be true | Letter 15 |
-| 6 | VVVVV | The Board had studied 777 Bloomfield Avenue twice, and Commissioners Tucci and Evans joined a school-space committee, six months before a group including Tucci's brother bought it | $9,800,000 later paid | The building may have been openly for sale, and the studies were public | Letters 10 and 20 |
-| 7 | WWWW | Five State checklists say audit problems weren't repeated. The audits say they were | about $33,000 at risk in 2017 | "Findings" could be read narrowly | Letter 14 |
-| 8 | XXX | A payment for 777 Bloomfield Avenue was listed before the money was borrowed or the deed signed | $2,500,000 | The agreement may have required a deposit | Letter 10 |
-| 9 | NNNNN | The Township Attorney attended the State pension board meeting on Commissioner Evans's personal pension case. Evans later voted for contracts for that attorney's firm | $210,500 | It may have been Township work, or paid privately and unrelated | Letter 18 |
-| 10 | PPPPPPP | The State lists Nutley as over its approved water supply. A resident was told in 2022 that the Township wasn't at its limit | 116.8 million gallons over in 2021 | The State counts one supply contract, and may have newer papers | Letter 28 |
+| 1 | 8 | Police and fire vehicles were bought without bids as an "emergency", 27 months after the storm it cites | $156,579 | A State contract may have covered them, and cars were scarce | [Letter 17](letters/17-emergency-vehicles.md) |
+| 2 | JJJJ | Water notices reached residents 7 and 12 months after the State asked for them |  | A notice may have gone out without being posted | [Letter 12](letters/12-water-notices.md) |
+| 3 | EEEE | Residents were told debt went down in 2025. The audits show it went up | $7,965,498 | The slides match two sworn State filings, so the mistake may be there | [Letter 11](letters/11-debt-figures.md) |
+| 4 | BBBBB | State aid applications left out commissioners' health coverage and hotel stays | about $62,000 to $83,000 a year in coverage | Attachments may have disclosed them | [Letter 15](letters/15-state-aid-and-closed-minutes.md) |
+| 5 | CCCCC | Residents heard the medical school pays full local tax. The State heard it causes a permanent loss | over $3 million a year | Both can be true | [Letter 15](letters/15-state-aid-and-closed-minutes.md) |
+| 6 | VVVVV | The Board had studied 777 Bloomfield Avenue twice, and Commissioners Tucci and Evans joined a school-space committee, six months before a group including Tucci's brother bought it | $9,800,000 later paid | The building may have been openly for sale, and the studies were public | Letters [10](letters/10-777-bloomfield-payments.md) and [20](letters/20-school-closed-sessions.md) |
+| 7 | WWWW | Five State checklists say audit problems weren't repeated. The audits say they were | about $33,000 at risk in 2017 | "Findings" could be read narrowly | [Letter 14](letters/14-state-checklists-and-lead.md) |
+| 8 | XXX | A payment for 777 Bloomfield Avenue was listed before the money was borrowed or the deed signed | $2,500,000 | The agreement may have required a deposit | [Letter 10](letters/10-777-bloomfield-payments.md) |
+| 9 | NNNNN | The Township Attorney attended the State pension board meeting on Commissioner Evans's personal pension case. Evans later voted for contracts for that attorney's firm | $210,500 | It may have been Township work, or paid privately and unrelated | [Letter 18](letters/18-pension-case-and-settlements.md) |
+| 10 | PPPPPPP | The State lists Nutley as over its approved water supply. A resident was told in 2022 that the Township wasn't at its limit | 116.8 million gallons over in 2021 | The State counts one supply contract, and may have newer papers | [Letter 28](letters/28-unbilled-water.md) |
 
 ## How to find anything
 
 - **One finding:** findings B to J have letters only in [FINDINGS.md](FINDINGS.md). For the rest, search the report for the letters. For the grades, open [`data/findings_index.csv`](data/findings_index.csv). GitHub shows it as a table with a search box.
-- **A person or firm:** search this repository on GitHub for the name. Also try a misspelling, because many pages are scans.
+- **A person, firm or place:** open [LOOK_UP.md](LOOK_UP.md), which sorts every finding by name and topic. GitHub's own search box only covers the project's main branch, and this folder isn't there yet.
 - **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 217 tables holds and which report uses it.
 - **A topic:** use the list below.
 
@@ -50,7 +52,9 @@ The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
 |---|---|
 | What happened, step by step, and who came out ahead | [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md) |
 | All findings in one list | [FINDINGS.md](FINDINGS.md) |
-| What to do next, with letters | [ACTION_PLAN.md](ACTION_PLAN.md) |
+| What to do next | [ACTION_PLAN.md](ACTION_PLAN.md) |
+| Letters to send, and how | [letters/](letters/README.md) |
+| Questions to ask at a meeting | [QUESTIONS_TO_ASK.md](QUESTIONS_TO_ASK.md) |
 | How to read the records and test a suspicion | [HOW_TO_READ_THE_EVIDENCE.md](HOW_TO_READ_THE_EVIDENCE.md) |
 | How far to trust this work | [HOW_RELIABLE_IS_THIS.md](HOW_RELIABLE_IS_THIS.md) |
 | How findings are scored, and which payments I repaired | [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md) |

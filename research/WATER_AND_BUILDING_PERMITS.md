@@ -127,7 +127,7 @@ State rules let emergency work start first, but say a permit "shall be applied f
 
 ## Records to request
 
-[Letter 10](ACTION_PLAN.md#letter-10-how-777-bloomfield-avenue-was-paid-for) now asks for items 1 to 3. [Letter 12](ACTION_PLAN.md#letter-12-water-notices-federal-orders-and-the-roof-permit) asks for the rest.
+[Letter 10](letters/10-777-bloomfield-payments.md) now asks for items 1 to 3. [Letter 12](letters/12-water-notices.md) asks for the rest.
 
 1. The full permit file for 777 Bloomfield Avenue, including cost estimates and any temporary certificate of occupancy.
 2. The contractor's certified payrolls and the construction contract.
