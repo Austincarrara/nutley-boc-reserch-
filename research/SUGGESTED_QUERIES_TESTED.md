@@ -83,7 +83,7 @@ None of these purchases is named in a public vote I could find. The table shows 
 | December 1, 2020 | $4,950.00 | Parks |
 | November 30, 2021 | $175,000.00 | The no-bid emergency demolition of 537 Franklin Avenue (RES 200-21) |
 
-No vote or notice on file names the firm before August 2021. I couldn't find what it did in 2020.
+No vote or notice on file names the firm before August 2021. I couldn't find what it did in 2020. **A guess, not a fact:** the Township's old bike shop building was cleared around then ([MMMMMMMM](FRANKLIN_AVENUE_LAND.md)).
 
 **In fairness.** About as many orders fall just above Nutley's limits as just below them, so one price near the line proves little. A price can also be negotiated down to fit.
 

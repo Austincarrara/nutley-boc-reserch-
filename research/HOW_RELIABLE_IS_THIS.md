@@ -6,7 +6,7 @@ Written December 25, 2026, as the twenty-fifth review, and updated in each revie
 
 - **Copying figures and votes: reliable.** Almost every payment and every vote sheet I tested matches its page.
 - **Having every payment: it wasn't, and now it nearly is.** About $12.2 million of payments were missing from the data. They are now added back, and 246 of 257 bill lists match their own printed totals.
-- **Working out what they mean: less reliable.** I found at least forty-six mistakes in my own work, twenty-eight of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
+- **Working out what they mean: less reliable.** I found at least forty-eight mistakes in my own work, twenty-eight of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
 - **"Not found" is the weakest kind of claim here.** Many recent votes and minutes aren't posted, so it often means only that.
 
 ## What I tested
@@ -86,7 +86,7 @@ So for 2024 and 2026, "I found no vote" or "nobody explained it" is weak evidenc
 | $13,395.75 of the chambers' rescue money matched no payment | It was two furniture orders paid with one check | I matched payments one at a time | Try adding payments made on the same day |
 | 9 of 24 meetings in 2024 have minutes | 8 of 25 | One file posted as minutes holds resolutions, and I missed a meeting | Open a file before counting it |
 | 53 sets of minutes are missing, and 43 were listed for approval | 55 and 45 | Two nights held two meetings, and I counted each night once | Count meetings, not dates |
-| The top 20 findings stay in the top 30 at least 98% of the time | 87% for the least steady one when I checked, and 79% now | I kept a sentence for two rounds without testing it again | The script now checks the counts these pages quote |
+| The top 20 findings stay in the top 30 at least 98% of the time | 87% for the least steady one when I checked, and 86% now | I kept a sentence for two rounds without testing it again | The script now checks the counts these pages quote |
 | Two clerks' pay ceilings rose 75% and 80% (caught before publishing) | Those compared different jobs that share a title | I matched on the title alone | Match the department too |
 | The 2012 rule sparing long-serving staff was in a non-union pay ordinance (caught before publishing) | It was in a union one. The non-union ones that year don't mention longevity | I read the rule and not which staff it covered | Read an ordinance's title before its details |
 | The public relations bill has been split five ways only since 2024 (caught before publishing) | It was split that way in 2022 too, with a year in between when Finance paid it all | I looked at recent years only | Follow an account from its first payment |
@@ -96,6 +96,8 @@ So for 2024 and 2026, "I found no vote" or "nobody explained it" is weak evidenc
 | The terms of a rail crossing settlement were read aloud (caught before publishing) | Only the background was. The full text is in the posted resolutions | I wrote from my notes | Reread the page before writing the sentence |
 | Scarpelli agreed in 2018 that the town was at its water limit (caught before publishing) | A resident said so, and Scarpelli answered "Thank you" | I read politeness as an answer | Quote the reply, and don't add a meaning to it |
 | 18 votes changed a yearly project plan (caught before publishing) | 21 | I copied a count from my notes | Count from the table each time |
+| The developer paid Franklin Avenue neighbors four times what the Township got, which looked like a giveaway (caught before publishing) | The assessor values that land about four times higher too | I compared prices without comparing the land | Check a second measure of value first |
+| The Franklin Avenue lots held about 120 parking spaces (caught before publishing) | At least 128 | I missed a row in the photo | Count twice, on two sources |
 
 ## What I left out, and where it is
 
@@ -104,9 +106,8 @@ I don't want you to think you've seen everything. These are the kinds of facts I
 | Left out | Why | Where the public record is |
 |---|---|---|
 | The person charged in the rescue squad case | A charge isn't a conviction | The news report linked in [ORGANIZATIONS.md](ORGANIZATIONS.md); the Essex County court file |
-| Which three commissioners have Township health coverage | It is private, and the forms give only a number | The Township holds it. I didn't guess |
 | Names in medical leave, sick-day and tax-exemption votes | Private health and family facts | Resolution packets on the Township's website |
-| Rank-and-file employees | They don't make the decisions | Resolution packets and State pension data |
+| Rank-and-file employees. Officials, board members and senior staff who sign or decide are named | They don't make the decisions | Resolution packets and State pension data |
 | Home addresses, including the 8,303 in your older repo's app | Safety | Your own copy of that repo |
 | Residents who spoke, bought surplus items or got refunds | They are private people | Minutes, recordings and bill lists |
 | What was said on the recordings about health, families and deaths | Private, even for officials | The recordings on the Township's site |
@@ -115,6 +116,8 @@ I don't want you to think you've seen everything. These are the kinds of facts I
 | Police discipline cases | The records I saw aren't about the Board | The State's yearly major-discipline reports |
 | Private people named in lawsuits against companies the Township pays | They are workers or homeowners, not decision-makers | Court files, under the docket numbers in the reports |
 | Anything covered by the State privacy law for police, judges and prosecutors | The law bars publishing it | I didn't look into it further |
+
+**What I don't know, rather than left out:** which three commissioners have Township health coverage. The forms give only a number.
 
 If you want any of these looked at, name the one you mean and I can say what the record shows and how firm it is.
 

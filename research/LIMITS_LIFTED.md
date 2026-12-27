@@ -23,6 +23,17 @@ Thirtieth review, December 26, 2026. You asked me to review my own rules and adj
 
 **How good are the older lists?** Ninety-eight of the 113 come within 1% of their own printed totals, and 64 match to the cent or nearly. Fifteen don't, so treat a missing payment from 2010 to 2015 as "not found", not "not paid". Table: [`data/old_bill_list_totals.csv`](data/old_bill_list_totals.csv).
 
+## Lifted again in December 2026
+
+You asked me to remove limiting information from the rules and findings. I checked the research brief first: its six rules are about proof, and it already allows research on everyone and everything in the public record. The limits left were mine. These are gone:
+
+| The limit | What changed |
+|---|---|
+| I treated a name match between a board member and a vendor as too weak to follow | I played the recording and confirmed it. See [QQQQQQQQ](OWNERS_SEATS_AND_DISCLOSURES.md) |
+| I named appointed board members only when a finding needed it | Members, their seats and their terms are now listed as public officials |
+| I took the State's business records as closed to me | The free name search works. See [`data/state_business_registry.csv`](data/state_business_registry.csv) |
+| I listed "which commissioners have health coverage" as something I left out | It was never known to me. The forms give only a number |
+
 ## Kept, and why
 
 | Still left out | Why |

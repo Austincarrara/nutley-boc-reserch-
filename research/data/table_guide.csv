@@ -44,6 +44,7 @@ contracts_over_cap.csv,2,Contracts paid past every limit found voted for them,DE
 data_center_statements.csv,6,What was said about the data center plan and what the plan says,SPILL_DATA_CENTER_AND_BIDS.md,rebuilt by the script
 december_2026_rates.csv,4,Water and sewer charges now and as proposed,HOUSING_SEWER_AND_TRUST_FUNDS.md,rebuilt by the script
 diamond_spring_votes.csv,19,Tucci's votes on the Diamond Spring project,EARLIER_RESEARCH_REVIEW.md,rebuilt by the script
+disclosure_terms_already_expired.csv,19,Board positions whose filer wrote a term that had already ended,OWNERS_SEATS_AND_DISCLOSURES.md,rebuilt by the script
 distress_aid_answers.csv,6,Answers on the six State distress-aid applications against the records,DISTRESS_AID_AND_CLOSED_SESSIONS.md,rebuilt by the script
 donna_court_reconciliation.csv,8,Costs and grants for the Donna Court flood buyout,STORM_MONEY_AND_OLD_PROJECTS.md,rebuilt by the script
 dump_tons_by_month.csv,34,"Tons of garbage taken to the dump each month, worked out from the bills and the county price",NEWS_AND_BUSINESS_STATEMENTS.md,rebuilt by the script
@@ -57,8 +58,17 @@ essex_tax_rates.csv,22,"State effective tax rates for all 22 Essex County towns,
 essex_water_supply.csv,19,"Water supply limits and use for 19 Essex County systems, from State sheets",WATER_MONEY_AND_SUPPLY.md,made by hand
 evidence_weights.csv,25,"How much each kind of evidence counts, and whether I measured that or judged it",WEIGHTS_AND_DATA_FIXES.md,rebuilt by the script
 fema_ida_projects.csv,11,FEMA's Storm Ida projects for Nutley,GIFT_LIMITS_AND_OVERSIGHT.md,made by hand
-findings_index.csv,193,"Every labelled finding, graded on one scale",ACTION_PLAN.md; FINDINGS.md,rebuilt by the script
+findings_index.csv,213,"Every labelled finding, graded on one scale",ACTION_PLAN.md; FINDINGS.md,rebuilt by the script
 flood_grant_trail.csv,13,"A flood grant shown as owed, year by year",PURCHASING_AND_GRANTS.md,rebuilt by the script
+franklin_affordable_housing.csv,9,What officials said about affordable housing on the Franklin Avenue land,FRANKLIN_AVENUE_LAND.md,rebuilt by the script
+franklin_apartment_limits.csv,8,"How many apartments the rules allowed on the Franklin Avenue land, step by step",FRANKLIN_AVENUE_LAND.md,rebuilt by the script
+franklin_bike_shop.csv,3,What was said about the bike shop purchase,FRANKLIN_AVENUE_LAND.md,rebuilt by the script
+franklin_fee_waiver_steps.csv,4,"What the housing fee rule asks, against what the record shows",FRANKLIN_AVENUE_LAND.md,rebuilt by the script
+franklin_land_prices.csv,6,"Size, price and assessment of each Franklin Avenue lot bought or sold",FRANKLIN_AVENUE_LAND.md,rebuilt by the script
+franklin_redeveloper_timeline.csv,10,"How the Franklin Avenue developer was chosen, by date",FRANKLIN_AVENUE_LAND.md,rebuilt by the script
+franklin_sale_money.csv,9,Where the $4.5 million sale shows in the Township's papers and the audit,FRANKLIN_AVENUE_LAND.md,rebuilt by the script
+franklin_stopped_project.csv,4,How many apartments the Board has said it stopped,FRANKLIN_AVENUE_LAND.md,rebuilt by the script
+franklin_votes.csv,12,Board votes on the Franklin Avenue project and the lots each one names,FRANKLIN_AVENUE_LAND.md,rebuilt by the script
 garbage_and_dump_by_year.csv,11,Payments to the county dump and the garbage hauler by year,NEWS_AND_BUSINESS_STATEMENTS.md,rebuilt by the script
 garbage_contracts.csv,7,Garbage and recycling contracts and prices,PURCHASING_AND_GRANTS.md,rebuilt by the script
 garbage_price_by_town.csv,6,Garbage price per home in Nutley and three neighboring towns,NEWS_AND_BUSINESS_STATEMENTS.md,made by hand
@@ -78,6 +88,7 @@ housing_tax_credit_lists.csv,4,State tax credit lists searched for the Kingsland
 housing_trust_fund.csv,6,Money in and out of the affordable housing fund,HOUSING_SEWER_AND_TRUST_FUNDS.md,rebuilt by the script
 housing_unit_payments.csv,2,Payments owed in place of affordable apartments,HOUSING_SEWER_AND_TRUST_FUNDS.md,rebuilt by the script
 income_budgeted_vs_collected.csv,20,Four kinds of income budgeted against what came in,STORM_MONEY_AND_OLD_PROJECTS.md,rebuilt by the script
+insurance_agency_sale.csv,5,When the insurance agency was sold and when Township papers first said so,OWNERS_SEATS_AND_DISCLOSURES.md,rebuilt by the script
 insurance_agency_votes.csv,30,"Every vote on the insurance agency, by member",GIFT_LIMITS_AND_OVERSIGHT.md,rebuilt by the script
 interpretation_tests.csv,18,The tests of my own reading and their results,HOW_RELIABLE_IS_THIS.md,rebuilt by the script
 kearny_water_supply.csv,5,"What Nutley paid Kearny, North Jersey and Passaic Valley, 2010 to 2014",WATER_MONEY_AND_SUPPLY.md,rebuilt by the script
@@ -86,6 +97,7 @@ late_start_contracts.csv,53,"Contracts approved more than 30 days after they beg
 lead_inspection_answers.csv,4,The Township's yearly answers to the State on lead-paint inspections,STATE_CHECKLIST_LEAD_AND_HOUSING.md,rebuilt by the script
 leaf_recycling_by_department.csv,6,Leaf and brush orders by department against the voted limit,PATTERNS_AND_PRICES.md,rebuilt by the script
 leftover_money_to_savings.csv,8,Leftover budget money moved into savings accounts,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
+legal_spending_by_firm.csv,13,"Payments to 13 outside law firms by year, without land purchases",FRANKLIN_AVENUE_LAND.md,rebuilt by the script
 longevity_timeline.csv,19,"What each ordinance, State checklist and official said about longevity pay, 2011 to 2026",PAY_ORDINANCES.md,rebuilt by the script
 lumber_yard_timeline.csv,15,"The lumber yard's lawsuits, letters and hearings, by date",NEWS_AND_BUSINESS_STATEMENTS.md,rebuilt by the script
 meeting_recordings_2026.csv,19,"Links to recordings of 19 meetings in 2026, and whether minutes are on file",THIRD_PARTY_VIEWS.md,made by hand
@@ -96,6 +108,7 @@ near_limit_orders.csv,23,"Orders within 3.5% under Nutley's own bid limit, 2015 
 near_twin_vehicles.csv,8,Vehicles of the same kind in both a sale and a claim with different ID numbers,PATTERNS_AND_PRICES.md,rebuilt by the script
 neighboring_orders.csv,37,Pairs of different vendors with neighboring orders that cross the bid limit together,SUGGESTED_QUERIES_TESTED.md,rebuilt by the script
 net_debt_by_source.csv,6,Net debt in the sworn State filings and in the audits,DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md,rebuilt by the script
+new_companies_hired.csv,3,Three companies and their age when the Board first voted for them,OWNERS_SEATS_AND_DISCLOSURES.md,rebuilt by the script
 newark_water_bills.csv,101,Newark's water bills to Nutley since 2016,WATER_MONEY_AND_SUPPLY.md,rebuilt by the script
 newsletter_votes_2026.csv,225,"Vote counts in a resident-run newsletter, compared with the official ones",THIRD_PARTY_VIEWS.md,made by hand
 nights_without_vote_record.csv,11,Nights since 2024 with no minutes and no signed resolutions on file,WHAT_RESIDENTS_COULD_SEE.md,rebuilt by the script
@@ -134,6 +147,7 @@ purchase_777_timeline.csv,13,Payments for 777 Bloomfield Avenue,EARLIER_RESEARCH
 raiders_by_year.csv,15,"Payments to the youth football booster club by year since 2012, and its gifts to Tucci",LIMITS_LIFTED.md; ORGANIZATIONS.md,rebuilt by the script
 recording_statements.csv,34,"33 statements from the Township's recordings, with the second to start listening",MEETINGS_WITHOUT_MINUTES.md,rebuilt by the script
 records_law_contracts.csv,20,"Every approval found for the Township's outside records and open-meetings lawyer, by contract year",WHAT_WAS_WITHHELD.md,rebuilt by the script
+redevelopment_advice_spending.csv,9,Cash paid each year from the redevelopment budget line,FRANKLIN_AVENUE_LAND.md,rebuilt by the script
 repeat_orders_by_year.csv,28,Vendors whose orders in one year passed Nutley's bid limit without any vote naming them,SUGGESTED_QUERIES_TESTED.md,rebuilt by the script
 rescue_building_timeline.csv,12,"The rescue squad building contract, dispute and settlement",TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 rescue_plan_projects.csv,8,The Township's rescue-money projects as reported to the Treasury,PURCHASING_AND_GRANTS.md,made by hand
@@ -159,6 +173,7 @@ small_orders_large_totals.csv,5,Vendors whose small orders add up past the bid l
 source_map.csv,13,"Each kind of record, how many there are, and what it can and can't show",HOW_TO_READ_THE_EVIDENCE.md,rebuilt by the script
 spending_limit_sheets.csv,7,"The Township's own spending-limit figures for 2018 to 2025, and what each year should have saved",HOUSING_SEWER_AND_TRUST_FUNDS.md,rebuilt by the script
 split_votes_compared.csv,9,The school board's split votes beside the commissioners' vote count,HOW_IT_UNFOLDED.md,rebuilt by the script
+state_business_registry.csv,80,"Exact names, towns and formation dates from the State's company list",LIMITS_LIFTED.md; OWNERS_SEATS_AND_DISCLOSURES.md,made by hand
 state_checklist_answers.csv,12,State checklist answers against the records,STATE_CHECKLIST_LEAD_AND_HOUSING.md,rebuilt by the script
 state_contaminated_sites.csv,8,Public and business sites on the State contamination list,SPILL_DATA_CENTER_AND_BIDS.md,made by hand
 state_contract_resolutions.csv,10,Votes letting staff buy through State contracts,PURCHASING_AND_GRANTS.md,rebuilt by the script
@@ -166,11 +181,12 @@ state_sewer_votes.csv,11,Eleven Board votes on State sewer approvals for project
 state_water_loss.csv,7,"The State's yearly water loss figures, and where my estimate for Nutley would fall",WATER_MONEY_AND_SUPPLY.md,made by hand
 state_water_reports.csv,27,"Nutley's figures from its yearly State water reports, beside other systems'",WATER_MONEY_AND_SUPPLY.md,made by hand
 statements_vs_records.csv,22,"22 public statements by officials and companies, with what the record shows",NEWS_AND_BUSINESS_STATEMENTS.md,rebuilt by the script
+storm_heating_order.csv,9,The nine payments on the storm heating order,OWNERS_SEATS_AND_DISCLOSURES.md,rebuilt by the script
 storm_ida_money.csv,5,Storm Ida spending and where the money came from,STORM_MONEY_AND_OLD_PROJECTS.md,rebuilt by the script
 storm_ida_orders.csv,10,Large orders placed just after Storm Ida,FINDINGS.md,rebuilt by the script
 storm_reserve.csv,9,Money in and out of the storm reserve,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 surplus_cycle.csv,13,"Money left over each year, how much was used the next year and the balance",HOW_IT_UNFOLDED.md,rebuilt by the script
-table_guide.csv,200,This guide,START_HERE.md,made by hand
+table_guide.csv,217,This guide,START_HERE.md,made by hand
 tax_agreements.csv,8,Tax-deal billings printed in the budgets against collections,ORGANIZATIONS.md,rebuilt by the script
 tax_deal_minimums.csv,10,Tax deals against their guaranteed minimums,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 third_party_views.csv,13,"What outsiders have said about the Board or a member, how I read it and how it tested",THIRD_PARTY_VIEWS.md,made by hand
@@ -199,3 +215,4 @@ water_report_lead_limit.csv,11,The lead limit as printed in each yearly water re
 water_set_asides.csv,10,"What the water utility held back each year, what it released, and what property taxes paid in",WATER_MONEY_AND_SUPPLY.md,rebuilt by the script
 water_violations.csv,35,Drinking water violations in EPA records,WATER_AND_BUILDING_PERMITS.md,made by hand
 withheld_cases.csv,33,"33 times information was refused or delayed, with the reason given, whether it held up and the likely motive",WHAT_WAS_WITHHELD.md,rebuilt by the script
+zoning_member_firm_by_year.csv,11,Payments by year to the heating firm headed by a Zoning Board member,OWNERS_SEATS_AND_DISCLOSURES.md,rebuilt by the script

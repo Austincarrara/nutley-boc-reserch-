@@ -8,10 +8,10 @@ ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTI
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
 PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md,
 PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md, NOTICES_RATES_AND_PRICES.md, EARLIER_RESEARCH_REVIEW.md,
-DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md, DISTRESS_AID_AND_CLOSED_SESSIONS.md, STORM_MONEY_AND_OLD_PROJECTS.md, WEIGHTS_AND_DATA_FIXES.md, THIRD_PARTY_VIEWS.md, PAYROLL_AND_CASH_CHECK.md, HOW_IT_UNFOLDED.md, HOW_TO_READ_THE_EVIDENCE.md, MEETINGS_WITHOUT_MINUTES.md, SUGGESTED_QUERIES_TESTED.md, LIMITS_LIFTED.md, WHAT_RESIDENTS_COULD_SEE.md, TAXES_AND_VALUES_COMPARED.md, NEWS_AND_BUSINESS_STATEMENTS.md, PAY_ORDINANCES.md, WHAT_WAS_WITHHELD.md, WATER_MONEY_AND_SUPPLY.md, START_HERE.md and HOW_RELIABLE_IS_THIS.md are listed below; the script exits with status 1 if any of them no longer matches. It proves that words and
+DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md, DISTRESS_AID_AND_CLOSED_SESSIONS.md, STORM_MONEY_AND_OLD_PROJECTS.md, WEIGHTS_AND_DATA_FIXES.md, THIRD_PARTY_VIEWS.md, PAYROLL_AND_CASH_CHECK.md, HOW_IT_UNFOLDED.md, HOW_TO_READ_THE_EVIDENCE.md, MEETINGS_WITHOUT_MINUTES.md, SUGGESTED_QUERIES_TESTED.md, LIMITS_LIFTED.md, WHAT_RESIDENTS_COULD_SEE.md, TAXES_AND_VALUES_COMPARED.md, NEWS_AND_BUSINESS_STATEMENTS.md, PAY_ORDINANCES.md, WHAT_WAS_WITHHELD.md, WATER_MONEY_AND_SUPPLY.md, FRANKLIN_AVENUE_LAND.md, OWNERS_SEATS_AND_DISCLOSURES.md, START_HERE.md and HOW_RELIABLE_IS_THIS.md are listed below; the script exits with status 1 if any of them no longer matches. It proves that words and
 figures were copied correctly. It cannot prove that I read them the right way. Checks against audit
 figures need the audit PDFs in data/pdfs; without them the script skips those checks and says how many.
-It does not rebuild forty-one hand-made tables: state_water_loss.csv and state_water_reports.csv (from Jersey WaterCheck, a public site that uses the State's water figures) and essex_water_supply.csv (from the State's supply sheets; all three have their sums or rankings checked below), pay_ceilings_by_job.csv (read from four pay ordinances; every figure is looked up on its page below), old_bill_list_totals.csv and old_payments_named_firms.csv (read from the scanned minutes of 2010 to 2015; the totals and amounts are checked against the pages below), posting_times.csv (upload times given by the Township's and the schools' file servers), essex_tax_comparison.csv, assessment_evenness.csv and property_values_vs_sales.csv (from State tax and sale files), garbage_price_by_town.csv (from three towns' papers and one news summary), payroll_by_pay_date.csv (every amount is looked up on its page below), overtime_by_department.csv, cash_paid_vs_approved.csv, cash_paid_lines.csv (from the audits, looked up on each page below), newsletter_votes_2026.csv, meeting_recordings_2026.csv, essex_tax_rates.csv (from State tables), pension_case_timeline.csv and third_party_views.csv (from outside websites), payment_fixes.csv (applied to the payments before any check runs), bill_list_check.csv, findings_index.csv (the script fills in its last four columns) and table_guide.csv (all checked below), organizations.csv (from IRS files), shared_officers.csv,
+It does not rebuild forty-two hand-made tables: state_business_registry.csv (from the State's company list), state_water_loss.csv and state_water_reports.csv (from Jersey WaterCheck, a public site that uses the State's water figures) and essex_water_supply.csv (from the State's supply sheets; all three have their sums or rankings checked below), pay_ceilings_by_job.csv (read from four pay ordinances; every figure is looked up on its page below), old_bill_list_totals.csv and old_payments_named_firms.csv (read from the scanned minutes of 2010 to 2015; the totals and amounts are checked against the pages below), posting_times.csv (upload times given by the Township's and the schools' file servers), essex_tax_comparison.csv, assessment_evenness.csv and property_values_vs_sales.csv (from State tax and sale files), garbage_price_by_town.csv (from three towns' papers and one news summary), payroll_by_pay_date.csv (every amount is looked up on its page below), overtime_by_department.csv, cash_paid_vs_approved.csv, cash_paid_lines.csv (from the audits, looked up on each page below), newsletter_votes_2026.csv, meeting_recordings_2026.csv, essex_tax_rates.csv (from State tables), pension_case_timeline.csv and third_party_views.csv (from outside websites), payment_fixes.csv (applied to the payments before any check runs), bill_list_check.csv, findings_index.csv (the script fills in its last four columns) and table_guide.csv (all checked below), organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
 IRS filings), rescue_plan_projects.csv (from Treasury), state_contaminated_sites.csv (from the State's map layer), rescue_plan_reclassified.csv (checked below), earlier_claims_checked.csv, public_building_permits.csv (from the State's permit data), water_violations.csv and epa_water_orders.csv (from EPA)
@@ -4333,6 +4333,238 @@ for f, p, w in (('2018-09-18_minutes', 76, 'You admitted that we were at the max
 check('votes that changed a project plan', sum(len(v) for v in _ch33.values()), 21)
 check('held back and released, against the tax money', (round(849565.64 / 280663.25, 2), round(586136.04 / 280663.25, 2)), (3.03, 2.09))
 check('water main share by ordinance adds up', sum((169000, 183600, 187250, 185000, 185000, 163750, 160000)), 1233600)
+
+# ---------- thirty-fourth review: FRANKLIN_AVENUE_LAND.md (CCCCCCCC to VVVVVVVV) ----------
+import math
+# 1. the land. Sizes: the 2016 deed's survey for Lots 28 to 30, the 2025 deed for Lot 37, the State's lot list for the rest. Assessments: the State's list. Prices: the deeds and the State's sales file
+_SV34 = [('N', 44, 49, 25, 'W', 150), ('S', 45, 10, 35, 'W', 100), ('N', 44, 49, 25, 'W', 73.39), ('S', 50, 29, 35, 'W', 17.51), ('N', 43, 43, 25, 'W', 54.73), ('N', 53, 18, 35, 'E', 156.49),
+         ('S', 36, 41, 25, 'E', 46.96), ('N', 50, 29, 35, 'E', 269.26), ('S', 44, 49, 25, 'E', 86.15), ('S', 45, 10, 35, 'W', 100), ('S', 44, 49, 25, 'E', 100), ('S', 45, 10, 35, 'W', 200)]
+_x34, _y34 = [0.0], [0.0]
+for ns, dg, mi, se, ew, ln in _SV34:
+    a = math.radians(dg + mi / 60 + se / 3600); _x34.append(_x34[-1] + ln * math.sin(a) * (1 if ew == 'E' else -1)); _y34.append(_y34[-1] + ln * math.cos(a) * (1 if ns == 'N' else -1))
+_ar34 = abs(sum(_x34[k] * _y34[k + 1] - _x34[k + 1] * _y34[k] for k in range(len(_SV34)))) / 2
+check('survey of Lots 28 to 30 closes, and its area', (abs(_x34[-1]) < .02 and abs(_y34[-1]) < .02, round(_ar34)), (True, 64671))
+_LOT34 = [  # lots, address, who sold, who bought, date, square feet, land assessment, building assessment, price, deed or State sales file number
+ ('28, 29, 30', '529, 535 (rear) and 537 Franklin Avenue', '8 CB Realty, LLC', 'Township', '2016-10-19', 64671, 130600 + 587500 + 370600, 75000 + 35000, 3425000, '2016091833'),
+ ('28, 29, 30, 37', 'the same, plus 1 Franklin Terrace', 'Township', 'the redeveloper', '2025-12-05', 64671 + 39700, 130600 + 587500 + 370600 + 683400, 75000 + 35000 + 307900, 4500000, '2026028461'),
+ ('32', '525 Franklin Avenue', '525 Franklin Avenue, LLC', 'the redeveloper', '2025-06-30', 50 * 150, 450000, 281700, 800000, '2025043011'),
+ ('33', '521 Franklin Avenue', '521 Franklin Associates, LLC', "RB Salt Lake LLC, at the redeveloper's address", '2025-08-21', 41 * 130, 407500, 140500, 990000, '2025054053'),
+ ('34', '517 Franklin Avenue', 'M.D.G. Realty Company, LLC', 'the redeveloper', '2025-11-12', 40 * 130, 404000, 301100, 1250000, '2025076473'),
+ ('35', '513 Franklin Avenue', 'C.D.G. Realty Company, L.L.C.', 'the redeveloper', '2025-11-12', 40 * 130, 404000, 335300, 1250000, '2025076469')]
+save('franklin_land_prices.csv', ['lots_in_block_3100', 'address', 'seller', 'buyer', 'date', 'square_feet', 'land_assessment_now', 'building_assessment_now', 'price', 'price_per_square_foot', 'land_assessment_per_square_foot', 'county_record'],
+     [(l, ad, s, b, d, sf, la, bu, f'{pr:.2f}', f'{pr / sf:.2f}', f'{la / sf:.2f}', n) for l, ad, s, b, d, sf, la, bu, pr, n in _LOT34])
+_n34 = [sum(x[k] for x in _LOT34[2:]) for k in (5, 6, 7, 8)]; _t34 = _LOT34[1]
+check('price per square foot', (round(3425000 / 64671, 2), round(4500000 / 104371, 2), round(5500000 / 104371, 2), round(100 * (4500000 / 104371 / (3425000 / 64671) - 1), 1), round(100 * (5500000 / 104371 / (3425000 / 64671) - 1), 1)), (52.96, 43.12, 52.70, -18.6, -0.5))
+check('the four neighbors together', (_n34[0], _n34[3], round(_n34[3] / _n34[0], 2), round(_n34[1] / _n34[0], 2), round(_t34[6] / _t34[5], 2)), (23230, 4290000, 184.67, 71.70, 16.98))
+check('price gap against the assessor\'s own gap', (round(_n34[3] / _n34[0] / (4500000 / 104371), 1), round(_n34[1] / _n34[0] / (_t34[6] / _t34[5]), 1)), (4.3, 4.2))
+check('price over total assessment', (round(4500000 / (_t34[6] + _t34[7]), 2), round(_n34[3] / (_n34[1] + _n34[2]), 2), 683400 + 307900), (2.05, 1.57, 991300))
+check('the 2016 lots\' share of the 2025 price, by area and by assessment', (round(4500000 * 64671 / 104371), round(4500000 * 1198700 / 2190000)), (2788318, 2463082))
+for _y34, _v34 in ((2016, '3,619,285,459'), (2025, '5,594,837,941')):
+    if APDF[_y34]: check(f'average property value, {_y34} audit', _v34 in APDF[_y34], True)
+    else: SKIPPED[0] += 1
+check('rise in average property value', round(100 * (5594837941 / 3619285459 - 1), 1), 54.6)
+check('apartments and acres', (round((104371 + 23230) / 43560, 2), round(158 / 2.93, 1), int(2.93 * 24), int(64671 / 43560 * 54), int(64671 / 43560 * 24), round(39 / (64671 / 43560))), (2.93, 53.9, 70, 80, 35, 26))
+packet('2025-05-06_minutes', 86, "we're selling it for 4.5 million"); packet('2025-05-06_minutes', 86, "The taxpayers didn't lose"); packet('2025-05-06_minutes', 86, "it would've destroyed the business district")
+packet('2022-11-01_minutes', 134, 'We have every intention of getting a return on our investment'); packet('2022-11-01_minutes', 134, 'I know him very well and actually sat with him and negotiated the deal'); packet('2022-11-01_minutes', 135, 'give a windfall to any developer')
+
+# 2. how many apartments: what the rule allowed, and what the Board said it had stopped
+_AP34 = [('2014-08-05', 'Scarpelli passes on a Planning Board request for a limit', '32 an acre suggested, no limit in force', '2014-08-05_minutes', 21, "We're at nothing. There is no"),
+ ('2014-11-06', 'The Board re-adopts the zoning chapter', 'still no limit for buildings that mix shops and apartments', '2014-11-06_minutes', 80, 'shall not apply to a mixed use'),
+ ('2015-11-23', 'The Board moves to buy the Ciccolini land', '70 to 80 apartments, no special approval needed', '2015-11-23_minutes', 25, 'they could build those 70 or 80 apartments without a variance'),
+ ('2015-12-15', 'The Board buys it', '"So we bought it to stop development?" "Yes, absolutely."', '2015-12-15_minutes', 17, 'So we bought it to stop development? COMMISSIONER EVANS: Yes, absolutely.'),
+ ('2018-11-07', 'A limit of 28 an acre is tabled', '28 an acre', '2018-11-07_minutes', 68, "It was re-proposed at 28"),
+ ('2019-02-19', 'The Board adopts a limit', '24 an acre', '2019-02-19_minutes', 52, 'motion to amend from 28 units per acre to 24 units per acre'),
+ ('2022-11-01', 'The Board adopts the redevelopment plan for this land', '54 an acre', '2022-11-01_minutes', 18, "The maximum density that we're permitting on the site is 54 units to the acre"),
+ ('2025-11-12', 'The Planning Board approves the project', '158 apartments on 2.93 acres', '2025-10-15_planning_board_Planning_Board_minutes', 2, '158 residential rental units')]
+save('franklin_apartment_limits.csv', ['date', 'what_happened', 'apartments', 'words_on_the_page', 'file', 'page'], [(d, w, a, x, found(pre, p, x), p) for d, w, a, pre, p, x in _AP34])
+packet('2014-08-05_minutes', 21, 'they suggested 32 units per acre'); packet('2022-11-01_minutes', 18, 'The underlying zoning permits 24 units to the acre'); packet('2025-10-15_planning_board', 2, 'the property is 2.93 acres')
+packet('2022-11-01_minutes', 107, 'We are committed as a board to not allow anywhere near 300 units on that site'); packet('2022-11-01_minutes', 53, 'density is added from our perspective because there is a tremendous amount of requirements')
+check('warned to fixed, and bought to fixed, in days', (days('2014-08-05', '2019-02-19'), days('2015-12-15', '2019-02-19')), (1659, 1162))
+_ST34 = [('2015-11-23', 'Evans', '70 to 80', '2015-11-23_minutes', 24, 'I need to build 70, 80 apartments here'), ('2019-03-20', 'Evans, to the Planning Board', 'more than 100', '2019-03-20_planning_board', 3, 'who wanted to put up 100+ apartments'),
+ ('2022-11-01', 'Evans', 'more than 105', '2022-11-01_minutes', 134, 'planned for over 105 units'), ('2025-05-06', 'Evans', '125', '2025-05-06_minutes', 86, 'going to put 125 units there without a variance')]
+save('franklin_stopped_project.csv', ['date', 'who', 'apartments_the_board_says_it_stopped', 'words_on_the_page', 'file', 'page'], [(d, w, a, x, found(pre, p, x), p) for d, w, a, pre, p, x in _ST34])
+
+# 3. affordable housing: what was said about this land, then the fee the Board waived
+_AH34 = [('2018-10-16', "The Township's redevelopment lawyer, on the court settlement", '2018-10-16_minutes', 35, 'There is no obligation to zone for affordable housing in any other area in town'),
+ ('2018-10-16', 'Township Attorney Genitempo, on why the site sat idle', '2018-10-16_minutes', 77, 'we needed to know what our COAH obligation might be'),
+ ('2018-11-07', 'Mayor Scarpelli', '2018-11-07_minutes', 158, "There's pending litigation that prevented that from going forward, and now I'm going to leave it at that"),
+ ('2020-03-06', 'Commissioner Evans', '2020-03-06_minutes', 8, "That's been delayed a little bit because of the litigation posture that we took"),
+ ('2021-04-20', 'Commissioner Evans', '2021-04-20_minutes', 50, "Because we didn't move on it, we stayed quiet about it"),
+ ('2021-04-20', 'Commissioner Evans', '2021-04-20_minutes', 50, 'So the delay of the board was very deliberate'),
+ ('2021-04-20', 'Commissioner Evans, on what comes next', '2021-04-20_minutes', 50, 'without a requirement for Affordable Housing'),
+ ('2022-11-01', 'Commissioner Evans, as the plan passes', '2022-11-01_minutes', 134, 'we do not have to consider any affordable units requirements that many towns faced. We eliminated that.'),
+ ('2025-06-03', 'RES 139-25', '2025-06-03_resolution', 11, 'residential development fees otherwise owed by the Redeveloper for the Franklin Avenue redevelopment project be and hereby are waived')]
+save('franklin_affordable_housing.csv', ['date', 'who', 'words_on_the_page', 'file', 'page'], [(d, w, x, found(pre, p, x), p) for d, w, pre, p, x in _AH34])
+packet('2021-04-20_minutes', 50, 'which would have included the Ciccolini property'); packet('2021-04-20_minutes', 51, "In the future, don't you think that would have been nice to share with the taxpayers? COMMISSIONER EVANS: Oh, absolutely"); packet('2021-04-20_minutes', 51, "it's been actually repeated for the taxpayers multiple times")
+packet('2022-10-04_attachment_Franklin', 19, "The developer shall comply with the Township's affordable housing compliance regulations")
+check('affordable homes in the project\'s planning minutes', [f for f in FILES if re.match(r'2025-1[01]-\d\d_planning_board.*minutes', f) and any(re.search('affordable|COAH|low.income', page(f, p), re.I) for p, in q('select page_number from pages where source_file=?', f))], [])
+_FEE34 = [('May ask in writing, listing the public benefits', 'A designated redeveloper may apply', 'Applied May 21, 2025', 'yes', '2025-06-03_resolution', 10, 'on May 21, 2025, the Redeveloper submitted an application'),
+ ('The Board holds a public hearing on it first', 'shall hold a public hearing thereon', 'The agenda lists it as an ordinary resolution. The minutes show no hearing on it, only a general comment period earlier', 'none found', '2025-06-03_minutes', 34, 'read that by title'),
+ ('The Board makes "specific findings regarding public benefits"', 'shall make specific findings regarding public benefits', 'It lists the parking, the park, utilities and cleanup', 'partly', '2025-06-03_resolution', 10, 'the construction of a 5,000 square foot park'),
+ ('... "and the impact of tax abatements, if any"', 'and the impact of tax abatements, if any', 'The resolution never mentions the tax exemption voted six months earlier', 'none found', '2025-06-03_resolution', 11, 'the said application be and hereby is approved')]
+save('franklin_fee_waiver_steps.csv', ['what_the_boards_rule_asks', 'words_in_ord_3578_page_4', 'what_the_record_shows', 'done', 'file', 'page', 'words_on_the_page'], [(a, b, c, d, found(pre, p, x), p, x) for a, b, c, d, pre, p, x in _FEE34])
+for x in ('may apply for a reduction or waiver of residential development fees', 'shall hold a public hearing thereon and shall make specific findings regarding public benefits of the redevelopment project and the impact of tax abatements, if any'): packet('2025-03-04_ordinance_BOC_Ord_3578', 4, x)
+packet('2025-02-04_minutes', 21, 'about nine pages'); packet('2025-03-04_minutes', 25, 'rather extensive ordinance'); packet('2025-06-03_minutes', 34, 'Township Code Section 285-4(C)')
+_w34 = ' '.join(page(f, p) for f in FILES if f.startswith('2025-06-03_resolution') for p in (10, 11))
+check('the waiver names no sum and no tax break', ('$' in _w34, bool(re.search(r'PILOT|abatement|tax exemption|in lieu of tax', _w34, re.I))), (False, False))
+check('fee on the land alone, and on the value behind $600,000 of tax', (round((4500000 + 4290000) * .015), round(600000 / .02632, -5), round(600000 / .02632 * .015, -3)), (131850, 22800000.0, 342000.0))
+packet('2025-05-06_minutes', 88, 'over $600,000 a year'); check('2024 tax rate', '2.632' in APDF[2024] if APDF[2024] else True, True); SKIPPED[0] += not APDF[2024]; check('waived after the rule passed, in days', days('2025-03-04', '2025-06-03'), 91)
+
+# 4. choosing the redeveloper
+_RD34 = [('2021-10-01', 'Proposals are due. Three come in', '2022-11-01_minutes', 133, 'we received three proposals in response to our request for interest'),
+ ('2022-11-01', 'The Board adopts the plan. Evans on the three proposals', '2022-11-01_minutes', 133, 'were rejected by the board'),
+ ('2022-11-01', 'A resident asks if the three are "completely off the table". The redevelopment lawyer', '2022-11-01_minutes', 108, 'if I may, the answer is yes'),
+ ('2022-12-06', 'The Board names one of the three, 4-0, for 120 days', '2022-12-06_resolution', 25, 'Redeveloper (as defined below) responded to such RFP'),
+ ('2023-04-05', 'The 120 days end', '2022-12-06_resolution', 26, 'shall automatically terminate, with no notice required'),
+ ('2023-09-19', 'The Board asks for a study of the private lots it needs', '2023-09-19_resolution', 33, 'Lots 31, 32, 33, 34, 35, 36, 38, and 39'),
+ ('2024-12-03', 'The Board votes the tax exemption, 5-0', '2024-12-03_ordinance_BOC_Ord_3571', 2, 'by Resolution adopted on November 21, 2024, the Township authorized the execution of a redevelopment agreement'),
+ ('2024-12-17', 'The Board votes the redevelopment agreement, 4-0', '2024-12-17_resolution', 37, 'authorized to execute and attest, respectively, a Redevelopment Agreement'),
+ ('2025-03-28', 'The agreement is signed', '2025-08-19_resolution', 17, 'was executed by the Redeveloper and the Township on March 28, 2025'),
+ ('2025-08-19', 'A Board resolution says the 2022 naming had lapsed', '2025-08-19_resolution', 16, 'expired and automatically terminated')]
+save('franklin_redeveloper_timeline.csv', ['date', 'what_happened', 'words_on_the_page', 'file', 'page'], [(d, w, x, found(pre, p, x), p) for d, w, pre, p, x in _RD34])
+check('days between the steps', (days('2022-11-01', '2022-12-06'), (dt.date(2022, 12, 6) + dt.timedelta(120)).isoformat(), days('2023-04-05', '2025-03-28'), days('2022-12-06', '2025-03-28'), days('2023-04-05', '2024-12-03'), days('2024-12-03', '2024-12-17')), (35, '2023-04-05', 723, 843, 608, 14))
+packet('2022-11-01_minutes', 109, 'not only to vet potential redevelopers'); packet('2022-10-04_minutes', 23, 'there will be an opportunity to then select a redeveloper'); packet('2022-10-04_attachment_Franklin', 15, 'at the sole discretion of the Township Commissioners')
+check('RES 356-22 vote', sorted(q("select commissioner,vote from votes where measure_id='RES 356-22'")), [('EVANS', 'ABSENT'), ('KELLY', 'AYE'), ('PETRACCO', 'AYE'), ('SCARPELLI', 'AYE'), ('TUCCI', 'AYE')])
+
+# 5. the tax exemption, and the votes that name the land
+for x in ('Proposed PILOT Terms', 'would not be feasible in its intended scope but for the provision of financial assistance'): packet('2024-12-03_ordinance_BOC_Ord_3571', 3, x)
+packet('2024-12-03_ordinance_BOC_Ord_3571', 3, 'subject to additions, deletions, modifications, or revisions deemed necessary'); packet('2024-12-03_ordinance_BOC_Ord_3571', 4, 'The Mayor is hereby authorized to determine all matters and terms in connection with the financial agreement'); packet('2024-12-03_ordinance_BOC_Ord_3571', 4, 'Director of the Division of Local Government Services')
+packet('2025-11-06_planning_board', 4, "municipalities can be surprised on the rents that we're going to achieve, and through your pilot program")
+check('November 21, 2024: no redevelopment agreement on the agenda or in the packet', [f for f in FILES if re.match(r'2024-11-21_(agenda|resolution|minutes)', f) and any(re.search(r'execution of a redevelopment agreement|Town Center Redevelopers', page(f, p), re.I) for p, in q('select page_number from pages where source_file=?', f))], [])
+_VT34 = [('ORD 3326', '2015-12-15', 'Buy the Ciccolini land', '4-0, Rogers absent', '28, 29, 30', '2015-12-15_minutes', 36, ''), ('RES 286-20', '2020-12-01', "Declare the Township's four lots a redevelopment area", '5-0', '28, 29, 30, 37', '2020-12-01_resolution', 8, ''),
+ ('ORD 3486', '2022-02-15', 'First redevelopment plan', '5-0', '', '2022-02-15_minutes', 39, ''), ('ORD 3501', '2022-11-01', 'Second plan, 54 apartments an acre', '4-0, Tucci absent', '', '2022-11-01_minutes', 140, ''),
+ ('RES 356-22', '2022-12-06', 'Name the redeveloper', '4-0, Evans absent', '31 to 36 and 38 (private)', '2022-12-06_resolution', 26, ''), ('RES 217-23', '2023-09-19', 'Ask the Planning Board to study eight private lots', '5-0', '31 to 36, 38, 39', '2023-09-19_resolution', 33, 'Lots 31, 32, 33, 34, 35, 36, 38, and 39'),
+ ('not found', '', 'Declare those private lots a redevelopment area', 'no vote found', '31 to 36, 38, 39', '', '', ''), ('ORD 3571', '2024-12-03', 'Approve the tax exemption', '5-0', '', '2024-12-03_ordinance_BOC_Ord_3571', 5, ''),
+ ('RES 382-24', '2024-12-17', 'Approve the redevelopment agreement and the $4.5 million price', '4-0, Tucci absent', '28, 30, 32, 33, 34, 35, 37 (not 29)', '2024-12-17_resolution', 37, 'Block 3100, Lots 28, 30, 32, 33, 34, 35 and 37'),
+ ('RES 139-25', '2025-06-03', 'Waive the housing fee', '5-0', '', '2025-06-03_resolution', 11, ''), ('RES 212-25', '2025-08-19', 'Change the project schedule', 'posted copy shows no vote', '28, 30, 32, 33, 34, 35, 37 (not 29)', '2025-08-19_resolution', 17, 'Block 3100, Lots 28, 30, 32, 33, 34, 35 and 37'),
+ ('RES 118-26', '2026-05-05', "Approve a developer's agreement for work outside the site", '5-0', '28, 30, 32, 33, 34, 35, 37 (not 29)', '2026-05-05_resolution', 19, 'Block 3100, Lots 28, 30, 32, 33, 34, 35 and 37')]
+rows = []
+for m, d, w, v, l, pre, p, x in _VT34:
+    f = (found(pre, p, x) if x else next((y for y in sorted(FILES) if y.startswith(pre)), '')) if pre else ''
+    if re.match(r'\d-0', v):
+        got = collections_c34 = {}
+        for c, b in q("select commissioner,vote from votes where measure_id=? and action='adoption'", m): got.setdefault(b, set()).add(c)
+        check(f'{m} vote', (len(got.get('AYE', ())), len(got.get('ABSENT', ()))), (int(v[0]), 1 if 'absent' in v else 0))
+    rows.append((m, d, w, v, l, f, p))
+save('franklin_votes.csv', ['measure', 'date', 'what_it_did', 'vote', 'lots_it_names', 'file', 'page'], rows)
+_RP34 = set()   # every resolution number printed on a resolution, agenda or minutes page of 2024
+for f, t in q("select source_file,text from pages where source_file glob '202[45]*'"): _RP34 |= {int(n) for n in re.findall(r'\b(\d{1,3})-24\b', t or '')}
+check('2024 resolution numbers printed nowhere, from the study to the agreement', [n for n in range(1, 383) if n not in _RP34], [73, 102, 143, 158, 159, 174, 175, 194, 229, 230, 239, 240, 260, 272, 303, 328])
+for f in FILES:   # no Board paper after the study declares the private lots a redevelopment area
+    if re.match(r'(2023-(09-(2|3)|1)|2024-)\d*', f) and re.search('resolution|agenda', f):
+        for p, t in q("select page_number,text from pages where source_file=? and text like '%3100%'", f):
+            if re.search(r'(designat|declar|determin)\w* (the|that|certain)[^.]{0,160}area in need of redevelopment', flat(t), re.I) and '382-24' not in flat(t) and 'authorizing the planning board' not in flat(t).lower(): bad.append(f'possible designation vote: {f} p.{p}')
+for x in ('Nutley Town Center Redevelopers', 'recommended that the properties'): packet('2024-12-17_resolution', 37, x)
+
+# 6. where the $4.5 million shows
+def _aud34(y, label, *words):
+    if APDF[y] is None: SKIPPED[0] += 1; return
+    t = re.sub(r'\s+', ' ', APDF[y]); check(label, [w for w in words if w not in t], [])
+_AFS34 = next(f for f in FILES if f.startswith('undated_financial_2025_Annual_Financial_Statement')); _BD34 = sorted(f for f in FILES if re.match(r'undated_financial_2026_(Adopted|Introduced)_Municipal_Budget', f))
+_AU34 = next(f for f in FILES if f.startswith('undated_financial_2025_Audit'))
+_SM34 = [("The Township's year-end statement", _AFS34, 7, '29,259,423.31', 'cash'), ("The Township's year-end statement", _AFS34, 8, 'SALE OF MUNICIPAL ASSETS 66,550.00', 'money held from land sales'),
+ ('The audit', _AU34, 12, '33,759,531.26', 'cash'), ('The audit', _AU34, 13, 'Sale of Municipal Assets 4,566,657.95', 'money held from land sales'), ('The audit', _AU34, 74, 'closed on December 7, 2025', 'why: cash held in escrow'), ('The audit', _AU34, 89, '4,500,107.95', 'amount added')] + [
+ ('2026 budget, ' + ('adopted' if 'Adopted' in f else 'as amended' if 'Amended' in f else 'introduced'), f, p, '29,259,423.31', 'cash') for f in _BD34 for p, in q("select page_number from pages where source_file=? and text like '%29,259,423.31%'", f)]
+for a, f, p, x, w in _SM34: quote(f, p, x)
+save('franklin_sale_money.csv', ['record', 'what_it_shows', 'words_on_the_page', 'file', 'page'], [(a, w, x, f, p) for a, f, p, x, w in _SM34])
+check('the gap is the sale price', (round(33759531.26 - 29259423.31, 2), round(4566657.95 - 66550, 2), len(_SM34)), (4500107.95, 4500107.95, 9))
+
+# 7. the owner of 513 and 517 Franklin, and gifts
+_SG34all = q("select contribution_date,recipient,amount,employer from campaign_contributions where upper(contributor) like '%GELTRUDE%' order by 1,2")
+check('gifts by the seller of 513 and 517, and who got them in 2023 and 2024', (len(_SG34all), sum(x[2] for x in _SG34all), len({x[1] for x in _SG34all if x[0] >= '2023'}), sum(x[2] for x in _SG34all if x[0] >= '2023')), (14, 8400.0, 5, 3000.0))
+def _five34(a, b):   # words in a donor's or employer's name that reach all five members
+    d = {}
+    for n, e, m in q("select upper(contributor),upper(coalesce(employer,'')),member_key from campaign_contributions where contribution_date between ? and ?", a, b):
+        for w in set(re.findall(r'[A-Z]{5,}', n + ' ' + e)): d.setdefault(w, set()).add(m)
+    return sorted(w for w, s in d.items() if len(s) == 5 and w != 'NUTLEY')
+check('names reaching all five members, by election', [_five34(f'{y}-01-01', f'{y + 1}-12-31') for y in (2011, 2015, 2019, 2023)], [[], [], [], ['GELTRUDE', 'SHOPRITE']])
+
+# 8. the bicycle shop
+_BK34 = [('2015-11-23', 'The Board adopts the ordinance to buy it', '2015-11-23_minutes', 60, "We're buying the building for an opportunity to correct the problems that are in the school system"),
+ ('2019-10-01', 'Evans: the debt is paid', '2019-10-01_minutes', 40, "There's no debt on that building now, it's completely paid for"),
+ ('2025-05-06', 'Evans: why it was bought', '2025-05-06_minutes', 85, 'It was a question of preserving space for the expansion of the school system')]
+save('franklin_bike_shop.csv', ['date', 'what_happened', 'words_on_the_page', 'file', 'page'], [(d, w, x, found(pre, p, x), p) for d, w, pre, p, x in _BK34])
+packet('2025-05-06_minutes', 85, 'about $12,000')
+packet('2025-10-07_resolution', 21, 'in an effort to correct procedural protocols')
+
+# 9. outside law firms and redevelopment advisers
+_LF34 = [('Inglesino firm (redevelopment and special counsel)', 'INGLES[I1]NO|NGLESINO'), ('Piro Zinna (Genitempo, Township Attorney to 2022)', r'PIRO ?[,.]? ?Z|\bPIRO\b|GENITEMPO'), ('Scarinci Hollenbeck (labor)', 'CARINCI'), ('Antonelli Kantor', 'ANTONELLI K'), ("O'Toole Scrivo", r'O.?TOOLE ?,? ?SCRIVO|O.?TOOLE FERNANDEZ'),
+ ('Hawkins Delafield (bonds)', 'HAWKINS'), ('Genova Burns', 'GENOVA BURN'), ('Gaccione Pomaco', 'GACCIONE'), ('Peyrouton', 'PEYROUTON'), ('McCarter & English', 'MCCARTER'), ('Archer & Greiner', 'ARCHER ?&'), ('Bruno & Ferraro', 'BRUNO AND FERRARO|BRUNO ?& ?FERRARO|BRUNO, ?FERRARO'), ('Stavitsky', 'STAVITSKY')]
+_LP34 = {}; _land34 = 0
+for d, v, a in q("select meeting_date,vendor,amount from payments where meeting_date>='2016'"):
+    u = re.sub(r'\s+', ' ', (v or '').upper())
+    for n, p in _LF34:
+        if re.search(p, u):
+            if n.startswith('Piro') and a > 100000: _land34 += a
+            else: _LP34.setdefault(n, {}).setdefault(d[:4], 0); _LP34[n][d[:4]] += a
+            break
+_YR34 = [str(y) for y in range(2016, 2027)]
+_LT34 = {n: round(sum(x.values()), 2) for n, x in _LP34.items()}
+save('legal_spending_by_firm.csv', ['firm', *_YR34, 'total'], [(n, *(f'{_LP34[n].get(y, 0):.2f}' for y in _YR34), f'{_LT34[n]:.2f}') for n in sorted(_LT34, key=_LT34.get, reverse=True)])
+check('outside law firms', (round(sum(_LT34.values()), 2), _LT34[_LF34[0][0]], round(_land34, 2), round(100 * _LT34[_LF34[0][0]] / sum(_LT34.values())), max(_YR34, key=lambda y: sum(x.get(y, 0) for x in _LP34.values()))), (4652315.56, 2924227.04, 4336229.12, 63, '2025'))
+_RA34 = {2016: (270452.52, 49547.48, 189056.48, 75689.71), 2017: (76670.00, 198330.00, 75688.79, 247146.10), 2018: (230462.73, 19537.27, 247124.63, 118521.47), 2019: (231283.31, 18716.69, 218502.14, 161966.75), 2020: (105231.03, 144768.97, 161965.97, 186148.10)}
+_RC34 = {y: round(c - (n - l) + p, 2) for y, (c, l, p, n) in _RA34.items()}
+_RC34.update({2021: 378212.59, 2022: 522632.07, 2023: 273716.39, 2024: 439795.59})
+for y, (c, l, p, n) in _RA34.items(): _aud34(y, f'{y} audit, redevelopment line', f'{c:,.2f}', f'{l:,.2f}')
+save('redevelopment_advice_spending.csv', ['year', 'cash_paid_from_the_economic_redevelopment_line'], [(y, f'{v:.2f}') for y, v in sorted(_RC34.items())])
+check('redevelopment budget line', round(sum(_RC34.values()), 2), 3062222.52)
+
+# 10. four more streets
+packet('2026-08-04_resolution', 31, 'Washington Avenue, Park Avenue, Chestnut Street, and East Centre Street corridors'); packet('2026-08-04_resolution', 31, 'a proposal dated August 3, 2026'); packet('2026-08-04_resolution', 31, '$50,640.00'); packet('2026-08-04_resolution', 31, 'public involvement')
+
+# ---------- thirty-fifth review: OWNERS_SEATS_AND_DISCLOSURES.md (QQQQQQQQ to UUUUUUUU) ----------
+# 1. the zoning seat and the heating contractor
+_AM35 = q("select meeting_date,po_number,amount,parks_property,public_works,source_file,page_number from payments where replace(upper(vendor),' ','') like '%ADVANCEDMECH%' order by 1,2")
+_seat35 = lambda d: 'before the seat' if d < '2021-01-11' else 'on the Zoning Board' if d <= '2024-06-17' else 'after'
+_AP35 = {}
+for d, po, a, pk, pw, f, p in _AM35: _AP35[_seat35(d)] = round(_AP35.get(_seat35(d), 0) + a, 2)
+check('Advanced Mechanical by period', (_AP35, round(sum(_AP35.values()), 2)), ({'before the seat': 371180.28, 'on the Zoning Board': 2558421.80, 'after': 314675.30}, 3244277.38))
+_ay35 = {}
+for d, po, a, *_ in _AM35: _ay35[d[:4]] = round(_ay35.get(d[:4], 0) + a, 2)
+save('zoning_member_firm_by_year.csv', ['year', 'paid_to_advanced_mechanical'], [(y, f'{v:.2f}') for y, v in sorted(_ay35.items())])
+_st35 = [r for r in _AM35 if r[1] == '21-02818']
+check('storm order', (round(sum(r[2] for r in _st35), 2), len(_st35), [r[2] for r in _st35 if r[0] == '2022-04-05']), (1188205.0, 9, [129250.0]))
+save('storm_heating_order.csv', ['bill_list_date', 'order', 'amount', 'running_total', 'file', 'page'], [(r[0], r[1], f'{r[2]:.2f}', f'{sum(x[2] for x in _st35[:i + 1]):.2f}', r[5], r[6]) for i, r in enumerate(_st35)])
+for p, x in ((52, 'James Citello'), (53, 'a vendor to the township'), (53, 'through a public bid'), (53, 'I appointed him to the Zoning Board'), (54, 'on a public bid')): packet('2022-04-05_minutes', p, x)
+check('Tucci voted yes on the bills that night', q("select vote from votes where meeting_date='2022-04-05' and measure_id like '%BILL%' and commissioner='TUCCI'")[:1], [('AYE',)])
+_zp35 = sorted({f[:10] for f, t in q("select source_file,text from pages where source_file like '%Zoning_Board%minutes%' and text like '%Sch%del%'") if re.search(r'\bSch(?:ei|ie)del\b', t)})
+check('Zoning Board minutes that print the name', (len(_zp35), _zp35[0], _zp35[1], _zp35[-1]), (38, '2020-10-19', '2021-01-11', '2024-06-17'))
+check('no disclosure on file', q("select count(*) from disclosure_statements where filer like '%Scheidel%' or filer like '%Schiedel%'"), [(0,)])
+check('gifts from the firm or its president', q("select count(*) from campaign_contributions where upper(contributor||' '||coalesce(employer,'')) like '%SCHEIDEL%' or upper(contributor||' '||coalesce(employer,'')) like '%ADVANCED MECH%'"), [(0,)])
+
+# 2. the insurance agency's new owner
+_SE35 = [('2021-02-01', 'The agency joins World Insurance Associates', "World's website", '', ''), ('2021-11-30', 'RES 304-21', 'names only C. Walter Searle', '2021-11-30_resolution', 3), ('2022-11-14', 'RES 324-22', 'names only C. Walter Searle', '2022-11-14_resolution', 10),
+ ('2023-10-17', 'RES 237-23', 'names only C. Walter Searle', '2023-10-17_resolution', 19), ('2024-10-15', 'RES 275-24', 'first to name World', '2024-10-15_resolution', 15)]
+for d, m, w, pre, p in _SE35[1:]:
+    t = ' '.join(page(f, p) for f in FILES if f.startswith(pre)); check(f'{m} names World', bool(re.search('World Ins', t, re.I)), d == '2024-10-15'); packet(pre, p, 'Searle')
+check('no Board paper names World before that', [f for f, t in q("select source_file,text from pages where source_file glob '20[0-9][0-9]-*' and source_file<'2024-10-15'") if 'world insurance' in (t or '').lower()], [])
+check('days from the sale to the first mention', days('2021-02-01', '2024-10-15'), 1352)
+save('insurance_agency_sale.csv', ['date', 'event', 'what_it_says', 'file', 'page'], [(d, m, w, next((f for f in sorted(FILES) if pre and f.startswith(pre)), ''), p) for d, m, w, pre, p in _SE35])
+
+# 3. the forms board members filed
+_iso35 = lambda s: '-'.join((s.split('/')[2], s.split('/')[0].zfill(2), s.split('/')[1].zfill(2))) if re.match(r'\d+/\d+/\d{4}$', s or '') else ''
+_TM35 = [r for r in sorted(set(q("select p.agency,s.filer,p.position,p.term_expires,s.filed_on from disclosure_positions p join disclosure_statements s on s.fds_id=p.fds_id where s.year_of_service=2026"))) if re.search('Planning|Zoning|Rent|Historic|Library', r[0] or '')]
+_ex35 = [r for r in _TM35 if _iso35(r[3]) and _iso35(r[3]) < r[4]]
+check('2026 board positions, and those with an ended term', (len(_TM35), len(_ex35)), (48, 19))
+save('disclosure_terms_already_expired.csv', ['board', 'filer', 'position', 'term_end_the_filer_wrote', 'filed_on'], _ex35)
+check('statements on hand for 2021 to 2025', q("select count(*),count(distinct filer) from disclosure_statements where year_of_service between 2021 and 2025"), [(5, 1)])
+_zd35 = {re.sub(r'[^a-z ]', '', n.lower()) for n, in q("select filer from disclosure_statements where year_of_service=2026")}
+check('zoning members with no 2026 form in the files on hand', [n for n in ('graziano', 'daniel tolve', 'doherty', 'cafone', 'duva', 'gregory tolve', 'wallace', 'castro', 'calicchio', 'lepre') if not any(all(w in x.split() for w in n.split()) for x in _zd35)], ['daniel tolve', 'wallace'])
+
+# 4. the forms bidders hand in
+_TB35 = next(f for f in FILES if 'Bid_tally_-_Tree_Removal' in f)
+for p in (3, 6, 9, 12): check(f'tree bid p.{p} lists both forms', (bool(re.search(r'S?tatement of Ownership', page(_TB35, p), re.I)), bool(re.search(r'Disclosure of ?Political', page(_TB35, p), re.I))), (True, True))
+
+# 5. how old the companies were when the Board first voted for them (formation dates from the State's list, typed in data/state_business_registry.csv)
+_RG35 = {r['registered_name']: r['formed_or_registered_in_new_jersey'] for r in rd(os.path.join(HERE, 'data', 'state_business_registry.csv'))}
+_NC35 = [('NUTLEY TOWN CENTER REDEVELOPERS URBAN RENEWAL ENTITY, LLC', '2022-12-06', 'RES 356-22', 'Named redeveloper of the Franklin Avenue land', '2022-12-06_resolution', 25, 'URBAN RENEWAL ENTITY, LLC AS REDEVELOPER'),
+ ('FAR PLANNING L.L.C.', '2025-05-06', 'RES 113-25', 'Hired as planner for the Roche site', '2025-05-06_resolution', 7, 'FAR Planning'),
+ ('DYNAMIC MUNICIPAL CONSULTING LLC', '2025-09-16', 'RES 247-25', 'Hired to run purchasing', '2025-09-16_resolution', 4, 'Dynamic Municipal Consulting, LLC')]
+save('new_companies_hired.csv', ['company', 'formed', 'first_vote', 'days_old', 'measure', 'what_for', 'file', 'page'], [(n, _RG35[n], d, days(_RG35[n], d), m, w, found(pre, p, x), p) for n, d, m, w, pre, p, x in _NC35])
+check('days old at the first vote', [days(_RG35[n], d) for n, d, *_ in _NC35], [14, 49, 89])
+packet('2022-12-06_resolution', 25, 'responded to such RFP'); check('three weeks after the plan passed', days('2022-11-01', _RG35[_NC35[0][0]]), 21)
+check('best-paid contractor not found in the State list', _RG35['F. BASSO JR. RUBBISH REMOVAL, INC.'], '')
+packet('2022-10-04_attachment_Franklin', 19, 'the Township anticipates that it would be eligible for a PILOT')
 
 # ---------- twenty-sixth review: WEIGHTS_AND_DATA_FIXES.md ----------
 # (_BL is worked out before the test table above is saved; see bill_list_totals)

@@ -162,7 +162,7 @@ More statements by officials and companies, 22 in all, are checked in [NEWS_AND_
 
 The housing, water and budget-slide rows were added in the twelfth review. Details are in [HOUSING_SEWER_AND_TRUST_FUNDS.md](HOUSING_SEWER_AND_TRUST_FUNDS.md). The ORD 3535 row was added in the thirteenth. Details are in [PARK_LAND_AND_EARLY_AWARDS.md](PARK_LAND_AND_EARLY_AWARDS.md). The seven rows from August 7, 2018 to October 20, 2026 were added in the fifteenth. Details are in [SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md). The four rows before the last two were added in the eighteenth. Details are in [DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md). The last two were added in the nineteenth. Details are in [WATER_AND_BUILDING_PERMITS.md](WATER_AND_BUILDING_PERMITS.md).
 
-Two more claims checked out: the Township did receive $4,500,000 for the Ciccolini site (2025 audit p.89), and the chambers project needed no bonds. The quoted words and pages are in `data/claims_checked.csv`.
+Two more claims checked out: the Township did sell the Ciccolini site, with the parking lot next to it, for $4,500,000 (2025 audit p.89). [FRANKLIN_AVENUE_LAND.md](FRANKLIN_AVENUE_LAND.md) tests the other claims about that sale, and the chambers project needed no bonds. The quoted words and pages are in `data/claims_checked.csv`.
 
 ## Records to request
 

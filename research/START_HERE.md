@@ -1,6 +1,6 @@
 # Start here
 
-This folder holds 33 rounds of research on the Nutley Board of Commissioners: 38 reports, 193 labelled findings and 200 tables. This page says what to read first and how to read it.
+This folder holds 35 rounds of research on the Nutley Board of Commissioners: 40 reports, 213 labelled findings and 217 tables. This page says what to read first and how to read it.
 
 **Want the story instead of a list?** Read [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md). It follows ten episodes from the first vote to the last payment, and says who decided, who came out ahead and who paid.
 
@@ -19,9 +19,12 @@ The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
 
 **These ten score highest.** The score combines how firm the facts are, how much it matters, and how likely an ordinary explanation is.
 
-**New in this round:** I followed Nutley's water from the supplier to the bill. At least 37% of what was delivered in 2021 was never billed, against a usual figure of about 12% to 13%. The State lists the Township as over its approved supply, and the lost water is bigger than that shortage. In 2022 a resident was told the Township wasn't at its limit ([WATER_MONEY_AND_SUPPLY.md](WATER_MONEY_AND_SUPPLY.md)).
+**New in these two rounds:**
 
-**From the rounds before:** a $1,000,000 settlement was signed before residents heard of it, and I found no vote ([CCCCCCC](WHAT_WAS_WITHHELD.md)). Residents were told many times that the spending room the Board saves had never been used, but five budgets used it ([YYYYYY](HOUSING_SEWER_AND_TRUST_FUNDS.md#yyyyyy-the-spending-room-residents-were-told-was-never-used)).
+- **A board seat and a contractor.** Commissioner Tucci put the head of a heating firm on the Zoning Board. The Township paid the firm $2,558,421.80 while that person sat there, and the biggest order was never bid ([OWNERS_SEATS_AND_DISCLOSURES.md](OWNERS_SEATS_AND_DISCLOSURES.md)).
+- **The Franklin Avenue land.** The Board bought it to stop apartments, then sold it for 158 of them, at a lower price per square foot than it paid. It waived the housing fee without the hearing its own rule asks for ([FRANKLIN_AVENUE_LAND.md](FRANKLIN_AVENUE_LAND.md)).
+
+**From the rounds before:** at least 37% of the water delivered in 2021 was never billed, and the State lists the Township as over its approved supply ([WATER_MONEY_AND_SUPPLY.md](WATER_MONEY_AND_SUPPLY.md)). A $1,000,000 settlement was signed before residents heard of it, and I found no vote ([CCCCCCC](WHAT_WAS_WITHHELD.md)). Residents were told many times that the spending room the Board saves had never been used, but five budgets used it ([YYYYYY](HOUSING_SEWER_AND_TRUST_FUNDS.md#yyyyyy-the-spending-room-residents-were-told-was-never-used)).
 
 | Rank | | In plain words | Amount | It might be fine because | Ask with |
 |---:|---|---|---:|---|---|
@@ -40,7 +43,7 @@ The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
 
 - **One finding:** findings B to J have letters only in [FINDINGS.md](FINDINGS.md). For the rest, search the report for the letters. For the grades, open [`data/findings_index.csv`](data/findings_index.csv). GitHub shows it as a table with a search box.
 - **A person or firm:** search this repository on GitHub for the name. Also try a misspelling, because many pages are scans.
-- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 200 tables holds and which report uses it.
+- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 217 tables holds and which report uses it.
 - **A topic:** use the list below.
 
 | Topic | Report |
@@ -68,6 +71,8 @@ The letters are drafts in [ACTION_PLAN.md](ACTION_PLAN.md). None has been sent.
 | Taxes, debt and savings | [TAX_DEALS_AND_RESERVES.md](TAX_DEALS_AND_RESERVES.md), [DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md) |
 | Water delivered, billed and paid for | [WATER_MONEY_AND_SUPPLY.md](WATER_MONEY_AND_SUPPLY.md) |
 | Housing fund, sewer and drinking water notices | [HOUSING_SEWER_AND_TRUST_FUNDS.md](HOUSING_SEWER_AND_TRUST_FUNDS.md), [WATER_AND_BUILDING_PERMITS.md](WATER_AND_BUILDING_PERMITS.md) |
+| The Franklin Avenue land, and legal spending | [FRANKLIN_AVENUE_LAND.md](FRANKLIN_AVENUE_LAND.md) |
+| Who owns the vendors, who sits on the boards, and disclosures | [OWNERS_SEATS_AND_DISCLOSURES.md](OWNERS_SEATS_AND_DISCLOSURES.md) |
 | Parks, land and the data center | [PARK_LAND_AND_EARLY_AWARDS.md](PARK_LAND_AND_EARLY_AWARDS.md), [SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md) |
 | Storm money and old projects | [STORM_MONEY_AND_OLD_PROJECTS.md](STORM_MONEY_AND_OLD_PROJECTS.md) |
 | Health costs and ambulance billing | [HEALTH_COSTS_AND_AMBULANCE_BILLING.md](HEALTH_COSTS_AND_AMBULANCE_BILLING.md) |
@@ -89,11 +94,11 @@ The index answers several separate questions. Older pages mix them together in w
 | `ordinary_explanation` | How likely is an innocent answer? | Weak, Possible, Likely |
 | `records_posted` | For "not found" claims, what share of the needed records is on file? | 0 to 1 |
 | `chance_it_holds` | How likely is it that no part of the claim needs correcting? | Percent |
-| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 193 |
+| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 213 |
 | `how_steady` | How often it stays in the top 30 when I vary the weights | Percent |
 | `my_first_grade` | How sure was I before scoring? | High, Medium, Low |
 
-"High" in both means the facts are firm and the question is serious. Thirteen of the 193 findings are in that group. The scores show where to look first, not what is true.
+"High" in both means the facts are firm and the question is serious. Twenty-two of the 213 findings are in that group. The scores show where to look first, not what is true.
 
 | `rests_on` says | It means | The usual way it goes wrong |
 |---|---|---|

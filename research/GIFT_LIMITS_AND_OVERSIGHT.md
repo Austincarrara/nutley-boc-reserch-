@@ -77,6 +77,7 @@ These results cover only this ordinance. The later Iacullo and Martino gifts in 
 
 - Petracco gave the reason aloud three times. The last was December 5, 2017: "I have to abstain, only because I do business with Bobby Searle" (`2017-12-05_minutes_Minutes_b40fd2.pdf` p.20).
 - The agency gave Petracco $500 on January 5, 2018, 31 days later (ELEC row 488).
+- The agency joined a national firm, World Insurance Associates, on February 1, 2021. That can't explain the steady yes votes, which began in November 2018 ([SSSSSSSS](OWNERS_SEATS_AND_DISCLOSURES.md)).
 - On October 17, 2023, Petracco voted yes on two more agency contracts. Two days later Maureen Searle, listed as working at the agency, gave Petracco $500 (row 458), and $200 more in March 2024 (row 457). The October gift was one of 38 Petracco reported that day.
 - **Against.** The business may have ended, which would remove the reason to abstain. I found no statement either way. The yes votes from 2011 to 2016 show the pattern was never consistent.
 - RES 276-24 (2024) has no readable vote on file. The December 1, 2026 awards aren't recorded yet. All 30 agency items are in `data/insurance_agency_votes.csv`.

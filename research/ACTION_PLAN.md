@@ -1,6 +1,6 @@
 # Action plan: what to do next
 
-Written December 25, 2026, and updated December 26. This turns the thirty-three reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
+Written December 25, 2026, and updated December 27. This turns the thirty-five reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
 
 ## Before December 31, 2026
 
@@ -42,7 +42,11 @@ A seventeenth, on water: *"In 2021 about 1.21 billion gallons were delivered to 
 
 An eighteenth, because it's due the same day: *"State law makes the mayor sign a yearly water certification and post it online. Has this year's been signed, and will you post it?"*
 
-Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract, Letter 14 for the housing papers, Letter 15 for the closed-session minutes, Letter 16 for the storm money, Letter 17 for the emergency vehicles and payrolls, Letter 18 for the pension case and the police settlement, Letter 19 for the unposted agreements and money certificates, Letter 20 for the school board's closed sessions on property, Letter 21 for the missing votes and the flood study, Letter 22 for the Roche lawsuits, Letter 23 for approved minutes that were never posted, Letter 24 for the spending limit calculations, Letter 25 for the under-limit orders, Letter 26 for longevity and pay ordinances, Letter 27 for the apartments settlement, the medical school agreements and six closed sessions, and Letter 28 for the water records and the 2022 and 2023 project plans. The answers may be perfectly good.
+A nineteenth, on a board seat: *"In April 2022 residents were told Advanced Mechanical's work came through a public bid. Which vote awarded its $1,188,205 storm order?"*
+
+A twentieth, on the Franklin Avenue sale: *"The redevelopment agreement was signed in March 2025, and developers were told it would be public. Will you post it, with the tax terms?"*
+
+Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 papers, Letter 11 for the debt papers, Letter 13 for the ambulance contract, Letter 14 for the housing papers, Letter 15 for the closed-session minutes, Letter 16 for the storm money, Letter 17 for the emergency vehicles and payrolls, Letter 18 for the pension case and the police settlement, Letter 19 for the unposted agreements and money certificates, Letter 20 for the school board's closed sessions on property, Letter 21 for the missing votes and the flood study, Letter 22 for the Roche lawsuits, Letter 23 for approved minutes that were never posted, Letter 24 for the spending limit calculations, Letter 25 for the under-limit orders, Letter 26 for longevity and pay ordinances, Letter 27 for the apartments settlement, the medical school agreements and six closed sessions, Letter 28 for the water records and the 2022 and 2023 project plans, Letter 29 for the Franklin Avenue sale, and Letter 30 for owners, board seats and disclosures. The answers may be perfectly good.
 
 ## What I recommend
 
@@ -55,7 +59,7 @@ Letter 9 asks for the rescue-money papers in writing, Letter 10 for the 777 pape
 
 ## The strongest findings, in order
 
-This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 31 are at the end only because they were added later. By score they rank 1st, 11th, 32nd, 6th, 57th, 26th, 64th, 55th, 22nd, 15th, 25th, 29th, 10th and 107th.
+This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 33 are at the end only because they were added later. By score they rank 1st, 11th, 33rd, 6th, 60th, 24th, 64th, 41st, 20th, 15th, 23rd, 29th, 10th, 120th, 37th and 68th.
 
 | | Finding | What would settle it | If it's innocent | If it isn't |
 |---|---|---|---|---|
@@ -90,6 +94,8 @@ This is the order I'd act in. It weighs how solid the records are, how much publ
 | 29 | At least 37% of the water delivered in 2021 was never billed. The State's usual figure is about 12% to 13% ([NNNNNNN](WATER_MONEY_AND_SUPPLY.md#nnnnnnn-more-than-a-third-is-never-billed)) | Gallons billed by type of customer, and the water loss audit | Water passed through to another town, or billing I can't see | Customers have paid for years for water that leaks or goes unbilled |
 | 30 | The State lists Nutley as over its approved water supply. A resident was told in 2022 that it wasn't at its limit, during a redevelopment hearing ([PPPPPPP](WATER_MONEY_AND_SUPPLY.md#ppppppp-over-the-approved-supply)) | The supply contracts, and the State's latest review | The State counts only one contract, and another may cover the rest | Large projects were approved without telling residents about the shortage |
 | 31 | The required project plans were blank in 2022 and 2023. The Board then approved $4,974,027 of projects, including two bond ordinances ([AAAAAAAA](WATER_MONEY_AND_SUPPLY.md#aaaaaaaa-no-plan-then-4974027-of-projects)) | The plans as sent to the State, and any amendment | An amendment was filed but not posted | Bonds were approved without the plan State rules call for |
+| 32 | Tucci put a heating contractor on the Zoning Board, then told a resident its work came "through a public bid". Its $1,188,205 storm order was never bid, and I found no award ([RRRRRRRR](OWNERS_SEATS_AND_DISCLOSURES.md#rrrrrrrr-through-a-public-bid)) | The order, the quotes, the emergency certification and the member's disclosures | The storm left no time to bid, and the other jobs were bid | Residents were told something the records don't support |
+| 33 | Evans said the Board "stayed quiet" about the Franklin Avenue land so it would carry no affordable housing. The Board later waived the housing fee too ([DDDDDDDD](FRANKLIN_AVENUE_LAND.md#dddddddd-we-stayed-quiet-about-it)) | The land list given to the housing court, and the waiver application | The land was on the list, and quiet meant normal caution in a lawsuit | The court may have decided without knowing about the land |
 
 Also worth asking about later: the data center plan's 30-year rule and whether an agreement for that site exists ([NNN](SPILL_DATA_CENTER_AND_BIDS.md)), the tree contract's "low bidder" claim ([OOO](SPILL_DATA_CENTER_AND_BIDS.md)), the rescue money spent on the Board's own chambers ([X](PURCHASING_AND_GRANTS.md)), the unsigned vote sheet for RES 349-25 ([DD](ABSENCES_AND_ABSTENTIONS.md)), and the storm reserve ([VV](TAX_DEALS_AND_RESERVES.md)). The dates Commissioner Evans joined two hospital boards ([AAAA](EARLIER_RESEARCH_REVIEW.md)) and the school board president's Township job ([BBBB](EARLIER_RESEARCH_REVIEW.md)) are questions for the State's Local Finance Board and School Ethics Commission. Each report ends with its own full list.
 
@@ -790,6 +796,70 @@ The State holds the same calculations. If the Township has none, ask the Divisio
 > [Your name]  
 > [Your e-mail or postal address]  
 > [Date]
+
+---
+
+## Letter 29: the Franklin Avenue sale
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records about Block 3100.
+>
+> 1. The redevelopment agreement signed March 28, 2025, with all amendments and exhibits.
+> 2. The tax exemption application under Ordinance 3571, the "Proposed PILOT Terms", and any signed financial agreement.
+> 3. The resolution designating any of Lots 31 to 36, 38 and 39 as an area in need of redevelopment, and the State's reply. Also resolutions 73, 102, 143, 158, 159, 174, 175, 194, 229, 230, 239, 240, 260, 272, 303 and 328 of 2024. If a number was never used, please say so.
+> 4. Any resolution or letter extending the redeveloper's designation after April 5, 2023, and letters between the Township and the three developers from November 1 to December 6, 2022.
+> 5. The May 21, 2025 application to waive the housing fee, any calculation of the fee, and any notice of a public hearing on it.
+> 6. The list of vacant or developable land given to the court, the Special Master or Fair Share Housing Center in the affordable housing case.
+> 7. Any appraisal of Lots 28, 29, 30 or 37 since 2016.
+> 8. The closing statement for the sale, the name of the escrow holder, and the date the $4,500,000 reached a Township account. Also proof of payment of the $1,000,000 community benefit fee.
+> 9. The fiscal study under Resolution 53-22.
+> 10. The count of public parking spaces used for the statement that about 75 spaces become 125.
+> 11. For 307–309 Franklin Avenue: any agreement with the Board of Education, and any rent or repayment since 2016. Also the quotes and invoices for orders 20-01020 and 20-03408.
+>
+> If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+**If the Township says it has no tax agreement,** send item 2 to the State Division of Local Government Services too. The ordinance tells the Clerk to file certified copies there.
+
+---
+
+## Letter 30: owners, board seats and disclosures
+
+> To: Municipal Clerk and Custodian of Records, Township of Nutley  
+> Re: Request under the Open Public Records Act, N.J.S.A. 47:1A-1 et seq.
+>
+> Please send me electronic copies of these records.
+>
+> 1. The Statement of Ownership (N.J.S.A. 52:25-24.2), the Business Entity Disclosure Certification, and the Political Contribution Disclosure Form handed in with the latest winning bid or proposal by each of these: F. Basso Jr. Rubbish Removal, National Fuel Oil, A.J.M. Contractors, D & L Paving, Cifelli & Son, D.L.S. Contracting, Advanced Mechanical, Ocean Computer Group, Montillo Electric, Gabriele Roofing, S. Rotondi & Sons, Montana Construction, Keystone Sports Construction, American Athletic Courts and the Inglesino firm.
+> 2. The Business Registration Certificate on file for F. Basso Jr. Rubbish Removal, Inc.
+> 3. For purchase order 21-02818 (Advanced Mechanical, $1,188,205.00): the order, quotes, contract, invoices, the written emergency certification, and any resolution awarding or approving it. The same for orders 22-00623 and 22-00235.
+> 4. The appointment letters or resolutions, oaths and term dates for every member, alternate and attorney of the Planning Board, Zoning Board of Adjustment, Rent Leveling Board and Library Board since January 1, 2020.
+> 5. The financial disclosure statements of Zoning Board members for 2021 to 2025, and the 2026 statements of Daniel Tolve and Yvette Wallace. Also the yearly list of people required to file, and any notice about a missing filing.
+> 6. Any recusal, disclosure or legal advice about a Zoning Board member whose business is paid by the Township.
+> 7. Any notice that C. Walter Searle Insurance Agency was joining World Insurance Associates, and the ownership and contribution forms handed in with the awards of November 30, 2021, November 14, 2022, October 17, 2023 and October 15, 2024.
+> 8. Any written disclosure by Commissioner Petracco about business with the Searle agency, and by Commissioner Tucci about 777 Bloomfield Avenue.
+> 9. The ownership disclosure filed by Nutley Town Center Redevelopers Urban Renewal Entity, LLC.
+>
+> Home addresses may be redacted. If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
+>
+> These records are not for a commercial purpose. They are not sought in connection with a legal proceeding.
+>
+> [Your name]  
+> [Your e-mail or postal address]  
+> [Date]
+
+**Look up by hand, no letter needed.**
+
+- **Company officers:** the [State's business name search](https://www.njportal.com/DOR/BusinessNameSearch) is free and gives the exact name and formation date. A paid report on the same site can list officers. Officers aren't always owners.
+- **Disclosure statements:** the State's Local Government Ethics page links to the search for filed statements. It wouldn't load for my tools.
+- **Contractors' yearly political reports:** firms with $50,000 or more in public contracts file Form BE with the State election commission.
 
 ---
 

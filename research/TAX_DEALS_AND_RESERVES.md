@@ -150,7 +150,7 @@ The first one matters most. Anyone reading the agenda would have missed $340,000
 - **Bill lists mostly add up.** Corrected December 25, 2026. I first said the lists matched their printed totals from 2019 to 2025, apart from two and one with no total. The November 30, 2021 file held a second list, worth $2,830,058.62, that I had missed, and the January 17, 2023 file has no payees at all. After repairs, 246 of 257 lists from 2016 to 2026 match. See [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md).
 - **Votes on items not on the agenda: no longer "normal".** Corrected December 25, 2026. I first called these rare. But I had compared the votes with the *final* agenda, which usually goes up hours before the meeting, so late additions were hidden from the test. Since June 2018, 26 votes weren't on even that final agenda ([CCCCCC](WHAT_RESIDENTS_COULD_SEE.md)).
 - **Missing resolution numbers** look like unused numbers.
-- **The $4.5 million jump** in "Sale of Municipal Assets" in 2025 is the known sale of the Franklin Avenue lots.
+- **The $4.5 million jump** in "Sale of Municipal Assets" in 2025 is the known sale of the Franklin Avenue lots. The money was in escrow at year end, and the Township's own statement left it out ([JJJJJJJJ](FRANKLIN_AVENUE_LAND.md)).
 - **The medical school's payments** roughly match its $379,663 base charge over 2019 to 2025.
 - **Closed-session resolutions** are read aloud but often not posted: 9 of 18 in 2025, 5 of 5 in 2026. That is a gap in posting, not in voting.
 

@@ -419,6 +419,40 @@ Details are in [WATER_MONEY_AND_SUPPLY.md](WATER_MONEY_AND_SUPPLY.md). This roun
 | AAAAAAAA | The 2022 and 2023 budgets left every line of the required project plan blank. In 2023 the Board then approved $4,974,027 of projects, including two bond ordinances that State rules allow only after a plan | $4,974,027 | Strong on the blank pages; the rule is my reading |
 | BBBBBBBB | Nutley bought extra water from Kearny's share until 2012, for about $240,000 a year. The deal ran out, and in 2014 the Board was told it could buy more elsewhere. I found no vote on either, and the State now lists a shortage | about $240,000 a year | Strong on the dates; the reason isn't recorded |
 
+### Added in the thirty-fourth review
+
+This round followed the Franklin Avenue land from purchase to sale ([FRANKLIN_AVENUE_LAND.md](FRANKLIN_AVENUE_LAND.md)).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| CCCCCCCC | The Township sold its Franklin Avenue land for 19% less per square foot than it paid nine years earlier | $43.12 against $52.96 a square foot | Strong on the arithmetic; the added lot is cheaper land |
+| DDDDDDDD | Evans said the Board deliberately "stayed quiet" about this land so it would carry no affordable housing | 158 apartments, none affordable that I can find | On the record; a common lawsuit strategy |
+| EEEEEEEE | The Board waived the developer's housing fee without the public hearing its own rule requires, and named no amount | at least $131,850 on the land alone | Strong on the papers posted |
+| FFFFFFFF | The tax exemption was adopted citing a redevelopment agreement vote that came two weeks later. The mayor may set its terms | about $600,000 a year | On the page; may be a drafting slip |
+| GGGGGGGG | Residents were told three proposals were "off the table". One of those developers was named 35 days later | $4,500,000 sale | On the record; "off the table" may have meant the designs |
+| HHHHHHHH | I found no Board vote putting the private lots in the redevelopment area | $4,290,000 of private lots | Not found; 16 resolution numbers from 2024 are missing |
+| IIIIIIII | The Board bought the land to stop 70 to 80 apartments. It then allowed 158 | 54 an acre, against 24 elsewhere | On the record; the site is larger now |
+| JJJJJJJJ | The sale money is missing from the Township's own year-end statement and its 2026 budget | $4,500,107.95 | Strong; it was held in escrow |
+| KKKKKKKK | A seller of two lots the developer needed, or the seller's firm, gave to all five commissioners while the project moved through votes | $3,000 in gifts; $2,500,000 in sales | Strong on dates; the buyer was the developer, not the Board |
+| LLLLLLLL | Three Board votes on the project leave out Lot 29, which was sold | Lot 29 | On the page; probably a slip |
+| MMMMMMMM | The bike shop was bought for a school expansion that voters rejected. It is now school parking, and I found no agreement or payment back | $900,000 | Strong on the purchase; the rest is not found |
+| NNNNNNNN | The signed redevelopment agreement was promised as a public document. It isn't posted, and neither is the study of the project's effect on the budget | up to $17,500 for the study | Not found |
+| OOOOOOOO | About 63 cents of every dollar paid to the main outside law firms goes to one redevelopment firm | $2,924,227.04 of $4,652,315.56 | Strong on the totals |
+| PPPPPPPP | The Board hired a planner for four more streets the day after the date on the proposal | $50,640 | On the page; the study includes public input |
+
+### Added in the thirty-fifth review
+
+This round worked the five open targets in the research brief: owners, State business records, appointments, disclosures and business ties ([OWNERS_SEATS_AND_DISCLOSURES.md](OWNERS_SEATS_AND_DISCLOSURES.md)).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| QQQQQQQQ | Tucci appointed the head of a heating firm to the Zoning Board. The Township paid the firm about ten times as much per year while that person sat there | $2,558,421.80 | Strong; the firm also won public bids |
+| RRRRRRRR | Asked about it, Tucci said the work came "through a public bid". The biggest order came from a no-bid emergency, and that night's bill list paid part of it | $1,188,205.00 | On the record; I found no award |
+| SSSSSSSS | The Township kept naming only the old insurance agency for 1,352 days after a national firm took it over | up to $50,000 a year | Strong on the papers posted |
+| TTTTTTTT | Nineteen of 48 board positions on the 2026 disclosures show a term that had already ended, and two Zoning Board members have no statement on hand | 19 positions | On the page; mostly old dates, not expired seats |
+| UUUUUUUU | The Franklin Avenue developer's company was 14 days old when the Board named it, and its name already pointed to a tax exemption | 14 days | Strong; parent firms often form one company per project |
+| VVVVVVVV | Bidders hand in ownership and contribution forms, but none is posted. I couldn't find the best-paid contractor in the State's company list | $13,946,443.01 | Not found; the exact legal name may differ |
+
 ## 1. Gifts during a no-bid contract
 
 - **Contract.** RES 323-23 (December 19, 2023) hired Iacullo, Martino & Reinitz for tax appeals as "a non-fair and open contract", up to $42,000, "from January 1, 2024 through December 31, 2024". It says "the contract will prohibit them from making any reportable contributions through the term of the contract" (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.9). All five members voted yes, Tucci included.
@@ -447,7 +481,7 @@ Four more firms show a similar pattern, one of them more clearly than this. See 
 - Five more orders from the same months may be storm work ($429,475.69; `data/storm_ida_orders.csv`). One went to First Call Environmental, which was named aloud on October 5, 2021, with no price.
 - **Against.** Emergency work can lawfully skip bidding (N.J.S.A. 40A:11-6). The bill lists don't say what each order was for; the tie to the storm rests on the order numbers, dates and RES 204-22. The Board did publish the storm bond ordinances ($5.7 million and $1.05 million). Auditors tested the federal storm money for 2022 and 2023 and reported no findings ([details](GIFT_LIMITS_AND_OVERSIGHT.md#q-storm-ida-where-the-money-came-from)).
 - **Contrast.** For other emergencies the Board named the firm and a cap: Caravella Demolition ($175,000, RES 200-21) and Sanzari ($100,000, RES 326-22).
-- **`[LEAD-UNVERIFIED]`** A David Scheidel sat on the Zoning Board during this work, and Advanced Mechanical's website names a Dave Scheidel as president. This is a name match only, and the Zoning Board doesn't award contracts.
+- **Now confirmed.** David Scheidel, who heads Advanced Mechanical, sat on the Zoning Board during this work. Tucci made the appointment and said so on the Township's recording. See [QQQQQQQQ](OWNERS_SEATS_AND_DISCLOSURES.md). The Zoning Board doesn't award contracts.
 
 ## 3. Purchases approved after the fact
 
