@@ -42,7 +42,7 @@ Twenty questions, ready to read aloud. Pick **one or two**. The next meeting is 
 | 11 | "The public was told that renovating 777 Bloomfield would take about $7 million. The permits declare about $1.26 million of work. Can you post the breakdown?" | [10](letters/10-777-bloomfield-payments.md) |
 | 12 | "When did Roche put 777 Bloomfield up for sale, and on what date did Commissioner Tucci step back from the school-space committee?" | [20](letters/20-school-closed-sessions.md) |
 | 13 | "The Franklin Avenue agreement was signed in March 2025, and developers were told it would be public. Will you post it, with the tax terms?" | [29](letters/29-franklin-avenue-sale.md) |
-| 14 | "At least one resident has read the Prism settlement on the data center site. Will the Township post it, so everyone can?" | [9](letters/09-rescue-money-and-data-center.md) |
+| 14 | "Residents were told the Prism settlement requires the Board to stay neutral on the data center. Which section says that, and will you post the settlement?" | [9](letters/09-rescue-money-and-data-center.md) |
 | 15 | "The 65-apartment Kingsland Street project isn't on the State's tax credit lists for 2024, 2025 or 2026. Has it applied, and when will it be built?" | [14](letters/14-state-checklists-and-lead.md) |
 
 ## Water and flooding

@@ -20,6 +20,8 @@ Please send me electronic copies of these records.
 6. Any signed redevelopment agreement for the Roche Southside Kingsland Street area.
 7. Proof of publication and the roll-call votes for Ordinances 3609, 3630 and 3631, and the record of any vote to rescind Ordinance 3610.
 8. The action taken on Ordinances 3634 and 3635 (water and sewer rates) in December 2026, and the rate study behind them.
+9. Any proposal for senior or assisted living at 275 Kingsland Street since January 1, 2020, and any letters with the proposer about tax terms.
+10. The lease or permit for the current use of 275 Kingsland Street as a staging area.
 
 If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
 

@@ -453,6 +453,15 @@ This round worked the five open targets in the research brief: owners, State bus
 | UUUUUUUU | The Franklin Avenue developer's company was 14 days old when the Board named it, and its name already pointed to a tax exemption | 14 days | Strong; parent firms often form one company per project |
 | VVVVVVVV | Bidders hand in ownership and contribution forms, but none is posted. I couldn't find the best-paid contractor in the State's company list | $13,946,443.01 | Not found; the exact legal name may differ |
 
+### Added in the thirty-sixth review
+
+This round put the Prism deal in one place and covered what happened after November 5, 2026 ([PRISM_DEAL.md](PRISM_DEAL.md)).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| WWWWWWWW | The Mayor is reported as saying the Prism settlement requires the Board to stay neutral on the data center. No posted paper mentions such a duty, and the settlement isn't posted | none | Reported by a newsletter; I found no such clause |
+| XXXXXXXX | Residents have heard two reasons why senior housing at the data center site fell through: Prism withdrew it, or the Township couldn't accept the tax terms | none | The first is a Township post; the second is reported |
+
 ## 1. Gifts during a no-bid contract
 
 - **Contract.** RES 323-23 (December 19, 2023) hired Iacullo, Martino & Reinitz for tax appeals as "a non-fair and open contract", up to $42,000, "from January 1, 2024 through December 31, 2024". It says "the contract will prohibit them from making any reportable contributions through the term of the contract" (`2023-12-19_resolution_BOC_Resolutions_-_12-19-23_449dac.pdf` p.9). All five members voted yes, Tucci included.
