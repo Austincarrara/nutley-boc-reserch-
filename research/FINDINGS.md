@@ -453,6 +453,16 @@ This round worked the five open targets in the research brief: owners, State bus
 | UUUUUUUU | The Franklin Avenue developer's company was 14 days old when the Board named it, and its name already pointed to a tax exemption | 14 days | Strong; parent firms often form one company per project |
 | VVVVVVVV | Bidders hand in ownership and contribution forms, but none is posted. I couldn't find the best-paid contractor in the State's company list | $13,946,443.01 | Not found; the exact legal name may differ |
 
+### Added in the thirty-eighth review
+
+This round looked at the people and firms behind the Prism deal ([PRISM_PEOPLE.md](PRISM_PEOPLE.md)).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| BBBBBBBBB | Investment funds named Baupost held 55.81% of the company that owns the Prism campus. I found the name on only two pages of the Township's files | 55.81% | Strong on the 2021 and 2022 figures; they may have changed |
+| CCCCCCCCC | Evans and the Mayor said the Kingsland Street townhomes are age-restricted. The posted plan has no age limit and bars any | 12 homes | Strong on the plan's words; the settlement may set a limit |
+| DDDDDDDDD | The townhome ordinance cites a Board vote on February 4, 2026 that I can't find, and the plan calls the site a condemnation area | none | Medium: the resolution may exist unposted |
+
 ### Added in the thirty-seventh review
 
 This round looked at how the Prism settlement was approved and what Nutley can still ask for ([PRISM_DEAL.md](PRISM_DEAL.md)).

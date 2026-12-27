@@ -9,6 +9,7 @@ Thirty-sixth review, December 27, 2026, expanded in the thirty-seventh. Prism ow
 - **The settlement is now the reason given for saying little.** Officials cite it for not defining, explaining, rezoning or publicizing. It isn't posted, so residents can't check.
 - **The commissioners still have bargaining power.** Their own plan gives it to them, and they rarely mention it. The State also offers towns free expert help.
 - **Residents had little chance to weigh in on the settlement itself.** The Board voted on it before opening public comment, and nobody said "data center" that night.
+- **Investment funds named Baupost own most of the site's owner.** Who else took part, and who pays them, is in [PRISM_PEOPLE.md](PRISM_PEOPLE.md).
 - **The subject wasn't new.** The Zoning Board had asked for data center rules three times before the deal.
 
 ## The November 5 meeting

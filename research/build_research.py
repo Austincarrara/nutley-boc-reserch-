@@ -4622,6 +4622,47 @@ check('tax deal vote, and no dollar or percent figure in the ordinance', (q("sel
 _t37 = ' '.join(t or '' for t, in q("select text from law_sections where citation='N.J.S.A. 40A:20-9'")); check('tax agreements need an ordinance', [w in re.sub(r'\s+', ' ', _t37) for w in ('shall not take effect until approved by ordinance', 'subject to approval by ordinance', 'within 30 years from the date of completion')], [True] * 3)
 check('days from the third request to the settlement', (dt.date(2025, 6, 3) - dt.date(2025, 2, 19)).days, 104)
 
+# ---------- thirty-eighth review: PRISM_PEOPLE.md (BBBBBBBBB, CCCCCCCCC and DDDDDDDDD) ----------
+_TH = '2026-07-01_planning_board_Planning_Board_attachment_Windsor'
+_w38 = [('Eugene Diaz', 'developer', 'Prism principal, spoke to the Board', '2025-06-17_minutes', 15, 'Eugene Diaz'),
+        ('Baupost Private Investments C-3, L.L.C.', 'developer', 'Owns 19.10% of PB Nutclif I, LLC', '2021-06-02_planning_board_Planning_Board_attachment_100_200', 9, '19.10%'),
+        ('Baupost Private Investments BVIV-3, L.L.C.', 'developer', 'Owns 36.71% of PB Nutclif I, LLC', '2022-02-16_planning_board_Planning_Board_attachment_150_and_200', 17, '36.71%'),
+        ('Meryl Gonchar, Sills Cummis & Gross', 'developer', "Prism's lawyer at the July 1, 2025 hearing", '2025-07-01_minutes', 64, 'Sills Cummis & Gross, representing PB Nutclif Master'),
+        ('Adam Faiella, Sills Cummis & Gross', 'developer', "Prism's lawyer at the Planning Board", '2021-09-15_planning_board_Planning_Board_minutes', 2, 'Adam Faiella'),
+        ('Colliers Engineering & Design', 'developer', "Prism's engineers for the truck depot", '2025-07-15_minutes', 28, 'Colliers Engineering and Design'),
+        ("Joshua Zielinski, O'Toole Scrivo", 'Township', 'Described the settlement to the Board', '2025-06-03_minutes', 10, 'redevelopment counselors, Mr. Josh Zielinski'),
+        ('Francis Reiner, FAR Planning', 'Township', 'Redevelopment planner', '2025-06-18_planning_board_Planning_Board_minutes', 2, 'Francis Reiner, FAR Planning'),
+        ('Inglesino Taylor', 'Township', 'Told to negotiate with Prism in 2023', '2023-06-20_minutes', 26, 'to engage in settlement negotiations with Pb Nutclif'),
+        ('Barry Kozyra', 'Planning Board', "Billed for a call about Prism's application", '2025-07-30_planning_board_Planning_Board_minutes', 1, '$800.00'),
+        ('Paul Ricci', 'Planning Board', 'Reviewed the truck depot plan', '2025-07-30_planning_board_Planning_Board_minutes', 3, 'Paul Ricci'),
+        ('Pennoni Associates', 'Planning Board', 'Reviewed the truck depot engineering', '2025-07-30_planning_board_Planning_Board_minutes', 3, 'Pennoni Associates'),
+        ('Klein Traffic Consulting', 'Township', 'Traffic engineer', '2023-06-20_minutes', 23, 'Klein Traffic Consulting'),
+        ('Commissioner Petracco', 'Board', 'Redevelopment committee, in Petracco\'s words', '2026-10-06_minutes', 66, 'the Mayor and myself are on the redevelopment committee'),
+        ('Commissioner Evans', 'Board', 'Redevelopment committee, in Evans\'s words', '2026-01-06_minutes', 22, "who's on the redevelopment committee, and myself")]
+for who, side, role, f, p, w in _w38: packet(f, p, w)
+save('prism_people.csv', ['person_or_firm', 'side', 'role', 'source_file_starts_with', 'page', 'words_on_the_page'], [(who, side, role, f, p, w) for who, side, role, f, p, w in _w38])
+for f, p, w in (('2021-06-02_planning_board_Planning_Board_attachment_100_200', 9, '36.71%'), ('2022-02-16_planning_board_Planning_Board_attachment_150_and_200', 17, '19.10%'),
+                ('2025-05-06_resolution', 7, 'will be reimbursed by escrow accounts to be established with the designated redeveloper'), ('2020-06-04_resolution', 17, '$587,203.81/2020'), ('2025-06-17_resolution', 7, '$177,996.71'),
+                ('2026-06-16_minutes', 18, "Just a clarification, that they're age restricted"), ('2026-07-01_planning_board_Planning_Board_minutes', 3, 'for age restriction'),
+                (_TH, 10, 'restricted upon the basis of age'), (_TH, 10, 'not less than thirty (30) years'), (_TH, 12, 'designated as a condemnation Redevelopment Area'), (_TH, 15, 'construction of twelve townhomes'),
+                ('2026-07-07_ordinance_BOC_Ord_3617', 1, 'by Resolution dated February 4, 2026, the Board of Commissioners declared'),
+                ('2022-07-19_attachment_Diamond_Springs', 17, 'Age Restricted Residential Units'), ('2022-07-19_attachment_Diamond_Springs', 11, 'restricted upon the basis of age'),
+                ('2022-10-04_attachment_Franklin_Ave', 23, 'Age Restricted Residential'), ('2022-10-04_attachment_Franklin_Ave', 13, 'restricted upon the basis of age')): packet(f, p, w)
+check('Baupost share and what is left', (round(19.10 + 36.71, 2), round(100 - 19.10 - 36.71, 2)), (55.81, 44.19))
+check('pages naming Baupost', q("select count(*) from pages where text like '%baupost%'")[0][0], 2)
+check('townhome plan never says senior, 55 or age-restricted', [q("select count(*) from pages where source_file like ? and lower(text) like ?", _TH + '%', w)[0][0] for w in ('%senior%', '%age-restrict%', '%age restrict%', '%55 and%', '%55 or%', '%active adult%')], [0] * 6)
+check('age never mentioned at adoption', sum(len(re.findall(r'\bage\b|age.restrict', t or '', re.I)) for t, in q("select text from pages where source_file like '2026-07-07_minutes%' and page_number in (14,15)")), 0)
+check('no Board paper dated February 4, 2026', q("select count(*) from pages where source_file like '2026-02-04%' and source_file not like '%planning_board%'")[0][0], 0)
+_n38 = {int(m.group(1)) for (x,) in q("select distinct measure_id from agenda_items where measure_id like 'RES %-26' union select distinct measure_id from votes where measure_id like 'RES %-26'") for m in [re.match(r'RES 0*(\d+)-26', x)] if m}
+check('2026 resolution numbers missing before July 7', [n for n in range(1, 175) if n not in _n38], [59, 60])
+check('days from the firm\'s start to its contract', (dt.date(2025, 5, 6) - dt.date(2025, 3, 18)).days, 49)
+_V38 = {}; _k38 = 0
+for d, m in q("select distinct meeting_date,measure_id from agenda_items where meeting_date>='2016-09' and (description like '%prism%' or description like '%nutclif%' or description like '%on3%' or description like '%roche%' or description like '%hoffman%')"):
+    r = q("select distinct commissioner,vote from votes where meeting_date=? and measure_id=?", d, m); _k38 += bool(r)
+    for w, v in r: _V38[(w, v)] = _V38.get((w, v), 0) + 1
+check('votes on Prism and Roche items', (_k38, sum(n for (w, v), n in _V38.items() if v in ('NAY', 'ABSTAIN')), [_V38.get((w, 'ABSENT'), 0) for w in ('TUCCI', 'PETRACCO', 'KELLY', 'EVANS', 'SCARPELLI')]), (66, 0, [13, 9, 4, 0, 0]))
+check('no gifts found from Prism\'s side', sum(q("select count(*) from campaign_contributions where upper(contributor) like ? or upper(coalesce(employer,'')) like ?", '%' + w + '%', '%' + w + '%')[0][0] for w in ('PRISM', 'NUTCLIF', 'BAUPOST', 'DIAZ', 'GONCHAR', 'FAIELLA', 'SILLS', 'REINER', 'DMR ARCH', 'FAR PLAN', 'KOZYRA')), 0)
+
 # ---------- twenty-sixth review: WEIGHTS_AND_DATA_FIXES.md ----------
 # (_BL is worked out before the test table above is saved; see bill_list_totals)
 # MMMMM two nights whose payees aren't posted

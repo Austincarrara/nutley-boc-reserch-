@@ -23,6 +23,8 @@ Please send me electronic copies of these records.
 9. Any proposal for senior or assisted living at 275 Kingsland Street since January 1, 2020, and any letters with the proposer about tax terms.
 10. The lease or permit for the current use of 275 Kingsland Street as a staging area.
 11. The application, the proposed payment terms and the signed financial agreement for PB ON3 One Molecule Urban Renewal, LLC under Ordinance 3600.
+12. The Roche Townhome Redevelopment Plan as adopted by Ordinance 3617, and any age-restriction term for that site in the settlement with PB Nutclif Master, LLC.
+13. The Board of Commissioners resolution declaring Block 102, Lot 9 an area in need of redevelopment, with the recorded vote.
 
 If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
 
