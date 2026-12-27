@@ -4600,6 +4600,28 @@ for a, p, w in (('2025-07-15_ordinance_BOC_Ord_3591', 1, 'following the executio
 check('Roche lawyers, 2025 contract', 50000 + 45000 + 35000 + 13619 + 4897, 148516)
 check('settlement votes', [q("select count(*) from votes where measure_id=? and meeting_date=? and vote='AYE'", m, d)[0][0] for m, d in (('RES 141-25', '2025-06-03'), ('ORD 3589', '2025-07-01'), ('RES 188-25', '2025-07-15'), ('RES 190-25', '2025-07-15'))], [5, 5, 5, 5])
 
+# ---------- thirty-seventh review: PRISM_DEAL.md (YYYYYYYY, ZZZZZZZZ and AAAAAAAAA) ----------
+_w37 = [('2023-03-15', '2023-03-15_planning_board_Planning_Board_minutes', 2, 'data centers', 'Zoning Board list at the joint meeting'),
+        ('2024-04-24', '2024-04-24_planning_board_Planning_Board_minutes', 2, 'data center definitions', 'Zoning Board list at the joint meeting'),
+        ('2025-01-03', '2025-01-03_news_20574', 1, 'turned down a data center or assisted living facility', 'Mayor Kelly in a Township post'),
+        ('2025-02-19', '2025-02-19_planning_board_Planning_Board_minutes', 2, 'data center/computer facility definitions', 'Zoning Board list at the joint meeting'),
+        ('2025-06-17', '2025-06-17_minutes', 17, 'the redevelopment plan contemplates a data center', "The Township's settlement lawyer"),
+        ('2025-06-18', '2025-06-18_planning_board_Planning_Board_minutes', 2, 'data centers, offices, senior and assisted living', "The Township's redevelopment planner"),
+        ('2025-07-01', '2025-07-01_minutes', 61, 'a lot of pollutants', 'A resident at the public hearing'),
+        ('2025-12-02', '2025-12-02_minutes', 46, '65-megawatt facility', 'Deputy Mayor Evans'),
+        ('2026-10-06', '2026-10-06_minutes', 62, 'no one commented negatively about that proposed use at the time', 'Mayor Kelly'),
+        ('2026-10-06', '2026-10-06_minutes', 67, "data centers wasn't really a hot topic in America", 'Commissioner Petracco'),
+        ('2026-12-02', '2026-12-02_planning_board_Planning_Board_minutes', 3, 'definition of a data center', 'Planning Board discussion')]
+for d, f, p, w, who in _w37: packet(f, p, w)
+save('data_center_warnings.csv', ['date', 'who', 'words_on_the_page', 'source_file_starts_with', 'page'], [(d, who, w, f, p) for d, f, p, w, who in _w37])
+for f, p, w in (('2025-06-03_minutes', 10, 'remaining portion of the meeting out of order'), ('2025-06-03_minutes', 11, 'I assume no one has any questions'), ('2025-06-03_minutes', 13, 'public comment on agenda items only'),
+                ('2025-07-30_planning_board_Planning_Board_agenda', 1, 'Legal advice and instruction'), ('2025-07-30_planning_board_Planning_Board_minutes', 6, 'under the settlement agreement, we have to take some further step'),
+                ('2025-10-07_ordinance_BOC_Ord_3600', 2, 'would not be feasible in its intended scope'), ('2025-10-07_ordinance_BOC_Ord_3600', 3, 'subject to additions, deletions, modifications, or revisions deemed necessary'), ('2025-07-01_minutes', 87, 'roll back stormwater protections')): packet(f, p, w)
+check('data center never said on the settlement nights', [q("select count(*) from pages where source_file like ? and lower(text) like '%data center%'", d + '_minutes%')[0][0] for d in ('2025-06-03', '2025-07-15')], [0, 0])
+check('tax deal vote, and no dollar or percent figure in the ordinance', (q("select count(*) from votes where measure_id='ORD 3600' and vote='AYE'")[0][0], q("select count(*),sum(text like '%$%'),sum(text like '%!%%' escape '!') from pages where source_file like '2025-10-07_ordinance_BOC_Ord_3600%'")[0]), (5, (4, 0, 0)))
+_t37 = ' '.join(t or '' for t, in q("select text from law_sections where citation='N.J.S.A. 40A:20-9'")); check('tax agreements need an ordinance', [w in re.sub(r'\s+', ' ', _t37) for w in ('shall not take effect until approved by ordinance', 'subject to approval by ordinance', 'within 30 years from the date of completion')], [True] * 3)
+check('days from the third request to the settlement', (dt.date(2025, 6, 3) - dt.date(2025, 2, 19)).days, 104)
+
 # ---------- twenty-sixth review: WEIGHTS_AND_DATA_FIXES.md ----------
 # (_BL is worked out before the test table above is saved; see bill_list_totals)
 # MMMMM two nights whose payees aren't posted

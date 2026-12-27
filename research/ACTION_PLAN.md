@@ -1,6 +1,6 @@
 # Action plan: what to do next
 
-Written December 25, 2026, and updated December 27. This turns the thirty-six reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
+Written December 25, 2026, and updated December 27. This turns the thirty-seven reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
 
 ## Before December 31, 2026
 
@@ -21,7 +21,7 @@ All twenty questions, sorted by topic and ready to read aloud, are in [QUESTIONS
 
 ## The strongest findings, in order
 
-This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 33 are at the end only because they were added later. By score they rank 1st, 11th, 33rd, 6th, 60th, 24th, 64th, 41st, 20th, 15th, 23rd, 29th, 10th, 122nd, 37th and 68th.
+This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 33 are at the end only because they were added later. By score they rank 1st, 11th, 34th, 6th, 63rd, 24th, 67th, 43rd, 20th, 15th, 23rd, 29th, 10th, 125th, 39th and 71st.
 
 | | Finding | What would settle it | If it's innocent | If it isn't |
 |---|---|---|---|---|

@@ -453,6 +453,16 @@ This round worked the five open targets in the research brief: owners, State bus
 | UUUUUUUU | The Franklin Avenue developer's company was 14 days old when the Board named it, and its name already pointed to a tax exemption | 14 days | Strong; parent firms often form one company per project |
 | VVVVVVVV | Bidders hand in ownership and contribution forms, but none is posted. I couldn't find the best-paid contractor in the State's company list | $13,946,443.01 | Not found; the exact legal name may differ |
 
+### Added in the thirty-seventh review
+
+This round looked at how the Prism settlement was approved and what Nutley can still ask for ([PRISM_DEAL.md](PRISM_DEAL.md)).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| YYYYYYYY | The Zoning Board asked for data center rules or definitions three times before the Prism settlement. Officials later said it wasn't a hot topic and that nobody had objected | none | Strong on the dates; the requests didn't warn of harm |
+| ZZZZZZZZ | The Board approved the Prism settlement before opening public comment, and nobody said "data center" that night. I found no hearing on its terms | none | Strong on the order of events; the legal question is open |
+| AAAAAAAAA | Prism's 2025 tax deal was approved without showing the payments or length, and the Mayor may change the terms | not shown | Strong that the ordinance omits them; the agreement may have been available at Town Hall |
+
 ### Added in the thirty-sixth review
 
 This round put the Prism deal in one place and covered what happened after November 5, 2026 ([PRISM_DEAL.md](PRISM_DEAL.md)).

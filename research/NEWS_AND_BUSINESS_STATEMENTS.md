@@ -33,7 +33,7 @@ All 22, with sources: [`data/statements_vs_records.csv`](data/statements_vs_reco
 
 | Date | What happened |
 |---|---|
-| April 24, 2024 and February 19, 2025 | The Zoning Board asks the Planning Board for a definition of a data center |
+| March 15, 2023, April 24, 2024 and February 19, 2025 | The Zoning Board raises data centers, and in the last two asks the Planning Board for a definition of a data center |
 | July 1, 2025 | The Board adopts a plan for the Kingsland Street site that allows one |
 | July 9, 2025 | Prism: "an 11-acre parcel slated for a major data center or other permitted use" |
 | June 3, 2026 | Scarpelli tells the Planning Board how the data center's water demand "will affect the Town's need for more water" |

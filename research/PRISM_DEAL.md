@@ -1,13 +1,15 @@
 # The Prism deal, and what has happened since November 5, 2026
 
-Thirty-sixth review, December 27, 2026. Prism owns the old Roche campus, now called ON3. This page covers its 11-acre parcel at 275 Kingsland Street, where the Township's plan allows a data center.
+Thirty-sixth review, December 27, 2026, expanded in the thirty-seventh. Prism owns the old Roche campus, now called ON3. This page covers its 11-acre parcel at 275 Kingsland Street, where the Township's plan allows a data center.
 
 ## Answer
 
 - **The Board traded a truck depot for a plan that allows a data center.** It did so to end lawsuits it had partly lost.
 - **Nothing is approved to be built.** I found no application, and no vote on the agreement Prism must sign with the commissioners first.
 - **The settlement is now the reason given for saying little.** Officials cite it for not defining, explaining, rezoning or publicizing. It isn't posted, so residents can't check.
-- **The commissioners still have bargaining power.** Their own plan gives it to them, and they rarely mention it.
+- **The commissioners still have bargaining power.** Their own plan gives it to them, and they rarely mention it. The State also offers towns free expert help.
+- **Residents had little chance to weigh in on the settlement itself.** The Board voted on it before opening public comment, and nobody said "data center" that night.
+- **The subject wasn't new.** The Zoning Board had asked for data center rules three times before the deal.
 
 ## The November 5 meeting
 
@@ -62,7 +64,7 @@ I haven't seen the settlement. I searched the Township's posted files, Clifton's
 
 **One answer deserves a second look.** On July 7, 2026 the planner said the "life safety and welfare" protection is in the Township's general ordinance and "maybe is not part of that language in the settlement agreement" (p.72). The Kingsland plan has its own rule against harmful noise and fumes (p.10), but says the plan wins wherever it conflicts with other Township rules (p.14).
 
-**The Planning Board has a part too.** On July 30, 2025 it voted 9–0 to accept "a Settlement Agreement that was discussed in the Executive Session" (p.2). The minutes don't say which case. The timing, 15 days after the Board's second vote, points to Prism.
+**The Planning Board has a part too.** On July 30, 2025 it voted 9–0 to accept "a Settlement Agreement that was discussed in the Executive Session" (p.2). The minutes don't say which case. The timing, 15 days after the Board's second vote, points to Prism. So does Prism's lawyer, who mentioned "the settlement agreement" later that night (p.6).
 
 **The quickest way to read it** is to ask the residents who already have. At least one quoted a section number at a public meeting. Letter 9 asks the Township for the signed copy.
 
@@ -113,6 +115,78 @@ On December 16, 2025 Evans said a data center is "not final", and that if it doe
 
 **One claim to check.** On October 6, 2026 a resident said the Township agreed to use eminent domain for the developer if neighbors won't sell (p.54). The plan doesn't say that. It says the Board "will cooperate" to add neighboring land *after* Prism buys it (p.11), and that no condemnation is proposed "at this time" (p.13). The settlement could say more.
 
+## YYYYYYYY. The boards were asked about data centers three times before the deal
+
+On October 6, 2026 Commissioner Petracco told residents that when the settlement came about, "data centers wasn't really a hot topic in America" (p.67). The Mayor said Prism had floated the idea earlier "and no one commented negatively about that proposed use at the time" (p.62).
+
+Nutley's own Zoning Board had raised it at three yearly joint meetings:
+
+| Joint meeting | What the Zoning Board listed as needing attention | Commissioners listed |
+|---|---|---|
+| March 15, 2023 (p.2) | "data centers" | Scarpelli, Kelly, Petracco, Evans |
+| April 24, 2024 (p.2) | "data center definitions" | All five |
+| February 19, 2025 (p.2) | "data center/computer facility definitions" | All five |
+
+The Board approved the settlement 104 days after the third request. All dated mentions: [`data/data_center_warnings.csv`](data/data_center_warnings.csv). The definition the Zoning Board wanted for the whole town still didn't exist on December 2, 2026, when the Planning Board chair noted the same list had come back two years running. Commissioner Scarpelli suggested waiting, because of the settlement (p.3).
+
+**Someone did object before the settlement was final.** At the July 1, 2025 hearing a resident said documentaries describe data centers as producing "a lot of pollutants" (p.61). The Township's lawyer said that was the next hearing. A neighboring business's lawyer then opposed the plan over stormwater (pp.87–89). The Board approved the final settlement two weeks later.
+
+**In fairness.** Data centers were one item on a long list, and the notes don't record a warning about harm. The plan for this site does define the term. The Mayor's remark may refer only to the time before June 2025, and I found no objection on file from then.
+
+**What would settle it:** the Zoning Board's written lists, and any staff reply to them.
+
+## ZZZZZZZZ. The settlement was voted on before residents could comment
+
+The posted agenda for June 3, 2025 put public comment ahead of the resolutions. The Mayor took this one "out of order":
+
+1. The Township's lawyer described the settlement in general terms (p.11). **The words "data center" don't appear anywhere in that night's minutes**, or in the July 15 minutes when it was approved again.
+2. The Mayor said, "I assume no one has any questions" (p.11).
+3. The Board approved it 5–0 (p.12).
+4. Only then did the Mayor open comment on agenda items (p.13). Nobody spoke.
+
+The Planning Board gave residents less. On July 30, 2025 it accepted "a Settlement Agreement" 9–0 after a closed session. The agenda listed only "legal advice", and the minutes give no terms. Later that night Prism's lawyer referred to "the settlement agreement" when discussing the truck application (p.6).
+
+**Why it may matter.** A 1987 New Jersey ruling, [Whispering Woods v. Middletown](https://njmel.org/wp-content/uploads/2017/10/Whispering_Woods_v_Middletown_1987.pdf), says a planning board may settle a land-use lawsuit in private only if the result is then put to "notice, public hearing, public vote, written resolution". I found no hearing on this settlement's terms before either board.
+
+**In fairness.**
+- The *plan* had a public hearing on July 1, 2025. Data centers were named, and residents spoke.
+- The settlement was printed on the June 3 agenda. On July 15 comment came before the second vote, and nobody spoke.
+- That ruling was about a board approving a project. Here Prism withdrew its project, so a court might see it differently.
+
+**What would settle it:** a land-use lawyer's reading, and whether anyone could read the settlement before June 3.
+
+## AAAAAAAAA. The tax deal for Prism's first new building was approved without showing the payments
+
+On October 7, 2025 the Board voted 5–0 for Ordinance 3600, a long-term tax exemption for Prism's Innovation Center at Windsor Place. In place of regular tax on the building, Prism's company makes yearly payments.
+
+- **The ordinance gives no payment, percentage or length.** It approves "the Proposed PILOT Terms" and doesn't attach them.
+- **Evans's description gave no figures either** (pp.14–15). Nobody commented.
+- **The Mayor may change the terms.** The Mayor can sign with "additions, deletions, modifications, or revisions deemed necessary" after talking to lawyers (p.3). State law says the agreement takes effect only when "approved by ordinance", and that later changes need one too (N.J.S.A. 40A:20-9).
+- **Prism told the Township the project "would not be feasible"** without the help (p.2). I found no posted figures behind that.
+
+**Why it matters now.** The data center site qualifies for the same kind of deal if work starts within five years (plan, p.13). These exemptions can last 30 years after a project is finished.
+
+**In fairness.** The ordinance had a public hearing, and says a copy was available at Township offices. The agreement may have been there too. Changes made before signing may be allowed. The Board also found that the deal would raise revenue above today's level.
+
+**What would settle it:** the signed agreement and Prism's application, which State law says must include a payment schedule. Letter 9 now asks for both.
+
+## What the State says Nutley can ask for
+
+On August 25, 2026 the State sent towns [a notice on data centers](https://www.nj.gov/dca/dlgs/lfns/2026/2026-13.pdf). Nutley's September questions-and-answers page links to it but doesn't explain what it offers:
+
+| Tool | What the State says |
+|---|---|
+| A community benefits agreement | Optional, but "strongly recommended" if a data center is proposed. It can be part of the redevelopment agreement Prism still needs |
+| Written limits | Water use, power, sound at the property line, and public monitoring reports |
+| Payments | For roads, water mains, fire protection, schools and parks |
+| A public hearing | "Strongly encouraged", even when no law requires it |
+| Free expert help | On power, water and economics, from the [State's data center hub](https://www.njeda.gov/datacenterta/) |
+| Power costs | A 2026 law makes the State set rates so other customers don't pay for large data centers |
+
+**I found no public record that Nutley has asked for this help or begun such an agreement.** Asking for State advice before an application exists doesn't look like taking sides, but the Board's lawyers should check it against the settlement.
+
+**The Board's fear of a lawsuit is real.** Search summaries of 2026 news say developers have sued at least four New Jersey towns over data center bans: Monroe (Gloucester County), Andover, Montgomery and Millville. In Monroe the developer wants $300 million. I couldn't open those articles. Nutley's risk may be greater, because it signed a settlement.
+
 ## Since November 5
 
 - **The Board's lawyers.** O'Toole Scrivo's 2027 contract for this site, up to $35,000, was tabled on November 5 and again on December 1, when Evans is reported as voting no over unresolved questions about the firm. It passed 5–0 on December 15. I found no public explanation of what was resolved. The same contract grew from $50,000 to $148,516 in 2025.
@@ -124,4 +198,4 @@ On December 16, 2025 Evans said a data center is "not final", and that if it doe
 
 - No minutes are posted for November 5, December 1 or December 15, 2026. Those parts rest on one newsletter, which makes small errors, such as misspelled names and a wrong street for the site.
 - I haven't seen the settlement. Everything about its contents comes from people describing it.
-- My readings of the plan and of privilege need a lawyer's confirmation.
+- My readings of the plan, of privilege, of the 1987 ruling and of the tax law need a lawyer's confirmation.
