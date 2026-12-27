@@ -59,7 +59,7 @@ essex_tax_rates.csv,22,"State effective tax rates for all 22 Essex County towns,
 essex_water_supply.csv,19,"Water supply limits and use for 19 Essex County systems, from State sheets",WATER_MONEY_AND_SUPPLY.md,made by hand
 evidence_weights.csv,25,"How much each kind of evidence counts, and whether I measured that or judged it",WEIGHTS_AND_DATA_FIXES.md,rebuilt by the script
 fema_ida_projects.csv,11,FEMA's Storm Ida projects for Nutley,GIFT_LIMITS_AND_OVERSIGHT.md,made by hand
-findings_index.csv,224,"Every labelled finding, graded on one scale",ACTION_PLAN.md; FINDINGS.md,rebuilt by the script
+findings_index.csv,227,"Every labelled finding, graded on one scale",ACTION_PLAN.md; FINDINGS.md,rebuilt by the script
 flood_grant_trail.csv,13,"A flood grant shown as owed, year by year",PURCHASING_AND_GRANTS.md,rebuilt by the script
 franklin_affordable_housing.csv,9,What officials said about affordable housing on the Franklin Avenue land,FRANKLIN_AVENUE_LAND.md,rebuilt by the script
 franklin_apartment_limits.csv,8,"How many apartments the rules allowed on the Franklin Avenue land, step by step",FRANKLIN_AVENUE_LAND.md,rebuilt by the script
@@ -117,6 +117,8 @@ old_bill_list_totals.csv,113,"The 113 bill lists from 2010 to 2015 that I read, 
 old_payments_named_firms.csv,346,Payments from 2010 to 2015 to the firms named in these reports,LIMITS_LIFTED.md; SUGGESTED_QUERIES_TESTED.md,made by hand
 old_project_balances.csv,12,Project balances that haven't moved in years,STORM_MONEY_AND_OLD_PROJECTS.md,rebuilt by the script
 older_repo_sources_checked.csv,49,The older repo's 49 sources and what each shows,PARTY_COMMITTEES_AND_SOURCES.md,made by hand
+on3_seven_years.csv,7,"Who paid and who received from the campus tax deals, 2019 to 2025, and where the Township's part went",WHO_BENEFITS_FROM_ON3.md,rebuilt by the script
+on3_state_credits.csv,5,"State tax credits approved and issued for companies on the campus, with links",WHO_BENEFITS_FROM_ON3.md,rebuilt by the script
 on3_who_benefits.csv,3,"Who paid and who received from three campus tax deals in 2025, building by building",WHO_BENEFITS_FROM_ON3.md,rebuilt by the script
 opioid_money.csv,4,Opioid settlement money in the State reports and the audits,STATE_CHECKLIST_LEAD_AND_HOUSING.md,rebuilt by the script
 ordinance_notices.csv,28,Each 2026 ordinance and whether its notices and votes are posted,NOTICES_RATES_AND_PRICES.md,rebuilt by the script
@@ -190,7 +192,7 @@ storm_ida_money.csv,5,Storm Ida spending and where the money came from,STORM_MON
 storm_ida_orders.csv,10,Large orders placed just after Storm Ida,FINDINGS.md,rebuilt by the script
 storm_reserve.csv,9,Money in and out of the storm reserve,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 surplus_cycle.csv,13,"Money left over each year, how much was used the next year and the balance",HOW_IT_UNFOLDED.md,rebuilt by the script
-table_guide.csv,221,This guide,START_HERE.md,made by hand
+table_guide.csv,223,This guide,START_HERE.md,made by hand
 tax_agreements.csv,8,Tax-deal billings printed in the budgets against collections,ORGANIZATIONS.md,rebuilt by the script
 tax_deal_minimums.csv,10,Tax deals against their guaranteed minimums,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 third_party_views.csv,13,"What outsiders have said about the Board or a member, how I read it and how it tested",THIRD_PARTY_VIEWS.md,made by hand

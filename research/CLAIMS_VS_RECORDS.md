@@ -9,7 +9,7 @@ Of 11 statements I tested, two were contradicted by the record, one held up and 
 | | Finding | Amount | How strong |
 |---|---|---:|---|
 | HH | Unspent money from closed budgets was voted into a capital fund, mostly months after the period State law gives. The public was told this was "required" by statute | $10,545,000 voted; $9,045,000 of it late | Strong on dates and words. Needs a State or legal reading |
-| II | The three Roche-site tax deals no longer bring in "100 percent" of local tax | $1,354,898 short, 2023–2025 | On the record, unless land tax is billed separately |
+| II | The three Roche-site tax deals no longer bring in "100 percent" of local tax | $1,485,962 short, 2023–2025 | On the record, unless land tax is billed separately |
 | JJ | The public summary of the 2024 audit left out the auditor's advice on those tax deals | | On the record |
 | KK | The 2023 bonds cost more than forecast, and debt went up after the Board heard it wouldn't | about 3.5%, not 2.5% | On the record |
 | LL | An extra police and fire pension bill was paid with no public explanation found | $721,172.35 | On the record; the reason is unknown |
@@ -57,18 +57,20 @@ All eight are in `data/capital_fund_transfers.csv`.
 | Year | Collected | Municipal and school tax without the deals | Difference |
 |---|---:|---:|---:|
 | 2019–2022 | $5,718,366 | $5,511,332 | $207,034 over |
-| 2023 | $2,890,038 | $3,179,382 | $289,344 short |
+| 2023 | $2,758,974 | $3,179,382 | $420,408 short |
 | 2024 | $2,832,100 | $3,271,644 | $439,544 short |
 | 2025 | $2,745,218 | $3,371,228 | $626,010 short |
 
 - **The claim was fair when made.** The deals together matched local tax through 2022, though the medical school's fell short every year. In 2019 to 2021 the Township told the State the school causes a permanent loss of $2.3 million to over $3 million a year ([CCCCC](DISTRESS_AID_AND_CLOSED_SESSIONS.md)). That compares it with what Roche used to pay. By 2025 the three brought in 81%.
 - **The payments don't all rise 2% a year.** The two Metro Boulevard minimums do. The medical school's base charge rises 5% every five years (2025 audit pp.82–84).
 - **The schools' share was described two ways.** In 2020 Evans spoke of money "set aside for the pilot that are due to the school" (March 6, p.6) and a piece "allocated separately" for schools (May 5, p.13). In 2025 Evans said "They're all municipal revenues" (May 6, p.63).
-- **Where the school-rate part went.** By the tax rates, about $8.0 million of the $14,185,722 collected through 2025 matches the school rate. The audits show it held in Township reserves, then used in Township budgets. The Board has since set aside $1,750,000 for school buildings (ORD 3519, 3527 and 3592) and used $1,774,028 of tax-deal reserves toward 777 Bloomfield Avenue. The first payment to the schools I found was in November 2023.
+- **Where the school-rate part went.** By the tax rates, about $7.9 million of the $14,054,657 collected through 2025 matches the school rate. The audits show it held in Township reserves, then used in Township budgets. The Board has since set aside $1,750,000 for school buildings (ORD 3519, 3527 and 3592) and used $1,774,028 of tax-deal reserves toward 777 Bloomfield Avenue. The first payment to the schools I found was in November 2023.
 
 **Facts against.** State law makes the Township send 5% of these payments to the county. I found no rule making it share with the schools. The district's own audits say its levy isn't directly cut, because other taxpayers make up the gap. If the owners also pay land tax separately, the shortfall is smaller. The signed agreements aren't posted, so I can't tell. The district's audit also gives a full-tax figure for 2025 about $253,000 higher than the Township's.
 
 Yearly figures are in `data/roche_tax_deals.csv`.
+
+**Corrected in the fortieth review.** The 2023 audit's note overstates the medical school's payment by $131,064. I now use the audit's cash page, so the 2023–2025 shortfall is $1,485,962, not $1,354,898 ([IIIIIIIII](WHO_BENEFITS_FROM_ON3.md)). The table file still shows the note's figure.
 
 **Corrected in the twenty-ninth review.** I had added here that one building paid less than its guaranteed minimum in 2023 and 2024. That now looks wrong. See finding TT in [TAX_DEALS_AND_RESERVES.md](TAX_DEALS_AND_RESERVES.md).
 

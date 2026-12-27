@@ -1,12 +1,13 @@
 # Who benefits from the ON3 deals
 
-Thirty-ninth review, December 27, 2026. ON3 is the old Roche campus. [PRISM_DEAL.md](PRISM_DEAL.md) tells the story and [PRISM_PEOPLE.md](PRISM_PEOPLE.md) lists the people. This page follows the money, says what the law gives residents, and lists where to look next.
+Thirty-ninth and fortieth reviews, December 27, 2026. ON3 is the old Roche campus. [PRISM_DEAL.md](PRISM_DEAL.md) tells the story and [PRISM_PEOPLE.md](PRISM_PEOPLE.md) lists the people. This page follows the money, says what the law gives residents, and lists where to look next.
 
 ## Answer
 
 - **The owners and the Township's own budget gain most from the tax deals.** In 2025 the owners paid about $1.2 million less than full tax. The Township still kept about $1.26 million more than its normal share, because the county and school shares mostly stay with it.
+- **Since 2019 the Township has kept about $13.3 million of these payments.** About 70% went into its yearly budgets ([HHHHHHHHH](#hhhhhhhhh-where-the-townships-133-million-went)).
 - **State law gives Nutley a way to see the owners' profits.** They must hand in audited reports every year. I found no mention of one in any posted record.
-- **The State also helped the tenants.** It approved $33,085,000 in tax credits for Ralph Lauren's move and $13,972,500 for the medical school.
+- **The State also helped the tenants.** It approved up to $33,085,000 in tax credits for Ralph Lauren's move and up to $33,972,500 for the medical school and its garage.
 - **The community's side is the least written down.** Taxes and school space are real gains. I found no community benefits agreement and no local-hiring rule.
 
 ## EEEEEEEEE. Who gained from the three tax deals in 2025
@@ -56,6 +57,64 @@ The two plans the Board adopted for Prism on July 1, 2025 don't mention first-so
 
 **What would settle it:** those two agreements.
 
+## HHHHHHHHH. Where the Township's $13.3 million went
+
+I followed every payment through seven audits, 2019 to 2025. It adds up to the cent.
+
+| Where it went | Amount | Share |
+|---|---:|---:|
+| Into the Township's yearly budgets, 2020–2025 | $9,365,181 | 70% |
+| Toward 777 Bloomfield Avenue, 2025 | $1,774,028 | 13% |
+| Moved into general savings, 2023 | $1,050,000 | 8% |
+| Still set aside at the end of 2025 | $1,158,674 | 9% |
+| **Total kept** | **$13,347,883** | |
+
+**Who gained over the seven years**
+
+| | Under normal tax | Under the deals | Difference |
+|---|---:|---:|---:|
+| The owners paid | $18,136,481 | $14,054,657 | $4,081,824 less |
+| The Township kept | $6,204,124 | $13,347,883 | $7,143,758 more |
+| The county got | $2,802,895 | $706,775 | $2,096,121 less |
+| Schools' share | $9,129,462 | No set share | Up to the Board |
+
+**The $1,050,000.** It had been set aside from 100 Metro Boulevard's payments. The 2023 audit shows that reserve "cancelled" and the money added to general savings (p.14). In 2020 Evans had spoken of money "set aside for the pilot that are due to the school" (March 6, p.6). **I found no Board vote on the move.**
+
+**In fairness.** Money in the yearly budget holds down the Township's tax for everyone. The Board also set aside $1,750,000 for school buildings from other funds. I found no rule making it share these payments with the schools.
+
+**What would settle it:** the vote or memo that moved the $1,050,000.
+
+## IIIIIIIII. The 2023 audit overstates the medical school's payment by $131,064
+
+The audit's note says the school paid $488,494.84 in 2023 (p.82). The audit's own cash page shows $338,001.00 plus the county's share of $19,429.56, or **$357,430.56** (p.89).
+
+- **The lower figure fits.** The school paid $354,527 the year before and $375,170 the year after.
+- **The extra looks counted twice.** That year's budget used $458,681 from the school's reserve. $131,064.28 is the part that came out of 2023's own deposit. The note seems to add it again.
+- **The seven-year trail only balances with the lower figure.**
+
+This changed my own numbers. Finding [II](CLAIMS_VS_RECORDS.md) had used the note, so the shortfall for 2023 to 2025 is $1,485,962, not $1,354,898.
+
+**In fairness.** This looks like a bookkeeping slip in a note, not missing money. The other schedules agree with each other.
+
+**What would settle it:** the medical school's 2023 bills and receipts.
+
+## JJJJJJJJJ. The State backed the medical school project with up to $33,972,500
+
+| | Approved | What I can see was issued |
+|---|---:|---|
+| Job credits, medical school | $13,972,500 | $5,131,500 in 2023, in four awards |
+| Garage credits, Kingsland Street Urban Renewal | $20,000,000 | $4,000,000 in 2025 |
+
+The garage credit covers "100% of actual eligible parking costs", up to the limit. Kingsland Street Urban Renewal is the same company that has the medical school's tax deal with Nutley. In 2025 it saved $306,271 in local tax and received $4,000,000 from the State.
+
+**Nutley gets no tax from the garage.** In August 2016 the Township's lawyer said that if a garage were built in Nutley, the Township would get "the equivalent of full municipal taxes" on it (p.29). The garage went on the Clifton side.
+
+**What residents were told.** A 2016 Planning Board summary says the plan allowed shops in a garage because the State program required them (July 6, 2016, p.2). I found no posted Township record that gives either amount.
+
+**In fairness.** The State approved these credits, not Nutley. The lawyer also said a garage in Nutley was unlikely.
+
+**What would settle it:** the State's files on application 42840.
+
 ## State tax credits for the campus's tenants
 
 From the State's list of approved projects, updated February 1, 2021:
@@ -67,7 +126,7 @@ From the State's list of approved projects, updated February 1, 2021:
 | Quest Diagnostics, Clifton side | $55,172,500 | 384 new, 754 kept | Agreement not yet signed |
 | Modern Meadow, Nutley | $6,300,000 | 263 new | Agreement not yet signed |
 
-These are the most the State could give. The amount paid depends on jobs each year, and I haven't found the yearly figures. The credits go to the tenants, but they also help the landlord fill the building. I found no award for Eisai or Reckitt.
+These are the most the State could give. The amount paid depends on jobs each year. I checked the State's yearly lists for 2023 and 2025. The medical school is on the first and Ralph Lauren is on neither. The credits go to the tenants, but they also help the landlord fill the building. I found no award for Eisai or Reckitt.
 
 **A data center can't use the State's special AI credit any more.** A law signed August 27, 2026 cut the program, and the State has stopped taking applications.
 
@@ -116,12 +175,14 @@ In the order I'd do them:
 ## Limits
 
 - The settlement, the redevelopment agreement and the tax agreements aren't posted.
-- The county figure is what the 2025 audit records as owed. The school and county shares under normal tax are my calculation.
+- I had suspected the county was never paid its 2022 share for 200 Metro Boulevard, because the audit's note leaves it out. The balance sheet shows $46,132 was set aside for it that year. That checks out.
+- The county figure is what the audits record as owed. The school and county shares under normal tax are my calculation.
 - The ownership shares date from 2021 and 2022, and the State's list from 2021.
 - My readings of State law need a lawyer's confirmation.
 
-Table: [`data/on3_who_benefits.csv`](data/on3_who_benefits.csv).
+Tables: [`data/on3_who_benefits.csv`](data/on3_who_benefits.csv), [`data/on3_seven_years.csv`](data/on3_seven_years.csv) and [`data/on3_state_credits.csv`](data/on3_state_credits.csv).
 
 **Sources**
 - State: [approved tax credits](https://www.njeda.gov/wp-content/uploads/2021/02/Approved_EOA_GrowNJ.pdf), [November 2017 board agenda](https://www.njeda.gov/wp-content/uploads/pdfs/agendas/11142017_publicagenda.pdf) and [the AI credit's closing](https://www.njeda.gov/nextnjai/)
+- State credits: [garage approval, January 2017](https://www.njeda.gov/wp-content/uploads/pdfs/agendas/01102017_publicagenda.pdf), [approved garage and building credits](https://www.njeda.gov/wp-content/uploads/2021/02/Approved_EOA_ERG.pdf), [issued in 2023](https://www.njeda.gov/wp-content/uploads/2024/09/2023-Annual-Report-Attachments-FINAL.pdf) and [issued in 2025](https://www.njeda.gov/wp-content/uploads/2026/11/2025-Annual-Report-Project-Lists-FINAL.pdf)
 - [Prism on its power plant loan](https://prismpartners.net/news/press-release/power-empowered-energy-advantage-at-prism-capital-partners-on3-draws-external-support/)

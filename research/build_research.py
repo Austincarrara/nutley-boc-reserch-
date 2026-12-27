@@ -1031,7 +1031,7 @@ check('777 note repaid', paid("meeting_date='2026-03-03' and amount=8339055.55")
 E9 = 'Evans'
 CLAIMS = [
  ('2025-06-17', E9, 42, 'required by the -- by statute is to move certain balances around to a combined account that relate to the prior year', 'Contradicted', 'The law allows such transfers; it does not require them, and gives three months'),
- ('2022-11-01', E9, 135, '100 percent of the local taxes', 'Held up then, not since', 'All three deals together matched through 2022, then fell $1,354,898 short in 2023-2025'),
+ ('2022-11-01', E9, 135, '100 percent of the local taxes', 'Held up then, not since', 'All three deals together matched through 2022, then fell $1,485,962 short in 2023-2025'),
  ('2022-11-01', E9, 135, 'a 2 percent escalator', 'Partly', 'Two minimums rise 2% a year; the medical school base rises 5% every five years'),
  ('2020-05-05', E9, 13, 'as well as a piece that goes to the schools for this, which is allocated separately', 'Not supported', 'The audits show no school share set aside; the first school payment found is November 2023'),
  ('2025-05-06', E9, 63, "They're all municipal revenues", 'Conflicts with earlier statements', 'In 2018, 2020 and 2022 the same speaker said the deals include school tax'),
@@ -4692,6 +4692,50 @@ check('gifts from people who list Eisai', (q("select count(distinct contributor)
 check('Banker Group paid', q("select round(sum(amount),2) from payments where upper(vendor) like '%BANKER GROUP%'")[0][0], 176860.0)
 check('RES 58-22, five yes', sorted(set(q("select commissioner,vote from votes where measure_id='RES 58-22'"))), [(n, 'AYE') for n in ('EVANS', 'KELLY', 'PETRACCO', 'SCARPELLI', 'TUCCI')])
 check('no payments to or gifts from the bank and funds', sum(q("select count(*) from payments where upper(vendor) like ?", '%' + w + '%')[0][0] + q("select count(*) from campaign_contributions where upper(contributor||' '||coalesce(employer,'')) like ?", '%' + w + '%')[0][0] for w in ('PEAPACK', 'BAUPOST', 'CANTOR')), 0)
+
+# ---------- fortieth review: WHO_BENEFITS_FROM_ON3.md (HHHHHHHHH to JJJJJJJJJ) ----------
+_aud = lambda y: f'undated_financial_{y}_Audit'
+_d40 = [r for r in csv.DictReader(open(os.path.join(HERE, 'data', 'roche_tax_deals.csv')))]
+_mu = {('2019', 'medical school'): 172218.37, ('2020', 'medical school'): 173426.45, ('2020', '100 Metro Boulevard'): 382638.72, ('2021', 'medical school'): 172218.37, ('2021', '100 Metro Boulevard'): 379973.28,
+       ('2022', 'medical school'): 175569.31, ('2022', '100 Metro Boulevard'): 387366.62, ('2022', '200 Metro Boulevard'): 415409.37, ('2023', 'medical school'): 224046.28, ('2023', '100 Metro Boulevard'): 483746.39, ('2023', '200 Metro Boulevard'): 578019.01,
+       ('2024', 'medical school'): 228894.67, ('2024', '100 Metro Boulevard'): 494214.71, ('2024', '200 Metro Boulevard'): 590527.39, ('2025', 'medical school'): 234508.58, ('2025', '100 Metro Boulevard'): 506335.92, ('2025', '200 Metro Boulevard'): 605010.78}
+for r in _d40: packet(_aud(r['year']), int(r['audit_page']), f"${_mu[(r['year'], r['property'])]:,.2f}")
+_cty = {2019: [(86, 28474.74)], 2020: [(87, 18983.16), (88, 30486.96), (88, 15875.09)], 2021: [(87, 18983.16), (88, 63194.39)], 2022: [(12, 124202.81)], 2023: [(12, 139506.71)], 2024: [(12, 139010.86)], 2025: [(89, 143931.91)]}
+_bud = {2020: [(16, 486852.00), (16, 330089.00)], 2021: [(16, 496469.00), (16, 334762.36)], 2022: [(16, 506398.00), (16, 334762.00)], 2023: [(16, 1167244.75), (16, 1114221.11), (16, 458681.00)], 2024: [(17, 923749.00), (17, 796154.00), (17, 354426.11)], 2025: [(16, 900000.00), (16, 800000.00), (16, 361372.60)]}
+_777 = [(16, 206936.72), (16, 690589.28), (16, 876501.98)]; _left = [(13, 332817.78), (13, 825855.94)]
+for _dd in (_cty, _bud, {2025: _777 + _left}, {2023: [(14, 1050000.00), (13, 206936.72), (13, 327616.72), (89, 338001.00), (82, 488494.84), (82, 19429.56), (82, 131064.28)]}, {2022: [(13, 876501.98), (91, 922633.98), (91, 78070.81)]}):
+    for y, xs in _dd.items():
+        for p, x in xs:
+            if p not in (16, 17): packet(_aud(y), p, f'{x:,.2f}')
+            elif not APDF[y]: SKIPPED[0] += 1   # the budget pages lose their numbers in the database text, so read the PDF itself
+            else: check(f'{y} audit PDF p.{p} prints {x:,.2f}', f'{x:,.2f}' in APDF[y].split('\f')[p - 1], True)
+check('county got its 2022 share for 200 Metro', (round(922633.98 - 876501.98, 2), round(124202.81 - 78070.81, 2)), (46132.0, 46132.0))
+check('medical school 2023 by the cash page', (round(338001 + 19429.56, 2), round(488494.84 - 338001 - 19429.56, 2), round(327616.72 + 338001 - 458681, 2)), (357430.56, 131064.28, 206936.72))
+_r40, _t40 = [], [0] * 6
+for y in range(2019, 2026):
+    d = [r for r in _d40 if int(r['year']) == y]
+    full = sum(float(r['full_tax_without_deal']) for r in d); got = sum(float(r['collected']) for r in d) - (131064.28 if y == 2023 else 0)
+    mun = sum(_mu[(r['year'], r['property'])] for r in d); ms = sum(float(r['municipal_and_school_part_of_full_tax']) for r in d)
+    ct = sum(x for _, x in _cty[y]) - (15875.09 if y == 2021 else 0)   # the 2021 remittance includes 2020's unpaid $15,875.09
+    row = [full, got, mun, ms - mun, full - ms, ct]; _t40 = [a + b for a, b in zip(_t40, row)]
+    _r40.append((y, *[round(x, 2) for x in row], round(full - got, 2), round(got - ct, 2), round(got - ct - mun, 2), round(sum(x for _, x in _bud.get(y, [])), 2), 1050000 if y == 2023 else 0, 1774027.98 if y == 2025 else 0))
+save('on3_seven_years.csv', ['year', 'full_tax_without_deals', 'owners_paid', 'township_share_of_full_tax', 'school_share_of_full_tax', 'county_share_of_full_tax', 'county_set_aside', 'owners_saved', 'township_kept', 'township_kept_above_its_share', 'used_in_township_budget', 'moved_to_savings', 'used_toward_777_bloomfield'], _r40)
+f, g, mu, sc, co, cp = _t40
+check('seven years, who gained', [round(x) for x in (f, g, f - g, mu, g - cp, g - cp - mu, sc, co, cp, co - cp)], [18136481, 14054657, 4081824, 6204124, 13347883, 7143758, 9129462, 2802895, 706775, 2096121])
+_used = [sum(x for xs in _bud.values() for _, x in xs), sum(x for _, x in _777), 1050000.0, sum(x for _, x in _left)]
+check('where the kept money went', [round(x) for x in _used], [9365181, 1774028, 1050000, 1158674]); check('the trail balances to the cent', round(g - cp - sum(_used), 2), 0.0)
+check('shares', [round(100 * x / sum(_used)) for x in _used], [70, 13, 8, 9])
+check('shortfall with the cash figure', (round(420408), round(sum(float(r['municipal_and_school_part_of_full_tax']) - float(r['collected']) for r in _d40 if r['year'] in ('2023', '2024', '2025')) + 131064.28)), (420408, 1485962))
+packet('2020-03-06_minutes', 6, 'set aside for the pilot that are due to the school'); packet('2016-08-02_minutes', 29, 'the equivalent of full municipal taxes'); packet('2016-07-06_planning', 2, 'ERG')
+check('no posted page gives the State credit amounts', q("select count(*) from pages where source_file not like 'N.J%' and (text like '%13,972,500%' or ((text like '%20,000,000%' or text like '%20 million%') and (text like '%garage%' or text like '%parking%') and (text like '%Kingsland Street Urban%' or text like '%Hackensack Meridian%' or text like '%medical school%')))")[0][0], 0)
+_e = 'https://www.njeda.gov/wp-content/uploads/'
+_sc = [('Hackensack Meridian School of Medicine', 'Job credits (Grow NJ)', 13972500, '2015-11-13', 'issued in 2023', 1336500 + 1161500 + 1397250 + 1236250, _e + '2024/09/2023-Annual-Report-Attachments-FINAL.pdf'),
+       ('Kingsland Street Urban Renewal, LLC', 'Garage credits (ERG)', 20000000, '2017-01-10', 'issued in 2025', 4000000, _e + '2026/11/2025-Annual-Report-Project-Lists-FINAL.pdf'),
+       ('Ralph Lauren Corporation', 'Job credits (Grow NJ)', 33085000, '2017-11-14', 'not on the 2023 or 2025 lists', '', _e + '2021/02/Approved_EOA_GrowNJ.pdf'),
+       ('Quest Diagnostics Incorporated (Clifton side)', 'Job credits (Grow NJ)', 55172500, '2017-11-14', 'issued in 2023', 3975750, _e + '2024/09/2023-Annual-Report-Attachments-FINAL.pdf'),
+       ('Modern Meadow, Inc.', 'Job credits (Grow NJ)', 6300000, '2017-07-13', 'not on the 2023 or 2025 lists', '', _e + '2021/02/Approved_EOA_GrowNJ.pdf')]
+save('on3_state_credits.csv', ['company', 'program', 'approved_at_most', 'date_approved', 'what_i_can_see', 'amount_issued', 'state_list'], _sc)
+check('medical school credits', (_sc[0][2] + _sc[1][2], _sc[0][5]), (33972500, 5131500))
 
 # ---------- twenty-sixth review: WEIGHTS_AND_DATA_FIXES.md ----------
 # (_BL is worked out before the test table above is saved; see bill_list_totals)

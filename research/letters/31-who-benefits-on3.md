@@ -19,7 +19,8 @@ Please send me electronic copies of these records about the former Hoffmann-La R
 5. The Banker Group's financial studies of the former Roche campus since January 1, 2015.
 6. The redevelopment agreement with PB Nutclif Master, LLC dated July 30, 2025, and any part of any agreement that promises local hiring, community payments, or limits on noise, water or power.
 7. The latest statement of owners holding 10% or more of PB Nutclif Master, LLC and its parent companies.
-8. Any written request to the State for help with a data center or a community benefits agreement since August 1, 2026.
+8. The medical school's 2023 bills and receipts under its tax agreement, and any vote or memo that moved $1,050,000 of 100 Metro Boulevard payments from reserve to fund balance in 2023.
+9. Any written request to the State for help with a data center or a community benefits agreement since August 1, 2026.
 
 Home addresses may be redacted. If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
 

@@ -101,7 +101,7 @@ This review took nothing officials said on trust. It tested 11 public statements
 | | Finding | Amount | How strong |
 |---|---|---:|---|
 | HH | Unspent money from closed budgets was voted into a capital fund. Seven of eight votes came after the three months State law gives, and the public was told the move was "required" | $9,045,000 voted late | Strong on dates and words; needs a State or legal reading |
-| II | The Roche-site tax deals matched local tax through 2022, then fell short | $1,354,898, 2023–2025 | On the record, unless land tax is billed separately |
+| II | The Roche-site tax deals matched local tax through 2022, then fell short | $1,485,962, 2023–2025 | On the record, unless land tax is billed separately |
 | JJ | The public summary of the 2024 audit left out the advice about those tax deals | | On the record |
 | KK | The 2023 bonds cost about 3.5%, not the 2.5% forecast, and debt rose after the Board heard it wouldn't | $3,515,000 rise | On the record |
 | LL | An extra police and fire pension bill was paid with no public explanation found | $721,172.35 | On the record; the reason is unknown |
@@ -452,6 +452,16 @@ This round worked the five open targets in the research brief: owners, State bus
 | TTTTTTTT | Nineteen of 48 board positions on the 2026 disclosures show a term that had already ended, and two Zoning Board members have no statement on hand | 19 positions | On the page; mostly old dates, not expired seats |
 | UUUUUUUU | The Franklin Avenue developer's company was 14 days old when the Board named it, and its name already pointed to a tax exemption | 14 days | Strong; parent firms often form one company per project |
 | VVVVVVVV | Bidders hand in ownership and contribution forms, but none is posted. I couldn't find the best-paid contractor in the State's company list | $13,946,443.01 | Not found; the exact legal name may differ |
+
+### Added in the fortieth review
+
+This round followed the campus tax-deal money through seven audits and checked the State's credit lists ([WHO_BENEFITS_FROM_ON3.md](WHO_BENEFITS_FROM_ON3.md)).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| HHHHHHHHH | The Township kept $13.3 million of the campus tax-deal payments since 2019. About 70% went into its yearly budgets, and $1,050,000 moved to savings in 2023 with no vote I found | $13,347,883 kept | Strong: the audits balance to the cent |
+| IIIIIIIII | The 2023 audit's note overstates the medical school's payment, and its own cash page shows less | $131,064.28 | Strong on the figures; the cause is my reading |
+| JJJJJJJJJ | The State approved credits for the medical school and its Clifton garage. I found no posted Township record giving the amounts | $33,972,500 at most | Strong on the State's lists |
 
 ### Added in the thirty-ninth review
 
