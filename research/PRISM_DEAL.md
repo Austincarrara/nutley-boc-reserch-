@@ -42,6 +42,30 @@ Dates and pages: [`data/prism_timeline.csv`](data/prism_timeline.csv). Earlier d
 
 **What each side got.** Prism got a plan that can't be changed for 30 years without the owner's consent, redeveloper status, and the end of the lawsuits. A separate settlement refunded it $177,996.71. The Township got rid of the truck depot and its court costs, and lower limits on height and coverage than the old zoning.
 
+## What the settlement says, as far as the public record shows
+
+I haven't seen the settlement. I searched the Township's posted files, Clifton's minutes, the residents' petition and the web, and found no copy. These are the terms that people or papers describe:
+
+| Term | Who says so | How firm |
+|---|---|---|
+| The Township must adopt a redevelopment plan for the Kingsland Street site | Ordinance 3589, p.1 | **Printed in a Township law** |
+| It "contemplates the construction of a data center or other uses", such as assisted living, offices, labs, storage or open space | Township questions and answers, September 25, 2026 | **Township's own words** |
+| Prism withdraws the truck depot application | The Township's planner, July 1, 2025 (p.80): "my understanding" | Fairly firm. It was withdrawn on November 6, 2025 |
+| It brings "a new anchor tenant" and "allows for affordable housing" | The Township's settlement lawyer, June 3, 2025 (p.11) | Said before the vote |
+| The public gives up its rights in part of Windsor Place, a mapped but unbuilt street, at Prism's request. The land isn't needed once the settlement is signed | Ordinance 3591, p.1 | **Printed in a Township law** |
+| Trying to stop the plan "puts us back into litigation" (Section 2.4) | A resident who read it, July 7, 2026 (pp.70–72) | One reader's view. The planner answered without disputing it |
+| The Township would use eminent domain for Prism if neighbors won't sell | A resident, October 6, 2026 (p.54) | Unconfirmed. The plan doesn't say it |
+| Many environmental terms say "should", not "shall" | The same resident (p.55) | True of the plan. Unconfirmed for the settlement |
+| The Board must stay neutral | The Mayor, December 15, 2026, as reported | Unconfirmed |
+
+**What this adds up to.** The Township had to allow the use. Nothing I found says it must approve a building. Officials say the same: the use is permitted, but a project must still be judged on noise, traffic and safety.
+
+**One answer deserves a second look.** On July 7, 2026 the planner said the "life safety and welfare" protection is in the Township's general ordinance and "maybe is not part of that language in the settlement agreement" (p.72). The Kingsland plan has its own rule against harmful noise and fumes (p.10), but says the plan wins wherever it conflicts with other Township rules (p.14).
+
+**The Planning Board has a part too.** On July 30, 2025 it voted 9–0 to accept "a Settlement Agreement that was discussed in the Executive Session" (p.2). The minutes don't say which case. The timing, 15 days after the Board's second vote, points to Prism.
+
+**The quickest way to read it** is to ask the residents who already have. At least one quoted a section number at a public meeting. Letter 9 asks the Township for the signed copy.
+
 ## WWWWWWWW. The "neutrality" the settlement is said to require
 
 Asked on December 15, 2026 why no commissioner went to a residents' town hall, the Mayor is [reported](https://nutleynjgovthruline.substack.com/p/600000-tech-overhaul-cleared-first) as saying that attending "would violate their neutrality obligations under the settlement agreement".
