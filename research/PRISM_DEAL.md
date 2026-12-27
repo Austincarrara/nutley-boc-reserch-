@@ -115,6 +115,34 @@ Both can be true if there were two proposals, or if Prism withdrew because the t
 
 **What would settle it:** the proposal and any letters about its tax terms. Letter 9 now asks.
 
+## Could Nutley go back to the truck terminal, and what would a lawsuit cost?
+
+**Going back would be hard.** I found no posted record, and no newsletter account, of an official saying the Board can go back but won't. Most 2026 minutes aren't posted, so it may have been said aloud. What the papers show:
+
+- Prism withdrew the truck application "with prejudice" on November 6, 2025 (Planning Board minutes p.3). That usually means the same application can't be brought back.
+- The July 2025 plan doesn't list warehouses, and anything not listed is prohibited (p.18). It can't be changed for 30 years without the owner's consent.
+- So both sides would have to agree, and the settlement would probably have to be rewritten.
+
+**Why officials don't want it.** In March 2025 the Mayor called it "a traffic and environmental nightmare for both the town and the neighborhood". In July 2026 the Mayor said it "would've been devastating to the residents in that area" (p.43). The 2020 plans had 40 loading bays, and Prism had named no tenant.
+
+**What changed in three months.** On March 6, 2025 the Mayor said the Township was "confident of prevailing on appeal". On June 3 the Board settled. Nobody has explained in public what changed.
+
+**What a lawsuit might cost.** No official has given a figure in the records I hold. On October 6, 2026 Tucci spoke of "some huge payout" (p.66) without a number.
+
+| What is known | Amount |
+|---|---:|
+| Lawyers' contracts naming the Prism lawsuits (RES 74-21, 276-21 and 10-25), upper limits | $140,000 |
+| O'Toole Scrivo's 2025 contract for this site, with four increases, upper limit | $148,516 |
+| What developers want from Monroe (Gloucester County) and Montgomery over data center bans, from news summaries | More than $300 million each |
+
+- The $300 million figures are what developers are asking for. No court has awarded them that I know of.
+- State law generally protects towns from paying damages for refusing a permit (N.J.S.A. 59:2-5). Breaking a signed contract is different, so the settlement may have raised Nutley's risk.
+- Prism's 2021 lawsuit, as the Township described it, asked a judge to overturn a zoning decision. The Township's account mentions no money demand.
+
+**It isn't only a truck terminal or a data center.** The same plan allows offices, labs, and senior and assisted living.
+
+**What would settle it:** the settlement's sections on default and remedies, and any written estimate the Board was given. The Township may call an estimate from its lawyers privileged.
+
 ## What power the Board still has
 
 | The plan says | Page |

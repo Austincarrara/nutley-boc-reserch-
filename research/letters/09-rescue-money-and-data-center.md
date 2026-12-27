@@ -25,6 +25,7 @@ Please send me electronic copies of these records.
 11. The application, the proposed payment terms and the signed financial agreement for PB ON3 One Molecule Urban Renewal, LLC under Ordinance 3600.
 12. The Roche Townhome Redevelopment Plan as adopted by Ordinance 3617, and any age-restriction term for that site in the settlement with PB Nutclif Master, LLC.
 13. The Board of Commissioners resolution declaring Block 102, Lot 9 an area in need of redevelopment, with the recorded vote.
+14. Any written estimate, other than privileged legal advice, of what the Township could owe if it changed the Kingsland Street plan or broke the settlement with PB Nutclif Master, LLC.
 
 If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
 
