@@ -50,6 +50,8 @@ distress_aid_answers.csv,6,Answers on the six State distress-aid applications ag
 donna_court_reconciliation.csv,8,Costs and grants for the Donna Court flood buyout,STORM_MONEY_AND_OLD_PROJECTS.md,rebuilt by the script
 dump_tons_by_month.csv,34,"Tons of garbage taken to the dump each month, worked out from the bills and the county price",NEWS_AND_BUSINESS_STATEMENTS.md,rebuilt by the script
 earlier_claims_checked.csv,30,The older repo's 30 conflict claims and whether each held up,EARLIER_RESEARCH_REVIEW.md,made by hand
+elec_statements_check.csv,56,"For eight sellers and each year 2019 to 2025: Nutley bill-list payments, whether ELEC lists a pay-to-play annual statement, which form, the Nutley amounts it reports and any gifts to Nutley members it reports",tracks/procurement.md,made by tracks/procurement_round2.py from ELEC downloads
+elec_vs_bill_lists.csv,14,Pennoni's and the Inglesino firm's ELEC-reported receipts from the Township by year against the bill-list totals,tracks/procurement.md,made by tracks/procurement_round2.py from ELEC downloads
 elected_officials_health_coverage.csv,4,Number of commissioners with Township coverage and what the forms say it cost,HEALTH_COSTS_AND_AMBULANCE_BILLING.md,rebuilt by the script
 electrical_bids_2025.csv,7,Hourly rates in the posted 2025 electrical bids,SPILL_DATA_CENTER_AND_BIDS.md,rebuilt by the script
 emergency_contracts.csv,12,"Contracts the Board approved as emergencies, with limits and payments",DONORS_AND_CERTIFICATIONS.md,rebuilt by the script
@@ -193,7 +195,7 @@ storm_ida_money.csv,5,Storm Ida spending and where the money came from,STORM_MON
 storm_ida_orders.csv,10,Large orders placed just after Storm Ida,FINDINGS.md,rebuilt by the script
 storm_reserve.csv,9,Money in and out of the storm reserve,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 surplus_cycle.csv,13,"Money left over each year, how much was used the next year and the balance",HOW_IT_UNFOLDED.md,rebuilt by the script
-table_guide.csv,228,This guide,START_HERE.md,made by hand
+table_guide.csv,230,This guide,START_HERE.md,made by hand
 tax_agreements.csv,8,Tax-deal billings printed in the budgets against collections,ORGANIZATIONS.md,rebuilt by the script
 tax_deal_minimums.csv,10,Tax deals against their guaranteed minimums,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 third_party_views.csv,13,"What outsiders have said about the Board or a member, how I read it and how it tested",THIRD_PARTY_VIEWS.md,made by hand
