@@ -45,7 +45,9 @@ Each fall the Township answers a State checklist that decides whether it gets al
 |---|---:|---:|---:|---:|
 | 2016 | 23 | 22 | 22 | (health answer was already No) |
 | **2017** | **21** | **21** | **20** | **19** |
-| 2018 | 53 | 46 | 52 | 51 |
+| 2018 | 48 | 46 | 47 | 46 |
+
+*Corrected December 28, 2026:* the 2018 row said 53, 52 and 51. The State's current results file, marked "As of January 20, 2026", gives Nutley a 2018 score of 48. See [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md#checking-the-top-findings-against-public-sources-december-28-2026).
 
 A 2017 score of 16 to 20 meant losing 25% of the final payment. The State's 2018 notice puts that payment at 5% of the year's aid. Nutley's aid from the two programs was $2,647,630 in 2017, so about **$33,095** was at risk. No aid was at risk in the later years.
 

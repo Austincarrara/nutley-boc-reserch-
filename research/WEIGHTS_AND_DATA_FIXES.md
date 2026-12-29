@@ -370,3 +370,20 @@ A separate branch, `cursor/further-research-searle-tucci-180c` (commit fb2bba0, 
 - Whether a corrected 2024 debt statement was filed (EEEE).
 - The supply contracts behind the State's sheet (PPPPPPP).
 - The four brief items that need a records request, a download or a browser: ownership statements and pay-to-play certifications, State business exports, the Mayor's appointment letters, and Zoning Board disclosures for 2021 to 2025.
+
+### WWWW (ranks 4–8): the State checklist
+
+The State's [Best Practices results file](https://www.nj.gov/dca/dlgs/programs/best_practices_docs/2025/CY2011-SFY2012%20through%20CY2025-SFY2026%20Best%20Practices%20Results.xlsx), marked "As of January 20, 2026", was downloaded on December 28, 2026.
+
+- Nutley's answers on whether earlier audit findings were repeated match the finding: Yes for 2016 Q10, 2017 Q9, 2018 Q10, 2019 Q18, 2021 Q24 and 2022 Q30, and N/A for 2025 Q20.
+- The health-coverage answers also match: No in 2014 (Q35), 2015 (Q35) and 2016 (Q22), then Yes in 2017 (Q17) and 2018 (Q52).
+- Scores: 2016 is 23 and 2017 is 21, as the finding says. Of 565 towns with a 2017 score, 188 scored 21, as the finding says.
+- **Correction.** The finding gave Nutley's 2018 score as 53. The State file gives **48**, from 38 Yes and 10 N/A answers. The minimum stays 46. With the audit answer corrected the score would be 47, and with both answers corrected it would be 46, which still meets the minimum. The 2018 row in [STATE_CHECKLIST_LEAD_AND_HOUSING.md](STATE_CHECKLIST_LEAD_AND_HOUSING.md) and the two 2018 rows in [`data/state_checklist_answers.csv`](data/state_checklist_answers.csv) are corrected. The finding's main point, that the 2017 score met the minimum exactly, is unchanged.
+- The posted audits repeat the finding's account of carried-over recommendations: the 2015 audit says recommendations 1a, 2a, 3a and 5a from 2014 "are included in the current year recommendations"; the 2016 audit says 1a, 2a and 3a; the 2017 audit says 1a, 2a and 3a; the 2018 and 2019 audits each say one recommendation and "the unresolved portion" of another. The 2024 audit lists two recommendations.
+- On November 8, 2017 (minutes p.10) Evans said "we have exceeded the minimum requirement". The [2017 State notice](https://nj.gov/dca/divisions/dlgs/lfns/17/2017-14.pdf) says municipalities "must receive positive credit" on "a minimum of 21 questions in order to avoid withholding of aid." So the finding is right that Nutley's 21 met the minimum exactly. The results workbook's introduction lists 20 for 2017, which does not match that notice.
+
+### VVVVV, XXX and NNNNN (ranks 4–10)
+
+- **VVVVV.** The January 7, 2025 minutes, p.26, thank "Commission Tucci and Commissioner Evans, who served on that ad-hoc committee" and say the later subcommittee's work "culminated into this event tonight". On June 8, 2023 (pp.36–37) Tucci said the Mayor "appointed Commissioner Evans and myself to serve on it with a group from the Board of Ed" and "We spoke about additional sites for pre-K". The finding holds.
+- **XXX.** The January 21, 2025 bill list, p.1, has order 25-00211, "777NUTLEY,LLC", $2,500,000. The vote table records Tucci as "AYE" on BILLS that night. The adopted ORD 3574 says it takes effect "twenty (20) days after the first publication thereof after final adoption", and the ordinance table gives its final publication as January 16, 2025. The finding holds.
+- **NNNNN.** The State's [September 2016 pension board minutes](https://nj.gov/treasury/pensions/documents/board-agendas/pers/pers0916.pdf) list "Thomas Evans; Alan Genitempo, attorney" among those present, and record "Evans, Thomas - Nutley Twp. - Eligibility for enrollment in PERS" as "Denied". The [October 2018 decision letter](https://nj.gov/www.nj.gov/treasury/pensions/documents/board-agendas/fads/fad-evans-pers-0918.pdf) says "Mr. Genitempo inquired regarding your eligibility" and that Evans "failed to exercise due diligence in correcting any alleged mistake". The finding holds. Whom the attorney represented is still not stated.
