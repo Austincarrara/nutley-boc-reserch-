@@ -143,3 +143,77 @@ These findings didn't change: the 56 large orders with no vendor named, the Stor
 - On 18 repaired lists, at least one department total is still off.
 - Bill lists before 2016 are printed inside the minutes and aren't in the database. I read 113 of them for the firms in these reports ([LIMITS_LIFTED.md](LIMITS_LIFTED.md)).
 - The mistakes I counted are only the ones I found, so the real error rates are probably higher.
+
+## Continued research on the scoring model (December 28, 2026)
+
+*Added later, on the local branch `boc-model-research-continued`. Nothing above this heading was changed.*
+
+The scoring above is the only quantitative model in this research: it turns each finding's evidence, a judgment of how much it matters, and a judgment of how likely an ordinary explanation is into one priority score and a rank. This section reruns it, tests how far its results can be trusted, and tries reasonable changes. Every number below comes from [`model_check.py`](model_check.py), and the full output is in [`model_check_results.csv`](model_check_results.csv). The script reads `data/findings_index.csv` and changes no other file.
+
+### The published results reproduce
+
+- The script repeats the scoring in `build_research.py`. It matches the committed rank and priority of all 231 findings, and the committed steadiness of all 231.
+- Weights: printed 1.00, math 0.81, not found 0.86, match 0.88, outside 0.90, law reading 0.70, recording 0.95.
+- 26 of 231 findings score "High" on both scales. The top ten are 8, JJJJ, EEEE, BBBBB, CCCCC, VVVVV, WWWW, XXX, NNNNN and PPPPPPP.
+- The top 14 stay in the top 30 at least 93.15% of the time, and the top 20 at least 65.00%. With five other random seeds, the top-14 figure ranges from 92.2% to 93.8%, and the top-20 figure from 65.6% to 67.9%. The steadiness result is not an accident of the seed.
+- The backtest also reproduces: 1 of the 25 past mistakes scores below the median chance it holds (0.81).
+
+### What the checks found
+
+**1. The "High" grade sits on a cliff.** 46 findings have a chance-it-holds of exactly 0.81, and 74 are between 0.78 and 0.82. If the math weight were 0.79, 18 findings would be "High" on both scales instead of 26. At 0.80 or above it is 26.
+
+**2. The error counts behind the weights are out of date.** The mistake list in [HOW_RELIABLE_IS_THIS.md](HOW_RELIABLE_IS_THIS.md) has grown from 44 entries to 51 since the error counts were last changed, but the counts stayed at 14 math, 9 "not found" and 2 match. Meanwhile new findings raised the math weight from 0.75 to 0.81, because each new finding counts as a success unless a mistake is logged. The script does not record which mistake was counted under which kind, so I classified the later mistakes myself:
+
+| Later mistake | Counted as |
+|---|---|
+| 18 votes changed a yearly project plan; it was 21 | math (narrow and broad) |
+| The Franklin Avenue lots held about 120 parking spaces; at least 128 | math (narrow and broad) |
+| The three Roche deals collected $14,185,722; $14,054,657 | math (narrow and broad) |
+| Neighbors were paid four times what the Township got, without comparing land values | math (broad only) |
+| The top 20 stay in the top 30 at least 98% of the time; 87% | math (broad only) |
+| The Zoning Board has no say over fences | not found (broad only) |
+
+One more later miscount, "Nutley had eight complaints at the State records council" (it was nine), was logged in the same round that raised the "not found" count from 8 to 9, so it may already be counted. I left it out of both counts. Misreadings, law readings and the duplicate finding are not counted in either.
+
+| | Math weight | "Not found" weight | High on both | Top ten |
+|---|---:|---:|---:|---|
+| As published | 0.81 | 0.86 | 26 | unchanged |
+| Later mistakes, narrow (math 17) | 0.77 | 0.86 | 18 | same ten, same order |
+| Later mistakes, broad (math 19, not found 10) | 0.74 | 0.85 | 18 | same ten, same order |
+
+The eight that drop out of "High" on both are 5, II, ZZ, EEEE, DDDDD, GGGGG, YYYYYY and EEEEEEEEE. All eight rest on printed words plus math. EEEE, rank 3, stays third, but its priority falls from 81 to 77 (narrow) or 74 (broad).
+
+**3. The measured weights are uncertain.** A 95% interval around each measured weight is wide: math 0.711 to 0.885, "not found" 0.764 to 0.928, match 0.686 to 0.971, printed 0.982 to 1.000. Scoring every weight at the bottom of its interval leaves 10 findings "High" on both, but the same ten stay at the top.
+
+**4. The backtest cannot flag most mistakes.** It scores each past mistake by the weight of its kind of evidence, not by the finding's own score. The 13 math mistakes each get 0.82, just above the median of 0.81, and 161 of 231 findings score at or below 0.82. So "1 of 25" mostly reflects that the math weight is near the middle, not a test of the findings themselves.
+
+A closer test is to look at findings that were later corrected, as they were scored just before the correction:
+
+| Finding | What changed | Rank then | Chance it holds then | Priority percentile then |
+|---|---|---:|---:|---:|
+| 10 | Overtime growth 71% corrected to 76% | 49 of 127 | 84% | 0.64 |
+| SSS | A newsletter says the cart ordinance was rescinded | 89 of 127 | 65% | 0.31 |
+| TTT | A newsletter says the rates were tabled | 21 of 127 | 73% | 0.85 |
+| TT | The 200 Metro shortfall "now looks wrong" | 45 of 139 | 58% | 0.68 |
+| AAAAAA | Recordings fill in six of the 11 nights | 21 of 152 | 79% | 0.91 |
+| NNNNNN | Missing minutes 53 corrected to 55 | 16 of 163 | 77% | 0.91 |
+| EEEEE | Closed-session minutes are given to people who ask | 88 of 167 | 57% | 0.49 |
+
+Three of the seven (TTT, AAAAAA, NNNNNN) were in the top 21 at the time, and four had a priority in the top third or better. Seven cases are too few to measure the model, but they agree with the published warning: a high rank does not mean a finding is safe from correction.
+
+**5. The ranking is driven mostly by judgment, not by the measured evidence.** Splitting the spread of the priority scores, the evidence part ("chance it holds") accounts for 7.4%, "how much it matters" for 51.5%, and "ordinary explanation" for 41.0%. Ranking by the two judged inputs alone correlates 0.935 with the published ranking (Spearman). Ranking by evidence alone correlates 0.235.
+
+**6. The top ten survives every change tried.** It stays the same ten under: no hand-grade cap, no records-on-file multiplier, weakest evidence instead of the product, average weight instead of the product, later mistakes counted, and weights at the bottom of their intervals. The hand-grade cap lowers 18 scores and holds "High" on both at 26 instead of 28. Removing the records-on-file multiplier keeps 18 of the 25 findings that make up the tied top 20.
+
+**7. Ties are common, so exact positions below the top are soft.** 221 of 231 findings share their rounded priority with at least one other, and there are only 44 distinct scores. If ties were broken by the order of the index instead of by label, 145 findings would change position. The top ten stays the same set.
+
+### Does the model still hold?
+
+Yes for what it is used for: pointing to where to look first. The top ten is stable under every check. No for the grade counts: "26 of 231 High on both" depends on the math weight staying at or above 0.80, and counting the later mistakes puts it at 0.77 or 0.74, with 18 "High" on both. No alternative scoring tried here did better at spotting mistakes, and there are too few corrected findings to fit or test a predictive model.
+
+### Recommended next steps
+
+1. Record, for each mistake in HOW_RELIABLE_IS_THIS.md, which kind of evidence failed, and update the counts. Then the weights stop drifting up as findings are added.
+2. Report "High" with its margin, for example "26, or 18 if the later mistakes are counted", instead of one number.
+3. Show "chance it holds" beside the priority, so readers don't read a high rank as strong evidence.
+4. Keep a dated copy of the index each round, so later corrections can be checked against the rank a finding had before it was corrected.
