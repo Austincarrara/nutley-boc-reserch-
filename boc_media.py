@@ -326,6 +326,98 @@ def _gemini_throttle() -> None:
     _gemini_throttle.last = time.monotonic()  # type: ignore[attr-defined]
 
 
+def youtube_watch_url(url: str) -> str:
+    """Gemini's YouTube input wants a watch URL, not a youtu.be short link."""
+    m = re.search(r"(?:youtu\.be/|v=)([A-Za-z0-9_-]{6,})", url)
+    if not m:
+        return url
+    return f"https://www.youtube.com/watch?v={m.group(1)}"
+
+
+def _segments_from_gemini_json(raw: str, offset_ms: int) -> list[SegmentDraft]:
+    raw = re.sub(r"^```(?:json)?|```$", "", (raw or "").strip(), flags=re.M).strip()
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError:
+        data = {"segments": [{"start": "00:00:00", "end": "00:00:00", "speaker": "", "text": raw}]}
+    out: list[SegmentDraft] = []
+    for seg in data.get("segments") or []:
+        text = str(seg.get("text") or "").strip()
+        if not text:
+            continue
+        start = offset_ms + _parse_ts(str(seg.get("start") or "0"))
+        end = offset_ms + _parse_ts(str(seg.get("end") or "0"))
+        speaker = str(seg.get("speaker") or "").strip()
+        basis = "automatic" if speaker else "unknown"
+        named, named_basis = _speaker_from_text(text)
+        if named_basis == "self_named":
+            speaker, basis = named, "self_named"
+        out.append(SegmentDraft(start, max(end, start), text, speaker, basis))
+    return out
+
+
+def transcribe_gemini_youtube(url: str, meeting_date: str | None) -> list[SegmentDraft]:
+    """Transcribe a public YouTube meeting from its URL. Nothing is downloaded.
+
+    The video is read in windows so a long meeting is not cut off in one reply.
+    Calls are spaced by BOC_GEMINI_RPM. Free-tier keys are also limited by Google
+    to about 8 hours of YouTube video per day.
+    """
+    from google import genai
+    from google.genai import types
+    s = get_settings()
+    key = s.google_api_key
+    if not key:
+        raise RuntimeError("GOOGLE_API_KEY is not set")
+    client = genai.Client(api_key=key)
+    watch = youtube_watch_url(url)
+    piece_s = max(60, s.transcribe_piece_seconds)
+    prompt = (
+        "Transcribe this Nutley Board of Commissioners meeting video. Return ONLY JSON: "
+        '{"segments":[{"start":"HH:MM:SS","end":"HH:MM:SS","speaker":"name or empty",'
+        '"text":"verbatim words"}],"window_has_speech":true}. '
+        "Times are offsets from the start of THIS window, not the whole video. "
+        "Copy the words spoken. Leave speaker empty when you are not sure. "
+        "If this window is past the end of the video, return {\"segments\":[],\"window_has_speech\":false}. "
+        "Do not include Social Security numbers, home street addresses, or a child's name."
+    )
+    out: list[SegmentDraft] = []
+    empty = 0
+    # A meeting recording is not longer than this; stop earlier when a window is past the end.
+    for i in range(0, 6 * 3600 // piece_s):
+        start_s = i * piece_s
+        _gemini_throttle()
+        resp = client.models.generate_content(
+            model=s.chat_model,
+            contents=[
+                prompt,
+                types.Part(
+                    file_data=types.FileData(file_uri=watch),
+                    video_metadata=types.VideoMetadata(
+                        start_offset=f"{start_s}s", end_offset=f"{start_s + piece_s}s"),
+                ),
+            ],
+        )
+        raw = (resp.text or "").strip()
+        try:
+            payload = json.loads(re.sub(r"^```(?:json)?|```$", "", raw, flags=re.M).strip() or "{}")
+        except json.JSONDecodeError:
+            payload = {}
+        drafts = _segments_from_gemini_json(raw, start_s * 1000)
+        if not drafts or payload.get("window_has_speech") is False:
+            empty += 1
+            if empty >= 2 and out:
+                break
+            if empty >= 2 and not out and i >= 1:
+                break
+            continue
+        empty = 0
+        out.extend(drafts)
+    if not out:
+        raise RuntimeError(f"Gemini returned no transcript for {watch}")
+    return out
+
+
 def transcribe_gemini(wav: Path, meeting_date: str | None) -> list[SegmentDraft]:
     """Split the wav into short pieces so each request stays inside the model's audio limit."""
     from google import genai
@@ -359,25 +451,7 @@ def transcribe_gemini(wav: Path, meeting_date: str | None) -> list[SegmentDraft]
             uploaded = client.files.upload(file=str(piece))
             _gemini_throttle()
             resp = client.models.generate_content(model=s.chat_model, contents=[prompt, uploaded])
-            raw = (resp.text or "").strip()
-            raw = re.sub(r"^```(?:json)?|```$", "", raw, flags=re.M).strip()
-            try:
-                data = json.loads(raw)
-            except json.JSONDecodeError:
-                data = {"segments": [{"start": "00:00:00", "end": "00:00:00", "speaker": "", "text": raw}]}
-            offset = i * piece_s * 1000
-            for seg in data.get("segments") or []:
-                text = str(seg.get("text") or "").strip()
-                if not text:
-                    continue
-                start = offset + _parse_ts(str(seg.get("start") or "0"))
-                end = offset + _parse_ts(str(seg.get("end") or "0"))
-                speaker = str(seg.get("speaker") or "").strip()
-                basis = "automatic" if speaker else "unknown"
-                named, named_basis = _speaker_from_text(text)
-                if named_basis == "self_named":
-                    speaker, basis = named, "self_named"
-                out.append(SegmentDraft(start, max(end, start), text, speaker, basis))
+            out.extend(_segments_from_gemini_json(resp.text or "", i * piece_s * 1000))
     finally:
         shutil.rmtree(work, ignore_errors=True)
     return out
@@ -504,6 +578,16 @@ def pending_recordings(conn: sqlite3.Connection) -> list[sqlite3.Row]:
     ).fetchall()
 
 
+def _meeting_has_audio(conn: sqlite3.Connection, meeting_date: str | None) -> bool:
+    if not meeting_date:
+        return False
+    row = conn.execute(
+        "SELECT 1 FROM media_links WHERE meeting_date = ? AND kind = 'audio' LIMIT 1",
+        (meeting_date,),
+    ).fetchone()
+    return bool(row)
+
+
 def _audio_done(conn: sqlite3.Connection, meeting_date: str | None) -> bool:
     if not meeting_date:
         return False
@@ -553,6 +637,17 @@ def sync_media(conn: sqlite3.Connection, *, download: Callable[..., Path] | None
         media_path: Path | None = None
         wav_path: Path | None = None
         try:
+            # YouTube-only meetings: Gemini can read the public URL, so a blocked download is not required.
+            if (transcribe is None and _YT.search(url) and get_settings().google_api_key
+                    and not _meeting_has_audio(conn, day)):
+                drafts = transcribe_gemini_youtube(url, day)
+                if not drafts:
+                    raise RuntimeError("transcriber returned no segments")
+                store_transcript(conn, url, day, kind, title, drafts, "gemini-youtube", None,
+                                 hashlib.sha256(url.encode()).hexdigest())
+                report["transcribed"] += 1
+                conn.commit()
+                continue
             media_path = (download or download_recording)(url, work, sess)
             sha = hashlib.sha256(media_path.read_bytes()).hexdigest()
             wav_path = work / (media_path.stem + ".16k.wav")

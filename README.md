@@ -181,7 +181,9 @@ tier (`BOC_GEMINI_RPM`, default 10/min). Retrieval defaults are generous (`BOC_R
 **Meeting recordings.** `pip install -r requirements-media.txt` and have `ffmpeg` on the path.
 The default backend is local faster-whisper (`BOC_WHISPER_MODEL`, default `base`, CPU). Set
 `BOC_TRANSCRIBE_BACKEND=gemini` to use `GOOGLE_API_KEY` instead; those calls share
-`BOC_GEMINI_RPM`. `BOC_TRANSCRIBE_MAX_PER_RUN` and `BOC_TRANSCRIBE_MINUTES` of 0 mean no cap.
+`BOC_GEMINI_RPM`. When `GOOGLE_API_KEY` is set, a YouTube meeting with no audio file is
+transcribed from the public URL, with no download. Google's free tier allows about 8 hours of
+YouTube video per day. `BOC_TRANSCRIBE_MAX_PER_RUN` and `BOC_TRANSCRIBE_MINUTES` of 0 mean no cap.
 The weekly workflow sets both so one run finishes; `python boc_media.py --all` backfills the rest.
 Recordings are written under `data/media/` and deleted after transcription. A speaker name is
 marked automatic or uncertain unless the speaker named themselves or the minutes confirm it.

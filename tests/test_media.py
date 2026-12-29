@@ -127,6 +127,14 @@ def test_minutes_confirm_a_speaker(kb):
     assert basis == "minutes" and speaker == "SCARPELLI"
 
 
+def test_youtube_watch_url_and_gemini_segment_offsets():
+    from boc_media import _segments_from_gemini_json, youtube_watch_url
+    assert youtube_watch_url("https://youtu.be/UIxLgGyWo20") == "https://www.youtube.com/watch?v=UIxLgGyWo20"
+    raw = '{"segments":[{"start":"00:00:05","end":"00:00:09","speaker":"","text":"The meeting is called to order."}]}'
+    segs = _segments_from_gemini_json(raw, 480_000)
+    assert segs[0].start_ms == 485_000 and segs[0].text.startswith("The meeting")
+
+
 def test_portal_event_video_url_is_catalogued(monkeypatch):
     """Meetings after mid-2026 publish the recording only as event_video_url."""
     import datetime as dt
