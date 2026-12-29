@@ -144,7 +144,7 @@ def test_elec_be_trade_name_and_licence_exports(db, tmp_path):
     assert bo.import_export(db, "abc", abc) == {"rows": 1, "another town": 1}
     bo.rebuild(db)
     names = {r[0] for r in db.execute("SELECT legal_name FROM business_entities")}
-    assert {"Alder LLC", "Corner Cafe", "Birch Tavern LLC"} <= names and not {"Faraway LLC", "Else LLC"} & names
+    assert {"Alder LLC", "Corner Cafe", "Birch Tavern LLC", "Faraway LLC"} <= names and "Else LLC" not in names
     roles = {tuple(r) for r in db.execute("SELECT person_or_parent_entity_name, role, document_type FROM business_principals")}
     assert ("Quinn Sample", "dba_filer", "outside_record") in roles and ("Birch Tavern LLC", "liquor_licensee", "outside_record") in roles
 
@@ -267,6 +267,7 @@ def test_a_name_is_taken_only_with_a_stated_role():
     assert roles("Appearances: Robert Sample, Esq. spoke first.") == [("Robert Sample", "lawyer")]
     assert roles("MS. SAMPLE: Good evening. My name is Linda Sample, and I live at 12 Oak Street.") == [("Linda Sample", "speaker at a public meeting")]
     assert roles("Karen Sample walked down Franklin Avenue.") == []
+    assert boc_names.full_name("Xylona Sample") == "Xylona Sample"   # a given name the Census list lacks
     assert roles("Tax Collector Karen Sample reported.") == [("Karen Sample", "Township officer or employee")]
     assert roles("Belleville Police Chief Karen Sample spoke.") == [("Karen Sample", "person with a title, employer not stated")]
     assert roles("Belleville Man of the Year, Police Chief Robert Sample; Nutley Woman of the Year, Linda Trial") == [

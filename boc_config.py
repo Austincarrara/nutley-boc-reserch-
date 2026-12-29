@@ -37,10 +37,19 @@ class Settings(BaseSettings):
     chunk_max_chars: int = 3500
     chunk_overlap_chars: int = 300
 
-    # Retrieval / agent
-    rag_top_k: int = 8
-    max_sql_rows: int = 200
-    max_retries: int = 1
+    # Retrieval / agent. Generous defaults so a question can pull the records it needs;
+    # lower them with BOC_RAG_TOP_K, BOC_MAX_SQL_ROWS, BOC_MAX_RETRIES if a run must stay small.
+    # 0 = no cap. A positive value is a ceiling the owner can set if a run must stay small.
+    rag_top_k: int = 80
+    max_sql_rows: int = 0
+    max_retries: int = 4
+    max_sql_queries: int = 24          # LLM-written SELECT statements per question
+    lessons_limit: int = 0             # 0 = every lesson
+    row_pages_limit: int = 0           # 0 = every page an SQL row cites
+    evidence_sql_rows: int = 0         # 0 = every row of each query
+    fts_query_terms: int = 0           # 0 = every keyword-search term
+    page_excerpt_chars: int = 0        # 0 = the whole cited page
+    name_match_limit: int = 0          # 0 = every matching vendor / giver / firm key
 
     # OCR fallback: pages with fewer than this many extractable characters are OCR'd.
     ocr_min_chars: int = 50
@@ -48,12 +57,21 @@ class Settings(BaseSettings):
     ocr_workers: int = 0          # 0 = one per CPU; bulk ingestion sets 1 per worker process
     grid_dpi: int = 200
 
-    # Free-tier throttle (requests per minute) for Gemini calls.
+    # Free-tier throttle (requests per minute) for Gemini calls. Kept so the free tier does not block
+    # the key; raise BOC_GEMINI_RPM on a paid plan.
     gemini_rpm: int = Field(default=10, ge=1)
-    # Embedding budget per sync run: the first full pass (~31,000 chunks) is spread over several weekly
-    # runs instead of one run that hits the free tier's per-minute/per-day limits or the job's time limit.
-    embed_max_per_run: int = Field(default=4000, ge=0)
-    embed_minutes: float = Field(default=120.0, ge=0)
+    # Embedding budget per sync run. 0 = no cap (embed every pending chunk). A positive value is a
+    # rate-limit / job-time safety: set BOC_EMBED_MAX_PER_RUN and BOC_EMBED_MINUTES if a run must stop early.
+    embed_max_per_run: int = Field(default=0, ge=0)
+    embed_minutes: float = Field(default=0.0, ge=0)
+
+    # Coverage of public records. True / 0 = pull everything the Township posts.
+    fetch_drawings: bool = True                 # Planning Board and other-board plan sets and drawings
+    fetch_board_attachments: bool = True        # other boards' property-application papers
+    sync_all_years: bool = True                 # weekly sync re-scans every portal year, not only this year and last
+    refresh_days: int = Field(default=0, ge=0)  # 0 = re-check every downloaded file for a replacement at the same URL
+    news_all_pages: bool = True                 # walk every Township news listing page on each sync
+    news_recheck_all: bool = True               # re-fetch every stored news post, so a later edit is picked up
 
     @property
     def google_api_key(self) -> str | None:

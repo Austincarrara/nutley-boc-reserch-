@@ -44,14 +44,18 @@ log = logging.getLogger("boc_rules")
 RULES_PAGE = "https://www.nj.gov/dca/dlgs/resources/rules_reg.shtml"
 RULES_BASE = "https://www.nj.gov/dca/dlgs/resources/rules_docs/"
 
-# The subchapters that apply to a municipality, as the Division files them (chapter folder / file). Left out: 5:31
-# (authorities and fire districts), 5:36 (new-home disclosures) and 5:37 (deferred compensation plans).
+# Title 5 subchapters the Division files for local government, including those that sit beside municipal work
+# (authorities, new-home disclosures, deferred compensation).
 RULE_FILES: tuple[str, ...] = (
     *(f"5_30/530_{n}" for n in (1, 2, 3, 4, 5, 6, 7, 8, 9, "9a", 10, 11, 12, 13, 14, 15, 16, 17, 18)),
+    *(f"5_31/531_{n}" for n in range(1, 10)),
     *(f"5_32/532_{n}" for n in range(1, 6)),
     *(f"5_33/533_{n}" for n in (1, 3, 4)),
     *(f"5_34/534_{n}" for n in range(1, 11)),
-    "5_35/535_1", "5_35/535_2", "5_38/538_1", "5_39/539_1",
+    "5_35/535_1", "5_35/535_2",
+    "5_36/536_3", "5_36/536_4",
+    *(f"5_37/537_{n}" for n in range(1, 13)),
+    "5_38/538_1", "5_39/539_1",
 )
 BUNDLE = "NJAC"
 
@@ -60,7 +64,7 @@ OPINIONS_URL = ("https://www.nj.gov/dca/divisions/dlgs/programs/ethics_docs/"
 OPINIONS_SHA256 = "db5a6a498eba5c517b0b040efbb36f82f01d4695b64312ee562d7a8817cdc7cb"   # the file the page numbers below were read from
 OPINIONS_CSV = Path(__file__).resolve().parent / "reference" / "ethics_opinions.csv"
 OPINIONS_BUNDLE = "LFB_OPINIONS"
-RECHECK_DAYS = 28                      # rules change rarely; the weekly sync looks again after this long
+RECHECK_DAYS = 7                       # the weekly sync looks again after this long
 
 _ID = r"5:\d{2}-\d+[A-Z]?\.\d+[A-Z]?"
 _SECTION_ID = re.compile(rf"^N\.J\.A\.C\. ({_ID})$")

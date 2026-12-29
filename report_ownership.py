@@ -65,7 +65,7 @@ def _people_on_file(conn: sqlite3.Connection, eid: str) -> str:
     seen: dict[str, str] = {}
     for name, role, pct, src, page, kind in got:
         seen.setdefault(name, f"{name} ({role.replace('_', ' ')}{f', {pct:g}%' if pct is not None else ''}; {_cited(src, page, kind)})")
-    return "; ".join(list(seen.values())[:4])
+    return "; ".join(seen.values())
 
 
 def gaps(conn: sqlite3.Connection) -> list[Gap]:
@@ -88,10 +88,10 @@ def gaps(conn: sqlite3.Connection) -> list[Gap]:
         certified = filed[eid]["disclosure_certification"]
         asks = (["a", "b"] if eid in paid else []) or (["b"] if certified else [])
         asks += ["c"] * bool(applied or group == "redevelopment") + ["d"] * renewal
-        named = sorted(resolutions_naming(conn, [name]), key=lambda m: m[-11:-1], reverse=True)[:12] if eid in paid or group == "redevelopment" else []
+        named = sorted(resolutions_naming(conn, [name]), key=lambda m: m[-11:-1], reverse=True) if eid in paid or group == "redevelopment" else []
         _, total, n = paid.get(eid, ("", 0, 0))
         out.append(Gap(entity_id=eid, name=name, group=group, paid=total, payments=n, status=status,
-                       known=_people_on_file(conn, eid), asks=asks, records=named + list(dict.fromkeys(applied))[:3], settled=status in SETTLED))
+                       known=_people_on_file(conn, eid), asks=asks, records=named + list(dict.fromkeys(applied)), settled=status in SETTLED))
     order = {"vendor": 0, "redevelopment": 1, "applicant": 2}
     return sorted(out, key=lambda g: (order[g.group], -g.paid, g.name))
 

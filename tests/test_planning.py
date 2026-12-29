@@ -1,6 +1,5 @@
-"""The Planning Board's records (boc_planning.py): its calendar listing, and the Mayor's and the commissioner's lines
-in its minutes. Its roll calls are kept in their own table and never reach the Board of Commissioners' vote ledger;
-the other Planning Board members are private citizens and are not stored."""
+"""The Planning Board's records (boc_planning.py): its calendar listing, and every member's lines
+in its minutes. Its roll calls are kept in their own table and never reach the Board of Commissioners' vote ledger."""
 import sqlite3
 
 import boc_planning as bp
@@ -12,7 +11,7 @@ def _a(href: str, text: str) -> str:
     return f'<a href="{href}">{text}</a>'
 
 
-def test_a_calendar_listing_gives_meetings_and_files_and_skips_drawings():
+def test_a_calendar_listing_gives_meetings_and_files_including_drawings():
     items = [{"id": 94038, "start_date_short": "2025-08-27", "title": "Special Planning Board Meeting",
               "agenda_links": [_a("https://example.org/a.pdf", "PB Agenda - 8-27-25.pdf")],
               "minute_links": [_a("https://example.org/m.pdf", "PB Minutes - 8-27-25.pdf")],
@@ -27,7 +26,7 @@ def test_a_calendar_listing_gives_meetings_and_files_and_skips_drawings():
     assert [(d[6], d[7]) for d in docs] == [
         ("Planning Board agenda: PB Agenda - 8-27-25.pdf", "pending"),
         ("Planning Board minutes: PB Minutes - 8-27-25.pdf", "pending"),
-        ("Planning Board attachment: Diamond Springs - Submission Site Plan 11-14-23.pdf", "skipped"),
+        ("Planning Board attachment: Diamond Springs - Submission Site Plan 11-14-23.pdf", "pending"),
         ("Planning Board attachment: 777-789 Bloomfield Avenue - Engineering Review Letter.pdf", "pending")]
     assert {d[5] for d in docs} == {"planning_board"} and {d[3] for d in docs} == {"pb:94038"}
 
@@ -78,21 +77,22 @@ Old Business
 None"""
 
 
-def test_the_mayor_and_commissioner_lines_are_read_and_no_one_else_is_kept():
+def test_every_planning_board_member_line_is_kept():
     rows = bp.member_records("pb.pdf", "2025-04-02", [(1, MINUTES_P1), (2, MINUTES_P2)], KEYS)
     got = [(r[1], r[4], r[5], r[6], r[7], r[8]) for r in rows]
-    assert got == [(1, "attendance", "SCARPELLI", "Commissioner", "PRESENT", "via Zoom"),
-                   (1, "attendance", "KELLY", "Mayor", "PRESENT", ""),
-                   (2, "vote", "SCARPELLI", "Commissioner", "YES", "as to Form"),
-                   (2, "vote", "KELLY", "Mayor", "NO", "")]
-    vote = rows[3]
+    assert (1, "attendance", "SCARPELLI", "Commissioner", "PRESENT", "via Zoom") in got
+    assert (1, "attendance", "KELLY", "Mayor", "PRESENT", "") in got
+    assert (2, "vote", "SCARPELLI", "Commissioner", "YES", "as to Form") in got
+    assert (2, "vote", "KELLY", "Mayor", "NO", "") in got
+    keys = {r[5] for r in rows}
+    assert {"DEL TUFO", "KORIBANICK", "MALFITANO", "CONTELLA"} <= keys
+    vote = next(r for r in rows if r[4] == "vote" and r[5] == "KELLY")
     assert vote[10] == "Site Plan Approval - 382 Franklin Avenue"           # the heading above the vote
     assert vote[11].startswith("A motion was made and passed to accept the application")
     assert vote[13] == 5 and vote[14] == "YES 4, NO 1"                       # every member's answer counted
     assert vote[15] == 1          # the member the roll call names as the Mayor's designee voted with the Mayor
-    assert rows[2][15] == 0       # only the Mayor's line carries that flag
-    # the private members' names are not stored anywhere in the rows
-    assert not any("Koribanick" in str(x) or "Del Tufo" in str(x) for r in rows for x in r[:10])
+    mayor_att = next(r for r in rows if r[4] == "attendance" and r[5] == "KELLY")
+    assert mayor_att[15] == 0     # only the Mayor's vote line carries that flag
 
 
 def test_a_heading_is_a_property_or_an_application_not_a_sentence():
@@ -128,8 +128,9 @@ def _db() -> sqlite3.Connection:
 
 def test_the_table_is_rebuilt_from_minutes_only_and_the_vote_ledger_is_untouched():
     conn = _db()
-    assert bp.build_member_records(conn) == 4
-    assert bp.build_member_records(conn) == 4                  # rebuilt whole, never doubled
+    n = bp.build_member_records(conn)
+    assert n > 4
+    assert bp.build_member_records(conn) == n                  # rebuilt whole, never doubled
     assert conn.execute("SELECT COUNT(DISTINCT source_file) FROM pb_member_records").fetchone()[0] == 1
     assert conn.execute("SELECT COUNT(*) FROM votes").fetchone()[0] == 0
     assert conn.execute("SELECT kind, answer FROM pb_member_records WHERE member_key = 'KELLY' ORDER BY block_seq"

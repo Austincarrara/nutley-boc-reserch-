@@ -58,6 +58,12 @@ def test_inline_markup_stays_inside_its_sentence():
     assert body.split("\n") == ["Mauro G. Tucci is currently serving his seventh term.", "Elected in May 2000."]
 
 
+def test_notice_year_pages_are_recognised_from_the_hub():
+    assert bs._NOTICE_YEAR_HREF.search("/2025PublicNotices")
+    assert bs._NOTICE_YEAR_HREF.search("https://www.nutleynj.org/2020-public-notices")
+    assert not bs._NOTICE_YEAR_HREF.search("/media/Public Notices/2026/file.pdf")
+
+
 def test_notice_files_are_listed_once_and_blank_forms_are_left_out():
     page = ('<div id="evo_interior_content_body">'
             '<a href="/media/Public Notices/2021/Awarded Contracts/2021 Award of Contract Basso Reso 70-21.pdf">'

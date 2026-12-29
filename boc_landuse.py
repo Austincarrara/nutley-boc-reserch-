@@ -3,7 +3,7 @@
 The Mayor appoints most of the Planning Board, and Mayors have said on the record that they appoint the Zoning Board
 (``reference/appointments.csv``, ``reference/ties.csv``). This module makes those appointees' decisions countable:
 
-* ``land_use_items`` / ``land_use_votes``: the Planning Board's recorded roll calls (2018 on) with each member's answer,
+* ``land_use_items`` / ``land_use_votes``: the Planning Board's recorded roll calls (2016 on) with each member's answer,
   read by ``boc_planning.vote_calls``. ``reference/planning_votes.csv`` says in a few words what each vote was on; a vote
   that is not in that file (a new meeting) is stored as 'not yet described', never guessed.
 * ``land_use_appearances``: who appeared for an applicant or for the Township, in the minutes' own words
@@ -100,7 +100,7 @@ def _num(s: str) -> int:
 
 
 def zoning_member(raw: str) -> str | None:
-    """The board member a printed name stands for: 'Theresa Dura' is Theresa Duva; an unknown name is None."""
+    """The board member a printed name stands for: 'Theresa Dura' is Theresa Duva; an unmatched printed name is kept."""
     k = re.sub(r"[^a-z ]", "", re.sub(r"\s+", " ", raw).lower()).strip()
     names = {m.lower(): m for m in ZB_MEMBERS}
     hit = difflib.get_close_matches(k, names, n=1, cutoff=0.74)
@@ -108,9 +108,13 @@ def zoning_member(raw: str) -> str | None:
         last = k.split()[-1] if k.split() else ""
         same = {m for m in ZB_MEMBERS if len(last) > 3 and difflib.SequenceMatcher(None, last, m.split()[-1].lower()).ratio() >= 0.85}
         same = {"Theresa Sullivan Duva" if m == "Theresa Duva" else m for m in same}
-        return same.pop() if len(same) == 1 else None
-    m = names[hit[0]]
-    return "Theresa Sullivan Duva" if m == "Theresa Duva" else m
+        if len(same) == 1:
+            return same.pop()
+    elif hit:
+        m = names[hit[0]]
+        return "Theresa Sullivan Duva" if m == "Theresa Duva" else m
+    printed = re.sub(r"\s+", " ", raw).strip()
+    return printed if re.search(r"[A-Za-z]{3,}", printed) else None
 
 
 def _outcome(head: str, body: str) -> tuple[str | None, int | None, int | None]:

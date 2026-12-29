@@ -26,13 +26,15 @@ Who benefits from the Board's decisions, who put them in a position to benefit, 
 
 ## Asking better questions
 
-| Instead of | Ask |
+Broad questions are in scope. Work every name, firm, vote, gift and appointment the records open, then apply the six rules above.
+
+| Ask | Also useful |
 |---|---|
 | "They're all shady. Why?" | "Which members voted on firms they had a stated tie to, and which votes?" |
-| "Research everyone" | "Take [name] through the six steps in the brief" |
-| "Who benefitted?" | "Rank firms by what they were paid, with owner, votes and gifts" |
-| "Is there an inner circle?" | "What do the records show for and against one, and what would settle it?" |
-| "Review further" | "Work the next open item in the brief and tell me what changed" |
+| "Research everyone" | Take each name the records show through the six steps, and say who is still unnamed |
+| "Who benefitted?" | Rank firms by what they were paid, with owner, votes and gifts |
+| "Is there an inner circle?" | What do the records show for and against one, and what would settle it? |
+| "Review further" | Work every open item the records still leave, and say what changed |
 
 ## Open items
 

@@ -8,7 +8,7 @@ other Township record. Its SHA-256 (of that text) is logged in processed_files: 
 stored is recorded as a duplicate and not added again, and a post the Township later edits replaces the stored copy.
 Posts are not Board records and carry no votes; their dates are the publication dates the Township prints.
 
-usage: python boc_news.py            # first run: every listing page; later runs: the newest listing page
+usage: python boc_news.py            # every listing page (BOC_NEWS_ALL_PAGES, default true)
        python boc_news.py --all      # walk every listing page again
        python boc_news.py --show     # list the stored posts that concern the Board
 """
@@ -240,10 +240,12 @@ def sync(conn: sqlite3.Connection | None = None, all_pages: bool | None = None, 
     conn.executescript(SCHEMA)
     sess = sess or _session()
     known = {r[0] for r in conn.execute("SELECT post_id FROM township_news")}
+    from boc_config import get_settings
+    s = get_settings()
     if all_pages is None:
-        all_pages = not known
+        all_pages = s.news_all_pages or not known
     ids = discover(sess, all_pages)
-    newest = set(ids[:60])
+    newest = set(ids) if s.news_recheck_all else set(ids[:60])
     stats = {"listed": len(ids), "added": 0, "updated": 0, "unchanged": 0, "duplicate": 0, "failed": 0}
     for pid in ids:
         if pid in known and pid not in newest:

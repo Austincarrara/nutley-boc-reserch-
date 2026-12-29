@@ -101,9 +101,14 @@ def _ordinary(word: str) -> bool:
 
 
 def full_name(text: str) -> str:
-    """The name if it reads as a person's: a listed given name and a surname that isn't an ordinary word; else ''."""
+    """The name if it reads as a person's: a given name (Census list, or a capitalised name the list lacks)
+    and a surname that isn't an ordinary word; else ''."""
     w = re.findall(r"[A-Za-z'\u2019\-]+", re.sub(r"(?i),? (?:jr|sr|ii|iii|iv)\b\.?$", "", re.sub(r"-(?:Vice)?Chair\w*$", "", text)))
-    if len(w) < 2 or w[0].lower() not in first_names() or _ordinary(w[-1].lower().strip("'\u2019")) or _NO_NAME.search(w[-1]) or w[0].lower() == w[-1].lower():
+    if len(w) < 2:
+        return ""
+    given_ok = w[0].lower() in first_names() or (len(w[0]) >= 2 and w[0][0].isupper() and w[0].lower() not in _NOT_FIRST
+                                                 and not _ordinary(w[0].lower()))
+    if not given_ok or _ordinary(w[-1].lower().strip("'\u2019")) or _NO_NAME.search(w[-1]) or w[0].lower() == w[-1].lower():
         return ""
     if w[0].isupper() != w[-1].isupper() and not re.match(r"(?:Mc|Mac|De|Di|La|O'|D')", w[-1]):
         return ""
@@ -242,7 +247,7 @@ def people_in_records(conn: sqlite3.Connection, person_key, known: Counter | Non
                 paid[person_key(name)].append((name, amount, src, page, day))
         for rows in paid.values():
             total = sum(r[1] for r in rows)
-            if total >= 1000:                                   # below this, mostly refunds of recreation fees
+            if total > 0:
                 for name, _, src, page, day in rows:
                     add(name, "paid by the Township", f"${total:,.2f} on the bill lists since 2016", src, page, day)
 

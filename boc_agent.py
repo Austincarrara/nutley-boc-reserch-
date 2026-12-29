@@ -76,8 +76,10 @@ def save_lesson(lesson: str, question: str, path: Path | None = None) -> bool:
     return True
 
 
-def lessons_text(limit: int = 25) -> str:
-    items = sorted(load_lessons(), key=lambda x: -x.get("count", 1))[:limit]
+def lessons_text(limit: int | None = None) -> str:
+    n = get_settings().lessons_limit if limit is None else limit
+    items = sorted(load_lessons(), key=lambda x: -x.get("count", 1))
+    items = items[:n] if n else items
     return "\n".join(f"- {i['lesson']}" for i in items) or "- (none yet)"
 
 
@@ -202,11 +204,12 @@ def vendor_keys_in(question: str) -> list[str]:
     word of the vendor's name ('Inglesino' -> INGLESINO TAYLOR, INGLESINO,WEBSTER,WYCISKALA)."""
     qkey = re.sub(r"[^A-Z0-9]", "", question.upper())
     words = set(re.findall(r"[A-Z0-9]+", question.upper()))
+    cap = get_settings().name_match_limit
     whole = [k for k, _ in _vendors() if len(k) >= 6 and k in qkey]
     if whole:
-        return whole[:40]
+        return whole[:cap] if cap else whole
     first = [k for k, toks in _vendors() if toks and toks[0] in words]
-    return first if len(first) <= 40 else []
+    return first[:cap] if cap else first
 
 
 @functools.lru_cache(maxsize=1)
@@ -232,12 +235,13 @@ def giver_keys_in(question: str) -> list[str]:
     """Contributors or employers a question names: the whole name ('Thomas Greco Publishing'), else a distinctive
     word of an organisation's name ('Greco' -> THOMAS GRECO PUBLISHING INC). People are matched only by full name."""
     qkey = re.sub(r"[^A-Z0-9]", "", question.upper())
+    cap = get_settings().name_match_limit
     whole = [k for k, _, _ in _givers() if len(k) >= 8 and k in qkey]
     if whole:
-        return whole[:40]
+        return whole[:cap] if cap else whole
     words = {w for w in re.findall(r"[A-Z]{5,}", question.upper()) if w not in _GIVER_SKIP} - set(_known_commissioners())
     hits = [k for k, n, ind in _givers() if not ind and words & set(re.findall(r"[A-Z]{5,}", n.upper()))]
-    return hits if len(hits) <= 40 else []
+    return hits[:cap] if cap else hits
 
 
 def contribution_sql(q: str, names: list[str]) -> list[tuple[str, tuple]]:
@@ -253,21 +257,21 @@ def contribution_sql(q: str, names: list[str]) -> list[tuple[str, tuple]]:
         out.append((f"SELECT member_key, contributor, contributor_type, employer, COUNT(*) AS contributions, "
                     "ROUND(SUM(amount),2) AS total, MIN(contribution_date) AS first, MAX(contribution_date) AS last, "
                     f"source_file, GROUP_CONCAT(row_number) AS sheet_rows FROM campaign_contributions "
-                    f"WHERE member_key IN ({ph}) GROUP BY member_key, contributor_key ORDER BY total DESC LIMIT 40",
+                    f"WHERE member_key IN ({ph}) GROUP BY member_key, contributor_key ORDER BY total DESC",
                     tuple(n.upper() for n in names)))
     keys = giver_keys_in(q)
     if keys:
         ph = ",".join("?" * len(keys))
         out.append((f"SELECT contribution_date, contributor, employer, occupation, contributor_type, amount, recipient, "
                     f"election_year, source_file, row_number AS sheet_row, {prov} FROM campaign_contributions "
-                    f"WHERE contributor_key IN ({ph}) OR employer_key IN ({ph}) ORDER BY contribution_date LIMIT 150",
+                    f"WHERE contributor_key IN ({ph}) OR employer_key IN ({ph}) ORDER BY contribution_date",
                     (*keys, *keys)))
     if re.search(r"vendor|payee|paid|payments?|contracts?|contractor|bill", q, re.I):
         who = " AND member_key IN (%s)" % ",".join("?" * len(names)) if names else ""
         out.append(("SELECT match_basis, individual, contributor_names, member_key, contributions, contributed, first_contribution, "
                     "last_contribution, payee_names, payments, paid, first_payment, last_payment, resolutions, "
                     "source_file, contribution_rows, 'matched on the name; individual=1 is a person' "
-                    f"AS match_note FROM campaign_vendor_matches WHERE 1 = 1{who} ORDER BY paid DESC LIMIT 60",
+                    f"AS match_note FROM campaign_vendor_matches WHERE 1 = 1{who} ORDER BY paid DESC",
                     tuple(n.upper() for n in names)))
     return out
 
@@ -320,13 +324,13 @@ def planning_sql(q: str, names: list[str], years: list[str]) -> list[tuple[str, 
                                   "where", "there", "their", "nutley", "township", "vote", "votes", "voted", "does",
                                   "have", "were", "with", "avenue", "street", "place", "road", "lane", "drive",
                                   "boulevard", "terrace", "meeting", "meetings"} and not re.fullmatch(r"(?:19|20)\d\d", t)
-             and t.upper() not in {n.upper() for n in names}][:3]
+             and t.upper() not in {n.upper() for n in names}]
     for t in terms:
         out.append((f"SELECT {cols} FROM pb_member_records WHERE kind = 'vote' AND (subject LIKE ? OR motion LIKE ?) "
-                    "ORDER BY meeting_date LIMIT 40", (f"%{t}%", f"%{t}%")))
+                    "ORDER BY meeting_date", (f"%{t}%", f"%{t}%")))
     if not terms:
         out.append((f"SELECT {cols} FROM pb_member_records WHERE {where} AND kind = 'vote' ORDER BY meeting_date "
-                    "DESC LIMIT 60", tuple(params)))
+                    "DESC", tuple(params)))
     out.append(("SELECT meeting_date, measure_id, description, source_file, page_number FROM agenda_items WHERE "
                 "description LIKE '%Planning Board%' AND (description LIKE '%investigation%' OR description LIKE "
                 "'%refer%') ORDER BY meeting_date", ()))
@@ -349,7 +353,7 @@ def roster_sql(names: list[str], years: list[str]) -> list[tuple[str, tuple]]:
         lo, hi = int(min(years)), int(max(years))
         return [(f"SELECT {cols} FROM township_roster WHERE first_year <= ? AND (last_year >= ? OR open_ended = 1) "
                  "ORDER BY list, first_year", (hi, lo))]
-    return [(f"SELECT {cols} FROM township_roster WHERE member_key IS NOT NULL ORDER BY list, position", ())]
+    return [(f"SELECT {cols} FROM township_roster ORDER BY list, position", ())]
 
 
 # capitalised words of a question about notices that are not a firm's name
@@ -369,20 +373,20 @@ def notices_sql(q: str, years: list[str]) -> list[tuple[str, tuple]]:
     df = " AND substr(meeting_date, 1, 4) IN (%s)" % ",".join("?" * len(years)) if years else ""
     out: list[tuple[str, tuple]] = []
     firms = [w for w in re.findall(r"\b[A-Z][A-Za-z'&]{3,}\b", q) if w.lower() not in _COMMON_CAPS
-             and w.upper() not in ALL_KEYS and w.lower() not in _MONTHS and not _NOTICE_PLAIN.fullmatch(w)][:2]
+             and w.upper() not in ALL_KEYS and w.lower() not in _MONTHS and not _NOTICE_PLAIN.fullmatch(w)]
     if firms:
         out.append((f"SELECT {_CONTRACT_NOTICE_COLS} FROM contract_notices WHERE ("
-                    + " OR ".join(["awarded_to LIKE ?"] * len(firms)) + f"){df} ORDER BY meeting_date LIMIT 80",
+                    + " OR ".join(["awarded_to LIKE ?"] * len(firms)) + f"){df} ORDER BY meeting_date",
                     (*(f"%{w}%" for w in firms), *years)))
     elif re.search(r"(?i)contract|change\s+order|award|extension|extended|agreement", q):
         out.append((f"SELECT {_CONTRACT_NOTICE_COLS} FROM contract_notices WHERE 1 = 1{df} ORDER BY meeting_date DESC, "
-                    "source_file, page_number LIMIT 120", tuple(years)))
+                    "source_file, page_number", tuple(years)))
     if re.search(r"(?i)ordinance|adopt|introduc", q):
         out.append(("SELECT ord_no, step, meeting_date, hearing_date, substr(title, 1, 160) AS title, votes AS roll_call_printed, "
                     f"posted_in, posted_on, note, source_file, page_number FROM ordinance_notices WHERE bound = 0{df} "
-                    "ORDER BY meeting_date DESC, ord_no LIMIT 120", tuple(years)))
+                    "ORDER BY meeting_date DESC, ord_no", tuple(years)))
     out.append((f"SELECT title, source_file, page_count, {prov} FROM processed_files WHERE document_type = "
-                f"'public_notice'{yf} ORDER BY title LIMIT 120", tuple(f"%{y}%" for y in years)))
+                f"'public_notice'{yf} ORDER BY title", tuple(f"%{y}%" for y in years)))
     return out
 
 
@@ -399,11 +403,11 @@ def boards_sql(q: str, names: list[str], years: list[str]) -> list[tuple[str, tu
     # the named members' mentions; with no member named, every mention of a member or of the Board itself
     which = ("kind = 'member' AND member_key IN (%s)" % ",".join("?" * len(names))) if names else "1 = 1"
     out.append((f"SELECT meeting_date, board, kind, member_key, title_used, quote, source_file, page_number, {prov} "
-                f"FROM board_mentions WHERE {which}{yf} ORDER BY meeting_date LIMIT 80",
+                f"FROM board_mentions WHERE {which}{yf} ORDER BY meeting_date",
                 tuple(n.upper() for n in names) + tuple(years)))
     out.append(("SELECT meeting_date, title, source_file, page_count, 'a file the board posted (not a Board of "
                 "Commissioners record)' AS provenance FROM processed_files WHERE document_type = 'other_board'"
-                + yf + " ORDER BY meeting_date DESC LIMIT 60", tuple(years)))
+                + yf + " ORDER BY meeting_date DESC", tuple(years)))
     return out
 
 
@@ -453,14 +457,14 @@ def payment_sql(q: str, years: list[str]) -> list[tuple[str, tuple]]:
                     "GROUP BY p.vendor_key ORDER BY total DESC", (*keys, *years)))
         out.append(("SELECT p.meeting_date, p.po_number, p.vendor, p.amount, b.status AS list_status, p.source_file, "
                     "p.page_number, p.raw_line FROM payments p JOIN bill_lists b USING (source_file) "
-                    f"WHERE p.vendor_key IN ({ph}){yf} ORDER BY p.meeting_date, p.page_number LIMIT 150", (*keys, *years)))
+                    f"WHERE p.vendor_key IN ({ph}){yf} ORDER BY p.meeting_date, p.page_number", (*keys, *years)))
     for po in _PO_IN_Q.findall(q):
         out.append(("SELECT p.meeting_date, p.po_number, p.vendor, p.amount, b.status AS list_status, p.source_file, "
                     "p.page_number, p.raw_line FROM payments p JOIN bill_lists b USING (source_file) "
                     "WHERE p.po_number = ? ORDER BY p.meeting_date", (po,)))
     if not keys and re.search(r"\b(top|largest|biggest|most|highest)\b", q, re.I):
         out.append(("SELECT p.vendor_key, MIN(p.vendor) AS vendor, COUNT(*) AS payments, ROUND(SUM(p.amount),2) AS total "
-                    f"FROM payments p WHERE 1=1{yf} GROUP BY p.vendor_key ORDER BY total DESC LIMIT 25", tuple(years)))
+                    f"FROM payments p WHERE 1=1{yf} GROUP BY p.vendor_key ORDER BY total DESC", tuple(years)))
     days = _dates_in(q)
     if days and re.search(r"\bbill|payroll", q, re.I):
         out.append(("SELECT meeting_date, list_date, line_count, parsed_total, stated_total, status, regular_payroll, "
@@ -492,8 +496,8 @@ def business_terms(q: str) -> list[str]:
         words = [w for w in words if w]
         if words and not (len(words) == 1 and (words[0].isdigit() or len(words[0]) < 3)) and not (
                 len(words) == 1 and words[0].upper() in ALL_KEYS):
-            out.append(" ".join(words[:4]))
-    return list(dict.fromkeys(out))[:3]
+            out.append(" ".join(words))
+    return list(dict.fromkeys(out))
 
 
 _OUTSIDE_SALE = ("CASE source_kind WHEN 'county_register' THEN 'a deed in the Essex County Register (outside record)' WHEN "
@@ -522,19 +526,19 @@ def business_sql(q: str, years: list[str]) -> list[tuple[str, tuple]]:
         out.append(("SELECT e.legal_name, p.person_or_parent_entity_name, p.role, p.ownership_pct, p.effective_date, p.verbatim_quote, "
                     "p.source_file, p.page_number, CASE p.document_type WHEN 'township_record' THEN 'official Township record' ELSE "
                     "'outside record' END AS provenance FROM business_principals p JOIN business_entities e USING (entity_id) WHERE "
-                    f"{w} ORDER BY p.role LIKE 'owner%' DESC, p.effective_date DESC LIMIT 40", p))
+                    f"{w} ORDER BY p.role LIKE 'owner%' DESC, p.effective_date DESC", p))
         w, p = like("business name note", t)
         out.append((f"SELECT {own} FROM business_owners WHERE {w} OR deal IN (SELECT deal FROM business_owners WHERE deal <> '' "
-                    f"AND {w}) ORDER BY {w} DESC, rowid LIMIT 40", p * 3))
+                    f"AND {w}) ORDER BY {w} DESC, rowid", p * 3))
         w, p = like("deal seller seller_signed_by buyer property", t)
-        out.append((f"SELECT {deal} FROM property_deals WHERE {w} ORDER BY event_date LIMIT 40", p))
+        out.append((f"SELECT {deal} FROM property_deals WHERE {w} ORDER BY event_date", p))
         w, p = like("vendor note", t)
-        out.append((f"SELECT {tot} FROM vendor_totals WHERE {w} ORDER BY paid DESC LIMIT 20", p))
+        out.append((f"SELECT {tot} FROM vendor_totals WHERE {w} ORDER BY paid DESC", p))
         w, p = like("seller seller_trade_name buyer buyer_trade_name premises", t)
-        out.append((f"SELECT {lic} FROM licence_transfers WHERE {w} ORDER BY meeting_date LIMIT 40", p))
+        out.append((f"SELECT {lic} FROM licence_transfers WHERE {w} ORDER BY meeting_date", p))
         w, p = like("deal quote", t)
         out.append(("SELECT deal, said_on, speaker, about, quote, source_file, page_number FROM deal_quotes WHERE deal IN (SELECT "
-                    f"deal FROM deal_quotes WHERE {w}) ORDER BY said_on LIMIT 30", p))
+                    f"deal FROM deal_quotes WHERE {w}) ORDER BY said_on", p))
     if out:
         return out
     if _LICENCE_WORDS.search(q):
@@ -545,8 +549,8 @@ def business_sql(q: str, years: list[str]) -> list[tuple[str, tuple]]:
         return [(f"SELECT {deal} FROM property_deals{yf} ORDER BY event_date", tuple(years))]
     return [("SELECT v.vendor, v.sells, v.paid, v.payments, v.first_payment, v.last_payment, (SELECT GROUP_CONCAT(b.name || ' (' || "
              "b.role || ')', '; ') FROM business_owners b WHERE b.business = v.vendor AND b.name <> '') AS owner_or_officer, "
-             "v.measure_id, v.source_file, v.page_number, v.note FROM vendor_totals v WHERE v.kind = 'seller' ORDER BY v.paid DESC "
-             "LIMIT 40", ())]
+             "v.measure_id, v.source_file, v.page_number, v.note FROM vendor_totals v WHERE v.kind = 'seller' ORDER BY v.paid DESC",
+             ())]
 
 
 # Ties between people, firms and posts (boc_connections.py, boc_landuse.py)
@@ -557,28 +561,27 @@ _CONNECTION_WORDS = re.compile(
 
 def connection_sql(q: str) -> list[tuple[str, tuple]]:
     """Appointments, recurring firms, land-use votes and gifts by named people, for the names a question gives; with none
-    given, the firms ranked by what they were paid and the appointments to the legal posts."""
+    given, the firms ranked by what they were paid and every appointment on file."""
     appt = ("SELECT post, person, appointed_by, start, ends, measure_id, ayes, nays, abstentions, quote, source_file, page_number, "
             "note FROM appointments")
     rec = "SELECT name, kind, does, owners, payments, paid, measures, ayes, nays, abstentions, abstained, gifts, given, given_to FROM recurring_names"
     out: list[tuple[str, tuple]] = []
     for t in business_terms(q):
         p = f"%{t}%"
-        out.append((f"{appt} WHERE person LIKE ? OR post LIKE ? ORDER BY start LIMIT 40", (p, p)))
+        out.append((f"{appt} WHERE person LIKE ? OR post LIKE ? ORDER BY start", (p, p)))
         out.append((f"{rec} WHERE name LIKE ? OR owners LIKE ? ORDER BY paid DESC", (p, p)))
         out.append(("SELECT person, basis, post, member_key, gift_date, amount, elec_employer, elec_town, sheet_row, 'match on the name "
-                    "only' AS match_basis FROM named_person_gifts WHERE person LIKE ? OR post LIKE ? ORDER BY gift_date LIMIT 40", (p, p)))
+                    "only' AS match_basis FROM named_person_gifts WHERE person LIKE ? OR post LIKE ? ORDER BY gift_date", (p, p)))
         out.append(("SELECT name, capacity, detail, source_file, page_number, CASE document_type WHEN 'township_record' THEN 'official "
-                    "Township record' ELSE 'outside record' END AS provenance FROM people_names WHERE name LIKE ? ORDER BY name, capacity "
-                    "LIMIT 40", (p,)))
+                    "Township record' ELSE 'outside record' END AS provenance FROM people_names WHERE name LIKE ? ORDER BY name, capacity",
+                    (p,)))
         out.append(("SELECT a.firm, a.person, a.role, i.meeting_date, i.matter, i.decision, i.tally, i.source_file, i.page_number FROM "
                     "land_use_appearances a JOIN land_use_items i ON i.matter_id = a.matter_id WHERE a.firm LIKE ? OR a.person LIKE ? "
-                    "ORDER BY i.meeting_date LIMIT 40", (p, p)))
+                    "ORDER BY i.meeting_date", (p, p)))
     if out:
         return out
     return [(f"{rec} ORDER BY paid DESC", ()),
-            (f"{appt} WHERE post IN ('Township Attorney', 'Municipal Court Judge', 'Municipal Prosecutor', 'Public Defender') "
-             "ORDER BY post, start", ())]
+            (f"{appt} ORDER BY post, start", ())]
 
 
 # What a meeting named by its date took up ('What ordinances were introduced at the November 5, 2026 meeting?')
@@ -595,7 +598,7 @@ def meeting_sql(q: str) -> list[tuple[str, tuple]]:
     if not days or not _MEETING_WORDS.search(q):
         return []
     out: list[tuple[str, tuple]] = []
-    for d in days[:2]:
+    for d in days:
         if re.search(r"(?i)\bintroduc\w+", q) and re.search(r"(?i)\bordinances\b", q):   # every one of these must be in the answer
             out.append((must_name("SELECT ord_no, introduced_on AS meeting_date, substr(title,1,200) AS title, source_file, page_number "
                                   "FROM ordinance_headers WHERE file_kind = 'intro' AND introduced_on = ? ORDER BY ord_no", "ord_no"), (d,)))
@@ -616,7 +619,7 @@ def meeting_sql(q: str) -> list[tuple[str, tuple]]:
         out.append(("SELECT f.document_type, f.title, p.source_file, p.page_number, substr(p.text, max(1, instr(p.text, "
                     "?) - 250), 700) AS passage FROM pages p JOIN processed_files f USING (source_file) WHERE "
                     "f.document_type IN ('public_notice', 'news') AND p.text LIKE ? AND f.title NOT LIKE '%Schedule%' "
-                    "ORDER BY f.document_type DESC, p.source_file LIMIT 12", (words, f"%{words}%")))
+                    "ORDER BY f.document_type DESC, p.source_file", (words, f"%{words}%")))
         out.append(("SELECT r.source_file, MIN(r.page_number) AS first_page, MAX(r.page_number) AS last_page, r.same_as, "
                     "'these pages of the posted transcript are an earlier meeting''s transcript again: nothing on them was "
                     "said or voted at this meeting' AS what_this_row_is FROM repeated_pages r JOIN processed_files f USING "
@@ -718,7 +721,7 @@ def heuristic_route(question: str) -> Route:
 # ---------------------------------------------------------------------------
 
 class SqlPlan(BaseModel):
-    queries: list[str] = Field(description="1-3 read-only SELECT statements")
+    queries: list[str] = Field(description="Read-only SELECT statements that retrieve the rows needed to answer")
 
 
 def _known_commissioners() -> list[str]:
@@ -776,11 +779,11 @@ def words_sql(q: str, names: list[str], measures: list[str], value: str | None, 
     if years and not measures:
         where.append("substr(meeting_date, 1, 4) IN (%s)" % ",".join("?" * len(years)))
         params += years
-    out = [(cols + (" AND ".join(where) or "reason = 1") + " ORDER BY reason DESC, meeting_date, page_number LIMIT 60", tuple(params))]
+    out = [(cols + (" AND ".join(where) or "reason = 1") + " ORDER BY reason DESC, meeting_date, page_number", tuple(params))]
     for t in [] if measures else terms:           # 'Why did Petracco abstain on the Searle contract?'
         out.append((cols + "(words LIKE ? OR measure_id || meeting_date IN (SELECT measure_id || meeting_date FROM votes WHERE "
                     "measure_summary LIKE ?))" + (" AND commissioner IN (%s)" % ",".join("?" * len(names)) if names else "")
-                    + " ORDER BY meeting_date, page_number LIMIT 40", (f"%{t}%", f"%{t}%", *[n.upper() for n in names])))
+                    + " ORDER BY meeting_date, page_number", (f"%{t}%", f"%{t}%", *[n.upper() for n in names])))
     if measures:      # the spoken answers where the ledger's vote is the signed form's
         out.append(("SELECT meeting_date, measure_id, commissioner, vote, source_file, page_number FROM spoken_votes WHERE measure_id "
                     "IN (%s) ORDER BY meeting_date, page_number" % ",".join("?" * len(measures)), tuple(measures)))
@@ -835,17 +838,17 @@ def template_sql(question: str) -> list[tuple[str, tuple]]:
         for t, c, n in _CITE_IN_Q.findall(q):
             out.append(("SELECT text FROM law_history WHERE first_section = ?", (f"{t}:{c}-{n}",)))
         out.append(("SELECT meeting_date, measure_id, source_file, page_number, citation, substr(quote,1,200) AS quote "
-                    f"FROM law_citations WHERE normalized IN ({ph}) ORDER BY meeting_date LIMIT 50", tuple(law)))
+                    f"FROM law_citations WHERE normalized IN ({ph}) ORDER BY meeting_date", tuple(law)))
     # a distinctive word ('Sirchie', 'Greco', 'LaRoche') names the measure when no number is given
     terms = [w for w in re.findall(r"\b[A-Z][a-zA-Z]{3,}\b", q)
-             if w.upper() not in {n.upper() for n in names} and w.lower() not in _COMMON_CAPS][:2]
+             if w.upper() not in {n.upper() for n in names} and w.lower() not in _COMMON_CAPS]
     if terms and not (res or ords):
         for t in terms:
             w2, p2 = ["measure_summary LIKE ?"], [f"%{t}%"]
             if names:
                 w2.append("commissioner IN (%s)" % ",".join("?" * len(names)))
                 p2 += [n.upper() for n in names]
-            out.append((f"SELECT {cols} FROM votes WHERE {' AND '.join(w2)} ORDER BY meeting_date, roll_call_seq LIMIT 60",
+            out.append((f"SELECT {cols} FROM votes WHERE {' AND '.join(w2)} ORDER BY meeting_date, roll_call_seq",
                         tuple(p2)))
     out += words_sql(q, names, res + ords, value, years, terms)
     profile = not (res or ords) and (bool(_MEMBER_WORDS.search(q)) or bool(names and not value and not terms))
@@ -887,7 +890,7 @@ def template_sql(question: str) -> list[tuple[str, tuple]]:
                     "MAX(meeting_date) AS last_date FROM votes WHERE commissioner = ? GROUP BY vote", (n.upper(),)))
         if not value:
             out.append((f"SELECT {cols} FROM votes WHERE commissioner = ? AND vote IN ('NAY','ABSTAIN') "
-                        "ORDER BY meeting_date LIMIT 60", (n.upper(),)))
+                        "ORDER BY meeting_date", (n.upper(),)))
     if not (res or ords) and (names or value) and not (profile and not value):
         where, params = [], []
         if names:
@@ -902,7 +905,7 @@ def template_sql(question: str) -> list[tuple[str, tuple]]:
         w = " AND ".join(where)
         out.append((f"SELECT commissioner, vote, COUNT(*) AS n FROM votes WHERE {w} GROUP BY commissioner, vote "
                     "ORDER BY commissioner", tuple(params)))
-        out.append((f"SELECT {cols} FROM votes WHERE {w} ORDER BY meeting_date LIMIT 100", tuple(params)))
+        out.append((f"SELECT {cols} FROM votes WHERE {w} ORDER BY meeting_date", tuple(params)))
     if _MONEY_WORDS.search(q) or _PO_IN_Q.search(q):
         out += payment_sql(q, years)
     if _CAMPAIGN_WORDS.search(q):
@@ -986,14 +989,14 @@ def contract_sql(q: str, years: list[str], measures: list[str]) -> list[tuple[st
     if measures or not (asked_orders or asked_bids):
         return out
     words = set(re.findall(r"[A-Z0-9]+", q.upper()))
-    firms = [n for n, toks in _contract_firms() if toks and (toks[0] in words or len(set(toks) & words) >= 2)][:30]
+    firms = [n for n, toks in _contract_firms() if toks and (toks[0] in words or len(set(toks) & words) >= 2)]
     yf = " AND substr(meeting_date,1,4) IN (%s)" % ",".join("?" * len(years)) if years else ""
     if asked_orders:
         ff = " AND contractor IN (%s)" % ",".join("?" * len(firms)) if firms else ""
         over = bool(re.search(r"(?i)\b(?:20|twenty)\s*(?:%|per)|\bmost\b|largest|biggest|highest|exceed|\bover\b", q))
         order = "percent_of_original DESC" if over and not firms else "meeting_date, measure_id"
         only = " AND percent_of_original > 20 AND replaced_by IS NULL" if over and not firms else ""
-        out.append((f"SELECT {cols} FROM change_orders WHERE 1=1{ff}{yf}{only} ORDER BY {order} LIMIT 150",
+        out.append((f"SELECT {cols} FROM change_orders WHERE 1=1{ff}{yf}{only} ORDER BY {order}",
                     (*firms, *years)))
         if over or re.search(r"(?i)\blists?\b|\breport\w*|\bstate\b|\bbudget", q):
             ys = tuple(int(y) for y in years)
@@ -1001,11 +1004,11 @@ def contract_sql(q: str, years: list[str], measures: list[str]) -> list[tuple[st
             out.append((f"SELECT list_year, state, box, rows_listed, source_file, page_number FROM change_order_list_pages{lf} "
                         "ORDER BY list_year, source_file", ys))
             out.append(("SELECT list_year, contractor, project, measure_id, change_amount, original_amount, adjusted_total, "
-                        f"percent_printed, source_file, page_number FROM change_order_lists{lf} ORDER BY list_year, row_no "
-                        "LIMIT 150", ys))
+                        f"percent_printed, source_file, page_number FROM change_order_lists{lf} ORDER BY list_year, row_no",
+                        ys))
     if asked_bids:
         ff = " AND firm IN (%s)" % ",".join("?" * len(firms)) if firms else ""
-        out.append((f"SELECT {bids} FROM bid_actions WHERE 1=1{ff}{yf} ORDER BY meeting_date LIMIT 100", (*firms, *years)))
+        out.append((f"SELECT {bids} FROM bid_actions WHERE 1=1{ff}{yf} ORDER BY meeting_date", (*firms, *years)))
     return out
 
 
@@ -1151,13 +1154,14 @@ def _doc(c: Chunk) -> dict[str, Any]:
             "section": c.section, "text": c.text}
 
 
-def _law_chunks_for(citations: list[str], per_section: int = 2) -> list[Chunk]:
+def _law_chunks_for(citations: list[str], per_section: int | None = None) -> list[Chunk]:
     out: list[Chunk] = []
+    n = per_section if per_section is not None else get_settings().rag_top_k
     for cit in citations:
         try:
-            rows = run_readonly_select(
-                "SELECT chunk_id, source_file, page_number, page_end, text, section FROM chunks "
-                "WHERE source_file = ? AND document_type = 'law' ORDER BY chunk_id LIMIT ?", (cit, per_section))
+            sql = ("SELECT chunk_id, source_file, page_number, page_end, text, section FROM chunks "
+                   "WHERE source_file = ? AND document_type = 'law' ORDER BY chunk_id")
+            rows = run_readonly_select(sql + (" LIMIT ?" if n else ""), (cit, n) if n else (cit,))
         except Exception:
             continue
         out += [Chunk(chunk_id=r["chunk_id"], text=r["text"], source_file=r["source_file"], page_number=1,
@@ -1184,33 +1188,31 @@ def gather_docs(question: str, k: int | None = None) -> list[dict[str, Any]]:
     (2) for legal questions, a law-only search ranked by relevance tier (sections the Board's
     own documents cite come first); (3) statutes cited on the pages of the retrieved Board
     records are attached, so "under what authority" is answered from the record itself."""
-    k = k or get_settings().rag_top_k
-    campaign = bool(_CAMPAIGN_WORDS.search(question))
-    # an outside record (the user's ELEC compilation) is searched only for campaign questions, and kept apart
-    board = hybrid_search(question, k=k, exclude_types=("law", "outside_record"))
-    if campaign:
-        board = hybrid_search(question, k=4, where={"document_type": "outside_record"}) + board
+    if k is None:
+        k = get_settings().rag_top_k
+    # outside records stay labelled; they are searched for every question so a lead is not dropped
+    board = hybrid_search(question, k=k, exclude_types=("law",))
     law: list[Chunk] = []
     named = cited_law(question)
     exact = _law_chunks_for(named)
     law += exact
     exact_ids = {c.chunk_id for c in exact}
     if _LEGAL.search(question) or named:
-        hits = hybrid_search(question, k=12, where={"document_type": "law"})
+        hits = hybrid_search(question, k=k, where={"document_type": "law"})
         tier = _tiers([c.source_file for c in hits])
         hits.sort(key=lambda c: tier.get(c.source_file, 3))  # stable: keeps search order within a tier
-        law += hits[:4]
+        law += hits
         cited: list[str] = []
-        for c in board[:5]:
+        for c in board:
             try:
                 rows = run_readonly_select(
                     "SELECT DISTINCT normalized FROM law_citations WHERE source_file = ? AND page_number BETWEEN ? AND ? "
-                    "AND (normalized LIKE 'N.J.S.A. %' OR normalized LIKE 'N.J.A.C. 5:3%')",
+                    "AND (normalized LIKE 'N.J.S.A. %' OR normalized LIKE 'N.J.A.C. %')",
                     (c.source_file, c.page_number, c.page_end))
             except Exception:
                 rows = []
             cited += [r["normalized"] for r in rows if r["normalized"] not in cited]
-        law += _law_chunks_for(cited[:3], per_section=1)
+        law += _law_chunks_for(cited)
     seen: set[str] = set()
     out: list[dict[str, Any]] = []
     for c in board + law:
@@ -1387,6 +1389,8 @@ def verify_claims(claims: list[Claim], sql_results: list[dict] | None = None) ->
 
 SYSTEM_RULES = """You answer questions about the Township of Nutley, NJ Board of Commissioners using ONLY the
 evidence provided (document excerpts and read-only SQL results from the official records).
+Follow every connection the evidence shows: names, firms, votes, gifts, appointments, addresses and later
+records. When the question is broad, work through the records as far as they go and say what is still missing.
 Rules:
 - Every factual claim must cite either (a) source_file + page_number + a quote copied EXACTLY,
   character for character, from that page of the excerpt (pages are marked [[p.N]]), or
@@ -1439,7 +1443,8 @@ Rules:
 - Other boards' records (document_type 'other_board'; the title names the board: Zoning Board of Adjustment,
   Historic Preservation Commission, Rent Leveling Board, Shade Tree Commission) are those boards' own agendas, minutes
   and resolutions. They are not the Board of Commissioners: name the board, and never present their decisions as
-  the Board of Commissioners'. Residents' property applications are not stored.
+  the Board of Commissioners'. Residents' property applications posted with those records are stored
+  and may be cited; they are those boards' papers, not Board of Commissioners actions.
 - Township website pages (document_type 'township_page', source_file like 'undated_township_page_...html') are
   what the Township publishes about itself: the roster of commissioners and the list of mayors since 1912 (also
   in the township_roster table, years exactly as printed), each commissioner's biography, the form of government.
@@ -1531,24 +1536,30 @@ def llm_route(question: str) -> Route:
 
 
 def llm_sql(question: str) -> list[tuple[str, tuple]]:
-    prompt = (f"Schema:\n{SCHEMA_FOR_PROMPT}\n\nWrite 1-3 SQLite SELECT statements that retrieve the rows needed to "
-              "answer the question. Always include source_file and page_number columns when selecting rows. "
+    nq = get_settings().max_sql_queries
+    prompt = (f"Schema:\n{SCHEMA_FOR_PROMPT}\n\nWrite up to {nq} SQLite SELECT statements that retrieve the rows needed to "
+              "answer the question. Follow every name, firm, vote, gift and appointment the question opens. "
+              "Always include source_file and page_number columns when selecting rows. "
               "Use LIKE with % for text in measure_summary/description. Dates are 'YYYY-MM-DD' text. You may join "
               "Township tables with OUTSIDE RECORD tables; then name each side's columns so it is clear which record "
               "a value comes from (AS township_paid, AS elec_contributed).\n"
               f"Lessons:\n{lessons_text()}\n\nQuestion: {question}")
     try:
         plan = _structured(SqlPlan, "You write read-only SQLite queries.", prompt)
-        return [(q, ()) for q in plan.queries[:3]]
+        nq = get_settings().max_sql_queries
+        return [(q, ()) for q in (plan.queries[:nq] if nq else plan.queries)]
     except Exception as e:
         log.warning("LLM SQL failed (%s)", e)
         return []
 
 
-def row_pages(sql: list[dict], have: list[dict], limit: int = 4) -> list[dict[str, Any]]:
+def row_pages(sql: list[dict], have: list[dict], limit: int | None = None) -> list[dict[str, Any]]:
     """The pages the SQL rows cite (a vote's roll call, a budget line, an audit's recommendation), as excerpts, so
     a claim about a row can quote the page it came from. Without them the model once 'quoted' ORDINANCE NO. 3575
     from a roll-call page that reads 'I'll move it. ... COMMISSIONER TUCCI: Abstain.' (2025-01-07 p.24)."""
+    s = get_settings()
+    limit = s.row_pages_limit if limit is None else limit
+    excerpt = s.page_excerpt_chars
     seen = {(d["source_file"], p) for d in have
             for p in range(d["page_number"], (d.get("page_end") or d["page_number"]) + 1)}
     out: list[dict[str, Any]] = []
@@ -1564,14 +1575,14 @@ def row_pages(sql: list[dict], have: list[dict], limit: int = 4) -> list[dict[st
                 continue
             measure = row.get("measure_id") or row.get("measure")
             number = re.sub(r"^(?:RES|ORD)\s+", "", measure) if isinstance(measure, str) else ""
-            parts = [(page, text[:6000])]
+            parts = [(page, text[:excerpt] if excerpt else text)]
             # a roll call's measure is usually moved on the page before it ('this is Resolution 167-25 ... I move
             # the resolution' on p.126, 'He stepped out for a second.' on p.127): show both, so it can be quoted
             if re.fullmatch(r"\d+(?:-\d+)?", number or "") and number not in text and (src, page - 1) not in seen:
                 prev = get_page_text(src, page - 1)
                 if prev:
                     seen.add((src, page - 1))
-                    parts.insert(0, (page - 1, prev[-4000:]))
+                    parts.insert(0, (page - 1, prev[-excerpt:] if excerpt else prev))
             facts = {k: v for k, v in row.items() if k not in ("source_file", "page_number", "text", "words")
                      and v not in (None, "") and len(str(v)) <= 200}
             out.append({"id": f"E{len(have) + len(out) + 1}", "source_file": src, "page_number": parts[0][0],
@@ -1580,7 +1591,7 @@ def row_pages(sql: list[dict], have: list[dict], limit: int = 4) -> list[dict[st
                         "row": json.dumps(facts, default=str)[:600],
                         "text": "\n".join(f"[[p.{n}]]\n{t}" for n, t in parts),
                         "exact": False, "section": ""})
-            if len(out) >= limit:
+            if limit and len(out) >= limit:
                 return out
     return out
 
@@ -1592,7 +1603,8 @@ def _evidence_block(docs: list[dict], sql: list[dict]) -> str:
         parts.append(f"[{d['id']}] source_file={d['source_file']} pages={d['page_number']}-{d['page_end']} "
                      f"date={d['meeting_date']} type={d['document_type']} measure={d['measure_id']}{row}\n{d['text']}")
     for r in sql:
-        rows = json.dumps(r["rows"][:60], default=str)
+        n = get_settings().evidence_sql_rows
+        rows = json.dumps(r["rows"][:n] if n else r["rows"], default=str)
         shown = inline_params(r["sql"], r["params"])
         params = f" params={r['params']}" if shown == r["sql"] and r["params"] else ""
         parts.append(f"[SQL] {shown}{params}\nprovenance={r.get('provenance') or 'unknown'}\nerror={r['error']}\nrows={rows}")
@@ -1670,9 +1682,12 @@ def evidence_mode_answer(question: str, docs: list[dict], sql: list[dict]) -> Dr
             inlined = r["sql"]
             for p in r["params"]:
                 inlined = inlined.replace("?", "'" + str(p).replace("'", "''") + "'", 1)
-            claims.append(Claim(statement=f"{len(r['rows'])} row(s): " + json.dumps(r["rows"][:30], default=str)[:4000],
+            n = get_settings().evidence_sql_rows
+            shown = r["rows"][:n] if n else r["rows"]
+            claims.append(Claim(statement=f"{len(r['rows'])} row(s): " + json.dumps(shown, default=str),
                                 sql_evidence=inlined))
-    for d in docs[:5]:
+    k = get_settings().rag_top_k
+    for d in (docs[:k] if k else docs):
         page, quote = _quote_from(d["text"], question)
         if quote:
             claims.append(Claim(statement=f"{d['document_type']} {d['meeting_date']} {d['measure_id']}".strip(),
@@ -1730,7 +1745,7 @@ def conflict_note(claims: list[Claim]) -> str:
             key = tuple(str(r.get(k) or "") for k in ("meeting_date", "measure_id", "commissioner"))
             if all(key) and r.get("vote") and key not in keys:
                 keys.append(key)
-    if not 0 < len(keys) <= 40:             # a tally over many votes is no place for a list of single disagreements
+    if not keys:
         return ""
     lines = []
     for key in keys:
@@ -1850,11 +1865,13 @@ def format_response(r: AgentResponse) -> str:
             if not evidence_mode:  # the claim's query result, not only its text (evidence mode already shows rows)
                 try:
                     rows = [dict(x) for x in run_readonly_select(c.sql_evidence)]
-                    out.append(f"   - result ({len(rows)} row(s)): " + json.dumps(rows[:8], default=str)[:2500])
+                    n = get_settings().evidence_sql_rows
+                    shown = rows[:n] if n else rows
+                    out.append(f"   - result ({len(rows)} row(s)): " + json.dumps(shown, default=str))
                 except Exception as e:
                     out.append(f"   - result unavailable: {str(e)[:120]}")
     if r.citation_failures:
-        out.append("\nUnverified items removed: " + "; ".join(r.citation_failures[:5]))
+        out.append("\nUnverified items removed: " + "; ".join(r.citation_failures))
     out.append(f"\n[route={r.route.value} attempts={r.attempts} audit={'pass' if r.audit and r.audit.passed else 'fail'}]")
     return "\n".join(out)
 

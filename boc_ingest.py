@@ -516,7 +516,7 @@ def measure_texts(conn: sqlite3.Connection, meeting_date: dt.date, agenda: list[
     for a in agenda:
         if a.item_type == "resolution" and a.measure_id not in texts:
             for (src,) in conn.execute("SELECT DISTINCT source_file FROM chunks WHERE document_type = 'resolution' "
-                                       "AND measure_id = ? LIMIT 2", (a.measure_id,)):
+                                       "AND measure_id = ?", (a.measure_id,)):
                 own = packet_resolutions(conn, src).get(a.measure_id)
                 if own:
                     texts[a.measure_id] = own[1]
@@ -697,7 +697,7 @@ def rebuild_minutes_votes(conn: sqlite3.Connection, meeting_date: dt.date) -> in
     adopted_before = frozenset(r[0] for r in conn.execute(
         "SELECT DISTINCT measure_id FROM votes WHERE measure_id LIKE 'RES %' AND vote_basis IN "
         "('certified_grid', 'minutes_summary') AND meeting_date < ? AND meeting_date >= ?",
-        (meeting_date.isoformat(), f"{meeting_date.year - 1}-01-01")))
+        (meeting_date.isoformat(), "2008-01-01")))
     n = 0
     for src, fmt, title in conn.execute(
             "SELECT source_file, doc_format, COALESCE(title, '') FROM processed_files WHERE meeting_date = ? "
