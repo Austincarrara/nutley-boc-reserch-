@@ -463,22 +463,37 @@ This round looked at stipends, retro pay, the chiefs' pay and terminal leave ([t
 | PY0b | A retro payroll covering every department was dated April 26, 2024, five days before the chiefs' pay ordinances took effect. I found no other pay ordinance that took effect between December 2023 and then | $170,098.48 | Medium; an older ordinance may cover part of it |
 | PY0c | The police and fire chiefs' pay reported to the State pension system runs about 16% above the maximum in their pay ordinances. Union longevity and holiday pay, which the ordinances add without a figure, explain nearly all of it | $34,612 and $33,605 over in 2025 | Medium; mostly explained |
 | PY0d | The Township code gives retiring staff up to 11 weeks of paid leave in place of unused sick days. The Treasurer's written policy says 10 pay periods (100 days). The code applies the State's $15,000 limit only to non-union staff hired after May 21, 2010 | about 9 weeks' pay per retiree | Strong on the words; the law point is my reading |
+
 ### Added in a separate review of redevelopment, property and housing
+
 This round checked the Fourth Round housing deadlines, the housing-fee rules, the 2019 Roche appeal settlement, the Van Riper House lease and the Prism escrow refund ([tracks/redevelopment.md](tracks/redevelopment.md)).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
 | RDA | The Township filed no Fourth Round housing resolution or plan that the State courts list, and told a records requester it had none. The law ties immunity from builder lawsuits to those filings | 85 homes needing repair | Strong on the court list and the records answer; whether filing was required is my reading of the law |
 | RDB | A housing-fee ordinance adopted in March 2025 says no fees may be spent until COAH approves a plan. The State abolished COAH in 2024 | $1,251,662.73 unspent | Strong on the text; its effect is my reading |
 | RDC | The Board settled 20 Roche-campus tax appeals in 2019 as a condition of the two 30-year tower tax deals. The settlement and the amount at stake were never made public | 20 appeals; $1,150,000 added to the reserve after | Strong on the resolution and audits; the value of the appeals is unknown |
 | RDD | The Board leased the Van Riper House to a nonprofit for 20 years at $1 a year by resolution. State law calls for an ordinance stating the public purpose and requiring yearly reports, and I found none | $1 a year, 2019 to 2039 | Strong on the resolution; the missing ordinance and the legal reading are mine |
 | RDE | A county board found invoices improperly charged to Prism's escrow. The refund was paid partly from Township budget lines, and no record names the billers or shows them repaying | $141,893.52 of $177,996.71 | Strong on the figures; who billed is unknown |
+
 ### Added in the forty-third review
+
 This round read the Board's own 2019 closed-session minutes, campaign report dates and the public records-request log ([tracks/transparency.md](tracks/transparency.md)).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
 | TR1 | In a closed session on May 21, 2019, the Board agreed to stop requiring the $100 fee and background check in its solicitation ordinance. The ordinance wasn't changed until March 3, 2020 | $100 per applicant; 287 days | Strong on the minutes' words; whether it counts as action taken in private is a legal question |
 | TR2 | The released 2019 closed minutes show State aid, budget cuts and police in the schools discussed under "contract negotiations", and a State Assemblyman sat in on one closed session | $3,250,000 in State aid; 4 nights | Strong on the words; the legal reading is mine |
 | TR3 | Closed minutes record the Board agreeing in private to adopt the ON3 tax deals and seek a Ciccolini redevelopment study (2019), and, as a resident quotes them, to introduce the medical school plan (2015) | three decisions | Strong for 2019; the 2015 one is quoted, not seen |
 | TR5 | Four commissioners filed campaign reports 7 to 42 days late. In 2024 Evans's first pre-election report came 21 days late and Scarpelli's 14 days late | 9 reports | Strong on the dates; it matters less than most |
 | TR4 | Requests for the Township's lawyers' bills (2020, 2021) and for all 2019 closed minutes show no Township answer on the public request site. The same minutes had gone to another requester four months earlier | 4 requests | Weak to medium: the site may not show every answer |
+
 ### Added in the forty-third review, round 2
+
 This round followed the transparency track's open leads: later closed minutes, a records reply, retiree payments and appointees' firms ([tracks/transparency.md](tracks/transparency.md#round-2-december-29-2026)).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
 | TR6 | The only post-2019 closed minutes found released, from June 17 and July 1, 2025, are blacked out down to their headings, including a contract talk with the Family Service Bureau and the schools on a children's mental health service | 2 nights | Medium; the redactions can't be judged without the text |
 | TR7 | Asked in August 2026 for any resolution approving the 2025 Prism settlement, the Township answered that it had no records. RES 141-25 had approved that settlement 5-0 on June 3, 2025 | 1 resolution | Strong on both documents; why the search missed it is unknown |
 | TR8 | A payee named Mauro Tucci is on the twice-yearly retiree Medicare reimbursement run at about three times the standard premium, and Commissioner Tucci approved the 2025 bill lists that paid him while abstaining on other lines | $86,328.00 in 18 payments, 2018 to 2026 | Strong on the payments and votes; the purpose is worked out from the amounts and the payee is a name match |
