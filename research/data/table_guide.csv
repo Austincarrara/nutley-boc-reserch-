@@ -33,6 +33,7 @@ cell_tower_timeline.csv,12,Votes and statements about leasing space on the tower
 certifications_vs_gifts.csv,19,Gifts from firms later described as having made no reportable gifts,DONORS_AND_CERTIFICATIONS.md,rebuilt by the script
 change_order_forms.csv,36,What the yearly State form says about contracts that grew more than 20%,PATTERNS_AND_PRICES.md,rebuilt by the script
 change_orders.csv,227,"Every contract increase found, with the starting and new price",SPILL_DATA_CENTER_AND_BIDS.md,rebuilt by the script
+chief_pay_contract_formula.csv,5,"The chiefs' pension salary set against the ordinance maximum times 1.10 (longevity) times 274/260 (14 holidays), with the contract articles used",tracks/payroll.md,"by hand, from chief_pay_vs_ordinance.csv and the PERC contracts (page given)"
 chief_pay_vs_ordinance.csv,11,"The police and fire chiefs' pay ordinance maximum against the salary the State pension system reports, with an estimate adding contract longevity and holiday pay",tracks/payroll.md,"by hand, from four 2017 and two 2024 ordinances and Open The Books' copy of State pension salaries"
 claims_checked.csv,11,Officials' public statements and what the records show,CLAIMS_VS_RECORDS.md; EARLIER_RESEARCH_REVIEW.md; WATER_MONEY_AND_SUPPLY.md,rebuilt by the script
 closed_minutes_approved_late.csv,11,"Closed-session minutes from 2005 to 2014 that waited for approval, and for how long",WHAT_WAS_WITHHELD.md,rebuilt by the script
@@ -195,12 +196,13 @@ storm_ida_money.csv,5,Storm Ida spending and where the money came from,STORM_MON
 storm_ida_orders.csv,10,Large orders placed just after Storm Ida,FINDINGS.md,rebuilt by the script
 storm_reserve.csv,9,Money in and out of the storm reserve,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 surplus_cycle.csv,13,"Money left over each year, how much was used the next year and the balance",HOW_IT_UNFOLDED.md,rebuilt by the script
-table_guide.csv,229,This guide,START_HERE.md,made by hand
+table_guide.csv,231,This guide,START_HERE.md,made by hand
 tax_agreements.csv,8,Tax-deal billings printed in the budgets against collections,ORGANIZATIONS.md,rebuilt by the script
 tax_deal_minimums.csv,10,Tax deals against their guaranteed minimums,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 third_party_views.csv,13,"What outsiders have said about the Board or a member, how I read it and how it tested",THIRD_PARTY_VIEWS.md,made by hand
 transit_union_gifts.csv,32,A transit union's gifts to New Jersey candidates,DONORS_AND_CERTIFICATIONS.md,made by hand
 tree_bids_2025.csv,4,Every price in the 2025 tree bids,SPILL_DATA_CENTER_AND_BIDS.md,rebuilt by the script
+union_agreements_vs_perc.csv,16,"Each union agreement the Board approved or an ordinance cites, 2013 to 2026, and whether it is on the State labor board (PERC) contract list",tracks/payroll.md,"by hand, from the resolutions, agendas and ordinances (page given) and the PERC contract index"
 union_gifts.csv,19,Union gifts to commissioners,DONORS_AND_CERTIFICATIONS.md; GIFT_LIMITS_AND_OVERSIGHT.md,rebuilt by the script
 unsigned_packets.csv,50,"Resolution files posted without signatures or vote sheets, since 2020",WHAT_RESIDENTS_COULD_SEE.md,rebuilt by the script
 unused_leave_owed_and_reserved.csv,10,Unused leave owed and the money set aside for it,DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md,rebuilt by the script

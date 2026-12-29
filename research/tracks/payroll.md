@@ -287,3 +287,159 @@ These are drafts only. None have been sent, and none were added to `letters/`.
 - **The 2024 Haz Mat stipends.** It is unknown whether they were paid, and if so from which line.
 - **Missing contracts.** The FMBA 44, Teamsters 97 and IBEW 1158 contracts are not posted.
 - **Pay titles.** No public source has them.
+
+
+---
+
+# Round 3: the union contracts on file with PERC (December 29, 2026)
+
+Round 3 uses the 32 Nutley contracts posted by the State's Public Employment Relations Commission (PERC). Each one's PERC page is listed in [`union_agreements_vs_perc.csv`](../data/union_agreements_vs_perc.csv) or follows the pattern https://www.perc.state.nj.us/publicsectorcontracts.nsf/e20dbee295d1a49c85256f2b00591946/<ID>?OpenDocument. Six of them were image-only scans and were read by OCR: FMBA 44 2021–2025, Teamsters 2009–2012 and 2013–2015, IBEW 2009–2012, and the two 2009–2012 PBA MOAs. Page numbers below are PDF pages. I compared the contracts with the Board's resolutions and pay ordinances. New items are **PY6 and PY7**. Round-1 labels were renamed from WWWWWWWWW–ZZZZZZZZZ to **PY0a–PY0d** so they can't clash with another track. [`payroll_round3_check.py`](payroll_round3_check.py) re-adds every figure.
+
+## Round 3 summary
+
+| | Question | Amount | How sure |
+|---|---|---:|---|
+| PY6 | Ten union agreements the Board approved from 2018 to 2026 are not on PERC's contract list, although State law says public employers "shall file" them | — | High that they're not posted. Medium on whether the Township failed to file them |
+| PY7 | No posted document applies the $15,000 sick-leave cap to dispatchers. Their last filed contract pays up to 100 days at retirement | up to $25,500 at today's top dispatcher pay | Low as a live problem: no dispatcher hired after May 2010 can retire with 20 years before 2030 |
+| PY0c, updated | The chiefs' pension pay equals the ordinance maximum × 1.10 × 274/260 to within $2 in 2025 | — | High. Fully explained by the contracts, so this is a disclosure gap only |
+| PY1, updated | Both fire contracts say the Haz Mat and training stipends are "included in base salary", in effect since 2004 and 2018. Yet the Township budgets the Haz Mat money as a separate line and pays it a year late | $163,854 budgeted in 2024 | High on the contract text |
+| PY0a, updated | No contract on file explains the non-safety lines of the December 29, 2025 stipend payroll, and each line is exactly a third of a round figure | $197,416.65 of $236,583.32 | High on the arithmetic. The purpose is still unknown |
+| PY0d, updated | The contracts give terminal pay as 11 pay periods (Teamsters) and 100 days (dispatchers), so the code's "11 weeks" is the outlier | — | Medium |
+
+## PY6. Ten union agreements approved by the Board are not on file at PERC
+
+**The law.** N.J.S.A. 34:13A-8.2 says "public employers shall file with the commission a copy of any contracts negotiated with public employee representatives following consummation of negotiations." N.J.S.A. 34:13A-16.8(d)(2), in effect since January 1, 2011, adds that "All collective negotiations agreements shall be submitted to PERC within 15 days of contract execution." Both are quoted in PERC's *Notice to Public Employers – Public Sector Contracts* (https://www.state.nj.us/perc/documents/Notice_to_Public_Employers_Public_Sector_Contracts_Letter_2012.04.02.pdf). I checked N.J.A.C. 19:12 (https://www.nj.gov/perc/documents/PERC%20RULES%20-%20CHAPTER%2012.pdf) and found no separate filing rule there, so the duty comes from the statutes. I found no penalty in either one.
+
+**What the records show** ([`union_agreements_vs_perc.csv`](../data/union_agreements_vs_perc.csv))
+
+| Unit | Newest on PERC | Approved by the Board or cited by ordinance, not on PERC |
+|---|---|---|
+| Teamsters Local 97 (PW, Parks, Water) | 2013–2015 | one-year extension, RES 85-18 (agenda March 20, 2018 p.2); two-year contract settled November 19, 2019, RES 324-19 (resolutions December 3, 2019 p.26); one-year extension settled February 23, 2021, RES 44-21 (March 2, 2021 p.14); **five-year extension settled October 31, 2022, RES 362-22** (December 6, 2022 p.34) |
+| IBEW Local 1158 (dispatchers) | 2009–2012 | MOA of April 23, 2021, RES 117-21 (May 4, 2021 p.13); three-year MOA of September 5, 2023, RES 201-23 (September 5, 2023 p.24); one-year MOA of March 27, 2026, RES 87-26 (April 7, 2026 p.15). ORD 3588 (adopted July 1, 2025, p.1) cites "Collective Bargaining Agreement, IBEW LOCAL 1158, January 1, 2024 through December 31, 2025" |
+| FMBA Local 44 and 44A (fire) | 2021–2025, certified February 8, 2024 | two-year contract for 2018 and 2019 (MOA December 2, 2019), RES 325-19 (December 3, 2019 p.27); 2026 MOA signed February 17, 2026, RES 50-26 (March 3, 2026 p.23) |
+| PBA Local 33 and 33A (police) | 2017–2020 | 2021–2025 MOA signed September 19, 2023 (released under OPRA, https://opramachine.com/request/police_contracts_13). ORD 3530 (November 9, 2023, p.1) and ORD 3545 cite the "Collective Bargaining Agreement, PBA Local 33 and 33A, January 1, 2021 through December 31, 2025" |
+
+- That is **nine Board resolutions and one MOA cited by ordinance**: ten agreements not on PERC. Most date from 2018 onward. The 2026 FMBA and IBEW MOAs are well past 15 days old.
+- There are more gaps with no resolution in the stored records. The FMBA 2021–2025 contract refers to terms that took effect on December 31, 2013 (sick-leave cap, Art. XIX.B, p.30) and January 1, 2018 (training stipend, Art. V.C, p.9). No FMBA agreement from 2013 to 2020 is on PERC. No Teamsters agreement for 2016–2017 is on PERC either.
+- **The Township has filed before.** PERC holds the 2009–2012 PBA MOAs (PDFs 24 and 32), and the 2021–2025 FMBA contracts came with the State certification form signed by labor counsel (`01_FMBA44_2021-2025_cert.pdf`).
+- For the 2021–2025 PBA terms, the MOA itself says they are "to be incorporated in respective collective negotiations agreements". No finished PBA agreement for 2021–2025 has turned up anywhere.
+
+**Why it matters.** PERC's site is the only public place to read Nutley's union terms, because the Township doesn't post its contracts. Without the current Teamsters and IBEW agreements, the open payroll questions can't be checked against the terms in force: the stipend payroll (PY0a), the retro payrolls (PY0b, PY4), terminal leave (PY0d) and leave payouts (PY3).
+
+**The innocent explanation.**
+- The Township may have sent some of these and PERC hasn't posted them.
+- Extensions and MOAs that only change a few terms of an older contract may have been treated as not needing a filing.
+- Some MOAs may never have been turned into a full signed agreement, which is common practice even though the statute speaks of "any contracts".
+
+**What would settle it.** Ask PERC (contracts@perc.state.nj.us) what Nutley has filed since 2013, and send the Township OPRA request PY-F below.
+
+**How sure.** High that the ten agreements are not in PERC's list as downloaded. The PERC index page refused the box's direct fetch with a 403, so I couldn't recheck the live list today. Medium that this means they were never filed.
+
+## PY7. Dispatchers: no posted cap on sick-leave pay at retirement
+
+- The last dispatchers' contract on file (IBEW 2009–2012, Art. XX, p.11) pays unused sick days "computed in accordance with the municipal ordinance, which shall nevertheless not exceed a payment of one hundred (100) such days on retirement", in a lump sum. It doesn't mention the $15,000 cap.
+- ORD 3588, the only dispatcher pay ordinance (p.1), sets $45,000 to $66,300 and says nothing about sick leave. By contrast, the Teamsters ordinances do state the cap: "capped at $15,000.00 for employees hired after May 21, 2010, in compliance with P.L. 2010, c.3" (ORD 3596 §3, p.2; ORD 3506 p.2). Personnel code §127-12B applies the cap only to non-union staff (PY0d).
+- 100 days at the ORD 3588 maximum is **$25,500.00** (66,300 ÷ 260 × 100).
+- The law, N.J.S.A. 40A:9-10.4 and 11A:6-19.2, caps payment at $15,000 for anyone who started on or after the effective date of P.L. 2010, c.3 (May 21, 2010). It "shall not be construed to affect the terms in any collective negotiations agreement with a relevant provision in force on that effective date." The 2009–2012 IBEW contract was in force then.
+
+**The innocent explanation.** The statute applies the cap whatever the contract says. The 2021, 2023 and 2026 IBEW agreements, none of them posted, may already state it. Dispatchers hired since May 2010 can't reach 20 years until May 2030 at the earliest.
+
+**What would settle it.** The 2024–2025 IBEW agreement and the 2026 MOA (PY-G).
+
+**How sure.** Low as a present problem. It's a documentation gap.
+
+## PY0c updated: the chiefs' pay is fully explained by the contracts
+
+([`chief_pay_contract_formula.csv`](../data/chief_pay_contract_formula.csv))
+
+- **Contract terms.**
+  - Police superior officers' contract 2017–2020, kept "verbatim" by the 2021–2025 MOA: longevity of 10% of base at 24 years (Art. VII.3, PDF 25 pp.14–15). Fourteen holidays paid "In addition to their regular salaries … at the rate of straight time to be paid in their weekly salary checks" (Art. XI.2, p.22).
+  - FMBA 44A 2021–2025: longevity of 10% at 24 years (Art. V, PDF 06 p.11). "All employees shall receive pay for, in lieu of, fourteen (14) paid holidays" (Art. XII, p.21).
+- **The formula.** Ordinance maximum × 1.10 (longevity) × 274/260 (14 extra days at 1/260 of base plus longevity):
+
+| Year | Title | Ordinance maximum | Formula | Pension salary | Difference |
+|---|---|---:|---:|---:|---:|
+| 2025 | Chief of Police | $217,360 (ORD 3545) | $251,970 | $251,972 | **$2** |
+| 2025 | Fire Chief | $211,055 (ORD 3546) | $244,661 | $244,660 | **−$1** |
+| 2020 | Chief of Police | $178,752 (ORD 3367) | $207,215 | $207,132 | −$83 |
+
+- The same formula explains the off years:
+  - Police Chief 2021–2023: the salary implies a base of $178,753, the 2020 maximum. That fits pay frozen until ORD 3545 passed in April 2024.
+  - Fire Chief 2024: it implies $206,917, which is exactly the 2025 maximum less 2% (211,055 ÷ 1.02), the contract's 2025 raise.
+  - Police Chief 2024 ($235,086) implies $202,795, which I can't explain from the posted records. It may reflect retro pay counted in that year.
+- **A correction to round 2 (PY5).** Round 2 suggested the Fire Chief's pension salary might include the Haz Mat and training stipends on top of the ordinance maximum. The fit shows it doesn't need them: longevity and holiday pay account for the whole gap.
+
+**Conclusion.** The "about 16%" above the ordinance maximum is exactly 15.9%: 1.10 × 274/260 = 1.159. This is a disclosure gap in the ordinances, not an overpayment. If the same formula holds for the 2026 Fire Chief maximum of $225,000 (ORD 3621, introduced August 4, 2026), it gives a pension salary of about **$260,827**. That is a projection, not a reported figure. The remaining question is for the pension system: whether holiday pay folded into weekly checks is creditable salary.
+
+## PY1 updated: Haz Mat stipends that the contracts put in base salary
+
+- **FMBA 44 firefighters, 2021–2025 (PDF 01):**
+  - Art. V.B (p.9): "Unit members shall be entitled to $3,100 Hazmat/First Responder pay … The Hazmat/First Responder pay shall be included in the base salaries."
+  - Art. XXV (pp.40–41): the stipend "will be included in base salary", and "Effective January 1, 2004 the Haz Stipend shall be included in the member's base salary". Also, "A percentage of the stipend shall be dependent on compliance" with drills and recertification.
+  - Art. V.C (p.9): a 0.5%-of-base training stipend from January 1, 2018. "This additional renumeration shall be included in base salary."
+- FMBA 44A has the same terms (PDF 06 pp.10, 38–39).
+- So the firefighters' contract, which round 2 couldn't find, **does not** pay Haz Mat as a lump sum. That removes one innocent explanation offered in round 2.
+- Two separate facts remain hard to square with "included in base salary": a separate budget line for the Haz Mat stipend (about $156K–$177K a year), and a separate fire stipend payroll ($97,076.92, March 16, 2026).
+- **One stipend the contract does pay separately.** FMBA 44 Art. V.E (p.12) has a "$3,000 non-pensionable stipend to the employees regularly assigned to the main ambulance rotation", paid "$1,500 in the last pay period of June and last pay period of December".
+
+**Innocent explanation.** "Included in base salary" may only mean the stipend counts as pensionable base, while the Township still pays it once a year after confirming the training. The compliance clause supports paying after the year ends.
+
+**What would settle it.** PY-A (unchanged), plus the 2025 salary certified to the pension system for one Haz Mat team member.
+
+## PY0a updated: the December 29, 2025 stipend payroll against the contracts
+
+- **What the contracts on file could explain.**
+  - Teamsters 2013–2015 and IBEW 2009–2012 have no stipend clause at all.
+  - The only stipend scheduled for late December is the FMBA ambulance stipend ($1,500 each, above).
+  - The PBA MOA raised the police training stipend to $3,100 from 2023, with no payment date.
+  - Contract stipends can therefore only reach the **Public Safety line, $39,166.67**. The other five lines, **$197,416.65**, cover Public Affairs, Revenue & Finance, Public Works, Parks and Water/Sewer. No contract on file explains them, and the current Teamsters agreement isn't posted.
+- **The thirds.** Each line is exactly one-third of a round figure:
+  - Public Affairs $10,000.00 → $30,000
+  - Revenue & Finance $43,333.33 → $130,000
+  - Public Safety $39,166.67 → $117,500
+  - Public Works $34,266.66 → $102,800
+  - Parks $66,833.33 → $200,500
+  - Water/Sewer $42,983.33 → $128,950
+  - Three times the total is $709,750 (`2026-01-06` bill list p.7).
+  - That pattern would fit a yearly figure prorated over four months of the year, or a payment made in three parts. That is a pattern, not proof.
+
+**What would settle it.** OPRA 1 (the December 29, 2025 register), unchanged.
+
+## PY0d and PY3 updated: terminal pay and the sick-leave caps in the contracts
+
+**Terminal pay by group**
+
+| Group | Rule | Source | 110 or 100 days at a top salary |
+|---|---|---|---:|
+| Teamsters | unused sick days "computed for up to 11 pay periods and … paid in one lump sum or eleven (11) pay periods … upon retirement as dictated by law" | Teamsters 2009–2012 Art. XIX (PDF 12 p.21); 2013–2015 Art. XIX (PDF 11 p.20) | Carpenter max $98,500 (ORD 3596 p.2): 110 days = **$41,673.08** |
+| Dispatchers | up to 100 days, lump sum | IBEW 2009–2012 Art. XX (PDF 10 p.11) | $25,500.00 |
+| Non-union (Treasurer) | 10 pay periods (100 days) | 2017 Treasurer's report p.2 | — |
+| Non-union (code §127-12A) | "up to 11 weeks" | ORD 3496 p.5 | — |
+
+- The Teamsters contracts call this **pay for unused sick days**, which is the statutory "supplemental compensation". For a Teamster hired after May 21, 2010, the ordinance's $15,000 cap applies (ORD 3596 §3), and no such hire reaches 20 years before 2030.
+- For staff hired earlier, these amounts are lawful: the statute covers only those who started on or after the effective date of P.L. 2010, c.3.
+- The code's 11 weeks (55 working days) is the outlier. Set against the 100 days of the Treasurer's policy and the IBEW contract, the gap is **45 days, $17,307.69 per $100,000 of salary**. That supports reading "11 weeks" as an error for 11 pay periods, or else a reduction that the Treasurer's 2017 policy doesn't reflect.
+- **Police and fire.** Banked sick-leave values above $15,000 were frozen as personal caps: December 31, 2011 for police superior officers (Art. "Retirement Benefit", PDF 25 pp.26–27) and December 31, 2013 for fire (Art. XIX.B and Appendix B, PDF 01 pp.30, 47). New balances are capped at $15,000. That is lawful for anyone hired before May 21, 2010, and since the cap is "the computed value or $15,000 whichever is greater", no one hired after that date can have a frozen value above $15,000 unless their 2013 balance already exceeded it. **Checked: no conflict with the State cap on the face of the contracts.**
+- **Deferral.** Both police and fire contracts let payment be spread over "up to a maximum of (16) sixteen pay periods per year". Without notice in the prior year, payment is "deferred until the first pay period following adoption of the Municipal budget in the following year" (PDF 01 p.31; PDF 25 p.27). That is one documented reason payouts can bunch in a year like 2025 (PY3). For anyone under the statutory cap, the law says payment is "payable only at the time of retirement". Whether paying over several years fits that wording is a question for the Township Attorney. I rate it **low**.
+
+## Other contract terms checked against State law and the ordinances
+
+- **Health-waiver payments.** No contract on file has a waiver clause. The payments rest only on Code §127-34/35 ("up to 50%" of savings) and the "Insurance Stipend" titles in the non-union ordinances. So the conflict with N.J.S.A. 40A:10-17.1 (the lesser of 25% or $5,000) stays in the code, not in a contract (PY2, unchanged).
+- **Fire health insurance.** FMBA 44 Art. XI (p.21) says contributions follow N.J.S.A. 40A:10-21.1, then says coverage is "at no cost to the employee". State law controls, so this is a drafting conflict only.
+- **Broken cross-reference.** FMBA 44 Art. XIX (p.31) limits payments to "the sick leave caps established in Section 9.b.i of this Agreement". The contract has no such section; the caps are in Art. XIX.B. This is a drafting error, but it matters if a payout is ever disputed.
+- **Retro pay.** The Teamsters 2013–2015 contract says that if negotiations run past expiration, "all monies shall be subject to retroactivity" (Art. XXIV, PDF 11 p.22). The PBA MOA makes its terms "retroactive to January 1, 2021 and applicable to any and all officers who retired since December 31, 2020". Both support the innocent explanation for the retro payrolls (PY0b, PY4).
+- **Longevity.** It is closed to new hires in every unit: Teamsters "No longevity for new hires" (PDF 11 p.20), with ORD 3506/3596 giving the cutoff as June 7, 2011; fire hires from January 1, 2013 (PDF 01 p.10); police superiors from January 1, 2014 (PDF 25 p.14). That matches the ordinances.
+
+## OPRA requests added in round 3 (drafts, not sent; not added to `letters/`)
+
+- **PY-F. PERC filings.** "Copies of every transmittal (letter or email, with attachments list) by which the Township filed with the Public Employment Relations Commission, under N.J.S.A. 34:13A-8.2 or 34:13A-16.8(d)(2), any collective negotiations agreement, memorandum of agreement or extension with PBA Local 33/33A, FMBA Local 44/44A, Teamsters Local 97 or IBEW Local 1158, from January 1, 2013 to date, including the PERC contract summary forms."
+- **PY-G. Agreements not posted.** "The signed agreements, memoranda of agreement or negotiated settlements approved by RES 85-18, 324-19, 325-19, 44-21, 117-21, 362-22, 201-23, 50-26 and 87-26, and the 'Collective Bargaining Agreement, IBEW Local 1158, January 1, 2024 through December 31, 2025' cited in Ordinance 3588, with any salary guides and stipend schedules."
+- A records request to PERC itself (contracts@perc.state.nj.us) asking which Nutley agreements it received since 2013 would settle PY6 from the other side.
+
+## Leads still open after round 3
+
+- Who received the December 29, 2025 stipends (OPRA 1). The thirds pattern is unexplained.
+- Whether the Township filed the ten agreements and PERC didn't post them (PY-F, or PERC itself).
+- The current Teamsters (2023–2027 extension) and IBEW terms: terminal pay, stipends, and any statement of the $15,000 cap (PY-G).
+- The Police Chief's 2024 pension salary ($235,086), which the contract formula doesn't explain.
+- Whether the Haz Mat stipend, "included in base salary", is reported to the pension system as base salary when it's paid in a separate payroll the next year.
