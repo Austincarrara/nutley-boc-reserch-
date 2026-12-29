@@ -151,6 +151,41 @@ Meeting video links. Provenance: official Township record.
 | `kind` | TEXT | audio \| video |
 | `title` | TEXT |  |
 
+### `media_recordings`
+
+Download and transcription status of each recording. The audio is not kept. Provenance: official Township record.
+
+| Column | Type | Note |
+|---|---|---|
+| `url` | TEXT, key |  |
+| `meeting_date` | TEXT |  |
+| `kind` | TEXT |  |
+| `title` | TEXT |  |
+| `source_file` | TEXT |  |
+| `status` | TEXT |  |
+| `error` | TEXT |  |
+| `sha256` | TEXT |  |
+| `duration_s` | REAL |  |
+| `backend` | TEXT |  |
+| `transcribed_at` | TEXT |  |
+
+### `media_segments`
+
+Timestamped transcript segments. A quote is copied from text; timestamp is the offset in the recording. Provenance: official Township record.
+
+| Column | Type | Note |
+|---|---|---|
+| `source_file` | TEXT, key |  |
+| `seq` | INTEGER, key |  |
+| `url` | TEXT |  |
+| `meeting_date` | TEXT |  |
+| `start_ms` | INTEGER |  |
+| `end_ms` | INTEGER |  |
+| `timestamp` | TEXT |  |
+| `speaker` | TEXT |  |
+| `speaker_basis` | TEXT |  |
+| `text` | TEXT |  |
+
 ### `kb_meta`
 
 Versions of the derived data. Provenance: official Township record.

@@ -11,6 +11,9 @@ from pydantic import BaseModel, Field, field_validator
 class DocumentType(str, Enum):
     AGENDA = "agenda"
     MINUTES = "minutes"
+    # a machine transcript of a meeting recording catalogued in media_links (boc_media.py). Each page is one
+    # timestamped segment. It is searchable and citable; it is not the Clerk's minutes and does not feed the vote ledger
+    TRANSCRIPT = "transcript"
     ORDINANCE = "ordinance"
     RESOLUTION = "resolution"
     PROCLAMATION = "proclamation"
@@ -136,6 +139,13 @@ class Citation(BaseModel):
     source_file: str
     page_number: int
     quote: str = Field(description="Verbatim text copied from the cited page")
+    timestamp: str | None = Field(
+        default=None, description="HH:MM:SS offset in the recording, required for a transcript citation")
+    recording_url: str | None = Field(default=None, description="URL of the meeting recording")
+    speaker: str | None = None
+    speaker_basis: str | None = Field(
+        default=None,
+        description="unknown | automatic | self_named | minutes. Only self_named and minutes confirm the speaker.")
 
 
 class Claim(BaseModel):

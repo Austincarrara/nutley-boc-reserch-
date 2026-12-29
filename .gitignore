@@ -1,5 +1,6 @@
 # Large or rebuildable data stays out of git. The database ships compressed in seed/ (see README).
 data/pdfs/
+data/media/
 data/law/
 data/chroma/
 data/sync_reports/

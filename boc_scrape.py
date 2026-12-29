@@ -10,7 +10,8 @@ Two official sources:
 Every discovered link is recorded in the ``remote_documents`` table. Downloads are
 de-duplicated twice: by URL (never fetched twice) and by SHA-256 of the bytes (identical
 files published under two URLs are stored once; the second URL is recorded as an alias).
-Audio / video links are catalogued in ``media_links`` but not downloaded.
+Audio / video links are catalogued in ``media_links``. ``boc_media.py`` downloads and
+transcribes them; the recordings themselves are not kept.
 """
 
 from __future__ import annotations
@@ -214,6 +215,10 @@ def discover_portal(sess: requests.Session, years: list[int] | None = None,
                             continue
                         docs.append(DocRef(url, "portal", mdate, mid, mtitle, classify(key, title), title))
                         n += 1
+            # Newer portal meetings put the recording in event_video_url, not in audio_links or video_links.
+            video_url = (m.get("event_video_url") or "").strip()
+            if video_url and re.search(r"youtu\.?be|youtube\.com|vimeo\.com|\.(?:mp4|m4a|mp3|wma)(?:$|\?)", video_url, re.I):
+                media.append(MediaRef(_fix_url(video_url), "portal", mdate, mid, "video", "video"))
             # Video embeds sometimes live only in the description.
             for v in re.findall(r"https?://(?:www\.)?(?:youtu\.be|youtube\.com)/[^\s\"'<]+", m.get("description") or ""):
                 media.append(MediaRef(v, "portal", mdate, mid, "video", "video"))

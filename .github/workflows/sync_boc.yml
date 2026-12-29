@@ -18,7 +18,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: boc-sync
+  # Shared with the daily YouTube transcription so the two jobs do not rewrite the knowledge base at once.
+  group: boc-knowledge-base
   cancel-in-progress: false
 
 jobs:
@@ -27,6 +28,10 @@ jobs:
     timeout-minutes: 350
     env:
       GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}   # optional; without it the agent runs in evidence mode
+      # A weekly run transcribes a few new recordings and then stops, so the job stays inside its timeout.
+      # A full backfill is `python boc_media.py --all` (or set both of these to 0).
+      BOC_TRANSCRIBE_MAX_PER_RUN: "4"
+      BOC_TRANSCRIBE_MINUTES: "80"
     steps:
       - uses: actions/checkout@v4
 
@@ -35,11 +40,11 @@ jobs:
           python-version: "3.13"
           cache: pip
 
-      - name: System packages (OCR + PDF rendering)
-        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr poppler-utils
+      - name: System packages (OCR, PDF rendering, audio)
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr poppler-utils ffmpeg
 
       - name: Python packages
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt && pip install -r requirements-media.txt
 
       # The knowledge base (SQLite + Chroma + lessons) persists between runs in the Actions cache.
       # PDFs are not cached: every page's text is already stored in SQLite.

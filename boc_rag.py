@@ -141,7 +141,7 @@ def build_chunks(doc: ExtractedDocument, page_measure: dict[int, str] | None = N
 # Keyword index (FTS5) — always available
 # ---------------------------------------------------------------------------
 
-_PAGE_MARK = re.compile(r"\[\[p\.\d+\]\]")
+_PAGE_MARK = re.compile(r"\[\[p\.\d+\]\]|\[\[\d{2}:\d{2}:\d{2}\]\]")
 
 
 def fts_text(document_type: str, section: str | None, text: str) -> str:

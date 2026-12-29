@@ -273,6 +273,14 @@ contract_notices(source_file TEXT, page_number INT, measure_id TEXT 'RES 363-26'
 meetings(meeting_key TEXT, source TEXT, meeting_date TEXT, title TEXT, cancelled INT, location TEXT, doc_count INT)
   -- every Board meeting listed on the Township portal/archive (including special meetings).
 media_links(url TEXT, source TEXT, meeting_date TEXT, meeting_id TEXT, kind TEXT 'video'|..., title TEXT)
+media_recordings(url TEXT, meeting_date TEXT, kind TEXT, title TEXT, source_file TEXT, status TEXT, error TEXT,
+        duration_s REAL, backend TEXT, transcribed_at TEXT)
+  -- one row per recording the sync tried. status transcribed | failed | skipped_duplicate_video | skipped_no_backend.
+  -- source_file is the transcript document (pages, chunks). The audio itself is not kept.
+media_segments(source_file TEXT, seq INT, url TEXT, meeting_date TEXT, start_ms INT, end_ms INT, timestamp TEXT,
+        speaker TEXT, speaker_basis TEXT 'unknown'|'automatic'|'self_named'|'minutes', text TEXT)
+  -- one spoken segment. timestamp is HH:MM:SS from the start of the recording. A quote must be copied from text.
+  -- speaker_basis unknown or automatic means the name is not confirmed; self_named or minutes means it is.
 law_citations(source_file TEXT, page_number INT, meeting_date TEXT, measure_id TEXT, citation TEXT,
       normalized TEXT, title_key TEXT, quote TEXT)
   -- every statute a Board document cites; normalized like 'N.J.S.A. 40A:11-5', title_key 'N.J.S.A. 40A:11'.
@@ -449,6 +457,8 @@ def connect(path: Path | None = None) -> sqlite3.Connection:
     conn.executescript(CONNECTIONS_SCHEMA)
     from boc_ownership import SCHEMA as OWNERSHIP_SCHEMA      # businesses, the people behind them, everyone by name
     conn.executescript(OWNERSHIP_SCHEMA)
+    from boc_media import SCHEMA as MEDIA_SCHEMA              # timestamped transcripts of meeting recordings
+    conn.executescript(MEDIA_SCHEMA)
     _migrate(conn)
     return conn
 

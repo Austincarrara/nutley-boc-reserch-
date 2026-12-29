@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     sqlite_path: Path = PROJECT_ROOT / "data" / "boc.sqlite3"
     chroma_dir: Path = PROJECT_ROOT / "data" / "chroma"
     pdf_dir: Path = PROJECT_ROOT / "data" / "pdfs"
+    media_dir: Path = PROJECT_ROOT / "data" / "media"
     lessons_path: Path = PROJECT_ROOT / "agent_lessons.json"
 
     # gemini-2.5-flash is deprecated and auto-routed by Google to 3.5-flash-lite.
@@ -73,13 +74,24 @@ class Settings(BaseSettings):
     news_all_pages: bool = True                 # walk every Township news listing page on each sync
     news_recheck_all: bool = True               # re-fetch every stored news post, so a later edit is picked up
 
+    # Meeting recordings. 0 = no cap. The weekly workflow sets a budget so one run finishes;
+    # a local backfill leaves these at 0. Backend: auto (whisper if installed, else Gemini), whisper, or gemini.
+    transcribe_backend: str = "auto"
+    whisper_model: str = "base"
+    transcribe_max_per_run: int = Field(default=0, ge=0)
+    transcribe_minutes: float = Field(default=0.0, ge=0)
+    transcribe_piece_seconds: int = Field(default=480, ge=60)  # Gemini audio clip length
+    transcribe_video_with_audio: bool = False  # skip a meeting's video once its audio is transcribed
+    # Gemini free tier allows about 8 hours of YouTube video per day. Stay under that.
+    youtube_daily_hours: float = Field(default=7.0, ge=0)
+
     @property
     def google_api_key(self) -> str | None:
         """Read the key from the environment at call time; never cache it on disk."""
         return os.environ.get("GOOGLE_API_KEY") or None
 
     def ensure_dirs(self) -> None:
-        for p in (self.data_dir, self.chroma_dir, self.pdf_dir):
+        for p in (self.data_dir, self.chroma_dir, self.pdf_dir, self.media_dir):
             Path(p).mkdir(parents=True, exist_ok=True)
 
 

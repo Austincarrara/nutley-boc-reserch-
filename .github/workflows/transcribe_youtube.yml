@@ -1,0 +1,100 @@
+name: Daily YouTube meeting transcription
+
+on:
+  schedule:
+    # 16:23 UTC, away from the Wednesday and Saturday sync. Scheduled runs start only after this
+    # workflow is on the default branch.
+    - cron: "23 16 * * *"
+  workflow_dispatch:
+    inputs:
+      max_hours:
+        description: "YouTube hours to transcribe this run (Gemini free tier is about 8 hours/day)"
+        type: string
+        default: "7"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: boc-knowledge-base
+  cancel-in-progress: false
+
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+      BOC_GEMINI_RPM: "10"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: System packages
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Python packages
+        run: pip install -r requirements.txt && pip install -r requirements-media.txt
+
+      - name: Restore the committed database snapshot
+        run: |
+          mkdir -p data
+          cat seed/boc.sqlite3.xz.part-* | xz -d > data/boc.sqlite3
+          want="$(tail -1 seed/SHA256SUMS | cut -d' ' -f1)"
+          test "$(sha256sum < data/boc.sqlite3 | cut -d' ' -f1)" = "$want"
+
+      - name: Stop if the Gemini key is missing
+        run: |
+          if [ -z "${GOOGLE_API_KEY}" ]; then
+            echo "GOOGLE_API_KEY secret is not set"
+            exit 1
+          fi
+          echo "GOOGLE_API_KEY is set"
+
+      - name: Transcribe the next YouTube-only meetings
+        id: transcribe
+        run: |
+          hours="${{ github.event.inputs.max_hours || '7' }}"
+          python boc_media.py --youtube-only --max-hours "$hours" | tee /tmp/youtube-report.json
+          pending="$(python -c "import json; print(json.load(open('/tmp/youtube-report.json')).get('pending', 0))")"
+          echo "pending=$pending" >> "$GITHUB_OUTPUT"
+
+      - name: Commit the updated snapshot
+        if: success()
+        run: |
+          transcribed="$(python -c "import json; print(json.load(open('/tmp/youtube-report.json')).get('transcribed', 0))")"
+          if [ "$transcribed" = "0" ]; then
+            echo "no new transcripts"
+            exit 0
+          fi
+          bash scripts/rebuild_seed.sh
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add seed/boc.sqlite3.xz.part-* seed/SHA256SUMS
+          if git diff --cached --quiet; then
+            echo "snapshot unchanged"
+            exit 0
+          fi
+          git commit -m "Transcribe the next YouTube-only Board meetings"
+          branch="${{ github.ref_name }}"
+          for attempt in 1 2 3 4; do
+            git fetch origin "$branch"
+            git rebase "origin/$branch"
+            if git push origin "HEAD:$branch"; then
+              exit 0
+            fi
+            sleep $((attempt * 4))
+          done
+          echo "push failed after rebase retries"
+          exit 1
+
+      - name: Nothing left to transcribe
+        if: success() && steps.transcribe.outputs.pending == '0'
+        run: echo "No YouTube-only meetings are pending. Later scheduled runs will exit without changing the snapshot."

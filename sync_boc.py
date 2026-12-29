@@ -295,6 +295,12 @@ def sync(full: bool = False, refresh_days: int | None = None, workers: int = 3, 
     if conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'chunks_fts'").fetchone():
         conn.execute("INSERT INTO chunks_fts (chunks_fts) VALUES ('optimize')")
         conn.commit()
+    try:                                                  # meeting recordings -> timestamped transcripts
+        from boc_media import sync_media
+        report["media"] = sync_media(conn)
+    except Exception as e:  # a recording host being down must not stop the sync
+        log.warning("media transcription failed: %s", e)
+        report["media"] = {"error": str(e)[:300]}
     report["embedded_chunks"] = embed_pending()
     report["upcoming_meetings"] = [dict(zip(("date", "title"), r)) for r in conn.execute(
         "SELECT meeting_date, title FROM meetings WHERE meeting_date >= date('now') ORDER BY meeting_date LIMIT 4")]

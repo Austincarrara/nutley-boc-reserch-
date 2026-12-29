@@ -18,7 +18,10 @@ GROUPS: tuple[tuple[str, dict[str, str]], ...] = (
         "chunk_tombstones": "Passages to delete from the vector store.", "fts_state": "State of the keyword index.",
         "remote_documents": "Files listed on the Township's website.", "document_versions": "A posted file that was later replaced.",
         "document_copies": "Files that repeat another file.", "repeated_pages": "Transcript pages that repeat another meeting's transcript.",
-        "media_links": "Meeting video links.", "kb_meta": "Versions of the derived data.",
+        "media_links": "Meeting video links.",
+        "media_recordings": "Download and transcription status of each recording. The audio is not kept.",
+        "media_segments": "Timestamped transcript segments. A quote is copied from text; timestamp is the offset in the recording.",
+        "kb_meta": "Versions of the derived data.",
         "township_pages": "Pages of the Township's website.", "township_page_html": "Raw copies of two of those pages.",
         "township_news": "The Township's news releases."}),
     ("Meetings, measures and votes", {
