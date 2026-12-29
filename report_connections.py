@@ -110,9 +110,12 @@ def build(conn: sqlite3.Connection) -> None:
            f"{len(s_aye) - sum(r[2] == 'AYE' for r in since)} earlier ones. The record doesn't say what the business was, whether it "
            "ended, or who paid whom.",
            f"- **The 777 Bloomfield sale.** Commissioner Tucci said a brother was in the investment group "
-           f"({cite(_src(conn, 'c9bd55'), 49)}). One owner is named Gerard Tucci. ELEC lists {seller[0]} gifts totalling "
+           f"({cite(_src(conn, 'c9bd55'), 49)}). One owner is named Gerard Tucci. Township minutes name a brother Gerard "
+           f"({cite(_src(conn, '19e5f3'), 17)}; {cite(_src(conn, '02b658'), 68)}; {cite(_src(conn, '22cd74'), 62)}). "
+           f"ELEC lists {seller[0]} gifts totalling "
            f"{usd(seller[1])} to Commissioner Tucci from someone of that name, {seller[2]} to {seller[3]}. The name and town match; "
-           "no record on file confirms it's the same person, and none says which owner is the brother. The last gift came years "
+           "no record on file confirms the ELEC giver is the owner. No 2025 record uses both the word brother and the name "
+           "Gerard Tucci, and the commissioner also has a son named Gerard. The last gift came years "
            "before the sale.",
            f"- **Appointees and staff gave.** {f['official'][2]} appointed officials or employees share a name with a donor: "
            f"{f['official'][0]} gifts, {usd(f['official'][1])}, or {100 * f['official'][1] / f['all_gifts'][1]:.1f}% of all the "

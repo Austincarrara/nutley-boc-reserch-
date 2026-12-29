@@ -98,8 +98,10 @@ dependent child of a local government officer or employee residing in the same h
 Grogan, Canella and Gambino. This review first listed that as not checked. The Planning Board application
 confirms it (`2025-08-27_planning_board_Planning_Board_attachment_777-789_Bloomfield_Avenue_5ad221.pdf` p.2),
 and Gerard Tucci signed the Dec 1, 2025 deed as Managing Member of both sellers (Essex County Register,
-instrument 2026000770). No record opened says which of the four is Commissioner Tucci's brother. The full
-account is in `who_sells_to_whom.md`, section 2.1.
+instrument 2026000770). Township minutes name a brother Gerard (`2008-05-20_minutes_Minutes_19e5f3.pdf` p.17;
+`2012-05-15_minutes_Minutes_02b658.pdf` p.68; `2016-05-17_minutes_Minutes_22cd74.pdf` p.62). No 2025 record
+uses both the word brother and the name Gerard Tucci. The full account is in `who_sells_to_whom.md`,
+section 2.1, and `further_research_2026-12-29.md`.
 A Gerard Tucci is also named in RES 43-26 (2026-03-03, Tucci's agenda section): "Gerard Tucci… was the
 high bidder" for a surplus "2020 CAN-AM Defender" at "$200.00"
 (`2026-03-03_resolution_BOC_Resolutions_-_3-3-26_82acd2.pdf` p.19). Its vote form was posted blank and no
