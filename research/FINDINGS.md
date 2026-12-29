@@ -453,6 +453,17 @@ This round worked the five open targets in the research brief: owners, State bus
 | UUUUUUUU | The Franklin Avenue developer's company was 14 days old when the Board named it, and its name already pointed to a tax exemption | 14 days | Strong; parent firms often form one company per project |
 | VVVVVVVV | Bidders hand in ownership and contribution forms, but none is posted. I couldn't find the best-paid contractor in the State's company list | $13,946,443.01 | Not found; the exact legal name may differ |
 
+### Added in the payroll review
+
+This round looked at stipends, retro pay, the chiefs' pay and terminal leave ([tracks/payroll.md](tracks/payroll.md)).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| WWWWWWWWW | A separate "stipend payroll" paid all six departments on December 29, 2025, after the last regular payday of the year. The stipend titles in the pay ordinance come nowhere near that size, and nobody explained it when the bills were approved | $236,583.32 | Strong on the sheet; the purpose isn't recorded |
+| XXXXXXXXX | A retro payroll covering every department was dated April 26, 2024, five days before the chiefs' pay ordinances took effect. I found no other pay ordinance that took effect between December 2023 and then | $170,098.48 | Medium; an older ordinance may cover part of it |
+| YYYYYYYYY | The police and fire chiefs' pay reported to the State pension system runs about 16% above the maximum in their pay ordinances. Union longevity and holiday pay, which the ordinances add without a figure, explain nearly all of it | $34,612 and $33,605 over in 2025 | Medium; mostly explained |
+| ZZZZZZZZZ | The Township code gives retiring staff up to 11 weeks of paid leave in place of unused sick days. The Treasurer's written policy says 10 pay periods (100 days). The code applies the State's $15,000 limit only to non-union staff hired after May 21, 2010 | about 9 weeks' pay per retiree | Strong on the words; the law point is my reading |
+
 ### Added in the forty-second review
 
 This round compared officials' State disclosure forms from 2020 and 2026 ([NEW_WAYS_TO_FIND_TIES.md](NEW_WAYS_TO_FIND_TIES.md)).
