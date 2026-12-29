@@ -82,6 +82,8 @@ class Settings(BaseSettings):
     transcribe_minutes: float = Field(default=0.0, ge=0)
     transcribe_piece_seconds: int = Field(default=480, ge=60)  # Gemini audio clip length
     transcribe_video_with_audio: bool = False  # skip a meeting's video once its audio is transcribed
+    # Gemini free tier allows about 8 hours of YouTube video per day. Stay under that.
+    youtube_daily_hours: float = Field(default=7.0, ge=0)
 
     @property
     def google_api_key(self) -> str | None:

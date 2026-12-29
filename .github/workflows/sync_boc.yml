@@ -18,7 +18,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: boc-sync
+  # Shared with the daily YouTube transcription so the two jobs do not rewrite the knowledge base at once.
+  group: boc-knowledge-base
   cancel-in-progress: false
 
 jobs:

@@ -127,6 +127,29 @@ def test_minutes_confirm_a_speaker(kb):
     assert basis == "minutes" and speaker == "SCARPELLI"
 
 
+def test_youtube_only_queue_is_newest_first_and_respects_the_hour_budget(kb):
+    from boc_media import SegmentDraft, pending_youtube_only, sync_youtube_only
+    conn, _tmp = kb
+    conn.execute("DELETE FROM media_links")
+    conn.executemany(
+        "INSERT INTO media_links VALUES (?,?,?,?,?,?)",
+        [("https://youtu.be/oldvideo1", "portal", "2026-07-07", "1", "video", "July"),
+         ("https://youtu.be/newvideo1", "portal", "2026-12-15", "2", "video", "December"),
+         ("https://example.test/june.m4a", "portal", "2026-06-16", "3", "audio", "June audio"),
+         ("https://youtu.be/junevideo", "portal", "2026-06-16", "3", "video", "June video")])
+    conn.commit()
+    pending = pending_youtube_only(conn)
+    assert [r["meeting_date"] for r in pending] == ["2026-12-15", "2026-07-07"]
+
+    def fake(url, day):
+        return [SegmentDraft(0, 1000, "The Board meeting is called to order.", "", "unknown")]
+
+    report = sync_youtube_only(conn, max_hours=1, transcribe=fake, duration=lambda url: 2400)
+    assert report["transcribed"] == 1 and report["stopped_for_budget"]
+    done = conn.execute("SELECT meeting_date FROM media_recordings WHERE status='transcribed'").fetchone()[0]
+    assert done == "2026-12-15"
+
+
 def test_youtube_watch_url_and_gemini_segment_offsets():
     from boc_media import _segments_from_gemini_json, youtube_watch_url
     assert youtube_watch_url("https://youtu.be/UIxLgGyWo20") == "https://www.youtube.com/watch?v=UIxLgGyWo20"

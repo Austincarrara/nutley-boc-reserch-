@@ -564,6 +564,97 @@ def _mark(conn: sqlite3.Connection, url: str, meeting_date: str | None, kind: st
         (url, meeting_date, kind, title, status, (error or "")[:500] or None))
 
 
+def pending_youtube_only(conn: sqlite3.Connection) -> list[sqlite3.Row]:
+    """YouTube meetings with no audio file, newest first. Already transcribed rows are left out."""
+    init_media_schema(conn)
+    return conn.execute(
+        """
+        SELECT m.url, m.meeting_date, m.kind, m.title
+        FROM media_links m
+        LEFT JOIN media_recordings r ON r.url = m.url
+        WHERE (m.url LIKE '%youtu%' OR m.kind = 'video')
+          AND NOT EXISTS (
+            SELECT 1 FROM media_links a
+            WHERE a.meeting_date = m.meeting_date AND a.kind = 'audio')
+          AND (r.status IS NULL OR r.status NOT IN ('transcribed', 'skipped_duplicate_video'))
+        ORDER BY m.meeting_date DESC, m.url
+        """
+    ).fetchall()
+
+
+def youtube_duration_seconds(url: str) -> float | None:
+    """Length of a public YouTube video, or None when YouTube will not say."""
+    try:
+        import yt_dlp
+    except ImportError:
+        return None
+    opts = {"quiet": True, "skip_download": True, "noplaylist": True}
+    if shutil.which("deno") is None and shutil.which("node"):
+        opts["js_runtimes"] = {"node": {}}
+    try:
+        with yt_dlp.YoutubeDL(opts) as ydl:
+            info = ydl.extract_info(youtube_watch_url(url), download=False)
+        dur = info.get("duration") if isinstance(info, dict) else None
+        return float(dur) if dur else None
+    except Exception as e:
+        log.warning("youtube duration %s: %s", url, e)
+        return None
+
+
+def sync_youtube_only(conn: sqlite3.Connection, *, max_hours: float | None = None,
+                      transcribe: Callable[[str, str | None], list[SegmentDraft]] | None = None,
+                      duration: Callable[[str], float | None] | None = None) -> dict[str, Any]:
+    """Transcribe pending YouTube-only meetings from the public URL, newest first.
+
+    Stops before the next video would push the run past ``max_hours``. A missing duration
+    is counted as 2 hours so the free-tier daily cap is not crossed by accident.
+    """
+    init_media_schema(conn)
+    s = get_settings()
+    if max_hours is None:
+        max_hours = s.youtube_daily_hours
+    pending = pending_youtube_only(conn)
+    report: dict[str, Any] = {"pending": len(pending), "transcribed": 0, "failed": 0,
+                              "hours": 0.0, "stopped_for_budget": False}
+    if not pending:
+        return report
+    if transcribe is None and not s.google_api_key:
+        raise RuntimeError("GOOGLE_API_KEY is not set")
+    budget = max_hours * 3600 if max_hours else 0
+    used = 0.0
+    for row in pending:
+        url, day, kind, title = row["url"], row["meeting_date"], row["kind"], row["title"]
+        seconds = (duration or youtube_duration_seconds)(url)
+        counted = seconds if seconds and seconds > 0 else 7200.0
+        if budget and used and used + counted > budget:
+            report["stopped_for_budget"] = True
+            break
+        if budget and not used and counted > budget:
+            report["stopped_for_budget"] = True
+            break
+        try:
+            drafts = (transcribe or transcribe_gemini_youtube)(url, day)
+            if not drafts:
+                raise RuntimeError("transcriber returned no segments")
+            store_transcript(conn, url, day, kind, title, drafts, "gemini-youtube",
+                             seconds, hashlib.sha256(url.encode()).hexdigest())
+            conn.commit()
+            report["transcribed"] += 1
+            used += counted
+            report["hours"] = round(used / 3600, 2)
+        except Exception as e:
+            log.warning("youtube %s: %s", url, e)
+            _mark(conn, url, day, kind, title, "failed", str(e))
+            conn.commit()
+            report["failed"] += 1
+            # A missing or rejected key will fail every video. Stop so the run reports that once.
+            if "GOOGLE_API_KEY" in str(e) or "API key" in str(e) or "API_KEY_INVALID" in str(e):
+                report["error"] = str(e)[:300]
+                break
+    report["pending_after"] = len(pending_youtube_only(conn))
+    return report
+
+
 def pending_recordings(conn: sqlite3.Connection) -> list[sqlite3.Row]:
     """Newest meetings first. Audio before video of the same meeting."""
     init_media_schema(conn)
@@ -700,12 +791,22 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--all", action="store_true", help="ignore the per-run recording and minute budget")
     ap.add_argument("--status", action="store_true")
+    ap.add_argument("--youtube-only", action="store_true",
+                    help="transcribe YouTube meetings that have no audio file, newest first, via Gemini")
+    ap.add_argument("--max-hours", type=float, default=None,
+                    help="YouTube hours for this run; default BOC_YOUTUBE_DAILY_HOURS")
     args = ap.parse_args()
     from boc_db import connect
     conn = connect()
     try:
         if args.status:
             print(json.dumps(status_counts(conn), indent=2))
+            return
+        if args.youtube_only:
+            report = sync_youtube_only(conn, max_hours=args.max_hours)
+            print(json.dumps(report, indent=2))
+            if report.get("error"):
+                raise SystemExit(2)
             return
         report = sync_media(conn, limit=0 if args.all else None, minutes=0 if args.all else None)
         print(json.dumps(report, indent=2))
