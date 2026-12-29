@@ -211,11 +211,13 @@ def _fts_query(q: str) -> str:
     stop = {"the", "and", "for", "what", "when", "which", "who", "how", "did", "does", "was", "were", "with",
             "that", "this", "from", "about", "many", "much", "there", "their", "have", "has", "any", "all"}
     toks = [t for t in toks if t.lower() not in stop]
-    return " OR ".join(f'"{t}"' for t in toks[:24]) or '""'
+    n = get_settings().fts_query_terms
+    return " OR ".join(f'"{t}"' for t in (toks[:n] if n else toks)) or '""'
 
 
-def keyword_search(query: str, k: int = 8, where: dict[str, str] | None = None,
+def keyword_search(query: str, k: int | None = None, where: dict[str, str] | None = None,
                    path: Path | None = None, exclude_types: tuple[str, ...] = ()) -> list[tuple[Chunk, float]]:
+    k = k or get_settings().rag_top_k
     conn = readonly_conn(path)
     try:
         sql = ("SELECT c.*, bm25(chunks_fts) AS score FROM chunks_fts JOIN chunks c USING (chunk_id) "
@@ -287,8 +289,9 @@ class VectorStore:
         for i in range(0, len(ids), batch):
             self._db.delete(ids=ids[i:i + batch])
 
-    def search(self, query: str, k: int = 8, where: dict[str, str] | None = None,
+    def search(self, query: str, k: int | None = None, where: dict[str, str] | None = None,
                exclude_types: tuple[str, ...] = ()) -> list[tuple[Chunk, float]]:
+        k = k or get_settings().rag_top_k
         self._throttle()
         conds: list[dict] = [{col: val} for col, val in (where or {}).items()]
         if exclude_types:
@@ -325,7 +328,8 @@ _RATE_LIMITED = ("429", "RESOURCE_EXHAUSTED", "quota", "rate limit", "Rate limit
 def embed_pending(limit: int | None = None, minutes: float | None = None, batch: int = 64,
                   backoff_s: float = 60.0) -> int:
     """Embed chunks not yet in Chroma: resumable (each batch is marked as it lands; ids make re-adding an
-    upsert), Township records before statutes, newest first, within a per-run budget of chunks and minutes.
+    upsert), Township records before statutes, newest first. A per-run budget of chunks and minutes applies
+    only when BOC_EMBED_MAX_PER_RUN or BOC_EMBED_MINUTES is set above 0 (0 = no cap).
     A rate-limit error waits and retries twice, then stops the pass; the next sync carries on from there.
     Never raises: a failed embedding pass must not fail the sync."""
     s = get_settings()
@@ -333,7 +337,8 @@ def embed_pending(limit: int | None = None, minutes: float | None = None, batch:
     if not vs:
         return 0
     limit = s.embed_max_per_run if limit is None else limit
-    deadline = time.time() + 60.0 * (s.embed_minutes if minutes is None else minutes)
+    mins = s.embed_minutes if minutes is None else minutes
+    deadline = time.time() + 60.0 * mins if mins else None
     conn = connect()
     init_fts(conn)
     done = 0
@@ -350,7 +355,7 @@ def embed_pending(limit: int | None = None, minutes: float | None = None, batch:
                         document_type=r["document_type"], section=r["section"] or "", measure_id=r["measure_id"] or "")
                   for r in rows]
         for i in range(0, len(chunks), batch):
-            if time.time() > deadline:
+            if deadline is not None and time.time() > deadline:
                 log.warning("embedding time budget reached after %d chunks; the next sync continues", done)
                 break
             part = chunks[i:i + batch]

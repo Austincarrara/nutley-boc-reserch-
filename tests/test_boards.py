@@ -1,5 +1,5 @@
 """The Township's other boards (boc_boards.py): their calendars are read like the Planning Board's, residents'
-property applications are listed but never fetched, and only sentences naming the Board of Commissioners, or a
+property applications are fetched with the other posted files, and sentences naming the Board of Commissioners, or a
 commissioner or the Mayor by title, are kept as mentions. Nothing here reaches the Board's vote ledger or counts."""
 import sqlite3
 
@@ -27,13 +27,11 @@ def test_a_board_listing_is_stored_under_its_own_name_type_and_key():
     assert bb.board_of("Planning Board minutes: x.pdf") is None
 
 
-def test_property_applications_are_not_fetched_but_board_papers_are():
+def test_property_applications_and_board_papers_are_fetched():
     for keep in ("RLB Minutes - 10-8-26.pdf", "UN Monument Application.pdf", "Resolution 2024-3.pdf",
-                 "Engineer's Report.pdf"):
-        assert bb.keep_attachment(keep), keep
-    for skip in ("33 Forest Avenue.pdf", "2 Kenzel Avenue - 6.21.21 ZBA Application.pdf",
+                 "Engineer's Report.pdf", "33 Forest Avenue.pdf", "2 Kenzel Avenue - 6.21.21 ZBA Application.pdf",
                  "Revised Fence Options 36 Prospect St.pdf", "111 Alexander Avenue Scanned ZBA Application.pdf"):
-        assert not bb.keep_attachment(skip), skip
+        assert bb.keep_attachment(keep), keep
 
 
 def test_sentences_are_not_cut_after_an_honorific_or_an_initial():

@@ -1193,10 +1193,9 @@ def planning_board_section(conn: sqlite3.Connection) -> str:
     out.append(f"The Planning Board's calendar on the Township's meetings portal lists **{n_meet}** meetings from "
                f"{d0} to {d1} ({n_canc or 0} cancelled; none listed in {', '.join(gaps) or 'no year'}). Its posted "
                f"files are stored once each: **{files[0]}** files, {files[1]:,} pages ({files[2]:,} read by OCR): "
-               + ", ".join(f"{n} {k}" for k, n in kinds) + f". {skipped} plan sets and drawings are listed but not "
-               "read. Only the Mayor's and the commissioner's lines are read from its minutes; the other members' "
-               "votes are not listed in this section. These are Planning Board votes, never counted as "
-               "Board of Commissioners votes.\n")
+               + ", ".join(f"{n} {k}" for k, n in kinds) + f". {skipped} plan sets and drawings are listed and not "
+               "yet stored. Every member's lines are read from its minutes into `pb_member_records`. These are "
+               "Planning Board votes, never counted as Board of Commissioners votes.\n")
     # how each seat was filled, in the records
     out.append("**Appointments in the record.**\n")
     ap = conn.execute("SELECT p.source_file, p.page_number, p.text FROM pages p JOIN processed_files f USING "
@@ -1386,10 +1385,9 @@ def other_boards_section(conn: sqlite3.Connection) -> str:
                                (board + " attachment:%",)).fetchone()[0]
         rows.append((board, f"{y0}-{y1}", n, canc, listed, st[0], f"{st[1]:,} ({st[2]:,} OCR)", skipped))
     out.append("\nWhat the Township's meetings portal lists for each board, and what is stored (each file once; "
-               "residents' and businesses' property applications are listed but not fetched: they are private "
-               "papers and say nothing of the Board):\n")
+               "residents' and businesses' property applications are fetched with the other posted files):\n")
     out.append(table(["Board", "Years listed", "Meetings", "Cancelled", "Files listed", "Files stored", "Pages",
-                      "Applications not fetched"], rows))
+                      "Applications skipped"], rows))
     lib = conn.execute("SELECT COUNT(*), SUM(doc_count) FROM board_meetings WHERE board = 'Library Board of "
                        "Trustees'").fetchone()
     if lib and lib[0] and not lib[1]:

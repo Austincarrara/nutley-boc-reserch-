@@ -3,7 +3,7 @@
 The Mayor appoints most of the Planning Board, and Mayors have said on the record that they appoint the Zoning Board
 (``reference/appointments.csv``, ``reference/ties.csv``). This module makes those appointees' decisions countable:
 
-* ``land_use_items`` / ``land_use_votes``: the Planning Board's recorded roll calls (2018 on) with each member's answer,
+* ``land_use_items`` / ``land_use_votes``: the Planning Board's recorded roll calls (2016 on) with each member's answer,
   read by ``boc_planning.vote_calls``. ``reference/planning_votes.csv`` says in a few words what each vote was on; a vote
   that is not in that file (a new meeting) is stored as 'not yet described', never guessed.
 * ``land_use_appearances``: who appeared for an applicant or for the Township, in the minutes' own words

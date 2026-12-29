@@ -4,8 +4,8 @@ Designed to run every Wednesday morning, after the Board's Tuesday meetings, and
 (see .github/workflows/sync_boc.yml or the cron line in README.md).
 
 Steps
-1. Discover documents on the portal for the current and previous year (``--full`` also
-   re-scans every portal year and the 2008-2020 archive).
+1. Discover documents on the portal for every year the Township lists, and the 2008-2020 archive
+   (``BOC_SYNC_ALL_YEARS``, default true). ``--full`` is kept as an alias for that full scan.
 2. Download new URLs (SHA-256 de-duplicated; identical bytes are stored once).
 3. Re-check files from recent meetings: the Township sometimes replaces a file at the
    same URL (e.g. an uncertified "Adopt" PDF later re-posted with the signed vote grid).
@@ -70,14 +70,21 @@ def retire_source(conn: sqlite3.Connection, source_file: str) -> None:
     conn.execute("DELETE FROM processed_files WHERE source_file = ?", (source_file,))
 
 
-def refresh_recent(conn: sqlite3.Connection, days: int = 120) -> list[dict]:
-    """Re-fetch documents from recent meetings and pick up files replaced at the same URL."""
+def refresh_recent(conn: sqlite3.Connection, days: int | None = None) -> list[dict]:
+    """Re-fetch downloaded documents and pick up files replaced at the same URL. ``days`` 0 (the default)
+    re-checks every downloaded file; a positive value limits the check to meetings in that many days."""
     conn.executescript(VERSIONS_SCHEMA)
-    since = (dt.date.today() - dt.timedelta(days=days)).isoformat()
+    days = get_settings().refresh_days if days is None else days
     sess = _session()
     changed = []
-    rows = conn.execute("SELECT url, meeting_date, doc_type, title, sha256, local_file FROM remote_documents "
-                        "WHERE status = 'downloaded' AND meeting_date >= ?", (since,)).fetchall()
+    if days:
+        since = (dt.date.today() - dt.timedelta(days=days)).isoformat()
+        rows = conn.execute("SELECT url, meeting_date, doc_type, title, sha256, local_file FROM remote_documents "
+                            "WHERE status = 'downloaded' AND (meeting_date >= ? OR meeting_date IS NULL)",
+                            (since,)).fetchall()
+    else:
+        rows = conn.execute("SELECT url, meeting_date, doc_type, title, sha256, local_file FROM remote_documents "
+                            "WHERE status = 'downloaded'").fetchall()
     for url, mdate, dtype, title, old_sha, old_file in rows:
         try:
             r = _get(sess, url)
@@ -129,10 +136,10 @@ def run_eval() -> dict:
         return {"error": "eval did not produce a summary", "stderr": proc.stderr[-2000:], "returncode": proc.returncode}
 
 
-def sync(full: bool = False, refresh_days: int = 120, workers: int = 3, evaluate: bool = True,
+def sync(full: bool = False, refresh_days: int | None = None, workers: int = 3, evaluate: bool = True,
          law: bool = True, discover=None) -> dict:
     """One sync pass. ``discover(sess) -> (meetings, docs, media)`` replaces portal discovery
-    (used by the offline tests); by default the live portal (and with ``full`` the archive) is scanned."""
+    (used by the offline tests); by default the live portal and the archive are scanned."""
     from boc_ingest import ingest_all
     from boc_rag import embed_pending
     from boc_statutes import ingest_law, mark_relevance
@@ -143,7 +150,7 @@ def sync(full: bool = False, refresh_days: int = 120, workers: int = 3, evaluate
     report: dict = {"started": dt.datetime.now().isoformat(timespec="seconds"), "full": full}
     if discover is not None:
         report["new_doc_urls"] = record_discovery(conn, *discover(sess))
-    elif full:
+    elif full or get_settings().sync_all_years:
         pm, pd, pmed = discover_portal(sess)
         am, ad, amed = discover_archive(sess)
         report["new_doc_urls"] = record_discovery(conn, pm + am, pd + ad + discover_finance(sess), pmed + amed)
@@ -197,7 +204,8 @@ def sync(full: bool = False, refresh_days: int = 120, workers: int = 3, evaluate
     if discover is None:                                  # the Township's news releases (boc_news.py), live runs only
         try:
             from boc_news import sync as sync_news
-            report["news"] = sync_news(conn)
+            s = get_settings()
+            report["news"] = sync_news(conn, all_pages=True if s.news_all_pages else None)
         except Exception as e:  # the news pages being down must not stop the sync
             log.warning("news refresh failed: %s", e)
             report["news"] = {"error": str(e)[:300]}
@@ -206,8 +214,7 @@ def sync(full: bool = False, refresh_days: int = 120, workers: int = 3, evaluate
     if discover is None:                                  # the Planning Board's records (boc_planning.py), live runs only
         try:
             from boc_planning import sync as sync_planning
-            this_year = dt.date.today().year
-            report["planning_board"] = sync_planning(conn, [this_year - 1, this_year])
+            report["planning_board"] = sync_planning(conn)
         except Exception as e:  # the Planning Board calendar being down must not stop the sync
             log.warning("planning board refresh failed: %s", e)
             report["planning_board"] = {"error": str(e)[:300]}
@@ -216,8 +223,7 @@ def sync(full: bool = False, refresh_days: int = 120, workers: int = 3, evaluate
     if discover is None:                                  # the other boards' records (boc_boards.py), live runs only
         try:
             from boc_boards import sync as sync_boards
-            this_year = dt.date.today().year
-            report["other_boards"] = sync_boards(conn, [this_year - 1, this_year])
+            report["other_boards"] = sync_boards(conn)
         except Exception as e:  # a board's calendar being down must not stop the sync
             log.warning("other boards refresh failed: %s", e)
             report["other_boards"] = {"error": str(e)[:300]}
@@ -232,6 +238,23 @@ def sync(full: bool = False, refresh_days: int = 120, workers: int = 3, evaluate
             report["township_site"] = {"error": str(e)[:300]}
     else:
         report["township_site"] = "skipped (offline discovery)"
+    if discover is None:
+        try:
+            from boc_elections import CONTEST, SCHEMA as ELECTIONS_SCHEMA, SOURCES, fetch, store
+            conn.executescript(ELECTIONS_SCHEMA)
+            stored = 0
+            for year, kind, url in SOURCES:
+                try:
+                    c, sha, src = fetch(year, kind, url)
+                    stored += store(conn, c, sha, src)
+                except Exception as e:
+                    log.warning("election %s: not read (%s)", url, e)
+            report["elections"] = {"candidates": stored, "contest": CONTEST}
+        except Exception as e:
+            log.warning("election refresh failed: %s", e)
+            report["elections"] = {"error": str(e)[:300]}
+    else:
+        report["elections"] = "skipped (offline discovery)"
     from boc_notices import rebuild as rebuild_notices
     report["legal_notices"] = rebuild_notices(conn)       # after the notices and the minutes are in: votes only they print
     from boc_words import rebuild as rebuild_words
@@ -319,7 +342,8 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.WARNING, format="%(asctime)s %(levelname)s %(message)s")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--full", action="store_true", help="re-scan every year and the 2008-2020 archive")
-    ap.add_argument("--refresh-days", type=int, default=120)
+    ap.add_argument("--refresh-days", type=int, default=None,
+                    help="re-check files replaced at the same URL; default from BOC_REFRESH_DAYS (0 = every file)")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--no-eval", action="store_true")
     ap.add_argument("--no-law", action="store_true", help="skip the weekly statute refresh")

@@ -9,13 +9,13 @@ The calendar (id 693 on the Township's meetings portal, 2016 to date) is read th
 (``boc_scrape``). Every link goes into ``remote_documents`` with document type ``planning_board`` and the Planning
 Board meeting's date, so it is downloaded once and ingested once (SHA-256), with OCR for scanned minutes. The
 meetings go into ``pb_meetings``, never into ``meetings``: nothing here feeds the Board of Commissioners' meeting list
-or its vote ledger. Plan sets, drawings and exhibits (site plans, elevations, renderings) are listed but not
-fetched: they carry little text and are large to OCR.
+or its vote ledger. Plan sets, drawings and exhibits are fetched with the other hearing papers
+(``BOC_FETCH_DRAWINGS``, default true).
 
 Usage:
     python boc_planning.py                 # discover, download and ingest everything new
     python boc_planning.py --discover-only
-    python boc_planning.py --members-only  # re-read the Mayor's and commissioner's lines from stored minutes
+    python boc_planning.py --members-only  # re-read every member's lines from stored minutes
 """
 from __future__ import annotations
 
@@ -52,8 +52,8 @@ CREATE TABLE IF NOT EXISTS pb_meetings (
 );
 CREATE INDEX IF NOT EXISTS ix_pb_meetings_date ON pb_meetings(meeting_date);
 
--- The Mayor's and the Board of Commissioners' member's lines in the Planning Board's own minutes: its roll calls
--- (attendance) and its recorded votes. Never part of the Board of Commissioners' vote ledger (``votes``).
+-- Every Planning Board member's lines in that board's own minutes: its roll calls (attendance) and its recorded
+-- votes. Never part of the Board of Commissioners' vote ledger (``votes``).
 CREATE TABLE IF NOT EXISTS pb_member_records (
     source_file  TEXT NOT NULL,        -- the Planning Board minutes file
     page_number  INTEGER NOT NULL,     -- the page of the member's line
@@ -82,7 +82,7 @@ CREATE INDEX IF NOT EXISTS ix_pb_member_date ON pb_member_records(meeting_date);
 # Kinds of link the portal gives a meeting, and the words put before the file's own name.
 KINDS = {"agenda_links": "agenda", "minute_links": "minutes", "resolution_links": "resolutions",
          "staff_report_links": "staff report", "attachment_links": "attachment"}
-# Hearing papers that are drawings rather than text (not fetched).
+# Hearing papers that are drawings rather than text.
 DRAWINGS = re.compile(r"(?i)\b(?:plans?|plan\s+set|drawings?|elevations?|cross\s+sections?|renderings?|streetscape|"
                       r"exhibits?(?:\s+set)?|truck\s+turn|survey|floor\s+plans?|site\s+plan)\b")
 
@@ -114,9 +114,10 @@ def parse_listing(items: list[dict], *, body: str = "Planning Board", key_prefix
                         audio += 1
                         continue
                     kind = KINDS.get(key, key.removesuffix("_links").replace("_", " "))
+                    from boc_config import get_settings
+                    skip_drawing = (kind == "attachment" and drawing(name) and not get_settings().fetch_drawings)
                     docs.append((url, source, day.isoformat(), f"{key_prefix}:{mid}", title, doc_type,
-                                 f"{body} {kind}: {name}", "skipped" if kind == "attachment" and drawing(name)
-                                 else "pending"))
+                                 f"{body} {kind}: {name}", "skipped" if skip_drawing else "pending"))
                     n += 1
         meetings.append((f"{key_prefix}:{mid}", day.isoformat(), title, int(bool(re.search(r"(?i)cancel", title))), n,
                          audio))
@@ -143,6 +144,11 @@ def discover(conn: sqlite3.Connection, years: list[int] | None = None, sess=None
                          "doc_count=excluded.doc_count, audio_count=excluded.audio_count", meetings)
         conn.executemany("INSERT OR IGNORE INTO remote_documents (url, source, meeting_date, meeting_id, meeting_title, "
                          "doc_type, title, status) VALUES (?,?,?,?,?,?,?,?)", docs)
+        conn.commit()
+    from boc_config import get_settings
+    if get_settings().fetch_drawings:
+        conn.execute("UPDATE remote_documents SET status = 'pending', error = NULL WHERE source = ? AND status = 'skipped'",
+                     (SOURCE,))
         conn.commit()
     after = conn.execute("SELECT COUNT(*) FROM remote_documents WHERE source = ?", (SOURCE,)).fetchone()[0]
     return {"meetings": n_meet, "new_links": after - before}
@@ -406,8 +412,8 @@ def _subject_and_motion(lines: list[tuple[int, str]], lo: int, hi: int) -> tuple
 
 def member_records(source_file: str, meeting_date: str, pages: list[tuple[int, str]],
                    member_keys: list[str]) -> list[tuple]:
-    """``pb_member_records`` rows for one set of Planning Board minutes: only the Mayor's and the commissioner's
-    lines are kept (the other members are private citizens and are not stored)."""
+    """``pb_member_records`` rows for one set of Planning Board minutes: every member named on a roll call,
+    including the Mayor, the commissioner, and the appointed members."""
     lines, blocks = roll_blocks(pages)
     calls = vote_calls(lines)
     rows: list[tuple] = []
@@ -437,13 +443,25 @@ def member_records(source_file: str, meeting_date: str, pages: list[tuple[int, s
             for e in b.entries))
         seen: set[str] = set()
         for e in b.entries:
-            if not e.seat:
+            key = None
+            seat = e.seat or "Member"
+            raw = e.name or ""
+            if not raw:
+                m = re.search(r"(?:Mr|Ms|Mrs|Miss|Dr|Commissioner|Mayor)\.?\s*"
+                              r"([A-Z][A-Za-z'’]+(?:\s+[A-Z][A-Za-z'’]+)?)", e.line)
+                raw = m.group(1) if m else ""
+            if e.seat and raw:
+                hit = difflib.get_close_matches(re.sub(r"[^A-Z]", "", raw.upper()), member_keys, n=1, cutoff=0.75)
+                key = hit[0] if hit else None
+            if key is None and raw:
+                who = _member(raw)
+                if who:
+                    boc = difflib.get_close_matches(re.sub(r"[^A-Z]", "", who.upper()), member_keys, n=1, cutoff=0.75)
+                    key = boc[0] if boc else who.upper()
+            if not key or key in seen:
                 continue
-            key = difflib.get_close_matches(re.sub(r"[^A-Z]", "", e.name.upper()), member_keys, n=1, cutoff=0.75)
-            if not key or key[0] in seen:
-                continue
-            seen.add(key[0])
-            rows.append((source_file, e.page, meeting_date, seq, b.kind, key[0], e.seat, e.answer, e.note, e.line,
+            seen.add(key)
+            rows.append((source_file, e.page, meeting_date, seq, b.kind, key, seat, e.answer, e.note, e.line,
                          subject, motion, mpage, len(call.entries) if whole else len(b.entries),
                          call.tally if whole else b.tally,
                          designee_voted if e.seat == "Mayor" and e.answer in _VOTE_ANSWERS else 0))
@@ -474,7 +492,7 @@ def build_member_records(conn: sqlite3.Connection) -> int:
 
 
 def sync(conn: sqlite3.Connection, years: list[int] | None = None, ingest: bool = True) -> dict:
-    """Discover, download what is new, and ingest it (the weekly sync passes the last two years)."""
+    """Discover, download what is new, and ingest it (every year from 2016 unless ``years`` is given)."""
     from boc_ingest import ingest_all
     from boc_scrape import download_pending
     out: dict = {"discover": discover(conn, years)}
@@ -490,7 +508,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--discover-only", action="store_true")
     ap.add_argument("--years", nargs="*", type=int)
     ap.add_argument("--members-only", action="store_true",
-                    help="only rebuild the Mayor's and commissioner's lines from stored minutes text")
+                    help="only rebuild the Planning Board member lines from stored minutes text")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
     conn = connect()

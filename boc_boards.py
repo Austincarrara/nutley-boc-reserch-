@@ -11,7 +11,8 @@ Each board's calendar on the Township's meetings portal (ids 694-698) is read th
 (``boc_planning``). Every link goes into ``remote_documents`` with document type ``other_board`` and that board's
 meeting date, so it is downloaded once and ingested once (SHA-256), with OCR for scans; the file's title starts with
 the board's name ("Zoning Board of Adjustment minutes: ..."). Meetings go into ``board_meetings``, never into
-``meetings``. Plan sets and drawings are listed but not fetched.
+``meetings``. Plan sets, drawings and property-application papers are fetched with the other files
+(``BOC_FETCH_DRAWINGS``, ``BOC_FETCH_BOARD_ATTACHMENTS``; both default true).
 
 ``board_mentions`` keeps every sentence in those records that names the Board of Commissioners, or a commissioner or
 the Mayor by title and surname ("Commissioner Tucci", "Mayor Scarpelli"), verbatim with its page. A surname without
@@ -89,17 +90,18 @@ CREATE INDEX IF NOT EXISTS ix_board_mentions_member ON board_mentions(member_key
 """
 
 
-# The boards' attachments are, almost all, a resident's or a business's application for one property ('2 Kenzel
-# Avenue - 6.21.21 ZBA Application.pdf'): private papers with nothing on the Board of Commissioners, so they are listed
-# but not fetched. An attachment that is the board's own minutes, resolution or report, or a public monument's
-# application, is fetched.
+# Board attachments include a resident's or a business's application for one property. They are public records
+# posted on the Township portal and are fetched unless BOC_FETCH_BOARD_ATTACHMENTS is false.
 _KEEP_ATTACHMENT = re.compile(r"(?i)\bminutes\b|\bresolutions?\b|\breports?\b|\bmemo(?:randum)?\b|\bmonument\b")
-SKIP_REASON = "a property application's papers (private; listed, not fetched)"
+SKIP_REASON = "a property application's papers (listed, not fetched: BOC_FETCH_BOARD_ATTACHMENTS is false)"
 
 
 def keep_attachment(name: str) -> bool:
-    """Fetch this board attachment? 'RLB Minutes - 10-8-26.pdf' and 'UN Monument Application.pdf' yes; '33 Forest
-    Avenue.pdf' and 'Revised Fence Options 36 Prospect St.pdf' no."""
+    """Fetch this board attachment? Default is every posted attachment. With BOC_FETCH_BOARD_ATTACHMENTS false,
+    only the board's own minutes, resolutions, reports, memos and monument applications are kept."""
+    from boc_config import get_settings
+    if get_settings().fetch_board_attachments:
+        return True
     return bool(_KEEP_ATTACHMENT.search(name))
 
 
@@ -136,12 +138,21 @@ def discover(conn: sqlite3.Connection, years: list[int] | None = None, boards: t
             conn.executemany("INSERT OR IGNORE INTO remote_documents (url, source, meeting_date, meeting_id, "
                              "meeting_title, doc_type, title, status) VALUES (?,?,?,?,?,?,?,?)", docs)
             conn.commit()
-        # applications are never fetched (also those listed before this rule)
-        for url, title in conn.execute("SELECT url, title FROM remote_documents WHERE source = ? AND status = "
-                                       "'pending' AND title LIKE ?", (src, f"{b.name} attachment:%")).fetchall():
-            if not keep_attachment(title.split(": ", 1)[-1]):
-                conn.execute("UPDATE remote_documents SET status = 'skipped', error = ? WHERE url = ?",
-                             (SKIP_REASON, url))
+        from boc_config import get_settings
+        if get_settings().fetch_board_attachments:
+            conn.execute("UPDATE remote_documents SET status = 'pending', error = NULL WHERE source = ? AND "
+                         "status = 'skipped' AND title LIKE ?", (src, f"{b.name} attachment:%"))
+        else:
+            for url, title in conn.execute("SELECT url, title FROM remote_documents WHERE source = ? AND status IN "
+                                           "('pending', 'skipped') AND title LIKE ?",
+                                           (src, f"{b.name} attachment:%")).fetchall():
+                if not keep_attachment(title.split(": ", 1)[-1]):
+                    conn.execute("UPDATE remote_documents SET status = 'skipped', error = ? WHERE url = ?",
+                                 (SKIP_REASON, url))
+        if get_settings().fetch_drawings:
+            conn.execute("UPDATE remote_documents SET status = 'pending', error = NULL WHERE source = ? AND "
+                         "status = 'skipped' AND (error IS NULL OR error NOT LIKE ?)",
+                         (src, "a property application's papers%"))
         conn.commit()
         after = conn.execute("SELECT COUNT(*) FROM remote_documents WHERE source = ?", (src,)).fetchone()[0]
         out[b.name] = {"meetings": n_meet, "new_links": after - before}
@@ -245,7 +256,7 @@ def build_mentions(conn: sqlite3.Connection) -> int:
 
 
 def sync(conn: sqlite3.Connection, years: list[int] | None = None, ingest: bool = True) -> dict:
-    """Discover, download what is new, and ingest it (the weekly sync passes the last two years)."""
+    """Discover, download what is new, and ingest it (every listed year unless ``years`` is given)."""
     from boc_ingest import ingest_all
     from boc_scrape import download_pending
     out: dict = {"discover": discover(conn, years)}
