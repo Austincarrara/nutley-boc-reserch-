@@ -359,7 +359,13 @@ def _bloomfield(conn: sqlite3.Connection) -> list[str]:
                 "price. No other payment of that size to the sellers is on a bill list online. For the "
                 f"{sum(count.values())} payments of 2025 the minutes record {count['abstained']} abstentions, "
                 f"{count['absent']} absences and {count['aye']} plain \"aye\" votes; {count['no minutes online']} meetings have "
-                "no minutes online. The clerk read out department totals those nights, not the payees.\n"]
+                "no minutes online. The clerk read out department totals those nights, not the payees.\n",
+                # Added 2026-12-29 (correction): the 2025 audit settles where the rest went.
+                "*Updated 2026-12-29:* the 2025 audit's analysis of General Capital Fund cash shows $9,800,000.00 disbursed for "
+                "Ord. 3574 in 2025 ($8,000,000.00 of note proceeds and $1,800,000.00 from the Capital Improvement Fund) and "
+                "nothing left unexpended (`undated_financial_2025_Audit_14b4b2.pdf` p.113, C-3; p.114, C-4). The difference "
+                "from the bill lists was therefore paid in 2025 outside the posted lists, most likely at the Dec 1, 2025 "
+                "closing. The closing statement would confirm it.\n"]
     out += ["\n**What was said**\n", quotes(conn, deal)]
     rep = said(conn, "c1e1a3", 2, "introduced Mr. Gerard Tucci as the representative for the owners")
     out.append("\n**What the records don't show**\n\n"

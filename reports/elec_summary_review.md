@@ -4,7 +4,7 @@ A Word document the user supplied on 2026-12-11 (stored as
 `data/outside/outside_Copy_of_Nutley_Board_of_Commissioners_-_NJ_ELEC_Campaign_Finance_History_1992-2028.docx`).
 It is an **outside record**: a compilation of NJ ELEC's online summary tables, not a Township document.
 ELEC's website refuses automated access from here, so none of its dollar figures or filing dates could be
-checked against ELEC itself. Below, "sect." is the document's section, the unit the knowledge base quotes it by
+checked against ELEC itself. (Updated 2026-12-29: a later pull through ELEC's public search API, `report_walsh_act_elec_live.py`, reached the itemized contributions and expenditures. It confirmed the Antonelli Kantor Rivera, Dassa-Haines and O'Toole Scrivo gifts and found no refund of them. This document's summary totals and filing dates were not re-checked.) Below, "sect." is the document's section, the unit the knowledge base quotes it by
 (1 overview, 2 master summary, 3 Kelly, 4 Evans, 5 Petracco, 6 Scarpelli, 7 Tucci, 8 further resources).
 
 ## What it contains
@@ -103,7 +103,7 @@ the term of that contract". 19:44A-20.8 requires the Township to get a written c
      with Petracco AYE (`2024-10-15_minutes_BOC_Minutes_-_10-15-24_2fedb3.pdf` p.41).
    * Bill lists: $74,160.00 paid to the firm in 2023, $99,885.00 in 2024, $36,487.50 in 2025, $66,272.50 in 2026.
    * Open questions only ELEC or the Clerk can answer: whether each gift was "reportable" in the statute's
-     sense, whether it was returned (ELEC's export shows one refund, from a different giver), and what the
+     sense, whether it was returned (ELEC's export shows one refund, from a different giver; updated 2026-12-29: ELEC's live data shows no refund or adjustment of either gift, `reports/walsh_act/06_round2_deep_dives.md` §1a), and what the
      firm's 19:44A-20.8 certification says.
 2. **O'Toole Scrivo** (outside counsel). People who listed the firm as employer gave Commissioner Tucci $1,000
    twice on 2020-03-16 (rows 1079, 1084) and twice on 2024-06-04 (rows 971, 972). RES 296-23 (2023-11-21)
@@ -120,7 +120,7 @@ The report's timing table has 20 rows: 6 for Antonelli Kantor Rivera and 8 for O
 other 6, five are gifts from people who listed a firm as employer (Turn Out Uniforms, Verizon, C. Walter Searle
 Agency), two of them before contracts the agenda calls "fair and open" and one before a bid. The sixth is
 Turn Out Uniforms itself giving Petracco $200 on 2025-10-02 (row 292), 110 days before RES 11-26 (2026-01-20),
-a contract extension whose agenda description does not say how it was awarded.
+a contract extension whose agenda description does not say how it was awarded. A gift of exactly $200 is not above the $200 reporting threshold, so on its own it would not count under 19:44A-20.5 (added 2026-12-29).
 
 ## To go further
 

@@ -1,6 +1,6 @@
 # Who sells to whom, and who owns the businesses
 
-Nutley Board of Commissioners knowledge base, built Dec 24, 2026. It covers land and buildings, goods and services, surplus equipment and liquor licences. Sales, owners and votes carry the page, deed or website they came from. Totals add up the bill lists.
+Nutley Board of Commissioners knowledge base, built Dec 29, 2026. It covers land and buildings, goods and services, surplus equipment and liquor licences. Sales, owners and votes carry the page, deed or website they came from. Totals add up the bill lists.
 
 **How to read it.** People are named in the role a public record gives them.
 
@@ -135,6 +135,8 @@ Two months before the first of these ordinances was introduced, the Board set as
 | Dec 1, 2026 | 26-04166 | $15,000.00 | `2026-12-01_bill_list_BOC_Bill_List_-_12-1-26_58ec8c.pdf` p.2 | no minutes online |  |
 
 The 2025 payments add up to $9,030,000, which is $770,000 less than the price. No other payment of that size to the sellers is on a bill list online. For the 11 payments of 2025 the minutes record 4 abstentions, 2 absences and 3 plain "aye" votes; 2 meetings have no minutes online. The clerk read out department totals those nights, not the payees.
+
+*Updated 2026-12-29:* the 2025 audit's analysis of General Capital Fund cash shows $9,800,000.00 disbursed for Ord. 3574 in 2025 ($8,000,000.00 of note proceeds and $1,800,000.00 from the Capital Improvement Fund) and nothing left unexpended (`undated_financial_2025_Audit_14b4b2.pdf` p.113, C-3; p.114, C-4). The difference from the bill lists was therefore paid in 2025 outside the posted lists, most likely at the Dec 1, 2025 closing. The closing statement would confirm it.
 
 
 **What was said**

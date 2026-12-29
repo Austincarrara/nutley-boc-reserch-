@@ -35,5 +35,6 @@ The database used was unpacked from `seed/` at commit `aa6544f` (sha256 `bb92fad
 |---|---|
 | [06_round2_deep_dives.md](06_round2_deep_dives.md) | Deep dives on pay-to-play (live ELEC), 777 Bloomfield, reserve sweeps, Montillo, PILOTs, Viridian and other patterns |
 | [07_concerns_update.md](07_concerns_update.md) | Updated ranking with confidence levels, corrections to round 1, and leads that got weaker or were resolved |
+| [../CORRECTIONS.md](../CORRECTIONS.md) | Corrections log (2026-12-29): every change to rounds 1 and 2, with evidence, plus what was confirmed and what could not be verified |
 | `pay_to_play_all_vendors.csv`, `reserve_to_capital_sweeps.csv`, `bloomfield_777_payments.csv`, `vendor_ledgers_montillo_viridian.csv`, `viridian_change_orders.csv`, `tucci_related_party_votes.csv` | `python report_walsh_act_checks.py --round2` (database only) |
 | `elec_live_committee_expenditures.csv`, `elec_live_refund_check.csv`, `elec_firm_contributions_statewide.csv`, `elec_people_contributions_statewide.csv` | `python report_walsh_act_elec_live.py` (queries ELEC's public search API; the only networked script) |

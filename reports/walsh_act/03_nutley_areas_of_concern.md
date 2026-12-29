@@ -14,9 +14,9 @@ Sources: `file.pdf p.N` is a document in `data/` (see `data/MANIFEST.csv`). "ELE
 |---|---|---|---|
 | C1 | Campaign gifts from firms that then got no-bid ("non-fair and open") contracts in the same commissioner's department, in apparent conflict with N.J.S.A. 19:44A-20.5 and the firms' own certifications | **High** (Antonelli Kantor Rivera, Dassa-Haines); **Medium** (O'Toole Scrivo) | R4 |
 | C2 | 777 Bloomfield Avenue: $9.8M purchase-with-renovation from an LLC group that includes a commissioner's brother, built outside public bidding; abstention claim vs recorded votes | **High** (facts); **Medium** (significance) | R4, R7 |
-| C3 | Four transfers of prior-year appropriation reserves adopted after the three-month window in N.J.S.A. 40A:4-59, largest line $1,375,000 | **High** (facts); **Medium** (legal meaning) | R2, R11 |
-| C4 | Professional-services contracts that more than doubled through amendments, including 29 that started at or under the $17,500 pay-to-play threshold and were pushed over it | **Medium** | R4 |
-| C5 | Montillo Electric LLC: about $1.15M in Nutley payments to a company that shares a name and address with a Lyndhurst commissioner's firm found in violation of ethics law | **Medium** (identity link); **Low** (any Nutley impropriety) | R4 |
+| C3 | Prior-year appropriation reserves moved into the Capital Improvement Fund after the three-month window in N.J.S.A. 40A:4-59 (four found here; six of the seven resolutions found in `06` §3). RES 277-19's $1,375,000 is the total paid into the fund, not a source line (corrected 2026-12-29) | **High** (facts); **Medium** (legal meaning) | R2, R11 |
+| C4 | Professional-services contracts that more than doubled through amendments, and about 15 contracts (29 change-order resolutions) that started at or under the $17,500 pay-to-play threshold and were pushed over it (corrected 2026-12-29: 29 counted change orders, not contracts) | **Medium** | R4 |
+| C5 | Montillo Electric LLC: about $1.15M in Nutley payments to the company of a Lyndhurst commissioner the Local Finance Board found in violation of the ethics law in Lyndhurst | **High** (identity, confirmed in `06` §4); **Low** (any Nutley impropriety; no tie to a Nutley official and no gifts to Nutley commissioners) (updated 2026-12-29) | R4 |
 | C6 | Tax-abatement (PILOT) billing not reconciled to the contracts (2024 audit), plus On3 PILOT revenue used to pay for 777 Bloomfield | **Medium** | R6, R9 |
 | C7 | Off-budget and controlled entities: the rescue squad's 2020 financial review; trust accounts | **Low–Medium** | R9 |
 | C8 | Budget-process signals: recurring emergency appropriations, Chapter 159 insertions up from 3–7 a year to 25, year-end spending, flat surplus, levy at the cap | **Low** (each alone is routine) | R2, R3, R8 |
@@ -35,6 +35,7 @@ Sources: `file.pdf p.N` is a document in `data/` (see `data/MANIFEST.csv`). "ELE
 |---|---|---|
 | 2023-10-19 | ANTONELLI KANTOR RIVERA (type BUSINESS/CORP) gives $300 to Petracco's committee | ELEC row 301 |
 | 2023-12-05 | RES 305-23: "Award of Non-Fair and Open contract to Ramon E. Rivera Esq., for Labor Counsel", $75,000, Dec 1, 2023 – Dec 31, 2024 (47 days after the gift) | agenda + resolution, `pay_to_play_timing.csv` |
+| (added 2026-12-29) | The $300 gift also fell inside the term of the firm's previous non-fair-and-open labor-counsel award, RES 350-22 ($75,000, Dec 1, 2022 – Dec 31, 2023), and the same night as RES 305-23 the Board approved RES 304-23, a $45,000 change order to the firm's legal-services contract | `2022-12-06_agenda_BOC_Agenda_-_12-6-22_bf2263.pdf` p.4; `2023-12-05_agenda_BOC_Agenda_-_12-5-23_d2c9a4.pdf` p.3 |
 | 2024-04-04 | The firm gives $1,000 to Petracco's committee, **during the contract term** | ELEC row 316 |
 | 2024-10-15 | RES 294-24: non-fair-and-open labor counsel for 2025, for the Department of Public Safety, which Petracco directs. The resolution says the firm "certifies that the firm has not made any reportable contributions to a political or candidate's committee in the Township of Nutley in the previous one year" | `2024-10-15_resolution_BOC_Resolutions_-_10-15-24_35b8d1.pdf` p.25 |
 
@@ -45,7 +46,7 @@ Sources: `file.pdf p.N` is a document in `data/` (see `data/MANIFEST.csv`). "ELE
 ### C1b. Dassa-Haines Architectural Group, **High**
 
 - 2024-03-21: DASSA HAINES ARCHITECTURAL GROUP LLC (BUSINESS/CORP) gives $250 to Tucci's committee (ELEC row 973), and Joseph Haines (employer "Dassa Haines Arch Group") gives $250 the same day (row 1008).
-- 2024-11-07: RES 323-24, "Award of a non-fair and open contract to Dassa-Haines Architectural Group, LLC", $38,000, architectural services for the Department of Parks and Public Property, which Tucci directs. The resolution refers to a Business Entity Disclosure Certification (`2024-11-07_resolution_BOC_Resolutions_-_11-7-24_307a8a.pdf` p.11).
+- 2024-11-07: RES 323-24, "Award of a non-fair and open contract to Dassa-Haines Architectural Group, LLC", $38,000, architectural services for the Department of Parks and Public Property, which Tucci directs. The resolution says the firm "completed and submitted a Business Entity Disclosure Certification which certifies that said corporation has not made any reportable contributions … in the previous one year"; its next clause names Viridian Environmental Consultants, apparently a copy error (`2024-11-07_resolution_BOC_Resolutions_-_11-7-24_307a8a.pdf` p.11; quote added 2026-12-29).
 - The firm's gift is $250, above the $200 threshold and 231 days before the award.
 
 **Innocent explanation / what settles it:** a refund within 60 days; the certification itself (`05` items 1–2).
@@ -57,11 +58,11 @@ Sources: `file.pdf p.N` is a document in `data/` (see `data/MANIFEST.csv`). "ELE
 - 2025-01-07: RES 8-25, non-fair-and-open tax-appeal counsel, $42,000. The resolution says the firm has "not made any reportable disqualifying contributions…".
 - Earlier: $1,000 each on 2020-03-16.
 
-**Why only Medium.** These are gifts by individuals. They count against the firm only if the person owns more than 10% of it (N.J.S.A. 19:44A-20.7). The 2023 amendment's text is unclear on that attribution. Ownership is not in the record. **What settles it:** the firm's ownership disclosure (Chapter 271 form); a refund record.
+**Why only Medium.** These are gifts by individuals. They count against the firm only if the person owns or controls more than 10% of it (N.J.S.A. 19:44A-20.6; "interest" is defined in 20.7). Section 20.6 was not amended in 2023, so the rule still applies (corrected 2026-12-29: round 1 cited 20.7 and called the 2023 text unclear). Ownership is not in the record. **What settles it:** the firm's ownership disclosure (Chapter 271 form); a refund record.
 
 ### Control case: Thomas Greco
 
-Greco gave $500 gifts in 2019–2020 (to Tucci, Petracco and Scarpelli). His first non-fair-and-open award came on 2021-11-30, more than a year later, so the statute was not triggered. This shows the check does not flag every donor.
+Greco gave $500 gifts in 2019–2020 (to Tucci, Petracco and Scarpelli). His firm's first non-fair-and-open award, RES 323-21 (2021-11-30), was for $5,000, under the $17,500 line. The first above it, RES 299-24 ($81,000, 2024-10-15), came more than four years after his last gift (2020-03-10), so the statute was not triggered (corrected 2026-12-29: round 1 gave the 2021 award as the reason). This shows the check does not flag every donor.
 
 ---
 
@@ -71,11 +72,11 @@ Greco gave $500 gifts in 2019–2020 (to Tucci, Petracco and Scarpelli). His fir
 
 - **The deal.** The Township bought the building for $9.8M from 777 Nutley LLC and 413 Nutley LLC. The owners named in this repo's records are Grogan, Gerard Tucci (who signed the deed), Gambino and Canella. On 2025-09-16 Commissioner Tucci said: "I have a brother who is part of an investment group who actually purchased that property" (`2025-09-16_minutes_BOC_Minutes_-_9-16-25_c9bd55.pdf` p.49).
 - **Built outside public bidding.** On 2025-01-07 Commissioner Evans said "the seller has the ability to do these renovations and do it much quicker than if we were to do it through public contracting law which we don't have to do" (`2025-01-07_minutes_BOC_Meeting_Minutes_-_1-7-25_414b6d.pdf` p.20). The Township said the cost would be met from the Board of Education's lease payments plus On3 PILOT revenue, with no residential tax increase ([Patch, Jan 10, 2025](https://patch.com/new-jersey/belleville/nutley-buys-building-school-district-no-tax-increase-officials); [nutleynj.org](https://www.nutleynj.org/news/post/20572/)).
-- **The abstention claim vs the record.** On 2025-09-16 Evans said Tucci "has not participated in any votes, and on every item of the payments … on our bill list, he has abstained from voting on that item" (same minutes, p.46). The minutes show Tucci voting aye on the whole bill list on Jan 21, 2025 (a list that included $2.5M for the building), on Apr 1 and Jul 1, 2025, and on RES 271-24. The minutes may not record an abstention on a single line inside a list vote, so they cannot settle whether he abstained line by line; the clerk's roll-call record would.
-- **The money.** Payments found in 2025 total $9,030,000, which is $770,000 short of the price. Minutes are missing for two meetings, which may hold the rest.
+- **The abstention claim vs the record.** On 2025-09-16 Evans said Tucci "has not participated in any votes, and on every item of the payments … on our bill list, he has abstained from voting on that item" (same minutes, p.46). The minutes show Tucci seconding and voting a plain "Aye" on the whole bill list on Jan 21, 2025 (a list that included $2.5M for the building), Apr 1 ($255,000) and Jul 1, 2025 ($425,000): $3,180,000 in all. The minutes **do** record line-item abstentions when he states them: on May 6, Jun 3, Jun 17 and Jul 15, 2025 he voted "Aye, with the exception of Item Number 25-00890" ($2,642,000). He was absent on May 20 and Aug 5 ($1,490,000), and no minutes are online for Mar 18 and Sep 2 ($1,718,000) (`reports/payment_abstentions.csv`; `who_sells_to_whom.md` §2.1). He also voted aye on RES 271-24 (Oct 1, 2024, up to $150,000 to study "acquiring property for public use", no property named), which is not a payment vote. Only the meeting audio could show an exception spoken but not transcribed (corrected 2026-12-29: round 1 said the minutes may not record line-item abstentions; they do).
+- **The money.** Posted 2025 bill lists show $9,030,000 paid, $770,000 short of the price. The 2025 audit's analysis of General Capital Fund cash shows $9,800,000 disbursed for Ord. 3574 in 2025 ($8,000,000 note proceeds plus $1,800,000 from the Capital Improvement Fund), with nothing left unexpended (`undated_financial_2025_Audit_14b4b2.pdf` p.113, C-3; p.114, C-4). The $770,000 was therefore paid in 2025 outside the posted bill lists, most likely at the Dec 1, 2025 closing. The two meetings without minutes (Mar 18, Sep 2) do have bill lists, and their payments are already in the $9,030,000 (corrected 2026-12-29: round 1 suggested the missing minutes might hold the rest).
 - **The bigger picture.** The Parks column of the bill lists rose from $10.3M (2020) to $21.3M (2026) (`department_columns_by_year.csv`). Some of that is likely this building.
 
-**Why it matters (R4, R7).** A purchase-with-renovation lets a seller do construction that, done by the Township, would be publicly bid (N.J.S.A. 40A:11). The Local Government Ethics Law (40A:9-22.5) bars an official from acting where a relative has an interest.
+**Why it matters (R4, R7).** A purchase-with-renovation lets a seller do construction that, done by the Township, would be publicly bid (N.J.S.A. 40A:11). The Local Government Ethics Law (40A:9-22.5(d)) bars an official from acting where he, a member of his "immediate family" (only a spouse or dependent child in the same household, 40A:9-22.3) or a business he has an interest in has a financial or **personal involvement** that might reasonably be expected to impair his objectivity. A brother is not immediate family, so the question is the broader personal-involvement test, which the Local Finance Board decides (corrected 2026-12-29: round 1 said "a relative").
 **What settles it:** the contract of sale, appraisals, renovation scope and invoices, the closing statement, any Local Finance Board approval, and the vote record per payment (`05` item 4).
 
 ---
@@ -86,12 +87,12 @@ N.J.S.A. 40A:4-59 lets the board transfer the prior year's appropriation reserve
 
 | Measure | Adopted | Reserves of | Largest line | Note |
 |---|---|---|---|---|
-| RES 277-19 | 2019-11-07 | 2018 | $1,375,000 (from 8-01-802-200) | `2019-11-07_resolution_Resolutions_535108.pdf` p.30 |
+| RES 277-19 | 2019-11-07 | 2018 | $1,375,000 is the total, paid **to** the Capital Improvement Fund (8-01-802-200); the largest source line is Group Insurance (8-01-526-200), $700,000 (corrected 2026-12-29) | `2019-11-07_resolution_Resolutions_535108.pdf` pp.30–31 |
 | RES 309-23 | 2023-12-05 | 2022 | $280,000 | agenda total $1,500,000, labelled "2024 Budget" |
-| RES 327-24 | 2024-11-07 | 2023 | $310,000 (Garbage) | agenda total $1,890,000; agenda lists it as 326-24 |
-| RES 161-25 | 2025-06-17 | 2024 | $180,000 (Garbage) | |
+| RES 327-24 | 2024-11-07 | 2023 | $450,000 (Group Insurance); Garbage $310,000 (corrected 2026-12-29) | agenda total $1,890,000, all to the Capital Improvement Fund; agenda lists it as 326-24 |
+| RES 161-25 | 2025-06-17 | 2024 | $600,000 (Group Insurance); Garbage $180,000 (corrected 2026-12-29) | $2,000,000, all to the Capital Improvement Fund |
 
-Commissioner Evans (Revenue and Finance) introduced all four. No audit recommendation mentions them (`reports/audit_recommendations.csv`).
+Commissioner Evans (Revenue and Finance) introduced all four. Every one moves reserves **into the Capital Improvement Fund** (`06` §3). The audits record them in the prior-year reserve schedules and in the Capital Improvement Fund schedule (C-6) but make no comment or recommendation (`reports/audit_recommendations.csv`) (corrected 2026-12-29: round 1 said no audit mentions them).
 **Innocent explanations.** The reserves may have been formally cancelled and re-dedicated by another route; the statutory citation may be boilerplate; the Division may have approved them. **What settles it:** the CFO's and auditor's explanation and the year-end reserve schedules in the Annual Financial Statement (`05` item 3).
 
 ---
@@ -104,7 +105,7 @@ Commissioner Evans (Revenue and Finance) introduced all four. No audit recommend
 - O'Toole Scrivo On3 counsel: $50,000 grew to $148,516 (RES 140-26).
 - Millennium Strategies: RES 359-22, +225%.
 
-**29 contracts started at or under $17,500 and were later pushed above it**; 17 of them are Viridian Environmental. Starting below the pay-to-play threshold and then amending upward is a known way to avoid fair-and-open procurement. It is also what happens when work turns out bigger than expected.
+**29 change-order resolutions left a contract that started at or under $17,500 above that line. They cover about 15 contracts, 5 of them Viridian Environmental's** (corrected 2026-12-29: round 1 counted change orders as contracts and reported "29 contracts, 17 Viridian"; see `06` §6). Starting below the pay-to-play threshold and then amending upward is a known way to avoid fair-and-open procurement. It is also what happens when work turns out bigger than expected.
 **What settles it:** the anticipated-value certifications and each amendment's justification (`05` item 5).
 
 **One-bidder awards.** `bid_actions.csv` shows 17 awards on a single bid, totalling $5.2M, including Future Sanitation's 2014 solid-waste contract of $4.734M (RES 256-14). A single bid is legal but limits price competition.
@@ -113,9 +114,9 @@ Commissioner Evans (Revenue and Finance) introduced all four. No audit recommend
 
 ## C5. Montillo Electric LLC
 
-- Nutley's contracts with "Montillo Electric LLC, 319 Ridge Rd, Lyndhurst" were publicly bid: RES 321-23 (electrical, $90,000), RES 136-24 (generator, $1,124,000), RES 278-24 (extension) and RES 278-26 (time extension). Payments total $1,148,455 for 2024–2026, of which $903,764 was in 2025.
+- Nutley's contracts with "Montillo Electric LLC, 319 Ridge Rd, Lyndhurst" were not non-fair-and-open awards (RES 321-23 is described as fair-and-open; the agenda text does not state how the generator contract was awarded; corrected 2026-12-29: round 1 said all were publicly bid): RES 321-23 (electrical, $90,000), RES 136-24 (generator, $1,124,000), RES 278-24 (extension) and RES 278-26 (time extension). Payments total $1,148,455 for 2024–2026, of which $903,764 was in 2025.
 - On May 30, 2025 the Local Finance Board issued a Notice of Violation against former Lyndhurst Commissioner John Montillo Jr. He had voted on at least four school-related matters while the school district paid his company, Montillo Electric, LLC, $168,835 (2012–2017). The fine was waived ([Transparency NJ, July 25, 2025](https://transparencynj.com/2025/07/25/former-lyndhurst-commissioner-found-to-have-violated-ethics-rules-but-state-agency-waives-fine-due-to-vague-attorney-conversation/)).
-- **The link to Nutley's vendor rests on the name and the Lyndhurst address only.** Nothing ties any Nutley official to the company. The concern is due diligence: whether Nutley's bid review looked at the company's ethics history and at the generator contract's extensions.
+- **The link to Nutley's vendor rests on the name and the Lyndhurst address only.** Nothing ties any Nutley official to the company. (Updated 2026-12-29: round 2 confirmed the identity from the company's own website and found no gifts from Montillo to any Nutley commissioner; `06` §4.) The concern is due diligence: whether Nutley's bid review looked at the company's ethics history and at the generator contract's extensions.
 
 ---
 
@@ -139,7 +140,7 @@ Commissioner Evans (Revenue and Finance) introduced all four. No audit recommend
 - Chapter 159 grant insertions: 3–7 a year in 2016–2022, then 10 (2023), 12 (2024), 25 (2025) and 25 (2026).
 - Year-end spending: Nov–Dec share of purchasing was 10–25%, highest in 2021 (24.8%).
 - Surplus anticipated in the budget stays flat at about $4.6M–5.5M.
-- The levy rose from $43.88M (2025) to $47.02M (2026). The 2024 levy sat exactly at the cap, using a $1.78M cap bank.
+- The levy rose from $43.88M (2025) to $47.02M (2026). The 2024 levy sat exactly at the cap, using a $1.78M cap bank. The 2025 levy ($43,876,408.12) also equals its maximum allowable, with a $1,862,161 capital-improvements exclusion; the 2026 levy is $1,823,456 under its cap (`reports/levy_cap.csv`; added 2026-12-29).
 
 See `04` for how each was measured.
 
@@ -151,7 +152,7 @@ The annual audit is a compliance audit. It is not a fraud examination, and the a
 - 2024: #2, the tax-abatement reconciliation (C6).
 - 2025: #2, "ensure proper record retention and adherence to public contracts law".
 
-None mentions the four late reserve transfers (C3), the pay-to-play timing (C1), or 777 Bloomfield (C2). The 2025 public-contracts finding is worth asking about directly: which contracts prompted it?
+None comments on the reserve transfers (C3; the audits record them in their schedules, without comment or recommendation), the pay-to-play timing (C1), or 777 Bloomfield (C2) (corrected 2026-12-29). The 2025 public-contracts finding is worth asking about directly: which contracts prompted it?
 
 ## C10. Name-match items (low priority)
 

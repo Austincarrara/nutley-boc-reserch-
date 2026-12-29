@@ -60,6 +60,9 @@ Paid = bill lists, 2016 on. Votes = recorded votes on measures naming the firm, 
 | Diamond Spring | owned 116 Harrison Street | Robert Grogan; John Canella; Vitali Feldman | $0.00 | 18 | 90 | 0 | 2 | TUCCI 2 | 0 |  |
 
 
+*Correction (2026-12-29):* the O'Toole Scrivo row's gifts include 5 ($3,948.00, to KELLY and TUCCI) whose donors list O'Toole Fernandez Weiner Van Lieu, an earlier and different firm, as employer; a name match, not the firm. Gifts from people listing O'Toole Scrivo itself: 4 ($4,000.00). See reports/CORRECTIONS.md.
+
+
 The ten best-paid sellers took $42,763,434.63 of the $90,043,671.15 paid to 112 sellers (47%). See [who_sells_to_whom.md](who_sells_to_whom.md) for owners and deeds.
 
 ## 2. Votes by members on firms they had a stated tie to
