@@ -1,3 +1,146 @@
+# Connection map: how the areas link up
+
+Built December 29, 2026. This section is new. An interactive version is the Page "Nutley Board of Commissioners – Connection Map" (https://cursor.com/canvas/store-abf18007-c0fa-4100-ba79-9d71d00b0a8c/82400915-fc56-44f9-b452-05415685cce1). The earlier write-up (December 24) follows below it, unchanged.
+
+Everything here comes from public records: Township minutes, agendas, resolutions, ordinances and bill lists; ELEC campaign reports; ELEC pay-to-play filings (Form BE, 2019–2025, in `/workspace/elec-p2p`); financial disclosure statements; and land-use records already in this repository. A connection is a documented fact, not an accusation. Most of them have an ordinary explanation, which is given against each one.
+
+## How the map was made
+
+`research/build_network.py` reads the database and the ELEC files and writes two tables:
+
+- `data/network_nodes.csv`: 3,613 nodes. They are 1,104 firms, 969 people, 819 measures, 283 findings, 169 companies (from business filings), 151 public bodies, 70 properties, 40 political committees and 8 officials.
+- `data/network_edges.csv`: 8,781 edges. Each one has a source.
+  - Votes: 3,213 voted_on, 374 absent_for and 19 abstained_on edges, plus 819 sponsored.
+  - Money and contracts: 894 awarded_contract, 888 donated_to (from committee reports), 628 paid_by_township, 64 vendor_reported_gift (a gift a vendor itself reported to ELEC) and 48 reported_contract_with.
+  - Jobs, roles and ownership: 369 employed_by, 185 income_from, 175 appointed_to, 175 owns and 124 officer_of.
+  - Property and land use: 60 party_to_deal, 30 represented, 26 located_at, 16 appeared_for, 15 partner_of and 1 registered_agent_for.
+  - Links to findings: 539 appears_in_finding.
+  - Same or possibly same person: 36 same_person and 80 possibly_same_as.
+  - Family: 3 related_to.
+
+How names were matched:
+
+- Firm names were matched after removing punctuation and endings such as Inc. and LLC. Known spelling variants were joined by hand (the Piro firm, the Inglesino firm, the Township and the Board of Education).
+- A person's name was joined across tables only when a second fact matched, usually a shared employer or firm. Those links are called same_person and marked "probable".
+- A person whose name matched but nothing else did stays a separate node, linked by a "possible" possibly_same_as edge. These links are never used as evidence below.
+- Each finding was linked to the people and firms named in its own text.
+- Pay-to-play gifts were kept only where the recipient is a Nutley official or a local or county committee (Nutley, Essex, Belleville, Bloomfield, Clifton, the 28th District). Gifts to committees elsewhere are counted on the firm's node but not drawn.
+- The ELEC pay-to-play tables repeat each gift once for every contract a firm reports, so gifts were de-duplicated before they were counted.
+
+Centrality was measured on the people-and-money graph, leaving out roll-call votes. Leaving out the officials, the nodes that link the most separate parts of the map are:
+
+- the Planning Board, the Board of Education and the Zoning Board
+- Nutley Park ShopRite (land use, donations and redevelopment)
+- Pennoni Associates (engineering, donations, findings)
+- several land-use board members and applicants' professionals
+- Gaccione Pomaco
+- 777 Nutley, LLC
+
+Of the officials, Commissioner Evans touches all seven themes.
+
+## Top connections not stated in any earlier finding
+
+Each one was checked against the source files named. "Confidence" means how sure we are that the facts are right and connected, not how serious they are.
+
+### 1. Pennoni's Essex County party gifts while Ordinance 3403 was in force
+
+- **What the records show.**
+  - ORD 3403 was adopted on 2018-12-04. Evans introduced it. It barred the Township from giving a professional services or extraordinary unspecifiable services contract to a business that, in the year before, gave more than $500 in a calendar year to a County of Essex political or party committee (2018-12-04_ordinance_Ord_3403_Adopt_becc10.pdf pp.2–4).
+  - Pennoni's own pay-to-play filings list gifts to "Essex County Victory 2020, JCC" (a joint candidates committee): $600 on 2020-02-13, $3,000 on 05-28, $2,000 on 07-23 and $1,000 plus $2,000 on 10-15. That is $8,600 in all (P2P_2020_Contributions.csv rows 4615, 4624, 4633, 4668, 4669).
+  - It also gave $400 to the "Essex County Democratic Comm, CPC" on 2019-04-04 (P2P_2019 row 6215), $500 to "Essex County Victory 2023, JCC" on 2021-09-30 (P2P_2021 row 5742) and $900 to DiVincenzo for Essex County Executive on 2022-02-24 (P2P_2022 row 5284).
+  - Other "Victory 2020/2021/2022, JCC" gifts do not name a county, so they are not counted here.
+  - The Commission then re-appointed Pennoni as Township engineer: RES 283-20 on 2020-12-01 ($165,000, Scarpelli sponsoring, 5–0; 2020-12-01 agenda p.3) and RES 350-21 on 2021-12-07 (5–0).
+  - ORD 3539 repealed 3403 on 2024-01-16, citing the State's Elections Transparency Act, which voided local pay-to-play rules from 2023-01-01 (2024-01-16_ordinance_BOC_Ord_3539_Adopt_96f775.pdf p.1).
+- **Why it is new.** GIFT_LIMITS_AND_OVERSIGHT.md lists the county-party test under 3403 as "not tested". This is that test.
+- **Innocent explanation.** A joint candidates committee may not count as a "County of Essex political committee" under the ordinance. The firm may also have filed the sworn statement the ordinance required and been cleared.
+- **Confidence: high** for the facts. Whether they broke the ordinance is an open legal question.
+
+### 2. The labor counsel's county-party gifts before its first Nutley award
+
+- **What the records show.**
+  - Antonelli Kantor Rivera first got the Township's labor counsel work under RES 350-22 on 2022-12-06 (Petracco sponsoring). It was renewed under RES 305-23, 294-24, 322-25 and 295-26, and the Township paid it $276,805 over 2023–26.
+  - Its 2022 filing lists $600 to DiVincenzo on 01/23/2022 (P2P_2022 row 265), $350 to the "Essex County Democratic Committee (Victory 2022)" on 08/05/2022 (row 276) and $500 to "Victory 2022" on 11/01/2022 (row 293).
+  - In 2023 it gave the Essex County Democratic Committee $3,000 (02/24), $1,500 (05/23) and $2,500 (11/08) (P2P_2023 rows 277, 301, 321).
+- **Why it is new.** The firm's gifts to Petracco were known. Its county-party gifts in the year before its first contract, while 3403 still applied to 2022 awards, were not.
+- **Innocent explanation.**
+  - Only $350 is plainly to the county party. The $500 "Victory 2022" gift may be a different committee, so the $500 limit may not have been passed.
+  - The 2023 gifts fall inside the period the State law voided.
+- **Confidence: medium.**
+
+### 3. Chasan Lamparello: Board of Education work and Tucci gifts dated after the election
+
+- **What the records show.**
+  - Chasan Lamparello Mallon & Cappuzzo reports Nutley Public Schools contracts of $11,476.50 (P2P_2024_Contracts row 3486) and $110,020.50 (P2P_2025_Contracts row 6950). It also reports Passaic Valley Sewerage Commission (PVSC) work in every year from 2019 to 2025.
+  - The firm reports these gifts to Tucci's committee: $1,800 from Thomas R. Kobin on 02/25/2020 (P2P_2020 row 701), $2,000 from the firm on 03/01/2024 (P2P_2024 row 1155) and $1,000 from Thomas R. Kobin on 03/14/2024 (row 1188).
+  - Tucci's committee records the $2,000 from the firm and a $1,000 gift from Lisa Kobin both on 2024-06-04, after the May 2024 election, and Kobin's $1,800 on 2020-04-07 (campaign_contributions rows 969, 968, 1071; tucci_2024_3839444.pdf).
+- **Why it is new.** The December 24 write-up says no Township work was found for this firm. The school-district contracts and the mismatch between the two sets of dates are new.
+- **Innocent explanation.** The Board of Education is a separate body that the Commission does not vote on. Tucci was also a PVSC commissioner, which would explain the tie. The dates may just differ between when a gift was given and when it was deposited.
+- **Confidence: high** for the facts. The meaning is unclear.
+
+### 4. The Township's ballot printer gives heavily to the Essex County Democratic Party
+
+- **What the records show.**
+  - The Township paid Reliance Graphics $13,950 (2016-05-03 bill list p.2), $25,122.81 (2020-06-04 p.1) and $28,250 (2024-08-06 p.1). The 2020 contract is described as "Ballot printing and mailing".
+  - The firm's own filings list gifts to the Essex Democratic committees of $3,000 (2019), $21,750 (2020, "Victory 2020 Essex"), $5,000 (2021), $8,000 (2022), $9,500 (2023), $8,000 (2024) and $12,000 (2025). That is $67,250, mostly undated (rows 6799, 5051, 6381, 6008, 7772, 7287, 7747).
+- **Why it matters.** It joins election administration with county party money.
+- **Innocent explanation.** Printing is probably not a professional service under ORD 3403. The county's election printers are few, and this one gives across the county.
+- **Confidence: high** for the facts. **Concern: low.**
+
+### 5. Township professionals fund the County Executive while a commissioner holds a County job
+
+- **What the records show.**
+  - These gifts to DiVincenzo for Essex County Executive come from the firms' pay-to-play filings:
+    - O'Toole Scrivo, $15,600: Kevin O'Toole and Thomas Scrivo gave $2,600 each on 2022-03-29 and $5,200 each on 2025-04-25.
+    - The Inglesino partners, $3,000: six gifts of $500 on 2022-02-15.
+    - Pennoni, $1,500.
+    - Antonelli Kantor, $600.
+    - Neglia, $500.
+  - Commissioner Scarpelli is an Essex County employee (Executive Secretary, County Mental Health Advisory Board; see data/connections.csv).
+- **Innocent explanation.** These firms also work for the County and give widely. Nothing shows the gifts were tied to Nutley decisions.
+- **Confidence: high** for the facts. **Concern: low.**
+
+### 6. A Rent Leveling Board member reports rental and realty businesses
+
+- **What the records show.**
+  - Lori Ann Monaco's financial disclosures for 2020 (FDSFiles_19.pdf pp.32–33) and 2026 (FDSFiles_13.pdf pp.24–25) list "Rental Income FAP". They also list business interests in Franklin Avenue Properties, Monaco Realty LLC and List4Lower Realty LLC.
+  - The Rent Leveling Board hears landlords' applications for rent increases (ORD 3380, 2018).
+- **Why it is new.** She appears only in the name index. No finding links a landlord interest to this board.
+- **Innocent explanation.** Rent boards often include a landlord member on purpose. The 2018 rules on who sits on the board, and the board's minutes, were not found.
+- **Confidence: high** for the facts. **Concern: low to medium** until the minutes are read.
+
+### 7. Shared vendors with Belleville's governing team
+
+- **What the records show.**
+  - Neglia Engineering, Millennium Strategies (the Township's grant writer, paid $532,618) and CME Associates all report gifts to Belleville Mayor Melham's committees and to Belleville Victory in 2019–2025, according to their own filings.
+  - Tucci was Belleville's Township manager in 2016–2019, as stated in the December 24 write-up below.
+- **Innocent explanation.** Regional engineering and grant firms work for many nearby towns.
+- **Confidence: medium.** **Concern: low.**
+
+### 8. One architect links four themes
+
+- **What the records show.**
+  - Joseph Haines of Dassa-Haines Architectural Group shows up in four places:
+    - The firm is paid by the Township.
+    - He and the firm gave Tucci $250 each on 2024-03-21.
+    - He represented 777 Nutley's owners in 2025.
+    - He co-owns 285 Nutley Avenue with Jeff Blank. That is the house the fire department used for training under a hold-harmless agreement (RES 202-22; 2022-07-19 resolution p.4).
+  - A Joseph Haines is also a trustee of the Nutley Family Service Bureau, which the Township paid $515K. That last match rests on the name only.
+- **Why it is new.** Each piece is in some report. No single finding joins them.
+- **Confidence: probable.** The match to the Family Service Bureau trustee is **possible** only.
+
+## New leads
+
+1. Ask the Clerk for the sworn pay-to-play statements filed under ORD 3403 for Pennoni (2019–2022) and Antonelli Kantor (2022).
+2. Read the Essex County Democratic Committee and "Victory" joint committee reports. Check whether money passed through to Nutley candidates, and what party role Evans holds.
+3. Compare the Nutley Board of Education's vendors and contracts with the Township's: Chasan Lamparello, the Inglesino firm, Schenck Price and Acrisure. Lerch Vinci & Higgins (the Board of Education's auditor) gave the Essex County Democratic Committee $12,600.
+4. Look at the Rent Leveling Board's membership rules, minutes and recusals since 2018.
+5. Check which vendors Belleville and Nutley share, and how the work was awarded in each town.
+6. Look up the registered agents and members in the State business registry for every LLC in the property deals. The data now holds only one agent.
+7. Check the Library's deposits ($9.85M at Spencer Savings Bank) and its board.
+8. Compare when donors and committees each report a gift, for every vendor. Item 3 above shows the dates can differ.
+
+---
+
 # Connections in and outside the Township record
 
 Researched December 24, 2026. This adds outside sources to the Township database: Passaic Valley Sewerage Commission agendas and vendor lists, State pension files, federal loan records, news reports and a law firm's website. "None found" means not found in what I searched.
