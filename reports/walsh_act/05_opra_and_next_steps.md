@@ -30,3 +30,24 @@ Requests go to the Township Clerk under the Open Public Records Act (N.J.S.A. 47
 4. **Extend the firms list** in `report_walsh_act_checks.py` with every professional appointee in the reorganization resolutions, then rerun.
 5. **Consider a complaint only after the records are in.** If refunds are absent, pay-to-play questions go to ELEC and the Division of Local Government Services; LGEL questions to the Local Finance Board; procurement questions to the [Office of the State Comptroller](https://www.nj.gov/comptroller/) (which takes tips). That is a decision for the repo owner, not this report.
 6. **Charter options.** If the research leads to a question about the form itself, the Faulkner Act lets voters elect a charter study commission (N.J.S.A. 40:69A-1 et seq.). See `02` §A.3 for towns that changed.
+
+## C. Round 2 additions (Dec 29, 2026)
+
+These add to section A; items 1–15 still stand. See `06_round2_deep_dives.md` and `07_concerns_update.md`.
+
+| # | Record | Ask | Round-2 concern | Why |
+|---|---|---|---|---|
+| 16 | For RES 277-19, RES 1-21 (and rescinded RES 316-20), RES 98-22, RES 309-23, RES 327-24, RES 161-25 and RES 83-26: the CFO's request memo, the certification that each receiving reserve was "insufficient", and any DLGS approval or correspondence; the resolution that moved $280,000 of 2020 reserves (2021 audit p.105) | CFO; Clerk; DLGS | Rank 1 | Whether the sweeps into the Capital Improvement Fund had a lawful basis |
+| 17 | Why RES 309-23 moved $1,500,000 while the 2023 audit records $1,412,025 to the fund from 2022 reserves | CFO; auditor | Rank 1 | Reconcile an $87,975 gap |
+| 18 | 777 Bloomfield closing statement (Dec 1, 2025), the wire or check for the final ~$770,000, any escrow agreement, mortgage, lien or performance bond protecting payments made before title, and the title-insurance policy | CFO; Township attorney | Rank 3 | Where the last $770k went; what secured $9.03M paid before title |
+| 19 | PO 26-04166 ($15,000 to 777 Nutley, LLC, Dec 1, 2026 bill list) and PO 26-00157 ($1,750, Feb 3, 2026) with backup | Purchasing; CFO | Rank 3 | Purpose of post-closing payments to the seller |
+| 20 | The supplemental debt statement for the installment purchase (N.J.S.A. 40A:12-5) and the BAN closing documents for the $8,000,000 note of Mar 14, 2025 and its renewal | CFO | Rank 3 | Debt compliance; whether the lease covers interest |
+| 21 | Minutes (or recordings) of Mar 18, 2025 and Sep 2, 2025 | Clerk | Rank 3 | They approved $955,634 and $762,366 to 777 Nutley, LLC |
+| 22 | The Prism / PB Nutclif Master settlement under RES 141-25 and the settlement document under RES 144-25 ($177,996.71), with who pays whom | Township attorney; Clerk | Rank 4 | Terms, data-center use, PILOT effect |
+| 23 | Inglesino, Webster, Wyciskala & Taylor invoices 2022–2026 by matter | CFO | Rank 4 | About $2.89M paid since 2016 |
+| 24 | Any contract or purchasing agreement with Nutley Park ShopRite, and what the purchases were for | Purchasing | Rank 10 | Gifts to all five commissioners; yearly spend sometimes above $17,500 |
+
+### Next steps added in round 2
+- Item 2 above is partly answered: ELEC's live data (pulled Dec 29, 2026) shows no refund or adjustment for the C1 gifts. The R-1 PDFs remain worth getting.
+- Read the 2025 audit's improvement-authorization schedule (p.113–116) on the original PDF to confirm the column showing Ord. 3574 fully paid.
+- Pull NJ business-formation records for 777 Nutley, LLC, 413 Nutley, LLC, Viridian and Montillo Electric (paid service) and ELEC Business Entity Annual Disclosures (Form BE) for the three law/architecture firms.

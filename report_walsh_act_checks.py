@@ -5,6 +5,7 @@ question for a record request, not a finding: see reports/walsh_act/04_forensic_
 what it cannot show, and which record would settle it.
 
     python report_walsh_act_checks.py            # uses data/boc.sqlite3 (unpack seed/ first; see README)
+    python report_walsh_act_checks.py --round2   # only the round-2 checks (see 06_round2_deep_dives.md)
 """
 from __future__ import annotations
 
@@ -189,5 +190,171 @@ def main() -> None:
     one_bidder(c)
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Round 2 checks (reports/walsh_act/06_round2_deep_dives.md). Same rules: read-only, one CSV per check, every row is
+# a question for a records request, not a finding.
+# ---------------------------------------------------------------------------------------------------------------
+
+def norm(s: str | None) -> str:
+    return re.sub(r"[^A-Z0-9]", "", (s or "").upper())
+
+
+PUBLIC_BODIES = re.compile(r"COMMISSION|SEWERAGE|AUTHORITY|COUNTY|STATEOF|TOWNSHIP|BOARDOFED", re.I)
+AWARD_WORDS = re.compile(r"award|contract|agreement|change order|appoint", re.I)
+
+
+def pay_to_play_all(c: sqlite3.Connection) -> None:
+    """Every ELEC gift over $200 to a commissioner's candidate committee from a giver (or a giver's employer) that is
+    also a Township payee, set against (a) payments to that payee in the 365 days after the gift and (b) awards that
+    name the payee in the 365 days after the gift, split by whether the agenda text calls them non-fair-and-open.
+    Pairs come from the existing campaign_vendor_matches table (exact or near-exact normalized names), so no loose
+    word matching. Public bodies are dropped. 'over_300' marks gifts above the pre-2023 reportable threshold."""
+    gifts = c.execute("SELECT row_number, member_key, contributor, contributor_key, employer, employer_key, contributor_type,"
+                      " contribution_date, amount FROM campaign_contributions WHERE contribution_date IS NOT NULL AND amount > 200"
+                      ).fetchall()
+    awards = c.execute("SELECT DISTINCT meeting_date, measure_id, description, source_file, page_number FROM agenda_items "
+                       "WHERE item_type = 'resolution' AND meeting_date IS NOT NULL").fetchall()
+    awards = [(md, mid, desc, sf, pg, norm(desc)) for md, mid, desc, sf, pg in awards if AWARD_WORDS.search(desc or "")]
+    pays = collections.defaultdict(list)
+    for md, vendor, amt in c.execute("SELECT meeting_date, vendor, amount FROM payments WHERE meeting_date IS NOT NULL AND amount > 0"):
+        pays[norm(vendor)].append((md, amt))
+    rows = []
+    for basis, key, member, payee_names in c.execute("SELECT match_basis, name_key, member_key, payee_names FROM campaign_vendor_matches"):
+        if PUBLIC_BODIES.search(key or "") or len(key or "") < 8:
+            continue
+        payee_keys = {norm(p) for p in (payee_names or "").split(";") if norm(p)}
+        by_employer = basis.startswith("employer")
+        similar = "similar" in basis
+        for row, mk, who, wkey, emp, ekey, kind, gdate, amt in gifts:
+            if mk != member:
+                continue
+            k = ekey if by_employer else wkey
+            if not k or not (k == key or (similar and (k.startswith(key) or key.startswith(k)))):
+                continue
+            g = day(gdate)
+            paid = [(md, a) for pk in payee_keys for md, a in pays.get(pk, []) if 0 <= (day(md) - g).days <= 365]
+            hits = [(md, mid, desc, sf, pg) for md, mid, desc, sf, pg, nd in awards
+                    if key in nd and 0 <= (day(md) - g).days <= 365]
+            nonfair = [h for h in hits if NON_FAIR.search(h[2] or "")]
+            prior_nonfair = [mid for md, mid, desc, sf, pg, nd in awards
+                             if key in nd and NON_FAIR.search(desc or "") and 0 < (g - day(md)).days <= 365]
+            first = (nonfair or hits or [None])[0]
+            rows.append([gdate, row, member, who, emp or "", kind, f"{amt:.2f}", "yes" if amt > 300 else "no", basis,
+                         key, round(sum(a for _, a in paid), 2), len(paid), len(hits), len(nonfair),
+                         first[0] if first else "", first[1] if first else "",
+                         (day(first[0]) - g).days if first else "", (first[2] or "")[:160] if first else "",
+                         f"{first[3]} p.{first[4]}" if first else "", "; ".join(sorted(set(prior_nonfair)))])
+    rows.sort(key=lambda r: (-(r[13] > 0), -float(r[10]), r[0]))
+    write("pay_to_play_all_vendors.csv",
+          ["gift_date", "elec_sheet_row", "recipient", "giver_as_elec_lists", "employer_as_elec_lists", "elec_contributor_type",
+           "amount", "over_300", "match_basis", "vendor_key", "paid_next_365_days", "payment_lines_next_365_days",
+           "awards_naming_vendor_next_365_days", "non_fair_awards_next_365_days", "first_award_date", "first_award_measure",
+           "days_gift_to_award", "first_award_text", "first_award_source", "non_fair_awards_in_365_days_before_gift"], rows)
+
+
+def reserve_sweeps(c: sqlite3.Connection) -> None:
+    """Prior-year appropriation reserves moved into the Capital Improvement Fund (budget line 802), read two ways:
+    (1) the transfer resolutions (any year, any month) and (2) the 'Capital Improvement Fund' line in each audit's
+    schedule of prior-year appropriation reserves. N.J.S.A. 40A:4-59 allows prior-year reserve transfers only in the
+    first 3 months and only to reserves 'insufficient to pay the claims' of the prior year."""
+    rows = []
+    for sf, pg, md, text in c.execute(
+            "SELECT p.source_file, p.page_number, f.meeting_date, p.text FROM pages p JOIN processed_files f "
+            "ON f.source_file = p.source_file WHERE f.document_type = 'resolution' AND p.text LIKE '%Appropriation%Reserve%' "
+            "AND (p.text LIKE '%4-59%' OR p.text LIKE '%4-58%') ORDER BY f.meeting_date"):
+        nxt = c.execute("SELECT text FROM pages WHERE source_file = ? AND page_number = ?", (sf, pg + 1)).fetchone()
+        both = text + "\n" + (nxt[0] if nxt and "Resolution" not in nxt[0][:200] else "")
+        if "802-" not in both:
+            continue
+        m = re.search(r"No\.?\s*(\d+)-(\d+)", text)
+        num = ""
+        if m:  # OCR sometimes drops the last digit of the year suffix ("1-2]" for 1-21)
+            suffix = m.group(2) if len(m.group(2)) == 2 else (md[2:4] if md else m.group(2))
+            num = f"RES {m.group(1)}-{suffix}"
+        yr = re.search(r"(\d{4})\s+Appropriation\s+Reserve", text)
+        statute = "40A:4-59" if "4-59" in text else ("40A:4-58" if "4-58" in text else "")
+        to_cif = re.findall(r"802-2\d\d\s*\$?([\d,]+\.\d\d)", both)
+        rows.append(["resolution", md, num, yr.group(1) if yr else "", statute,
+                     md[5:7] if md else "", "; ".join(f for f in ("after March" if md and int(md[5:7]) > 3 else "",
+                                "reserves more than a year old" if md and yr and int(md[:4]) > int(yr.group(1)) + 1 else "") if f),
+                     "; ".join(to_cif), f"{sf} p.{pg}"])
+    for sf, pg, text in c.execute("SELECT source_file, page_number, text FROM pages WHERE source_file LIKE 'undated_financial_20%_Audit_%'"):
+        flat = text.replace("\n", " ")
+        for m in re.finditer(r'Excluded From "?CAPS"?:? ?Capital Improvement Fund ([\d,]+\.\d\d)', flat):
+            yr = re.search(r"Analysis of Balance December 31, (\d{4})", flat)
+            rows.append(["audit schedule", "", "", yr.group(1) if yr else "", "", "", "", m.group(1), f"{sf} p.{pg}"])
+    write("reserve_to_capital_sweeps.csv", ["record", "adopted", "measure", "reserves_of_year", "statute_cited", "month",
+                                            "flag", "amounts_on_802_lines", "source"], rows)
+
+
+def bloomfield_777(c: sqlite3.Connection) -> None:
+    """Every bill-list line to the 777 Bloomfield Avenue sellers, with a running total against the $9.8M price."""
+    rows, run = [], 0.0
+    for md, vendor, amt, po, sf, pg in c.execute(
+            "SELECT meeting_date, vendor, amount, po_number, source_file, page_number FROM payments "
+            "WHERE vendor_key LIKE '777NUTLEY%' OR vendor_key LIKE '413NUTLEY%' ORDER BY meeting_date"):
+        run += amt
+        rows.append([md, vendor, f"{amt:.2f}", po or "", f"{run:.2f}", f"{9_800_000 - run:.2f}", f"{sf} p.{pg}"])
+    write("bloomfield_777_payments.csv", ["meeting_date", "payee", "amount", "po_number", "running_total",
+                                          "left_of_9800000", "source"], rows)
+
+
+def vendor_ledgers(c: sqlite3.Connection) -> None:
+    """Bill-list lines and contract actions for the vendors named in 06 (Montillo Electric, Viridian)."""
+    rows = []
+    for label, pat in (("Montillo Electric", "%MONTILLO%"), ("Viridian Environmental", "%VIRIDIAN%")):
+        for md, vendor, amt, po, sf, pg in c.execute(
+                "SELECT meeting_date, vendor, amount, po_number, source_file, page_number FROM payments "
+                "WHERE vendor_key LIKE ? AND amount > 0 ORDER BY meeting_date", (pat,)):
+            rows.append([label, "payment", md, "", vendor, f"{amt:.2f}", po or "", f"{sf} p.{pg}"])
+        for md, mid, desc, sf, pg in c.execute(
+                "SELECT DISTINCT meeting_date, measure_id, description, source_file, page_number FROM agenda_items "
+                "WHERE description LIKE ? OR description LIKE ? ORDER BY meeting_date",
+                (pat.replace("%", "%", 1), "%" + label.split()[0] + "%")):
+            rows.append([label, "agenda", md, mid, (desc or "")[:200], "", "", f"{sf} p.{pg}"])
+    write("vendor_ledgers_montillo_viridian.csv", ["vendor", "record", "date", "measure", "payee_or_text", "amount",
+                                                   "po_number", "source"], rows)
+
+
+def viridian_growth(c: sqlite3.Connection) -> None:
+    """Viridian's change-order history: original contract size against the $17,500 pay-to-play line."""
+    rows = c.execute("SELECT meeting_date, measure_id, purpose, order_no, change_amount, original_amount, new_total, "
+                     "percent_of_original, source_file, page_number FROM change_orders "
+                     "WHERE contractor LIKE '%IRIDIAN%' ORDER BY meeting_date").fetchall()
+    out = [[md, mid, p, o, ch, orig, tot, pct, "yes" if (orig or 0) <= 17500 < (tot or 0) else "",
+            f"{sf} p.{pg}"] for md, mid, p, o, ch, orig, tot, pct, sf, pg in rows]
+    write("viridian_change_orders.csv", ["meeting_date", "measure", "purpose", "order_no", "change_amount",
+                                         "original_amount", "new_total", "percent_of_original",
+                                         "crossed_17500_with_this_order", "source"], out)
+
+
+def related_party_votes(c: sqlite3.Connection) -> None:
+    """Commissioner Tucci's recorded votes on measures that name the 777 Bloomfield sellers, the companies their
+    owners also held (Diamond Spring, 800 Nutley), or the buyer of the Diamond Spring site (Soho Park)."""
+    pat = ("%777 Nutley%", "%413 Nutley%", "%777 Bloomfield%", "%Diamond Spring%", "%Soho Park%", "%800 Nutley%",
+           "%789 Bloomfield%")
+    q = " OR ".join("description LIKE ?" for _ in pat)
+    measures = c.execute(f"SELECT DISTINCT meeting_date, measure_id, description FROM agenda_items WHERE {q}", pat).fetchall()
+    rows = []
+    for md, mid, desc in measures:
+        for vmd, com, vote, sf, pg in c.execute(
+                "SELECT meeting_date, commissioner, vote, source_file, page_number FROM votes WHERE measure_id = ? "
+                "AND upper(commissioner) LIKE '%TUCCI%'", (mid,)):
+            rows.append([vmd, mid, vote, (desc or "")[:180], f"{sf} p.{pg}"])
+    rows = sorted({tuple(r) for r in rows})
+    write("tucci_related_party_votes.csv", ["vote_date", "measure", "tucci_vote", "agenda_text", "source"], rows)
+
+
+def round2() -> None:
+    c = conn()
+    for fn in (pay_to_play_all, reserve_sweeps, bloomfield_777, vendor_ledgers, viridian_growth, related_party_votes):
+        fn(c)
+
+
 if __name__ == "__main__":
-    main()
+    if "--round2" in sys.argv:
+        round2()
+    else:
+        main()
+        round2()
+
