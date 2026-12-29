@@ -1,13 +1,13 @@
 # Weights and data fixes
 
-Written December 25, 2026, as the twenty-sixth review, and rescored in each review since. I measured how much each kind of evidence should count, repaired the payment lists, filled some gaps with labelled estimates and rescored every finding. There are now 234.
+Written December 25, 2026, as the twenty-sixth review, and rescored in each review since. I measured how much each kind of evidence should count, repaired the payment lists, filled some gaps with labelled estimates and rescored every finding. There are now 283.
 
 ## Answer
 
 - **The payment data had real holes.** About $12.2 million of payments were missing, and $3.3 million of payroll lines were counted as bills. Both are now fixed in a separate table.
 - **The findings mostly held.** About a dozen published totals moved, nearly all by about 5% or less. One firm's total was 24% too low, because I had missed misspelled versions of its name.
 - **Known schedules can fill some gaps.** School and sewer bills are paid in fixed amounts, so I can work out what two missing bill lists mostly held. That makes an innocent answer to the missing $770,000 for 777 Bloomfield Avenue more likely.
-- **Weights now rank every finding.** Fourteen of 231 score "High" on both scales, down from 26 before the error counts were rebuilt from tagged mistakes on December 28, 2026. Before the weights it was 28 of 127. The number moves a lot with one setting: my sums now stand at 0.72, under the line for "High". Last round they were at 0.78, and only thirteen findings made it. **Most of that jump is the line, not better evidence.** The same thing happened in the thirty-eighth review: nine older findings rose a grade, three of them into "High" on both, only because two new "not found" findings nudged that weight from 0.84 to 0.85.
+- **Weights now rank every finding.** Sixteen of 283 score "High" on both scales after the six research tracks were merged on December 29, 2026. Before the merge it was fourteen of 231, and 26 before the error counts were rebuilt from tagged mistakes on December 28, 2026. Before the weights it was 28 of 127. The number moves a lot with one setting: my sums now stand at 0.76, under the line for "High". Last round they were at 0.78, and only thirteen findings made it. **Most of that jump is the line, not better evidence.** The same thing happened in the thirty-eighth review: nine older findings rose a grade, three of them into "High" on both, only because two new "not found" findings nudged that weight from 0.84 to 0.85.
 - **The weights aren't a lie detector.** They would have flagged only one of the 35 past mistakes I tested. They show where to look first, not what is true.
 
 ## What I fixed in the data
@@ -82,11 +82,11 @@ Each finding gets three numbers, multiplied together:
 
 | Evidence | Weight | Where it comes from |
 |---|---:|---|
-| Printed words, votes and figures | 1.00 | Measured: 207 findings use it, and none failed because a page was misread |
+| Printed words, votes and figures | 1.00 | Measured: 246 findings use it, and none failed because a page was misread |
 | My transcript of a recording | 0.95 | My judgment. I checked the key quotes with a second, stronger program |
-| Two names, dates or IDs match | 0.68 | Measured: 6 of 19 needed correcting |
-| My own sums and comparisons | 0.72 | Measured: 21 of 75 |
-| "Not found" | 0.88, then cut again for missing records | Measured: 8 of 67 |
+| Two names, dates or IDs match | 0.74 | Measured: 6 of 24 needed correcting |
+| My own sums and comparisons | 0.76 | Measured: 21 of 90 |
+| "Not found" | 0.91, then cut again for missing records | Measured: 8 of 91 |
 | Outside records | 0.90 | My judgment. The script can't recheck them |
 | My reading of a law | 0.70 | My judgment. No lawyer or State office has confirmed any |
 
@@ -107,9 +107,9 @@ Each finding gets three numbers, multiplied together:
 
 Rank isn't the same as urgency. Letters 1 and 9 still go first, because one receipt can settle ZZ and a federal deadline falls on December 31.
 
-**How steady is the ranking?** I changed every weight at random 2,000 times. The top 14 stayed in the top 30 at least 65% of the time, and the whole top 20 at least 11% of the time. (I had written 98% for all 20, and that stopped being true when I added findings.) Below about rank 25 it is close to a toss-up, so don't read much into small differences there.
+**How steady is the ranking?** I changed every weight at random 2,000 times. The top 14 stayed in the top 30 at least 57% of the time, and the whole top 20 at least 2% of the time. (I had written 98% for all 20, and that stopped being true when I added findings.) Below about rank 25 it is close to a toss-up, so don't read much into small differences there.
 
-**Would it have caught my mistakes?** Almost never. I scored each past mistake without letting it count toward its own weight. Only one of the 35 fell below the middle score: TT, the tax-deal shortfall, which also leaned on my reading of a law. The weights had moved it out of my top ten before I found the innocent answer. All 35 came from sums, matches or missing records, but 149 of the 231 findings rest on at least one of those. Checking the source is still the only real test.
+**Would it have caught my mistakes?** Almost never. I scored each past mistake without letting it count toward its own weight. Only one of the 35 fell below the middle score: TT, the tax-deal shortfall, which also leaned on my reading of a law. The weights had moved it out of my top ten before I found the innocent answer. All 35 came from sums, matches or missing records, but 187 of the 283 findings rest on at least one of those. Checking the source is still the only real test.
 
 ## My errors this round corrected
 
@@ -408,3 +408,14 @@ Result: the finding holds. The notices may still have run in a newspaper.
 ### FFFFFFFFF (ranks 15–16): yearly profit reports
 
 A new search of every stored page for "excess profit", "allowable profit" and "excess net profit" finds those phrases only in the stored text of State laws. "Annual audit report" in Township records refers to the Township's own audit, such as RES 236-24 and RES 200-25 on corrective action plans. No posted record found mentions a profit report from a tax-deal owner. The finding holds, with the same limit: the reports may be at Town Hall without being posted.
+
+## Merging the six research tracks (December 29, 2026)
+
+The model branch and the five research tracks (fund flows, procurement, payroll, redevelopment, transparency) were merged into one branch, and every finding was rescored with the tagged-mistake weights.
+
+- **Findings:** 231 before the merge, 283 after. The tracks' own index rows were kept as written: OOOOOOOOO, PPPPPPPPP and QQQQQQQQQ (procurement), PY0a to PY0d (payroll), RDA to RDE (redevelopment) and TR1 to TR10 (transparency). Thirty findings that the tracks had kept out of the index were added: FF1 to FF20 from [tracks/fund_flows_findings.csv](tracks/fund_flows_findings.csv), PR1 to PR4 from [tracks/procurement.md](tracks/procurement.md), and PY1 to PY4, PY6 and PY7 from [tracks/payroll.md](tracks/payroll.md). PY5 is a note that the police and fire contracts were found, not a question, so it has no row.
+- **Records on file for the added "not found" rows:** 0.9, the value the tracks used for their own rows, except FF16, which rests on 2026 votes and uses the measured 0.51.
+- **Weights:** the error counts still come from the tagged mistakes, but more findings now use each kind of evidence, so the measured weights rose: sums and comparisons 0.76 (21 of 90), "not found" 0.91 (8 of 91), matches 0.74 (6 of 24).
+- **"High" on both scales:** sixteen of 283, up from fourteen of 231. The two new ones are RRR and FF1. The top ten did not change.
+- **Steadiness:** the top 14 stayed in the top 30 at least 57% of the time, and the whole top 20 at least 2%. More findings crowd the top 30, so the order below the top ten is less steady than before.
+- **Labels:** every label is unique. The build now accepts three label shapes: letters only (for example QQQQQQQQQ), two letters and a number with an optional lower-case letter (FF1, PR1, PY0a, TR10), and numbers.

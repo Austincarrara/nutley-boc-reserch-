@@ -30,7 +30,7 @@ Ten fund-flow items I checked turned out to be normal. They are listed at the en
 | 6 | FF6 | Current Fund held up to $19.5 million owed to the trust and capital funds | $19,489,640.89 at end of 2023 | High | Funds shared bank accounts; the debts were printed and repaid in 2024 |
 | 7 | FF7 | Twelve small reserves untouched for 8 to 13 years | $175,839.99 | High | Restricted money that can't be spent elsewhere; closing it may need the grantor or the State |
 
-Labels FF1 to FF7 are listed in [fund_flows_findings.csv](fund_flows_findings.csv), in the same columns as `data/findings_index.csv`. I kept them out of that file because it feeds the project's weighting and ranking checks, and four other tracks are adding findings at the same time. Merging them in is a separate step.
+Labels FF1 to FF7 are listed in [fund_flows_findings.csv](fund_flows_findings.csv), in the same columns as `data/findings_index.csv`. I kept them out of that file because it feeds the project's weighting and ranking checks, and four other tracks are adding findings at the same time. Merging them in is a separate step. On December 29, 2026 all twenty fund-flow findings, FF1 to FF20, were added to the index when the tracks were merged.
 
 ---
 
