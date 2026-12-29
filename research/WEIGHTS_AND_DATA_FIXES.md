@@ -7,8 +7,8 @@ Written December 25, 2026, as the twenty-sixth review, and rescored in each revi
 - **The payment data had real holes.** About $12.2 million of payments were missing, and $3.3 million of payroll lines were counted as bills. Both are now fixed in a separate table.
 - **The findings mostly held.** About a dozen published totals moved, nearly all by about 5% or less. One firm's total was 24% too low, because I had missed misspelled versions of its name.
 - **Known schedules can fill some gaps.** School and sewer bills are paid in fixed amounts, so I can work out what two missing bill lists mostly held. That makes an innocent answer to the missing $770,000 for 777 Bloomfield Avenue more likely.
-- **Weights now rank every finding.** Twenty-six of 231 score "High" on both scales. Before the weights it was 28 of 127. The number moves a lot with one setting: my sums now stand at 0.81, right on the line for "High". Last round they were at 0.78, and only thirteen findings made it. **Most of that jump is the line, not better evidence.** The same thing happened in the thirty-eighth review: nine older findings rose a grade, three of them into "High" on both, only because two new "not found" findings nudged that weight from 0.84 to 0.85.
-- **The weights aren't a lie detector.** They would have flagged only one of the 25 past mistakes I tested. They show where to look first, not what is true.
+- **Weights now rank every finding.** Fourteen of 231 score "High" on both scales, down from 26 before the error counts were rebuilt from tagged mistakes on December 28, 2026. Before the weights it was 28 of 127. The number moves a lot with one setting: my sums now stand at 0.72, under the line for "High". Last round they were at 0.78, and only thirteen findings made it. **Most of that jump is the line, not better evidence.** The same thing happened in the thirty-eighth review: nine older findings rose a grade, three of them into "High" on both, only because two new "not found" findings nudged that weight from 0.84 to 0.85.
+- **The weights aren't a lie detector.** They would have flagged only one of the 35 past mistakes I tested. They show where to look first, not what is true.
 
 ## What I fixed in the data
 
@@ -84,9 +84,9 @@ Each finding gets three numbers, multiplied together:
 |---|---:|---|
 | Printed words, votes and figures | 1.00 | Measured: 204 findings use it, and none failed because a page was misread |
 | My transcript of a recording | 0.95 | My judgment. I checked the key quotes with a second, stronger program |
-| Two names, dates or IDs match | 0.88 | Measured: 2 of 19 needed correcting |
-| My own sums and comparisons | 0.81 | Measured: 14 of 75 |
-| "Not found" | 0.86, then cut again for missing records | Measured: 9 of 67 |
+| Two names, dates or IDs match | 0.68 | Measured: 6 of 19 needed correcting |
+| My own sums and comparisons | 0.72 | Measured: 21 of 75 |
+| "Not found" | 0.88, then cut again for missing records | Measured: 8 of 67 |
 | Outside records | 0.90 | My judgment. The script can't recheck them |
 | My reading of a law | 0.70 | My judgment. No lawyer or State office has confirmed any |
 
@@ -107,9 +107,9 @@ Each finding gets three numbers, multiplied together:
 
 Rank isn't the same as urgency. Letters 1 and 9 still go first, because one receipt can settle ZZ and a federal deadline falls on December 31.
 
-**How steady is the ranking?** I changed every weight at random 2,000 times. The top 14 stayed in the top 30 at least 93% of the time, and the whole top 20 at least 65% of the time. (I had written 98% for all 20, and that stopped being true when I added findings.) Below about rank 25 it is close to a toss-up, so don't read much into small differences there.
+**How steady is the ranking?** I changed every weight at random 2,000 times. The top 14 stayed in the top 30 at least 65% of the time, and the whole top 20 at least 11% of the time. (I had written 98% for all 20, and that stopped being true when I added findings.) Below about rank 25 it is close to a toss-up, so don't read much into small differences there.
 
-**Would it have caught my mistakes?** Almost never. I scored each past mistake without letting it count toward its own weight. Only one of the 25 fell below the middle score: TT, the tax-deal shortfall, which also leaned on my reading of a law. The weights had moved it out of my top ten before I found the innocent answer. All 25 came from sums, matches or missing records, but 149 of the 231 findings rest on at least one of those. Checking the source is still the only real test.
+**Would it have caught my mistakes?** Almost never. I scored each past mistake without letting it count toward its own weight. Only one of the 35 fell below the middle score: TT, the tax-deal shortfall, which also leaned on my reading of a law. The weights had moved it out of my top ten before I found the innocent answer. All 35 came from sums, matches or missing records, but 149 of the 231 findings rest on at least one of those. Checking the source is still the only real test.
 
 ## My errors this round corrected
 
@@ -217,3 +217,79 @@ Yes for what it is used for: pointing to where to look first. The top ten is sta
 2. Report "High" with its margin, for example "26, or 18 if the later mistakes are counted", instead of one number.
 3. Show "chance it holds" beside the priority, so readers don't read a high rank as strong evidence.
 4. Keep a dated copy of the index each round, so later corrections can be checked against the rank a finding had before it was corrected.
+
+## Improvements built in (December 28, 2026)
+
+*Added on the local branch `boc-model-research-continued`. The section above records the checks made before these changes.*
+
+### 1. The error counts now come from tagged mistakes
+
+Each of the 51 mistakes in [HOW_RELIABLE_IS_THIS.md](HOW_RELIABLE_IS_THIS.md) is now tagged with the kind of evidence that failed, in [`data/mistake_evidence.csv`](data/mistake_evidence.csv), with a short reason for each tag. `build_research.py` counts the tags instead of using hand-set numbers, and fails if the tag file does not list exactly the mistakes in the log, in the same order. A new mistake therefore cannot be left out of the weights without the build saying so.
+
+The earlier counts (printed 0, math 14, "not found" 9, match 2) were set by hand and stopped changing after the mistake log reached 44 entries. Which mistakes they counted was never recorded, so the tags are my reading of each mistake, not a copy of the old assignment.
+
+| Tag | Mistakes |
+|---|---:|
+| Math: a wrong sum, count or comparison | 21 |
+| "Not found": a search missed a record that exists | 8 |
+| Match: a name, date, number or title matched wrongly | 6 |
+| Law reading | 1 |
+| Unclear: could fit more than one kind, or is an interpretation error rather than a misread page | 13 |
+| Not an evidence error: a duplicate label, and a mistyped search that gave the same answer once fixed | 2 |
+
+Unclear mistakes are not counted, as asked. No mistake was tagged as a misread page, so printed stays at 0.
+
+| Weight | Before | Now |
+|---|---:|---:|
+| Printed words, votes and figures | 1.00 | 1.00 |
+| My own sums and comparisons | 0.81 | 0.72 (21 of 75) |
+| "Not found" | 0.86 | 0.88 (8 of 67) |
+| Two names, dates or IDs match | 0.88 | 0.68 (6 of 19) |
+
+### 2. The High count, with its margin
+
+**14 of 231 findings now score "High" on both scales.** It was 26 before the counts were rebuilt. The twelve that dropped out are 1, 5, R, II, MM, ZZ, III, EEEE, DDDDD, GGGGG, YYYYYY and EEEEEEEEE. EEEE, still rank 3, is no longer "High" on the facts: its evidence score fell from 81% to 72%.
+
+The margin:
+
+| Variant | High on both |
+|---|---:|
+| Tagged counts, as now used | 14 |
+| Old hand-set counts | 26 |
+| All 13 unclear mistakes counted as math | 14 |
+| All 13 unclear mistakes counted as "not found" | 10 |
+| All 13 unclear mistakes counted as match | 14 |
+| Each measured weight at the bottom of its 95% interval | 10 |
+| Math weight raised to 0.80 | 22 |
+
+So the count is 14, and between 10 and 26 depending on how the unclear mistakes and the uncertainty in the weights are treated.
+
+### 3. Evidence score beside priority
+
+In [`data/findings_index.csv`](data/findings_index.csv), `chance_it_holds` (the evidence score) already sat directly before `priority`, and still does. The top-ten table in [START_HERE.md](START_HERE.md) now has an "Evidence score" column, so a high rank is not read as firm evidence. For example, EEEE is rank 3 with an evidence score of 72%.
+
+### 4. Dated snapshots
+
+- [`snapshots/findings_index_2026-12-28_before-tagged-weights.csv`](snapshots/findings_index_2026-12-28_before-tagged-weights.csv): the index as committed before the counts were rebuilt.
+- [`snapshots/findings_index_2026-12-28_tagged-weights.csv`](snapshots/findings_index_2026-12-28_tagged-weights.csv): the index after.
+
+Later corrections can be compared with the rank and evidence score a finding had in these files.
+
+### 5. Ties and a finding-level backtest
+
+**Ties.** The index has a new column, `tied_ranks`, giving the range of places shared by findings with the same priority. 221 of 231 findings are tied with at least one other. The single `rank` still breaks ties by label, so quoted ranks do not move for that reason.
+
+**Top ten.** It is unchanged: 8, JJJJ, EEEE, BBBBB, CCCCC, VVVVV, WWWW, XXX, NNNNN, PPPPPPP. Ranks 11 to 14 changed: 1, III, MM and R, which rest on a match, fell out of the top 20, and CCCCCCC, AAAAAA, DDDDDDD and NNNNNN moved up.
+
+**Steadiness fell.** The top 14 now stay in the top 30 at least 65% of the time (was 93%), and the top 20 at least 11% (was 65%). The lower match weight makes findings that rest on a match move more when the weights are varied.
+
+**Finding-level backtest.** The old backtest scored each mistake by its evidence type. The new one scores the finding itself, as it stood just before it was corrected, for the seven findings whose text was later corrected (10, SSS, TTT, TT, AAAAAA, NNNNNN, EEEEE). A finding counts as flagged if its evidence score was below the median of its index at that time.
+
+| | Flagged | AUC |
+|---|---:|---:|
+| As scored at the time | 4 of 7 | 0.679 |
+| Rescored with the tagged weights | 3 of 7 | 0.552 |
+
+AUC is the chance that a corrected finding has a lower evidence score than a random other finding; 0.5 is no better than chance. With seven cases this is weak evidence, and it does not show that the tagged weights find mistakes better. The evidence score is still not a reliable warning that a finding will be corrected.
+
+All figures in this section come from `build_research.py` and [`model_check.py`](model_check.py); the check output is in [`model_check_results.csv`](model_check_results.csv).

@@ -13,11 +13,14 @@ Standard library only.
 import csv, math, os, random, statistics as S, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+KB = os.path.dirname(HERE)
 IX = list(csv.DictReader(open(os.path.join(HERE, 'data', 'findings_index.csv'))))
 KINDS = ['printed', 'math', 'not found', 'match', 'outside', 'law reading', 'recording']
 has = lambda r, k: k in r['rests_on'].lower()
 CNT = {k: sum(has(r, k) for r in IX) for k in KINDS}
-WRONG = {'printed': 0, 'math': 14, 'not found': 9, 'match': 2}   # as in build_research.py
+TAGS = list(csv.DictReader(open(os.path.join(KB, 'research/data/mistake_evidence.csv'))))
+WRONG = {k: sum(t['evidence_that_failed'] == k for t in TAGS) for k in ('printed', 'math', 'not found', 'match')}   # as in build_research.py
+UNCLEAR = sum(t['evidence_that_failed'] == 'unclear' for t in TAGS)
 JUDGED = {'outside': .90, 'law reading': .70, 'recording': .95}
 MAT = {'High': 1.0, 'Medium': .6, 'Low': .3}
 ORD = {'Weak': .9, 'Possible': .6, 'Likely': .3}
@@ -156,15 +159,18 @@ for mw in (0.78, 0.79, 0.80, 0.81, 0.82):
     wt = dict(WT); wt['math'] = mw
     note(f'Math weight {mw:.2f}', f'High on both: {len(high_both(wt))}')
 
-# 5. mistakes logged after the error counts were last updated
-LATER_NARROW = {'printed': 0, 'math': 17, 'not found': 9, 'match': 2}
-LATER_BROAD = {'printed': 0, 'math': 19, 'not found': 10, 'match': 2}
-for name, wr in (('narrow', LATER_NARROW), ('broad', LATER_BROAD)):
-    wt = weights(wr); s, order = rank(wt); hb = high_both(wt)
-    note(f'Later mistakes counted ({name})', f"math {wt['math']:.2f}, not found {wt['not found']:.2f}; High on both {len(hb)}; "
-         f"top 10 shared {len(set(order[:10]) & set(RK[:10]))}; Spearman {spearman(SC, s):.3f}")
-    note(f'Later mistakes counted ({name}): drop out of High on both', ', '.join(l for l in HB if l not in hb))
-    note(f'Later mistakes counted ({name}): top 10', ', '.join(f'{l} ({round(s[l])})' for l in order[:10]))
+# 5. the mistakes tagged 'unclear': what if they all belonged to one measured kind?
+for name, extra in (('all unclear counted as math', {'math': UNCLEAR}), ('all unclear counted as not found', {'not found': UNCLEAR}),
+                    ('all unclear counted as match', {'match': UNCLEAR})):
+    wr = dict(WRONG); wr.update({k: wr[k] + v for k, v in extra.items()})
+    wt = weights(wr); s_, order = rank(wt); hb = high_both(wt)
+    note(f'Unclear mistakes ({UNCLEAR}): {name}', ', '.join(f'{k} {wt[k]:.2f}' for k in WRONG) + f'; High on both {len(hb)}; '
+         f'top 10 shared {len(set(order[:10]) & set(RK[:10]))}; Spearman {spearman(SC, s_):.3f}')
+OLD = {'printed': 1.0, 'math': 0.81, 'not found': 0.86, 'match': 0.88, 'outside': .90, 'law reading': .70, 'recording': .95}
+s_old, o_old = rank(OLD)
+note('Old hand-set counts (printed 0, math 14, not found 9, match 2)', f'High on both {len(high_both(OLD))}; top 10 shared {len(set(o_old[:10]) & set(RK[:10]))}; Spearman {spearman(SC, s_old):.3f}')
+note('Old top 10', ', '.join(o_old[:10]))
+note('Current top 10', ', '.join(RK[:10]))
 
 # 6. other ways to turn error counts into weights
 for rule in ('raw', 'laplace'):
@@ -214,6 +220,50 @@ note('Distinct priority scores', len(prs))
 order_ix = {r['label']: i for i, r in enumerate(IX)}
 rk_idx = sorted(SC, key=lambda k: (-SC[k], order_ix[k]))
 note('Positions that change if ties are broken by index order instead of label', sum(a != b for a, b in zip(RK, rk_idx)))
+
+# 10. finding-level backtest: findings later corrected, scored as they stood just before the correction,
+#     under the weights in use then and under the tagged weights now
+import subprocess, io
+def idx_at(c):
+    txt = subprocess.run(['git', 'show', f'{c}:research/data/findings_index.csv'], cwd=KB, capture_output=True, text=True).stdout
+    return list(csv.DictReader(io.StringIO(txt)))
+CASES = [('32fa7c5', '10'), ('32fa7c5', 'SSS'), ('32fa7c5', 'TTT'), ('9e8c2d7', 'TT'), ('5c361f7', 'AAAAAA'), ('443ddcd', 'NNNNNN'), ('e81edaf', 'EEEEE')]
+FIRST = {r['label']: r['my_first_grade'] for r in IX}   # the hand grade, from the current index
+def score_rows(rows, wt):
+    out = {}
+    for r in rows:
+        ks = [k for k in KINDS if has(r, k)]
+        out[r['label']] = facts(ks, float(r['records_posted'] or 1), CAP[FIRST.get(r['label'], r.get('my_first_grade') or r['facts_sure'])], wt)
+    return out
+below_then = below_now = 0
+for c, l in CASES:
+    rows = idx_at(c); by = {r['label']: r for r in rows}
+    wt_then = None
+    p_then = float(by[l]['chance_it_holds'].rstrip('%')) / 100
+    all_then = sorted(float(r['chance_it_holds'].rstrip('%')) / 100 for r in rows)
+    med_then = S.median(all_then)
+    p_now = score_rows([by[l]], WT)[l]
+    all_now = sorted(score_rows(rows, WT).values()); med_now = S.median(all_now)
+    below_then += p_then < med_then; below_now += p_now < med_now
+    note(f'Finding-level backtest: {l} before correction (index at {c})',
+         f'rank then {by[l]["rank"]} of {len(rows)}; chance then {p_then:.2f} (median then {med_then:.2f}); '
+         f'chance with tagged weights {p_now:.2f} (median {med_now:.2f}); rests on {by[l]["rests_on"]}')
+note('Finding-level backtest: corrected findings below the median chance', f'{below_then} of {len(CASES)} as scored then; {below_now} of {len(CASES)} with the tagged weights')
+# AUC: chance that a corrected finding has a lower chance-it-holds than a random finding in the same index
+def auc(pairs):
+    wins = 0; n = 0
+    for vals, v in pairs:
+        for x in vals:
+            n += 1; wins += (v < x) + 0.5 * (v == x)
+    return wins / n
+pa_then = []; pa_now = []
+for c, l in CASES:
+    rows = idx_at(c); by = {r['label']: r for r in rows}
+    others = [float(r['chance_it_holds'].rstrip('%')) for r in rows if r['label'] != l]
+    pa_then.append((others, float(by[l]['chance_it_holds'].rstrip('%'))))
+    now = score_rows(rows, WT)
+    pa_now.append(([now[r['label']] for r in rows if r['label'] != l], now[l]))
+note('Finding-level backtest: AUC for lower chance-it-holds marking a later correction', f'{auc(pa_then):.3f} as scored then; {auc(pa_now):.3f} with tagged weights (0.5 = no better than chance)')
 
 with open(os.path.join(HERE, 'model_check_results.csv'), 'w', newline='') as f:
     wr = csv.writer(f); wr.writerow(['check', 'result', 'value']); wr.writerows(OUT)

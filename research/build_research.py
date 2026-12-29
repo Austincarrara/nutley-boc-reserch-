@@ -4875,12 +4875,21 @@ rows = [('School payment, January 17, 2023', '2650986.00', 'The fixed schedule: 
         ('Abstentions or "No" votes hidden among them', f'about {round(_hid * _sr)}', 'About 1 in 100 resolutions since 2019 had one', "Good for the group. I can't say which items or members")]
 save('missing_records_estimated.csv', ['what_is_missing', 'estimate', 'how', 'how_far_to_trust_it'], rows)
 # weights: measured where I could, judged where I couldn't
+_md0 = lambda f: open(os.path.join(HERE, f)).read()
 _ix = list(csv.DictReader(open(os.path.join(HERE, 'data', 'findings_index.csv'))))
 _kinds = {'Printed': 'printed', 'Math': 'math', 'Not found': 'not found', 'Match': 'match', 'Outside': 'outside', 'Law reading': 'law reading', 'Recording': 'recording'}
 _has = lambda r, k: k in r['rests_on'].lower()
 _cnt = {k: sum(_has(r, k) for r in _ix) for k in _kinds.values()}
-# published claims I later had to correct, by the kind of evidence that failed (HOW_RELIABLE_IS_THIS.md)
-_WRONG = {'printed': 0, 'math': 14, 'not found': 9, 'match': 2}
+# published claims I later had to correct, by the kind of evidence that failed (HOW_RELIABLE_IS_THIS.md).
+# Since December 28, 2026 the counts come from data/mistake_evidence.csv, which tags every mistake in that log,
+# so they cannot fall behind the log. Mistakes tagged 'unclear' or 'not an evidence error' are not counted.
+_TAGS = list(csv.DictReader(open(os.path.join(HERE, 'data', 'mistake_evidence.csv'))))
+_KINDS_OK = {'printed', 'math', 'not found', 'match', 'outside', 'law reading', 'recording', 'unclear', 'not an evidence error'}
+_mis_now = [l.split(' | ')[0][2:] for l in _md0('HOW_RELIABLE_IS_THIS.md').split('## My mistakes')[1].split(chr(10) + '## ')[0].splitlines() if l.startswith('| ') and not l.startswith('| What I first')]
+if [r['what_i_first_said'] for r in _TAGS] != _mis_now: bad.append('data/mistake_evidence.csv does not list the mistakes in HOW_RELIABLE_IS_THIS.md, in the same order')
+if any(r['evidence_that_failed'] not in _KINDS_OK for r in _TAGS): bad.append('data/mistake_evidence.csv has an unknown evidence kind')
+_WRONG = {k: sum(r['evidence_that_failed'] == k for r in _TAGS) for k in ('printed', 'math', 'not found', 'match')}
+_UNCLEAR = sum(r['evidence_that_failed'] == 'unclear' for r in _TAGS)
 _w = lambda k, wrong: round(1 - (wrong + .5) / (_cnt[k] + 1), 2)
 WT = {k: _w(k, n) for k, n in _WRONG.items()}; WT.update({'outside': .90, 'law reading': .70, 'recording': .95})
 MAT = {'High': 1.0, 'Medium': .6, 'Low': .3}; ORD = {'Weak': .9, 'Possible': .6, 'Likely': .3}
@@ -4921,7 +4930,18 @@ for r, (l, ks, cov, m, o, cap) in zip(_ix, _pre):
     p = _facts(ks, cov, cap, WT)
     if _band(p) != r['my_first_grade']: _moved.append((l, r['my_first_grade'], _band(p)))
     r['facts_sure'] = _band(p); r['chance_it_holds'] = f'{100 * p:.0f}%'; r['priority'] = f'{_sc[l]:.0f}'; r['rank'] = str(_pos[l]); r['how_steady'] = f'{100 * _top[l] / _N:.0f}%'
-save('findings_index.csv', list(_ix[0]), [list(r.values()) for r in _ix])
+# ties: findings with the same priority share a place, written as the range of ranks they occupy (for example 4-8).
+# The single rank still breaks ties by label, as before, so quoted ranks do not move.
+_same = {}
+for l in _rk: _same.setdefault(round(_sc[l]), []).append(_pos[l])
+for r in _ix:
+    g = _same[round(_sc[r['label']])]
+    r['tied_ranks'] = str(g[0]) if len(g) == 1 else f'{g[0]}-{g[-1]}'
+# evidence score beside priority: chance_it_holds now sits directly before priority
+_cols = [c for c in _ix[0] if c not in ('chance_it_holds', 'tied_ranks')]
+_cols[_cols.index('priority'):_cols.index('priority')] = ['chance_it_holds']
+_cols.insert(_cols.index('rank') + 1, 'tied_ranks')
+save('findings_index.csv', _cols, [[r[c] for c in _cols] for r in _ix])
 # backtest: would the weights have flagged the claims I got wrong? Each mistake is left out of its own weight
 _loo = [_w(k, n - 1) for k, n in _WRONG.items() for _ in range(n)]; _loo[0] = round(_loo[0] * WT['law reading'], 2)   # the first is TT, which also leaned on my reading of a law
 _all = [_facts(ks, cov, cap, WT) for l, ks, cov, m, o, cap in _pre]

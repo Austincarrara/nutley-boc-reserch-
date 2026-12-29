@@ -1,0 +1,52 @@
+mistake_no,what_i_first_said,caught_before_publishing,evidence_that_failed,why_this_tag
+1,24 large orders went to vendors never named,no,math,"A count of orders, too low because the list was picked by hand"
+2,"Labor groups gave Petracco $5,600",no,math,"A sum of gifts, too low because it relied on the State label for each donor"
+3,17 meetings cite a repealed gift ordinance,no,unclear,A count that missed one citation split across two lines; could be counted as math or as a failed search
+4,The garbage price rose 75%,no,math,A price comparison that included the new carts
+5,No Board record mentions the rescue squad's loss,no,not found,Said no record mentions it; the search used one word
+6,State records show pay under the limit for four top jobs,no,unclear,"A count of jobs, wrong because a former office-holder was looked up; could be math or a match on the office"
+7,"The 2025 health insurance budget was $11,668,064",no,unclear,"A budget figure taken from the wrong line; the page was not misread, but it is not clearly a sum"
+8,An old flood grant may be an unbooked loss,no,math,Read one year of an account alone and compared
+9,Mixed hourly rates on one lawyer's bills looked odd,no,math,Compared bills from different contracts
+10,Five Storm Ida orders were my second-ranked lead,no,unclear,"A lead judged weaker once the income side was checked; not clearly a sum, match or missing record"
+11,The cell tower timeline had six entries,no,not found,"A timeline missed votes titled ""antenna"""
+12,"Bill lists add up from 2019 to 2025, apart from two and one with no total",no,math,"Said the bill lists add up, but checked the loaded lines, not the printed totals"
+13,"Viridian Environmental was paid $283,323.12",no,math,A vendor total that missed misspelled names
+14,Overtime rose 71% from 2019 to 2025,no,math,A growth figure from a table that keeps one payroll per night
+15,"The $1,030,000 garbage cart ordinance looked adopted",no,unclear,"Took a file named ""Adopt"" as adoption; not clearly one of the evidence kinds"
+16,10 of 24 meetings in 2024 have minutes (caught before publishing),yes,math,"A count of meetings with minutes, counting another board"
+17,The disputed bill for the rescue squad building was a new finding,no,not an evidence error,A duplicate label; the claim itself was not wrong
+18,Eleven contracts lack the money certificate (caught before publishing),yes,not found,Said contracts lack the certificate; the search missed other wordings
+19,"Pennoni was paid $89,196.01 less than it was (caught before publishing)",yes,math,A vendor total that missed a name split by a space
+20,The squad's dissolution plan was RES 140-21 (caught before publishing),yes,match,"Took the resolution number from the agenda, which did not match the signed copy"
+21,A lawyer said the Board used the threat of condemnation (caught before publishing),yes,unclear,"Read a quote without the pages around it; an interpretation error, not a misread page"
+22,The Township Attorney was Evans's lawyer in the pension case (caught before publishing),yes,unclear,Filled a gap with a guess about whom the attorney represented
+23,Searle Insurance's contract was approved 333 days late,no,match,Took a date from an agenda that printed the wrong year
+24,Votes on items not on the agenda are rare and normal,no,unclear,"Compared votes with an agenda posted hours before the meeting; a comparison, but not of figures"
+25,58 contracts were more than 30 days late (caught before publishing),yes,match,"Dates from wrong-year agendas, as in the Searle contract"
+26,777 Bloomfield Avenue's tax values were one year off (caught before publishing),yes,match,Dated a State file by assuming the newest was this year
+27,"A newsletter gave no result for November 5, 2026 (caught before publishing)",yes,not found,"Said a newsletter gave no result; read the item, not the whole post"
+28,"The $85,000 flood study came up in public only once after it was hired (caught before publishing)",yes,not found,Said it came up once; searched only for the engineer
+29,Scarpelli was the first to tell residents the settlement limits what can be said (caught before publishing),yes,unclear,"Said who said it first, after reading the last meeting first"
+30,"200 Metro Boulevard paid $198,692 less than its guaranteed minimum",no,math,A shortfall summed from the wrong start year
+31,On 11 nights since 2024 no posted record shows how anyone voted,no,not found,Said no posted record shows the votes; the recordings had not been opened
+32,There was no sign of orders split to stay under the bid limit,no,not found,Said there was no sign of split orders; looked only near the line
+33,"$5,057,810 of sewer costs left the tax bill in two years",no,math,A sum that left out pay printed on the same slide
+34,"$13,395.75 of the chambers' rescue money matched no payment",no,match,Matched payments one at a time and missed two paid with one check
+35,9 of 24 meetings in 2024 have minutes,no,math,A count of meetings with minutes
+36,"53 sets of minutes are missing, and 43 were listed for approval",no,math,"A count of missing minutes, counting nights instead of meetings"
+37,The top 20 findings stay in the top 30 at least 98% of the time,no,math,A computed steadiness figure kept without retesting
+38,Two clerks' pay ceilings rose 75% and 80% (caught before publishing),yes,match,Matched jobs on the title alone
+39,The 2012 rule sparing long-serving staff was in a non-union pay ordinance (caught before publishing),yes,unclear,"Read a rule without reading which staff the ordinance covered; an interpretation error, not a misread page"
+40,The public relations bill has been split five ways only since 2024 (caught before publishing),yes,math,"A statement about when a split began, from recent years only"
+41,No closed-session minutes were ever released,no,not found,Said no closed-session minutes were released; did not search what residents were told
+42,Nutley had eight complaints at the State records council,no,math,A count of complaints
+43,A check showed no zoning file names the 18 apartments (caught before publishing),yes,not an evidence error,"A mistyped search that, once fixed, gave the same answer"
+44,The terms of a rail crossing settlement were read aloud (caught before publishing),yes,unclear,Written from notes; only the background was read aloud; not a misread page
+45,Scarpelli agreed in 2018 that the town was at its water limit (caught before publishing),yes,unclear,"Read a polite reply as agreement; an interpretation error, not a misread page"
+46,18 votes changed a yearly project plan (caught before publishing),yes,math,A count copied from notes
+47,"The developer paid Franklin Avenue neighbors four times what the Township got, which looked like a giveaway (caught before publishing)",yes,math,A price comparison that did not compare the land
+48,The Franklin Avenue lots held about 120 parking spaces (caught before publishing),yes,math,A count of parking spaces
+49,My request letters included every statement the law requires,no,law reading,Read the law but not the request form
+50,"The three Roche deals collected $14,185,722 through 2025 and fell $1,354,898 short",no,math,A sum that trusted an audit note counting an amount twice
+51,The Zoning Board has no say over fences,no,unclear,"An assumption about what a board decides, made without reading its cases"

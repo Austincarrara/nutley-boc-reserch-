@@ -104,6 +104,7 @@ lumber_yard_timeline.csv,15,"The lumber yard's lawsuits, letters and hearings, b
 meeting_recordings_2026.csv,19,"Links to recordings of 19 meetings in 2026, and whether minutes are on file",THIRD_PARTY_VIEWS.md,made by hand
 meetings_without_minutes.csv,55,"Every meeting since 2014 with no minutes posted, the vote to approve them, any recording, and what to listen for",MEETINGS_WITHOUT_MINUTES.md,rebuilt by the script
 minutes_posted_by_year.csv,13,Meetings held and minutes posted in each year since 2014,MEETINGS_WITHOUT_MINUTES.md,rebuilt by the script
+mistake_evidence.csv,51,"Each mistake in HOW_RELIABLE_IS_THIS.md, tagged with the kind of evidence that failed; the weights count these tags",WEIGHTS_AND_DATA_FIXES.md; HOW_RELIABLE_IS_THIS.md,"tagged by hand, checked by the script against the mistake log"
 missing_records_estimated.csv,12,"What the missing lists and votes probably hold, how I estimated it and how far to trust it",WEIGHTS_AND_DATA_FIXES.md,rebuilt by the script
 near_limit_orders.csv,23,"Orders within 3.5% under Nutley's own bid limit, 2015 to 2026",SUGGESTED_QUERIES_TESTED.md,rebuilt by the script
 near_twin_vehicles.csv,8,Vehicles of the same kind in both a sale and a claim with different ID numbers,PATTERNS_AND_PRICES.md,rebuilt by the script
@@ -192,7 +193,7 @@ storm_ida_money.csv,5,Storm Ida spending and where the money came from,STORM_MON
 storm_ida_orders.csv,10,Large orders placed just after Storm Ida,FINDINGS.md,rebuilt by the script
 storm_reserve.csv,9,Money in and out of the storm reserve,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 surplus_cycle.csv,13,"Money left over each year, how much was used the next year and the balance",HOW_IT_UNFOLDED.md,rebuilt by the script
-table_guide.csv,226,This guide,START_HERE.md,made by hand
+table_guide.csv,227,This guide,START_HERE.md,made by hand
 tax_agreements.csv,8,Tax-deal billings printed in the budgets against collections,ORGANIZATIONS.md,rebuilt by the script
 tax_deal_minimums.csv,10,Tax deals against their guaranteed minimums,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 third_party_views.csv,13,"What outsiders have said about the Board or a member, how I read it and how it tested",THIRD_PARTY_VIEWS.md,made by hand
