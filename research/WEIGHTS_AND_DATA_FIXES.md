@@ -396,3 +396,15 @@ The Township's public meeting list ([meetings page](https://www.nutleynj.org/mee
 
 - **CCCCCCC.** The minutes still say, on June 19, 2018 (p.100), "it's going to have to be formally approved by the board, which means that it should be in public"; on December 18, 2018 (p.58), "There's no formal agreement"; and on February 5, 2019 (p.29), "we've now reached a settlement, and that settlement agreement has been signed." The vote and agenda tables have no measure naming Mecca or this settlement between June 2018 and December 2019. The settlement resolutions in that span are the COAH settlement (RES 238-18), a tax appeal settlement (RES 69-19) and a Teamsters contract (RES 324-19). The finding holds. A closed-session authorization would not appear in these tables.
 - **DDDDDDD.** The minutes still say the documents "will not be available for public view at this time until they are executed" (August 2, 2016, p.33), and when a resident asked on August 16, 2016 whether they were online, Mayor Scarpelli said "No, they're not" (p.25). No signed copy is among the stored documents. The finding holds.
+
+### RRR (ranks 15–16): the rescue-money ordinances
+
+- The [public notices page](https://www.nutleynj.org/publicnotices), read on December 28, 2026, lists 2026 ordinance introduction notices from ORD 3605 through ORD 3635 and adoption notices from ORD 3602 through ORD 3633. It lists none for ORD 3630 or ORD 3631, while it does list introduction and adoption notices for ORD 3629, ORD 3632 and ORD 3633.
+- The posted [November 23, 2026 special meeting notice](https://www.nutleynj.org/media/Public%20Notices/2026/Sunshine%20Notices/2026%20BOC%20Special%20Meeting%20Ordinance%20Amendment%20ARPA.pdf) and [December 3, 2026 special meeting notice](https://www.nutleynj.org/media/Public%20Notices/2026/Sunshine%20Notices/2026%20BOC%20Special%20Meeting%20Ordinance%20Amendment%20ARPA%20Public%20Hearing.pdf) both say the meeting is about "Ordinance No. 3534 (ARPA Grant Ordinance) and Ordinance No. 3625 (Fully Funded Ordinance)", at 9:30 A.M. via Zoom. ORD 3534 is the 2023 handicapped-parking ordinance. The ordinance adopted as ORD 3630 is titled as amending ordinance #3554, the ARPA ordinance adopted July 2, 2024. ORD 3631 amends #3625.
+- The meeting list shows no minutes for either special meeting. It does link a YouTube recording for each ([November 23](https://youtu.be/mBzk5Uzn2a4), [December 3](https://youtu.be/bTHXIWxmLnw)). Those recordings were not reviewed in this round, so the votes remain as the newsletter reported them.
+
+Result: the finding holds. The notices may still have run in a newspaper.
+
+### FFFFFFFFF (ranks 15–16): yearly profit reports
+
+A new search of every stored page for "excess profit", "allowable profit" and "excess net profit" finds those phrases only in the stored text of State laws. "Annual audit report" in Township records refers to the Township's own audit, such as RES 236-24 and RES 200-25 on corrective action plans. No posted record found mentions a profit report from a tax-deal owner. The finding holds, with the same limit: the reports may be at Town Hall without being posted.
