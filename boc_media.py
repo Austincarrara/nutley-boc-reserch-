@@ -234,6 +234,9 @@ def _download_youtube(url: str, dest_dir: Path) -> Path:
     outtmpl = str(dest_dir / f"{stem}.%(ext)s")
     opts = {"format": "bestaudio/best", "outtmpl": outtmpl, "quiet": True, "noprogress": True,
             "noplaylist": True}
+    # yt-dlp enables only deno by default; Node is what this environment and many runners have.
+    if shutil.which("deno") is None and shutil.which("node"):
+        opts["js_runtimes"] = {"node": {}}
     with yt_dlp.YoutubeDL(opts) as ydl:
         ydl.download([url])
     found = sorted(dest_dir.glob(f"{stem}.*"))

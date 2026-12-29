@@ -127,6 +127,28 @@ def test_minutes_confirm_a_speaker(kb):
     assert basis == "minutes" and speaker == "SCARPELLI"
 
 
+def test_portal_event_video_url_is_catalogued(monkeypatch):
+    """Meetings after mid-2026 publish the recording only as event_video_url."""
+    import datetime as dt
+    from boc_scrape import discover_portal
+
+    payload = [{
+        "id": 98497, "title": "Board of Commissioners Meeting", "start_date_short": "2026-12-15",
+        "location": "", "description": "", "event_video_url": "https://youtu.be/UIxLgGyWo20",
+        "video_meeting_link": "https://nutleynj-org.zoom.us/j/1",
+        "agenda_links": [], "audio_links": [], "video_links": [],
+    }]
+
+    class _Resp:
+        text = __import__("json").dumps(payload)
+
+    monkeypatch.setattr("boc_scrape._get", lambda *a, **k: _Resp())
+    monkeypatch.setattr("boc_scrape.time.sleep", lambda *_: None)
+    _meetings, _docs, media = discover_portal(object(), start=dt.date(2026, 12, 1), end=dt.date(2026, 12, 31))
+    assert [m.url for m in media] == ["https://youtu.be/UIxLgGyWo20"]
+    assert media[0].kind == "video" and media[0].meeting_date == dt.date(2026, 12, 15)
+
+
 def test_broken_catalogue_url_is_repaired():
     from boc_media import repair_url
     broken = ("https://www.nhttps://www.nutleynj.org/media/Meetings%20and%20Agendas/"
