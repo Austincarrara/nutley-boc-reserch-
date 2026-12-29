@@ -443,3 +443,163 @@ The audits show the final figures received: $5,500,000 (2015, 2016), $3,675,000 
 - What the $750,000 pension transfer paid (request 12).
 - Comparing the State's aid spreadsheets against the budgets (request 14).
 - How $6,093,000 of leftover money reached the trust reserves (findings VV and WW). The audits show it as "Due to Other Trust Funds". I didn't match those moves to votes this round.
+
+
+# Round 4 (December 29, 2026): final sweep
+
+This round worked the four leads left after round 3: how $6,093,000 of leftover money reached the trust reserves, the State's own aid spreadsheets, the 2023 crossing-guard money, and anything in the extracts not yet examined. There are six new findings (FF15–FF20). FF14 and the State-aid section are updated. New tables: [trust_reserve_moves.csv](trust_reserve_moves.csv) and [state_aid_comparison.csv](state_aid_comparison.csv).
+
+| # | Label | Concern | Amount | How sure | Ordinary explanation |
+|---|---|---|---:|---|---|
+| 15 | FF15 | Leftover budget money from six years went into four trust reserves in round amounts. No resolution in the posted records names a trust reserve as the destination | $6,093,000 | High on the amounts; "no vote" means none posted | Year-end charges the CFO books under the budget's dedication-by-rider; the auditors printed every move |
+| 16 | FF16 | In 2026 the payroll summaries charged $195,560.16 to the storm reserve, in eight bill lists from March to October. I found no resolution authorizing use of the reserve | $195,560.16 | High on the bill lists; medium on "no resolution" | Winter storm and storm-debris wages; bill lists are voted on |
+| 17 | FF17 | The State's aid certification shows $1,800,000 of property-tax relief aid (CMPTRA) for 2021. The Township budgeted and booked $2,600,000 | $800,000 | High that the two records differ; low that money is wrong | The $800,000 was converted from transitional aid during 2021, and the State's sheet records it as 2022 |
+| 18 | FF18 | The 2023 school-board $300,000 for crossing guards never shows up later. The Mayor said in 2026 the Board "took on the cost" of crossing guards to help the school district | $300,000 | High that it isn't in the 2024 or 2025 revenue lists | A deliberate decision to help the school district, but the 2023 budget still counted it |
+| 19 | FF19 | Employee health-benefit contributions were collected a year late three times | $87,790.43; $62,586.80; $178,547.90 | High on the figures | Retiree, leave or COBRA payments that arrive after year end |
+| 20 | FF20 | The catch-all "Refunds/Reimbursements" revenue swings from $30,062.73 to $536,759.40 a year with no breakdown | $432,694.38 in 2024 | High on the figures; nothing known about the contents | Insurance-pool and vendor refunds that vary year to year |
+
+## FF15. How $6,093,000 reached the trust reserves
+
+Finding WW counted $6,093,000 of leftover budget money moved to trust accounts from 2018 to 2025. Each audit's Schedule of Appropriation Reserves (A-11) shows where the money went. It came from the previous year's leftovers. Each row below is a "Due to Other Trust Funds" line in the "Paid or Charged" total:
+
+| Leftover from | Audit page | Sick and vacation | Storm recovery | Self-insurance | Unemployment | Total |
+|---|---|---:|---:|---:|---:|---:|
+| 2017 | 2018 audit p.99 | $600,000 | $550,000 | $239,000 | | $1,389,000 |
+| 2018 | 2019 audit p.102 | $256,000 | | | | $256,000 |
+| 2019 | 2020 audit p.104 | | $580,000 | | | $580,000 |
+| 2020 | 2021 audit p.105 | $557,000 | $1,450,000 | $101,000 | $60,000 | $2,168,000 |
+| 2022 | 2023 audit p.101 | $500,000 | $200,000 | | | $700,000 |
+| 2024 | 2025 audit p.99 | $400,000 | $300,000 | $240,000 | $60,000 | $1,000,000 |
+| **Total** | | **$2,313,000** | **$3,080,000** | **$580,000** | **$120,000** | **$6,093,000** |
+
+The 2021 and 2023 leftovers (2022 audit p.103 and 2024 audit p.100) sent nothing to trusts.
+
+- **The amounts reach the trust balances.** In 2025 the sick-and-vacation reserve went from $1,288,610.99, plus $400,000 in, less $792,605.41 paid out, to $896,005.58. The self-insurance reserve went from $340,000.00, plus $240,000 in, less $225,099.75 paid, to $354,900.25 (2025 audit B balance sheet p.31, A-11 p.99, B-4 cash p.105).
+- **The votes.** I read every posted resolution, agenda and set of minutes from 2016 to 2026 that cites 40A:4-59 or 40A:4-58, or that mentions appropriation reserves together with sick leave, storm, self-insurance or unemployment. None names a trust reserve as the destination of a transfer. The transfer resolutions found move money between budget lines (for example RES of January 15, 2019 p.31, $55,000 from Unemployment to Economic Development and the Attorney; RES of February 18, 2020 p.16, $296,000 among operating lines). The only partial link is **RES 285-21** (November 4, 2021, minutes pp.30–31, sheet not posted; FF13), which moved $1,400,000 of 2020 leftovers into snow removal. That money then went into the storm trust (finding VV). The other $4,693,000 has no vote naming its destination.
+- **The laws the records cite.** No transfer document cites a law for these moves. The posted records cite two laws in this area. The budget's "Dedication by Rider – (N.J.S.A. 40A:4-39)" sheet lists "Accumulated Absences", "Storm Recovery Trust" and "Unemployment Compensation Insurance" as dedicated trusts (2020 budget sheet, in the 2020-05-05 report file p.68). The State checklist cites N.J.S.A. 40A:4-62.1 for the storm reserve: "Unexpended balances budgeted annually for storm recovery purposes may be lapsed into the reserve" (2019 Best Practices p.4). A rider lets a trust take in and spend its dedicated revenue. It doesn't by itself move leftover money from other lines. I didn't see a self-insurance trust in the part of the rider list read.
+- **Sick-leave funding.** The CFO told the Board on April 24, 2018 that the reserve was funded at $1,620,194.99 against $412,814.72 unfunded at the end of 2017 (2018-05-01 report pp.1–3; the May 1, 2018 minutes, p.15: "80 percent of it is fully funded"). At the end of 2025 the liability was $2,895,224.63 and the reserve held $896,006 (2025 audit notes, p.70). The share funded fell from about 80% to about 31% (896,006 ÷ 2,895,225), even with $2,313,000 added from leftovers.
+
+**In fairness.** Funding sick-leave, insurance and storm reserves is prudent and every move is printed. The CFO may book these as year-end charges under the rider without a separate vote, and the auditor made no comment. The storm part depends on how 40A:4-62.1 is read (finding VV).
+
+**How sure.** High on the amounts and pages. "No vote" means none in the posted records. Votes before 2016 aren't relevant, because every move here is from 2018 on.
+
+**What would settle it.** The journal entries and any authorizing resolution or CFO memo for each "Due to Other Trust Funds" charge, with the budget lines charged (OPRA request 15).
+
+## FF16. Payroll charged to the storm reserve in 2026
+
+The bill lists' payroll summaries show charges to the "Reserve for Storm Recovery": March 3, 2026 p.10 ($82,670.31); March 17 p.6 ($54,750.55); April 7 p.8 ($715.08); July 7 p.8 ($5,463.60); August 4 p.6 ($42,223.68); August 18 p.5 ($2,225.47); September 1 p.6 ($5,466.07); October 6 p.8 ($2,045.40). The total is **$195,560.16**. Earlier ones were August 3, 2021 p.7 ($3,132.66), September 7, 2021 p.6 ($1,249.80) and November 14, 2022 p.5 ($81,680.94). The 2025 audit shows only $915 spent from the reserve in 2025, and $2,017,733.21 left at year end (p.105, p.31). I searched every 2024–2026 resolution and agenda for "storm". None authorizes use of the reserve, though N.J.S.A. 40A:4-62.1 requires "passage of a resolution of the governing body" (finding VV).
+
+**In fairness.** Winter 2026 storm work explains the March charges. Summer storm cleanup could explain the August charge. The Board votes on every bill list, and that may be taken as approval.
+
+**How sure.** High on the amounts. Medium that no specific resolution exists, since a bill-list vote may be treated as the resolution.
+
+**What would settle it.** The payroll detail behind each charge, the storm events, and any resolution authorizing use of the reserve in 2026 (OPRA request 16).
+
+## FF17. The State's aid spreadsheets against the budgets
+
+I downloaded the State's Certification of State Aid files for 2009 to 2026 (`csa_xls_<year>.xls`) and the Certification of State Aid Schedules for 2018 to 2026 (`aidcert1819.xlsx` to `aidcert2627.xlsx`) from the DLGS Municipal State Aid page (https://www.nj.gov/dca/dlgs/resources/Muni_StateAid.shtml). I then compared Nutley's row (M-code 0716) with each audit's realized revenue ([state_aid_comparison.csv](state_aid_comparison.csv)).
+
+- **Every year matches except three.** CMPTRA, Energy Receipts Tax, transitional ("Replacement Revenue") aid and Municipal Relief Fund aid match to the dollar for 2009–2012, 2014–2017, 2019, 2020, 2022, 2024 and 2025. The 2013 file is a calculator with no flat table, but the audit's total ($2,647,630.42) equals the State's unchanged total for 2012 and 2014.
+- **2021: $800,000.** The State's sheets show 2021 CMPTRA of $1,800,000 ("Transitional Aid to be converted to CMPTRA" $1,800,000, aidcert2122.xlsx). The next year's sheet still gives "2021 Final CMPTRA" as $1,800,000 and 2021 transitional aid as $162,500, then lists $800,000 more "to be converted" in 2022 (aidcert2223.xlsx). Nutley's budget amendment of July 20, 2021 (RES p.2; again August 3, 2021, p.10) cut Transitional Aid from $962,500 to $162,500 and raised CMPTRA from $1,800,000 to $2,600,000. The 2021 audit shows $2,600,000 realized (p.15). Commissioner Evans said on October 5, 2021 that the Township had negotiated "a permanent aid amount going forward for $2,600,000" (minutes p.24). The April 2021 introduction slides said $1,800,000 had been converted so far (2021-04-06 report p.6). The cash total is the same either way. The State's sheet books the extra $800,000 as 2022 permanent aid. Nutley booked it as 2021 permanent aid.
+- **2018: the split.** The State's 2018 figures are CMPTRA $112,462 and ETR $2,535,168. The 2018 audit shows $179,300 and $2,468,330, the 2017 split. The total, $2,647,630, is the same.
+- **2023 Municipal Relief Fund: $116.05.** The State lists $547,474. The 2024 budget used $547,357.95 (2024 audit p.16).
+
+**In fairness.** The 2021 amendment followed a later State decision, and the audit confirms the cash. Labels can differ when aid is converted in the middle of a year. The other two gaps are tiny or only a split.
+
+**How sure.** High that the records differ. Low that anything is wrong with the money.
+
+**What would settle it.** The State's 2021 aid notices and payment record for the $800,000 (OPRA request 17, which extends request 14).
+
+## FF18 (updates FF14). The 2023 crossing-guard money
+
+- **Not in 2024 or 2025.** The 2024 audit's list of prior-year revenue received (p.19) and the 2025 list (p.18) don't include it. The 2025 list does include other school-board items ($12,500 bulk waste and $7,500 fiber optic). No other revenue line in the 2024 or 2025 audit names the school board except physician services ($4,408 in 2024, p.17).
+- **The pattern by year** (revenue_realized.csv; 2026 budget sheet 10, p.26):
+
+| Year | Budgeted | Received that year | Record |
+|---|---:|---:|---|
+| 2022 | $300,000 | $300,000 | 2022 audit p.16 |
+| 2023 | $300,000 | $0 | 2023 audit p.16 |
+| 2024 | not budgeted | — | 2024 audit A-2 |
+| 2025 | $300,000 | $300,000 | 2025 audit p.16 |
+| 2026 | not budgeted | — | 2026 budget p.26 |
+
+- **The school district's audits.** The NJ Department of Education's posted reports for Nutley's district (fiscal years ending June 2023, 2024 and 2025: `/education/finance/fp/acfr/search/23|24|25/3750.pdf`) never use the words "crossing" or "guard", and they don't itemize payments to the Township. They can't settle it.
+- **The Township's explanation.** Mayor Kelly's 2026 State of the Township (June 11, 2026, news post p.1): "As a way to financially assist the BOE's financial struggles, the BOC took on the cost of providing crossing guards".
+
+**In fairness.** If the Board decided to forgo the 2023 payment to help the district, the shortfall was a policy choice and the Township's surplus absorbed it. The 2025 payment shows the arrangement continued in some years.
+
+**How sure.** High that the $300,000 for 2023 isn't recorded as received in 2023, 2024 or 2025. Medium that it was never paid at all, since an offset can't be ruled out.
+
+**What would settle it.** The Township side is OPRA request 13. The school board side is OPRA request 19.
+
+## FF19. Employee health contributions collected a year late
+
+The lists of "Miscellaneous Revenue Not Anticipated" include "Employee Health Benefits Contributions" for a prior year: $87,790.43 for 2018 (2019 audit p.18), $62,586.80 for 2019 (2020 audit p.19) and $178,547.90 for 2021 (2022 audit p.19). Contributions taken through payroll arrive in the same year. These look like amounts billed or collected after the fact. This sits beside FF3, where health premiums were taken after tax.
+
+**In fairness.** Employees on leave, retirees and COBRA participants often pay late. The money was collected and counted.
+
+**How sure.** High on the amounts. Unknown on who paid and why.
+
+**What would settle it.** The receipt detail for these three entries (OPRA request 18).
+
+## FF20. "Refunds/Reimbursements" swings
+
+The same lists show "Refunds/Reimbursements" of $112,762.79 (2013), $453,159.88 (2017), $536,759.40 (2018), $298,992.85 (2019), $166,138.11 (2020), $30,062.73 (2021), $44,619.55 (2022), $58,891.23 (2023), $432,694.38 (2024) and $55,246.75 (2025) (A-2 last page, pp.17–19 in each audit). There's no breakdown. "Other Miscellaneous" rose from $1,935.37 (2023, p.18) to $60,998.28 (2025, p.18).
+
+**In fairness.** Joint insurance fund dividends, vendor credits and voided prior-year checks often land here, and they vary.
+
+**How sure.** High on the figures. Nothing is known about the contents.
+
+**What would settle it.** The ledger detail for this revenue account in 2017, 2018 and 2024, and for "Other Miscellaneous" in 2025 (OPRA request 18).
+
+## Checked in round 4, and it looks normal
+
+- **Cancellations at year end.** The amounts "cancelled" in the Current Fund operations statement are small: $95.80 (2021, 2022), $525.48 (2023), $13,746.13 (2025) (A-1, pp.14–15). Leftovers lapsing to surplus fell from $2,038,106.67 (2020) to $192,501.33 (2025), already covered in FF13.
+- **Sick-leave payouts in 2026.** Payroll charges to "Reserve for Accrued Sick & Vacation" ($164,997.29 on March 3, 2026 p.10; $110,508.58 on July 7, 2026 p.8) are leave payouts. They are covered by the pay track.
+
+## More records to request (round 4)
+
+15. **Trust reserve moves.** "For each 'Due to Other Trust Funds' charge against prior-year appropriation reserves shown on Schedule A-11 of the 2018, 2019, 2020, 2021, 2023 and 2025 audits (Accumulated Sick and Vacation Pay, Storm Recovery, Self Insurance and Unemployment Insurance; $6,093,000 in total): the journal entry, the budget lines charged, and any resolution, CFO memorandum or other authorization."
+16. **Storm reserve payroll, 2026.** "The payroll detail (department, employee count, hours, storm event) for each 2026 payroll charge to the Reserve for Storm Recovery, and any 2025 or 2026 resolution authorizing expenditures from that reserve under N.J.S.A. 40A:4-62.1."
+17. **2021 State aid.** "The Division of Local Government Services' notices, and the Township's receipt records, for 2021 Transitional Aid and Consolidated Municipal Property Tax Relief Aid, including the conversion of $800,000 of transitional aid to CMPTRA reflected in the July 20, 2021 budget amendment."
+18. **Unanticipated revenue detail.** "The general-ledger detail for the Current Fund miscellaneous revenue not anticipated accounts 'Refunds/Reimbursements' (2017, 2018, 2024), 'Other Miscellaneous' (2025), and 'Employee Health Benefits Contributions – prior year' (received 2019, 2020, 2022), showing payer, date and amount."
+19. **To the Nutley Board of Education's records custodian.** "Any agreement, resolution, invoice or payment record concerning a contribution to the Township of Nutley for school crossing guards for calendar years 2022 through 2026, and any record of a decision not to pay the 2023 contribution."
+20. **Interfund balances (FF6).** "The December 31, 2023 bank reconciliations for each Township fund sharing a Current Fund bank account, and the 2024 journal entries that settled the Current Fund's balances due to the Trust, General Capital and Water Capital funds."
+21. **Idle reserves and ordinances (FF7, FF10).** "Any record since 2014 of a plan, resolution or grantor correspondence about cancelling or using the balances of the twelve unchanged reserves listed in the 2025 audit and the general capital ordinances with balances unchanged since 2017 (including Ordinances 3171 and 3172, Donna Court)."
+
+# Fund flows: what's settled, what needs records
+
+**Settled from the posted records**
+- How the economic development reserve was filled: nine moves of leftover money, 2015–2024 (FF8).
+- The RES 6-15 conflict: the money went to the reserve, not to surplus (FF12).
+- Where the $6,093,000 of trust money came from, by year and by reserve (FF15).
+- State formula aid matches the State's own spreadsheets in every year checked, apart from the three items in FF17.
+- None of the 80 posted audits, statements, debt statements and budgets was revised after posting (round 2 fresh-copy check).
+- The 2015–2016 ordinance schedules: the Donna Court balances haven't changed since 2014 (FF10).
+- Closed as normal: the 2019 special emergency, Municipal Relief Fund aid, 2017 prepaid taxes, tax liens, the asset sale, litigation and unemployment trusts, Community Environmental Health Act trust, year-end cancellations, county open space and PILOT checks.
+
+**Open, with the request that would settle each**
+
+| Item | What's open | OPRA draft |
+|---|---|---|
+| FF1 | Which two contracts broke the law and whose backup was missing | 1 |
+| FF2 | Restrictions on the $255,144.08; the 2020 review report | 2 |
+| FF3 | Firm, cost, years and repayments for the after-tax premiums | 3 |
+| FF4 | Spending and funding plan for water ordinances 3322 and 3343 | 4, 9 |
+| FF5 | Status of the $1,069,012.20 flood grant receivable and its cut to $547,012.20 | 5 |
+| FF6 | The cash behind the $19.5 million owed to other funds, and how it was settled | 20 |
+| FF7 | Whether the twelve idle reserves must be returned or can be used | 21 |
+| FF8 | Purpose of the economic development reserve and the authority for each move | 6, 8 |
+| FF9 | Off-duty police billing since 2017 and closing of the trust account | 7 |
+| FF10 | Plan for $3.5 million of idle capital ordinances | 21 |
+| FF11 | What the $160,000 moved by RES 57-21 paid | 10 |
+| FF12 | The ledger entries that overrode RES 6-15 | 11 |
+| FF13 | The legal basis for $11,195,000 moved late, and what the $750,000 pension move paid | 12 |
+| FF14 / FF18 | Whether the 2023 $300,000 was ever paid, offset or forgiven | 13, 19 |
+| FF15 | The authority for each trust charge (all but RES 285-21's $1,400,000) | 15 |
+| FF16 | The resolution and storm events behind $195,560.16 of 2026 storm-reserve payroll | 16 |
+| FF17 | Which year the State counts the $800,000 of 2021 aid in | 17, 14 |
+| FF19, FF20 | What is in the late health contributions and the refund swings | 18 |
+| State aid | Replacement Revenue award letters, 2014–2021 | 14 |
+
+None of these requests has been sent. This track has run out of leads it can support from posted records. Everything left needs one of the requests above.
