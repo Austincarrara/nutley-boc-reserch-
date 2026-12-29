@@ -63,7 +63,7 @@ essex_tax_rates.csv,22,"State effective tax rates for all 22 Essex County towns,
 essex_water_supply.csv,19,"Water supply limits and use for 19 Essex County systems, from State sheets",WATER_MONEY_AND_SUPPLY.md,made by hand
 evidence_weights.csv,25,"How much each kind of evidence counts, and whether I measured that or judged it",WEIGHTS_AND_DATA_FIXES.md,rebuilt by the script
 fema_ida_projects.csv,11,FEMA's Storm Ida projects for Nutley,GIFT_LIMITS_AND_OVERSIGHT.md,made by hand
-findings_index.csv,283,"Every labelled finding, graded on one scale",ACTION_PLAN.md; FINDINGS.md,rebuilt by the script
+findings_index.csv,287,"Every labelled finding, graded on one scale",ACTION_PLAN.md; FINDINGS.md,rebuilt by the script
 flood_grant_trail.csv,13,"A flood grant shown as owed, year by year",PURCHASING_AND_GRANTS.md,rebuilt by the script
 franklin_affordable_housing.csv,9,What officials said about affordable housing on the Franklin Avenue land,FRANKLIN_AVENUE_LAND.md,rebuilt by the script
 franklin_apartment_limits.csv,8,"How many apartments the rules allowed on the Franklin Avenue land, step by step",FRANKLIN_AVENUE_LAND.md,rebuilt by the script
@@ -134,6 +134,7 @@ oversight_rulings.csv,18,State and court rulings that name Nutley,GIFT_LIMITS_AN
 overtime_by_department.csv,8,"Overtime by large department, 2018 to 2025",PAYROLL_AND_CASH_CHECK.md,made by hand
 overtime_by_year.csv,9,Overtime and regular pay by year,PAYROLL_AND_CASH_CHECK.md,rebuilt by the script
 owens_turf_timeline.csv,7,Steps in the Owens turf job,PARK_LAND_AND_EARLY_AWARDS.md,rebuilt by the script
+ownership_links.csv,23,"Owners, managers, lenders, sellers and shared mailing addresses behind the companies in Township deals, each with its public source",tracks/ownership.md,"by hand, from Township records, the State parcel layer (MOD-IV) and SEC filings"
 partial_absences.csv,42,Nights a member voted on some items and missed others,ABSENCES_AND_ABSTENTIONS.md,rebuilt by the script
 party_committee_overlap.csv,15,People in public roles who were elected to local party committees,PARTY_COMMITTEES_AND_SOURCES.md,made by hand
 pay_ceilings.csv,16,Highest pay allowed by ordinance for certain jobs,NOTICES_RATES_AND_PRICES.md,rebuilt by the script
@@ -200,7 +201,7 @@ storm_ida_money.csv,5,Storm Ida spending and where the money came from,STORM_MON
 storm_ida_orders.csv,10,Large orders placed just after Storm Ida,FINDINGS.md,rebuilt by the script
 storm_reserve.csv,9,Money in and out of the storm reserve,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 surplus_cycle.csv,13,"Money left over each year, how much was used the next year and the balance",HOW_IT_UNFOLDED.md,rebuilt by the script
-table_guide.csv,241,This guide,START_HERE.md,made by hand
+table_guide.csv,242,This guide,START_HERE.md,made by hand
 tax_agreements.csv,8,Tax-deal billings printed in the budgets against collections,ORGANIZATIONS.md,rebuilt by the script
 tax_deal_minimums.csv,10,Tax deals against their guaranteed minimums,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 third_party_views.csv,13,"What outsiders have said about the Board or a member, how I read it and how it tested",THIRD_PARTY_VIEWS.md,made by hand

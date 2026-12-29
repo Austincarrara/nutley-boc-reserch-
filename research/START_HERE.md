@@ -2,7 +2,7 @@
 
 **In a hurry?** The [front page](README.md) is shorter and points you to the right place. This page is the full guide.
 
-This folder holds 42 rounds of research on the Nutley Board of Commissioners: 45 reports, 283 labelled findings and 241 tables. This page says what to read first and how to read it.
+This folder holds 42 rounds of research on the Nutley Board of Commissioners: 45 reports, 287 labelled findings and 242 tables. This page says what to read first and how to read it.
 
 **Want every concern in one place?** [ALL_AREAS_OF_CONCERN.md](ALL_AREAS_OF_CONCERN.md) ranks all 72 areas of concern across the six research tracks, grouped by theme, each with its innocent explanation and the records request that would settle it.
 
@@ -47,7 +47,7 @@ The letters are drafts, [one page each](letters/README.md). None has been sent.
 
 - **One finding:** findings B to J have letters only in [FINDINGS.md](FINDINGS.md). For the rest, search the report for the letters. For the grades, open [`data/findings_index.csv`](data/findings_index.csv). GitHub shows it as a table with a search box.
 - **A person, firm or place:** open [LOOK_UP.md](LOOK_UP.md), which sorts every finding by name and topic. GitHub's own search box only covers the project's main branch, and this folder isn't there yet.
-- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 241 tables holds and which report uses it.
+- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 242 tables holds and which report uses it.
 - **A topic:** use the list below.
 
 | Topic | Report |
@@ -104,11 +104,11 @@ The index answers several separate questions. Older pages mix them together in w
 | `ordinary_explanation` | How likely is an innocent answer? | Weak, Possible, Likely |
 | `records_posted` | For "not found" claims, what share of the needed records is on file? | 0 to 1 |
 | `chance_it_holds` | How likely is it that no part of the claim needs correcting? | Percent |
-| `priority`, `rank`, `tied_ranks` | The combined score and place. `tied_ranks` gives the range of places shared by findings with the same score | 100 is the top score; rank 1 of 283 |
+| `priority`, `rank`, `tied_ranks` | The combined score and place. `tied_ranks` gives the range of places shared by findings with the same score | 100 is the top score; rank 1 of 287 |
 | `how_steady` | How often it stays in the top 30 when I vary the weights | Percent |
 | `my_first_grade` | How sure was I before scoring? | High, Medium, Low |
 
-"High" in both means the facts are firm and the question is serious. Sixteen of the 283 findings are in that group. Before the six research tracks were merged on December 29, 2026, it was fourteen of 231; with the error counts used before December 28, 2026, it was 26. See [Weights and data fixes](WEIGHTS_AND_DATA_FIXES.md#continued-research-on-the-scoring-model-december-28-2026). The scores show where to look first, not what is true.
+"High" in both means the facts are firm and the question is serious. Sixteen of the 287 findings are in that group. Before the six research tracks were merged on December 29, 2026, it was fourteen of 231; with the error counts used before December 28, 2026, it was 26. See [Weights and data fixes](WEIGHTS_AND_DATA_FIXES.md#continued-research-on-the-scoring-model-december-28-2026). The scores show where to look first, not what is true.
 
 | `rests_on` says | It means | The usual way it goes wrong |
 |---|---|---|
