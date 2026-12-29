@@ -117,6 +117,8 @@ near_limit_orders.csv,23,"Orders within 3.5% under Nutley's own bid limit, 2015 
 near_twin_vehicles.csv,8,Vehicles of the same kind in both a sale and a claim with different ID numbers,PATTERNS_AND_PRICES.md,rebuilt by the script
 neighboring_orders.csv,37,Pairs of different vendors with neighboring orders that cross the bid limit together,SUGGESTED_QUERIES_TESTED.md,rebuilt by the script
 net_debt_by_source.csv,6,Net debt in the sworn State filings and in the audits,DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md,rebuilt by the script
+network_edges.csv,8781,"Connection map edges: typed links such as donated_to, paid_by_township, awarded_contract, voted_on, owns and appears_in_finding, each with amount, dates, confidence, match basis and source",CONNECTIONS.md,rebuilt by build_network.py
+network_nodes.csv,3613,"Connection map nodes: officials, people, firms, committees, public bodies, properties, measures and findings, with type, themes, degree and sources",CONNECTIONS.md,rebuilt by build_network.py
 new_companies_hired.csv,3,Three companies and their age when the Board first voted for them,OWNERS_SEATS_AND_DISCLOSURES.md,rebuilt by the script
 newark_water_bills.csv,101,Newark's water bills to Nutley since 2016,WATER_MONEY_AND_SUPPLY.md,rebuilt by the script
 newsletter_votes_2026.csv,225,"Vote counts in a resident-run newsletter, compared with the official ones",THIRD_PARTY_VIEWS.md,made by hand
