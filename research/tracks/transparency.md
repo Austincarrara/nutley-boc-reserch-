@@ -1,6 +1,6 @@
 # Transparency, governance, campaign money and conflicts
 
-Written December 28, 2026, as the transparency track of the forty-third review. Branched from `claude/boc-knowledge-base`.
+Written December 28, 2026, as the transparency track of the forty-third review. Round 2 was added December 29, 2026. Branched from `claude/boc-knowledge-base`.
 
 ## Executive summary
 
@@ -18,7 +18,7 @@ That gives five new findings. They are ranked here by how much I think they matt
 | 2 | TR2 | State aid, budget cuts and police in the schools were discussed under the heading "contract negotiations", and a State legislator sat in on a closed session | $3,250,000 in State aid; 4 nights | Medium |
 | 3 | TR3 | Closed minutes record the Board agreeing in private to go ahead with public actions | three decisions | Medium. The 2015 one is quoted by a resident |
 | 4 | TR4 | Requests for lawyers' bills and for the 2019 closed minutes got no answer on the public request site | 4 requests | Low to medium. Answers may have gone outside the site |
-| 5 | TR5 | Commissioners' campaign reports came in 7 to 43 days late | 9 reports by 4 commissioners | High on the dates. It matters less |
+| 5 | TR5 | Commissioners' campaign reports came in 7 to 42 days late | 9 reports by 4 commissioners | High on the dates. It matters less |
 
 Nothing here shows money being hidden. These findings are about **process**. Decisions were steered in private, and the records that would let residents check the money (lawyers' bills, closed minutes, donor reports before elections) arrived late or not at all.
 
@@ -70,7 +70,7 @@ The Township had released those same 2019 minutes to another requester on Decemb
 
 ## TR5. Late campaign reports
 
-These are receipt dates from the ELEC history copy in the database, compared with ELEC's due dates. The 2024 dates are confirmed on [ELEC's 2024 calendar](https://www.elec.nj.gov/pdffiles/reporting_dates/2024_Reporting_Dates.pdf): 29-day report due April 15, 11-day report due May 3, 20-day report due June 3. Earlier years use the same 29, 11 and 20 day rule. Full list: data/elec_report_timeliness.csv.
+These are receipt dates from the ELEC history copy in the database, compared with ELEC's due dates. The 2024 dates are confirmed on [ELEC's 2024 calendar](https://www.elec.nj.gov/pdffiles/reporting_dates/2024_Reporting_Dates.pdf): 29-day report due April 15, 11-day report due May 3, 20-day report due June 3. The 2016 and 2020 dates are confirmed on ELEC's calendars too (see Round 2, which corrected three 2016 counts). Full list: data/elec_report_timeliness.csv.
 
 | Commissioner | Race | Report | Days late |
 |---|---|---|---:|
@@ -79,12 +79,12 @@ These are receipt dates from the ELEC history copy in the database, compared wit
 | Tucci | 2020 | 29-day pre-election | 16 |
 | Scarpelli | 2020 | 11-day pre-election (received the day before the election) | 10 |
 | Scarpelli | 2020 | 29-day pre-election | 7 |
-| Evans | 2016 | 20-day post-election | 43 |
-| Scarpelli | 2016 | 20-day post-election | 16 |
-| Kelly | 2016 | 20-day post-election | 11 |
+| Evans | 2016 | 20-day post-election | 42 |
+| Scarpelli | 2016 | 20-day post-election | 15 |
+| Kelly | 2016 | 20-day post-election | 10 |
 | Evans | 2016 | 29-day pre-election | 7 |
 
-The 29-day report is the first time voters see a campaign's donors. In 2024 Evans's report arrived 8 days before the election. In fairness, late reports are common, May 2020 fell in the first months of COVID, and reports 1 to 5 days late may reflect weekends. I found no ELEC complaint against any commissioner, but I couldn't search ELEC's case list directly.
+The 29-day report is the first time voters see a campaign's donors. In 2024 Evans's report arrived 8 days before the election. In fairness, late reports are common, May 2020 fell in the first months of COVID, and reports 1 to 5 days late may reflect weekends. I found no ELEC complaint against any commissioner, but I couldn't search ELEC's case list directly (still open; see Round 2).
 
 ## Also checked
 
@@ -103,13 +103,88 @@ The 29-day report is the first time voters see a campaign's donors. In 2024 Evan
 5. "Any memorandum of understanding or agreement with the Department of Community Affairs for 2019 Transitional State Aid."
 6. "The settlement agreements under RES 144-25 (PB Nutclif Master, LLC) and RES 132-26 (Railroad Management Company), with the amounts paid or received."
 
-## Leads I couldn't close
+## Leads I couldn't close (round 1)
+
+Round 2 below settles the Donatelli, ELEC due date and closed minutes leads, and narrows the others.
 
 - **ELEC complaints and fines** against the commissioners' committees. ELEC's case search is a form I couldn't query.
 - **Local Finance Board ethics decisions** naming Nutley officials. A web search found none, but the Board doesn't post a full index.
 - **Closed minutes after 2019.** None are on OPRAmachine. The 2015 file is quoted, not posted.
 - **The 2016 and 2020 ELEC due dates** were worked out by rule, not read off ELEC's calendars.
-- **Who "Dean Donatelli" in the March 5, 2019 minutes works for.** He is likely the Township's financial adviser, but I haven't confirmed it.
+- **Who "Dean Donatelli" in the March 5, 2019 minutes works for.** I guessed he was the Township's financial adviser. Round 2 found he was Special Redevelopment Counsel.
+
+## Round 2 (December 29, 2026)
+
+Austin asked me to review further. This round followed the open leads from round 1. It found four new items (TR6 to TR9), settled three leads (Dean Donatelli's role, the 2016 and 2020 ELEC due dates, and the local ethics board), and corrected three day counts in TR5.
+
+| # | Label | Concern | Amount | How sure |
+|---|---|---|---|---|
+| 1 | TR7 | Asked for the 2025 Prism settlement resolution, the Township said it had no records. The Board had adopted RES 141-25 approving that settlement, 5-0, on June 3, 2025 | 1 resolution | High on the documents. Why it happened is unknown |
+| 2 | TR8 | Commissioner Tucci's name is on the twice-yearly retiree Medicare reimbursement run, at about three times the standard premium. He votes on the bill lists that pay him, while abstaining on other lines | $86,328.00 in 18 payments, 2018 to 2026 | Medium. A name match, and the purpose is worked out from the amounts |
+| 3 | TR6 | The only post-2019 closed minutes I found released (June 17 and July 1, 2025) are blacked out down to their headings, including a contract item about a children's mental health service | 2 nights | Medium |
+| 4 | TR9 | Two appointees work for law firms the Township paid. Both disclosed it | $35,859.93 and $15,731.86 | High on the facts. It matters little |
+
+## TR7. "No records" of a settlement resolution that is on the Township's site
+
+- **The request.** On August 17, 2026 a resident (Mr. Matesic) asked through OPRAmachine for Ordinances 3589 and 3590 and "any resolution of the Board of Commissioners authorizing or approving the 2025 settlement with Prism Capital Partners or Kingsland Street Urban Renewal LLC" ([request and reply, RR 527-26](https://opramachine.com/request/nutley_on3_kingsland_st_ordinanc)).
+- **The reply.** On August 26, 2026 the Township linked the two ordinances and said: "A search of Township files revealed no records of exhibits for these ordinances or any resolutions adopted by the Board of Commissioners as detailed in your request."
+- **The record.** RES 141-25, introduced by Mayor Kelly for the whole Board and adopted June 3, 2025, authorizes the Mayor and Clerk "to execute a settlement agreement with Prism for the development of the ON3 Campus and the settlement of litigation between Nutley and Prism in the same or similar form as the Prism/Nutley global settlement agreement provided to the Board of Commissioners on or about June 2, 2025." The Clerk's certified copy records five ayes ([resolutions of June 3, 2025, p.13](https://evogov.s3.us-west-2.amazonaws.com/meetings/20/resolution/1071.pdf); agenda p.4; [minutes p.10](https://evogov.s3.us-west-2.amazonaws.com/meetings/20/minutes/15524.pdf), where redevelopment counsel Josh Zielinski presented it).
+- **Two more points.** The Board got the agreement on or about June 2 and approved it June 3, and the resolution approves a "same or similar form", so the final text could differ from what members saw. The posted resolution doesn't attach the agreement. A related item: RES 144-25 (June 17, 2025) approved a $177,996.71 settlement document with PB Nutclif Master, LLC (round 1).
+- **In fairness.** The request named "Prism Capital Partners or Kingsland Street Urban Renewal LLC", and RES 141-25 says only "Prism", so a search by those names could miss it. The Township may also have read the request as limited to resolutions about the two ordinances. The agreement itself has been seen by residents: on July 7, 2026 a resident quoted its Section 2.4 at a public meeting (NEWS_AND_BUSINESS_STATEMENTS.md).
+- **Why it matters.** A wrong "no records" answer leaves a resident thinking a document doesn't exist. Under OPRA the custodian has to search for what the request reasonably describes.
+- **How sure.** High that the reply and the resolution say what is quoted. I don't know how the search was done.
+- **What would settle it.** The Township's search record for RR 527-26, a corrected reply, and the executed Prism/Nutley global settlement agreement (OPRA draft 8).
+
+## TR8. A commissioner on the retiree Medicare reimbursement run
+
+- **What the bill lists show.** "MAURO TUCCI" is paid twice a year, in June and December, on the same bill-list pages as a run of individuals paid round amounts. Those amounts are six months of the standard Medicare Part B premium: $891.00 in June 2021 is 6 × $148.50, the 2021 premium ([CMS](https://www.cms.gov/newsroom/fact-sheets/2021-medicare-parts-b-premiums-and-deductibles)), and $1,110.00 in June 2025 is 6 × $185.00, the 2025 premium ([CMS](https://www.cms.gov/newsroom/fact-sheets/2025-medicare-parts-b-premiums-and-deductibles)). Payments of $1,782.00 and $2,220.00 are double those, which fits a retiree and spouse. All 18 Tucci payments are in data/tucci_medicare_run_payments.csv, each with its bill list and page.
+- **The amounts.** From 2018 to 2026 the 18 payments total $86,328.00: $10,068.00 (2018), $12,074.40 (2019), $12,103.20 (2020), $13,101.60 (2021), $8,935.20 (2022), $8,668.80 (2023), $4,192.80 (2024), $6,544.80 (2025) and $10,639.20 (2026). On June 15, 2021 his $6,550.80 was the largest individual amount on the page (p.4). On June 3, 2025 his $3,272.40 was 2.9 times the $1,110.00 standard half-year amount. Medicare charges higher-income people an income-related surcharge, and covering a spouse also raises the amount. The bill lists don't say which applies.
+- **Is it the commissioner?** The bill lists give only the name. Mauro G. Tucci has sat on the Board since at least 2008 (roll calls, member_terms in the database). His 2020 disclosure statement lists income from the "Township of Nutley" and the "State of NJ PERS" pension. That fits a Township retiree, but I haven't confirmed that the payee is the commissioner and not a relative with the same name.
+- **The votes.** On June 3, 2025 the bill list included PO 25-01518, MAURO TUCCI, $3,272.40 (bill list p.4). Tucci voted "Aye, with the exception of Item Number 25-00890, which I abstain on" (minutes p.10). PO 25-00890 is 777 Nutley, LLC. On December 2, 2025 he moved the bills and voted "Aye, with the exception of Item Number 25-04024" (minutes p.5), a payment to Guardian Title Services. That bill list included PO 25-03707, MAURO TUCCI, $3,272.40 (bill list p.5). So he picked out other lines to abstain on, but not his own.
+- **What the law says.** The Local Government Ethics Law bars an officer from acting on a matter in which he has "a direct or indirect financial or personal involvement" (N.J.S.A. 40A:9-22.5(c) and (d)). Benefits paid to a whole class of people under a set policy are often treated differently from a personal contract.
+- **In fairness.** If he earned retiree coverage through past Township service, the payments may be a benefit owed to him under policy or contract, paid the same way as to every other retiree. Approving the bill list in one vote is routine, and a single abstention may not have seemed needed for a class-wide benefit. Reimbursing income-related surcharges may also be the Township's policy for every retiree.
+- **How sure.** Medium. The payments and votes are on the record. The purpose is inferred from the amounts, and the payee is a name match.
+- **What would settle it.** The Township's retiree Medicare reimbursement policy, the list of recipients and amounts, and the basis for paying more than the standard premium (OPRA draft 7). Also an LFB advisory opinion on voting on bill lists that include a member's own benefit.
+
+## TR6. The 2025 closed minutes are blacked out to their headings
+
+- **What was released.** In the same August 2026 request, the Township released "RR 526 26 June 17 July 1 2025 Executive Session Minutes Redacted.pdf" on August 31, 2026, saying "Information within the attorney-client privilege, including pending litigation, has been redacted" ([request and replies, RR 526-26](https://opramachine.com/request/nutley_on3_kingsland_st_boc_meet); [the released minutes](https://opramachine.com/request/nutley_on3_kingsland_st_boc_meet/response/158307/attach/2/RR%20526%2026%20June%2017%20July%201%202025%20Executive%20Session%20Minutes%20Redacted.pdf?cookie_passthrough=1)).
+- **What is left.** June 17, 2025, "Contract Negotiations": Catherine Carmichial of the Nutley Family Service Bureau and Superintendent Kent Bania "joined the meeting to brief the BOC on a shared contract matters involving mental health services specifically for Kids in Crisis." Then: "They shared that", "The BOC discussed", "Commissioner Evans shared that", "Potential Litigation Mr. Bruno shared that", with everything after each phrase removed. July 1, 2025, Session 1, "Pending Litigation": an executive session "prior to the public comment period related to ordinance 3589 ... and ordinance 3590"; "Mr. Orth briefed" and nothing more. Session 2: "The mayor advised", then nothing.
+- **The comparison.** The 2019 minutes the Township released in December 2019 kept full sentences on most items, including what the Board agreed to (TR1 to TR3). Here a contract talk with a nonprofit and the school district is withheld under attorney-client privilege.
+- **Search for other post-2019 releases.** On OPRAmachine I found no other closed minutes from 2020 to 2026 released by the Township. The April 17, 2020 request for all 2019 closed minutes is still "Long overdue"; a July 9, 2020 request asking which contract a closed session covered was turned down as not a valid OPRA request ([RR 343-20](https://opramachine.com/request/792020_executive_session)); and the July 21, 2026 closed minutes were held back as not yet approved (RR 526-26). The 2015 request quoting the redacted 2015 minutes is still "Awaiting internal review" with no file posted ([request](https://opramachine.com/request/2015_nutley_board_of_commissione)). Its quoted text adds three more 2015 private agreements beyond October 16: on July 7, 2015 "the Board of Commissioners agreed to proceed with the filing" of a COAH immunity motion; on June 2, 2015 they "agreed that it would be important for Mr. Inglesino to provide a full briefing"; and on July 7, 2015 Evans spoke of using sale proceeds for "a further purchase" for Franklin Avenue parking.
+- **In fairness.** On July 1, 2025 the Prism litigation and settlement were real legal matters, and blacking out the lawyers' advice is proper. The mental health item may have included legal advice on the contract. Released minutes only have to leave out what is still privileged.
+- **How sure.** Medium. Whether every redaction is proper can't be judged without the text.
+- **What would settle it.** A least-redacted copy of the June 17, 2025 contract item and the resulting agreement (OPRA draft 9), and the Board's list of closed minutes approved for release since 2020 (OPRA draft 10).
+
+## TR9. Appointees whose firms the Township paid
+
+I compared every business and income source on the 129 disclosure statements in the database (2020 and 2026 filings, data from DCA) with the 113 vendors in the procurement table (`vendor_spend_by_year.csv`) and with every payee on the bill lists. Most matches were already covered (data/board_member_firms_paid.csv: Delgen Press, Artistic Fence, Dynamic Municipal Consulting, and others) or were false matches. Two were new:
+
+- **Joseph M. Hannon, Rent Leveling Board attorney,** lists Genova Burns LLC as his employer on his 2020 and 2026 statements. The Township paid Genova Burns $35,859.93 from 2019 to 2022 (data/legal_spending_by_firm.csv) as railroad counsel under RES 279-18 and RES 317-19 (up to $15,000 a year each) and RES 49-21, a non-fair and open contract (N.J.S.A. 19:44A-20.5).
+- **Brenda C. Sherman, Library Board trustee in 2020,** listed McCarter & English, LLP. The Township paid McCarter & English $2,058.24 in 2021 and $13,673.62 in 2026 (PO 21-00228, PO 26-00800).
+- **In fairness.** Both disclosed the tie, as the law requires. Neither post oversees the contracts, and big firms have many clients. The Rent Leveling Board and Library Board are separate from the hiring of railroad or other counsel.
+- **How sure.** High on the facts. It matters little. I'm listing it so readers know the cross-check was done.
+- **What would settle it.** The pay-to-play and disclosure forms filed with the Genova Burns contracts (OPRA draft 11).
+
+## Leads settled this round
+
+- **Dean Donatelli.** He was the Township's **Special Redevelopment Counsel** in the ON3 tax deals. At the public hearing on March 5, 2019 he said, "For the record, Dean Donatelli. I'm Special Redevelopment Counsel for the Township" ([minutes p.91](https://www.nutleynj.org/media/Meetings%20and%20Agendas/Board%20of%20Commissioners/2019/Minutes/BOC%20Minutes%20-%203-5-19.pdf)). Petracco then thanked him: "I know, Dean, you do a lot of the work, and I know John gets a lot of the credit for it" (p.93). "John" is probably John Inglesino, whose firm was redevelopment counsel, but the minutes don't give a surname. Round 1 guessed he was the financial adviser; that was wrong. Since November 2021 he has run his own firm, The Law Office of Dean J. Donatelli, LLC, in Morristown ([profile](https://topline.com/people/dean-donatelli)). ELEC records show him giving Kelly $150 (October 20, 2023) and $125 (January 29, 2024), and Petracco $100 (March 28, 2024) (reports/people_names.csv). I found no Township payment to him or his firm, so pay-to-play limits wouldn't apply.
+- **ELEC due dates for 2016 and 2020.** They are now read from ELEC's own calendars ([2016](https://www.elec.nj.gov/pdffiles/reporting_dates/2016_Reporting_Dates.pdf), [2020](https://www.elec.nj.gov/pdffiles/reporting_dates/2020_Reporting_Dates.pdf)). May municipal election 2016: 29-day report due April 11, 11-day due April 29, 20-day post-election due **May 31** (not May 30; May 30 was Memorial Day). 2020: April 13, May 1 and June 1. The May 31 date changes three counts: Evans's 2016 post-election report was 42 days late (not 43), Scarpelli's 15 (not 16), and Kelly's 10 (not 11). Tucci's 2016 post-election report was on time, not a day late. The table above and data/elec_report_timeliness.csv are corrected.
+- **No local ethics board.** The Local Finance Board's list of towns with a local ethics board (updated February 14, 2025) doesn't include Nutley ([list](https://nj.gov/dca/dlgs/programs/lfb_docs/localbds.pdf)). Ethics complaints about Nutley officials go to the LFB.
+
+## Leads still open
+
+- **ELEC complaints and fines.** News searches (New Jersey Globe, Insider NJ summaries of ELEC final decisions) named no Nutley commissioner. ELEC's complaint and final-decision search is a form: [https://www.elec.nj.gov/helpfiles/complaints_decisions.htm](https://www.elec.nj.gov/helpfiles/complaints_decisions.htm). The fetch got a 403, and curl got a "Request unsuccessful" page, so it needs a browser. Search each name (Evans, Kelly, Petracco, Scarpelli, Tucci) as Candidate/Committee.
+- **Local Finance Board ethics decisions.** The LFB's posted ethics minutes don't name the officials. For example, the [May 13, 2026 minutes](https://www.nj.gov/dca/dlgs/programs/lfb_docs/2026/Minutes/ethics_minutes_05_13_2026.pdf) refer only to "one (1) LGO". A public search can't settle this, so OPRA draft 12 asks DCA directly.
+
+## Records to request, round 2 (OPRA drafts 7 to 12)
+
+7. "The Township's policy, ordinance, resolution or contract terms for reimbursing retirees' Medicare premiums; a list of recipients and amounts paid from 2018 to 2026 (names may be limited to those paid with public funds); and the basis for any reimbursement above the standard Part B premium, including for payments to Mauro Tucci (PO 21-01446, 25-01518, 25-03707)."
+8. "The Prism/Nutley global settlement agreement approved by RES 141-25 on June 3, 2025: the version provided to the Board on or about June 2, 2025 and the executed version, with exhibits. Also the record of the search made in response to OPRA request RR 527-26."
+9. "The least-redacted minutes of the June 17, 2025 closed session item on the shared contract for mental health services (Kids in Crisis) with the Nutley Family Service Bureau and the Board of Education, and any agreement or resolution that resulted."
+10. "Any resolution or list showing which Board of Commissioners closed-session minutes from 2020 to 2026 have been approved for public release, with the dates of release."
+11. "The contracts, pay-to-play certifications (Form C-271 or equivalent) and business entity disclosures filed by Genova Burns LLC under RES 279-18, RES 317-19 and RES 49-21."
+12. To the Department of Community Affairs, Local Finance Board: "Any complaint, Notice of Investigation, Notice of Violation, Notice of Determination or advisory opinion under the Local Government Ethics Law naming an officer of the Township of Nutley, from 2012 to 2026."
 
 ## Limits
 

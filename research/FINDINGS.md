@@ -462,8 +462,19 @@ This round read the Board's own 2019 closed-session minutes, campaign report dat
 | TR1 | In a closed session on May 21, 2019, the Board agreed to stop requiring the $100 fee and background check in its solicitation ordinance. The ordinance wasn't changed until March 3, 2020 | $100 per applicant; 287 days | Strong on the minutes' words; whether it counts as action taken in private is a legal question |
 | TR2 | The released 2019 closed minutes show State aid, budget cuts and police in the schools discussed under "contract negotiations", and a State Assemblyman sat in on one closed session | $3,250,000 in State aid; 4 nights | Strong on the words; the legal reading is mine |
 | TR3 | Closed minutes record the Board agreeing in private to adopt the ON3 tax deals and seek a Ciccolini redevelopment study (2019), and, as a resident quotes them, to introduce the medical school plan (2015) | three decisions | Strong for 2019; the 2015 one is quoted, not seen |
-| TR5 | Four commissioners filed campaign reports 7 to 43 days late. In 2024 Evans's first pre-election report came 21 days late and Scarpelli's 14 days late | 9 reports | Strong on the dates; it matters less than most |
+| TR5 | Four commissioners filed campaign reports 7 to 42 days late. In 2024 Evans's first pre-election report came 21 days late and Scarpelli's 14 days late | 9 reports | Strong on the dates; it matters less than most |
 | TR4 | Requests for the Township's lawyers' bills (2020, 2021) and for all 2019 closed minutes show no Township answer on the public request site. The same minutes had gone to another requester four months earlier | 4 requests | Weak to medium: the site may not show every answer |
+
+### Added in the forty-third review, round 2
+
+This round followed the transparency track's open leads: later closed minutes, a records reply, retiree payments and appointees' firms ([tracks/transparency.md](tracks/transparency.md#round-2-december-29-2026)).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| TR6 | The only post-2019 closed minutes found released, from June 17 and July 1, 2025, are blacked out down to their headings, including a contract talk with the Family Service Bureau and the schools on a children's mental health service | 2 nights | Medium; the redactions can't be judged without the text |
+| TR7 | Asked in August 2026 for any resolution approving the 2025 Prism settlement, the Township answered that it had no records. RES 141-25 had approved that settlement 5-0 on June 3, 2025 | 1 resolution | Strong on both documents; why the search missed it is unknown |
+| TR8 | A payee named Mauro Tucci is on the twice-yearly retiree Medicare reimbursement run at about three times the standard premium, and Commissioner Tucci approved the 2025 bill lists that paid him while abstaining on other lines | $86,328.00 in 18 payments, 2018 to 2026 | Strong on the payments and votes; the purpose is worked out from the amounts and the payee is a name match |
+| TR9 | The Rent Leveling Board attorney works for Genova Burns, which the Township paid as railroad counsel, and a 2020 Library trustee worked for McCarter & English, also paid. Both disclosed it | $35,859.93 and $15,731.86 | Strong on the facts; it matters little |
 
 ### Added in the forty-second review
 
