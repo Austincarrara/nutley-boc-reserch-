@@ -453,6 +453,16 @@ This round worked the five open targets in the research brief: owners, State bus
 | UUUUUUUU | The Franklin Avenue developer's company was 14 days old when the Board named it, and its name already pointed to a tax exemption | 14 days | Strong; parent firms often form one company per project |
 | VVVVVVVV | Bidders hand in ownership and contribution forms, but none is posted. I couldn't find the best-paid contractor in the State's company list | $13,946,443.01 | Not found; the exact legal name may differ |
 
+### Added in a separate review of redevelopment, property and housing
+
+This round checked the Fourth Round housing deadlines, the housing-fee rules and the 2019 Roche appeal settlement ([tracks/redevelopment.md](tracks/redevelopment.md)).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| RDA | The Township filed no Fourth Round housing resolution or plan that the State courts list, and told a records requester it had none. The law ties immunity from builder lawsuits to those filings | 85 homes needing repair | Strong on the court list and the records answer; whether filing was required is my reading of the law |
+| RDB | A housing-fee ordinance adopted in March 2025 says no fees may be spent until COAH approves a plan. The State abolished COAH in 2024 | $1,251,662.73 unspent | Strong on the text; its effect is my reading |
+| RDC | The Board settled 20 Roche-campus tax appeals in 2019 as a condition of the two 30-year tower tax deals. The settlement and the amount at stake were never made public | 20 appeals; $1,150,000 added to the reserve after | Strong on the resolution and audits; the value of the appeals is unknown |
+
 ### Added in the forty-second review
 
 This round compared officials' State disclosure forms from 2020 and 2026 ([NEW_WAYS_TO_FIND_TIES.md](NEW_WAYS_TO_FIND_TIES.md)).
