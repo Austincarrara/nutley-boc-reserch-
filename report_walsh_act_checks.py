@@ -123,8 +123,11 @@ def reserve_transfers(c: sqlite3.Connection) -> None:
             rows.append([date, "RES " + m.group(1), ym.group(1) if ym else "", int(date[5:7]),
                          "after March" if int(date[5:7]) > 3 else "", f"{max(amounts):.2f}" if amounts else "", f"{sf} p.{pg}"])
     rows.sort()
+    # Corrected 2026-12-29: this is the largest dollar figure in the first 900 characters after the resolution number,
+    # which can be the total or the 'to' line (RES 277-19: $1,375,000 is the Capital Improvement Fund line and the total),
+    # not the largest 'from' line. Round 1 read it as the largest source line. See reserve_to_capital_sweeps.csv.
     write("prior_year_reserve_transfers.csv", ["adopted", "measure", "reserves_of_year", "month", "flag",
-                                               "largest_line_read", "source"], rows)
+                                               "largest_amount_in_first_900_chars", "source"], rows)
 
 
 def change_orders(c: sqlite3.Connection) -> None:
@@ -283,6 +286,15 @@ def reserve_sweeps(c: sqlite3.Connection) -> None:
         for m in re.finditer(r'Excluded From "?CAPS"?:? ?Capital Improvement Fund ([\d,]+\.\d\d)', flat):
             yr = re.search(r"Analysis of Balance December 31, (\d{4})", flat)
             rows.append(["audit schedule", "", "", yr.group(1) if yr else "", "", "", "", m.group(1), f"{sf} p.{pg}"])
+    # (3) The General Capital Fund's own schedule of the Capital Improvement Fund (C-6) states the amount credited
+    # from prior-year appropriation reserves. It is the audited inflow; the reserve-schedule line above can differ
+    # (2022 reserves: $1,412,025 on the reserve line, $1,709,000 credited on C-6). Added 2026-12-29.
+    for sf, pg, text in c.execute("SELECT source_file, page_number, text FROM pages WHERE source_file LIKE 'undated_financial_20%_Audit_%' "
+                                  "AND text LIKE '%SCHEDULE OF CAPITAL IMPROVEMENT FUND%' AND text LIKE '%GENERAL CAPITAL FUND%'"):
+        flat = re.sub(r"\s+", " ", text)
+        m = re.search(r"(\d{4}) Appropriation Reserves(?: - Due from Current Fund)? ([\d,]+\.\d\d)", flat)
+        if m:
+            rows.append(["audit C-6 schedule", "", "", m.group(1), "", "", "", m.group(2), f"{sf} p.{pg}"])
     write("reserve_to_capital_sweeps.csv", ["record", "adopted", "measure", "reserves_of_year", "statute_cited", "month",
                                             "flag", "amounts_on_802_lines", "source"], rows)
 
@@ -321,11 +333,15 @@ def viridian_growth(c: sqlite3.Connection) -> None:
     rows = c.execute("SELECT meeting_date, measure_id, purpose, order_no, change_amount, original_amount, new_total, "
                      "percent_of_original, source_file, page_number FROM change_orders "
                      "WHERE contractor LIKE '%IRIDIAN%' ORDER BY meeting_date").fetchall()
+    # Corrected 2026-12-29: the round-2 column marked every order that left a contract above $17,500 (15 rows), not
+    # the order that took it across. 'total_above_17500' keeps the old test; 'crossed_17500_with_this_order' now
+    # requires the total before this order (new_total - change_amount) to be at or under $17,500.
     out = [[md, mid, p, o, ch, orig, tot, pct, "yes" if (orig or 0) <= 17500 < (tot or 0) else "",
+            "yes" if (tot or 0) > 17500 and (tot or 0) - (ch or 0) <= 17500 else "",
             f"{sf} p.{pg}"] for md, mid, p, o, ch, orig, tot, pct, sf, pg in rows]
     write("viridian_change_orders.csv", ["meeting_date", "measure", "purpose", "order_no", "change_amount",
                                          "original_amount", "new_total", "percent_of_original",
-                                         "crossed_17500_with_this_order", "source"], out)
+                                         "total_above_17500", "crossed_17500_with_this_order", "source"], out)
 
 
 def related_party_votes(c: sqlite3.Connection) -> None:

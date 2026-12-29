@@ -8,11 +8,11 @@ All checks are reproducible: `python report_walsh_act_checks.py` reads `data/boc
 
 | # | Indicator (what auditors and inspectors look for) | Where it comes from | Nutley check | Result | Status |
 |---|---|---|---|---|---|
-| 1 | Contribution to an official, then a no-bid award within 1 year (or during the term) | N.J.S.A. 19:44A-20.5; [LFN 2023-14](https://nj.gov/dca/dlgs/lfns/2023/2023-14.pdf) | `pay_to_play_timing.csv` | 10 gift–award pairs; firm-level gifts above threshold before Antonelli Kantor Rivera and Dassa-Haines awards | **Red flag** (`03` C1) |
+| 1 | Contribution to an official, then a no-bid award within 1 year (or during the term) | N.J.S.A. 19:44A-20.5; [LFN 2023-14](https://nj.gov/dca/dlgs/lfns/2023/2023-14.pdf) | `pay_to_play_timing.csv` | 10 gift–award pairs; firm-level gifts above threshold before Antonelli Kantor Rivera and Dassa-Haines awards (Antonelli's $300 gift also fell during its RES 350-22 contract term; added 2026-12-29) | **Red flag** (`03` C1) |
 | 2 | Certification contradicted by ELEC data | N.J.S.A. 19:44A-20.8 | Resolution text vs ELEC rows | RES 294-24 certifies no reportable gifts in the past year; ELEC shows two | **Red flag** |
-| 3 | Prior-year reserve transfers outside Jan–Mar | N.J.S.A. 40A:4-59 | `prior_year_reserve_transfers.csv` | 4 of 23 after March (Nov 2019, Dec 2023, Nov 2024, Jun 2025) | **Red flag** (`03` C3) |
+| 3 | Prior-year reserve transfers outside Jan–Mar | N.J.S.A. 40A:4-59 | `prior_year_reserve_transfers.csv` | 4 of 23 after March (Nov 2019, Dec 2023, Nov 2024, Jun 2025). Round 2: these and others move reserves into the Capital Improvement Fund; 6 of the 7 such resolutions fall outside the window (`06` §3; updated 2026-12-29) | **Red flag** (`03` C3) |
 | 4 | Contracts amended to ≥2× original | OSC Edgewater; N.J.A.C. 5:30-11 | `change_orders_doubled.csv` | 39 (33 professional services), average +145.6% | **Amber** (`03` C4) |
-| 5 | Contract started ≤ $17,500 then pushed above it | 19:44A-20.5 threshold | same | 29 (17 Viridian Environmental) | **Amber** |
+| 5 | Contract started ≤ $17,500 then pushed above it | 19:44A-20.5 threshold | same | 29 change-order resolutions on about 15 contracts (5 Viridian Environmental) (corrected 2026-12-29: round 1 counted change orders as contracts) | **Amber** |
 | 6 | Bid with a single bidder | Local Public Contracts Law, 40A:11-4 | `bid_actions.csv` | 17 awards, $5.2M (Future Sanitation 2014, $4.734M, RES 256-14) | **Amber** |
 | 7 | Vendor concentration (top-10 share, HHI) | standard procurement analytics | `purchasing_concentration.csv` | top-10 33–46%, HHI 160–394 (unconcentrated by the usual < 1,500 benchmark); Basso (solid waste) 6–12% | **Normal** |
 | 8 | Year-end spending surge (Nov–Dec share) | "use it or lose it" pattern; 40A:4-58 | same | 10–25% of purchasing; peak 24.8% in 2021; 2026 10.2% (year not complete) | **Normal/amber** (2019 22%, 2021 25%) |
@@ -20,10 +20,10 @@ All checks are reproducible: `python report_walsh_act_checks.py` reads `data/boc
 | 10 | Recurring emergency appropriations | 40A:4-20, 40A:4-46 | `agenda_items` | Recur most years; 14 in 2019 | **Amber** (usually means a late budget) |
 | 11 | Chapter 159 grant insertions | 40A:4-87 | `agenda_items` | 3 (2016), 6, 5, 5, 3, 7, 7 (2022), 10 (2023), 12 (2024), 25 (2025), 25 (2026) | **Amber**: more grants or more money moved through grant lines; check grant ledgers |
 | 12 | Surplus trend | DLGS best practice | `budget_levy` | Surplus anticipated flat at about $4.6M–5.5M | **Normal** |
-| 13 | Levy at the cap, using cap banks | N.J.S.A. 40A:4-45.14 | `budget_levy_cap` | 2024 levy exactly at cap using $1.78M cap bank; levy $43.88M (2025) → $47.02M (2026), +7.2% | **Amber** (pressure, not misconduct) |
+| 13 | Levy at the cap, using cap banks | N.J.S.A. 40A:4-45.14 | `budget_levy_cap` | 2024 and 2025 levies exactly at cap (2024 using a $1.78M cap bank); 2026 $1.82M under it; levy $43.88M (2025) → $47.02M (2026), +7.2% | **Amber** (pressure, not misconduct) |
 | 14 | Audit findings repeated or missing | N.J.S.A. 40A:5-4 | `reports/audit_recommendations.csv` | 2021–22 "NONE"; 2024 PILOT reconciliation; 2025 public contracts law; none on 1–3 above | **Amber** (`03` C9) |
 | 15 | Vendor tied to an official or relative | LGEL 40A:9-22.5 | `reports/who_sells_to_whom.md`, `business_principals` | 777 Bloomfield (brother of a commissioner) | **Red flag (disclosed)** (`03` C2) |
-| 16 | Vendor with an ethics or enforcement history | LFB notices; OSC; DOJ | name/address match | Montillo Electric LLC (`03` C5) | **Amber** |
+| 16 | Vendor with an ethics or enforcement history | LFB notices; OSC; DOJ | name/address match | Montillo Electric LLC (`03` C5); identity confirmed, no tie to a Nutley official, no gifts (`06` §4; updated 2026-12-29) | **Amber → Low** |
 | 17 | Votes that are almost always unanimous | R1 | `votes` | 99.5% unanimous (`RESEARCH_BRIEF.md`) | **Structural** (typical of the form) |
 
 ## B. Notes on method

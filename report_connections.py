@@ -139,6 +139,17 @@ def build(conn: sqlite3.Connection) -> None:
                       "Gifts", "To"],
                      [(r[0], r[2], r[3] or "none on file", usd(r[5]), r[6], r[7], r[8], r[9], r[10] or "", r[11], r[13] or "")
                       for r in f["names"]]))
+    # Added 2026-12-29 (correction): the gift count for O'Toole Scrivo comes from a family-name match on the employer,
+    # which also catches gifts listing O'Toole Fernandez Weiner Van Lieu, a different (earlier) firm, including the
+    # recipient's own gifts to his committee. Say so under the table rather than present them as the firm's.
+    other = conn.execute("SELECT COUNT(*), SUM(amount), GROUP_CONCAT(DISTINCT member_key) FROM campaign_contributions "
+                         "WHERE (employer LIKE '%TOOLE%' OR contributor LIKE '%TOOLE%') AND employer NOT LIKE '%SCRIVO%'").fetchone()
+    same = conn.execute("SELECT COUNT(*), SUM(amount) FROM campaign_contributions WHERE employer LIKE '%TOOLE%SCRIVO%'").fetchone()
+    if other[0]:
+        out.append(f"\n*Correction (2026-12-29):* the O'Toole Scrivo row's gifts include {other[0]} ({usd(other[1])}, to "
+                   f"{other[2].replace(',', ' and ')}) whose donors list O'Toole Fernandez Weiner Van Lieu, an earlier and different "
+                   f"firm, as employer; a name match, not the firm. Gifts from people listing O'Toole Scrivo itself: {same[0]} "
+                   f"({usd(same[1])}). See reports/CORRECTIONS.md.\n")
     out.append(f"\nThe ten best-paid sellers took {usd(f['top10'])} of the {usd(f['sellers'][1])} paid to {f['sellers'][0]} sellers "
                f"({100 * f['top10'] / f['sellers'][1]:.0f}%). See [who_sells_to_whom.md](who_sells_to_whom.md) for owners and deeds.\n")
     out.append("## 2. Votes by members on firms they had a stated tie to\n")
