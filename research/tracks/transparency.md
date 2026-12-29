@@ -115,13 +115,14 @@ Round 2 below settles the Donatelli, ELEC due date and closed minutes leads, and
 
 ## Round 2 (December 29, 2026)
 
-Austin asked me to review further. This round followed the open leads from round 1. It found four new items (TR6 to TR9), settled three leads (Dean Donatelli's role, the 2016 and 2020 ELEC due dates, and the local ethics board), and corrected three day counts in TR5.
+Austin asked me to review further. This round followed the open leads from round 1. It found five new items (TR6 to TR10), settled three leads (Dean Donatelli's role, the 2016 and 2020 ELEC due dates, and the local ethics board), and corrected three day counts in TR5.
 
 | # | Label | Concern | Amount | How sure |
 |---|---|---|---|---|
 | 1 | TR7 | Asked for the 2025 Prism settlement resolution, the Township said it had no records. The Board had adopted RES 141-25 approving that settlement, 5-0, on June 3, 2025 | 1 resolution | High on the documents. Why it happened is unknown |
 | 2 | TR8 | Commissioner Tucci's name is on the twice-yearly retiree Medicare reimbursement run, at about three times the standard premium. He votes on the bill lists that pay him, while abstaining on other lines | $86,328.00 in 18 payments, 2018 to 2026 | Medium. A name match, and the purpose is worked out from the amounts |
 | 3 | TR6 | The only post-2019 closed minutes I found released (June 17 and July 1, 2025) are blacked out down to their headings, including a contract item about a children's mental health service | 2 nights | Medium |
+| 5 | TR10 | A vendor's P2P report lists a $2,500 gift to Tucci where his committee shows $1,000. Two small vendor gifts (Pennoni to Scarpelli, Hendricks to Evans) aren't itemized by the committees | $2,500 against $1,000; $150; $200 | High on the filings. Medium on what they mean |
 | 4 | TR9 | Two appointees work for law firms the Township paid. Both disclosed it | $35,859.93 and $15,731.86 | High on the facts. It matters little |
 
 ## TR7. "No records" of a settlement resolution that is on the Township's site
@@ -165,6 +166,18 @@ I compared every business and income source on the 129 disclosure statements in 
 - **In fairness.** Both disclosed the tie, as the law requires. Neither post oversees the contracts, and big firms have many clients. The Rent Leveling Board and Library Board are separate from the hiring of railroad or other counsel.
 - **How sure.** High on the facts. It matters little. I'm listing it so readers know the cross-check was done.
 - **What would settle it.** The pay-to-play and disclosure forms filed with the Genova Burns contracts (OPRA draft 11).
+
+## TR10. Vendors' own ELEC reports against the commissioners' lists
+
+Township vendors with public contracts over $50,000 file a yearly pay-to-play (P2P) statement with ELEC listing their political gifts. I matched ELEC's P2P contribution files for 2019 to 2025 against the 113 vendors in the procurement table, and then against the commissioners' itemized contributor lists (campaign_contributions in the database). Full list: data/vendor_p2p_gifts_vs_committee.csv. Three Nutley vendors' gifts don't match:
+
+- **Pennoni and Scarpelli.** Pennoni Associates, the Township engineer (paid $2,110,620.23 from 2016 to 2026, mostly under non-fair and open contracts), reported $150 on October 27, 2022 to the "Re-Election Fund of Dr. Joseph P. Scarpelli" (P2P statement for 2022, filed March 29, 2023). Scarpelli's committee (ELEC EID 459650) itemizes 37 contributors. All are individuals, some as small as $75, and eight are dated October to December 2022. Pennoni isn't among them, and no refund or adjustment is listed. The ELEC filing history shows that committee's fourth-quarter 2022 report was received June 3, 2024 (campaign_filings).
+- **Hendricks and Evans.** Mark Hendricks of Hendricks Appraisal Company (paid $299,960.00 from 2016 to 2026) is reported giving $200 on January 23, 2020 to "Re-Elect Tom Evans Commissioner". Evans's 2020 committee (EID 389430) doesn't itemize it.
+- **O'Toole Scrivo and Tucci.** The firm reported that Thomas Scrivo gave $2,500 and Kevin O'Toole $1,000 on March 18, 2024 to the "Committee to Re-Elect Mauro Tucci". Tucci's committee lists $1,000 from each, both dated June 4, 2024 (rows 971 and 972). That's $1,500 less from Scrivo, and a date 78 days later. Their March 16, 2020 gifts ($1,000 each) match on both sides. The firm had held the no-bid contract RES 296-23 since November 21, 2023 (DONORS_AND_CERTIFICATIONS.md, finding S).
+- **What matches.** Antonelli Kantor Rivera's gifts to Petracco ($300 on October 19, 2023 and $1,000 on April 3, 2024) match on both sides (finding R).
+- **In fairness.** ELEC only requires a committee to name a contributor once the contributor's total passes the itemizing threshold, so a single $150 or $200 gift can lawfully go unnamed in the totals. Gifts of $300 or less from a firm are also within the pay-to-play limit. A firm may report the check date while a committee reports the deposit date. The Scrivo gap could be a mistake on either form, or $1,500 could have been returned or sent to another committee. Gifts to these commissioners from firms that aren't Nutley vendors (for example Chasan Lamparello and Neglia Engineering to Tucci) were left out.
+- **How sure.** High that the two sets of filings say what's quoted. Medium on what the gaps mean.
+- **What would settle it.** Scarpelli's fourth-quarter 2022 report, and Tucci's 2024 reports with any refunds, viewed on ELEC's site. The ELEC searches need a browser (see the open leads below). ELEC can also be asked to reconcile the Scrivo amount.
 
 ## Leads settled this round
 

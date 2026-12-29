@@ -475,6 +475,7 @@ This round followed the transparency track's open leads: later closed minutes, a
 | TR7 | Asked in August 2026 for any resolution approving the 2025 Prism settlement, the Township answered that it had no records. RES 141-25 had approved that settlement 5-0 on June 3, 2025 | 1 resolution | Strong on both documents; why the search missed it is unknown |
 | TR8 | A payee named Mauro Tucci is on the twice-yearly retiree Medicare reimbursement run at about three times the standard premium, and Commissioner Tucci approved the 2025 bill lists that paid him while abstaining on other lines | $86,328.00 in 18 payments, 2018 to 2026 | Strong on the payments and votes; the purpose is worked out from the amounts and the payee is a name match |
 | TR9 | The Rent Leveling Board attorney works for Genova Burns, which the Township paid as railroad counsel, and a 2020 Library trustee worked for McCarter & English, also paid. Both disclosed it | $35,859.93 and $15,731.86 | Strong on the facts; it matters little |
+| TR10 | A law firm with a no-bid Township contract reported to ELEC that a partner gave Tucci $2,500 on March 18, 2024, and Tucci's committee lists $1,000 on June 4. Pennoni's $150 to Scarpelli and an appraiser's $200 to Evans aren't itemized by the committees | $2,500 against $1,000; $150; $200 | Strong on the filings; what the gaps mean is open |
 
 ### Added in the forty-second review
 
