@@ -135,9 +135,18 @@ def change_orders(c: sqlite3.Connection) -> None:
     rows = c.execute("SELECT meeting_date, measure_id, contractor, professional, original_amount, new_total, "
                      "ROUND(percent_of_original, 1), purpose, source_file, page_number FROM change_orders "
                      "WHERE percent_of_original >= 100 AND replaced_by IS NULL ORDER BY percent_of_original DESC").fetchall()
+    # Added 2026-12-29 (second review): a row read only from an agenda listing, with no vote on record, may never have
+    # been adopted. RES 107-26 (Dassa-Haines, May 5, 2026) is such a row: the posted resolutions skip from 106-26 to
+    # 108-26, and on May 19, 2026 the Board rescinded the original award (RES 122-26) and re-awarded the work as a
+    # $27,700 non-fair-and-open contract (RES 123-26).
+    def record(mid: str, sf: str) -> str:
+        voted = c.execute("SELECT 1 FROM votes WHERE measure_id = ? LIMIT 1", (mid,)).fetchone()
+        if voted:
+            return "vote on record"
+        return "agenda listing only; no adopted resolution or vote online" if "_agenda_" in sf else "no vote on record"
     write("change_orders_doubled.csv", ["date", "measure", "contractor", "professional_services", "original_amount",
-                                        "new_total", "percent_over_original", "purpose", "source"],
-          [list(r[:8]) + [f"{r[8]} p.{r[9]}"] for r in rows])
+                                        "new_total", "percent_over_original", "purpose", "source", "adoption_record"],
+          [list(r[:8]) + [f"{r[8]} p.{r[9]}", record(r[1], r[8])] for r in rows])
 
 
 def concentration(c: sqlite3.Connection) -> None:
@@ -295,6 +304,28 @@ def reserve_sweeps(c: sqlite3.Connection) -> None:
         m = re.search(r"(\d{4}) Appropriation Reserves(?: - Due from Current Fund)? ([\d,]+\.\d\d)", flat)
         if m:
             rows.append(["audit C-6 schedule", "", "", m.group(1), "", "", "", m.group(2), f"{sf} p.{pg}"])
+    # (4) Added 2026-12-29 (second review): transfers read into the minutes with no posted resolution form. RES 285-21
+    # (Nov 4, 2021) moved $1,680,000 of 2020 reserves, $280,000 of it to the Capital Improvement Fund; the clerk's
+    # transcript prints the statute as "R.S. 48:4-59", so the 4-59 search above missed it.
+    found = {r[2] for r in rows}
+    for sf, pg, md, text in c.execute(
+            "SELECT p.source_file, p.page_number, f.meeting_date, p.text FROM pages p JOIN processed_files f "
+            "ON f.source_file = p.source_file WHERE f.document_type = 'minutes' AND p.text LIKE '%appropriation reserves%' "
+            "ORDER BY f.meeting_date"):
+        nxt = c.execute("SELECT text FROM pages WHERE source_file = ? AND page_number = ?", (sf, pg + 1)).fetchone()
+        both = re.sub(r"\s+", " ", text + " " + (nxt[0] if nxt else ""))
+        for m in re.finditer(r"(\d{1,3})-(\d{2});? Be it resolved.{0,300}?transfers? of (\d{4}) appropriation reserves", both, re.I):
+            seg = both[m.end(): m.end() + 1500]
+            cif = re.search(r"Capital Improvement Fund (?:for )?\$?([\d,]+)", seg)
+            num = f"RES {m.group(1)}-{m.group(2)}"
+            if not cif or num in found:
+                continue
+            found.add(num)
+            yr = m.group(3)
+            rows.append(["minutes (no resolution form found)", md, num, yr, "4-59 (printed '48:4-59')" if "48:4-59" in both else "",
+                         md[5:7], "; ".join(f for f in ("after March" if int(md[5:7]) > 3 else "",
+                                                       "reserves more than a year old" if int(md[:4]) > int(yr) + 1 else "") if f),
+                         cif.group(1) + ".00", f"{sf} p.{pg}"])
     write("reserve_to_capital_sweeps.csv", ["record", "adopted", "measure", "reserves_of_year", "statute_cited", "month",
                                             "flag", "amounts_on_802_lines", "source"], rows)
 
@@ -336,9 +367,22 @@ def viridian_growth(c: sqlite3.Connection) -> None:
     # Corrected 2026-12-29: the round-2 column marked every order that left a contract above $17,500 (15 rows), not
     # the order that took it across. 'total_above_17500' keeps the old test; 'crossed_17500_with_this_order' now
     # requires the total before this order (new_total - change_amount) to be at or under $17,500.
+    # Corrected 2026-12-29 (second review): RES 128-18, titled "Change Order No. 1", covers two contracts: $8,614.00
+    # for the Tremont Garage ($15,100 -> $23,714.00) and $2,428.39 for 228 Chestnut St., the $15,000 groundwater
+    # contract (after RES 218-17's $299.06: $15,299.06 -> $17,727.45). That second part is the "order missing from
+    # the table" in the first correction pass; RES 180-18 (order 3, $2,942.50 -> $20,669.95) confirms the sum.
+    # 2018-05-15_resolution_Resolutions_2dbe50.pdf p.3.
+    split = {"RES 128-18": [("Ground Water Investigation Services, Tremont Garage", 1, 8614.00, 15100.0, 23714.00),
+                            ("Ground Water Investigation Services, 228 Chestnut St. (the $15,000 contract's 2nd order)",
+                             2, 2428.39, 15000.0, 17727.45)]}
+    expanded = []
+    for md, mid, p, o, ch, orig, tot, pct, sf, pg in rows:
+        for sp, so, sch, sorig, stot in split.get(mid, [(p, o, ch, orig, tot)]):
+            spct = pct if mid not in split else round((stot - sorig) / sorig * 100, 2)
+            expanded.append((md, mid, sp, so, sch, sorig, stot, spct, sf, pg))
     out = [[md, mid, p, o, ch, orig, tot, pct, "yes" if (orig or 0) <= 17500 < (tot or 0) else "",
             "yes" if (tot or 0) > 17500 and (tot or 0) - (ch or 0) <= 17500 else "",
-            f"{sf} p.{pg}"] for md, mid, p, o, ch, orig, tot, pct, sf, pg in rows]
+            f"{sf} p.{pg}"] for md, mid, p, o, ch, orig, tot, pct, sf, pg in expanded]
     write("viridian_change_orders.csv", ["meeting_date", "measure", "purpose", "order_no", "change_amount",
                                          "original_amount", "new_total", "percent_of_original",
                                          "total_above_17500", "crossed_17500_with_this_order", "source"], out)

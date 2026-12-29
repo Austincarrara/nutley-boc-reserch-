@@ -70,5 +70,86 @@ Edited text carries "(corrected 2026-12-29: …)" or "(updated/added 2026-12-29)
 
 ## Also worth a look (new, not corrections)
 
-- A $24,442 payment to Guardian Title on Dec 2, 2025,, on which Tucci abstained. Worth asking whether it relates to the 777 closing.
-- Dassa-Haines change order RES 107-26 ($10,900 → $27,700), another contract pushed over $17,500.
+- A $24,442 payment to Guardian Title on Dec 2, 2025, on which Tucci abstained. Worth asking whether it relates to the 777 closing. (Updated in the second review: it was paid the day after the deed, from the same column as the 777 payments; no other Guardian Title payment is on any bill list.)
+- Dassa-Haines change order RES 107-26 ($10,900 → $27,700), another contract pushed over $17,500. (Updated in the second review: the change order was never adopted online. The work was rescinded and re-awarded at $27,700 as a new contract; see R2-M3.)
+
+
+## Second review pass (2026-12-29)
+
+Scope: the files the first pass skipped were re-read line by line: `boc_knowledge_report.md`, `overview.html`, `connections.md`, `connection_explorer_review.md`, `names_newly_found.md`, `ownership_gaps.md`, `elec_summary_review.md`, `opra_requests.md`, `who_sells_to_whom.md` and `ownership_links.md`. Every quotation in them was machine-checked against its cited page: 364 of 409 in the knowledge report and 74 of 111 in the smaller reports matched automatically, and every miss was read by hand. The misses were quotes spanning two pages, shortened titles, statute text and OCR spellings, except for the two citation fixes below. Every case in `walsh_act/02_comparative_case_file.md` was re-checked against a primary or news source. Generated files were fixed in their scripts and rebuilt. The `overview.html` tests/eval line now says they were not rerun, because pytest isn't installed on this box.
+
+### Material
+
+| # | File | Old | New | Evidence |
+|---|---|---|---|---|
+| R2-M1 | `report_boc.py` → `boc_knowledge_report.md` §timing, `campaign_timing.csv`; `overview_boc.py` → `overview.html` "gifts from a firm close to a contract" | All 32 timing rows were presented alike, and the overview table showed them as contract leads | 12 of 32 rows pair a gift with a resolution that is not a contract: 10 of Commissioner Evans's own gifts against RES 127-16, 132-16, 84-20, 92-20 and 97-20 (his appointments and budget items), Ferraro against RES 35-13 (a designation), and Santoro against RES 297-25 (a tax exemption). The new column `resolution_is_contract` marks them, and the overview keeps only the 20 contract rows | The cited resolutions' own text |
+| R2-M2 | `report_walsh_act_checks.py` → `reserve_to_capital_sweeps.csv`; `06` §3; `07` rank 1; `03` C3; `01` R2; `05` #16 | The 2020-reserves ($280,000) resolution was "not found", so "six of the seven resolutions found" were outside the window | It is RES 285-21, adopted Nov 4, 2021 (5-0), read into the minutes. It moves $1,680,000 of 2020 reserves: $1,400,000 to Snow Removal O/E and $280,000 to the Capital Improvement Fund, citing "R.S. 48:4-59" (sic). The count is now **7 of 8** outside the 3-month window, so the concern is stronger | `2021-11-04_minutes_BOC_Minutes_-_11-4-21_6864d8.pdf` pp.30–31; 2021 audit C-6 p.121 |
+| R2-M3 | `report_walsh_act_checks.py` → `change_orders_doubled.csv` (new `adoption_record` column); `03` C4; `07` | Dassa-Haines RES 107-26 was listed as another contract pushed over $17,500 by change order ($10,900 → $27,700) | RES 107-26 ($16,800) is on the May 5, 2026 agenda only; the posted resolutions skip from 106-26 to 108-26, and no vote is recorded. On May 19, 2026 the Board rescinded RES 54-26 (RES 122-26) and awarded a new $27,700 non-fair-and-open contract with a disclosure certification (RES 123-26), 4-0 with Tucci absent. The firm's ELEC gifts (Mar 21, 2024) are outside the one-year window. **The lead is weaker**; what remains is why the March value was $10,900 | `2026-05-05_agenda_BOC_Agenda_-_5-5-26_46d9b3.pdf` p.3; `2026-05-19_resolution_BOC_Resolutions_-_5-19-26_605ab6.pdf` pp.2–5; RES 54-26 of Mar 3, 2026 (its posted vote form is blank) |
+
+### Minor
+
+| # | File | Old | New | Evidence |
+|---|---|---|---|---|
+| R2-m1 | `elec_summary_review.md` | "The report's timing table has 20 rows" | 32 rows, of which 20 are contract rows (6 Antonelli, 8 O'Toole, 6 others) and 12 are not contract matches | `campaign_timing.csv` |
+| R2-m2 | `viridian_change_orders.csv`; `06` §6 | RES 128-18 was one row; "plus an order missing from the table on the $15,000 groundwater contract" | Two rows: Tremont Garage $8,614.00 ($15,100 → $23,714) and 228 Chestnut St. $2,428.39 (→ $17,727.45). Both crossed $17,500, and the "missing" order is the second one | `2018-05-15_resolution_Resolutions_2dbe50.pdf` p.3 (resolution titled "Change Order No. 1", total $11,042.39) |
+| R2-m3 | `overview.html` (777 bullet), `connection_explorer_review.md` | Only the bill-list total, $9,030,000 | Adds that the 2025 audit shows the full $9,800,000 disbursed in 2025 ($8,000,000 notes + $1,800,000 Capital Improvement Fund) | 2025 audit C-3 p.113 and p.116, checked against the original PDF from nutleynj.org |
+| R2-m4 | `connection_explorer_review.md` §2 | The list of Tucci's other abstentions left out Dec 2, 2025 | Adds "Aye, with the exception of Item Number 25-04024" (Guardian Title Services, $24,442.00) | `2025-12-02_minutes_…4d9c5b.pdf` p.5; `2025-12-02_bill_list_…77d4b9.pdf` p.2 |
+| R2-m5 | `connection_explorer_review.md` | RES 379-25 quote cited to resolution p.52 | The quoted wording is on the agenda (p.2); the resolution words it slightly differently | `2025-12-16_agenda_BOC_Agenda_-_12-16-25_a9deda.pdf` p.2 |
+| R2-m6 | `report_business.py` → `who_sells_to_whom.md` | Brother quote uncited | Cited; adds pointers (not proof) on the brother: ELEC Gerard Tucci's employer is Newark Pool Co., the business in the commissioner's 2020 disclosure; myhomepro.org lists Gerard Tucci as owner of Nutley Pools; *The Observer* (Nov 24, 2015) names a brother Thomas Tucci Jr. | `2025-09-16_minutes_…c9bd55.pdf` p.49; `FDSFiles_20.pdf` p.10 |
+| R2-m7 | `who_sells_to_whom.md` (OPRA list, 777 notes); `05` #18; `06` §2b | "the record of the last $770,000" | The closing statement showing how it was paid outside the bill lists, plus the Guardian Title invoice for P.O. 25-04024 | as R2-m3, R2-m4 |
+| R2-m8 | `06` §2b | "(one of whose owners is a commissioner's brother)" | Changed to say the commissioner stated that his brother is in the investment group; which owner is the brother is not shown | `2025-09-16` minutes p.49 |
+| R2-m9 | `02` B.3 Wildwood | "almost $609,000" for the three officials | Over $608,900 for Byron, over $286,500 for Troiano and over $103,000 for Mikulski | NJ Attorney General release |
+| R2-m10 | `02` Roque (West New York) | "about $250,000 in bribes", "June 2015" | $200,000 alleged, 2007–2014, tried on a single count of commercial bribery (acquitted Dec 21, 2016) | NorthJersey.com |
+| R2-m11 | `02` Jersey City | "date of the later change not verified"; "1913–1960s" | Mayor-council plan effective July 1, 1961 | Local Geohistory Project |
+| R2-m12 | `02` Hoboken | *Bucino v. Malone* "not re-read" | Re-read: Walsh Act since 1915; Plan D voted at the 1952 general election | 12 N.J. 330 (1953) |
+| R2-m13 | `02` Atlantic City | "by direct petition" | Effective July 1, 1982; "direct petition" flagged as unconfirmed | Local Geohistory Project |
+| R2-m14 | `07` | (none) | Adds a "Second review" section with the reframed leads | as above |
+| R2-m15 | `overview.html` header | "Tests: 531 passed Eval: 36/36" | States that they were not rerun at this build | pytest isn't installed on the box |
+
+### Confirmed in this pass
+
+- `boc_knowledge_report.md` and `who_sells_to_whom.md` rebuild from the database identically apart from the build date (before this pass's script changes).
+- `elec_summary_review.md`:
+  - 9 of 37 elections show expenses above contributions.
+  - RES 294-24 passed 5-0; Kelly was absent for RES 305-23.
+  - Antonelli's yearly bill-list sums total $276,805.
+  - There is one negative ELEC row (318 Realty, −$500, 2018).
+  - The 19:44A-20.27 heading is correct.
+- `connection_explorer_review.md`: the $9,030,000 bill-list total, Tucci's ABSTAIN on ORD 3562 and the RES 379-25 votes are correct.
+- 777 Nutley, LLC on the bill lists: 13 lines, $9,046,750 = $9,030,000 + the $1,750 fee refund (Feb 3, 2026) + $15,000 (Dec 1, 2026).
+- 413 Kingsland (lot 17) last sold for $100,000 on Dec 18, 2023 (Book 20230, Page 76854), matching the repo; NJParcels shows lot 18 now exempt.
+- 2025 audit (original PDF): C-3 p.113 (BAN $8,000,000; $9,800,000 disbursed; $1,800,000 from the Capital Improvement Fund) and p.116 (ORD 3574 authorized $9.8M; $9.8M paid or charged). C-6, 2019–2025: $9,254,000.
+- `02` cases confirmed as written:
+  - Musto: 1981 indictment, 1982 conviction, 7 years.
+  - North Bergen: Bunero and Longo, 5 years (Nov 12, 2015); Wiley pleaded guilty Sept 11, 2012.
+  - Wildwood: re-indictment July 31, 2023; Byron's plea; the case against Troiano and Mikulski was dropped.
+  - Fallacara: 72 months.
+  - McCallum: Dec 2, 2025.
+  - Bid Rig: 44 charged; Cammarano $25,000.
+  - *Cuccia v. LFB*, A-2462-22 (Oct 15, 2024).
+  - OSC reports on Parsippany (9/17/2024), Irvington (7/8/2025), Conner Strong/PERMA and Edgewater; the SCI Orange report (1998).
+  - LFN 2023-14.
+  - Bloomfield and the Board of Education forensic audit ($9M).
+  - The Walsh Act list matches; Sea Isle City left July 1, 2007.
+  - Hague; Nucky Johnson (1941, 10 years); Usry (indicted 1989).
+
+### Open items retried
+
+| Item | Result |
+|---|---|
+| ELEC Form BE / Chapter 271 filings | Not reached. The ELEC pay-to-play download got a 403 and then a bot-check page. Still unverified |
+| 777 closing statement and deed | The deed (Dec 1, 2025) is known only from a hand-read county record. The closing statement isn't online. The OPRAmachine request holding the installment agreement got a 403. Audit: the $770,000 was disbursed in 2025 outside the bill lists |
+| Which owner is the brother | Pointers only (R2-m6). Still unproven |
+| $280,000 2020-reserve resolution | **Found**: RES 285-21 (R2-M2) |
+| Viridian change order #2 | **Found**: the 228 Chestnut part of RES 128-18 (R2-m2) |
+| Original PDFs | They can be downloaded from nutleynj.org (`remote_documents.url`). The 2025 audit and the Dec 2, 2025 bill list were checked against their originals; the rest were not |
+
+### Still unverified
+
+- Firm ownership (Form BE / Chapter 271), and so whether any donor holds more than 10% of a vendor; the ELEC pay-to-play data.
+- The 777 closing statement, the installment agreement, the Guardian Title invoice, and which owner is the brother.
+- Refunds of gifts made outside ELEC's records.
+- Whether RES 107-26 was withdrawn or adopted without being posted.
+- Atlantic City "by direct petition".
+- The original PDFs other than the two named above.
+- The tests and the eval were not rerun.
