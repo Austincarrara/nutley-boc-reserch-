@@ -59,7 +59,7 @@ essex_tax_rates.csv,22,"State effective tax rates for all 22 Essex County towns,
 essex_water_supply.csv,19,"Water supply limits and use for 19 Essex County systems, from State sheets",WATER_MONEY_AND_SUPPLY.md,made by hand
 evidence_weights.csv,25,"How much each kind of evidence counts, and whether I measured that or judged it",WEIGHTS_AND_DATA_FIXES.md,rebuilt by the script
 fema_ida_projects.csv,11,FEMA's Storm Ida projects for Nutley,GIFT_LIMITS_AND_OVERSIGHT.md,made by hand
-findings_index.csv,230,"Every labelled finding, graded on one scale",ACTION_PLAN.md; FINDINGS.md,rebuilt by the script
+findings_index.csv,231,"Every labelled finding, graded on one scale",ACTION_PLAN.md; FINDINGS.md,rebuilt by the script
 flood_grant_trail.csv,13,"A flood grant shown as owed, year by year",PURCHASING_AND_GRANTS.md,rebuilt by the script
 franklin_affordable_housing.csv,9,What officials said about affordable housing on the Franklin Avenue land,FRANKLIN_AVENUE_LAND.md,rebuilt by the script
 franklin_apartment_limits.csv,8,"How many apartments the rules allowed on the Franklin Avenue land, step by step",FRANKLIN_AVENUE_LAND.md,rebuilt by the script
@@ -192,7 +192,7 @@ storm_ida_money.csv,5,Storm Ida spending and where the money came from,STORM_MON
 storm_ida_orders.csv,10,Large orders placed just after Storm Ida,FINDINGS.md,rebuilt by the script
 storm_reserve.csv,9,Money in and out of the storm reserve,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 surplus_cycle.csv,13,"Money left over each year, how much was used the next year and the balance",HOW_IT_UNFOLDED.md,rebuilt by the script
-table_guide.csv,225,This guide,START_HERE.md,made by hand
+table_guide.csv,226,This guide,START_HERE.md,made by hand
 tax_agreements.csv,8,Tax-deal billings printed in the budgets against collections,ORGANIZATIONS.md,rebuilt by the script
 tax_deal_minimums.csv,10,Tax deals against their guaranteed minimums,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 third_party_views.csv,13,"What outsiders have said about the Board or a member, how I read it and how it tested",THIRD_PARTY_VIEWS.md,made by hand
@@ -221,6 +221,7 @@ water_report_lead_limit.csv,11,The lead limit as printed in each yearly water re
 water_set_asides.csv,10,"What the water utility held back each year, what it released, and what property taxes paid in",WATER_MONEY_AND_SUPPLY.md,rebuilt by the script
 water_violations.csv,35,Drinking water violations in EPA records,WATER_AND_BUILDING_PERMITS.md,made by hand
 withheld_cases.csv,33,"33 times information was refused or delayed, with the reason given, whether it held up and the likely motive",WHAT_WAS_WITHHELD.md,rebuilt by the script
+zoning_attorney_firms.csv,8,Dated record of the two law firms hired to defend the Zoning Board and the attorney's income forms,NEW_WAYS_TO_FIND_TIES.md,rebuilt by the script
 zoning_cases.csv,563,"Every Zoning Board case I could read, 2016 to 2026, with result, type of lawyer and whether the fence company owner stepped aside. No addresses",NEW_WAYS_TO_FIND_TIES.md,rebuilt by the script
 zoning_member_firm_by_year.csv,11,Payments by year to the heating firm headed by a Zoning Board member,OWNERS_SEATS_AND_DISCLOSURES.md,rebuilt by the script
 zoning_votes_that_dont_add_up.csv,7,Zoning Board votes with more votes than members listed as present,NEW_WAYS_TO_FIND_TIES.md,rebuilt by the script

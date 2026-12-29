@@ -22,13 +22,14 @@ Please send me electronic copies of these records.
 2. The Business Registration Certificate on file for F. Basso Jr. Rubbish Removal, Inc.
 3. For purchase order 21-02818 (Advanced Mechanical, $1,188,205.00): the order, quotes, contract, invoices, the written emergency certification, and any resolution awarding or approving it. The same for orders 22-00623 and 22-00235.
 4. The appointment letters or resolutions, oaths and term dates for every member, alternate and attorney of the Planning Board, Zoning Board of Adjustment, Rent Leveling Board and Library Board since January 1, 2020.
-5. The financial disclosure statements of Zoning Board members for 2021 to 2025, and the 2026 statements of Daniel Tolve and Yvette Wallace. Also the yearly list of people required to file, and any notice about a missing filing.
+5. The financial disclosure statements of Zoning Board members for 2021 to 2025, and the 2026 statements of Daniel Tolve and Yvette Wallace. Also those of the Zoning Board's attorney, Diana Powell McGovern, for 2021 to 2025. Also the yearly list of people required to file, and any notice about a missing filing.
 6. Any recusal, disclosure or legal advice about a Zoning Board member whose business is paid by the Township.
 7. Any notice that C. Walter Searle Insurance Agency was joining World Insurance Associates, and the ownership and contribution forms handed in with the awards of November 30, 2021, November 14, 2022, October 17, 2023 and October 15, 2024.
 8. Any written disclosure by Commissioner Petracco about business with the Searle agency, and by Commissioner Tucci about 777 Bloomfield Avenue.
 9. The ownership disclosure filed by Nutley Town Center Redevelopers Urban Renewal Entity, LLC.
 10. The audio recordings of the Zoning Board meetings of April 16, 2018, September 16, October 21 and November 18, 2019, September 21, 2020, July 19 and November 15, 2021, September 18, 2023 and October 21, 2024, and any roll-call sheet from those nights.
 11. For each fence variance the Zoning Board approved since July 1, 2019: the fence or construction permit, showing the contractor's name. Homeowners' phone numbers and e-mail addresses may be removed.
+12. For resolutions 287-21, 168-23, 283-23, 333-24, 10-25 and 358-25, which hired law firms to defend the Zoning Board: any record of who recommended the firm, and any written disclosure or conflict check about the Zoning Board's attorney or members.
 
 Home addresses may be redacted. If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
 

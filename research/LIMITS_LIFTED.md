@@ -91,7 +91,7 @@ On January 7, 2025 the Board hired Gaccione Pomaco to defend the Zoning Board ag
 - **The case number changed.** The version read aloud and posted for that night gives Docket No. ESX-L-002816-23, which is another plaintiff's case. The signed copy gives ESX-L-6537-21. Nothing posted mentions the correction. The signed copy is only visible because it was posted by mistake under February 4, 2025 ([BBBBBB](WHAT_RESIDENTS_COULD_SEE.md)).
 - **The sums differ.** The finance chief certified $2,500 plus $11,250, which is $13,750. The Board approved up to $15,000.
 
-**The firm's earlier role.** From 2020 to early 2023 it represented private applicants before the same Zoning Board. In August 2023 the Township hired it to defend that board. It has been paid $24,709.50 since.
+**The firm's earlier role.** From 2020 to early 2023 it represented private applicants before the same Zoning Board. In August 2023 the Township hired it to defend that board. The board's own attorney later listed the firm as income ([NNNNNNNNN](NEW_WAYS_TO_FIND_TIES.md)). It has been paid $24,709.50 since.
 
 **In fairness.** The number was probably a typing mistake that someone caught. The firm's private cases came before the Township hired it. A gap of $1,250 is small.
 

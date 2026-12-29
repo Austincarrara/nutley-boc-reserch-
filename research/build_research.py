@@ -4789,6 +4789,29 @@ for d, p, n, a, v in _odd:
     b = [re.sub(r'\\D*$', '', r['s']) for r in _z if r['d'] == d and r['p'] == p and 'voteof70' in r['s']]; check(f'7-0 printed {d}', len(b) >= 1, True)
 save('zoning_votes_that_dont_add_up.csv', ['date', 'page', 'members_listed', 'stepped_aside_or_not_voting', 'recorded_vote'], _odd)
 
+# ---------- forty-second review: NEW_WAYS_TO_FIND_TIES.md (NNNNNNNNN) ----------
+_inc = lambda who, y: [r[0] for r in q("select i.name from disclosure_items i join disclosure_statements s using(fds_id) where s.filer like ? and s.year_of_service=? and i.section='A'", f'%{who}%', y)]
+check('attorney 2020 and 2026 firms', [any('Zimmerer' in n for n in _inc('Powell McGovern', 2020)), any('Gaccione' in n for n in _inc('Powell McGovern', 2020)), any('Gaccione' in n for n in _inc('Powell McGovern', 2026)), any('Zimmerer' in n for n in _inc('Powell McGovern', 2026))], [True, False, True, False])
+check('chair 2020 household income', any('Zimmerer' in n for n in _inc('Graziano', 2020)), True)
+packet('2020-04-20_other_board_Zoning', 2, 'will reach out to Gaccione Pomaco')
+packet('2021-11-04_resolution', 10, 'cost of services will not exceed $50,000.00')
+packet('2023-08-15_resolution', 2, 'period January 1, 2023 through December 31, 2023')
+packet('2025-02-04_resolution', 12, 'the contract will not exceed $15,000.00')
+packet('2025-12-16_resolution', 6, 'the contract will not exceed $7,500.00')
+_sum = lambda k, y='': round(sum(r[0] for r in q('select amount from payments where upper(vendor) like ? and meeting_date like ?', k, y + '%')), 2)
+check('paid to the two firms', (_sum('%CONYNGHAM%'), _sum('%GACCIONE%'), _sum('%GACCIONE%', '2025'), round(_sum('%CONYNGHAM%') + _sum('%GACCIONE%'), 2)), (4862.20, 24709.50, 13889.0, 29571.70))
+check('votes on the two firms', [sorted({(r[0], r[1]) for r in q("select commissioner,vote from votes where measure_id=? and source_file like ?", m, f + '%')}) for m, f in (('RES 287-21', '2021-11-04_resolution'), ('RES 10-25', '2025-02-04_resolution'))], [sorted((n, 'AYE') for n in w) for w in (('EVANS', 'KELLY', 'PETRACCO', 'SCARPELLI', 'TUCCI'),) * 2])
+check('no Board paper ties the attorney to a firm', [r[0][:10] for r in q("select source_file,text from pages where source_file>='2020' and source_file<'2027' and source_file like '%BOC_%' and source_file not like '%bill%' and upper(text) like '%DIAN% MCGOVERN%' and (upper(text) like '%GACCIONE%' or upper(text) like '%CONYNGHAM%')")], [])
+save('zoning_attorney_firms.csv', ['date', 'event', 'firm', 'limit_or_paid', 'source'], [
+    ('2020-04-13', "Zoning Board chair's State form lists the firm as household income", 'Zimmerer, Murray, Conyngham & Kunzier', '', 'State disclosure 2020, statement of Frank Graziano'),
+    ('2020-04-16', "Zoning Board attorney's State form lists the firm as income", 'Zimmerer, Murray, Conyngham & Kunzier', '', 'State disclosure 2020, id 200619'),
+    ('2021-11-04', 'Hired to defend the Zoning Board against PB Nutclif Master (RES 287-21)', 'Zimmerer, Murray, Conyngham & Kunzier', 'up to $50,000; $4,862.20 paid', '2021-11-04 resolutions pp.9-11'),
+    ('2023-01-23 to 2023-03-20', 'Argues private cases before the Zoning Board', 'Gaccione Pomaco', '', 'Zoning minutes 2023-01-23, 2023-02-13 and 2023-03-20'),
+    ('2023-08-15', 'Hired to defend the Zoning Board in a different lawsuit (RES 168-23)', 'Gaccione Pomaco', 'up to $7,500', '2023-08-15 resolutions p.2'),
+    ('2025-01-07', 'Hired to defend the Zoning Board against PB Nutclif Master (RES 10-25)', 'Gaccione Pomaco', 'up to $15,000', '2025-02-04 resolutions p.12'),
+    ('2025-12-16', 'Hired again for 2026 (RES 358-25)', 'Gaccione Pomaco', 'up to $7,500', '2025-12-16 resolutions p.6'),
+    ('2026-04-01', "Zoning Board attorney's State form lists the firm as income", 'Gaccione Pomaco', '$24,709.50 paid since 2023, $13,889.00 of it in 2025', 'State disclosure 2026, id 365887')])
+
 # ---------- twenty-sixth review: WEIGHTS_AND_DATA_FIXES.md ----------
 # (_BL is worked out before the test table above is saved; see bill_list_totals)
 # MMMMM two nights whose payees aren't posted

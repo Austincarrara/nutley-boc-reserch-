@@ -1,27 +1,62 @@
 # New ways to find ties
 
-Forty-first review, December 29, 2026. Most earlier rounds matched names. This one looks for ties that names miss, tests six new methods on the Township's own files, and lists what to try next.
+Forty-first and forty-second reviews, December 29, 2026. Most earlier rounds matched names. This one looks for ties that names miss, tests seven new methods on the Township's own files, and lists what to try next.
 
 ## Answer
 
 | | Finding | Amount | How strong |
 |---|---|---:|---|
+| NNNNNNNNN | The Township hired two law firms to defend the Zoning Board. The board's own attorney has listed both as a source of income | $29,571.70 paid | On the record; timing is unknown for the first firm |
 | KKKKKKKKK | A Zoning Board member who owns a fence company stepped aside on most fence cases, but the minutes show no recusal on eight that were approved | 33 of 41 with a recusal | On the record; the minutes may leave some out |
 | LLLLLLLLL | Seven zoning votes are recorded with more votes than the members listed could cast | 7 votes | On the record; probably record-keeping |
 | MMMMMMMMM | The Zoning Board approved nearly every case it decided | 408 of 422 | On the record, for the cases I could read |
 
-**The most useful new method is reading recusals.** When a member steps aside, the member is declaring a possible tie. That is stronger than any name match.
+**Two methods worked best: reading recusals, and comparing each official's disclosure forms from different years.** In both, the official declares the tie. That is stronger than any name match.
 
 ## What I tested
 
 | Method | What it can show | Result |
 |---|---|---|
 | Recusals since 2016 | Ties members declare themselves | Findings KKKKKKKKK and LLLLLLLLL |
+| Disclosure forms, 2020 against 2026, for 35 officials | A job or firm that changed near a vote | Finding NNNNNNNNN |
 | Zoning results by lawyer and architect | Whether some professionals always win | No edge found. See MMMMMMMMM |
 | Shared phone numbers | Two firms run from one office | Nothing new |
 | Shared email domains | The same | Nothing new |
 | Bonding companies named in bid papers | Contractors with one backer | The posted files don't name them |
 | A firm replaced by another at the same odd price | A renamed or related company | Only coincidences |
+
+## NNNNNNNNN. The Zoning attorney's two firms
+
+Diana Powell McGovern has been the Zoning Board's attorney for years. State forms list where that person earned more than $2,000 in the year before.
+
+| Date | What the record shows |
+|---|---|
+| April 16, 2020 | The attorney's form lists **Zimmerer, Murray, Conyngham & Kunzier**. The board chair, Frank Graziano, lists the same firm as household income on a form filed three days earlier |
+| April 20, 2020 | The minutes say McGovern "will reach out to Gaccione Pomaco" about an applicant's plans, so it was then the other side (p.2) |
+| November 4, 2021 | The Board hires **Zimmerer** to defend the Zoning Board against PB Nutclif Master, Prism's company. Up to $50,000, no bids (RES 287-21, introduced by Tucci, 5-0) |
+| January 23 to March 20, 2023 | Robert Gaccione argues private cases before the Zoning Board. McGovern is the board's attorney at each |
+| August 15, 2023 | The Board hires **Gaccione Pomaco** to defend the Zoning Board in a different lawsuit. The term is backdated to January 1, 2023 (RES 168-23) |
+| January 7, 2025 | The Board hires **Gaccione Pomaco** to defend the Zoning Board in the Prism case. Up to $15,000 (RES 10-25, 5-0) |
+| December 16, 2025 | One more contract, up to $7,500 for 2026 (RES 358-25) |
+| April 1, 2026 | The attorney's form lists **Gaccione Pomaco** |
+
+**What it means.** The 2026 form covers income from 2025. So in the year the Township paid Gaccione Pomaco $13,889, the board's attorney had income from that firm. The Township has paid the two firms $29,571.70 in all: $4,862.20 to Zimmerer and $24,709.50 to Gaccione Pomaco.
+
+**Nobody mentioned it.** I found no word about the attorney's tie in the resolutions or in the Board's minutes for 2021, 2023 and January 2025. The contract papers do certify something else: that the firm made no disqualifying political gifts.
+
+**The law.** An officer may not act officially where a "direct or indirect financial or personal involvement" might be expected to affect judgment (N.J.S.A. 40A:9-22.5(d)). The commissioners made these awards, not the attorney or the chair. Whether either of them recommended a firm isn't on record.
+
+**In fairness.**
+- Hiring a firm that already knows the board can save money. The rates were modest, $175 and $215 an hour, and far less was paid than the limits allowed.
+- I don't know if McGovern was still with Zimmerer in November 2021, or when the move to Gaccione Pomaco came. The forms on file skip 2021 to 2025.
+- The 2023 term may just follow the calendar year.
+- Both officials disclosed the income to the State, which is how I found it.
+
+**This narrows an older lead.** I had written that nobody could tell when McGovern joined Gaccione Pomaco. It isn't on the form covering 2019, and it is on the form covering 2025.
+
+**What would settle it:** the attorney's forms for 2021 to 2025, who recommended each firm, and any written conflict check. [Letter 30](letters/30-owners-seats-disclosures.md) now asks for all three.
+
+Table: [`data/zoning_attorney_firms.csv`](data/zoning_attorney_firms.csv).
 
 ## KKKKKKKKK. The fence company owner and the fence cases
 
@@ -76,6 +111,11 @@ Of 422 decisions I could read from 2016 to 2026, the board approved 408, or 97%.
 
 **Not covered.** Some scans are unreadable, and I could read only two decisions from 2026.
 
+## Also checked
+
+- **New businesses on officials' forms.** Several officials list a business in 2026 that wasn't on their 2020 form. I looked for Township payments to those businesses and found none.
+- **Planning Board recusals.** Board members there often say why, such as living near the site. One case has no reason printed: Larry Marchese is marked "Recused" on June 17 and September 2, 2026, the two nights the board heard the warehouse plan for 536 to 544 Washington Avenue. Marchese was present on September 16, when that case was only postponed. That looks properly handled. The case returns on January 6, 2027.
+
 ## How strong is a tie?
 
 Use this order when you find one:
@@ -97,7 +137,7 @@ These need records that aren't posted.
 | Lenders and signers on deeds and mortgages | Shows who stands behind an LLC | [Essex County property records](https://press.essexregister.com/ProdPRESS/Index.aspx) |
 | Bond and insurance certificates | Shows a shared agent or backer behind rival bidders | Bid packets, by records request |
 | Subcontractor lists and certified payrolls | Shows losing bidders paid by the winner | [Letter 8](letters/08-road-and-uniform-bids.md) |
-| Disclosure forms, year against year | Shows a job, firm or property that appears or disappears near a vote | State disclosure search, by hand |
+| Disclosure forms for 2021 to 2025 | Fills the gap between the 2020 and 2026 forms compared here | State disclosure search, by hand |
 | Commissioners' calendars and email logs | Shows who met whom before a vote | Records request naming dates and people |
 
 ## Limits

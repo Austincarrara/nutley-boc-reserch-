@@ -453,6 +453,14 @@ This round worked the five open targets in the research brief: owners, State bus
 | UUUUUUUU | The Franklin Avenue developer's company was 14 days old when the Board named it, and its name already pointed to a tax exemption | 14 days | Strong; parent firms often form one company per project |
 | VVVVVVVV | Bidders hand in ownership and contribution forms, but none is posted. I couldn't find the best-paid contractor in the State's company list | $13,946,443.01 | Not found; the exact legal name may differ |
 
+### Added in the forty-second review
+
+This round compared officials' State disclosure forms from 2020 and 2026 ([NEW_WAYS_TO_FIND_TIES.md](NEW_WAYS_TO_FIND_TIES.md)).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| NNNNNNNNN | The Township hired two law firms to defend the Zoning Board, one after the other. The board's own attorney has listed both as a source of income, and no Board paper I found mentions it | $29,571.70 paid | Strong on the forms and votes; the attorney's timing at the first firm is unknown |
+
 ### Added in the forty-first review
 
 This round tested new ways to find ties, starting with members who stepped aside ([NEW_WAYS_TO_FIND_TIES.md](NEW_WAYS_TO_FIND_TIES.md)).
