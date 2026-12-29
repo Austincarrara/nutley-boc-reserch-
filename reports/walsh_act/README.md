@@ -28,3 +28,12 @@ python report_walsh_act_checks.py   # reads data/boc.sqlite3 read-only; writes r
 The database used was unpacked from `seed/` at commit `aa6544f` (sha256 `bb92fad9…aec34`, matching `seed/SHA256SUMS`).
 
 **What could not be reached.** Pages that refused automated fetches: ELEC's own search (already noted in the README), nj.com, pressofatlanticcity.com, Reuters, NPR and the Washington Post. Where one of those is the only source of a fact, the text says so and cites the search-result headline. A browser or library database could confirm them.
+
+## Round 2 (Dec 29, 2026)
+
+| File | What it is |
+|---|---|
+| [06_round2_deep_dives.md](06_round2_deep_dives.md) | Deep dives on pay-to-play (live ELEC), 777 Bloomfield, reserve sweeps, Montillo, PILOTs, Viridian and other patterns |
+| [07_concerns_update.md](07_concerns_update.md) | Updated ranking with confidence levels, corrections to round 1, and leads that got weaker or were resolved |
+| `pay_to_play_all_vendors.csv`, `reserve_to_capital_sweeps.csv`, `bloomfield_777_payments.csv`, `vendor_ledgers_montillo_viridian.csv`, `viridian_change_orders.csv`, `tucci_related_party_votes.csv` | `python report_walsh_act_checks.py --round2` (database only) |
+| `elec_live_committee_expenditures.csv`, `elec_live_refund_check.csv`, `elec_firm_contributions_statewide.csv`, `elec_people_contributions_statewide.csv` | `python report_walsh_act_elec_live.py` (queries ELEC's public search API; the only networked script) |
