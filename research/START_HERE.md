@@ -2,7 +2,9 @@
 
 **In a hurry?** The [front page](README.md) is shorter and points you to the right place. This page is the full guide.
 
-This folder holds 42 rounds of research on the Nutley Board of Commissioners: 44 reports, 283 labelled findings and 241 tables. This page says what to read first and how to read it.
+This folder holds 42 rounds of research on the Nutley Board of Commissioners: 45 reports, 283 labelled findings and 241 tables. This page says what to read first and how to read it.
+
+**Want every concern in one place?** [ALL_AREAS_OF_CONCERN.md](ALL_AREAS_OF_CONCERN.md) ranks all 72 areas of concern across the six research tracks, grouped by theme, each with its innocent explanation and the records request that would settle it.
 
 **Want the story instead of a list?** Read [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md). It follows ten episodes from the first vote to the last payment, and says who decided, who came out ahead and who paid.
 
