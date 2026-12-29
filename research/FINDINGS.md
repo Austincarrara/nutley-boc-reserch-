@@ -459,10 +459,10 @@ This round looked at stipends, retro pay, the chiefs' pay and terminal leave ([t
 
 | | Finding | Amount | How strong |
 |---|---|---:|---|
-| WWWWWWWWW | A separate "stipend payroll" paid all six departments on December 29, 2025, after the last regular payday of the year. The stipend titles in the pay ordinance come nowhere near that size, and nobody explained it when the bills were approved | $236,583.32 | Strong on the sheet; the purpose isn't recorded |
-| XXXXXXXXX | A retro payroll covering every department was dated April 26, 2024, five days before the chiefs' pay ordinances took effect. I found no other pay ordinance that took effect between December 2023 and then | $170,098.48 | Medium; an older ordinance may cover part of it |
-| YYYYYYYYY | The police and fire chiefs' pay reported to the State pension system runs about 16% above the maximum in their pay ordinances. Union longevity and holiday pay, which the ordinances add without a figure, explain nearly all of it | $34,612 and $33,605 over in 2025 | Medium; mostly explained |
-| ZZZZZZZZZ | The Township code gives retiring staff up to 11 weeks of paid leave in place of unused sick days. The Treasurer's written policy says 10 pay periods (100 days). The code applies the State's $15,000 limit only to non-union staff hired after May 21, 2010 | about 9 weeks' pay per retiree | Strong on the words; the law point is my reading |
+| PY0a | A separate "stipend payroll" paid all six departments on December 29, 2025, after the last regular payday of the year. The stipend titles in the pay ordinance come nowhere near that size, and nobody explained it when the bills were approved | $236,583.32 | Strong on the sheet; the purpose isn't recorded |
+| PY0b | A retro payroll covering every department was dated April 26, 2024, five days before the chiefs' pay ordinances took effect. I found no other pay ordinance that took effect between December 2023 and then | $170,098.48 | Medium; an older ordinance may cover part of it |
+| PY0c | The police and fire chiefs' pay reported to the State pension system runs about 16% above the maximum in their pay ordinances. Union longevity and holiday pay, which the ordinances add without a figure, explain nearly all of it | $34,612 and $33,605 over in 2025 | Medium; mostly explained |
+| PY0d | The Township code gives retiring staff up to 11 weeks of paid leave in place of unused sick days. The Treasurer's written policy says 10 pay periods (100 days). The code applies the State's $15,000 limit only to non-union staff hired after May 21, 2010 | about 9 weeks' pay per retiree | Strong on the words; the law point is my reading |
 
 ### Added in the forty-second review
 

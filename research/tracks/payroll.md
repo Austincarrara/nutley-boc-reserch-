@@ -5,23 +5,23 @@ Payroll track, December 28 to 29, 2026. I read the pay ordinances, payroll sheet
 ## Executive summary
 
 - **Nothing here shows money leaving without a vote.** Every amount below was on a payroll sheet the Board approved. What's missing is the reason: payroll sheets give a total for each department, and the ordinances behind some payments are either missing or vague.
-- **The biggest open item is a one-off "stipend payroll" of $236,583.32 dated December 29, 2025** ([WWWWWWWWW](#wwwwwwwww-a-separate-stipend-payroll-at-the-end-of-2025)). It is the only general stipend payroll in nine years of payroll sheets. The stipend titles in the pay ordinance add up to a small fraction of it.
-- **Retro pay went out before the ordinances allowed it, or at least before any ordinance I can find** ([XXXXXXXXX](#xxxxxxxxx-retro-pay-for-every-department-five-days-before-the-ordinance)). A $170,098.48 retro payroll for every department was dated April 26, 2024. The only pay ordinances then pending took effect on May 1, 2024.
-- **The chiefs earn about 16% more than the "maximum" in their ordinances** ([YYYYYYYYY](#yyyyyyyyy-the-chiefs-pay-runs-about-16-above-the-ordinance-maximum)). Union longevity and holiday pay explain almost all of it. Residents reading the ordinance can't see the real figure, and that figure is what the pension is based on.
-- **The paid leave given at retirement is stated two different ways** ([ZZZZZZZZZ](#zzzzzzzzz-terminal-leave-11-weeks-or-100-days)). The code says 11 weeks. The Treasurer's written policy says 10 pay periods, which is 100 days. The code applies the State's $15,000 limit only to non-union staff.
+- **The biggest open item is a one-off "stipend payroll" of $236,583.32 dated December 29, 2025** ([PY0a](#py0a-a-separate-stipend-payroll-at-the-end-of-2025)). It is the only general stipend payroll in nine years of payroll sheets. The stipend titles in the pay ordinance add up to a small fraction of it.
+- **Retro pay went out before the ordinances allowed it, or at least before any ordinance I can find** ([PY0b](#py0b-retro-pay-for-every-department-five-days-before-the-ordinance)). A $170,098.48 retro payroll for every department was dated April 26, 2024. The only pay ordinances then pending took effect on May 1, 2024.
+- **The chiefs earn about 16% more than the "maximum" in their ordinances** ([PY0c](#py0c-the-chiefs-pay-runs-about-16-above-the-ordinance-maximum)). Union longevity and holiday pay explain almost all of it. Residents reading the ordinance can't see the real figure, and that figure is what the pension is based on.
+- **The paid leave given at retirement is stated two different ways** ([PY0d](#py0d-terminal-leave-11-weeks-or-100-days)). The code says 11 weeks. The Treasurer's written policy says 10 pay periods, which is 100 days. The code applies the State's $15,000 limit only to non-union staff.
 
 ## Ranked concerns
 
 | Rank | | Concern | Amount | How strong |
 |---:|---|---|---:|---|
-| 1 | WWWWWWWWW | A separate stipend payroll for all six departments at the end of 2025, with no stated basis | $236,583.32 | Strong on the sheet; the purpose isn't recorded |
-| 2 | ZZZZZZZZZ | Terminal leave is 11 weeks in the code and 100 days in the Treasurer's policy; the $15,000 limit covers only part of the staff | about 9 weeks' pay per retiree | Strong on the words; the law point is my reading |
-| 3 | XXXXXXXXX | Retro pay for every department five days before the only pending pay ordinances took effect | $170,098.48 | Medium; an older ordinance may cover part of it |
-| 4 | YYYYYYYYY | Chiefs' pensionable pay about 16% above the ordinance maximum | $34,612 and $33,605 over in 2025 | Medium; mostly explained |
+| 1 | PY0a | A separate stipend payroll for all six departments at the end of 2025, with no stated basis | $236,583.32 | Strong on the sheet; the purpose isn't recorded |
+| 2 | PY0d | Terminal leave is 11 weeks in the code and 100 days in the Treasurer's policy; the $15,000 limit covers only part of the staff | about 9 weeks' pay per retiree | Strong on the words; the law point is my reading |
+| 3 | PY0b | Retro pay for every department five days before the only pending pay ordinances took effect | $170,098.48 | Medium; an older ordinance may cover part of it |
+| 4 | PY0c | Chiefs' pensionable pay about 16% above the ordinance maximum | $34,612 and $33,605 over in 2025 | Medium; mostly explained |
 | 5 | (not labelled) | "Insurance stipend" pay titles, meaning payments for waiving health coverage, written into the salary ordinance | up to $5,000 each | Lead only |
 | 6 | (not labelled) | Police and fire pay for 2021 to 2025 was fixed by ordinance up to 39 months late | $1.38 million in retro pay in December 2023 alone | Extends [BBBBBBB](../PAY_ORDINANCES.md) |
 
-## WWWWWWWWW. A separate stipend payroll at the end of 2025
+## PY0a. A separate stipend payroll at the end of 2025
 
 **What the records show**
 
@@ -43,7 +43,7 @@ Payroll track, December 28 to 29, 2026. I read the pay ordinances, payroll sheet
 
 **How sure.** The amount and date are certain. The purpose is unknown.
 
-## XXXXXXXXX. Retro pay for every department five days before the ordinance
+## PY0b. Retro pay for every department five days before the ordinance
 
 **What the records show**
 
@@ -61,7 +61,7 @@ Payroll track, December 28 to 29, 2026. I read the pay ordinances, payroll sheet
 
 **How sure.** Medium. The dates are certain. Whether the payment ran ahead of its authority depends on records not posted.
 
-## YYYYYYYYY. The chiefs' pay runs about 16% above the ordinance maximum
+## PY0c. The chiefs' pay runs about 16% above the ordinance maximum
 
 **What the records show** ([`chief_pay_vs_ordinance.csv`](../data/chief_pay_vs_ordinance.csv))
 
@@ -87,7 +87,7 @@ Payroll track, December 28 to 29, 2026. I read the pay ordinances, payroll sheet
 
 **What would settle it.** Each chief's 2024 and 2025 pay broken into base, longevity, holiday pay and stipends. Also the salary the Township certified to the pension system, and the 2021 to 2025 superior officers' contract.
 
-## ZZZZZZZZZ. Terminal leave: 11 weeks or 100 days?
+## PY0d. Terminal leave: 11 weeks or 100 days?
 
 **What the records show**
 
@@ -211,7 +211,7 @@ Round 2 follows the open leads above. New items use the labels **PY1 to PY5** so
   - Anyone whose banked sick leave was worth more than $15,000 on December 31, 2013 keeps that frozen value as the cap. The cap is "the computed value or $15,000 whichever is greater" (Appendix B).
   - Retirement pay for sick leave can be paid "in either one lump sum or up to a maximum of (16) sixteen pay periods per year" (Art. XIX.F).
   - Without a notice filed the year before, payment is "deferred until the first pay period following adoption of the Municipal budget in the following year" (Art. XIX.I). That rule alone can push one year's retirements into the next year's payouts.
-- **Terminal leave isn't in these figures.** Paid leave under §127-11 (ZZZZZZZZZ) runs through regular payroll, so neither the trust figures nor the $15,000 test above include it.
+- **Terminal leave isn't in these figures.** Paid leave under §127-11 (PY0d) runs through regular payroll, so neither the trust figures nor the $15,000 test above include it.
 
 **The innocent explanation.** Retirements bunch up, higher 2021–2025 pay raises the value of every banked day, and deferred 2024 payments could have landed in 2025.
 
@@ -228,7 +228,7 @@ Round 2 follows the open leads above. New items use the labels **PY1 to PY5** so
   - The latest Teamsters ordinance found is ORD 3596, "effective January 1, 2025", adopted August 19, 2025.
   - No 2026 Teamsters pay ordinance appears among the ordinances through December 2026.
 - **Dispatchers (IBEW Local 1158).** Retro payrolls of $4,516.20 (December 19, 2025), **$12,405.18 (July 7, 2026) and $35,732.95 (July 9, 2026)** (`2026-01-06` p.7; `2026-07-21` p.7). Their only pay ordinance, ORD 3588, "effective January 1, 2024", was adopted **July 1, 2025**, 18 months after its start date. I found no later one.
-- **Chiefs (round 1, XXXXXXXXX).** In 2024 the only Public Safety retro payroll after the chiefs' ordinances took effect on May 1, 2024 is **$12,291.65 dated November 8, 2024** (`2024-11-21` bill list p.6). The other 2024 retro payrolls are Fire $760,793.50 (February 16), Fire $27,388.76 (March 1) and the $170,098.48 all-department run (April 26).
+- **Chiefs (round 1, PY0b).** In 2024 the only Public Safety retro payroll after the chiefs' ordinances took effect on May 1, 2024 is **$12,291.65 dated November 8, 2024** (`2024-11-21` bill list p.6). The other 2024 retro payrolls are Fire $760,793.50 (February 16), Fire $27,388.76 (March 1) and the $170,098.48 all-department run (April 26).
   - The firefighters' and fire officers' retro followed ORD 3532 (in effect December 6, 2023) and the FMBA 44-A contract signed February 8, 2024.
   - The 2023 non-union ordinance, ORD 3526, was adopted September 5, 2023, so it can explain the non-safety lines of the April 26 retro.
   - The question that remains is **only** whether the chiefs' 2021–2023 retro was in the April 26 Public Safety line ($110,519.12), which would put it before May 1, or in the November 8 line.
@@ -255,7 +255,7 @@ Round 2 follows the open leads above. New items use the labels **PY1 to PY5** so
   - longevity of 2% to 10%, only for those hired before 2013;
   - 14 paid holidays;
   - the sick-leave cap rules quoted in PY3.
-- **For the chiefs (round 1, YYYYYYYYY).** The chiefs' ordinances pay longevity, holiday pay and stipends "as set forth in" these contracts. The Haz Mat and training stipends are "included in base salary" for officers, so the Fire Chief's pension salary can include them on top of the ordinance maximum. That supports the innocent explanation already given.
+- **For the chiefs (round 1, PY0c).** The chiefs' ordinances pay longevity, holiday pay and stipends "as set forth in" these contracts. The Haz Mat and training stipends are "included in base salary" for officers, so the Fire Chief's pension salary can include them on top of the ordinance maximum. That supports the innocent explanation already given.
 - **Still not found:** the FMBA Local 44 (firefighters) contract, the Teamsters Local 97 and IBEW Local 1158 contracts, and any 2026 successor contracts. The 2021–2025 agreements expired December 31, 2025. The PERC contract index refused the box's direct download with a 403. The FMBA 44-A copy came through a fetch service.
 
 ## Pay titles from other payroll sources
