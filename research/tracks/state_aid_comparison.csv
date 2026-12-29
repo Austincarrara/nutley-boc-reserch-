@@ -1,0 +1,19 @@
+year,state_cmptra,state_etr,state_other,state_source,audit_cmptra,audit_etr,audit_other,audit_page,difference,note
+2009,908517,2298788,,csa_xls_2009.xls,908517,2298788,,2009 audit p.13,0,State figures rounded to the dollar
+2010,446823,2200807,,csa_xls_2010.xls,446823,2200807,,2010 audit p.13,0,
+2011,395434,2252196,,csa_xls_2011.xls,395434,2252196,,2011 audit p.13,0,
+2012,302170,2345460,,csa_xls_2012.xls,302170,2345460,,2012 audit p.14,0,
+2013,,,,csa_xls_2013.xls is a calculator with no flat table,247950,2399680.42,,2013 audit p.14,not compared,"Audit total $2,647,630.42 equals the State's flat $2,647,630 of 2012 and 2014"
+2014,234167,2413463,,csa_xls_2014.xls,234167,2413463,Replacement Revenue 2750153.45,2014 audit p.14,0,
+2015,192939,2454691,,csa_xls_2015.xls,192939,2454691,Replacement Revenue 5500000,2015 audit p.14,0,
+2016,192939,2454691,,csa_xls_2016.xls,192939,2454691,Replacement Revenue 5500000,2016 audit p.14,0,
+2017,179300,2468330,"Transitional Aid 3675000 (aidcert1819.xlsx, 2017 column)",csa_xls_2017.xls,179300,2468330,Replacement Revenue 3675000,2017 audit p.13,0,
+2018,112462,2535168,,csa_xls_2018.xls; aidcert1819.xlsx,179300,2468330,Replacement Revenue 4100000,2018 audit p.13,split differs by 66838; total equal,Audit kept the 2017 split; State's 2018 transitional aid column is blank in aidcert1819.xlsx
+2019,10039,2637591,"Transitional Aid 3250000 (aidcert2021.xlsx, 2019 column)",csa_xls_2019.xls,10039,2637591,Replacement Revenue 3250000,2019 audit p.14,0,
+2020,0,2647630,"Transitional Aid 3250000 (aidcert2122.xlsx, 2020 column)",csa_xls_2020.xls,,2647630,Replacement Revenue 3250000,2020 audit p.15,0,
+2021,1800000,2647630,"Transitional Aid 162500 (aidcert2223.xlsx, 2021 column)",csa_xls_2021.xls; aidcert2122.xlsx; aidcert2223.xlsx,2600000,2647630,Replacement Revenue 162500; Redeveloper Aid 150000,2021 audit p.15,audit CMPTRA 800000 higher,State lists the 800000 as 2022 'Transitional Aid to be converted to CMPTRA'
+2022,2137207,3110423,Municipal Relief Fund 273736.76,csa_xls_2022.xls,2137207,3110423,MRF used in 2023 budget: 273736.76,2022 audit p.15; 2023 audit p.15,0,
+2023,0,5283903.48,Municipal Relief Fund 547474,csa_xls_2023.xls,,5283903.46,MRF used in 2024 budget: 547357.95,2023 audit p.15; 2024 audit p.16,MRF 116.05 lower in the budget,
+2024,0,5310204.37,,csa_xls_2024.xls,,5310204.38,,2024 audit p.16,0,
+2025,0,5310204,,csa_xls_2025.xls,,5310204.38,,2025 audit p.15,0,
+2026,0,5310204,,csa_xls_2026.xls,,,,2026 budget (not yet audited),n/a,
