@@ -19,6 +19,8 @@ Ranked by how much each matters if no ordinary explanation holds, then by how fi
 | 1 | RDA | No Fourth Round resolution or housing plan found; immunity from builder's-remedy suits may have lapsed | 85 homes needing repair; $1,251,662.73 unspent in the housing fund | Medium. The court list and the July 2025 records answer are firm. Whether a town with no new-construction duty had to file is my reading of the law |
 | 2 | RDC | The 2019 Roche appeal settlement was tied to the 30-year tax deals and isn't posted. Its value was never stated | 20 appeals; $1,150,000 added to the reserve afterwards | High on the resolution and audits. What the appeals were worth is unknown |
 | 3 | RDB | The 2025 fee ordinance makes spending depend on COAH approval, a year after COAH was abolished | $1,251,662.73 in the fund | High on the text. The effect is my reading |
+| 4 | RDE | The refund of escrow fees the county board called improper came partly from Township budget lines; the billers aren't named and no repayment is recorded | $141,893.52 of $177,996.71 | High on figures; who billed is unknown |
+| 5 | RDD | The Van Riper House leased for 20 years at $1 a year by resolution, without the ordinance and terms the law requires | $1 a year, 2019 to 2039 | High on the resolution; the legal reading is mine |
 
 ## RDA. No Fourth Round housing filing found
 
@@ -29,11 +31,12 @@ Ranked by how much each matters if no ordinary explanation holds, then by how fi
 - On July 21, 2025 the Township answered an OPRA request for its "4th round housing element and fair share plan": "A search of Township files revealed no records responsive to this request" ([OPRAmachine](https://opramachine.com/request/4th_round_housing_element_and_fa_9)).
 - On May 6, 2025 Evans told a resident, "right now, we're exempt", through 2035 (minutes of May 6, 2025, p.84). He also said the Township has "an ongoing requirement to report to the fair share housing folks as well as the Essex court system", and named a "gap-period obligation" of 55 units (p.82 to 83).
 - [Montclair Local, May 2026](https://montclairlocal.news/2026/05/how-essex-county-towns-are-responding-to-new-jerseys-affordable-housing-mandate/) says 17 of 22 Essex towns filed plans or settled by the March 15, 2026 deadline. It names Nutley among five "qualified urban aid municipalities" that "have no new construction obligation", and reports that a resident has challenged Montclair's urban-aid status in court.
+- **Added in the second round.** The State's FY2026 urban-aid list ([DCA map layer "New Jersey Urban Aid Municipalities for FY26"](https://www.arcgis.com/home/item.html?id=0cba9df76998452e9a6c89a6e7e6353f)) marks Nutley "Yes", qualifying by formula, not under the budget's hold-harmless language (field BUDGET_LANG "No"; Montclair is "Yes"). In Essex County, Belleville and Bloomfield are also urban-aid towns, and both filed a January 2025 resolution and a June 2025 plan on the courts' page. So urban-aid status didn't stop neighbors from filing.
 - I found no Fourth Round resolution, plan or filing in the Township's posted agendas, minutes, resolutions or ordinances for 2024 to 2026. A search for "fourth round", "present need" and "prospective need" in those years returns nothing.
 
 **Why it matters.** Without immunity, a builder can sue to force a project on any site, and the court sets the town's obligation. Nutley still has an 85-home repair obligation, and its housing fund has $1,251,662.73 that has never been spent on housing ([ZZ](../HOUSING_SEWER_AND_TRUST_FUNDS.md)). A plan is the usual way to show how the repair need will be met. The Township also paid its affordable-housing lawyers through change orders on February 4, 2025: $15,000 charged to the "COAH Trust Account T-26-909-902", and $53,000 more (minutes of February 4, 2025, p.23 to 25).
 
-**Ordinary explanation.** Urban-aid towns have no new-construction duty, and the Township may have read the law as not requiring a filing for a repair-only obligation. Fair Share Housing Center appears to have treated the five urban-aid towns as outside the deadline. The Township may have filed something that the court page doesn't list, under its Third Round case. The July 2025 records answer may have been narrow.
+**Ordinary explanation.** Urban-aid towns have no new-construction duty (though Belleville and Bloomfield filed anyway), and the Township may have read the law as not requiring a filing for a repair-only obligation. Fair Share Housing Center appears to have treated the five urban-aid towns as outside the deadline. The Township may have filed something that the court page doesn't list, under its Third Round case. The July 2025 records answer may have been narrow.
 
 **How sure.** Medium. The court list, the records answer and the State's figures are firm. Whether filing was required, and whether immunity actually lapsed, is my reading of the statute. No lawyer has confirmed it.
 
@@ -88,6 +91,49 @@ Send to the Township Clerk under N.J.S.A. 47:1A-1 et seq.
 3. **Roche appeals settlement.** (a) The signed Settlement Agreement authorized by Resolution 69-19 (March 5, 2019), with all exhibits. (b) The stipulations of settlement or dismissal for Tax Court docket nos. 2401-16, 7126-16, 7155-16, 7132-16, 7140-16, 7150-16, 5362-17, 5366-17, 5367-17, 5370-17, 5371-17, 5376-17, 5377-17, 4620-18, 4624-18, 4628-18, 4631-18, 4634-18, 4637-18 and 5604-18. (c) Any written estimate of the refund at stake in those appeals given to the Board before March 5, 2019. (d) The ledger of the Reserve for Pending Tax Appeals for 2018 to 2020.
 4. **Escrow invoices.** The order of the Essex County Construction Board of Appeals dated March 22, 2022 in PB Nutclif Master, LLC v. Township of Nutley, the list of invoices it found improperly charged, and any repayment by the professionals who issued them.
 5. **Tax appeal outcomes.** The list of Tax Court and Essex County Board of Taxation judgments and stipulations affecting Nutley assessments, 2016 to date, with the refund or credit for each. The 2017 State checklist says the assessor reports appeals to the Board in writing ([STATE_CHECKLIST_LEAD_AND_HOUSING.md](../STATE_CHECKLIST_LEAD_AND_HOUSING.md)), so those reports are also requested.
+
+## Second round (December 29, 2026)
+
+This round worked the open leads: the escrow invoices charged to Prism, the county open-space grants, urban-aid status, the Van Riper House lease, and how the tax-deal money is shared.
+
+### RDD. The Van Riper House: a 20-year, $1-a-year lease approved by resolution
+
+**What the records show.** RES 337-19 (December 17, 2019, resolution packet p.16) renews the Township's lease of the Van Riper House (Block 480, Lot 45, 437 River Road) to The Van Riper House Inc., a nonprofit. The term is 20 years, December 18, 2019 to December 17, 2039, and the rent is "$1.00 per year". It passed 5–0. I found no ordinance for this lease among the posted 2019 and 2020 ordinances.
+
+State law says a lease to a nonprofit for a public purpose "shall be authorized ... by ordinance, in the case of a municipality". The authorization must state the rent, the lessee, "the public purpose served", "the number of persons benefiting", the term, and the official responsible for enforcing the lease. It must also require the nonprofit to file a yearly report on how it used the property and affirm its tax-exempt status (N.J.S.A. 40A:12-14(c), text in this database). The resolution gives the rent, lessee and term. It doesn't give the public purpose, the number of people served, an enforcing official or a yearly report.
+
+**Why it matters.** It is small in money but long in time. It shows how Township property can be committed for two decades without the ordinance process, which needs two readings and a public hearing.
+
+**Ordinary explanation.** The house is historic, and a nonprofit that keeps it up for $1 a year may be a good deal. An earlier ordinance may cover the lease, or the signed lease may include the missing terms. Nonprofit leases of this kind are common.
+
+**How sure.** High on the resolution. The missing ordinance is "not found", and the legal reading is mine.
+
+**What would settle it:** the signed lease, any ordinance authorizing it, and the nonprofit's yearly reports. OPRA request 6.
+
+### RDE. The refund of escrow fees charged to Prism came partly from Township budget lines, and the billers aren't named
+
+**What the records show.** RES 144-25 (June 17, 2025, p.7) refunds PB Nutclif $177,996.71. That is $141,893.52 for two escrow appeals and a "Disputed Sum", plus $36,103.19 of unused escrow balances. The Essex County Construction Board of Appeals had ruled on March 22, 2022 that $127,608.31 of invoices were "improperly charged" to the developer's escrow. The certified funding lists five accounts. Two are current-fund budget lines (4-01-226-205 and 4-01-012-205), and three are trust accounts (T-15-909-918, T-15-912-921 and T-15-912-920). The June 17, 2025 bill list pays the whole $177,996.71 in one order (25-01885), split $21,893.78 to Public Affairs and $156,102.93 to Revenue and Finance. No posted record names the professionals whose invoices were rejected, and none records any repayment by them. A February 4, 2025 version of the same settlement put the refund at $119,161.97 (minutes, p.25 to 27).
+
+**Why it matters.** Escrow pays the Township's planners, engineers and lawyers for reviewing a developer's plans. If invoices were improper, the question is whether those professionals gave the money back, or whether taxpayers covered the refund. The settlement grew by $58,834.74 between February and June 2025 without a public explanation.
+
+**Ordinary explanation.** The escrow money had already been paid out to the professionals, so the Township had to refund it from its own funds. It may have recovered the money from the firms in ways that don't show on the bill lists. The June figure adds back the disputed sum and the leftover balances, which explains most of the increase.
+
+**How sure.** High on the figures. Who billed is unknown.
+
+**What would settle it:** the county board's March 22, 2022 order, the list of invoices it rejected, and any credit or repayment from those firms. OPRA request 4, extended below.
+
+### Checked this round and found normal
+
+- **County open-space grants.** The $150,000 2014 grant for Monsignor Owens Park (ORD adopted July 1, 2014; work awarded to Applied Landscaping Technologies, September 16, 2014) was owed at the end of 2014 and 2015 and collected in 2016 (capital fund pages, 2014 audit p.35, 2015 audit p.35, 2016 audit p.82). The $150,000 grant for Glotzbach Park (ORD 3453, 2020) was owed from 2020 and collected in 2024 (2024 audit p.36 and p.111). The 2009 $225,000 grant for the Owens field lights (ORD 3122) predates the audit pages I read closely. I found no open-space balance left hanging.
+- **The county's 5% of the tax-deal payments.** Each audit sets aside the county's share as "County PILOT Taxes Payable" and pays it the next year. For example, $65,345.21 was set aside in 2020 and $77,944.86 paid (2020 audit p.92 to 93). The balance was $139,010.86 at the end of 2024 (2024 audit p.12). That looks normal. How the money is shared with the schools is already in [EEEEEEEEE](../WHO_BENEFITS_FROM_ON3.md).
+- **Urban-aid status.** The State's FY2026 list shows Nutley qualifying by formula, not under the hold-harmless rule. Its 2026 revitalization-index entry lists a median household income of $119,734 (DCA, [2026 MRI](https://www.nj.gov/dca/home/pdf/2026_MRI_Scores_and_Rankings.xlsx)). I couldn't compute its rank because the sheet stores formulas. **Open:** which statutory test Nutley meets. OPRA request 7.
+- **Tax-deal projections against payments.** The only projection I found in the minutes is Evans in 2016, agreeing that the medical school's deal meant about $379,000 a year on $12 million of value (August 2, 2016, p.36). The medical school paid $375,169.83 in 2024 (2024 audit p.82). The tower deals' minimums are already checked in [TT](../TAX_DEALS_AND_RESERVES.md) and [II](../CLAIMS_VS_RECORDS.md).
+
+### More OPRA requests
+
+4 (extended). Each invoice charged to the PB Nutclif escrow accounts that the Essex County Construction Board of Appeals found improper, with the issuing firm. Any letter asking those firms for repayment, and any credit or repayment received. The ledger for accounts 4-01-226-205, 4-01-012-205, T-15-909-918, T-15-912-920 and T-15-912-921 for June 2025.
+6. **Van Riper House.** The lease signed under RES 337-19 (December 17, 2019) and any earlier lease. Any ordinance authorizing a lease of Block 480, Lot 45. Every yearly report from The Van Riper House Inc. to the Township since 2019.
+7. **Urban-aid status.** Any letter or notice from the Department of Community Affairs since 2020 telling the Township it qualifies as an urban-aid municipality, and any Township analysis relied on in deciding not to adopt a Fourth Round housing resolution.
 
 ## Sources outside the Township's records
 

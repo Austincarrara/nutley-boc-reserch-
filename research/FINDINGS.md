@@ -455,13 +455,15 @@ This round worked the five open targets in the research brief: owners, State bus
 
 ### Added in a separate review of redevelopment, property and housing
 
-This round checked the Fourth Round housing deadlines, the housing-fee rules and the 2019 Roche appeal settlement ([tracks/redevelopment.md](tracks/redevelopment.md)).
+This round checked the Fourth Round housing deadlines, the housing-fee rules, the 2019 Roche appeal settlement, the Van Riper House lease and the Prism escrow refund ([tracks/redevelopment.md](tracks/redevelopment.md)).
 
 | | Finding | Amount | How strong |
 |---|---|---:|---|
 | RDA | The Township filed no Fourth Round housing resolution or plan that the State courts list, and told a records requester it had none. The law ties immunity from builder lawsuits to those filings | 85 homes needing repair | Strong on the court list and the records answer; whether filing was required is my reading of the law |
 | RDB | A housing-fee ordinance adopted in March 2025 says no fees may be spent until COAH approves a plan. The State abolished COAH in 2024 | $1,251,662.73 unspent | Strong on the text; its effect is my reading |
 | RDC | The Board settled 20 Roche-campus tax appeals in 2019 as a condition of the two 30-year tower tax deals. The settlement and the amount at stake were never made public | 20 appeals; $1,150,000 added to the reserve after | Strong on the resolution and audits; the value of the appeals is unknown |
+| RDD | The Board leased the Van Riper House to a nonprofit for 20 years at $1 a year by resolution. State law calls for an ordinance stating the public purpose and requiring yearly reports, and I found none | $1 a year, 2019 to 2039 | Strong on the resolution; the missing ordinance and the legal reading are mine |
+| RDE | A county board found invoices improperly charged to Prism's escrow. The refund was paid partly from Township budget lines, and no record names the billers or shows them repaying | $141,893.52 of $177,996.71 | Strong on the figures; who billed is unknown |
 
 ### Added in the forty-second review
 
