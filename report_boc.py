@@ -472,7 +472,7 @@ def vote_words(conn, key, day, measure, src="", page=0, basis="", limit: int = 2
         (day, measure, key)).fetchall()
     keep = [r for r in rows if r[3] or r[0] == "said to the member"] or ([] if only_why else rows[:1])
     out = []
-    for kind, speaker, words, _, s, p in keep[:3]:
+    for kind, speaker, words, _, s, p in keep:
         who = {"said to the member": f"{speaker.title()} to the member: ", "said before": "earlier at the meeting: ",
                "minutes": "the minutes: ", "form": "typed on the form: "}.get(kind, "")
         out.append(f"{who}\"{cell(words, limit)}\" ({cite(s, p)})")

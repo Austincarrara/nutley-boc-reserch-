@@ -100,7 +100,7 @@ def _num(s: str) -> int:
 
 
 def zoning_member(raw: str) -> str | None:
-    """The board member a printed name stands for: 'Theresa Dura' is Theresa Duva; an unknown name is None."""
+    """The board member a printed name stands for: 'Theresa Dura' is Theresa Duva; an unmatched printed name is kept."""
     k = re.sub(r"[^a-z ]", "", re.sub(r"\s+", " ", raw).lower()).strip()
     names = {m.lower(): m for m in ZB_MEMBERS}
     hit = difflib.get_close_matches(k, names, n=1, cutoff=0.74)
@@ -108,9 +108,13 @@ def zoning_member(raw: str) -> str | None:
         last = k.split()[-1] if k.split() else ""
         same = {m for m in ZB_MEMBERS if len(last) > 3 and difflib.SequenceMatcher(None, last, m.split()[-1].lower()).ratio() >= 0.85}
         same = {"Theresa Sullivan Duva" if m == "Theresa Duva" else m for m in same}
-        return same.pop() if len(same) == 1 else None
-    m = names[hit[0]]
-    return "Theresa Sullivan Duva" if m == "Theresa Duva" else m
+        if len(same) == 1:
+            return same.pop()
+    elif hit:
+        m = names[hit[0]]
+        return "Theresa Sullivan Duva" if m == "Theresa Duva" else m
+    printed = re.sub(r"\s+", " ", raw).strip()
+    return printed if re.search(r"[A-Za-z]{3,}", printed) else None
 
 
 def _outcome(head: str, body: str) -> tuple[str | None, int | None, int | None]:

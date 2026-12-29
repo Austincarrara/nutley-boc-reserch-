@@ -52,7 +52,7 @@ Firms with $50,000 or more a year in public contracts file this form ([ELEC pay-
 2. ELEC refuses automated access, so this needs a browser. If there is no download, copy the rows into a spreadsheet.
 
 Columns: `Business Name` (required), `Year`, `Public Entity`, `Contract Amount`, `Officer Name`, `Title`, `Ownership %`, `Recipient`,
-`Contribution Amount`, `Contribution Date`. Firms are kept if they are already on file or if the row names Nutley.
+`Contribution Amount`, `Contribution Date`. Every firm on the export is kept.
 
 ### 3. Essex County Clerk trade names (DBA)
 

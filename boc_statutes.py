@@ -533,7 +533,8 @@ def mark_relevance(conn: sqlite3.Connection) -> dict[str, int]:
     conn.execute("""UPDATE chunks SET embedded = CASE WHEN embedded = 1 THEN 1 ELSE 0 END
                     WHERE document_type = 'law' AND source_file IN
                     (SELECT citation FROM law_sections WHERE relevance IN ('cited', 'chapter_cited', 'core'))""")
-    conn.execute("""UPDATE chunks SET embedded = 2 WHERE document_type = 'law' AND embedded = 0 AND source_file IN
+    conn.execute("""UPDATE chunks SET embedded = CASE WHEN embedded = 1 THEN 1 ELSE 0 END
+                    WHERE document_type = 'law' AND source_file IN
                     (SELECT citation FROM law_sections WHERE relevance = 'general')""")
     conn.commit()
     return dict(conn.execute("SELECT relevance, COUNT(*) FROM law_sections GROUP BY relevance").fetchall())

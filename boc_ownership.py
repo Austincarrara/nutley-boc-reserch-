@@ -821,9 +821,7 @@ def _from_imports(conn: sqlite3.Connection, book: Book) -> None:
         cite = dict(source_file=src, page_number=rn, basis="imported")
         day = _iso(d.get("formed"))
         if kind == "elec_be":
-            known = normalize_name(d["name"]).replace(" ", "") in book.by_key
-            if not known and "nutley" not in f"{d.get('public', '')} {d.get('recipient', '')}".lower():
-                continue                                  # the State's list covers every town: keep firms that deal with Nutley
+            pass                                          # keep every firm on the user-supplied Form BE export
         if kind == "dba":
             eid = book.entity(d["name"], o, "DBA", formation_date=day)
             for one in split_people(re.sub(r"\s*;\s*", " and ", d["who"]), "owners"):

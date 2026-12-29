@@ -73,9 +73,10 @@ ROSTER_PAGES = {"/board-of-commissioners-1912-to-present": "commissioners", "/to
 NOTICE_PAGES: dict[str, str] = {
     "/publicnotices": "Public Notices",
     **{f"/{y}-public-notices": f"{y} Public Notices" for y in range(2016, 2021)},
-    **{f"/{y}PublicNotices": f"{y} Public Notices" for y in range(2021, 2026)},
+    **{f"/{y}PublicNotices": f"{y} Public Notices" for y in range(2021, dt.date.today().year + 1)},
     "/roche": "Roche Redevelopment",
 }
+_NOTICE_YEAR_HREF = re.compile(r"(?i)(?:https?://(?:www\.)?nutleynj\.org)?/((?:20\d{2})(?:-public-notices|PublicNotices))/??$")
 SOURCE = "site_notices"
 # blank forms and other sites' files are not records
 _SKIP_LINK = re.compile(r"(?i)/Forms-Permits-Applications/(?!Roche/)|irs\.gov|/OPRA%20Request|Printable%20Flyer")
@@ -306,7 +307,18 @@ def discover_notices(conn: sqlite3.Connection, sess=None) -> dict[str, int]:
     sess = sess or _session()
     before = conn.execute("SELECT COUNT(*) FROM remote_documents").fetchone()[0]
     listed = 0
-    for path, page_title in NOTICE_PAGES.items():
+    pages = dict(NOTICE_PAGES)
+    try:
+        hub = _get(sess, _fix_url(BASE + "/publicnotices"))
+        if hub.status_code == 200:
+            for href in re.findall(r'href="([^"]+)"', hub.text):
+                m = _NOTICE_YEAR_HREF.search(href.split("?")[0])
+                if m:
+                    year = re.search(r"20\d{2}", m.group(1)).group(0)
+                    pages["/" + m.group(1)] = f"{year} Public Notices"
+    except Exception as e:
+        log.warning("public notices hub: %s", e)
+    for path, page_title in pages.items():
         try:
             r = _get(sess, _fix_url(BASE + path))
         except Exception as e:

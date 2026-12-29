@@ -217,7 +217,8 @@ def _fts_query(q: str) -> str:
 
 def keyword_search(query: str, k: int | None = None, where: dict[str, str] | None = None,
                    path: Path | None = None, exclude_types: tuple[str, ...] = ()) -> list[tuple[Chunk, float]]:
-    k = k or get_settings().rag_top_k
+    if k is None:
+        k = get_settings().rag_top_k
     conn = readonly_conn(path)
     try:
         sql = ("SELECT c.*, bm25(chunks_fts) AS score FROM chunks_fts JOIN chunks c USING (chunk_id) "
@@ -230,8 +231,10 @@ def keyword_search(query: str, k: int | None = None, where: dict[str, str] | Non
         if exclude_types:
             sql += " AND c.document_type NOT IN (%s)" % ",".join("?" * len(exclude_types))
             params.extend(exclude_types)
-        sql += " ORDER BY score LIMIT ?"
-        params.append(k)
+        sql += " ORDER BY score"
+        if k:
+            sql += " LIMIT ?"
+            params.append(k)
         try:
             rows = conn.execute(sql, params).fetchall()
         except sqlite3.OperationalError:
@@ -291,7 +294,9 @@ class VectorStore:
 
     def search(self, query: str, k: int | None = None, where: dict[str, str] | None = None,
                exclude_types: tuple[str, ...] = ()) -> list[tuple[Chunk, float]]:
-        k = k or get_settings().rag_top_k
+        if k is None:
+            k = get_settings().rag_top_k
+        k = k or 5000
         self._throttle()
         conds: list[dict] = [{col: val} for col, val in (where or {}).items()]
         if exclude_types:
@@ -382,13 +387,15 @@ def embed_pending(limit: int | None = None, minutes: float | None = None, batch:
 def hybrid_search(query: str, k: int | None = None, where: dict[str, str] | None = None,
                   exclude_types: tuple[str, ...] = ()) -> list[Chunk]:
     """Reciprocal-rank fusion of keyword and (when available) vector results."""
-    k = k or get_settings().rag_top_k
+    if k is None:
+        k = get_settings().rag_top_k
     ranked: dict[str, tuple[float, Chunk]] = {}
-    lists = [keyword_search(query, k=k * 2, where=where, exclude_types=exclude_types)]
+    wide = (k * 2) if k else 0
+    lists = [keyword_search(query, k=wide, where=where, exclude_types=exclude_types)]
     vs = vector_store()
     if vs:
         try:
-            lists.append(vs.search(query, k=k * 2, where=where, exclude_types=exclude_types))
+            lists.append(vs.search(query, k=wide or 5000, where=where, exclude_types=exclude_types))
         except Exception as e:
             log.warning("vector search failed, using keyword results only: %s", e)
     for results in lists:
@@ -396,4 +403,5 @@ def hybrid_search(query: str, k: int | None = None, where: dict[str, str] | None
             key = c.chunk_id or f"{c.source_file}:{c.page_number}:{hash(c.text)}"
             prev = ranked.get(key, (0.0, c))[0]
             ranked[key] = (prev + 1.0 / (60 + rank), c)
-    return [c for _, c in sorted(ranked.values(), key=lambda x: -x[0])[:k]]
+    ranked_chunks = [c for _, c in sorted(ranked.values(), key=lambda x: -x[0])]
+    return ranked_chunks[:k] if k else ranked_chunks

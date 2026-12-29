@@ -39,16 +39,17 @@ class Settings(BaseSettings):
 
     # Retrieval / agent. Generous defaults so a question can pull the records it needs;
     # lower them with BOC_RAG_TOP_K, BOC_MAX_SQL_ROWS, BOC_MAX_RETRIES if a run must stay small.
-    rag_top_k: int = 40
-    max_sql_rows: int = 10_000
+    # 0 = no cap. A positive value is a ceiling the owner can set if a run must stay small.
+    rag_top_k: int = 80
+    max_sql_rows: int = 0
     max_retries: int = 4
-    max_sql_queries: int = 12          # LLM-written SELECT statements per question
-    lessons_limit: int = 200           # lessons fed into later prompts
-    row_pages_limit: int = 24          # pages cited by SQL rows, shown as excerpts
-    evidence_sql_rows: int = 2_000     # rows of each query shown to the model
-    fts_query_terms: int = 80          # keyword-search terms kept from the question
-    page_excerpt_chars: int = 20_000   # characters of a cited page shown to the model
-    name_match_limit: int = 200        # vendor / giver / firm keys a question may expand to
+    max_sql_queries: int = 24          # LLM-written SELECT statements per question
+    lessons_limit: int = 0             # 0 = every lesson
+    row_pages_limit: int = 0           # 0 = every page an SQL row cites
+    evidence_sql_rows: int = 0         # 0 = every row of each query
+    fts_query_terms: int = 0           # 0 = every keyword-search term
+    page_excerpt_chars: int = 0        # 0 = the whole cited page
+    name_match_limit: int = 0          # 0 = every matching vendor / giver / firm key
 
     # OCR fallback: pages with fewer than this many extractable characters are OCR'd.
     ocr_min_chars: int = 50

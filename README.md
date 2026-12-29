@@ -170,8 +170,8 @@ The ELEC files the user supplied are kept in `data/outside/` so the campaign tab
 the `GOOGLE_API_KEY` environment variable and never writes it anywhere. Models are configurable:
 `BOC_CHAT_MODEL` (default `gemini-3.5-flash-lite`; Google retired `gemini-2.5-flash` and routes it
 there) and `BOC_EMBEDDING_MODEL` (default `gemini-embedding-2`). Calls are throttled to the free
-tier (`BOC_GEMINI_RPM`, default 10/min). Retrieval defaults are generous (`BOC_RAG_TOP_K` 40,
-`BOC_MAX_SQL_ROWS` 10000, `BOC_MAX_RETRIES` 4); embedding runs to completion unless
+tier (`BOC_GEMINI_RPM`, default 10/min). Retrieval defaults are generous (`BOC_RAG_TOP_K` 80,
+`BOC_MAX_SQL_ROWS` 0 = no cap, `BOC_MAX_RETRIES` 4); embedding runs to completion unless
 `BOC_EMBED_MAX_PER_RUN` or `BOC_EMBED_MINUTES` is set above 0.
 
 **Without a key** everything except embeddings and LLM drafting works: search uses FTS5, and the

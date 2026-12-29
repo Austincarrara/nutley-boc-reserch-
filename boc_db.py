@@ -558,11 +558,12 @@ def run_readonly_select(
 ) -> list[dict[str, Any]]:
     """Execute one validated SELECT on a read-only connection and return rows as dicts."""
     sql = validate_select(sql)
-    max_rows = max_rows or get_settings().max_sql_rows
+    if max_rows is None:
+        max_rows = get_settings().max_sql_rows
     conn = readonly_conn(path)
     try:
         cur = conn.execute(sql, params)
-        rows = cur.fetchmany(max_rows)
+        rows = cur.fetchall() if not max_rows else cur.fetchmany(max_rows)
         return [dict(r) for r in rows]
     except sqlite3.DatabaseError as e:
         if "not authorized" in str(e):

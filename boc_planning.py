@@ -338,7 +338,7 @@ def vote_calls(lines: list[tuple[int, str]]) -> list[VoteCall]:
     groups: list[list[tuple[str, str, int, int, int]]] = []     # member, answer, page, from, to
     at = 0
     while (m := _CALL_ENTRY.search(text, at)) is not None:
-        who = _member(m.group("n"))
+        who = _member(m.group("n")) or (m.group("n").strip() if re.search(r"[A-Za-z]{3,}", m.group("n") or "") else None)
         if who is None:
             at = m.start() + 2
             continue
@@ -458,6 +458,8 @@ def member_records(source_file: str, meeting_date: str, pages: list[tuple[int, s
                 if who:
                     boc = difflib.get_close_matches(re.sub(r"[^A-Z]", "", who.upper()), member_keys, n=1, cutoff=0.75)
                     key = boc[0] if boc else who.upper()
+                elif raw and re.search(r"[A-Za-z]{3,}", raw):
+                    key = re.sub(r"\s+", " ", raw).strip().upper()
             if not key or key in seen:
                 continue
             seen.add(key)

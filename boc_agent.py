@@ -496,7 +496,7 @@ def business_terms(q: str) -> list[str]:
         words = [w for w in words if w]
         if words and not (len(words) == 1 and (words[0].isdigit() or len(words[0]) < 3)) and not (
                 len(words) == 1 and words[0].upper() in ALL_KEYS):
-            out.append(" ".join(words[:4]))
+            out.append(" ".join(words))
     return list(dict.fromkeys(out))
 
 
@@ -1188,12 +1188,10 @@ def gather_docs(question: str, k: int | None = None) -> list[dict[str, Any]]:
     (2) for legal questions, a law-only search ranked by relevance tier (sections the Board's
     own documents cite come first); (3) statutes cited on the pages of the retrieved Board
     records are attached, so "under what authority" is answered from the record itself."""
-    k = k or get_settings().rag_top_k
-    campaign = bool(_CAMPAIGN_WORDS.search(question))
-    # an outside record (the user's ELEC compilation) is searched only for campaign questions, and kept apart
-    board = hybrid_search(question, k=k, exclude_types=("law", "outside_record"))
-    if campaign:
-        board = hybrid_search(question, k=k, where={"document_type": "outside_record"}) + board
+    if k is None:
+        k = get_settings().rag_top_k
+    # outside records stay labelled; they are searched for every question so a lead is not dropped
+    board = hybrid_search(question, k=k, exclude_types=("law",))
     law: list[Chunk] = []
     named = cited_law(question)
     exact = _law_chunks_for(named)
@@ -1209,7 +1207,7 @@ def gather_docs(question: str, k: int | None = None) -> list[dict[str, Any]]:
             try:
                 rows = run_readonly_select(
                     "SELECT DISTINCT normalized FROM law_citations WHERE source_file = ? AND page_number BETWEEN ? AND ? "
-                    "AND (normalized LIKE 'N.J.S.A. %' OR normalized LIKE 'N.J.A.C. 5:3%')",
+                    "AND (normalized LIKE 'N.J.S.A. %' OR normalized LIKE 'N.J.A.C. %')",
                     (c.source_file, c.page_number, c.page_end))
             except Exception:
                 rows = []
@@ -1445,7 +1443,8 @@ Rules:
 - Other boards' records (document_type 'other_board'; the title names the board: Zoning Board of Adjustment,
   Historic Preservation Commission, Rent Leveling Board, Shade Tree Commission) are those boards' own agendas, minutes
   and resolutions. They are not the Board of Commissioners: name the board, and never present their decisions as
-  the Board of Commissioners'. Residents' property applications are not stored.
+  the Board of Commissioners'. Residents' property applications posted with those records are stored
+  and may be cited; they are those boards' papers, not Board of Commissioners actions.
 - Township website pages (document_type 'township_page', source_file like 'undated_township_page_...html') are
   what the Township publishes about itself: the roster of commissioners and the list of mayors since 1912 (also
   in the township_roster table, years exactly as printed), each commissioner's biography, the form of government.
@@ -1746,7 +1745,7 @@ def conflict_note(claims: list[Claim]) -> str:
             key = tuple(str(r.get(k) or "") for k in ("meeting_date", "measure_id", "commissioner"))
             if all(key) and r.get("vote") and key not in keys:
                 keys.append(key)
-    if not 0 < len(keys) <= 40:             # a tally over many votes is no place for a list of single disagreements
+    if not keys:
         return ""
     lines = []
     for key in keys:

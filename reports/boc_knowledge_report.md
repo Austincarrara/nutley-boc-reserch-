@@ -1,6 +1,6 @@
 # Nutley Board of Commissioners: knowledge report
 
-Built 2026-12-24T04:29 from `data/boc.sqlite3`. Every figure is a count from the database; every row names its file and page; every quotation is verbatim. Where the record is silent the report says so. Full lists are in the CSV files beside this report.
+Built 2026-12-29T05:41 from `data/boc.sqlite3`. Every figure is a count from the database; every row names its file and page; every quotation is verbatim. Where the record is silent the report says so. Full lists are in the CSV files beside this report.
 
 Contents: 1 What the database holds · 2 The commissioners · 3 Mayors and directors · 4 How the Board votes · 5 Ordinances · 6 Money, contracts and interests · 7 Changes after 2026-11-05 · 8 Inconsistencies in the Township's documents · 9 Records not online (OPRA) · 10 NJ law (verbatim) · 11 Asking the agent
 
@@ -25,7 +25,7 @@ Contents: 1 What the database holds · 2 The commissioners · 3 Mayors and direc
 | township_page | 17 | 17 | 0 |  |  | 0 |
 
 
-Meeting dates listed by the Township (portal and archive): **518**; cancelled: **16**; held up to 2026-12-24: **501**; held with minutes online: **443**; held with no minutes online: **58** (section 9).
+Meeting dates listed by the Township (portal and archive): **518**; cancelled: **16**; held up to 2026-12-29: **501**; held with minutes online: **443**; held with no minutes online: **58** (section 9).
 
 | Year | Listed | Cancelled | Held | Minutes online | Agenda online | Votes recorded | Audio/video link | Upcoming |
 |---|---|---|---|---|---|---|---|---|
@@ -2260,7 +2260,7 @@ N.J.S.A. 40:55D-23 (UPDATED THROUGH P.L.2026, c.90, and J.R.2) sets the classes 
 
 > … The terms of the members composing Class II and Class III shall be for one year or terminate at the completion of their respective terms of office, whichever occurs first …
 
-The Planning Board's calendar on the Township's meetings portal lists **222** meetings from 2016-01-06 to 2026-12-16 (33 cancelled; none listed in 2020). Its posted files are stored once each: **435** files, 2,145 pages (906 read by OCR): 186 minutes, 184 agenda, 62 attachment, 2 resolutions, 1 staff report. 27 plan sets and drawings are listed but not read. Only the Mayor's and the commissioner's lines are read from its minutes; the other members' votes are not listed in this section. These are Planning Board votes, never counted as Board of Commissioners votes.
+The Planning Board's calendar on the Township's meetings portal lists **222** meetings from 2016-01-06 to 2026-12-16 (33 cancelled; none listed in 2020). Its posted files are stored once each: **435** files, 2,145 pages (906 read by OCR): 186 minutes, 184 agenda, 62 attachment, 2 resolutions, 1 staff report. 27 plan sets and drawings are listed and not yet stored. Every member's lines are read from its minutes into `pb_member_records`. These are Planning Board votes, never counted as Board of Commissioners votes.
 
 **Appointments in the record.**
 
@@ -2398,9 +2398,9 @@ The law keeps elected officials off the zoning board, has the Mayor appoint the 
 - N.J.S.A. 40:64-1 (shade tree commission; UPDATED THROUGH P.L.2026, c.90, and J.R.2): "The members and alternate members shall be appointed by the mayor or other chief executive officer of the municipality"
 - N.J.S.A. 40:54-9 (library board of trustees (the Mayor is a member); UPDATED THROUGH P.L.2026, c.90, and J.R.2): "one of whom shall be the mayor or other chief executive officer of the municipality"
 
-What the Township's meetings portal lists for each board, and what is stored (each file once; residents' and businesses' property applications are listed but not fetched: they are private papers and say nothing of the Board):
+What the Township's meetings portal lists for each board, and what is stored (each file once; residents' and businesses' property applications are fetched with the other posted files):
 
-| Board | Years listed | Meetings | Cancelled | Files listed | Files stored | Pages | Applications not fetched |
+| Board | Years listed | Meetings | Cancelled | Files listed | Files stored | Pages | Applications skipped |
 |---|---|---|---|---|---|---|---|
 | Zoning Board of Adjustment | 2016-2026 | 139 | 1 | 645 | 264 | 1,065 (372 OCR) | 379 |
 | Historic Preservation Commission | 2021-2026 | 72 | 10 | 95 | 88 | 191 (10 OCR) | 7 |
