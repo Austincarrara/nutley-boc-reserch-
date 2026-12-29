@@ -8,7 +8,7 @@ Who benefits from the Board's decisions, who put them in a position to benefit, 
 
 ## Rules for an answer
 
-1. Give the file, page and exact words for every fact, or the query result.
+1. Give the file, page and exact words for every fact, or the query result. For a meeting recording, give the recording URL, the timestamp, and the exact words of that transcript segment. Say when a speaker's name is automatic or uncertain.
 2. Say whether each fact comes from a Township record or an outside one (ELEC, disclosures, deeds, websites).
 3. Say what a match between two names rests on: the name alone, the name plus town or employer, or a record stating the tie.
 4. Compare with the base rate. About 99.5% of votes cast are yes, so a yes shows nothing about one firm.

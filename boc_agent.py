@@ -5,11 +5,13 @@ Pipeline for each question:
 1. **Route** to ``SQL_VOTES`` (counts, tallies, who voted how), ``RAG_DOCS`` (text,
    discussion, reasons, law) or ``BOTH``.
 2. **Gather evidence**: read-only SQL over the vote ledger and/or hybrid retrieval
-   (FTS5 + Chroma) over document chunks.
+   (FTS5 + Chroma) over document chunks, including meeting-recording transcripts.
 3. **Draft** an answer in which every claim carries a citation (source_file, page_number,
-   verbatim quote) or the exact read-only SQL that supports it. Nothing else is allowed.
-4. **Verify** deterministically: every quote must appear verbatim on the cited page; every
-   SQL claim must re-run read-only and return rows.
+   verbatim quote; for a recording, also the URL and timestamp) or the exact read-only SQL
+   that supports it. Nothing else is allowed.
+4. **Verify** deterministically: every quote must appear verbatim on the cited page, or in
+   the cited transcript segment with that segment's timestamp; every SQL claim must re-run
+   read-only and return rows.
 5. **Self-audit** (LLM): grade the draft against the evidence. On failure, save a reusable
    lesson to ``agent_lessons.json`` and retry once with ``BOTH``.
 
@@ -1319,10 +1321,48 @@ def _closest_span(text: str | None, q: str) -> str | None:
     return best
 
 
+def _is_transcript(source_file: str) -> bool:
+    return "_transcript_" in source_file
+
+
+def verify_transcript_citation(c: Citation) -> tuple[bool, str, Citation]:
+    """A recording quote must be copied from one transcript segment and carry that segment's timestamp and URL."""
+    from boc_media import segment_for
+    q = normalize_for_match(c.quote)
+    if len(q) < 8:
+        return False, f"quote too short to verify: {c.quote!r}", c
+    seg = segment_for(c.source_file, c.page_number)
+    if seg is None:
+        return False, f"no transcript segment: {c.source_file} segment {c.page_number}", c
+    found = _quote_on(seg["text"], q)
+    if found is None:
+        return False, (f"quote not found verbatim in {c.source_file} segment {c.page_number} "
+                       f"at {seg['timestamp']}: {c.quote[:80]!r}"), c
+    if c.timestamp and c.timestamp != seg["timestamp"]:
+        return False, (f"timestamp {c.timestamp} does not match segment {c.page_number} "
+                       f"({seg['timestamp']}) of {c.source_file}"), c
+    if c.recording_url and c.recording_url != seg["url"]:
+        return False, f"recording URL does not match {c.source_file}: {c.recording_url}", c
+    fixed = Citation(
+        source_file=c.source_file, page_number=c.page_number,
+        quote=c.quote if found == q else found,
+        timestamp=seg["timestamp"], recording_url=seg["url"],
+        speaker=seg["speaker"], speaker_basis=seg["speaker_basis"] or "unknown")
+    notes = []
+    if found != q:
+        notes.append("quote matched to the transcript segment's own text")
+    if fixed.speaker_basis in (None, "unknown", "automatic"):
+        notes.append("speaker attribution is automatic or uncertain")
+    return True, "; ".join(notes), fixed
+
+
 def verify_citation(c: Citation) -> tuple[bool, str, Citation]:
     """Quote must appear verbatim (whitespace/quote-mark normalised) on the cited page.
     If it is on a neighbouring page of the same file, the page number is corrected; if it differs from the page
-    only in letter case, the page's own text replaces it, so what is shown is always what the page prints."""
+    only in letter case, the page's own text replaces it, so what is shown is always what the page prints.
+    A transcript citation is checked against the stored segment, and must carry the recording URL and timestamp."""
+    if _is_transcript(c.source_file) or c.timestamp or c.recording_url:
+        return verify_transcript_citation(c)
     q = normalize_for_match(c.quote)
     if len(q) < 8:
         return False, f"quote too short to verify: {c.quote!r}", c
@@ -1395,6 +1435,16 @@ Rules:
 - Every factual claim must cite either (a) source_file + page_number + a quote copied EXACTLY,
   character for character, from that page of the excerpt (pages are marked [[p.N]]), or
   (b) sql_evidence: the exact SQL text that produced the supporting rows.
+- Meeting recordings are transcribed (document_type 'transcript', source_file like
+  '2026-06-16_transcript_….txt'). Each page is one segment. The excerpt marks the offset as
+  [[HH:MM:SS]], and the excerpt begins with the recording URL. Cite source_file, page_number
+  (the segment), timestamp, recording_url, and a quote copied exactly from that segment's words.
+  Do not cite a recording by a PDF page. A speaker label marked automatic or unknown is not
+  confirmed: say the attribution is automatic or uncertain. Treat the speaker as confirmed only
+  when the label says self_named or minutes (the speaker named themselves, or that meeting's
+  minutes print the same words beside the name). A machine transcript can mishear a word; when
+  the minutes of the same meeting are online, prefer the minutes for a vote or a formal action
+  and use the recording for what was said.
 - Never guess dates, ordinance or resolution numbers, names, amounts or vote totals.
 - If the evidence does not answer the question, set insufficient_evidence=true and say what is missing.
 - Votes: AYE/NAY/ABSTAIN/ABSENT only. Rows from vote_exceptions are NOT votes: report them as unclear,
@@ -1640,10 +1690,12 @@ def _quote_from(text: str, question: str, width: int = 260) -> tuple[int, str]:
     terms = [t.lower() for t in re.findall(r"[A-Za-z0-9][A-Za-z0-9'-]{3,}", question)]
     best_page, best, best_score = None, "", -1
     page = None
-    for part in re.split(r"(\[\[p\.\d+\]\])", text):
+    for part in re.split(r"(\[\[p\.\d+\]\]|\[\[\d{2}:\d{2}:\d{2}\]\])", text):
         m = re.fullmatch(r"\[\[p\.(\d+)\]\]", part)
         if m:
             page = int(m.group(1))
+            continue
+        if re.fullmatch(r"\[\[\d{2}:\d{2}:\d{2}\]\]", part):
             continue
         for sent in re.split(r"(?<=[.;:?!])\s+", part):
             s = sent.strip()
@@ -1690,8 +1742,16 @@ def evidence_mode_answer(question: str, docs: list[dict], sql: list[dict]) -> Dr
     for d in (docs[:k] if k else docs):
         page, quote = _quote_from(d["text"], question)
         if quote:
+            cite = Citation(source_file=d["source_file"], page_number=page, quote=quote)
+            if d.get("document_type") == "transcript" or "_transcript_" in d["source_file"]:
+                from boc_media import segment_for
+                seg = segment_for(d["source_file"], page)
+                if seg:
+                    cite = Citation(source_file=d["source_file"], page_number=page, quote=quote,
+                                    timestamp=seg["timestamp"], recording_url=seg["url"],
+                                    speaker=seg["speaker"], speaker_basis=seg["speaker_basis"])
             claims.append(Claim(statement=f"{d['document_type']} {d['meeting_date']} {d['measure_id']}".strip(),
-                                citations=[Citation(source_file=d["source_file"], page_number=page, quote=quote)]))
+                                citations=[cite]))
     if not claims:
         return DraftAnswer(answer="The records I have do not contain information that answers this question.",
                            insufficient_evidence=True)
@@ -1858,7 +1918,18 @@ def format_response(r: AgentResponse) -> str:
     for i, c in enumerate(r.claims, 1):
         out.append(f"{i}. {c.statement}")
         for ct in c.citations:
-            out.append(f'   - {ct.source_file}, p.{ct.page_number}: "{ct.quote}" [{citation_provenance(ct.source_file)}]')
+            if ct.timestamp or ct.recording_url:
+                who = ""
+                if ct.speaker:
+                    confirmed = ct.speaker_basis in ("minutes", "self_named")
+                    who = f" speaker={ct.speaker} ({'confirmed' if confirmed else 'automatic or uncertain'})"
+                elif ct.speaker_basis:
+                    who = " speaker=uncertain"
+                out.append(
+                    f'   - {ct.source_file}, segment {ct.page_number}, {ct.timestamp}, {ct.recording_url}: '
+                    f'"{ct.quote}"{who} [{citation_provenance(ct.source_file)}]')
+            else:
+                out.append(f'   - {ct.source_file}, p.{ct.page_number}: "{ct.quote}" [{citation_provenance(ct.source_file)}]')
         if c.sql_evidence:
             out.append(f"   - SQL: {c.sql_evidence}")
             out.append(f"   - provenance: {_claim_sql_provenance(c.sql_evidence)}")

@@ -10,7 +10,8 @@ Two official sources:
 Every discovered link is recorded in the ``remote_documents`` table. Downloads are
 de-duplicated twice: by URL (never fetched twice) and by SHA-256 of the bytes (identical
 files published under two URLs are stored once; the second URL is recorded as an alias).
-Audio / video links are catalogued in ``media_links`` but not downloaded.
+Audio / video links are catalogued in ``media_links``. ``boc_media.py`` downloads and
+transcribes them; the recordings themselves are not kept.
 """
 
 from __future__ import annotations

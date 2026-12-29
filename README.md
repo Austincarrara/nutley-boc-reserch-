@@ -5,8 +5,10 @@ Commissioners** (BoC): agendas, ordinances, resolutions, minutes, meeting videos
 vote, who held which office, and the New Jersey law the Board works under.
 
 Every answer is grounded: each claim carries a `source_file`, `page_number` and a verbatim quote
-that is checked against the stored page text, or the read-only SQL query that produced it. When
-the records do not answer a question, the agent says so.
+that is checked against the stored page text, or the read-only SQL query that produced it. A quote
+from a meeting recording carries the recording URL and the timestamp instead of a PDF page, and the
+quote is checked against that transcript segment. When the records do not answer a question, the
+agent says so.
 
 ## What is in it
 
@@ -35,7 +37,8 @@ the records do not answer a question, the agent says so.
 | The Planning Board's calendar, agendas, minutes, resolutions and hearing papers, 2016 to date (none listed for 2020), and every member's attendance and votes there, including the Mayor as its Class I member and one commissioner as its Class III member (N.J.S.A. 40:55D-23) | the Township's meetings portal, Planning Board calendar (`boc_planning.py`; documents of type `planning_board`, dated by the Planning Board meeting; plan sets and drawings fetched with the other papers) | `pb_meetings`, `pb_member_records` (never part of `votes`) |
 | The Township website's own pages about the Board: its roster of commissioners since 1912, its list of mayors, each commissioner's biography and the pages on the commission form of government and the Township's boards; and every file on its Public Notices pages (one per year from 2016) and its Roche redevelopment page: ordinance notices, contract-award and change-order notices, the Board's annual meeting schedules, Sunshine notices of special and continued meetings, bid notices and the other boards' notices of action | nutleynj.org (`boc_site.py`; pages are documents of type `township_page`, notices of type `public_notice`; neither carries a date of its own: a notice's date comes from its text) | `township_pages`, `township_roster` (members matched by full name only, never surname) |
 | The Township's other boards: the Zoning Board of Adjustment (2016 to date), the Historic Preservation Commission, the Rent Leveling Board, the Shade Tree Commission and the Library Board of Trustees (2021 to date): their calendars, agendas, minutes, resolutions and posted attachments, and every sentence in them that names the Board or a commissioner or the Mayor by title | the Township's meetings portal, one calendar per board (`boc_boards.py`; documents of type `other_board`, the title naming the board; residents' property applications fetched with the other files) | `board_meetings`, `board_mentions` (never part of `votes`) |
-| Meetings (incl. cancelled and special) and video links | portal + archive | `meetings`, `media_links` |
+| Meetings (incl. cancelled and special) and recording links | portal + archive | `meetings`, `media_links` |
+| Timestamped transcripts of those recordings (audio kept only while a file is being transcribed) | `boc_media.py`: local faster-whisper, or Gemini audio when that is the chosen backend | `media_recordings`, `media_segments`, plus `pages` / `chunks` of type `transcript` |
 | New Jersey statutes and constitution, with legislative history | NJ Legislature bulk files | `law_sections`, `law_history`, `law_changes` |
 | Every statute a Board document cites | Board documents | `law_citations` |
 | Search chunks (one per resolution / ordinance / agenda item / speaker turn) | all of the above | `chunks` + FTS5, ChromaDB vectors when a key is set |
@@ -113,6 +116,7 @@ only the second, with the first answers as `superseded_by_revote`.
 |---|---|
 | `sync_boc.py` | Weekly sync: discover new documents, download (SHA-256 dedup), re-check recently replaced files, ingest, refresh NJ law, the Township news, the Planning Board's and the other boards' records, the Township website's Board pages and public notices, embed, run the eval |
 | `boc_scrape.py` | Portal and archive discovery, polite downloading, `remote_documents` / `meetings` / `media_links` |
+| `boc_media.py` | Download meeting recordings, transcribe with timestamps, redact private details, index the segments |
 | `boc_pdf.py` | Text extraction (pdfplumber) with OCR fallback (Tesseract) for scanned pages |
 | `boc_ingest.py` | Orchestrates one document: classify, extract, chunk, read votes, store; `--rederive` recomputes everything derived from stored text |
 | `boc_rag.py` | Structure-aware chunking, FTS5 keyword search, ChromaDB + Gemini embeddings, hybrid (RRF) retrieval |
@@ -174,6 +178,14 @@ tier (`BOC_GEMINI_RPM`, default 10/min). Retrieval defaults are generous (`BOC_R
 `BOC_MAX_SQL_ROWS` 0 = no cap, `BOC_MAX_RETRIES` 4); embedding runs to completion unless
 `BOC_EMBED_MAX_PER_RUN` or `BOC_EMBED_MINUTES` is set above 0.
 
+**Meeting recordings.** `pip install -r requirements-media.txt` and have `ffmpeg` on the path.
+The default backend is local faster-whisper (`BOC_WHISPER_MODEL`, default `base`, CPU). Set
+`BOC_TRANSCRIBE_BACKEND=gemini` to use `GOOGLE_API_KEY` instead; those calls share
+`BOC_GEMINI_RPM`. `BOC_TRANSCRIBE_MAX_PER_RUN` and `BOC_TRANSCRIBE_MINUTES` of 0 mean no cap.
+The weekly workflow sets both so one run finishes; `python boc_media.py --all` backfills the rest.
+Recordings are written under `data/media/` and deleted after transcription. A speaker name is
+marked automatic or uncertain unless the speaker named themselves or the minutes confirm it.
+
 **Without a key** everything except embeddings and LLM drafting works: search uses FTS5, and the
 agent runs in *evidence mode*, returning the verbatim records and SQL rows that answer the question
 instead of a written summary. Citations are verified the same way.
@@ -198,6 +210,7 @@ python boc_disclosures.py data/outside/fds/*.pdf   # add downloaded disclosure s
 python boc_planning.py              # the Planning Board's records (first run: every year since 2016; --members-only re-reads the roll calls)
 python boc_boards.py                # the other boards' records (first run: every year listed; --mentions-only re-reads the mentions)
 python boc_site.py                  # the Township website's Board pages and public notices (--pages-only, --discover-only)
+python boc_media.py                 # transcribe recordings not yet done (--all ignores the per-run budget; --status)
 python eval_boc.py                 # 31 ground-truth questions; --json for a machine-readable report
 python report_boc.py               # knowledge report + CSVs in reports/ (--after 2026-11-05 for "what changed since")
 python overview_boc.py             # reports/overview.html, a one-page summary of the above

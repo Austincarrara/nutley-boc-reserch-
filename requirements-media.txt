@@ -1,0 +1,4 @@
+# Optional: local transcription and YouTube audio. The weekly workflow installs these.
+# faster-whisper runs on CPU and needs ffmpeg (already used to read durations).
+faster-whisper==1.2.1
+yt-dlp==2025.12.8
