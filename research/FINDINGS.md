@@ -453,6 +453,17 @@ This round worked the five open targets in the research brief: owners, State bus
 | UUUUUUUU | The Franklin Avenue developer's company was 14 days old when the Board named it, and its name already pointed to a tax exemption | 14 days | Strong; parent firms often form one company per project |
 | VVVVVVVV | Bidders hand in ownership and contribution forms, but none is posted. I couldn't find the best-paid contractor in the State's company list | $13,946,443.01 | Not found; the exact legal name may differ |
 
+### Added in the ownership review
+
+This review traced the owners, lenders and mailing addresses behind the companies in Township deals, using the State's parcel layer, SEC filings and Township records ([tracks/ownership.md](tracks/ownership.md)). OW3 adds to ZZZ.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| OW1 | Tucci voted yes on a tax refund that sent $9,256.33 to 12 units of 800 Bloomfield Avenue, which his brother's investor group bought in December 2023. He later abstained on a refund to its 777 Nutley, LLC | $9,256.33 of $16,661.10 | High on the facts; the ordinary explanation is likely |
+| OW2 | The lenders' SEC filing says Ralph Lauren's building owes the greater of a minimum or 11.92% of gross revenue. On the revenue they counted, that's more than the audits show collected in 2021 and 2025 | $61,673 to $111,907 a year | Medium on the facts; the ordinary explanation is possible |
+| OW3 | Evans told the public in August 2022 that Robert Grogan had bought into Diamond Spring. Tucci seconded its agreement in 2023, and five months later Grogan and Gerard Tucci bought three Roche properties in one day | $3,500,000 for three properties | High on the facts; the ordinary explanation is possible |
+| OW4 | The post-office box on the 777 and Diamond Spring ownership forms gets the tax bills for 16 parcels in six towns | 16 parcels | Medium on the facts; the ordinary explanation is likely |
+
 ### Added in the fund flows review
 
 This review read the audits' balance sheets, reserve moves, capital ordinances and revenue from 2012 to 2026 ([tracks/fund_flows.md](tracks/fund_flows.md)). FF18 updates FF14.

@@ -34,7 +34,7 @@ A finding is listed here if its one-line summary names the commissioner. Finding
 
 ### Commissioner Petracco
 
-- The Township's labor law firm gave Petracco $1,000 during a no-bid contract. Its next contract, 194 days later, says it gave nothing reportable in the past year. Petracco introduced both contracts. [Read more](DONORS_AND_CERTIFICATIONS.md#r-the-labor-law-firm) (R, rank 31)
+- The Township's labor law firm gave Petracco $1,000 during a no-bid contract. Its next contract, 194 days later, says it gave nothing reportable in the past year. Petracco introduced both contracts. [Read more](DONORS_AND_CERTIFICATIONS.md#r-the-labor-law-firm) (R, rank 28)
 - Petracco abstained seven times on contracts for the C. Walter Searle insurance agency over a business tie, then voted yes 12 times. [Read more](GIFT_LIMITS_AND_OVERSIGHT.md#m-petraccos-votes-on-the-same-agency) (M, rank 62)
 - Turn Out Uniforms gave Petracco $200 during its contract. 110 days later Petracco introduced its $168,500 extension. [Read more](tracks/procurement.md#qqqqqqqqq-a-uniform-vendors-gift-then-the-extension) (QQQQQQQQQ, rank 196)
 - A national transit union gave Petracco the State maximum twice, for no reason I could find. [Read more](DONORS_AND_CERTIFICATIONS.md#t-the-transit-unions-32800) (T, rank 240)
@@ -51,7 +51,7 @@ A finding is listed here if its one-line summary names the commissioner. Finding
 ### Commissioner Tucci
 
 - The Board had studied 777 Bloomfield Avenue twice for condemnation, and Tucci and Evans joined a school-space committee six months before a group including Tucci's brother bought it. [Read more](HOW_IT_UNFOLDED.md#vvvvv-the-board-had-studied-this-building-twice-and-a-school-space-committee-came-before-the-sale) (VVVVV, rank 6)
-- Two lawyers gave to Tucci's campaign while their firm held a no-bid Township contract. [Read more](FINDINGS.md#1-gifts-during-a-no-bid-contract) (1, rank 28)
+- Two lawyers gave to Tucci's campaign while their firm held a no-bid Township contract. [Read more](FINDINGS.md#1-gifts-during-a-no-bid-contract) (1, rank 19)
 - Asked about Zoning Board member David Scheidel and heating firm Advanced Mechanical, Tucci said the work came "through a public bid". The biggest order came from a no-bid emergency, and that night's bill list paid part of it. [Read more](OWNERS_SEATS_AND_DISCLOSURES.md#rrrrrrrr-through-a-public-bid) (RRRRRRRR, rank 35)
 - Tucci appointed David Scheidel, head of heating firm Advanced Mechanical, to the Zoning Board. The Township paid the firm about ten times as much per year while Scheidel sat there. [Read more](OWNERS_SEATS_AND_DISCLOSURES.md#qqqqqqqq-the-zoning-seat-and-the-heating-contractor) (QQQQQQQQ, rank 44)
 - Tucci said "Abstain" on a contract for a nonprofit Tucci once ran; the posted, unsigned vote sheet says "Absent/Excused". [Read more](ABSENCES_AND_ABSTENTIONS.md#dd-the-december-2-2025-contract) (DD, rank 52)
@@ -91,7 +91,7 @@ A finding is listed here if its one-line summary names the commissioner. Finding
 
 ### Affordable housing fund
 
-- Developers were to pay $450,000 in place of nine affordable apartments. The housing fund shows only $200,000, and nothing from it has ever been spent on housing. [Read more](HOUSING_SEWER_AND_TRUST_FUNDS.md#zz-the-affordable-housing-fund) (ZZ, rank 27)
+- Developers were to pay $450,000 in place of nine affordable apartments. The housing fund shows only $200,000, and nothing from it has ever been spent on housing. [Read more](HOUSING_SEWER_AND_TRUST_FUNDS.md#zz-the-affordable-housing-fund) (ZZ, rank 32)
 - The 65 affordable apartments promised on the old Roche site aren't on any posted State tax credit list from 2024 to 2026. [Read more](STATE_CHECKLIST_LEAD_AND_HOUSING.md#yyyy-the-65-affordable-apartments-on-the-old-roche-site) (YYYY, rank 33)
 - Evans said the Board deliberately "stayed quiet" about the Franklin Avenue land so it would carry no affordable housing. [Read more](FRANKLIN_AVENUE_LAND.md#dddddddd-we-stayed-quiet-about-it) (DDDDDDDD, rank 84)
 
@@ -116,9 +116,9 @@ A finding is listed here if its one-line summary names the commissioner. Finding
 
 - The Township Attorney attended the State pension board meeting on Evans's personal pension case. Evans later introduced and voted for contracts for that attorney's firm. [Read more](THIRD_PARTY_VIEWS.md#nnnnn-the-pension-case-and-the-township-attorney) (NNNNN, rank 9)
 - A $1,000,000 settlement with an apartment builder was signed before residents heard of it. The Township's lawyer had said the Board should approve it in public. I found no vote and no zoning hearing. [Read more](WHAT_WAS_WITHHELD.md#ccccccc-the-1000000-apartments-settlement) (CCCCCCC, rank 11)
-- Two lawyers gave to Tucci's campaign while their firm held a no-bid Township contract. [Read more](FINDINGS.md#1-gifts-during-a-no-bid-contract) (1, rank 28)
-- The Township's labor law firm gave Petracco $1,000 during a no-bid contract. Its next contract, 194 days later, says it gave nothing reportable in the past year. Petracco introduced both contracts. [Read more](DONORS_AND_CERTIFICATIONS.md#r-the-labor-law-firm) (R, rank 31)
-- Besides the labor law firm, three more firms gave to a commissioner and were later described as having made no reportable gifts. [Read more](DONORS_AND_CERTIFICATIONS.md#s-three-more-firms) (S, rank 32)
+- Two lawyers gave to Tucci's campaign while their firm held a no-bid Township contract. [Read more](FINDINGS.md#1-gifts-during-a-no-bid-contract) (1, rank 19)
+- The Township's labor law firm gave Petracco $1,000 during a no-bid contract. Its next contract, 194 days later, says it gave nothing reportable in the past year. Petracco introduced both contracts. [Read more](DONORS_AND_CERTIFICATIONS.md#r-the-labor-law-firm) (R, rank 28)
+- Besides the labor law firm, three more firms gave to a commissioner and were later described as having made no reportable gifts. [Read more](DONORS_AND_CERTIFICATIONS.md#s-three-more-firms) (S, rank 29)
 - The Township Attorney's firm did free work for a foundation Tucci started; Tucci then voted on that attorney's contracts. [Read more](ORGANIZATIONS.md) (F, rank 54)
 - Residents were told every document needs a records request, even some already public. The Board approved 3.3 times as much for its outside records lawyer in 2025 as in 2019. [Read more](WHAT_WAS_WITHHELD.md#kkkkkkk-every-document-has-to-be-oprad) (KKKKKKK, rank 114)
 - The Township hired two law firms to defend the Zoning Board, one after the other. The board's own attorney has listed both as a source of income, and no Board paper I found mentions it. [Read more](NEW_WAYS_TO_FIND_TIES.md#nnnnnnnnn-the-zoning-attorneys-two-firms) (NNNNNNNNN, rank 126)
@@ -162,8 +162,8 @@ A finding is listed here if its one-line summary names the commissioner. Finding
 
 ### Roche site
 
-- A Roche "government relations" contract held by a local publisher since 2021, never bid. [Read more](FINDINGS.md#5-government-relations-for-the-roche-site) (5, rank 19)
-- The Roche-site tax deals matched local tax through 2022, then fell short. [Read more](CLAIMS_VS_RECORDS.md#ii-the-roche-site-tax-deals) (II, rank 24)
+- A Roche "government relations" contract held by a local publisher since 2021, never bid. [Read more](FINDINGS.md#5-government-relations-for-the-roche-site) (5, rank 20)
+- The Roche-site tax deals matched local tax through 2022, then fell short. [Read more](CLAIMS_VS_RECORDS.md#ii-the-roche-site-tax-deals) (II, rank 25)
 - The 65 affordable apartments promised on the old Roche site aren't on any posted State tax credit list from 2024 to 2026. [Read more](STATE_CHECKLIST_LEAD_AND_HOUSING.md#yyyy-the-65-affordable-apartments-on-the-old-roche-site) (YYYY, rank 33)
 - Prism's 2025 tax deal was approved without showing the payments or length, and the Mayor may change the terms. [Read more](PRISM_DEAL.md#aaaaaaaaa-the-tax-deal-for-prisms-first-new-building-was-approved-without-showing-the-payments) (AAAAAAAAA, rank 36)
 - The Board approved the Prism settlement before opening public comment, and nobody said "data center" that night. I found no hearing on its terms. [Read more](PRISM_DEAL.md#zzzzzzzz-the-settlement-was-voted-on-before-residents-could-comment) (ZZZZZZZZ, rank 41)
@@ -204,8 +204,8 @@ Each finding appears once here.
 - The Board had studied 777 Bloomfield Avenue twice for condemnation, and Tucci and Evans joined a school-space committee six months before a group including Tucci's brother bought it. [Read more](HOW_IT_UNFOLDED.md#vvvvv-the-board-had-studied-this-building-twice-and-a-school-space-committee-came-before-the-sale) (VVVVV, rank 6)
 - A $2.5 million payment to the 777 Bloomfield sellers was listed before the bond ordinance took effect, before the Township borrowed and more than ten months before the deed. [Read more](EARLIER_RESEARCH_REVIEW.md#xxx-the-777-bloomfield-money-moved-before-the-paperwork) (XXX, rank 8)
 - The Board approved the medical school's tax and bond agreements while telling residents they couldn't read them. No signed copy is posted. [Read more](WHAT_WAS_WITHHELD.md#ddddddd-the-agreements-residents-couldnt-read) (DDDDDDD, rank 13)
-- A Roche "government relations" contract held by a local publisher since 2021, never bid. [Read more](FINDINGS.md#5-government-relations-for-the-roche-site) (5, rank 19)
-- The Roche-site tax deals matched local tax through 2022, then fell short. [Read more](CLAIMS_VS_RECORDS.md#ii-the-roche-site-tax-deals) (II, rank 24)
+- A Roche "government relations" contract held by a local publisher since 2021, never bid. [Read more](FINDINGS.md#5-government-relations-for-the-roche-site) (5, rank 20)
+- The Roche-site tax deals matched local tax through 2022, then fell short. [Read more](CLAIMS_VS_RECORDS.md#ii-the-roche-site-tax-deals) (II, rank 25)
 - The 65 affordable apartments promised on the old Roche site aren't on any posted State tax credit list from 2024 to 2026. [Read more](STATE_CHECKLIST_LEAD_AND_HOUSING.md#yyyy-the-65-affordable-apartments-on-the-old-roche-site) (YYYY, rank 33)
 - Prism's 2025 tax deal was approved without showing the payments or length, and the Mayor may change the terms. [Read more](PRISM_DEAL.md#aaaaaaaaa-the-tax-deal-for-prisms-first-new-building-was-approved-without-showing-the-payments) (AAAAAAAAA, rank 36)
 - Evans and the Mayor said the Kingsland Street townhomes are age-restricted. The posted plan has no age limit and bars any. [Read more](PRISM_PEOPLE.md#ccccccccc-the-board-said-the-townhomes-would-be-age-restricted-the-plan-says-the-opposite) (CCCCCCCCC, rank 37)
@@ -241,7 +241,7 @@ Each finding appears once here.
 ### Franklin Avenue, parks and other land
 
 - A $1,000,000 settlement with an apartment builder was signed before residents heard of it. The Township's lawyer had said the Board should approve it in public. I found no vote and no zoning hearing. [Read more](WHAT_WAS_WITHHELD.md#ccccccc-the-1000000-apartments-settlement) (CCCCCCC, rank 11)
-- Developers were to pay $450,000 in place of nine affordable apartments. The housing fund shows only $200,000, and nothing from it has ever been spent on housing. [Read more](HOUSING_SEWER_AND_TRUST_FUNDS.md#zz-the-affordable-housing-fund) (ZZ, rank 27)
+- Developers were to pay $450,000 in place of nine affordable apartments. The housing fund shows only $200,000, and nothing from it has ever been spent on housing. [Read more](HOUSING_SEWER_AND_TRUST_FUNDS.md#zz-the-affordable-housing-fund) (ZZ, rank 32)
 - Asked about Zoning Board member David Scheidel and heating firm Advanced Mechanical, Tucci said the work came "through a public bid". The biggest order came from a no-bid emergency, and that night's bill list paid part of it. [Read more](OWNERS_SEATS_AND_DISCLOSURES.md#rrrrrrrr-through-a-public-bid) (RRRRRRRR, rank 35)
 - Tucci appointed David Scheidel, head of heating firm Advanced Mechanical, to the Zoning Board. The Township paid the firm about ten times as much per year while Scheidel sat there. [Read more](OWNERS_SEATS_AND_DISCLOSURES.md#qqqqqqqq-the-zoning-seat-and-the-heating-contractor) (QQQQQQQQ, rank 44)
 - Rent for a cell tower at State-funded Owens Park stayed at exactly $18,000 for 14 years, then rose 67% with no lease vote found. [Read more](PARK_LAND_AND_EARLY_AWARDS.md#eee-the-cell-tower-at-owens-park) (EEE, rank 75)
@@ -300,8 +300,8 @@ Each finding appears once here.
 ### Storms and emergencies
 
 - Police and fire vehicles bought as an "emergency" 27 months after the storm cited. The signed notice gives August 31, 2021 as the date of the emergency. [Read more](FINDINGS.md#8-the-december-2023-vehicle-emergency) (8, rank 1)
-- The Township borrowed for Storm Ida repairs that insurance, federal aid and its own cash ended up covering. More than the whole loan is unused, with no vote found to use it. [Read more](STORM_MONEY_AND_OLD_PROJECTS.md#ggggg-borrowing-for-storm-ida-after-the-money-came-in) (GGGGG, rank 23)
-- Three vehicles appear both in a sale and in an insurance claim. The Board voted to sell two of them 15 days before the storm said to have destroyed them. [Read more](PATTERNS_AND_PRICES.md#mm-vehicles-both-sold-and-claimed-on-insurance) (MM, rank 30)
+- The Township borrowed for Storm Ida repairs that insurance, federal aid and its own cash ended up covering. More than the whole loan is unused, with no vote found to use it. [Read more](STORM_MONEY_AND_OLD_PROJECTS.md#ggggg-borrowing-for-storm-ida-after-the-money-came-in) (GGGGG, rank 24)
+- Three vehicles appear both in a sale and in an insurance claim. The Board voted to sell two of them 15 days before the storm said to have destroyed them. [Read more](PATTERNS_AND_PRICES.md#mm-vehicles-both-sold-and-claimed-on-insurance) (MM, rank 27)
 - A $395,000 emergency roof contract skipped bidding, though its money came from an ordinance that came up for adoption 35 days later. [Read more](GIFT_LIMITS_AND_OVERSIGHT.md#n-the-395000-emergency-roof) (N, rank 34)
 - The storm reserve was filled mostly from non-storm budget lines, with no vote found to spend it. [Read more](TAX_DEALS_AND_RESERVES.md#vv-the-storm-reserve) (VV, rank 49)
 - A 2022 riverbank "emergency" shows no payment to the contractor. [Read more](DONORS_AND_CERTIFICATIONS.md#u-emergency-contracts-since-2016) (U, rank 98)
@@ -338,7 +338,7 @@ Each finding appears once here.
 
 ### Housing
 
-- 121 lead-paint inspections of rental homes counted since 2022, against about 1,500 older rentals in small buildings. The State grant for this work sat unspent. [Read more](STATE_CHECKLIST_LEAD_AND_HOUSING.md#xxxx-lead-paint-inspections-in-rental-homes) (XXXX, rank 25)
+- 121 lead-paint inspections of rental homes counted since 2022, against about 1,500 older rentals in small buildings. The State grant for this work sat unspent. [Read more](STATE_CHECKLIST_LEAD_AND_HOUSING.md#xxxx-lead-paint-inspections-in-rental-homes) (XXXX, rank 30)
 - Auditors say three years running that a senior housing tax agreement "was not available". [Read more](ORGANIZATIONS.md) (B, rank 51)
 - The Township filed no Fourth Round housing resolution or plan that the State courts list, and told a records requester it had none. The law ties immunity from builder lawsuits to those filings. [Read more](tracks/redevelopment.md#rda-no-fourth-round-housing-filing-found) (RDA, rank 69, *facts not firm yet*)
 - The Board waived the developer's housing fee without the public hearing its own rule requires, and named no amount. [Read more](FRANKLIN_AVENUE_LAND.md#eeeeeeee-the-housing-fee) (EEEEEEEE, rank 87)
@@ -375,7 +375,7 @@ Each finding appears once here.
 - Six applications for State distress aid list only the commissioners' pay when asked about health benefits, and answer "N/A" on hotel stays. The Township's records show both. [Read more](DISTRESS_AID_AND_CLOSED_SESSIONS.md#bbbbb-two-answers-the-records-dont-support) (BBBBB, rank 4)
 - The Township Attorney attended the State pension board meeting on Evans's personal pension case. Evans later introduced and voted for contracts for that attorney's firm. [Read more](THIRD_PARTY_VIEWS.md#nnnnn-the-pension-case-and-the-township-attorney) (NNNNN, rank 9)
 - The 2025 audit says backup for some expenses, payroll included, wasn't kept on file, and that the public contracts law wasn't followed twice. It doesn't say which contracts. [Read more](tracks/fund_flows.md#ff1-the-2025-audits-two-unnamed-breaches-and-missing-papers) (FF1, rank 15)
-- Seven votes from 2019 to 2026 moved $11,195,000 of prior-year leftover money after March 31, the window 40A:4-59 gives; RES 83-26 (April 2026, citing 40A:4-58) moved $2,250,000, including $750,000 into a 2025 pension line the 2025 audit shows fully spent. [Read more](tracks/fund_flows.md#ff13-leftover-money-moved-after-march-31-every-case-from-2015-to-2026) (FF13, rank 22)
+- Seven votes from 2019 to 2026 moved $11,195,000 of prior-year leftover money after March 31, the window 40A:4-59 gives; RES 83-26 (April 2026, citing 40A:4-58) moved $2,250,000, including $750,000 into a 2025 pension line the 2025 audit shows fully spent. [Read more](tracks/fund_flows.md#ff13-leftover-money-moved-after-march-31-every-case-from-2015-to-2026) (FF13, rank 23)
 - The tax-cap worksheet never subtracts unspent health money, which the law seems to require. [Read more](HEALTH_COSTS_AND_AMBULANCE_BILLING.md#ssss-the-tax-cap-worksheet) (SSSS, rank 39)
 - On two nights the Board approved bills with no payee list on file. The January 17, 2023 file holds only the payroll page, and there is no file for April 15, 2025. [Read more](WEIGHTS_AND_DATA_FIXES.md#mmmmm-two-nights-with-no-payee-list-on-file) (MMMMM, rank 77)
 - The economic development reserve was filled in nine moves, 2015-2024, each from the economic-development budget line's own leftover money (twice topped up from health insurance and unemployment), with no vote found for any move, and none of it has been spent. [Read more](tracks/fund_flows.md#ff8-the-economic-development-reserve-where-it-came-from) (FF8, rank 93)
@@ -407,11 +407,11 @@ Each finding appears once here.
 - Residents were told net debt "dropped by $3.6 million" in 2025. The audits show it rose from $13,637,790 to $21,603,288. [Read more](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md#eeee-the-debt-drop) (EEEE, rank 3)
 - Five State checklists say audit problems weren't repeated. The Township's audits say they were. The 2017 score was exactly the minimum for full State aid. [Read more](STATE_CHECKLIST_LEAD_AND_HOUSING.md#wwww-the-state-checklist) (WWWW, rank 7)
 - State law makes the campus owners give the Mayor audited reports every year and limits their profit. I found no mention of a report in posted records. [Read more](WHO_BENEFITS_FROM_ON3.md#fffffffff-the-owners-must-report-their-profits-every-year-i-found-no-sign-the-board-has-discussed-one) (FFFFFFFFF, rank 17)
-- The State was told of "financial distress". Residents heard "very strong" 32 days later. Savings and surplus grew while the aid came in. [Read more](DISTRESS_AID_AND_CLOSED_SESSIONS.md#ddddd-distress-on-paper-savings-in-the-bank) (DDDDD, rank 20)
-- Three tax deals saved the owners $1.2 million in 2025, yet the Township kept $1.26 million more than its normal share, because the county and school shares mostly stay with it. [Read more](WHO_BENEFITS_FROM_ON3.md#eeeeeeeee-who-gained-from-the-three-tax-deals-in-2025) (EEEEEEEEE, rank 21)
-- Residents were told on ten nights that the spending room the Board saves each year had never been used or needed. The Township's own budget sheets show it was used in at least five budgets. [Read more](HOUSING_SEWER_AND_TRUST_FUNDS.md#yyyyyy-the-spending-room-residents-were-told-was-never-used) (YYYYYY, rank 26)
+- The State was told of "financial distress". Residents heard "very strong" 32 days later. Savings and surplus grew while the aid came in. [Read more](DISTRESS_AID_AND_CLOSED_SESSIONS.md#ddddd-distress-on-paper-savings-in-the-bank) (DDDDD, rank 21)
+- Three tax deals saved the owners $1.2 million in 2025, yet the Township kept $1.26 million more than its normal share, because the county and school shares mostly stay with it. [Read more](WHO_BENEFITS_FROM_ON3.md#eeeeeeeee-who-gained-from-the-three-tax-deals-in-2025) (EEEEEEEEE, rank 22)
+- Residents were told on ten nights that the spending room the Board saves each year had never been used or needed. The Township's own budget sheets show it was used in at least five budgets. [Read more](HOUSING_SEWER_AND_TRUST_FUNDS.md#yyyyyy-the-spending-room-residents-were-told-was-never-used) (YYYYYY, rank 31)
 - Unspent money from closed budgets was voted into a capital fund. Seven of eight votes came after the three months State law gives, and the public was told the move was "required". [Read more](CLAIMS_VS_RECORDS.md#hh-unspent-money-moved-into-the-capital-fund) (HH, rank 38)
-- Federal rescue money was moved from a generator to a fuel-spill cleanup whose contract came almost two years after the federal cutoff for new commitments. The amount equals the unpaid generator balance exactly. [Read more](SPILL_DATA_CENTER_AND_BIDS.md#mmm-the-generator-the-spill-and-the-rescue-money) (MMM, rank 46)
+- Federal rescue money was moved from a generator to a fuel-spill cleanup whose contract came almost two years after the federal cutoff for new commitments. The amount equals the unpaid generator balance exactly. [Read more](SPILL_DATA_CENTER_AND_BIDS.md#mmm-the-generator-the-spill-and-the-rescue-money) (MMM, rank 48)
 - Tucci said "Abstain" on a contract for a nonprofit Tucci once ran; the posted, unsigned vote sheet says "Absent/Excused". [Read more](ABSENCES_AND_ABSTENTIONS.md#dd-the-december-2-2025-contract) (DD, rank 52)
 - A commissioner's economic advisory committee stopped keeping minutes after a records request reached them. "I no longer have a public document," Evans said. [Read more](WHAT_WAS_WITHHELD.md#eeeeeee-the-committee-that-stopped-taking-minutes) (EEEEEEE, rank 53)
 - The Owens turf job was awarded, and called finished, before the Board voted the money. The State grants still showed as unpaid at the end of 2025. [Read more](PARK_LAND_AND_EARLY_AWARDS.md#fff-the-owens-turf-job) (FFF, rank 55)
@@ -452,9 +452,9 @@ Each finding appears once here.
 
 ### Contracts, bids and purchases
 
-- The second-lowest bidder on the 2025 Bloomfield Avenue job became the winner's subcontractor on it. It also worked under two rival firms on two other jobs. [Read more](OVERLAP_MAP.md#iii-the-losing-bidder-that-became-the-subcontractor) (III, rank 29)
+- The second-lowest bidder on the 2025 Bloomfield Avenue job became the winner's subcontractor on it. It also worked under two rival firms on two other jobs. [Read more](OVERLAP_MAP.md#iii-the-losing-bidder-that-became-the-subcontractor) (III, rank 26)
 - Seven parks and library contracts don't say the finance chief certified the money, which a State rule requires. The other 139 contracts tested all do. [Read more](HOW_IT_UNFOLDED.md#uuuuu-one-departments-contracts-left-out-the-money-certificate) (UUUUU, rank 40)
-- One builder got three Parks orders in 2024, each under the bid limit. Two sit next to a building supplier's orders, and two were first charged to the chambers' rescue money. No vote or notice names the firm. [Read more](SUGGESTED_QUERIES_TESTED.md#pppppp-three-orders-to-one-builder-beside-a-suppliers-partly-on-the-chambers-rescue-money) (PPPPPP, rank 48)
+- One builder got three Parks orders in 2024, each under the bid limit. Two sit next to a building supplier's orders, and two were first charged to the chambers' rescue money. No vote or notice names the firm. [Read more](SUGGESTED_QUERIES_TESTED.md#pppppp-three-orders-to-one-builder-beside-a-suppliers-partly-on-the-chambers-rescue-money) (PPPPPP, rank 46)
 - Four purchases approved after they were made or ordered. [Read more](FINDINGS.md#3-purchases-approved-after-the-fact) (3, rank 50)
 - The Township Attorney's firm did free work for a foundation Tucci started; Tucci then voted on that attorney's contracts. [Read more](ORGANIZATIONS.md) (F, rank 54)
 - Petracco abstained seven times on contracts for the C. Walter Searle insurance agency over a business tie, then voted yes 12 times. [Read more](GIFT_LIMITS_AND_OVERSIGHT.md#m-petraccos-votes-on-the-same-agency) (M, rank 62)
@@ -514,7 +514,7 @@ Each finding appears once here.
 
 ### Everything else
 
-- The Board hired the builder for its own chambers with federal rescue money a year after the deadline to commit it, and counted on money it had already reported as mostly spent. [Read more](PURCHASING_AND_GRANTS.md#x-rescue-plan-money-and-the-boards-own-chambers) (X, rank 47)
+- The Board hired the builder for its own chambers with federal rescue money a year after the deadline to commit it, and counted on money it had already reported as mostly spent. [Read more](PURCHASING_AND_GRANTS.md#x-rescue-plan-money-and-the-boards-own-chambers) (X, rank 49)
 - Residents were told three proposals were "off the table". One of those developers was named 35 days later. [Read more](FRANKLIN_AVENUE_LAND.md#gggggggg-off-the-table) (GGGGGGGG, rank 57)
 - Rates proposed in December 2026 raise the smallest users' bills the most. [Read more](HOUSING_SEWER_AND_TRUST_FUNDS.md#bbb-the-december-2026-rates) (BBB, rank 106)
 - Two public claims about the new garbage system don't match the bills. [Read more](NEWS_AND_BUSINESS_STATEMENTS.md#iiiiii-the-garbage-savings) (IIIIII, rank 111)

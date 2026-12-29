@@ -137,6 +137,7 @@ oversight_rulings.csv,18,State and court rulings that name Nutley,GIFT_LIMITS_AN
 overtime_by_department.csv,8,"Overtime by large department, 2018 to 2025",PAYROLL_AND_CASH_CHECK.md,made by hand
 overtime_by_year.csv,9,Overtime and regular pay by year,PAYROLL_AND_CASH_CHECK.md,rebuilt by the script
 owens_turf_timeline.csv,7,Steps in the Owens turf job,PARK_LAND_AND_EARLY_AWARDS.md,rebuilt by the script
+ownership_links.csv,23,"Owners, managers, lenders, sellers and shared mailing addresses behind the companies in Township deals, each with its public source",tracks/ownership.md,"by hand, from Township records, the State parcel layer (MOD-IV) and SEC filings"
 partial_absences.csv,42,Nights a member voted on some items and missed others,ABSENCES_AND_ABSTENTIONS.md,rebuilt by the script
 party_committee_overlap.csv,15,People in public roles who were elected to local party committees,PARTY_COMMITTEES_AND_SOURCES.md,made by hand
 pay_ceilings.csv,16,Highest pay allowed by ordinance for certain jobs,NOTICES_RATES_AND_PRICES.md,rebuilt by the script
