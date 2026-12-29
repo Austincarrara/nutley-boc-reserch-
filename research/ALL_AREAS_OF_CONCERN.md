@@ -4,10 +4,9 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 
 **How to read this page.** Every item below is a documented question, not an accusation. Each one says what the public record shows, gives the most likely innocent explanation next to it, and names the record that would settle it. Nothing here says anyone broke the law or took money. Many of these items will turn out to have ordinary answers once the Township produces the records. Every figure is copied from a track file or from [data/findings_index.csv](data/findings_index.csv). Nothing is estimated here.
 
-**Ranks.** "Rank" is each finding's place among all 283 labelled findings in [data/findings_index.csv](data/findings_index.csv), scored with the tagged-mistake weights described in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md#merging-the-six-research-tracks-december-29-2026). The score combines how firm the facts are, how much is at stake and how strong the innocent explanation is. It shows where to look first, not what is true. "Evidence score" is the model's chance that the facts hold as written.
+**Ranks.** "Rank" is each finding's place among all 294 labelled findings in [data/findings_index.csv](data/findings_index.csv), scored with the tagged-mistake weights described in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md#merging-the-six-research-tracks-december-29-2026). The score combines how firm the facts are, how much is at stake and how strong the innocent explanation is. It shows where to look first, not what is true. "Evidence score" is the model's chance that the facts hold as written.
 
-
-> **Added December 29, 2026 (related-entities track).** Seven new findings, RE1 to RE7, cover the One Nutley school money, the joint insurance fund, and the bodies around the Board. They are in [tracks/related_entities.md](tracks/related_entities.md) and the index, which now holds 290 findings. The "rank N of 283" labels below date from before they were added. Current ranks are in [LOOK_UP.md](LOOK_UP.md).
+> **Merged December 29, 2026 (related entities, ownership and connection map).** Eleven more findings were added: RE1 to RE7 on the bodies around the Board ([tracks/related_entities.md](tracks/related_entities.md)) and OW1 to OW4 on the owners behind companies in Township deals ([tracks/ownership.md](tracks/ownership.md)). They are listed in section 7 below, and their 13 draft records requests are in the appendix. The connection map is in [CONNECTIONS.md](CONNECTIONS.md). Every rank on this page was updated to its place among all 294 findings.
 
 ## Executive summary
 
@@ -15,15 +14,15 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **The ten highest-ranked concerns overall all come from the earlier research, and the December 28 recheck found that all ten still hold.** They are: the police and fire vehicles bought as an "emergency" 27 months after the storm cited (8, $156,579); water-violation notices that reached residents 7 and 12 months late (JJJJ); a public "drop" in net debt while the audits show it rose by $7,965,498 (EEEE); State distress-aid applications that left out commissioners' health coverage and hotel stays (BBBBB); conflicting statements to residents and the State about the medical school's taxes (CCCCC, over $3 million a year); the Board's earlier studies of 777 Bloomfield Avenue before a group including Commissioner Tucci's brother bought it (VVVVV, $9,800,000); State checklists that said audit problems weren't repeated when the audits say they were (WWWW); a $2,500,000 payment to the 777 Bloomfield sellers listed before the money was borrowed (XXX); the Township Attorney at Commissioner Evans's personal pension hearing (NNNNN, $210,500 in contracts); and the State listing Nutley as over its approved water supply (PPPPPPP).
 - **The ten highest-ranked new concerns from the five tracks:**
   1. **FF1** (rank 15): the 2025 audit says backup for some expenses, payroll included, wasn't kept on file, and that the public contracts law wasn't followed in two cases it doesn't name.
-  2. **FF13** (rank 22): seven votes from 2019 to 2026 moved $11,195,000 of leftover budget money after the State's March 31 deadline, including $750,000 into a 2025 pension line that the audit shows was already fully paid.
-  3. **RDA** (rank 68): no Fourth Round affordable-housing filing for Nutley on the courts' list, and a "no records" answer to a request for the plan (85 homes needing repair).
-  4. **TR7** (rank 72): a "no records" reply in August 2026 for a Prism settlement resolution that the Board passed 5-0 on June 3, 2025.
-  5. **RDC** (rank 77): the 2019 settlement of 20 Roche-campus tax appeals was never made public, and $1,150,000 was then added to the tax-appeal reserve.
-  6. **RDE** (rank 78): $141,893.52 of a $177,996.71 refund to Prism for improperly charged escrow invoices came partly from Township budget lines, and no record names who sent the invoices.
-  7. **FF12** (rank 89): a 2015 vote sent $210,000 to surplus, but the audits show $246,000 went into the economic development reserve.
-  8. **FF14** (rank 90): budget amendments that cut the tax levy counted school-board crossing-guard money that didn't arrive that year ($300,000 in 2023 never shown received; $476,000 in 2017 a year late).
-  9. **FF5** (rank 91): a $1,069,012.20 federal flood-grant receivable was called "resolved" in 2018 and then stayed on the books unchanged until 2025.
-  10. **FF8** (rank 92): the $1,227,977.72 economic development reserve was filled in nine moves from 2015 to 2024 with no vote found for any of them, and none of it has been spent.
+  2. **FF13** (rank 27): seven votes from 2019 to 2026 moved $11,195,000 of leftover budget money after the State's March 31 deadline, including $750,000 into a 2025 pension line that the audit shows was already fully paid.
+  3. **RDA** (rank 70): no Fourth Round affordable-housing filing for Nutley on the courts' list, and a "no records" answer to a request for the plan (85 homes needing repair).
+  4. **TR7** (rank 74): a "no records" reply in August 2026 for a Prism settlement resolution that the Board passed 5-0 on June 3, 2025.
+  5. **RDC** (rank 79): the 2019 settlement of 20 Roche-campus tax appeals was never made public, and $1,150,000 was then added to the tax-appeal reserve.
+  6. **RDE** (rank 80): $141,893.52 of a $177,996.71 refund to Prism for improperly charged escrow invoices came partly from Township budget lines, and no record names who sent the invoices.
+  7. **FF12** (rank 90): a 2015 vote sent $210,000 to surplus, but the audits show $246,000 went into the economic development reserve.
+  8. **FF14** (rank 91): budget amendments that cut the tax levy counted school-board crossing-guard money that didn't arrive that year ($300,000 in 2023 never shown received; $476,000 in 2017 a year late).
+  9. **FF5** (rank 92): a $1,069,012.20 federal flood-grant receivable was called "resolved" in 2018 and then stayed on the books unchanged until 2025.
+  10. **FF8** (rank 93): the $1,227,977.72 economic development reserve was filled in nine moves from 2015 to 2024 with no vote found for any of them, and none of it has been spent.
 - **The theme behind most of the "moved money" items.** Leftover budget money moved into reserves and the capital fund without a vote that names where it goes: $11,195,000 moved late (FF13), $6,093,000 into four trust reserves (FF15) and $1,227,977.72 into the economic development reserve (FF8). Meanwhile, the leftover money that rebuilds surplus each year fell from $2,038,106.67 in 2020 to $192,501.33 in 2025. The auditors printed every move. No money is shown missing. The open question is who decided each move, and when.
 - **Contracts and pay-to-play.** Two vendors gave small gifts to commissioners while they held contracts that were later renewed: Turn Out Uniforms, which filed no ELEC statement in any year from 2019 to 2025 (QQQQQQQQQ, a $200 gift before a $168,500 extension), and Pennoni (PR1, a $150 gift before a $165,000 no-bid contract). The auditor's and engineer's orders ran over their awards (OOOOOOOOO, $86,050; PPPPPPPPP, $324,081.57 over five years).
 - **Pay and benefits.** A one-off $236,583.32 stipend payroll on December 29, 2025 (PY0a). Leave payouts of $792,605.41 in 2025 (PY3). Ten union agreements approved by the Board are not on file with the State labor board (PY6). The chiefs' pay above the ordinance maximums is fully explained by their contracts (PY0c). The remaining issue there is disclosure, not overpayment.
@@ -34,12 +33,12 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 
 | Group | Items | Highest-ranked |
 |---|---:|---|
-| 1. Money moved or held without a visible vote | 20 | XXX (rank 8), FF13, FF12, FF14, FF5 |
-| 2. Contracts and pay-to-play | 13 | 8 (rank 1), NNNNN, QQQQ, 5, TR10 |
+| 1. Money moved or held without a visible vote | 20 XXX (rank 8) FF13, FF12, FF14, FF5 |
+| 2. Contracts and pay-to-play | 13 8 (rank 1) NNNNN, QQQQ, 5, TR10 |
 | 3. Pay and benefits | 10 | PY0a (rank 95), PY3, PY0d, PY0b |
-| 4. Development and housing | 11 | CCCCC (rank 5), VVVVV, CCCCCCC, DDDDDDD |
-| 5. Transparency and records | 10 | JJJJ (rank 2), AAAAAA, NNNNNN, RRR |
-| 6. Governance | 8 | EEEE (rank 3), BBBBB, WWWW, PPPPPPP |
+| 4. Development and housing | 11 CCCCC (rank 5) VVVVV, CCCCCCC, DDDDDDD |
+| 5. Transparency and records | 10 JJJJ (rank 2) AAAAAA, NNNNNN, RRR |
+| 6. Governance | 8 EEEE (rank 3) BBBBB, WWWW, PPPPPPP |
 
 ## 1. Money moved or held without a visible vote
 
@@ -47,28 +46,28 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 
 | Rank | Label | In one line | Amount |
 |---:|---|---|---:|
-| 8 | [XXX](#xxx-rank-8-of-283) | A $2.5 million payment to the 777 Bloomfield sellers was listed before the bond ordinance took effect, before the Township borrowed and more than ten months before the deed | $2,500,000 |
-| 22 | [FF13](#ff13-rank-22-of-283) | Seven votes from 2019 to 2026 moved $11,195,000 of prior-year leftover money after March 31, the window 40A:4-59 gives; RES 83-26 (April 2026, citing 40A:4-58) moved $2,250,000, including $750,000 into a 2025 pension line the 2025 audit shows fully spent | $11,195,000 |
-| 89 | [FF12](#ff12-rank-89-of-283) | The Board voted on January 6, 2015 (RES 6-15) to send $210,000 of 2014 economic-development money to surplus; the audits show no cancellation and $246,000 of the line moved into the capital reserve instead | $210,000 voted; $246,000 moved |
-| 90 | [FF14](#ff14-rank-90-of-283) | Two budget amendments that cut the tax levy added school-board crossing-guard revenue that did not arrive that year: $476,000 in 2017 (received $437,715.40 in 2018) and $300,000 in 2023 (not shown received in 2023 or 2024) | $300,000 not shown received; $476,000 late |
-| 91 | [FF5](#ff5-rank-91-of-283) | The 2017 audit advice on old grant receivables was called resolved in 2018, but a federal flood receivable stayed unchanged for seven more years. The 2025 audit repeats the advice | $1,069,012.20 |
-| 92 | [FF8](#ff8-rank-92-of-283) | The economic development reserve was filled in nine moves, 2015-2024, each from the economic-development budget line's own leftover money (twice topped up from health insurance and unemployment), with no vote found for any move, and none of it has been spent | $1,227,977.72 |
-| 93 | [FF9](#ff9-rank-93-of-283) | Police off-duty work: officers were paid before contractors paid, the budget covered a $20,965.95 deficit in 2018, and the account closed in 2019, leaving no separate trail | $20,965.95; fees $36,698.50 to $255,432.50 a year |
-| 105 | [FF11](#ff11-rank-105-of-283) | In March 2021 $160,000 of leftover 2020 health-insurance money was moved into the economic-development line under 40A:4-59, which is for lines short of money for bills, although the line already held more than its bills; the line then put $258,849.97 into the idle capital reserve | $160,000 |
-| 115 | [PY1](#py1-rank-115-of-283) | The fire Haz Mat stipend is budgeted every year but not paid in that year. Most of the 2024 money was moved to other lines and to capital, although both fire contracts put the stipend in base salary | $163,854 budgeted for 2024, $10,850 paid from it |
-| 172 | [FF15](#ff15-rank-172-of-283) | Leftover budget money from 2017, 2018, 2019, 2020, 2022 and 2024 went into four trust reserves in round amounts; no posted resolution names a trust as the destination except RES 285-21's $1,400,000 into snow removal | $6,093,000 |
-| 173 | [FF18](#ff18-rank-173-of-283) | The 2023 school-board $300,000 for crossing guards is not in the 2023, 2024 or 2025 revenue; the Mayor said in 2026 that the Township took on crossing-guard costs to help the district | $300,000 |
-| 174 | [FF2](#ff2-rank-174-of-283) | The Township has held $255,144.08 from the dissolved rescue squad since 2022 with no use voted. The 2020 accountants' review of the squad isn't public | $255,144.08; review up to $15,000 |
-| 176 | [FF4](#ff4-rank-176-of-283) | Two water bond ordinances from 2015 and 2016 (3322, 3343) were spent ahead of their borrowing, and the gap grew after the auditors were told it would be funded | $181,605 (2024) to $256,049 (2025) |
-| 211 | [FF19](#ff19-rank-211-of-283) | Employee health-benefit contributions collected a year late three times | $87,790.43; $62,586.80; $178,547.90 |
-| 212 | [FF20](#ff20-rank-212-of-283) | The Refunds/Reimbursements revenue swings from $30,062.73 to $536,759.40 a year with no breakdown | $432,694.38 in 2024 |
-| 230 | [FF16](#ff16-rank-230-of-283) | Payroll summaries charged $195,560.16 to the storm reserve in eight 2026 bill lists; no resolution authorizing use of the reserve found | $195,560.16 |
-| 275 | [FF10](#ff10-rank-275-of-283) | 37 general capital ordinances holding $3.50 million didn't move in 2025. Seven of the nine that never moved, including Donna Court ($1,169,929.86), have had the same balance since the end of 2014. The audits stopped recommending cancellation after 2017 | $3,503,531.04 |
-| 276 | [FF17](#ff17-rank-276-of-283) | The State's aid certification shows 2021 CMPTRA of $1,800,000 and books another $800,000 as 2022; Nutley amended its 2021 budget to $2,600,000 and booked it in 2021 | $800,000 |
-| 277 | [FF6](#ff6-rank-277-of-283) | By the end of 2023 the Current Fund owed other funds $19.5 million, about 41% of its cash. The debt was repaid in 2024 | $19,489,640.89 |
-| 278 | [FF7](#ff7-rank-278-of-283) | Twelve small reserves didn't move for 8 to 13 years | $175,839.99 |
+| 8 | [XXX](#xxx-rank-8-of-294) | A $2.5 million payment to the 777 Bloomfield sellers was listed before the bond ordinance took effect, before the Township borrowed and more than ten months before the deed | $2,500,000 |
+| 27 | [FF13](#ff13-rank-27-of-294) | Seven votes from 2019 to 2026 moved $11,195,000 of prior-year leftover money after March 31, the window 40A:4-59 gives; RES 83-26 (April 2026, citing 40A:4-58) moved $2,250,000, including $750,000 into a 2025 pension line the 2025 audit shows fully spent | $11,195,000 |
+| 90 | [FF12](#ff12-rank-90-of-294) | The Board voted on January 6, 2015 (RES 6-15) to send $210,000 of 2014 economic-development money to surplus; the audits show no cancellation and $246,000 of the line moved into the capital reserve instead | $210,000 voted; $246,000 moved |
+| 91 | [FF14](#ff14-rank-91-of-294) | Two budget amendments that cut the tax levy added school-board crossing-guard revenue that did not arrive that year: $476,000 in 2017 (received $437,715.40 in 2018) and $300,000 in 2023 (not shown received in 2023 or 2024) | $300,000 not shown received; $476,000 late |
+| 92 | [FF5](#ff5-rank-92-of-294) | The 2017 audit advice on old grant receivables was called resolved in 2018, but a federal flood receivable stayed unchanged for seven more years. The 2025 audit repeats the advice | $1,069,012.20 |
+| 93 | [FF8](#ff8-rank-93-of-294) | The economic development reserve was filled in nine moves, 2015-2024, each from the economic-development budget line's own leftover money (twice topped up from health insurance and unemployment), with no vote found for any move, and none of it has been spent | $1,227,977.72 |
+| 94 | [FF9](#ff9-rank-94-of-294) | Police off-duty work: officers were paid before contractors paid, the budget covered a $20,965.95 deficit in 2018, and the account closed in 2019, leaving no separate trail | $20,965.95; fees $36,698.50 to $255,432.50 a year |
+| 111 | [FF11](#ff11-rank-111-of-294) | In March 2021 $160,000 of leftover 2020 health-insurance money was moved into the economic-development line under 40A:4-59, which is for lines short of money for bills, although the line already held more than its bills; the line then put $258,849.97 into the idle capital reserve | $160,000 |
+| 121 | [PY1](#py1-rank-121-of-294) | The fire Haz Mat stipend is budgeted every year but not paid in that year. Most of the 2024 money was moved to other lines and to capital, although both fire contracts put the stipend in base salary | $163,854 budgeted for 2024, $10,850 paid from it |
+| 176 | [FF15](#ff15-rank-176-of-294) | Leftover budget money from 2017, 2018, 2019, 2020, 2022 and 2024 went into four trust reserves in round amounts; no posted resolution names a trust as the destination except RES 285-21's $1,400,000 into snow removal | $6,093,000 |
+| 177 | [FF18](#ff18-rank-177-of-294) | The 2023 school-board $300,000 for crossing guards is not in the 2023, 2024 or 2025 revenue; the Mayor said in 2026 that the Township took on crossing-guard costs to help the district | $300,000 |
+| 178 | [FF2](#ff2-rank-178-of-294) | The Township has held $255,144.08 from the dissolved rescue squad since 2022 with no use voted. The 2020 accountants' review of the squad isn't public | $255,144.08; review up to $15,000 |
+| 180 | [FF4](#ff4-rank-180-of-294) | Two water bond ordinances from 2015 and 2016 (3322, 3343) were spent ahead of their borrowing, and the gap grew after the auditors were told it would be funded | $181,605 (2024) to $256,049 (2025) |
+| 217 | [FF19](#ff19-rank-217-of-294) | Employee health-benefit contributions collected a year late three times | $87,790.43; $62,586.80; $178,547.90 |
+| 218 | [FF20](#ff20-rank-218-of-294) | The Refunds/Reimbursements revenue swings from $30,062.73 to $536,759.40 a year with no breakdown | $432,694.38 in 2024 |
+| 237 | [FF16](#ff16-rank-237-of-294) | Payroll summaries charged $195,560.16 to the storm reserve in eight 2026 bill lists; no resolution authorizing use of the reserve found | $195,560.16 |
+| 285 | [FF10](#ff10-rank-285-of-294) | 37 general capital ordinances holding $3.50 million didn't move in 2025. Seven of the nine that never moved, including Donna Court ($1,169,929.86), have had the same balance since the end of 2014. The audits stopped recommending cancellation after 2017 | $3,503,531.04 |
+| 286 | [FF17](#ff17-rank-286-of-294) | The State's aid certification shows 2021 CMPTRA of $1,800,000 and books another $800,000 as 2022; Nutley amended its 2021 budget to $2,600,000 and booked it in 2021 | $800,000 |
+| 287 | [FF6](#ff6-rank-287-of-294) | By the end of 2023 the Current Fund owed other funds $19.5 million, about 41% of its cash. The debt was repaid in 2024 | $19,489,640.89 |
+| 288 | [FF7](#ff7-rank-288-of-294) | Twelve small reserves didn't move for 8 to 13 years | $175,839.99 |
 
-#### XXX (rank 8 of 283)
+#### XXX (rank 8 of 294)
 
 - **In one line:** A $2.5 million payment to the 777 Bloomfield sellers was listed before the bond ordinance took effect, before the Township borrowed and more than ten months before the deed.
 - **Amount:** $2,500,000
@@ -77,7 +76,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts High (evidence score 100%); it matters High; ordinary explanation possible
 - **What would settle it:** The signed purchase agreement. Drafted as [letter 10](letters/10-777-bloomfield-payments.md).
 
-#### FF13 (rank 22 of 283)
+#### FF13 (rank 27 of 294)
 
 - **In one line:** Seven votes from 2019 to 2026 moved $11,195,000 of prior-year leftover money after March 31, the window 40A:4-59 gives; RES 83-26 (April 2026, citing 40A:4-58) moved $2,250,000, including $750,000 into a 2025 pension line the 2025 audit shows fully spent.
 - **Amount:** $11,195,000
@@ -86,7 +85,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 76%); it matters High; ordinary explanation possible
 - **What would settle it:** CFO requests, any State approval, the auditor's view, and the pension claim paid by RES 83-26 (OPRA 12). Drafts [F-12](#f-12) in the appendix.
 
-#### FF12 (rank 89 of 283)
+#### FF12 (rank 90 of 294)
 
 - **In one line:** The Board voted on January 6, 2015 (RES 6-15) to send $210,000 of 2014 economic-development money to surplus; the audits show no cancellation and $246,000 of the line moved into the capital reserve instead.
 - **Amount:** $210,000 voted; $246,000 moved
@@ -95,7 +94,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 79%); it matters Medium; ordinary explanation possible
 - **What would settle it:** General-ledger entries for 4-01-226-200 in 2014-2015 and any later resolution (OPRA 11). Drafts [F-11](#f-11) in the appendix.
 
-#### FF14 (rank 90 of 283)
+#### FF14 (rank 91 of 294)
 
 - **In one line:** Two budget amendments that cut the tax levy added school-board crossing-guard revenue that did not arrive that year: $476,000 in 2017 (received $437,715.40 in 2018) and $300,000 in 2023 (not shown received in 2023 or 2024).
 - **Amount:** $300,000 not shown received; $476,000 late
@@ -104,7 +103,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 79%); it matters Medium; ordinary explanation possible
 - **What would settle it:** The 2023 invoice or agreement with the Board of Education and the deposit record (OPRA 13). Drafts [F-13](#f-13) in the appendix.
 
-#### FF5 (rank 91 of 283)
+#### FF5 (rank 92 of 294)
 
 - **In one line:** The 2017 audit advice on old grant receivables was called resolved in 2018, but a federal flood receivable stayed unchanged for seven more years. The 2025 audit repeats the advice.
 - **Amount:** $1,069,012.20
@@ -113,7 +112,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 79%); it matters Medium; ordinary explanation possible
 - **What would settle it:** The grant agreement, reimbursement requests and closeout letter. Drafts [F-5](#f-5) in the appendix.
 
-#### FF8 (rank 92 of 283)
+#### FF8 (rank 93 of 294)
 
 - **In one line:** The economic development reserve was filled in nine moves, 2015-2024, each from the economic-development budget line's own leftover money (twice topped up from health insurance and unemployment), with no vote found for any move, and none of it has been spent.
 - **Amount:** $1,227,977.72
@@ -122,7 +121,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 79%); it matters Medium; ordinary explanation possible
 - **What would settle it:** The year-end entries and any resolution for each move, and the reserve's purpose (OPRA 6, 8, 10, 11). Drafts [F-6](#f-6), [F-8](#f-8) in the appendix.
 
-#### FF9 (rank 93 of 283)
+#### FF9 (rank 94 of 294)
 
 - **In one line:** Police off-duty work: officers were paid before contractors paid, the budget covered a $20,965.95 deficit in 2018, and the account closed in 2019, leaving no separate trail.
 - **Amount:** $20,965.95; fees $36,698.50 to $255,432.50 a year
@@ -131,7 +130,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 79%); it matters Medium; ordinary explanation possible
 - **What would settle it:** The off-duty billing ledger, 2017 to 2025. Drafts [F-7](#f-7) in the appendix.
 
-#### FF11 (rank 105 of 283)
+#### FF11 (rank 111 of 294)
 
 - **In one line:** In March 2021 $160,000 of leftover 2020 health-insurance money was moved into the economic-development line under 40A:4-59, which is for lines short of money for bills, although the line already held more than its bills; the line then put $258,849.97 into the idle capital reserve.
 - **Amount:** $160,000
@@ -140,7 +139,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 76%); it matters Medium; ordinary explanation possible
 - **What would settle it:** The CFO worksheet for RES 57-21 and the 2020 claims paid from the line (OPRA 10). Drafts [F-10](#f-10) in the appendix.
 
-#### PY1 (rank 115 of 283)
+#### PY1 (rank 121 of 294)
 
 - **In one line:** The fire Haz Mat stipend is budgeted every year but not paid in that year. Most of the 2024 money was moved to other lines and to capital, although both fire contracts put the stipend in base salary.
 - **Amount:** $163,854 budgeted for 2024, $10,850 paid from it
@@ -149,7 +148,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 76%); it matters Medium; ordinary explanation possible
 - **What would settle it:** The register for the March 16, 2026 fire stipend payroll, the account it was charged to, and the 2024 Haz Mat stipend payments. Drafts [PY-A](#py-a) in the appendix.
 
-#### FF15 (rank 172 of 283)
+#### FF15 (rank 176 of 294)
 
 - **In one line:** Leftover budget money from 2017, 2018, 2019, 2020, 2022 and 2024 went into four trust reserves in round amounts; no posted resolution names a trust as the destination except RES 285-21's $1,400,000 into snow removal.
 - **Amount:** $6,093,000
@@ -158,7 +157,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 79%); it matters Medium; ordinary explanation likely
 - **What would settle it:** Journal entries and any authorization for each Due to Other Trust Funds charge (OPRA 15). Drafts [F-15](#f-15) in the appendix.
 
-#### FF18 (rank 173 of 283)
+#### FF18 (rank 177 of 294)
 
 - **In one line:** The 2023 school-board $300,000 for crossing guards is not in the 2023, 2024 or 2025 revenue; the Mayor said in 2026 that the Township took on crossing-guard costs to help the district.
 - **Amount:** $300,000
@@ -167,7 +166,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 79%); it matters Medium; ordinary explanation likely
 - **What would settle it:** Township and school-board records (OPRA 13 and 19). Drafts [F-13](#f-13), [F-19](#f-19) in the appendix.
 
-#### FF2 (rank 174 of 283)
+#### FF2 (rank 178 of 294)
 
 - **In one line:** The Township has held $255,144.08 from the dissolved rescue squad since 2022 with no use voted. The 2020 accountants' review of the squad isn't public.
 - **Amount:** $255,144.08; review up to $15,000
@@ -176,7 +175,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 79%); it matters Medium; ordinary explanation likely
 - **What would settle it:** The liquidation plan and asset list, and the Geltrude report. Drafts [F-2](#f-2) in the appendix.
 
-#### FF4 (rank 176 of 283)
+#### FF4 (rank 180 of 294)
 
 - **In one line:** Two water bond ordinances from 2015 and 2016 (3322, 3343) were spent ahead of their borrowing, and the gap grew after the auditors were told it would be funded.
 - **Amount:** $181,605 (2024) to $256,049 (2025)
@@ -185,7 +184,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 79%); it matters Medium; ordinary explanation likely
 - **What would settle it:** The ledgers of both ordinances and the plan to fund them. Drafts [F-4](#f-4), [F-9](#f-9) in the appendix.
 
-#### FF19 (rank 211 of 283)
+#### FF19 (rank 217 of 294)
 
 - **In one line:** Employee health-benefit contributions collected a year late three times.
 - **Amount:** $87,790.43; $62,586.80; $178,547.90
@@ -194,7 +193,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Low (evidence score 54%); it matters Low; ordinary explanation possible
 - **What would settle it:** Receipt detail (OPRA 18). Drafts [F-18](#f-18) in the appendix.
 
-#### FF20 (rank 212 of 283)
+#### FF20 (rank 218 of 294)
 
 - **In one line:** The Refunds/Reimbursements revenue swings from $30,062.73 to $536,759.40 a year with no breakdown.
 - **Amount:** $432,694.38 in 2024
@@ -203,7 +202,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Low (evidence score 54%); it matters Low; ordinary explanation possible
 - **What would settle it:** Ledger detail (OPRA 18). Drafts [F-18](#f-18) in the appendix.
 
-#### FF16 (rank 230 of 283)
+#### FF16 (rank 237 of 294)
 
 - **In one line:** Payroll summaries charged $195,560.16 to the storm reserve in eight 2026 bill lists; no resolution authorizing use of the reserve found.
 - **Amount:** $195,560.16
@@ -212,7 +211,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Low (evidence score 46%); it matters Medium; ordinary explanation likely
 - **What would settle it:** Payroll detail and any 40A:4-62.1 resolution (OPRA 16). Drafts [F-16](#f-16) in the appendix.
 
-#### FF10 (rank 275 of 283)
+#### FF10 (rank 285 of 294)
 
 - **In one line:** 37 general capital ordinances holding $3.50 million didn't move in 2025. Seven of the nine that never moved, including Donna Court ($1,169,929.86), have had the same balance since the end of 2014. The audits stopped recommending cancellation after 2017.
 - **Amount:** $3,503,531.04
@@ -221,7 +220,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Low (evidence score 54%); it matters Low; ordinary explanation likely
 - **What would settle it:** The Township's ordinance review plan and a cancellation resolution. Drafts [F-21](#f-21) in the appendix.
 
-#### FF17 (rank 276 of 283)
+#### FF17 (rank 286 of 294)
 
 - **In one line:** The State's aid certification shows 2021 CMPTRA of $1,800,000 and books another $800,000 as 2022; Nutley amended its 2021 budget to $2,600,000 and booked it in 2021.
 - **Amount:** $800,000
@@ -230,7 +229,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Low (evidence score 54%); it matters Low; ordinary explanation likely
 - **What would settle it:** State 2021 aid notices and payment record (OPRA 17). Drafts [F-17](#f-17), [F-14](#f-14) in the appendix.
 
-#### FF6 (rank 277 of 283)
+#### FF6 (rank 287 of 294)
 
 - **In one line:** By the end of 2023 the Current Fund owed other funds $19.5 million, about 41% of its cash. The debt was repaid in 2024.
 - **Amount:** $19,489,640.89
@@ -239,7 +238,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Low (evidence score 54%); it matters Low; ordinary explanation likely
 - **What would settle it:** Bank statements by fund at the end of 2023 and the 2024 entries that cleared them. Drafts [F-20](#f-20) in the appendix.
 
-#### FF7 (rank 278 of 283)
+#### FF7 (rank 288 of 294)
 
 - **In one line:** Twelve small reserves didn't move for 8 to 13 years.
 - **Amount:** $175,839.99
@@ -254,21 +253,21 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 
 | Rank | Label | In one line | Amount |
 |---:|---|---|---:|
-| 1 | [8](#8-rank-1-of-283) | Police and fire vehicles bought as an "emergency" 27 months after the storm cited. The signed notice gives August 31, 2021 as the date of the emergency | $156,579 |
-| 9 | [NNNNN](#nnnnn-rank-9-of-283) | The Township Attorney attended the State pension board meeting on Evans's personal pension case. Evans later introduced and voted for contracts for that attorney's firm | $210,500 in five contracts |
-| 18 | [QQQQ](#qqqq-rank-18-of-283) | The ambulance billing contract ended May 4, 2022. Payments went on, to a company no vote names | $291,578.50 |
-| 19 | [5](#5-rank-19-of-283) | A Roche "government relations" contract held by a local publisher since 2021, never bid | $379,250 paid |
-| 139 | [TR10](#tr10-rank-139-of-283) | A law firm with a no-bid Township contract reported to ELEC that a partner gave Tucci $2,500 on March 18, 2024, and Tucci's committee lists $1,000 on June 4. Pennoni's $150 to Scarpelli and an appraiser's $200 to Evans aren't itemized by the committees | $2,500 against $1,000; $150; $200 |
-| 145 | [PR1](#pr1-rank-145-of-283) | Pennoni's own ELEC statement reports a $150 gift to Mayor Scarpelli's re-election fund on October 27, 2022, while it held two no-bid Nutley contracts. 40 days later Scarpelli introduced its next no-bid contract, which says Pennoni certified it had made no reportable gifts | $150 gift; $165,000 contract |
-| 150 | [OOOOOOOOO](#ooooooooo-rank-150-of-283) | The auditor got two 2025 orders that no resolution I found names, taking its 2025 orders to $247,218 on a $175,000 contract | $86,050 |
-| 194 | [QQQQQQQQQ](#qqqqqqqqq-rank-194-of-283) | Turn Out Uniforms gave Petracco $200 during its contract. 110 days later Petracco introduced its $168,500 extension | $200 gift; $168,500 extension |
-| 208 | [PPPPPPPPP](#ppppppppp-rank-208-of-283) | The Township engineer's orders passed every award I found for it in five of ten years | $324,081.57 |
-| 213 | [PR3](#pr3-rank-213-of-283) | The two garbage contracts ($4,692,000 in 2019; $8,219,500 in 2024) were over the State Comptroller's reporting limit, and no posted record shows the Comptroller was told | $12,911,500 |
-| 271 | [PR4](#pr4-rank-271-of-283) | Police radio orders from PMC Associates above Nutley's $30,000 bid limit, with no vote naming the firm or a State contract number | $194,672.03 on four orders |
-| 274 | [PR2](#pr2-rank-274-of-283) | Firms paid $50,000 or more by Nutley with no ELEC statement in that year: F. Basso in 2020, PMC Associates in 2022, Turn-Out Fire & Safety in 2025 | $1,124,649.96; $93,512.48; $113,889.40 |
-| 280 | [TR9](#tr9-rank-280-of-283) | The Rent Leveling Board attorney works for Genova Burns, which the Township paid as railroad counsel, and a 2020 Library trustee worked for McCarter & English, also paid. Both disclosed it | $35,859.93 and $15,731.86 |
+| 1 | [8](#8-rank-1-of-294) | Police and fire vehicles bought as an "emergency" 27 months after the storm cited. The signed notice gives August 31, 2021 as the date of the emergency | $156,579 |
+| 9 | [NNNNN](#nnnnn-rank-9-of-294) | The Township Attorney attended the State pension board meeting on Evans's personal pension case. Evans later introduced and voted for contracts for that attorney's firm | $210,500 in five contracts |
+| 23 | [QQQQ](#qqqq-rank-23-of-294) | The ambulance billing contract ended May 4, 2022. Payments went on, to a company no vote names | $291,578.50 |
+| 24 | [5](#5-rank-24-of-294) | A Roche "government relations" contract held by a local publisher since 2021, never bid | $379,250 paid |
+| 132 | [TR10](#tr10-rank-132-of-294) | A law firm with a no-bid Township contract reported to ELEC that a partner gave Tucci $2,500 on March 18, 2024, and Tucci's committee lists $1,000 on June 4. Pennoni's $150 to Scarpelli and an appraiser's $200 to Evans aren't itemized by the committees | $2,500 against $1,000; $150; $200 |
+| 150 | [OOOOOOOOO](#ooooooooo-rank-150-of-294) | The auditor got two 2025 orders that no resolution I found names, taking its 2025 orders to $247,218 on a $175,000 contract | $86,050 |
+| 154 | [PR1](#pr1-rank-154-of-294) | Pennoni's own ELEC statement reports a $150 gift to Mayor Scarpelli's re-election fund on October 27, 2022, while it held two no-bid Nutley contracts. 40 days later Scarpelli introduced its next no-bid contract, which says Pennoni certified it had made no reportable gifts | $150 gift; $165,000 contract |
+| 185 | [QQQQQQQQQ](#qqqqqqqqq-rank-185-of-294) | Turn Out Uniforms gave Petracco $200 during its contract. 110 days later Petracco introduced its $168,500 extension | $200 gift; $168,500 extension |
+| 213 | [PPPPPPPPP](#ppppppppp-rank-213-of-294) | The Township engineer's orders passed every award I found for it in five of ten years | $324,081.57 |
+| 219 | [PR3](#pr3-rank-219-of-294) | The two garbage contracts ($4,692,000 in 2019; $8,219,500 in 2024) were over the State Comptroller's reporting limit, and no posted record shows the Comptroller was told | $12,911,500 |
+| 281 | [PR4](#pr4-rank-281-of-294) | Police radio orders from PMC Associates above Nutley's $30,000 bid limit, with no vote naming the firm or a State contract number | $194,672.03 on four orders |
+| 284 | [PR2](#pr2-rank-284-of-294) | Firms paid $50,000 or more by Nutley with no ELEC statement in that year: F. Basso in 2020, PMC Associates in 2022, Turn-Out Fire & Safety in 2025 | $1,124,649.96; $93,512.48; $113,889.40 |
+| 291 | [TR9](#tr9-rank-291-of-294) | The Rent Leveling Board attorney works for Genova Burns, which the Township paid as railroad counsel, and a 2020 Library trustee worked for McCarter & English, also paid. Both disclosed it | $35,859.93 and $15,731.86 |
 
-#### 8 (rank 1 of 283)
+#### 8 (rank 1 of 294)
 
 - **In one line:** Police and fire vehicles bought as an "emergency" 27 months after the storm cited. The signed notice gives August 31, 2021 as the date of the emergency.
 - **Amount:** $156,579
@@ -277,7 +276,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts High (evidence score 100%); it matters High; ordinary explanation weak
 - **What would settle it:** State or co-op contract number and the dealer's quote. Drafted as [letter 17](letters/17-emergency-vehicles.md).
 
-#### NNNNN (rank 9 of 283)
+#### NNNNN (rank 9 of 294)
 
 - **In one line:** The Township Attorney attended the State pension board meeting on Evans's personal pension case. Evans later introduced and voted for contracts for that attorney's firm.
 - **Amount:** $210,500 in five contracts
@@ -286,7 +285,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts High (evidence score 90%); it matters High; ordinary explanation possible
 - **What would settle it:** The engagement letter or invoice for the pension case. Drafted as [letter 18](letters/18-pension-case-and-settlements.md).
 
-#### QQQQ (rank 18 of 283)
+#### QQQQ (rank 23 of 294)
 
 - **In one line:** The ambulance billing contract ended May 4, 2022. Payments went on, to a company no vote names.
 - **Amount:** $291,578.50
@@ -295,7 +294,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 77%); it matters High; ordinary explanation possible
 - **What would settle it:** The contract in force since May 4, 2022. Drafted as [letter 13](letters/13-ambulance-billing-and-health-costs.md).
 
-#### 5 (rank 19 of 283)
+#### 5 (rank 24 of 294)
 
 - **In one line:** A Roche "government relations" contract held by a local publisher since 2021, never bid.
 - **Amount:** $379,250 paid
@@ -304,7 +303,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 76%); it matters High; ordinary explanation possible
 - **What would settle it:** Monthly work product. No letter yet. The monthly work product would settle it (FINDINGS.md, finding 5).
 
-#### TR10 (rank 139 of 283)
+#### TR10 (rank 132 of 294)
 
 - **In one line:** A law firm with a no-bid Township contract reported to ELEC that a partner gave Tucci $2,500 on March 18, 2024, and Tucci's committee lists $1,000 on June 4. Pennoni's $150 to Scarpelli and an appraiser's $200 to Evans aren't itemized by the committees.
 - **Amount:** $2,500 against $1,000; $150; $200
@@ -313,16 +312,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 67%); it matters Medium; ordinary explanation possible
 - **What would settle it:** The committees' ELEC reports for those periods, with any refunds, and ELEC's reconciliation of the Scrivo amount. No draft yet. The committee reports are public on ELEC; the 2020 Evans report predates ELEC's online copies and needs a request to ELEC.
 
-#### PR1 (rank 145 of 283)
-
-- **In one line:** Pennoni's own ELEC statement reports a $150 gift to Mayor Scarpelli's re-election fund on October 27, 2022, while it held two no-bid Nutley contracts. 40 days later Scarpelli introduced its next no-bid contract, which says Pennoni certified it had made no reportable gifts.
-- **Amount:** $150 gift; $165,000 contract
-- **Strongest evidence:** Pennoni's ELEC annual statement for 2022 (filed March 29, 2023); RES 350-21 and the 2023 no-bid contract resolution (details: [tracks/procurement.md](tracks/procurement.md))
-- **Innocent explanation:** Small and openly reported by the firm; it may not count as reportable, or may have been refunded
-- **Confidence:** Facts Medium (evidence score 63%); it matters Medium; ordinary explanation possible
-- **What would settle it:** Scarpelli's committee reports for the 2022 quarter and Pennoni's disclosure certification of about November 2022. Drafts [C-5](#c-5) in the appendix.
-
-#### OOOOOOOOO (rank 150 of 283)
+#### OOOOOOOOO (rank 150 of 294)
 
 - **In one line:** The auditor got two 2025 orders that no resolution I found names, taking its 2025 orders to $247,218 on a $175,000 contract.
 - **Amount:** $86,050
@@ -331,7 +321,16 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 62%); it matters Medium; ordinary explanation possible
 - **What would settle it:** The two purchase orders and their invoices. Drafts [C-1](#c-1), [C-4](#c-4) in the appendix.
 
-#### QQQQQQQQQ (rank 194 of 283)
+#### PR1 (rank 154 of 294)
+
+- **In one line:** Pennoni's own ELEC statement reports a $150 gift to Mayor Scarpelli's re-election fund on October 27, 2022, while it held two no-bid Nutley contracts. 40 days later Scarpelli introduced its next no-bid contract, which says Pennoni certified it had made no reportable gifts.
+- **Amount:** $150 gift; $165,000 contract
+- **Strongest evidence:** Pennoni's ELEC annual statement for 2022 (filed March 29, 2023); RES 350-21 and the 2023 no-bid contract resolution (details: [tracks/procurement.md](tracks/procurement.md))
+- **Innocent explanation:** Small and openly reported by the firm; it may not count as reportable, or may have been refunded
+- **Confidence:** Facts Medium (evidence score 63%); it matters Medium; ordinary explanation possible
+- **What would settle it:** Scarpelli's committee reports for the 2022 quarter and Pennoni's disclosure certification of about November 2022. Drafts [C-5](#c-5) in the appendix.
+
+#### QQQQQQQQQ (rank 185 of 294)
 
 - **In one line:** Turn Out Uniforms gave Petracco $200 during its contract. 110 days later Petracco introduced its $168,500 extension.
 - **Amount:** $200 gift; $168,500 extension
@@ -340,7 +339,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 74%); it matters Low; ordinary explanation possible
 - **What would settle it:** The firm's ELEC yearly statement and the 2024 bid tally. Drafts [C-3](#c-3), [C-9](#c-9) in the appendix.
 
-#### PPPPPPPPP (rank 208 of 283)
+#### PPPPPPPPP (rank 213 of 294)
 
 - **In one line:** The Township engineer's orders passed every award I found for it in five of ten years.
 - **Amount:** $324,081.57
@@ -349,7 +348,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 62%); it matters Medium; ordinary explanation likely
 - **What would settle it:** The purchase orders with their account numbers, and any task orders. Drafts [C-2](#c-2), [C-4](#c-4) in the appendix.
 
-#### PR3 (rank 213 of 283)
+#### PR3 (rank 219 of 294)
 
 - **In one line:** The two garbage contracts ($4,692,000 in 2019; $8,219,500 in 2024) were over the State Comptroller's reporting limit, and no posted record shows the Comptroller was told.
 - **Amount:** $12,911,500
@@ -358,7 +357,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Low (evidence score 54%); it matters Medium; ordinary explanation likely
 - **What would settle it:** The notices and the Comptroller's acknowledgements. Drafts [C-6](#c-6), [C-7](#c-7) in the appendix.
 
-#### PR4 (rank 271 of 283)
+#### PR4 (rank 281 of 294)
 
 - **In one line:** Police radio orders from PMC Associates above Nutley's $30,000 bid limit, with no vote naming the firm or a State contract number.
 - **Amount:** $194,672.03 on four orders
@@ -367,7 +366,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 62%); it matters Low; ordinary explanation likely
 - **What would settle it:** The four purchase orders with the State contract numbers on them. Drafts [C-8](#c-8) in the appendix.
 
-#### PR2 (rank 274 of 283)
+#### PR2 (rank 284 of 294)
 
 - **In one line:** Firms paid $50,000 or more by Nutley with no ELEC statement in that year: F. Basso in 2020, PMC Associates in 2022, Turn-Out Fire & Safety in 2025.
 - **Amount:** $1,124,649.96; $93,512.48; $113,889.40
@@ -376,7 +375,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Low (evidence score 55%); it matters Low; ordinary explanation likely
 - **What would settle it:** ELEC's records for these firms. Drafts [C-9](#c-9) in the appendix.
 
-#### TR9 (rank 280 of 283)
+#### TR9 (rank 291 of 294)
 
 - **In one line:** The Rent Leveling Board attorney works for Genova Burns, which the Township paid as railroad counsel, and a 2020 Library trustee worked for McCarter & English, also paid. Both disclosed it.
 - **Amount:** $35,859.93 and $15,731.86
@@ -391,18 +390,18 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 
 | Rank | Label | In one line | Amount |
 |---:|---|---|---:|
-| 95 | [PY0a](#py0a-rank-95-of-283) | A separate "stipend payroll" paid all six departments on December 29, 2025, after the last regular payday of the year. The stipend titles in the pay ordinance come nowhere near that size, and nobody explained it when the bills were approved | $236,583.32 |
-| 116 | [PY3](#py3-rank-116-of-283) | Leave payouts at separation reached $792,605.41 in 2025, 2.2 times the 2016 to 2024 average. The fire officers' contract keeps frozen sick-leave caps above $15,000 and can push payouts into the next year | $792,605.41 in 2025 |
-| 133 | [PY0d](#py0d-rank-133-of-283) | The Township code gives retiring staff up to 11 weeks of paid leave in place of unused sick days. The Treasurer's written policy says 10 pay periods (100 days). The code applies the State's $15,000 limit only to non-union staff hired after May 21, 2010 | about 9 weeks' pay per retiree |
-| 151 | [PY0b](#py0b-rank-151-of-283) | A retro payroll covering every department was dated April 26, 2024, five days before the chiefs' pay ordinances took effect. I found no other pay ordinance that took effect between December 2023 and then | $170,098.48 |
-| 158 | [PY6](#py6-rank-158-of-283) | Ten union agreements the Board approved from 2018 to 2026 are not on the State labor board's (PERC's) contract list, although State law says public employers shall file them within 15 days | 10 agreements |
-| 197 | [PY2](#py2-rank-197-of-283) | Health-waiver payments: the Township code still says up to 50% of the savings, State law says the lesser of 25% or $5,000, and two years' waivers were charged in 2025 | $177,726.99 charged in 2025 |
-| 210 | [TR8](#tr8-rank-210-of-283) | A payee named Mauro Tucci is on the twice-yearly retiree Medicare reimbursement run at about three times the standard premium, and Commissioner Tucci approved the 2025 bill lists that paid him while abstaining on other lines | $86,328.00 in 18 payments, 2018 to 2026 |
-| 214 | [PY0c](#py0c-rank-214-of-283) | The police and fire chiefs' pay reported to the State pension system runs about 16% above the maximum in their pay ordinances. Union longevity and holiday pay, which the ordinances add without a figure, explain nearly all of it | $34,612 and $33,605 over in 2025 |
-| 240 | [PY4](#py4-rank-240-of-283) | Retro payrolls in 2026 went out before the 2026 pay ordinances were adopted | $54,590.33 (August 13, 2026) and $48,138.13 (July 2026) |
-| 279 | [PY7](#py7-rank-279-of-283) | No posted document applies the $15,000 sick-leave cap to dispatchers. Their last filed contract pays up to 100 days at retirement | up to $25,500 at today's top dispatcher pay |
+| 96 | [PY0a](#py0a-rank-96-of-294) | A separate "stipend payroll" paid all six departments on December 29, 2025, after the last regular payday of the year. The stipend titles in the pay ordinance come nowhere near that size, and nobody explained it when the bills were approved | $236,583.32 |
+| 122 | [PY3](#py3-rank-122-of-294) | Leave payouts at separation reached $792,605.41 in 2025, 2.2 times the 2016 to 2024 average. The fire officers' contract keeps frozen sick-leave caps above $15,000 and can push payouts into the next year | $792,605.41 in 2025 |
+| 138 | [PY0d](#py0d-rank-138-of-294) | The Township code gives retiring staff up to 11 weeks of paid leave in place of unused sick days. The Treasurer's written policy says 10 pay periods (100 days). The code applies the State's $15,000 limit only to non-union staff hired after May 21, 2010 | about 9 weeks' pay per retiree |
+| 151 | [PY0b](#py0b-rank-151-of-294) | A retro payroll covering every department was dated April 26, 2024, five days before the chiefs' pay ordinances took effect. I found no other pay ordinance that took effect between December 2023 and then | $170,098.48 |
+| 162 | [PY6](#py6-rank-162-of-294) | Ten union agreements the Board approved from 2018 to 2026 are not on the State labor board's (PERC's) contract list, although State law says public employers shall file them within 15 days | 10 agreements |
+| 205 | [PY2](#py2-rank-205-of-294) | Health-waiver payments: the Township code still says up to 50% of the savings, State law says the lesser of 25% or $5,000, and two years' waivers were charged in 2025 | $177,726.99 charged in 2025 |
+| 216 | [TR8](#tr8-rank-216-of-294) | A payee named Mauro Tucci is on the twice-yearly retiree Medicare reimbursement run at about three times the standard premium, and Commissioner Tucci approved the 2025 bill lists that paid him while abstaining on other lines | $86,328.00 in 18 payments, 2018 to 2026 |
+| 220 | [PY0c](#py0c-rank-220-of-294) | The police and fire chiefs' pay reported to the State pension system runs about 16% above the maximum in their pay ordinances. Union longevity and holiday pay, which the ordinances add without a figure, explain nearly all of it | $34,612 and $33,605 over in 2025 |
+| 249 | [PY4](#py4-rank-249-of-294) | Retro payrolls in 2026 went out before the 2026 pay ordinances were adopted | $54,590.33 (August 13, 2026) and $48,138.13 (July 2026) |
+| 289 | [PY7](#py7-rank-289-of-294) | No posted document applies the $15,000 sick-leave cap to dispatchers. Their last filed contract pays up to 100 days at retirement | up to $25,500 at today's top dispatcher pay |
 
-#### PY0a (rank 95 of 283)
+#### PY0a (rank 96 of 294)
 
 - **In one line:** A separate "stipend payroll" paid all six departments on December 29, 2025, after the last regular payday of the year. The stipend titles in the pay ordinance come nowhere near that size, and nobody explained it when the bills were approved.
 - **Amount:** $236,583.32
@@ -411,7 +410,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 79%); it matters Medium; ordinary explanation possible
 - **What would settle it:** The December 29, 2025 payroll register by title, with the contract clause or ordinance behind each stipend. Drafts [P-1](#p-1) in the appendix.
 
-#### PY3 (rank 116 of 283)
+#### PY3 (rank 122 of 294)
 
 - **In one line:** Leave payouts at separation reached $792,605.41 in 2025, 2.2 times the 2016 to 2024 average. The fire officers' contract keeps frozen sick-leave caps above $15,000 and can push payouts into the next year.
 - **Amount:** $792,605.41 in 2025
@@ -420,7 +419,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 76%); it matters Medium; ordinary explanation possible
 - **What would settle it:** Each 2025 payout by title, hire date, sick and vacation days paid, and the cap applied. Drafts [P-5](#p-5) in the appendix.
 
-#### PY0d (rank 133 of 283)
+#### PY0d (rank 138 of 294)
 
 - **In one line:** The Township code gives retiring staff up to 11 weeks of paid leave in place of unused sick days. The Treasurer's written policy says 10 pay periods (100 days). The code applies the State's $15,000 limit only to non-union staff hired after May 21, 2010.
 - **Amount:** about 9 weeks' pay per retiree
@@ -429,7 +428,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 70%); it matters Medium; ordinary explanation possible
 - **What would settle it:** Terminal leave paid to each retiree since 2018, in days and dollars, with the rule used, and a legal view on whether paid leave counts toward the $15,000 limit. Drafts [P-5](#p-5), [P-4](#p-4), [PY-E](#py-e) in the appendix.
 
-#### PY0b (rank 151 of 283)
+#### PY0b (rank 151 of 294)
 
 - **In one line:** A retro payroll covering every department was dated April 26, 2024, five days before the chiefs' pay ordinances took effect. I found no other pay ordinance that took effect between December 2023 and then.
 - **Amount:** $170,098.48
@@ -438,7 +437,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 62%); it matters Medium; ordinary explanation possible
 - **What would settle it:** The April 26, 2024 retro register by employee group and period, with the ordinance each line relied on and the date paid. Drafts [P-2](#p-2) in the appendix.
 
-#### PY6 (rank 158 of 283)
+#### PY6 (rank 162 of 294)
 
 - **In one line:** Ten union agreements the Board approved from 2018 to 2026 are not on the State labor board's (PERC's) contract list, although State law says public employers shall file them within 15 days.
 - **Amount:** 10 agreements
@@ -447,7 +446,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Low (evidence score 52%); it matters Medium; ordinary explanation possible
 - **What would settle it:** What Nutley has filed with PERC since 2013, and the Township's transmittal letters. Drafts [PY-F](#py-f) in the appendix.
 
-#### PY2 (rank 197 of 283)
+#### PY2 (rank 205 of 294)
 
 - **In one line:** Health-waiver payments: the Township code still says up to 50% of the savings, State law says the lesser of 25% or $5,000, and two years' waivers were charged in 2025.
 - **Amount:** $177,726.99 charged in 2025
@@ -456,7 +455,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 70%); it matters Medium; ordinary explanation likely
 - **What would settle it:** The yearly waiver amount and the waiver payments by title and date for 2023 to 2025. Drafts [P-6](#p-6), [PY-B](#py-b) in the appendix.
 
-#### TR8 (rank 210 of 283)
+#### TR8 (rank 216 of 294)
 
 - **In one line:** A payee named Mauro Tucci is on the twice-yearly retiree Medicare reimbursement run at about three times the standard premium, and Commissioner Tucci approved the 2025 bill lists that paid him while abstaining on other lines.
 - **Amount:** $86,328.00 in 18 payments, 2018 to 2026
@@ -465,7 +464,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 56%); it matters Medium; ordinary explanation likely
 - **What would settle it:** The retiree Medicare reimbursement policy, the recipients and amounts, and the basis for paying above the standard premium. Drafts [T-7](#t-7) in the appendix.
 
-#### PY0c (rank 214 of 283)
+#### PY0c (rank 220 of 294)
 
 - **In one line:** The police and fire chiefs' pay reported to the State pension system runs about 16% above the maximum in their pay ordinances. Union longevity and holiday pay, which the ordinances add without a figure, explain nearly all of it.
 - **Amount:** $34,612 and $33,605 over in 2025
@@ -474,7 +473,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Low (evidence score 54%); it matters Medium; ordinary explanation likely
 - **What would settle it:** Each chief's 2024 and 2025 pay split into base, longevity, holiday pay and stipends, and the pension salary the Township certified. Drafts [P-3](#p-3), [P-4](#p-4) in the appendix.
 
-#### PY4 (rank 240 of 283)
+#### PY4 (rank 249 of 294)
 
 - **In one line:** Retro payrolls in 2026 went out before the 2026 pay ordinances were adopted.
 - **Amount:** $54,590.33 (August 13, 2026) and $48,138.13 (July 2026)
@@ -483,7 +482,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 79%); it matters Low; ordinary explanation likely
 - **What would settle it:** The registers for these retro payrolls showing the period and the ordinance or contract relied on. Drafts [P-2](#p-2), [PY-C](#py-c) in the appendix.
 
-#### PY7 (rank 279 of 283)
+#### PY7 (rank 289 of 294)
 
 - **In one line:** No posted document applies the $15,000 sick-leave cap to dispatchers. Their last filed contract pays up to 100 days at retirement.
 - **Amount:** up to $25,500 at today's top dispatcher pay
@@ -498,19 +497,19 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 
 | Rank | Label | In one line | Amount |
 |---:|---|---|---:|
-| 5 | [CCCCC](#ccccc-rank-5-of-283) | Residents were told the medical school pays full local tax. The State was told it causes a permanent loss | over $3 million a year |
-| 6 | [VVVVV](#vvvvv-rank-6-of-283) | The Board had studied 777 Bloomfield Avenue twice for condemnation, and Tucci and Evans joined a school-space committee six months before a group including Tucci's brother bought it | $9,800,000 |
-| 11 | [CCCCCCC](#ccccccc-rank-11-of-283) | A $1,000,000 settlement with an apartment builder was signed before residents heard of it. The Township's lawyer had said the Board should approve it in public. I found no vote and no zoning hearing | $1,000,000 |
-| 13 | [DDDDDDD](#ddddddd-rank-13-of-283) | The Board approved the medical school's tax and bond agreements while telling residents they couldn't read them. No signed copy is posted | up to 30 years of tax terms |
-| 17 | [FFFFFFFFF](#fffffffff-rank-17-of-283) | State law makes the campus owners give the Mayor audited reports every year and limits their profit. I found no mention of a report in posted records | none |
-| 68 | [RDA](#rda-rank-68-of-283) | The Township filed no Fourth Round housing resolution or plan that the State courts list, and told a records requester it had none. The law ties immunity from builder lawsuits to those filings | 85 homes needing repair |
-| 77 | [RDC](#rdc-rank-77-of-283) | The Board settled 20 Roche-campus tax appeals in 2019 as a condition of the two 30-year tower tax deals. The settlement and the amount at stake were never made public | 20 appeals; $1,150,000 added to the reserve after |
-| 78 | [RDE](#rde-rank-78-of-283) | A county board found invoices improperly charged to Prism's escrow. The refund was paid partly from Township budget lines, and no record names the billers or shows them repaying | $141,893.52 of $177,996.71 |
-| 83 | [DDDDDDDD](#dddddddd-rank-83-of-283) | Evans said the Board deliberately "stayed quiet" about this land so it would carry no affordable housing | 158 apartments, none affordable that I can find |
-| 198 | [RDB](#rdb-rank-198-of-283) | A housing-fee ordinance adopted in March 2025 says no fees may be spent until COAH approves a plan. The State abolished COAH in 2024 | $1,251,662.73 unspent |
-| 273 | [RDD](#rdd-rank-273-of-283) | The Board leased the Van Riper House to a nonprofit for 20 years at $1 a year by resolution. State law calls for an ordinance stating the public purpose and requiring yearly reports, and I found none | $1 a year, 2019 to 2039 |
+| 5 | [CCCCC](#ccccc-rank-5-of-294) | Residents were told the medical school pays full local tax. The State was told it causes a permanent loss | over $3 million a year |
+| 6 | [VVVVV](#vvvvv-rank-6-of-294) | The Board had studied 777 Bloomfield Avenue twice for condemnation, and Tucci and Evans joined a school-space committee six months before a group including Tucci's brother bought it | $9,800,000 |
+| 11 | [CCCCCCC](#ccccccc-rank-11-of-294) | A $1,000,000 settlement with an apartment builder was signed before residents heard of it. The Township's lawyer had said the Board should approve it in public. I found no vote and no zoning hearing | $1,000,000 |
+| 13 | [DDDDDDD](#ddddddd-rank-13-of-294) | The Board approved the medical school's tax and bond agreements while telling residents they couldn't read them. No signed copy is posted | up to 30 years of tax terms |
+| 17 | [FFFFFFFFF](#fffffffff-rank-17-of-294) | State law makes the campus owners give the Mayor audited reports every year and limits their profit. I found no mention of a report in posted records | none |
+| 70 | [RDA](#rda-rank-70-of-294) | The Township filed no Fourth Round housing resolution or plan that the State courts list, and told a records requester it had none. The law ties immunity from builder lawsuits to those filings | 85 homes needing repair |
+| 79 | [RDC](#rdc-rank-79-of-294) | The Board settled 20 Roche-campus tax appeals in 2019 as a condition of the two 30-year tower tax deals. The settlement and the amount at stake were never made public | 20 appeals; $1,150,000 added to the reserve after |
+| 80 | [RDE](#rde-rank-80-of-294) | A county board found invoices improperly charged to Prism's escrow. The refund was paid partly from Township budget lines, and no record names the billers or shows them repaying | $141,893.52 of $177,996.71 |
+| 84 | [DDDDDDDD](#dddddddd-rank-84-of-294) | Evans said the Board deliberately "stayed quiet" about this land so it would carry no affordable housing | 158 apartments, none affordable that I can find |
+| 206 | [RDB](#rdb-rank-206-of-294) | A housing-fee ordinance adopted in March 2025 says no fees may be spent until COAH approves a plan. The State abolished COAH in 2024 | $1,251,662.73 unspent |
+| 283 | [RDD](#rdd-rank-283-of-294) | The Board leased the Van Riper House to a nonprofit for 20 years at $1 a year by resolution. State law calls for an ordinance stating the public purpose and requiring yearly reports, and I found none | $1 a year, 2019 to 2039 |
 
-#### CCCCC (rank 5 of 283)
+#### CCCCC (rank 5 of 294)
 
 - **In one line:** Residents were told the medical school pays full local tax. The State was told it causes a permanent loss.
 - **Amount:** over $3 million a year
@@ -519,7 +518,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts High (evidence score 100%); it matters High; ordinary explanation possible
 - **What would settle it:** The figures given to the State. Drafted as [letter 15](letters/15-state-aid-and-closed-minutes.md).
 
-#### VVVVV (rank 6 of 283)
+#### VVVVV (rank 6 of 294)
 
 - **In one line:** The Board had studied 777 Bloomfield Avenue twice for condemnation, and Tucci and Evans joined a school-space committee six months before a group including Tucci's brother bought it.
 - **Amount:** $9,800,000
@@ -528,7 +527,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts High (evidence score 100%); it matters High; ordinary explanation possible
 - **What would settle it:** The listing and contract dates, the committee's notes and the date Tucci stepped out. Drafted as [letter 10](letters/10-777-bloomfield-payments.md).
 
-#### CCCCCCC (rank 11 of 283)
+#### CCCCCCC (rank 11 of 294)
 
 - **In one line:** A $1,000,000 settlement with an apartment builder was signed before residents heard of it. The Township's lawyer had said the Board should approve it in public. I found no vote and no zoning hearing.
 - **Amount:** $1,000,000
@@ -537,7 +536,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts High (evidence score 88%); it matters High; ordinary explanation possible
 - **What would settle it:** The signed agreement, who signed it and any Board authorization. Drafted as [letter 27](letters/27-apartment-settlement.md).
 
-#### DDDDDDD (rank 13 of 283)
+#### DDDDDDD (rank 13 of 294)
 
 - **In one line:** The Board approved the medical school's tax and bond agreements while telling residents they couldn't read them. No signed copy is posted.
 - **Amount:** up to 30 years of tax terms
@@ -546,7 +545,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts High (evidence score 86%); it matters High; ordinary explanation possible
 - **What would settle it:** The signed agreements and the dates residents could read them. Drafted as [letter 19](letters/19-unposted-agreements.md).
 
-#### FFFFFFFFF (rank 17 of 283)
+#### FFFFFFFFF (rank 17 of 294)
 
 - **In one line:** State law makes the campus owners give the Mayor audited reports every year and limits their profit. I found no mention of a report in posted records.
 - **Amount:** none
@@ -555,7 +554,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 79%); it matters High; ordinary explanation possible
 - **What would settle it:** The owners' yearly auditor's reports since 2019. Drafted as [letter 31](letters/31-who-benefits-on3.md).
 
-#### RDA (rank 68 of 283)
+#### RDA (rank 70 of 294)
 
 - **In one line:** The Township filed no Fourth Round housing resolution or plan that the State courts list, and told a records requester it had none. The law ties immunity from builder lawsuits to those filings.
 - **Amount:** 85 homes needing repair
@@ -564,7 +563,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Low (evidence score 54%); it matters High; ordinary explanation possible
 - **What would settle it:** Any Fourth Round resolution or filing with the State's dispute program, and the advice on whether to file. Drafts [R-1](#r-1), [R-7](#r-7) in the appendix.
 
-#### RDC (rank 77 of 283)
+#### RDC (rank 79 of 294)
 
 - **In one line:** The Board settled 20 Roche-campus tax appeals in 2019 as a condition of the two 30-year tower tax deals. The settlement and the amount at stake were never made public.
 - **Amount:** 20 appeals; $1,150,000 added to the reserve after
@@ -573,7 +572,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts High (evidence score 86%); it matters Medium; ordinary explanation possible
 - **What would settle it:** The signed settlement, the Tax Court stipulations and any estimate of the refund at stake. Drafts [R-3](#r-3), [R-5](#r-5) in the appendix.
 
-#### RDE (rank 78 of 283)
+#### RDE (rank 80 of 294)
 
 - **In one line:** A county board found invoices improperly charged to Prism's escrow. The refund was paid partly from Township budget lines, and no record names the billers or shows them repaying.
 - **Amount:** $141,893.52 of $177,996.71
@@ -582,7 +581,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts High (evidence score 86%); it matters Medium; ordinary explanation possible
 - **What would settle it:** The county board's order, the rejected invoices and any repayment by those firms. Drafts [R-4](#r-4), [T-6](#t-6) in the appendix.
 
-#### DDDDDDDD (rank 83 of 283)
+#### DDDDDDDD (rank 84 of 294)
 
 - **In one line:** Evans said the Board deliberately "stayed quiet" about this land so it would carry no affordable housing.
 - **Amount:** 158 apartments, none affordable that I can find
@@ -591,7 +590,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts High (evidence score 100%); it matters High; ordinary explanation likely
 - **What would settle it:** The land list given to the housing court. Drafted as [letter 29](letters/29-franklin-avenue-sale.md).
 
-#### RDB (rank 198 of 283)
+#### RDB (rank 206 of 294)
 
 - **In one line:** A housing-fee ordinance adopted in March 2025 says no fees may be spent until COAH approves a plan. The State abolished COAH in 2024.
 - **Amount:** $1,251,662.73 unspent
@@ -600,7 +599,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 70%); it matters Medium; ordinary explanation likely
 - **What would settle it:** The spending plan in force in 2025 and who approved it. Drafts [R-2](#r-2) in the appendix.
 
-#### RDD (rank 273 of 283)
+#### RDD (rank 283 of 294)
 
 - **In one line:** The Board leased the Van Riper House to a nonprofit for 20 years at $1 a year by resolution. State law calls for an ordinance stating the public purpose and requiring yearly reports, and I found none.
 - **Amount:** $1 a year, 2019 to 2039
@@ -615,18 +614,18 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 
 | Rank | Label | In one line | Amount |
 |---:|---|---|---:|
-| 2 | [JJJJ](#jjjj-rank-2-of-283) | Water notices to residents came 7 and 12 months after the State asked for them, and a third isn't posted. Nutley is the only larger New Jersey water system rated a federal enforcement priority for 12 straight quarters | — |
-| 12 | [AAAAAA](#aaaaaa-rank-12-of-283) | On 11 nights since 2024, nothing posted in writing shows how anyone voted on the resolutions. Recordings fill in six of them. For the other five I found nothing | 212 resolutions; 83 with no record at all |
-| 14 | [NNNNNN](#nnnnnn-rank-14-of-283) | The Board approved minutes that were never posted online. Of 55 sets missing since 2014, 45 were listed for approval and I found the vote for 27 | 400 agenda items with no vote on file |
-| 16 | [RRR](#rrr-rank-16-of-283) | The two ordinances that moved federal rescue money have no posted legal notice and no recorded vote. The meeting notices gave the number of a parking ordinance | $108,700 |
-| 72 | [TR7](#tr7-rank-72-of-283) | Asked in August 2026 for any resolution approving the 2025 Prism settlement, the Township answered that it had no records. RES 141-25 had approved that settlement 5-0 on June 3, 2025 | 1 resolution |
-| 146 | [TR2](#tr2-rank-146-of-283) | The released 2019 closed minutes show State aid, budget cuts and police in the schools discussed under "contract negotiations", and a State Assemblyman sat in on one closed session | $3,250,000 in State aid; 4 nights |
-| 147 | [TR3](#tr3-rank-147-of-283) | Closed minutes record the Board agreeing in private to adopt the ON3 tax deals and seek a Ciccolini redevelopment study (2019), and, as a resident quotes them, to introduce the medical school plan (2015) | three decisions |
-| 148 | [TR6](#tr6-rank-148-of-283) | The only post-2019 closed minutes found released, from June 17 and July 1, 2025, are blacked out down to their headings, including a contract talk with the Family Service Bureau and the schools on a children's mental health service | 2 nights |
-| 177 | [TR4](#tr4-rank-177-of-283) | Requests for the Township's lawyers' bills (2020, 2021) and for all 2019 closed minutes show no Township answer on the public request site. The same minutes had gone to another requester four months earlier | 4 requests |
-| 207 | [TR1](#tr1-rank-207-of-283) | In a closed session on May 21, 2019, the Board agreed to stop requiring the $100 fee and background check in its solicitation ordinance. The ordinance wasn't changed until March 3, 2020 | $100 per applicant; 287 days |
+| 2 | [JJJJ](#jjjj-rank-2-of-294) | Water notices to residents came 7 and 12 months after the State asked for them, and a third isn't posted. Nutley is the only larger New Jersey water system rated a federal enforcement priority for 12 straight quarters | — |
+| 12 | [AAAAAA](#aaaaaa-rank-12-of-294) | On 11 nights since 2024, nothing posted in writing shows how anyone voted on the resolutions. Recordings fill in six of them. For the other five I found nothing | 212 resolutions; 83 with no record at all |
+| 14 | [NNNNNN](#nnnnnn-rank-14-of-294) | The Board approved minutes that were never posted online. Of 55 sets missing since 2014, 45 were listed for approval and I found the vote for 27 | 400 agenda items with no vote on file |
+| 16 | [RRR](#rrr-rank-16-of-294) | The two ordinances that moved federal rescue money have no posted legal notice and no recorded vote. The meeting notices gave the number of a parking ordinance | $108,700 |
+| 74 | [TR7](#tr7-rank-74-of-294) | Asked in August 2026 for any resolution approving the 2025 Prism settlement, the Township answered that it had no records. RES 141-25 had approved that settlement 5-0 on June 3, 2025 | 1 resolution |
+| 155 | [TR2](#tr2-rank-155-of-294) | The released 2019 closed minutes show State aid, budget cuts and police in the schools discussed under "contract negotiations", and a State Assemblyman sat in on one closed session | $3,250,000 in State aid; 4 nights |
+| 156 | [TR3](#tr3-rank-156-of-294) | Closed minutes record the Board agreeing in private to adopt the ON3 tax deals and seek a Ciccolini redevelopment study (2019), and, as a resident quotes them, to introduce the medical school plan (2015) | three decisions |
+| 157 | [TR6](#tr6-rank-157-of-294) | The only post-2019 closed minutes found released, from June 17 and July 1, 2025, are blacked out down to their headings, including a contract talk with the Family Service Bureau and the schools on a children's mental health service | 2 nights |
+| 181 | [TR4](#tr4-rank-181-of-294) | Requests for the Township's lawyers' bills (2020, 2021) and for all 2019 closed minutes show no Township answer on the public request site. The same minutes had gone to another requester four months earlier | 4 requests |
+| 214 | [TR1](#tr1-rank-214-of-294) | In a closed session on May 21, 2019, the Board agreed to stop requiring the $100 fee and background check in its solicitation ordinance. The ordinance wasn't changed until March 3, 2020 | $100 per applicant; 287 days |
 
-#### JJJJ (rank 2 of 283)
+#### JJJJ (rank 2 of 294)
 
 - **In one line:** Water notices to residents came 7 and 12 months after the State asked for them, and a third isn't posted. Nutley is the only larger New Jersey water system rated a federal enforcement priority for 12 straight quarters.
 - **Amount:** no dollar amount
@@ -635,7 +634,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts High (evidence score 90%); it matters High; ordinary explanation weak
 - **What would settle it:** The notices and proof of mailing. Drafted as [letter 12](letters/12-water-notices.md).
 
-#### AAAAAA (rank 12 of 283)
+#### AAAAAA (rank 12 of 294)
 
 - **In one line:** On 11 nights since 2024, nothing posted in writing shows how anyone voted on the resolutions. Recordings fill in six of them. For the other five I found nothing.
 - **Amount:** 212 resolutions; 83 with no record at all
@@ -644,7 +643,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts High (evidence score 86%); it matters High; ordinary explanation possible
 - **What would settle it:** The approved minutes and signed resolutions for those nights. Drafted as [letter 21](letters/21-missing-votes-and-flood-study.md).
 
-#### NNNNNN (rank 14 of 283)
+#### NNNNNN (rank 14 of 294)
 
 - **In one line:** The Board approved minutes that were never posted online. Of 55 sets missing since 2014, 45 were listed for approval and I found the vote for 27.
 - **Amount:** 400 agenda items with no vote on file
@@ -653,7 +652,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts High (evidence score 86%); it matters High; ordinary explanation possible
 - **What would settle it:** The approved minutes, asked for by their approval dates. Drafted as [letter 23](letters/23-missing-minutes.md).
 
-#### RRR (rank 16 of 283)
+#### RRR (rank 16 of 294)
 
 - **In one line:** The two ordinances that moved federal rescue money have no posted legal notice and no recorded vote. The meeting notices gave the number of a parking ordinance.
 - **Amount:** $108,700
@@ -662,7 +661,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts High (evidence score 82%); it matters High; ordinary explanation possible
 - **What would settle it:** The proof of publication and signed vote. Drafted as [letter 9](letters/09-rescue-money-and-data-center.md).
 
-#### TR7 (rank 72 of 283)
+#### TR7 (rank 74 of 294)
 
 - **In one line:** Asked in August 2026 for any resolution approving the 2025 Prism settlement, the Township answered that it had no records. RES 141-25 had approved that settlement 5-0 on June 3, 2025.
 - **Amount:** 1 resolution
@@ -671,7 +670,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts High (evidence score 90%); it matters Medium; ordinary explanation possible
 - **What would settle it:** The Township's search record for RR 527-26, a corrected reply, and the executed settlement agreement. Drafts [T-8](#t-8) in the appendix.
 
-#### TR2 (rank 146 of 283)
+#### TR2 (rank 155 of 294)
 
 - **In one line:** The released 2019 closed minutes show State aid, budget cuts and police in the schools discussed under "contract negotiations", and a State Assemblyman sat in on one closed session.
 - **Amount:** $3,250,000 in State aid; 4 nights
@@ -680,7 +679,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 63%); it matters Medium; ordinary explanation possible
 - **What would settle it:** The unredacted minutes and a GRC or court reading on State aid talks. Drafts [T-1](#t-1), [T-5](#t-5) in the appendix.
 
-#### TR3 (rank 147 of 283)
+#### TR3 (rank 156 of 294)
 
 - **In one line:** Closed minutes record the Board agreeing in private to adopt the ON3 tax deals and seek a Ciccolini redevelopment study (2019), and, as a resident quotes them, to introduce the medical school plan (2015).
 - **Amount:** three decisions
@@ -689,7 +688,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 63%); it matters Medium; ordinary explanation possible
 - **What would settle it:** The unredacted 2015 and 2019 closed minutes. Drafts [T-1](#t-1) in the appendix.
 
-#### TR6 (rank 148 of 283)
+#### TR6 (rank 157 of 294)
 
 - **In one line:** The only post-2019 closed minutes found released, from June 17 and July 1, 2025, are blacked out down to their headings, including a contract talk with the Family Service Bureau and the schools on a children's mental health service.
 - **Amount:** 2 nights
@@ -698,7 +697,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 63%); it matters Medium; ordinary explanation possible
 - **What would settle it:** A least-redacted copy of the June 17, 2025 contract item and a list of closed minutes approved for release since 2020. Drafts [T-9](#t-9), [T-10](#t-10) in the appendix.
 
-#### TR4 (rank 177 of 283)
+#### TR4 (rank 181 of 294)
 
 - **In one line:** Requests for the Township's lawyers' bills (2020, 2021) and for all 2019 closed minutes show no Township answer on the public request site. The same minutes had gone to another requester four months earlier.
 - **Amount:** 4 requests
@@ -707,7 +706,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 79%); it matters Medium; ordinary explanation likely
 - **What would settle it:** The Township's own OPRA log for those requests. Drafts [T-3](#t-3), [T-4](#t-4) in the appendix.
 
-#### TR1 (rank 207 of 283)
+#### TR1 (rank 214 of 294)
 
 - **In one line:** In a closed session on May 21, 2019, the Board agreed to stop requiring the $100 fee and background check in its solicitation ordinance. The ordinance wasn't changed until March 3, 2020.
 - **Amount:** $100 per applicant; 287 days
@@ -722,16 +721,16 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 
 | Rank | Label | In one line | Amount |
 |---:|---|---|---:|
-| 3 | [EEEE](#eeee-rank-3-of-283) | Residents were told net debt "dropped by $3.6 million" in 2025. The audits show it rose from $13,637,790 to $21,603,288 | up $7,965,498 |
-| 4 | [BBBBB](#bbbbb-rank-4-of-283) | Six applications for State distress aid list only the commissioners' pay when asked about health benefits, and answer "N/A" on hotel stays. The Township's records show both | about $62,000 to $83,000 a year in coverage; $3,493 to $11,745 in hotel bills per form |
-| 7 | [WWWW](#wwww-rank-7-of-283) | Five State checklists say audit problems weren't repeated. The Township's audits say they were. The 2017 score was exactly the minimum for full State aid | about $33,000 at risk in 2017 |
-| 10 | [PPPPPPP](#ppppppp-rank-10-of-283) | The State lists Nutley as over its approved water supply by the day, the month and the year. In November 2022 Scarpelli told a resident the Township was not at its limit | 116.8 million gallons over in 2021 |
-| 15 | [FF1](#ff1-rank-15-of-283) | The 2025 audit says backup for some expenses, payroll included, wasn't kept on file, and that the public contracts law wasn't followed twice. It doesn't say which contracts | not stated |
-| 20 | [DDDDD](#ddddd-rank-20-of-283) | The State was told of "financial distress". Residents heard "very strong" 32 days later. Savings and surplus grew while the aid came in | up $6,109,755, 2016 to 2020 |
-| 175 | [FF3](#ff3-rank-175-of-283) | Some employees' health premiums were taken after tax for several years. An outside firm reviewed it; its cost and the amounts paid back aren't public | not stated |
-| 201 | [TR5](#tr5-rank-201-of-283) | Four commissioners filed campaign reports 7 to 42 days late. In 2024 Evans's first pre-election report came 21 days late and Scarpelli's 14 days late | 9 reports |
+| 3 | [EEEE](#eeee-rank-3-of-294) | Residents were told net debt "dropped by $3.6 million" in 2025. The audits show it rose from $13,637,790 to $21,603,288 | up $7,965,498 |
+| 4 | [BBBBB](#bbbbb-rank-4-of-294) | Six applications for State distress aid list only the commissioners' pay when asked about health benefits, and answer "N/A" on hotel stays. The Township's records show both | about $62,000 to $83,000 a year in coverage; $3,493 to $11,745 in hotel bills per form |
+| 7 | [WWWW](#wwww-rank-7-of-294) | Five State checklists say audit problems weren't repeated. The Township's audits say they were. The 2017 score was exactly the minimum for full State aid | about $33,000 at risk in 2017 |
+| 10 | [PPPPPPP](#ppppppp-rank-10-of-294) | The State lists Nutley as over its approved water supply by the day, the month and the year. In November 2022 Scarpelli told a resident the Township was not at its limit | 116.8 million gallons over in 2021 |
+| 15 | [FF1](#ff1-rank-15-of-294) | The 2025 audit says backup for some expenses, payroll included, wasn't kept on file, and that the public contracts law wasn't followed twice. It doesn't say which contracts | not stated |
+| 25 | [DDDDD](#ddddd-rank-25-of-294) | The State was told of "financial distress". Residents heard "very strong" 32 days later. Savings and surplus grew while the aid came in | up $6,109,755, 2016 to 2020 |
+| 179 | [FF3](#ff3-rank-179-of-294) | Some employees' health premiums were taken after tax for several years. An outside firm reviewed it; its cost and the amounts paid back aren't public | not stated |
+| 208 | [TR5](#tr5-rank-208-of-294) | Four commissioners filed campaign reports 7 to 42 days late. In 2024 Evans's first pre-election report came 21 days late and Scarpelli's 14 days late | 9 reports |
 
-#### EEEE (rank 3 of 283)
+#### EEEE (rank 3 of 294)
 
 - **In one line:** Residents were told net debt "dropped by $3.6 million" in 2025. The audits show it rose from $13,637,790 to $21,603,288.
 - **Amount:** up $7,965,498
@@ -740,7 +739,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 76%); it matters High; ordinary explanation weak
 - **What would settle it:** A corrected 2024 debt statement. Drafted as [letter 11](letters/11-debt-figures.md).
 
-#### BBBBB (rank 4 of 283)
+#### BBBBB (rank 4 of 294)
 
 - **In one line:** Six applications for State distress aid list only the commissioners' pay when asked about health benefits, and answer "N/A" on hotel stays. The Township's records show both.
 - **Amount:** about $62,000 to $83,000 a year in coverage; $3,493 to $11,745 in hotel bills per form
@@ -749,7 +748,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts High (evidence score 100%); it matters High; ordinary explanation possible
 - **What would settle it:** The signed applications with attachments. Drafted as [letter 15](letters/15-state-aid-and-closed-minutes.md).
 
-#### WWWW (rank 7 of 283)
+#### WWWW (rank 7 of 294)
 
 - **In one line:** Five State checklists say audit problems weren't repeated. The Township's audits say they were. The 2017 score was exactly the minimum for full State aid.
 - **Amount:** about $33,000 at risk in 2017
@@ -758,7 +757,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts High (evidence score 100%); it matters High; ordinary explanation possible
 - **What would settle it:** The State's scoring notes. Drafted as [letter 14](letters/14-state-checklists-and-lead.md).
 
-#### PPPPPPP (rank 10 of 283)
+#### PPPPPPP (rank 10 of 294)
 
 - **In one line:** The State lists Nutley as over its approved water supply by the day, the month and the year. In November 2022 Scarpelli told a resident the Township was not at its limit.
 - **Amount:** 116.8 million gallons over in 2021
@@ -767,7 +766,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts High (evidence score 90%); it matters High; ordinary explanation possible
 - **What would settle it:** The supply contracts, and the State's latest review. Drafted as [letter 28](letters/28-unbilled-water.md).
 
-#### FF1 (rank 15 of 283)
+#### FF1 (rank 15 of 294)
 
 - **In one line:** The 2025 audit says backup for some expenses, payroll included, wasn't kept on file, and that the public contracts law wasn't followed twice. It doesn't say which contracts.
 - **Amount:** not stated
@@ -776,7 +775,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts High (evidence score 82%); it matters High; ordinary explanation possible
 - **What would settle it:** The auditor's list of the two instances and the 2025 corrective action plan. Drafts [F-1](#f-1) in the appendix.
 
-#### DDDDD (rank 20 of 283)
+#### DDDDD (rank 25 of 294)
 
 - **In one line:** The State was told of "financial distress". Residents heard "very strong" 32 days later. Savings and surplus grew while the aid came in.
 - **Amount:** up $6,109,755, 2016 to 2020
@@ -785,7 +784,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 76%); it matters High; ordinary explanation possible
 - **What would settle it:** The State's review file. Drafted as [letter 15](letters/15-state-aid-and-closed-minutes.md).
 
-#### FF3 (rank 175 of 283)
+#### FF3 (rank 179 of 294)
 
 - **In one line:** Some employees' health premiums were taken after tax for several years. An outside firm reviewed it; its cost and the amounts paid back aren't public.
 - **Amount:** not stated
@@ -794,7 +793,7 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Confidence:** Facts Medium (evidence score 79%); it matters Medium; ordinary explanation likely
 - **What would settle it:** The firm's contract and report, and the number of corrected W-2s. Drafts [F-3](#f-3) in the appendix.
 
-#### TR5 (rank 201 of 283)
+#### TR5 (rank 208 of 294)
 
 - **In one line:** Four commissioners filed campaign reports 7 to 42 days late. In 2024 Evans's first pre-election report came 21 days late and Scarpelli's 14 days late.
 - **Amount:** 9 reports
@@ -802,6 +801,145 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 - **Innocent explanation:** Late reports are common and ELEC's fines are small; 2020 fell early in COVID
 - **Confidence:** Facts Medium (evidence score 68%); it matters Low; ordinary explanation possible
 - **What would settle it:** ELEC's filing record for each report and any ELEC complaint. None needed: the filing dates are public on ELEC's site.
+
+## 7. Added after the merge: bodies around the Board, and owners behind companies
+
+These eleven findings came from the related-entities and ownership tracks, merged on December 29, 2026. As elsewhere on this page, each is a question with an innocent explanation, not an accusation.
+
+### 7a. Entities around the Board (related-entities track)
+
+7 items, in rank order. Details: [tracks/related_entities.md](tracks/related_entities.md).
+
+| Rank | Label | In one line | Amount |
+|---:|---|---|---:|
+| 68 | [RE2](#re2-rank-68-of-294) | The One Nutley school agreement was never approved by a resolution with terms: RES 138-23 only told a subcommittee to write it. The Township paid the schools $700,000 under it in late 2023, before its January 22, 2024 signing, and the agreement isn't posted | $1,516,850 paid to the school district; $1,750,000 authorized |
+| 97 | [RE1](#re1-rank-97-of-294) | The Township paid the school district $700,000 under ORD 3592 on May 19, 2026. Four weeks later it cancelled $150,000 of the same ordinance as unspent, and its own release says the Township gave $550,000 | $700,000 paid; $150,000 cancelled |
+| 186 | [RE3](#re3-rank-186-of-294) | The only 2024 spending from ORD 3527, the school-buildings ordinance, matches to the cent a payment on Zuccaro's Municipal Plaza contract at Town Hall | $117,600 |
+| 221 | [RE6](#re6-rank-221-of-294) | At least four commissioners are named as having sat on the One Nutley committee at one time or another, and a resident said it met monthly. I found no notice, agenda or minutes for it | no money of its own |
+| 240 | [RE4](#re4-rank-240-of-294) | Tucci chairs the insurance fund that retains Piro, Zinna, Cifelli, Paris & Genitempo of Nutley as its attorney, the firm of a former Township Attorney. The fund extended its lawyers for 2025 and 2026 without a new call for proposals | $7,922.58 a month retainer, about $95,071 a year |
+| 241 | [RE5](#re5-rank-241-of-294) | The Township and the school board pay 28% of the insurance fund's assessments and share one risk manager, Searle's agency. The risk manager's Township fee is paid by the fund, so it never shows on a Township bill list | $3,323,690 in 2025 assessments; risk manager up to $60,000 |
+| 290 | [RE7](#re7-rank-290-of-294) | Legislators announced a $500,000 State grant in 2024 for the Belleville, Bloomfield and Nutley fire departments. I found no Nutley vote, agreement or payment that mentions it | $500,000, of which $325,000 for classes and equipment |
+
+<a id="re2-rank-68-of-294"></a>
+#### RE2 (rank 68 of 294)
+
+- **In one line:** The One Nutley school agreement was never approved by a resolution with terms: RES 138-23 only told a subcommittee to write it. The Township paid the schools $700,000 under it in late 2023, before its January 22, 2024 signing, and the agreement isn't posted
+- **Amount:** $1,516,850 paid to the school district; $1,750,000 authorized
+- **Strongest evidence:** [tracks/related_entities.md](tracks/related_entities.md)
+- **Innocent explanation:** The January 2024 signing was called ceremonial, so the agreement may have been signed earlier, and the three ordinances may have been read as the approval
+- **Confidence:** Facts Medium (evidence score 57%); it matters High; ordinary explanation possible
+- **What would settle it:** The signed Shared Use Agreement with its date, both boards' approving resolutions, and the minutes of the January 22, 2024 joint meeting
+
+<a id="re1-rank-97-of-294"></a>
+#### RE1 (rank 97 of 294)
+
+- **In one line:** The Township paid the school district $700,000 under ORD 3592 on May 19, 2026. Four weeks later it cancelled $150,000 of the same ordinance as unspent, and its own release says the Township gave $550,000
+- **Amount:** $700,000 paid; $150,000 cancelled
+- **Strongest evidence:** [tracks/related_entities.md](tracks/related_entities.md)
+- **Innocent explanation:** The $150,000 of State aid named in the release may have reached the Township and been paid through the ordinance, so the cancellation swapped funding sources rather than freeing cash
+- **Confidence:** Facts Medium (evidence score 79%); it matters Medium; ordinary explanation possible
+- **What would settle it:** The voucher and account distribution for PO 26-01501, the State grant award and its acceptance, and the CFO's worksheet for RES 155-26
+
+<a id="re3-rank-186-of-294"></a>
+#### RE3 (rank 186 of 294)
+
+- **In one line:** The only 2024 spending from ORD 3527, the school-buildings ordinance, matches to the cent a payment on Zuccaro's Municipal Plaza contract at Town Hall
+- **Amount:** $117,600
+- **Strongest evidence:** [tracks/related_entities.md](tracks/related_entities.md)
+- **Innocent explanation:** The plaza job may have included the High School frontage that the Township calls One Nutley work, so part of the contract could properly be charged to the school ordinance
+- **Confidence:** Facts Medium (evidence score 78%); it matters Medium; ordinary explanation likely
+- **What would settle it:** The account distribution for PO 24-02000 and the plaza contract's plans and change orders
+
+<a id="re6-rank-221-of-294"></a>
+#### RE6 (rank 221 of 294)
+
+- **In one line:** At least four commissioners are named as having sat on the One Nutley committee at one time or another, and a resident said it met monthly. I found no notice, agenda or minutes for it
+- **Amount:** no money of its own
+- **Strongest evidence:** [tracks/related_entities.md](tracks/related_entities.md)
+- **Innocent explanation:** If no more than two commissioners sat at once, the open meetings law did not apply
+- **Confidence:** Facts Low (evidence score 54%); it matters Medium; ordinary explanation likely
+- **What would settle it:** The committee's membership by date and any notes or calendars of its meetings
+
+<a id="re4-rank-240-of-294"></a>
+#### RE4 (rank 240 of 294)
+
+- **In one line:** Tucci chairs the insurance fund that retains Piro, Zinna, Cifelli, Paris & Genitempo of Nutley as its attorney, the firm of a former Township Attorney. The fund extended its lawyers for 2025 and 2026 without a new call for proposals
+- **Amount:** $7,922.58 a month retainer, about $95,071 a year
+- **Strongest evidence:** [tracks/related_entities.md](tracks/related_entities.md)
+- **Innocent explanation:** The firm was first picked in an advertised 2021 process, the extension was allowed by law, and the fund has 13 members who vote together
+- **Confidence:** Facts High (evidence score 90%); it matters Low; ordinary explanation likely
+- **What would settle it:** The fund's 2021 evaluation sheets, Resolution 13-24 with its vote, and the 2025 and 2026 contract memo
+
+<a id="re5-rank-241-of-294"></a>
+#### RE5 (rank 241 of 294)
+
+- **In one line:** The Township and the school board pay 28% of the insurance fund's assessments and share one risk manager, Searle's agency. The risk manager's Township fee is paid by the fund, so it never shows on a Township bill list
+- **Amount:** $3,323,690 in 2025 assessments; risk manager up to $60,000
+- **Strongest evidence:** [tracks/related_entities.md](tracks/related_entities.md)
+- **Innocent explanation:** Fund-paid broker fees are the usual model for these funds, and the Township advertises the contract each year
+- **Confidence:** Facts High (evidence score 90%); it matters Low; ordinary explanation likely
+- **What would settle it:** The fund's payments to World Insurance Associates and C. Walter Searle for 2016 to 2026, split by member
+
+<a id="re7-rank-290-of-294"></a>
+#### RE7 (rank 290 of 294)
+
+- **In one line:** Legislators announced a $500,000 State grant in 2024 for the Belleville, Bloomfield and Nutley fire departments. I found no Nutley vote, agreement or payment that mentions it
+- **Amount:** $500,000, of which $325,000 for classes and equipment
+- **Strongest evidence:** [tracks/related_entities.md](tracks/related_entities.md)
+- **Innocent explanation:** Belleville is likely the grantee and may run the training for all three towns, so nothing would pass through Nutley's books
+- **Confidence:** Facts Low (evidence score 54%); it matters Low; ordinary explanation likely
+- **What would settle it:** The State grant agreement and any shared-service agreement with Belleville
+
+### 7b. Ownership (ownership track)
+
+4 items, in rank order. Details: [tracks/ownership.md](tracks/ownership.md).
+
+| Rank | Label | In one line | Amount |
+|---:|---|---|---:|
+| 131 | [OW3](#ow3-rank-131-of-294) | Evans told the public in August 2022 that Robert Grogan had bought into Diamond Spring. Tucci seconded its agreement in 2023, and five months later Grogan and Gerard Tucci bought three Roche properties in one day | $3,500,000 for three properties |
+| 141 | [OW2](#ow2-rank-141-of-294) | The lenders' SEC filing says Ralph Lauren's building owes the greater of a minimum or 11.92% of gross revenue. On the revenue they counted, that's more than the audits show collected in 2021 and 2025 | $61,673 to $111,907 a year |
+| 200 | [OW1](#ow1-rank-200-of-294) | Tucci voted yes on a tax refund that sent $9,256.33 to 12 units of 800 Bloomfield Avenue, which his brother's investor group bought in December 2023. He later abstained on a refund to its 777 Nutley, LLC | $9,256.33 of $16,661.10 |
+| 269 | [OW4](#ow4-rank-269-of-294) | The post-office box on the 777 and Diamond Spring ownership forms gets the tax bills for 16 parcels in six towns | 16 parcels |
+
+<a id="ow3-rank-131-of-294"></a>
+#### OW3 (rank 131 of 294)
+
+- **In one line:** Evans told the public in August 2022 that Robert Grogan had bought into Diamond Spring. Tucci seconded its agreement in 2023, and five months later Grogan and Gerard Tucci bought three Roche properties in one day
+- **Amount:** $3,500,000 for three properties
+- **Strongest evidence:** [tracks/ownership.md](tracks/ownership.md)
+- **Innocent explanation:** Investors often partner on more than one deal, and nothing ties Gerard Tucci to Diamond Spring
+- **Confidence:** Facts Medium (evidence score 70%); it matters Medium; ordinary explanation possible
+- **What would settle it:** The LLCs' formation papers and member lists, and the date of the Roche contract
+
+<a id="ow2-rank-141-of-294"></a>
+#### OW2 (rank 141 of 294)
+
+- **In one line:** The lenders' SEC filing says Ralph Lauren's building owes the greater of a minimum or 11.92% of gross revenue. On the revenue they counted, that's more than the audits show collected in 2021 and 2025
+- **Amount:** $61,673 to $111,907 a year
+- **Strongest evidence:** [tracks/ownership.md](tracks/ownership.md)
+- **Innocent explanation:** The agreement may count only base rent, and a $2.5 million rent offset lowered 2021 revenue
+- **Confidence:** Facts Medium (evidence score 69%); it matters Medium; ordinary explanation possible
+- **What would settle it:** The financial agreement's definition of gross revenue and the owner's yearly audited statements
+
+<a id="ow1-rank-200-of-294"></a>
+#### OW1 (rank 200 of 294)
+
+- **In one line:** Tucci voted yes on a tax refund that sent $9,256.33 to 12 units of 800 Bloomfield Avenue, which his brother's investor group bought in December 2023. He later abstained on a refund to its 777 Nutley, LLC
+- **Amount:** $9,256.33 of $16,661.10
+- **Strongest evidence:** [tracks/ownership.md](tracks/ownership.md)
+- **Innocent explanation:** Overpayment refunds are routine, and the money may have gone to Roche or a title company that paid twice at closing
+- **Confidence:** Facts Medium (evidence score 74%); it matters Medium; ordinary explanation likely
+- **What would settle it:** The RES 223-24 refund checks with payee names
+
+<a id="ow4-rank-269-of-294"></a>
+#### OW4 (rank 269 of 294)
+
+- **In one line:** The post-office box on the 777 and Diamond Spring ownership forms gets the tax bills for 16 parcels in six towns
+- **Amount:** 16 parcels
+- **Strongest evidence:** [tracks/ownership.md](tracks/ownership.md)
+- **Innocent explanation:** A box can have more than one user, and owning property elsewhere is normal
+- **Confidence:** Facts Medium (evidence score 70%); it matters Low; ordinary explanation likely
+- **What would settle it:** Deed searches at the Essex, Morris and Ocean registers
 
 ## Checked and found normal
 
@@ -849,6 +987,18 @@ These leads were followed and came out ordinary. They are listed so that nobody 
 
 **The December 28 recheck of the top findings (model branch)**
 - The top findings were rechecked against current public sources ([WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md#checking-the-top-findings-against-public-sources-december-28-2026)). The debt statement, EPA water rating, aid applications, State supply figures, the ORD 3630 and 3631 notices and the missing minutes all still hold. The one correction was the 2018 State checklist score, which is now 48, not 53. That still meets the minimum.
+
+**Bodies around the Board (related-entities track)**
+- **Parking Authority.** None exists. Parking is the "Department of Public Works Parking Division" under Commissioner Scarpelli (nutleynj.org/parking, read December 29, 2026). No payments to or from an authority appear in the bill lists.
+- **Housing Authority.** No Township record I hold names one. One directory site lists a "Nutley Housing Authority", but I couldn't confirm it in an official source (left as a lead).
+- **Library.** Township payments met or exceeded the State's minimum library tax every year I checked: $1,624,383 paid in 2016 against a $1,191,611 minimum, and exactly the $1,851,813.10 minimum in 2025. In 2026 four quarterly payments of $508,290.25 cover the $2,033,161 minimum, plus $444,863.27 on July 7, 2026 that looks like the end of 2025.
+- **Board of Health.** The Township gave notice on June 8, 2023 (RES 139-23) that it would leave Montclair's health shared-service, and named its own health officer that September (September 5, 2023 minutes p.8).
+- **County block grant.** $215,000 for Ravine Avenue in 2024 is a routine County CDBG award (Patch, February 6, 2024).
+- **Insurance fund installments.** The Township's three 2025 payments match the fund's "collected" column. Every member except Belleville carried a fourth installment at year end.
+
+**Ownership (ownership track)**
+- **200 Metro Boulevard's owner.** It is the "ON3 DST", a Delaware statutory trust. Cantor Fitzgerald Income Trust held a 10% controlling interest in August 2022 and 37.17% on September 30, 2026 (SEC 424B3, accession 0000950170-22-018612; 10-Q, accession 0001193125-26-460364). The rest is sold to private investors. I found no tie to any official.
+- **Railroad Management Co. IV, LLC.** 17 payments totaling $18,581.55 from 2018 to 2024, then the RES 132-26 settlement. These look like crossing-licence fees for old rail land. I found no local owner or donor, and the settlement terms are already requested (T-6).
 
 ## Appendix: every records-request draft in the tracks
 
@@ -987,3 +1137,26 @@ None of these has been sent. Each is copied word for word from its track file. R
 <a id="t-11"></a>**T-11.** "The contracts, pay-to-play certifications (Form C-271 or equivalent) and business entity disclosures filed by Genova Burns LLC under RES 279-18, RES 317-19 and RES 49-21." *(Settles TR9.)*
 
 <a id="t-12"></a>**T-12.** To the Department of Community Affairs, Local Finance Board: "Any complaint, Notice of Investigation, Notice of Violation, Notice of Determination or advisory opinion under the Local Government Ethics Law naming an officer of the Township of Nutley, from 2012 to 2026."
+
+### Entities around the Board ([tracks/related_entities.md](tracks/related_entities.md))
+
+<a id="re-d-1"></a>**RE-D1.** **Township clerk:** the signed Shared Use Agreement with the Nutley Board of Education referred to in RES 138-23 and ORD 3519, 3527 and 3592, with any amendments, and the minutes of the January 22, 2024 joint meeting. (RE2)
+<a id="re-d-2"></a>**RE-D2.** **Township CFO:** the voucher, purchase order and account distribution for PO 26-01501 ($700,000, May 19, 2026), and the worksheet behind RES 155-26. (RE1)
+<a id="re-d-3"></a>**RE-D3.** **Township CFO:** any State grant award or acceptance of $150,000 for school facilities in 2025 or 2026, and its deposit record. (RE1)
+<a id="re-d-4"></a>**RE-D4.** **Township CFO:** the account distribution for every payment on PO 24-02000 (Zuccaro, Inc.) and any change orders to RES 78-24. (RE3)
+<a id="re-d-5"></a>**RE-D5.** **Nutley Board of Education:** the board resolution approving the Shared Use Agreement, and records of the district's receipt and use of the Township's $1,516,850. (RE2)
+<a id="re-d-6"></a>**RE-D6.** **Suburban Metro JIF:** the 2021 professional-services evaluation sheets, Resolution 13-24 with its roll call, and the 2025 and 2026 contract compensation memo. (RE4)
+<a id="re-d-7"></a>**RE-D7.** **Suburban Metro JIF:** payments to World Insurance Associates LLC and C. Walter Searle Insurance Agency for 2016 to 2026, by member. (RE5)
+<a id="re-d-8"></a>**RE-D8.** **Township clerk:** a list of One Nutley committee members by date, with any notices, agendas or notes of its meetings, and any State grant agreement or shared-service agreement for the 2024 three-town fire training grant. (RE6, RE7)
+
+### Ownership ([tracks/ownership.md](tracks/ownership.md))
+
+<a id="o-1"></a>- **O-1. RES 223-24 refunds.** To the Nutley Clerk: "The checks, vouchers or refund register entries, with payee names, issued under RES 223-24 (August 20, 2024) for Block 2100, Lot 9, Qualifiers C0001-C0009, C0108, C0109 and C0111 (800 Bloomfield Avenue), and the tax collector's overpayment worksheet for those accounts." *(Settles OW1.)*
+
+<a id="o-2"></a>- **O-2. 100 Metro Boulevard.** To the Nutley Clerk: "The Building 100 financial agreement and every amendment and assignment (including the assignment approved February 4, 2020 to LCI 100 Metro Urban Renewal, LLC); the annual audited financial statements or annual reports submitted under N.J.S.A. 40A:20-15 for 2020 through 2025; and any reconciliation of the annual service charge against gross revenue." *(Settles OW2.)*
+
+<a id="o-3"></a>- **O-3. Ownership of the Florham Park group's companies.** To the Nutley Clerk and Planning Board secretary: "Every statement of ownership (N.J.S.A. 40:55D-48.1) or business-entity disclosure filed by 777 Nutley, LLC, 413 Nutley, LLC, 800 Nutley, LLC, Diamond Spring Real Estate Investment and Diamond Springs Real Estate Investments, LLC, 2020 to date, and the purchase agreement or contract for 777 Bloomfield Avenue and 413 Kingsland Street." *(Settles OW3.)*
+
+<a id="o-4"></a>- **O-4. Rent Leveling Board file.** "The Rent Leveling Board file for 800 Bloomfield Avenue, 2024 to date, including any claim of exemption for new construction and Code Enforcement's finding." *(Adds to OW1.)*
+
+<a id="o-5"></a>- **O-5. Tax appeals.** To the Essex County Board of Taxation: "Petitions and judgments for tax years 2023 to 2026 for Nutley Block 2100 Lot 9 (all qualifiers), Block 2304 Lots 17 and 18 (all qualifiers), and Block 7400 Lots 1 and 13." *(Shows whether the group or its sellers appealed. The online appeal search was not reachable.)*

@@ -1,13 +1,13 @@
 # Weights and data fixes
 
-Written December 25, 2026, as the twenty-sixth review, and rescored in each review since. I measured how much each kind of evidence should count, repaired the payment lists, filled some gaps with labelled estimates and rescored every finding. There are now 290.
+Written December 25, 2026, as the twenty-sixth review, and rescored in each review since. I measured how much each kind of evidence should count, repaired the payment lists, filled some gaps with labelled estimates and rescored every finding. There are now 294.
 
 ## Answer
 
 - **The payment data had real holes.** About $12.2 million of payments were missing, and $3.3 million of payroll lines were counted as bills. Both are now fixed in a separate table.
 - **The findings mostly held.** About a dozen published totals moved, nearly all by about 5% or less. One firm's total was 24% too low, because I had missed misspelled versions of its name.
 - **Known schedules can fill some gaps.** School and sewer bills are paid in fixed amounts, so I can work out what two missing bill lists mostly held. That makes an innocent answer to the missing $770,000 for 777 Bloomfield Avenue more likely.
-- **Weights now rank every finding.** Sixteen of 290 score "High" on both scales after the six research tracks were merged on December 29, 2026. Before the merge it was fourteen of 231, and 26 before the error counts were rebuilt from tagged mistakes on December 28, 2026. Before the weights it was 28 of 127. The number moves a lot with one setting: my sums now stand at 0.76, under the line for "High". Last round they were at 0.78, and only thirteen findings made it. **Most of that jump is the line, not better evidence.** The same thing happened in the thirty-eighth review: nine older findings rose a grade, three of them into "High" on both, only because two new "not found" findings nudged that weight from 0.84 to 0.85.
+- **Weights now rank every finding.** Sixteen of 294 score "High" on both scales after the six research tracks were merged on December 29, 2026. Before the merge it was fourteen of 231, and 26 before the error counts were rebuilt from tagged mistakes on December 28, 2026. Before the weights it was 28 of 127. The number moves a lot with one setting: my sums now stand at 0.77, under the line for "High". Last round they were at 0.78, and only thirteen findings made it. **Most of that jump is the line, not better evidence.** The same thing happened in the thirty-eighth review: nine older findings rose a grade, three of them into "High" on both, only because two new "not found" findings nudged that weight from 0.84 to 0.85.
 - **The weights aren't a lie detector.** They would have flagged only one of the 35 past mistakes I tested. They show where to look first, not what is true.
 
 ## What I fixed in the data
@@ -82,10 +82,10 @@ Each finding gets three numbers, multiplied together:
 
 | Evidence | Weight | Where it comes from |
 |---|---:|---|
-| Printed words, votes and figures | 1.00 | Measured: 250 findings use it, and none failed because a page was misread |
+| Printed words, votes and figures | 1.00 | Measured: 252 findings use it, and none failed because a page was misread |
 | My transcript of a recording | 0.95 | My judgment. I checked the key quotes with a second, stronger program |
-| Two names, dates or IDs match | 0.75 | Measured: 6 of 25 needed correcting |
-| My own sums and comparisons | 0.76 | Measured: 21 of 90 |
+| Two names, dates or IDs match | 0.78 | Measured: 6 of 28 needed correcting |
+| My own sums and comparisons | 0.77 | Measured: 21 of 91 |
 | "Not found" | 0.91, then cut again for missing records | Measured: 8 of 95 |
 | Outside records | 0.90 | My judgment. The script can't recheck them |
 | My reading of a law | 0.70 | My judgment. No lawyer or State office has confirmed any |
@@ -107,9 +107,9 @@ Each finding gets three numbers, multiplied together:
 
 Rank isn't the same as urgency. Letters 1 and 9 still go first, because one receipt can settle ZZ and a federal deadline falls on December 31.
 
-**How steady is the ranking?** I changed every weight at random 2,000 times. The top 14 stayed in the top 30 at least 57% of the time, and the whole top 20 at least 2% of the time. (I had written 98% for all 20, and that stopped being true when I added findings.) Below about rank 25 it is close to a toss-up, so don't read much into small differences there.
+**How steady is the ranking?** I changed every weight at random 2,000 times. The top 14 stayed in the top 30 at least 57% of the time, and the whole top 20 at least 15% of the time. (I had written 98% for all 20, and that stopped being true when I added findings.) Below about rank 25 it is close to a toss-up, so don't read much into small differences there.
 
-**Would it have caught my mistakes?** Almost never. I scored each past mistake without letting it count toward its own weight. Only one of the 35 fell below the middle score: TT, the tax-deal shortfall, which also leaned on my reading of a law. The weights had moved it out of my top ten before I found the innocent answer. All 35 came from sums, matches or missing records, but 192 of the 290 findings rest on at least one of those. Checking the source is still the only real test.
+**Would it have caught my mistakes?** Almost never. I scored each past mistake without letting it count toward its own weight. Only one of the 35 fell below the middle score: TT, the tax-deal shortfall, which also leaned on my reading of a law. The weights had moved it out of my top ten before I found the innocent answer. All 35 came from sums, matches or missing records, but 196 of the 294 findings rest on at least one of those. Checking the source is still the only real test.
 
 ## My errors this round corrected
 
@@ -419,3 +419,15 @@ The model branch and the five research tracks (fund flows, procurement, payroll,
 - **"High" on both scales:** sixteen of 283, up from fourteen of 231. The two new ones are RRR and FF1. The top ten did not change.
 - **Steadiness:** the top 14 stayed in the top 30 at least 57% of the time, and the whole top 20 at least 2%. More findings crowd the top 30, so the order below the top ten is less steady than before.
 - **Labels:** every label is unique. The build now accepts three label shapes: letters only (for example QQQQQQQQQ), two letters and a number with an optional lower-case letter (FF1, PR1, PY0a, TR10), and numbers.
+
+## Merging the related-entities, ownership and connection-map branches (December 29, 2026)
+
+Three more branches were merged into `boc-research-combined`: `research-related-entities` (RE1 to RE7), `research-ownership` (OW1 to OW4) and `research-connections` (the connection map and [CONNECTIONS.md](CONNECTIONS.md)).
+
+- **Findings:** 283 before, 294 after. Each branch's index rows were kept as written, and every finding was rescored together.
+- **Weights:** more findings now use each kind of evidence, so the measured weights are sums and comparisons 0.77 (21 of 91), "not found" 0.91 (8 of 95) and matches 0.78 (6 of 28).
+- **"High" on both scales:** still sixteen of 294. The top ten did not change: 8, JJJJ, EEEE, BBBBB, CCCCC, VVVVV, WWWW, XXX, NNNNN, PPPPPPP.
+- **Where the new findings rank:** RE2 68, RE1 97, OW3 131, OW2 141, RE3 186, OW1 200, RE6 221, RE4 240, RE5 241, OW4 269, RE7 290.
+- **Steadiness:** the top 14 stayed in the top 30 at least 57% of the time, and the whole top 20 at least 15% of the time (it was 2%).
+- **Connection map:** rebuilt with `build_network.py`, which now reads the RE and OW findings. It has 3,624 nodes and 8,818 edges (was 3,613 and 8,781).
+- **All areas of concern:** every "rank N of 283" label in [ALL_AREAS_OF_CONCERN.md](ALL_AREAS_OF_CONCERN.md) now shows the current rank of 294, and the eleven new findings and their 13 draft records requests were added there. None of the drafts has been sent.

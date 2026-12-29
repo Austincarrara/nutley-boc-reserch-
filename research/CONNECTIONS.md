@@ -8,8 +8,8 @@ Everything here comes from public records: Township minutes, agendas, resolution
 
 `research/build_network.py` reads the database and the ELEC files and writes two tables:
 
-- `data/network_nodes.csv`: 3,613 nodes. They are 1,104 firms, 969 people, 819 measures, 283 findings, 169 companies (from business filings), 151 public bodies, 70 properties, 40 political committees and 8 officials.
-- `data/network_edges.csv`: 8,781 edges. Each one has a source.
+- `data/network_nodes.csv`: 3,624 nodes. They are 1,104 firms, 969 people, 819 measures, 294 findings, 169 companies (from business filings), 151 public bodies, 70 properties, 40 political committees and 8 officials.
+- `data/network_edges.csv`: 8,818 edges. Each one has a source. (Rebuilt December 29, 2026 after the related-entities and ownership tracks were merged, so the eleven RE and OW findings are in the map.)
   - Votes: 3,213 voted_on, 374 absent_for and 19 abstained_on edges, plus 819 sponsored.
   - Money and contracts: 894 awarded_contract, 888 donated_to (from committee reports), 628 paid_by_township, 64 vendor_reported_gift (a gift a vendor itself reported to ELEC) and 48 reported_contract_with.
   - Jobs, roles and ownership: 369 employed_by, 185 income_from, 175 appointed_to, 175 owns and 124 officer_of.

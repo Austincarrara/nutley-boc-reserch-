@@ -8213,7 +8213,7 @@ edge_id,source_id,target_id,type,amount,count,first_date,last_date,confidence,ma
 8212,P:DEYANIRA BARTLETT|principal,P:DEYANIRA BARTLETT|township,same_person,,1,,,probable,name + same firm,,second identifier: both records name Deyanira Municipal Solutions Llc
 8213,P:SALVATORE CORVINO|land_use,P:SALVATORE CORVINO|principal,possibly_same_as,,1,,,possible,same first and last name; no second identifier,,name match only: 2026-12-02_planning_board_Planning_Board_resolutions_PB_Resolutions_-_12-2-26_f9b2d2.pdf p.5 | FDSFiles_11.pdf p.57
 8214,P:SALVATORE CORVINO|land_use,P:SALVATORE CORVINO|township,possibly_same_as,,1,,,possible,same first and last name; no second identifier,,name match only: 2026-12-02_planning_board_Planning_Board_resolutions_PB_Resolutions_-_12-2-26_f9b2d2.pdf p.5 | State financial disclosure FDSFiles_11.pdf p.56
-8215,P:SALVATORE CORVINO|principal,P:SALVATORE CORVINO|township,same_person,,1,,,probable,name + same firm,,"second identifier: both records name Cor-Con Detailing Services, LLC, 332 Leonard Street, LLC, Salvatore Corvino Architect & Planner, LLC"
+8215,P:SALVATORE CORVINO|principal,P:SALVATORE CORVINO|township,same_person,,1,,,probable,name + same firm,,"second identifier: both records name Salvatore Corvino Architect & Planner, LLC, 332 Leonard Street, LLC, Cor-Con Detailing Services, LLC"
 8216,P:MARC CALICCHIO|principal,P:MARC CALICCHIO|township,same_person,,1,,,probable,name + same firm,,second identifier: both records name Td Bank
 8217,P:MICHELLE ALBERT|nonprofit,P:MICHELLE ALBERT|township,possibly_same_as,,1,,,possible,same first and last name; no second identifier,,name match only: IRS return 202602399349301755 (2025); data/shared_officers.csv | State financial disclosure FDSFiles_11.pdf p.65
 8218,P:BARRY KOZYRA|principal,P:BARRY KOZYRA|township,same_person,,1,,,probable,name + same firm,,"second identifier: both records name Kozyra & Hartz, LLC"
@@ -8780,3 +8780,40 @@ edge_id,source_id,target_id,type,amount,count,first_date,last_date,confidence,ma
 8779,C:ELECTIONFUNDOFRALPHCAPUTO,X:PR1,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/procurement.md (finding PR1); data/findings_index.csv
 8780,F:NISIVOCCIA,X:PR2,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/procurement.md (finding PR2); data/findings_index.csv
 8781,F:FIRESAFETYSERVICES,X:PR2,appears_in_finding,,1,,,documented,name in the finding,,research/tracks/procurement.md (finding PR2); data/findings_index.csv
+8782,O:EVANS,X:RE1,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/related_entities.md (finding RE1); data/findings_index.csv
+8783,O:EVANS,X:RE3,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/related_entities.md (finding RE3); data/findings_index.csv
+8784,F:ZUCCARO,X:RE3,appears_in_finding,,1,,,documented,name in the finding,,research/tracks/related_entities.md (finding RE3); data/findings_index.csv
+8785,O:TUCCI,X:RE4,appears_in_finding,,1,,,documented,name in the finding,,research/tracks/related_entities.md (finding RE4); data/findings_index.csv
+8786,F:MAUROTUCCI,X:RE4,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/related_entities.md (finding RE4); data/findings_index.csv
+8787,P:CAROL PIRO|donor,X:RE4,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/related_entities.md (finding RE4); data/findings_index.csv
+8788,P:ALAN GENITEMPO|donor,X:RE4,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/related_entities.md (finding RE4); data/findings_index.csv
+8789,P:JAY PIRO|donor,X:RE4,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/related_entities.md (finding RE4); data/findings_index.csv
+8790,P:ALAN GENITEMPO|township,X:RE4,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/related_entities.md (finding RE4); data/findings_index.csv
+8791,P:MAURO TUCCI|township,X:RE4,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/related_entities.md (finding RE4); data/findings_index.csv
+8792,P:ALAN GENITEMPO|principal,X:RE4,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/related_entities.md (finding RE4); data/findings_index.csv
+8793,P:MAURO TUCCI|principal,X:RE4,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/related_entities.md (finding RE4); data/findings_index.csv
+8794,P:ALAN GENITEMPO|nonprofit,X:RE4,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/related_entities.md (finding RE4); data/findings_index.csv
+8795,O:TUCCI,X:RE5,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/related_entities.md (finding RE5); data/findings_index.csv
+8796,P:ROBERT SEARLE|donor,X:RE5,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/related_entities.md (finding RE5); data/findings_index.csv
+8797,O:TUCCI,X:RE6,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/related_entities.md (finding RE6); data/findings_index.csv
+8798,O:EVANS,X:RE6,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/related_entities.md (finding RE6); data/findings_index.csv
+8799,O:SCARPELLI,X:RE6,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/related_entities.md (finding RE6); data/findings_index.csv
+8800,O:PETRACCO,X:RE6,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/related_entities.md (finding RE6); data/findings_index.csv
+8801,O:KELLY,X:RE6,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/related_entities.md (finding RE6); data/findings_index.csv
+8802,O:KELLY,X:RE7,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/related_entities.md (finding RE7); data/findings_index.csv
+8803,O:TUCCI,X:OW1,appears_in_finding,,1,,,documented,name in the finding,,research/tracks/ownership.md (finding OW1); data/findings_index.csv
+8804,O:EVANS,X:OW1,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/ownership.md (finding OW1); data/findings_index.csv
+8805,P:ROBERT GROGAN|principal,X:OW1,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/ownership.md (finding OW1); data/findings_index.csv
+8806,F:777NUTLEY413NUTLEY,X:OW1,appears_in_finding,,1,,,documented,name in the finding,,research/tracks/ownership.md (finding OW1); data/findings_index.csv
+8807,F:LCI100METROURBANRENEWAL,X:OW2,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/ownership.md (finding OW2); data/findings_index.csv
+8808,O:TUCCI,X:OW3,appears_in_finding,,1,,,documented,name in the finding,,research/tracks/ownership.md (finding OW3); data/findings_index.csv
+8809,O:EVANS,X:OW3,appears_in_finding,,1,,,documented,name in the finding,,research/tracks/ownership.md (finding OW3); data/findings_index.csv
+8810,P:GERARD TUCCI|donor,X:OW3,appears_in_finding,,1,,,documented,name in the finding,,research/tracks/ownership.md (finding OW3); data/findings_index.csv
+8811,F:GERARDTUCCI,X:OW3,appears_in_finding,,1,,,documented,name in the finding,,research/tracks/ownership.md (finding OW3); data/findings_index.csv
+8812,P:ROBERT GROGAN|principal,X:OW3,appears_in_finding,,1,,,documented,name in the finding,,research/tracks/ownership.md (finding OW3); data/findings_index.csv
+8813,P:GERARD TUCCI|principal,X:OW3,appears_in_finding,,1,,,documented,name in the finding,,research/tracks/ownership.md (finding OW3); data/findings_index.csv
+8814,F:800NUTLEY,X:OW3,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/ownership.md (finding OW3); data/findings_index.csv
+8815,F:DIAMONDSPRINGREALESTATEINVESTMENT,X:OW3,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/ownership.md (finding OW3); data/findings_index.csv
+8816,F:777NUTLEY413NUTLEY,X:OW3,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/ownership.md (finding OW3); data/findings_index.csv
+8817,F:DIAMONDSPRINGREALESTATEINVESTMENT116HARRISONSTREET,X:OW3,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/ownership.md (finding OW3); data/findings_index.csv
+8818,P:GERARD TUCCI|family,X:OW3,appears_in_finding,,1,,,documented,name in the finding,,research/tracks/ownership.md (finding OW3); data/findings_index.csv
