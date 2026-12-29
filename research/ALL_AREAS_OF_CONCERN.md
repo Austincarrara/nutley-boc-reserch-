@@ -6,6 +6,9 @@ Merged December 29, 2026 from the model branch and the five research tracks (fun
 
 **Ranks.** "Rank" is each finding's place among all 283 labelled findings in [data/findings_index.csv](data/findings_index.csv), scored with the tagged-mistake weights described in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md#merging-the-six-research-tracks-december-29-2026). The score combines how firm the facts are, how much is at stake and how strong the innocent explanation is. It shows where to look first, not what is true. "Evidence score" is the model's chance that the facts hold as written.
 
+
+> **Added December 29, 2026 (related-entities track).** Seven new findings, RE1 to RE7, cover the One Nutley school money, the joint insurance fund, and the bodies around the Board. They are in [tracks/related_entities.md](tracks/related_entities.md) and the index, which now holds 290 findings. The "rank N of 283" labels below date from before they were added. Current ranks are in [LOOK_UP.md](LOOK_UP.md).
+
 ## Executive summary
 
 - **What this covers.** 72 areas of concern in six groups: all 52 findings from the five new tracks, plus the 20 earlier findings that rank in the top 20 or score "High" on both scales. The other earlier findings are in [FINDINGS.md](FINDINGS.md) and [LOOK_UP.md](LOOK_UP.md).
