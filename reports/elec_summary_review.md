@@ -116,7 +116,7 @@ the term of that contract". 19:44A-20.8 requires the Township to get a written c
    $500 gifts in 2019-2020 (rows 500, 888, 1065, 1066). None falls within a year before a resolution naming the
    firm.
 
-The report's timing table has 20 rows: 6 for Antonelli Kantor Rivera and 8 for O'Toole Scrivo (above). Of the
+The report's timing table now has 32 rows (corrected 2026-12-29, second review: this paragraph said 20). 12 of them are not contract matches. Ten pair Commissioner Evans's own gifts to his committee with resolutions that appoint him or introduce his budget. One pairs a recycling coordinator's gift with his designation (RES 35-13), and one pairs a resident's gift with his tax exemption (RES 297-25). The table's new column `resolution_is_contract` marks them. The 20 contract rows are 6 for Antonelli Kantor Rivera and 8 for O'Toole Scrivo (above). Of the
 other 6, five are gifts from people who listed a firm as employer (Turn Out Uniforms, Verizon, C. Walter Searle
 Agency), two of them before contracts the agenda calls "fair and open" and one before a bid. The sixth is
 Turn Out Uniforms itself giving Petracco $200 on 2025-10-02 (row 292), 110 days before RES 11-26 (2026-01-20),

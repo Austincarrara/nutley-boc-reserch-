@@ -23,7 +23,7 @@ Of the 336 measure numbers it cites, 281 have roll-call votes in our ledger, 42 
 | 2025-01-07 | ORD 3575 | Acquisition of Block 2304, Lots 18 and 17 from "777 Nutley, LLC and 413 Nutley, LLC, as the owners and collective seller" (`2024-12-17_ordinance_BOC_Ord_3575_Intro_4560d6.pdf` p.1) | 4 AYE; Tucci "Abstain." (same minutes, p.24) |
 | 2025-01-07 | RES 1-25 | "an Installment Purchase Agreement with 777 Nutley, LLC and 413 Nutley, LLC", which includes "the required building and property renovation" (minutes p.35) | 4 AYE, Tucci ABSTAIN (minutes p.36; certified form in `2025-02-04_resolution_BOC_Resolutions_-_2-4-25_aca804.pdf` p.1) |
 | 2025-01-21 | RES 13-25 | "issuance of not exceeding $8,000,000 Bond Anticipation Notes". Evans: "The first interest payment associated with this would be in 2026, which would be covered by the lease agreement with 777, so it won't affect the municipal budget." (`2025-01-21_minutes_BOC_Meeting_Minutes_-_1-21-25_9219d1.pdf` p.11) | 4 AYE; Tucci "Abstained." (p.12) |
-| 2025-12-16 | RES 379-25 | Refund of land use application fees "to 777 Nutley, LLC and 789 Bloomfield C95, LLC in the amount of $1,750.00" (`2025-12-16_resolution_BOC_Resolutions_-_12-16-25_81f7ef.pdf` p.52) | Evans, Scarpelli, Petracco AYE; Tucci ABSTAIN; Kelly absent (same file, p.52) |
+| 2025-12-16 | RES 379-25 | Refund of land use application fees "to 777 Nutley, LLC and 789 Bloomfield C95, LLC in the amount of $1,750.00" (`2025-12-16_agenda_BOC_Agenda_-_12-16-25_a9deda.pdf` p.2; the resolution, p.52, says "to 777 Nutley LLC and 789 Bloomfield C95 LLC"; citation corrected 2026-12-29) | Evans, Scarpelli, Petracco AYE; Tucci ABSTAIN; Kelly absent (same file, p.52) |
 
 **The law on the bond vote.** "A bond ordinance shall be finally adopted by the recorded affirmative votes of
 at least 2/3 of the full membership of the governing body" (N.J.S.A. 40A:2-17). Two-thirds of five is 3.33, so
@@ -44,7 +44,7 @@ four votes were needed. ORD 3574 passed with exactly four.
 | 2025-07-15 | 25-00890 | $455,000.00 | `2025-07-15_bill_list_BOC_Bill_List_-_7-15-25_a4c813.pdf` p.1 |
 | 2025-08-05 | 25-00890 | $1,110,000.00 | `2025-08-05_bill_list_BOC_Bill_List_-_8-5-25_ebf328.pdf` p.2 |
 | 2025-09-02 | 25-00890 | $762,366.00 | `2025-09-02_bill_list_BOC_Bill_List_-_9-2-25_d94322.pdf` p.1 |
-| **2025 total** | | **$9,030,000.00** | matches the explorer's figure |
+| **2025 total** | | **$9,030,000.00** | matches the explorer's figure. The 2025 audit shows the full $9,800,000 disbursed for ORD 3574 in 2025 (C-3, p.113; checked against the original PDF). The remaining $770,000 was therefore paid outside the posted bill lists (added 2026-12-29) |
 | 2026-02-03 | 26-00157 | $1,750.00 (the RES 379-25 refund amount) | `2026-02-03_bill_list_BOC_Bill_List_-_2-3-26_fb6aab.pdf` p.1 |
 | **2026-12-01 (new since Nov 5)** | 26-04166 | **$15,000.00** | `2026-12-01_bill_list_BOC_Bill_List_-_12-1-26_58ec8c.pdf` p.2 |
 
@@ -98,7 +98,7 @@ dependent child of a local government officer or employee residing in the same h
 Grogan, Canella and Gambino. This review first listed that as not checked. The Planning Board application
 confirms it (`2025-08-27_planning_board_Planning_Board_attachment_777-789_Bloomfield_Avenue_5ad221.pdf` p.2),
 and Gerard Tucci signed the Dec 1, 2025 deed as Managing Member of both sellers (Essex County Register,
-instrument 2026000770). No record opened says which of the four is Commissioner Tucci's brother. The full
+instrument 2026000770). No record opened says which of the four is Commissioner Tucci's brother. (Added 2026-12-29, pointers only: ELEC lists a Gerard Tucci whose employer is Newark Pool Co., the business the commissioner disclosed as his own (`FDSFiles_20.pdf` p.10). A commercial directory (myhomepro.org) lists Gerard Tucci as owner of Nutley Pools, 682 Passaic Avenue. *The Observer* (Nov 24, 2015) names Thomas Tucci Jr. as a brother.) The full
 account is in `who_sells_to_whom.md`, section 2.1.
 A Gerard Tucci is also named in RES 43-26 (2026-03-03, Tucci's agenda section): "Gerard Tucci… was the
 high bidder" for a surplus "2020 CAN-AM Defender" at "$200.00"
@@ -121,6 +121,9 @@ abstained on one item. The record never states his reason.
   AYE on that award (`2025-12-16_resolution_BOC_Resolutions_-_12-16-25_81f7ef.pdf` p.15).
   Inglesino Taylor was also paid on the bill lists of June 3, June 17 and Oct 7, 2025. Tucci voted on each of
   those lists, and the transcripts record no exception for Inglesino Taylor (minutes p.10, p.14 and p.6).
+- 2025-12-02: "Aye, with the exception of Item Number 25-04024." (`2025-12-02_minutes_BOC_Minutes_-_12-2-25_4d9c5b.pdf` p.5).
+  The item is "GUARDIAN TITLE SERVICES, LLC 24,442.00" (`2025-12-02_bill_list_BOC_Bill_List_-_12-2-25_77d4b9.pdf` p.2),
+  the day after the Dec 1, 2025 deed for 777 Bloomfield Avenue. The bill list does not say what it was for (added 2026-12-29).
 
 ## 3. Diamond Spring (records only; no Tucci interest is stated anywhere)
 

@@ -104,12 +104,17 @@ def members(conn: sqlite3.Connection) -> list[dict]:
 
 
 def leads(conn: sqlite3.Connection) -> list[dict]:
-    """Rows of the report's timing table where ELEC lists the firm itself as the giver."""
+    """Rows of the report's timing table where ELEC lists the firm itself as the giver and the resolution is a contract.
+
+    Corrected 2026-12-29 (second review): the table also held 12 rows that pair a member's own gifts to his committee,
+    or a resident's gift, with a resolution that only names the same person (appointments, a budget introduction, a
+    recycling-coordinator designation, a tax exemption). They are not gifts from a firm near a contract."""
     path = ROOT / "reports" / "campaign_timing.csv"
     if not path.exists():
         return []
     with path.open(encoding="utf-8") as fh:
-        return [r for r in csv.DictReader(fh) if r["giver_is"] == "the giver"]
+        return [r for r in csv.DictReader(fh) if r["giver_is"] == "the giver"
+                and r.get("resolution_is_contract", "yes") == "yes"]
 
 
 def modules() -> list[tuple[str, int, str]]:
@@ -254,7 +259,10 @@ def page(today: str, tests: str, evals: str) -> str:
         f"${pay777[1] or 0:,.2f} of that on {pay777[0]} bill-list lines in 2025. Commissioner Tucci, who told the public that a "
         f"brother belongs to the group that bought it, abstained on {votes777['abstained on this item']} of those items, was "
         f"absent for {votes777['absent']}, and voted aye on the whole list for {votes777['aye on the whole list']}; no minutes "
-        f"are online for the other {votes777['no minutes online']} (<code>who_sells_to_whom.md</code>, section 2.1).",
+        f"are online for the other {votes777['no minutes online']} (<code>who_sells_to_whom.md</code>, section 2.1). "
+        "The 2025 audit shows the whole $9,800,000 disbursed for Ord. 3574 in 2025 ($8,000,000 of notes and "
+        "$1,800,000 from the Capital Improvement Fund; C-3, p.113, checked against the original PDF), so the rest was "
+        "paid outside the posted bill lists, most likely at the Dec 1, 2025 closing (added 2026-12-29).",
         (f"<b>PB Nutclif Master, LLC (the former Roche site)</b> was paid ${nut[1]:,.2f} on {nut[0]} bill-list lines "
          f"({nut[2][:4]}–{nut[3][:4]}), including a ${nut_po['20-01690']:,.2f} property-tax refund in 2020 (RES 130-20) "
          f"and ${nut_po['25-01885']:,.2f} under a June 2025 settlement (RES 144-25), after the Essex County "

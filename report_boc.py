@@ -2542,10 +2542,19 @@ def contributions_section(conn: sqlite3.Connection) -> str:
                     continue
                 listed.add((rn, mid, rdate))
                 timing.append((gdate, when, "the giver" if b.startswith("contributor") else "an employee of", cell(nm, 40),
-                               m(amt), k, mid, rdate, cell(desc, 110), says, period, rn))
+                               m(amt), k, mid, rdate, cell(desc, 110), says,
+                               "yes" if _CONTRACT_WORDS.search(desc or "") else "no", period, rn))
     timing.sort(key=lambda r: (r[7], r[0]))
+    # Corrected 2026-12-29 (second review): a name match also pairs a member's own gifts to his committee with the
+    # resolutions that name him (appointments, budget introductions), and residents with resolutions that only name
+    # them (a designation, a tax exemption). Those are not contracts; the new column says which rows are.
+    n_con = sum(1 for r in timing if r[10] == "yes")
     out.append(f"\n**Timing to check: {len(timing)} gifts made within 365 days before a resolution naming the same "
                "payee, or during the term a non-fair-and-open award states**, while the recipient sat on the Board. "
+               f"{n_con} of these rows pair a gift with a contract, an extension, an agreement or a change order; the other "
+               f"{len(timing) - n_con} pair it with a resolution that only names the same person (an appointment, a "
+               "budget introduction, a designation or a tax exemption) and are not contract matches (corrected "
+               "2026-12-29: the column 'Resolution is a contract' was added). "
                "N.J.S.A. 19:44A-20.5 (current text, as amended by "
                "P.L.2023, c.30) says a municipality \"shall not enter into a contract having an anticipated value in "
                "excess of $17,500 ... with a business entity, except a contract that is awarded pursuant to a fair "
@@ -2571,13 +2580,17 @@ def contributions_section(conn: sqlite3.Connection) -> str:
                "stored here. Only ELEC can decide a violation (N.J.S.A. 19:44A-20.10 and 20.11 set the penalties). "
                "**None of this is a finding that a law was broken.**\n")
     out.append(table(["Gift date", "When", "Giver is", "Name in ELEC", "Amount ($)", "To", "Resolution", "Adopted",
-                      "Resolution (agenda description)", "Agenda says", "Rules in force", "Sheet row"], timing))
+                      "Resolution (agenda description)", "Agenda says", "Resolution is a contract", "Rules in force",
+                      "Sheet row"], timing))
     write_csv("campaign_timing.csv",
               ["gift_date", "when", "giver_is", "name_in_elec", "amount", "recipient", "resolution", "resolution_date",
-               "agenda_description", "agenda_says", "rules_in_force", "sheet_row"], timing)
+               "agenda_description", "agenda_says", "resolution_is_contract", "rules_in_force", "sheet_row"], timing)
     return "\n".join(out)
 
 
+# A resolution that awards, extends, amends or changes a contract (added 2026-12-29, second review).
+_CONTRACT_WORDS = re.compile(r"\b(award|contract|change order|extension|extend|agreement|bid|purchase|lease|"
+                             r"professional services|proposal)", re.I)
 _PO = re.compile(r"\b(\d{2})-?(\d{5})\b")          # "25-00890", also printed "2500890"
 _PAYEE_FILLER = {"OF", "THE", "AND", "ACCT", "ACCOUNT", "CO", "COMPANY", "INC", "LLC", "CORP", "CORPORATION", "NJ",
                  "NEW", "JERSEY", "LTD", "LP", "PC", "PA"}

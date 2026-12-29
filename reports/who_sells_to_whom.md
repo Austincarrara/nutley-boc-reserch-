@@ -156,7 +156,8 @@ The 2025 payments add up to $9,030,000, which is $770,000 less than the price. N
 
 **What the records don't show**
 
-- No record opened says which of the four owners is Commissioner Tucci's brother. The commissioner said a brother "is part of an investment group who actually purchased that property". The ownership form lists a Gerard Tucci with 25%, and the Planning Board's minutes say the owners' lawyer "introduced Mr. Gerard Tucci as the representative for the owners" (`2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf` p.2).
+- No record opened says which of the four owners is Commissioner Tucci's brother. The commissioner said a brother "is part of an investment group who actually purchased that property" (`2025-09-16_minutes_BOC_Minutes_-_9-16-25_c9bd55.pdf` p.49). The ownership form lists a Gerard Tucci with 25%, and the Planning Board's minutes say the owners' lawyer "introduced Mr. Gerard Tucci as the representative for the owners" (`2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf` p.2). *Added 2026-12-29 (second review), pointers, not proof:* ELEC lists a Gerard Tucci of Nutley, "business owner" or "management" at Newark Pool Co., as giving to Commissioner Tucci's committees (six gifts, 2012–2016); the commissioner's own 2020 disclosure statement lists "Newark Pool Co. DBA Nutley Pool and Spa" as his business interest (`FDSFiles_20.pdf` p.10); and a commercial business directory (myhomepro.org) lists Gerard Tucci as owner of Nutley Pools, 682 Passaic Avenue. A 2015 newspaper item names another brother, Thomas Tucci Jr. (The Observer, Nov 24, 2015). None of these says Gerard Tucci is the brother; a deed, a probate record or the LLC's filings would.
+- The Dec 2, 2025 bill list, the day after the deed, pays Guardian Title Services, LLC $24,442.00 (P.O. 25-04024) from the Revenue and Finance column, where every 777 payment was charged; Commissioner Tucci voted "Aye, with the exception of Item Number 25-04024" (`2025-12-02_minutes_BOC_Minutes_-_12-2-25_4d9c5b.pdf` p.5). The bill list doesn't say what it was for; a title charge for the 777 closing is likely but not shown (added 2026-12-29).
 - Commissioner Evans said Commissioner Tucci abstained "on every item of the payments". The table above shows three lists where the minutes record a plain "aye".
 - The appraisal, the purchase agreement, the renovation bills and the lease to the school district aren't online.
 
@@ -800,7 +801,7 @@ A brother isn't "immediate family" under that definition. Whether an official ha
 
 Ask the Municipal Clerk for these under the Open Public Records Act (OPRA):
 
-1. **777 Bloomfield Avenue:** the appraisal, the installment purchase agreement, the renovation bills and progress certificates, the record of the last $770,000, and the lease to the Board of Education.
+1. **777 Bloomfield Avenue:** the appraisal, the installment purchase agreement, the renovation bills and progress certificates, the closing statement showing how the last $770,000 was paid outside the posted bill lists (the 2025 audit shows it disbursed in 2025), the Guardian Title invoice behind P.O. 25-04024, and the lease to the Board of Education.
 2. **Who owns the firms that win bids:** the ownership statement each bidder must file (N.J.S.A. 52:25-24.2). It would name the owners of F. Basso Jr. and the paving, roofing and field contractors.
 3. **Who owns the redevelopers:** the ownership pages of the applications and agreements of Nutley Town Center Redevelopers, Soho Park Realty and ORO NJ.
 4. **Liquor licences:** the ownership pages of the transfer applications, and any stated price.
