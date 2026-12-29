@@ -78,7 +78,7 @@ One co-owner, Joseph Haines, is an architect whose firm the Township hires. The 
 - **The printer.** No single payment was over $5,079, so each stayed far below any limit. But the year's total passed Nutley's $17,500 limit in 2014, 2016 and 2017.
 - **The fence company.** In 2026 it was paid $15,317.78, its most since 2012. Cafone gave Tucci $250 on April 9, 2024, and Tucci's department runs the parks.
 
-**In fairness.** Both members told the State about their firms, which is how I found them. The Zoning Board has no say over printing or fences. Print jobs are many and small, and the limit covers similar purchases, not everything one firm sells. I found no sign that either member took part in a purchase.
+**In fairness.** Both members told the State about their firms, which is how I found them. The Zoning Board has no say over what the Township buys. It does decide residents' fence cases, and Cafone usually steps aside on those ([KKKKKKKKK](NEW_WAYS_TO_FIND_TIES.md)). I first wrote that the board has no say over fences, which was wrong. Print jobs are many and small, and the limit covers similar purchases, not everything one firm sells. I found no sign that either member took part in a purchase.
 
 **What would settle it:** the quotes for the printing work in 2014, 2016 and 2017, and for the 2026 fence orders.
 

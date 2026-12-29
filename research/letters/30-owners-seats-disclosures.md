@@ -27,6 +27,8 @@ Please send me electronic copies of these records.
 7. Any notice that C. Walter Searle Insurance Agency was joining World Insurance Associates, and the ownership and contribution forms handed in with the awards of November 30, 2021, November 14, 2022, October 17, 2023 and October 15, 2024.
 8. Any written disclosure by Commissioner Petracco about business with the Searle agency, and by Commissioner Tucci about 777 Bloomfield Avenue.
 9. The ownership disclosure filed by Nutley Town Center Redevelopers Urban Renewal Entity, LLC.
+10. The audio recordings of the Zoning Board meetings of April 16, 2018, September 16, October 21 and November 18, 2019, September 21, 2020, July 19 and November 15, 2021, September 18, 2023 and October 21, 2024, and any roll-call sheet from those nights.
+11. For each fence variance the Zoning Board approved since July 1, 2019: the fence or construction permit, showing the contractor's name. Homeowners' phone numbers and e-mail addresses may be removed.
 
 Home addresses may be redacted. If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
 

@@ -2,7 +2,7 @@
 
 **In a hurry?** The [front page](README.md) is shorter and points you to the right place. This page is the full guide.
 
-This folder holds 40 rounds of research on the Nutley Board of Commissioners: 43 reports, 227 labelled findings and 223 tables. This page says what to read first and how to read it.
+This folder holds 41 rounds of research on the Nutley Board of Commissioners: 44 reports, 230 labelled findings and 225 tables. This page says what to read first and how to read it.
 
 **Want the story instead of a list?** Read [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md). It follows ten episodes from the first vote to the last payment, and says who decided, who came out ahead and who paid.
 
@@ -45,7 +45,7 @@ The letters are drafts, [one page each](letters/README.md). None has been sent.
 
 - **One finding:** findings B to J have letters only in [FINDINGS.md](FINDINGS.md). For the rest, search the report for the letters. For the grades, open [`data/findings_index.csv`](data/findings_index.csv). GitHub shows it as a table with a search box.
 - **A person, firm or place:** open [LOOK_UP.md](LOOK_UP.md), which sorts every finding by name and topic. GitHub's own search box only covers the project's main branch, and this folder isn't there yet.
-- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 223 tables holds and which report uses it.
+- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 225 tables holds and which report uses it.
 - **A topic:** use the list below.
 
 | Topic | Report |
@@ -79,6 +79,7 @@ The letters are drafts, [one page each](letters/README.md). None has been sent.
 | Who owns the vendors, who sits on the boards, and disclosures | [OWNERS_SEATS_AND_DISCLOSURES.md](OWNERS_SEATS_AND_DISCLOSURES.md) |
 | The Prism deal and the data center, start to finish | [PRISM_DEAL.md](PRISM_DEAL.md) |
 | The people and firms behind the Prism deal | [PRISM_PEOPLE.md](PRISM_PEOPLE.md) |
+| New ways to find ties, and what board members stepped aside from | [NEW_WAYS_TO_FIND_TIES.md](NEW_WAYS_TO_FIND_TIES.md) |
 | Who gains from the ON3 tax deals, and how to research it yourself | [WHO_BENEFITS_FROM_ON3.md](WHO_BENEFITS_FROM_ON3.md) |
 | Parks, land and the data center | [PARK_LAND_AND_EARLY_AWARDS.md](PARK_LAND_AND_EARLY_AWARDS.md), [SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md) |
 | Storm money and old projects | [STORM_MONEY_AND_OLD_PROJECTS.md](STORM_MONEY_AND_OLD_PROJECTS.md) |
@@ -101,11 +102,11 @@ The index answers several separate questions. Older pages mix them together in w
 | `ordinary_explanation` | How likely is an innocent answer? | Weak, Possible, Likely |
 | `records_posted` | For "not found" claims, what share of the needed records is on file? | 0 to 1 |
 | `chance_it_holds` | How likely is it that no part of the claim needs correcting? | Percent |
-| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 227 |
+| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 230 |
 | `how_steady` | How often it stays in the top 30 when I vary the weights | Percent |
 | `my_first_grade` | How sure was I before scoring? | High, Medium, Low |
 
-"High" in both means the facts are firm and the question is serious. Twenty-six of the 227 findings are in that group. The scores show where to look first, not what is true.
+"High" in both means the facts are firm and the question is serious. Twenty-six of the 230 findings are in that group. The scores show where to look first, not what is true.
 
 | `rests_on` says | It means | The usual way it goes wrong |
 |---|---|---|

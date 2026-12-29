@@ -453,6 +453,16 @@ This round worked the five open targets in the research brief: owners, State bus
 | UUUUUUUU | The Franklin Avenue developer's company was 14 days old when the Board named it, and its name already pointed to a tax exemption | 14 days | Strong; parent firms often form one company per project |
 | VVVVVVVV | Bidders hand in ownership and contribution forms, but none is posted. I couldn't find the best-paid contractor in the State's company list | $13,946,443.01 | Not found; the exact legal name may differ |
 
+### Added in the forty-first review
+
+This round tested new ways to find ties, starting with members who stepped aside ([NEW_WAYS_TO_FIND_TIES.md](NEW_WAYS_TO_FIND_TIES.md)).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| KKKKKKKKK | Zoning Board member John Cafone, who owns a fence company, stepped aside on most fence cases. The minutes show no recusal on eight that were approved | 33 of 41 with a recusal | Strong on the minutes, which may leave some out |
+| LLLLLLLLL | Seven Zoning Board votes are recorded with more votes than the members listed could cast | 7 votes | Strong; probably record-keeping |
+| MMMMMMMMM | The Zoning Board approved nearly every case it decided, and the busiest lawyers did no better than residents alone | 408 of 422 | Strong for the cases I could read |
+
 ### Added in the fortieth review
 
 This round followed the campus tax-deal money through seven audits and checked the State's credit lists ([WHO_BENEFITS_FROM_ON3.md](WHO_BENEFITS_FROM_ON3.md)).

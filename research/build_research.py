@@ -4737,6 +4737,58 @@ _sc = [('Hackensack Meridian School of Medicine', 'Job credits (Grow NJ)', 13972
 save('on3_state_credits.csv', ['company', 'program', 'approved_at_most', 'date_approved', 'what_i_can_see', 'amount_issued', 'state_list'], _sc)
 check('medical school credits', (_sc[0][2] + _sc[1][2], _sc[0][5]), (33972500, 5131500))
 
+# ---------- forty-first review: NEW_WAYS_TO_FIND_TIES.md (KKKKKKKKK to MMMMMMMMM) ----------
+import collections
+def _zcases():
+    F=collections.defaultdict(list)
+    for f,p,t in q("select source_file,page_number,text from pages where source_file like '%zoning_board%minutes%' order by 1,2"): F[f].append((p,re.sub(r'\s+',' ',t or '')))
+    R=[]
+    for f,ps in F.items():
+        T,pos='',[]
+        for p,t in ps: pos.append((len(T),p)); T+=' '+t
+        head=re.sub(r'[^a-z]','',T[:1500].lower()); pres=head.split('excused')[0]
+        ms=[m for m in re.finditer(r'\bN[oO0][.:]{1,2} ?(\d{1,2}) ?[:.]? ?(?=\d|[A-Z])',T) if not re.search(r'(Ord\.?|Block|Lot|Lots|Section|Ordinance) ?$',T[max(0,m.start()-12):m.start()]) and (int(m[1])<=16 or re.search(r'\* ?$',T[max(0,m.start()-3):m.start()]))]   # a scan can run the case and house numbers together: "No. 3600" is case 3 at number 600
+        for i,m in enumerate(ms):
+            b=T[m.end():ms[i+1].start() if i+1<len(ms) else len(T)]; h=b[:150]
+            if not re.search(r'applic|annlic|anvpl|auul|aool|request',b[:900],re.I): continue
+            s=re.sub(r'[^a-z0-9]','',b.lower()); e=s.split('publiccomment')[0]
+            ap=re.search(r'approv|granted',h,re.I); dn=re.search('denied',h,re.I); ad=re.search(r'adjo?u|contin|carried|tabled',h,re.I); wd=re.search('withdr',h,re.I)
+            o='denied' if dn else 'withdrawn' if wd else 'adjourned' if ad else 'approved' if ap else None
+            if not o:
+                if re.search(r'motion(isto|to)deny|(variance|appeal|application)(was|were|is)?denied',e): o='denied'
+                elif re.search(r'withdrawn|dismissedwithoutprejudice',e): o='withdrawn'
+                elif re.search(r'(motion|made|board)[a-z0-9]{0,60}(adjourn|continue|carry|movethiscase)',e): o='adjourned'
+                elif re.search(r'(granted|passed|approved)(with|by)?avote|motion[a-z0-9]{0,30}(grant|approve|modify)|votedinfavor|variancewasgranted|agreewiththeapplicant',e): o='approved'
+                else: o='unclear'
+            if (f[:10], pos and [x for a,x in pos if a<=m.start()][-1], h[:3]) == ('2020-05-18', 1, '789'): o='approved'   # approved except for one mural
+            R.append(dict(d=f[:10],f=f,p=[x for a,x in pos if a<=m.start()][-1],a=h[:40],o=o,s=s,
+              fence=bool(re.search(r'(erect|install|replace|leave|construct|solid|picket)[a-z0-9]{0,60}fence',s[:s.find('chapter700') if 'chapter700' in s else 900])),
+              here='cafone' in pres, rec=bool(re.search(r'cafone[a-z0-9]{0,40}recus|recus[a-z0-9]{0,20}cafone',s)),
+              law='dibiasi' if 'dibiasi' in s else 'gaccione' if 'gaccione' in s else 'other lawyer' if re.search(r'esq|onbehalfofyourclient',re.sub(r'mcgov[a-z]{0,8}esq','',s)) else 'no lawyer', haines='haines' in s, corvino='corvino' in s, gave=False))
+    return F,R
+
+_zf, _z = _zcases(); _zc = collections.Counter(r['o'] for r in _z)
+check('zoning decisions', (len(_zf), _zc['approved'], _zc['denied'], round(100 * _zc['approved'] / (_zc['approved'] + _zc['denied']))), (119, 408, 14, 97))
+check('zoning by lawyer', [(sum(r['o'] == 'approved' for r in _z if r['law'] == k), sum(r['o'] == 'denied' for r in _z if r['law'] == k)) for k in ('no lawyer', 'dibiasi', 'gaccione', 'other lawyer')], [(336, 7), (29, 2), (12, 1), (31, 4)])
+_rest = {('2023-06-12', 5), ('2023-06-12', 6), ('2024-06-17', 6), ('2024-06-17', 7)}   # "recuses himself for the remaining applications", said earlier that night
+for _d, _p, _w in (('2023-06-12', 4, 'recuses himself for the remaining applications'), ('2024-06-17', 6, 'recuses himself for the rest of the applications')): packet(_d + '_other_board_Zoning', _p, _w)
+for r in _z: r['rest'] = bool(r['fence'] and r['here'] and not r['rec'] and (r['d'], r['p']) in _rest)
+_fx = [r for r in _z if r['fence'] and r['here'] and r['o'] == 'approved']
+check('fence cases', (len(_fx), sum(r['rec'] or r['rest'] for r in _fx), sum(r['rest'] for r in _fx), min(r['d'] for r in _fx)[:4]), (41, 33, 5, '2019'))
+check('fence cases without a recusal', [r['d'][:7] for r in _fx if not (r['rec'] or r['rest'])], ['2019-10', '2020-09', '2020-09', '2021-07', '2021-07', '2021-11', '2021-11', '2023-09'])
+check('recusals not mainly about a fence', sum(r['rec'] and not r['fence'] for r in _z), 9)
+check('zoning conflict law', 'on any matter in which he has, either directly or indirectly, any personal or financial interest' in law('N.J.S.A. 40:55D-69'), True)
+
+save('zoning_cases.csv', ['date', 'page', 'result', 'who_appeared', 'fence_case', 'cafone_listed_present', 'cafone_recusal', 'minutes_file'],
+     [(r['d'], r['p'], r['o'], r['law'], 'yes' if r['fence'] else '', 'yes' if r['here'] else '', 'yes' if r['rec'] else 'covered by an earlier note that night' if r['rest'] else '', r['f']) for r in _z])
+_odd = [('2018-04-16', 3, 6, 0, '7-0'), ('2018-04-16', 4, 6, 0, '7-0'), ('2019-09-16', 3, 7, 1, '7-0'), ('2019-10-21', 2, 7, 1, '7-0'), ('2019-10-21', 2, 7, 2, '7-0'), ('2019-11-18', 4, 7, 1, '7-0'), ('2024-10-21', 10, 7, 1, '7-0')]
+_mem = 'Rossi|Doherty|Cafone|Greg\\w* ?Tolve|Daniel ?Tolve|Duva|Battaglia|Brown|Graziano|Fraginals|Castro|S\\w*h\\w*del|Wallace|S\\w*irica|DaCosta|Marino|LePre'
+for d, p, n, a, v in _odd:
+    f = [k for k in _zf if k.startswith(d)][0]; t = re.search('PRESENT(.*?)(EXCUSED|ABSENT)', _zf[f][0][1])[1]
+    check(f'members listed {d}', len(set(re.findall(_mem, t))), n)
+    b = [re.sub(r'\\D*$', '', r['s']) for r in _z if r['d'] == d and r['p'] == p and 'voteof70' in r['s']]; check(f'7-0 printed {d}', len(b) >= 1, True)
+save('zoning_votes_that_dont_add_up.csv', ['date', 'page', 'members_listed', 'stepped_aside_or_not_voting', 'recorded_vote'], _odd)
+
 # ---------- twenty-sixth review: WEIGHTS_AND_DATA_FIXES.md ----------
 # (_BL is worked out before the test table above is saved; see bill_list_totals)
 # MMMMM two nights whose payees aren't posted
