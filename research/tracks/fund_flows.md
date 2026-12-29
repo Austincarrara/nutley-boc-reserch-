@@ -286,3 +286,160 @@ This round worked the open leads from round 1. Three are new findings (FF8–FF1
 ## How this was made
 
 `python3 research/tracks/fund_flows_extract.py` reads every audit's balance-sheet pages from `data/boc.sqlite3` and writes `fund_flows_balances.csv` (374 rows), with the file and page for each figure. Scanned audits from before 2018 have reading errors. A figure is used here only when the next year's audit prints the same amount or I read it on the page. Quotations come from the page text in the database, with the reading errors corrected. Totals in this file were added by script and are checked by the extract. Round 2 added `capital_ordinances_extract.py` (needs the audit PDFs; run it with the folder that holds them) and `fresh_copies_check.csv`.
+
+
+# Round 3 (December 29, 2026)
+
+This round followed the leads left open in round 2. It also checked every year's revenue against the budget and listed every late move of leftover money. There are four new findings (FF11–FF14). FF8 and FF10 are updated. The State-aid check and the tax-collection and surplus trends came out mostly clean (below).
+
+New files: [revenue_realized_extract.py](revenue_realized_extract.py) writes [revenue_realized.csv](revenue_realized.csv), which holds every line of the Current Fund Statement of Revenue (audit schedule A-2) for 2009 to 2025, with its PDF page. Rows the script couldn't reconcile are marked "check", and figures quoted below were read on the page. [late_reserve_transfers.csv](late_reserve_transfers.csv) lists the late transfers. [capital_ordinances_extract.py](capital_ordinances_extract.py) now reads the scanned 2015 and 2016 schedules with Tesseract OCR. It added 171 rows to [capital_ordinance_balances.csv](capital_ordinance_balances.csv), and the 2017–2025 rows are unchanged.
+
+| # | Label | Concern | Amount | How sure | Main innocent explanation |
+|---:|---|---|---:|---|---|
+| 11 | FF11 | In March 2021 the Board moved $160,000 of leftover 2020 health-insurance money into the 2020 economic-development line, a move the law allows only when a line is short of money for its bills. The line then put $258,849.97 into the idle capital reserve | $160,000 (of $258,849.97) | Medium-high on the figures; the reading of the law is mine | The finance office may have expected redevelopment bills that never came |
+| 12 | FF12 | The Board voted on January 6, 2015 to send $210,000 of the 2014 economic-development money back to surplus (RES 6-15). The books show no cancellation, and $246,000 of that line went into the capital reserve instead | $210,000 voted; $246,000 moved | High on the records | A later decision that wasn't posted may have replaced the vote |
+| 13 | FF13 | Seven votes from 2019 to 2026 moved $11,195,000 of the previous year's leftover money after March 31. That includes $750,000 into the 2025 police-and-fire pension line in April 2026, although the 2025 audit shows that line fully spent | $11,195,000 | High on the votes; the legal reading is a question | Auditors printed the moves without comment, and the money paid for public projects |
+| 14 | FF14 | Twice, a budget amendment that cut the tax levy added a payment from the school board for crossing guards ($476,000 in 2017, $300,000 in 2023). Neither arrived that year, and the 2023 payment doesn't appear the next year either | $776,000 anticipated; $300,000 never shown as received | High on the audits | The school board may have paid late into another account, or the two boards may have agreed to an offset |
+
+## FF8 updated. Where the economic development reserve came from
+
+**Which budget line.** The audits point to the economic-development line itself. Each year's schedule of prior-year appropriation reserves (A-11) charges that line almost in full, and the move into the capital reserve always fits inside the charge. The auditor's notes describe the money as "unexpended 2015 appropriation reserve balances for economic development project of $82,000" (2016 audit p.75), with the same wording for 2016, 2017, 2018, 2019 and 2020 (2017 p.76, 2018 p.76, 2019 p.76, 2020 p.77), and "$117,500 from 2023 appropriation reserves for a economic development project" (2024 audit p.75).
+
+| Moved in | Line's leftover at start | After transfers in | Charged | Into the capital reserve | Other charges (computed) | Audit pages |
+|---|---:|---:|---:|---:|---:|---|
+| 2015 | $272,083.31 | $272,083.31 | $271,933.92 | $246,000.00 | $25,933.92 | 2015 pp.89, 92 |
+| 2016 | $189,617.62 | $189,617.62 | $189,056.48 | $82,000.00 | $107,056.48 | 2016 pp.91, 94 |
+| 2017 | $75,689.71 | $75,689.71 | $75,688.79 | $75,150.00 | $538.79 | 2017 pp.92, 95 |
+| 2018 | $247,146.10 | $247,146.10 | $247,124.63 | $150,000.00 | $97,124.63 | 2018 pp.96, 99 |
+| 2019 | $118,521.47 | $218,521.47 | $218,502.14 | $27,200.00 | $191,302.14 | 2019 pp.99, 102 |
+| 2020 | $161,966.75 | $161,966.75 | $161,965.97 | $81,495.00 | $80,470.97 | 2020 pp.101, 104 |
+| 2021 | $186,148.10 | $346,148.10 | $346,148.10 | $258,849.97 | $87,298.13 | 2021 pp.102, 105 |
+| 2022 | $402,935.51 (incl. $150,000 "reimbursements") | same | same | $189,782.75 | $213,152.76 | 2022 pp.100, 103 |
+| 2024 | $197,318.17 | $197,318.17 | $196,968.65 | $117,500.00 | $79,468.65 | 2024 pp.98, 100 |
+
+"Other charges" is the charged figure minus the move. It isn't printed and may include bills paid on the line. In 2023 nothing went into the reserve. That year $250,000 of the line's leftover 2022 money was sent to the Capital Improvement Fund instead (RES 309-23, December 5, 2023, p.11).
+
+**Transfers into the line.** In two years, leftover money from other lines was moved into the economic-development line under N.J.S.A. 40A:4-59 before the move to the reserve:
+- **2019.** RES 26-19 (January 15, $50,000 from unemployment), RES 61-19 (February 19, $50,000 from group insurance) and RES 79-19 (March 19, $50,000 from group insurance): $150,000 voted. The 2019 audit shows only $100,000 added (p.99). The other charges that year, $191,302.14, were larger than the line's own $118,521.47, so the extra money was needed for bills.
+- **2021.** RES 57-21 (March 16, 2021, p.29): $160,000 from group insurance. See FF11.
+
+**Still no vote for the moves themselves.** None of the nine moves into the reserve appears in a posted resolution under any wording I tried ("Economic Development Project", "Economic Redevelopment", "Reserve for Economic", and every 40A:4-59 and 40A:4-58 resolution from 2015 to 2026).
+
+**The 2015 conflict, resolved.** See FF12. The vote to send $210,000 to surplus wasn't carried out in the books, and the money went to the reserve.
+
+## FF11. Health-insurance money routed through the economic-development line in 2021
+
+**What the records show.**
+- On March 16, 2021 the Board moved $160,000 of leftover 2020 group-insurance money (0-01-526-200) into the 2020 "Econ Development O/E" line (0-01-226-200) under N.J.S.A. 40A:4-59 (RES 57-21, p.29).
+- 40A:4-59 allows this only when a prior-year reserve "is insufficient to pay the claims authorized or incurred during said preceding year".
+- The line already had $186,148.10 left over (2021 audit p.102). In 2021 it was charged $346,148.10, of which $258,849.97 went into the capital "Reserve for Economic Development Project" (p.105). The other charges come to $87,298.13 (computed), less than half of what the line already held.
+- So the $160,000 wasn't needed to pay 2020 bills. On these figures, at least $72,701.87 of the $258,849.97 parked in the capital reserve ($258,849.97 less the line's own $186,148.10) must have come from the health-insurance money.
+
+**In fairness.** In March the finance office may have expected 2020 redevelopment bills, such as redevelopment legal and planning invoices, that never came. Health insurance was budgeted high every year (finding RRRR), so this was spare money either way. The auditor printed the move.
+
+**Why it matters.** The transfer law serves to pay last year's bills. Here it took money from one line, passed it through another, and parked it in a reserve with no stated purpose, where it still sits.
+
+**How sure.** High on the figures, which are printed. The legal reading is mine.
+
+**What would settle it.** The 2020 claims charged to 0-01-226-200 in 2021, and the CFO's worksheet behind RES 57-21 (OPRA request 10).
+
+## FF12. The 2015 vote to send economic-development money to surplus
+
+**What the records show.**
+- **January 6, 2015, RES 6-15 (minutes p.30, read aloud on p.15).** The Board cancelled the unexpended $210,000 of "Economic Development Project, Other Expenses" "so that the unexpended balances may be credited to Surplus", "effective December 31, 2014". Four yes votes are recorded, with one commissioner absent.
+- **2014 audit, A-3 (p.20).** The 2014 economic-redevelopment line, $365,000, shows $137,633.70 paid or charged, $227,366.30 reserved, and nothing in the "Balance Canceled" column.
+- **2015 audit, A-11 (p.89).** The line's 2014 leftover of $272,083.31 was charged $271,933.92, and only $149.39 lapsed to surplus. Page 92 shows $246,000 of 2014 leftover money sent to the General Capital Fund "Reserve for Economic Development Project".
+- **December 31, 2014 (minutes p.14).** A resident asked for an accounting of how the line's money was spent. Commissioner Evans answered that the invoices "are available by an OPRA request". On May 17, 2016 (p.25), asked whether the 2015 line went "back into the general ledger", he said leftovers "drop to ... the reserve. They regenerate our ... fund balance". That year $82,000 of it went into the capital reserve instead (2016 audit p.94).
+
+**Reading.** The money the Board voted to return to surplus stayed in the line. Most of it, along with more, then went into a capital reserve that no vote created. The vote and the books can't both be right.
+
+**In fairness.** A cancellation needs the CFO to book it. The Board may have changed course in a decision that wasn't posted, or a capital resolution may exist that the posted records don't include. The amounts stayed in Township accounts.
+
+**How sure.** High that the vote and the books disagree. The cause is unknown.
+
+**What would settle it.** The 2014 and 2015 general-ledger entries for account 4-01-226-200 and any later resolution about RES 6-15 (OPRA request 11).
+
+## FF13. Leftover money moved after March 31, every case from 2015 to 2026
+
+This builds on finding HH in [CLAIMS_VS_RECORDS.md](../CLAIMS_VS_RECORDS.md), which counted only the moves into the Capital Improvement Fund. I searched every posted resolution, agenda and set of minutes from 2015 to 2026 that cites 40A:4-59 or 40A:4-58. Every transfer voted after March 31 of the year after the money was budgeted is listed below. In the posted records, every such transfer from 2015 to 2018 was voted by March 31.
+
+| Leftover from | Voted | Resolution | Law cited | Total | Where it went |
+|---|---|---|---|---:|---|
+| 2018 | Nov 7, 2019 | RES 277-19 (p.30) | 40A:4-59 | $1,375,000 | Capital Improvement Fund |
+| 2019 | Jan 5, 2021 | RES 1-21 (p.1) | 40A:4-59 | $500,000 | Capital Improvement Fund (from group insurance), after 2019 money should have lapsed |
+| 2020 | Nov 4, 2021 | RES 285-21 (minutes pp.30–31; sheet not posted) | read as "R.S. 48:4-59" | $1,680,000 | Snow removal $1,400,000; Capital Improvement Fund $280,000 |
+| 2022 | Dec 5, 2023 | RES 309-23 (pp.10–11) | 40A:4-59 | $1,500,000 | Capital Improvement Fund |
+| 2023 | Nov 7, 2024 | RES 327-24 (pp.4–5) | 40A:4-59 | $1,890,000 | Capital Improvement Fund |
+| 2024 | Jun 17, 2025 | RES 161-25 (p.13) | 40A:4-59 | $2,000,000 | Capital Improvement Fund |
+| 2025 | Apr 21, 2026 | RES 83-26 (pp.1–2) | 40A:4-58 | $2,250,000 | Capital Improvement Fund $1,500,000; Police & Fire Retirement System (5-01-244-241) $750,000 |
+| **Total** | | | | **$11,195,000** | Capital $9,045,000; snow $1,400,000; pension $750,000 |
+
+- **RES 83-26 is $2,250,000, not $1,500,000.** The database text of the April 21, 2026 resolution is garbled. I read the page images: the "TO" column has "Police & Fire Retirement Sys-I/S CAP 5-01-244-241 $750,000.00" and "Capital Improvement Fund O/E 5-01-802-200 1,500,000.00", with $2,250,000 taken from 24 lines (including $770,000 of group insurance, $215,000 of police pay and $200,000 of fire pay). Finding HH lists only the $1,500,000.
+- **The pension line was already spent.** The 2025 audit (A-3, p.25) shows the 2025 police-and-fire pension appropriation of $4,365,072.00 paid or charged in full, with nothing reserved. 40A:4-59 allows moves only into a prior-year line that is short of money for that year's bills. I found no 2025 pension bill left unpaid. One possibility, which I haven't confirmed, is that the 2026 State pension bill, due April 1, was paid partly from 2025 leftovers.
+- **RES 161-25.** The record shows $2,000,000 from more than two dozen lines, all to the Capital Improvement Fund (4-01-802-256). The $60,000 in it is the Haz-Mat stipend pay line it came *from*, not a sum sent to capital.
+- **The law cited.** 40A:4-58 covers transfers within the current year's budget in its last two months. 40A:4-59 covers prior-year leftovers only "during the first 3 months" of the next year. Leftovers unspent at the end of that next year "shall forthwith lapse" (40A:4-60) and go back to surplus.
+- **Effect on surplus.** Money that lapses becomes next year's surplus and lowers taxes. The amount lapsing fell from $2,038,106.67 (2020 audit A-1, p.13) to $192,501.33 (2025 audit p.14) as these late moves grew.
+- **December 15, 2020, for comparison.** RES 316-20 moved $500,000 of the *current* 2020 budget to capital under 40A:4-58, in time. RES 1-21 replaced it with 2019 money, as finding HH notes.
+
+**In fairness.** Every move is printed in the audits, and no auditor objected. The money stayed with the Township and paid for capital projects and snow removal. The Township could argue that the capital line was "insufficient to fulfill its purpose". The State may also have allowed more time in guidance I didn't find.
+
+**How sure.** High on the votes and amounts. The legal question needs the Division of Local Government Services or the auditor to answer.
+
+**What would settle it.** The CFO's request and any State approval for each late transfer, the auditor's view, and for RES 83-26 the 2025 pension claims it paid (OPRA request 12).
+
+## FF14. Revenue added at the last minute that didn't arrive
+
+The budget can count a revenue only if it is reasonably certain. A revenue that doesn't arrive comes out of the year's surplus. I compared each audit's "anticipated" and "realized" columns for every revenue line from 2009 to 2025 (revenue_realized.csv). Most shortfalls are small or are grants offset by spending. Two stand out because a budget amendment added them on the same day it cut the tax levy:
+
+- **2017: school crossing guards, $476,000.** RES 181-17 (September 5, 2017; posted in the September 11 file, p.1) cut State "Replacement Revenue" by $2,000,000. To help fill the gap it added "Reimbursement for School Crossing Guards" ($0 to $476,000) and $701,789 from the tax-appeal reserve, and the local tax for municipal purposes fell by exactly $476,000 ($39,184,374.69 to $38,708,374.69). The 2017 audit shows $0 realized and a deficit of $476,000 (A-2, p.14). $437,715.40 arrived in 2018 as prior-year revenue (2018 audit p.17), $38,284.60 short.
+- **2023: school-board contribution for crossing guards, $300,000.** RES 127-23 (June 8, 2023, p.1) added "BOE Contribution for Crossing Guards" ($0 to $300,000). The levy line fell from $43,377,892.46 to $42,043,801.46. The 2023 audit shows $0 realized and a deficit of $300,000 (A-2, p.16). The 2024 audit's list of prior-year revenue received (p.19) doesn't include it. The 2022 and 2025 audits show the $300,000 received in those years.
+- **Smaller items.**
+  - The rescue-squad donations budgeted from 2011 to 2017 fell short in all but 2014: $100,000 anticipated and $58,000 received (2011); $50,000 and $40,000 (2012); $50,000 and $12,326.86 (2013); $10,000 and $0 (2015); $10,000 and $4,510.43 (2016); $10,000 and $0 (2017). This adds to FF2.
+  - In 2014, $250,000 of "Reserve for Contingency – Hoffman-LaRoche Redevelopment" was anticipated and $0 realized (2014 audit A-2, p.15).
+  - In 2023 two payments came in late. The PB Nutclif excess sewer charge ($149,000 anticipated, $0) arrived in 2024 ($149,160.04). The senior housing payment in lieu of taxes ($101,000, $0) brought in $30,963.95 in 2024 (2024 audit p.19).
+
+**In fairness.** Crossing guards protect schoolchildren, and the two boards share the cost. The 2023 money may have been paid late into another account, or offset against something the Township owed the school district. The Township absorbed both shortfalls, and its surplus still grew.
+
+**How sure.** High that the 2023 audit shows nothing received. Medium that it was never paid, since it could be booked under another name.
+
+**What would settle it.** The 2023 crossing-guard agreement or invoice to the Board of Education and the deposit record (OPRA request 13).
+
+## FF10 updated. The 2015 and 2016 schedules
+
+OCR of the 2015 and 2016 schedules (C-5 pp.107–109 and D-12 p.126 in 2015; C-5 pp.109–111 and D-12 p.128 in 2016) adds 171 rows. **Seven of the nine never-moving general ordinances, and water ordinance 2994, already showed the same balance at the end of 2014.** Each is idle in the 2015 audit with the same opening and closing balance. They are Donna Court ORD 3171 ($413,170.40) and ORD 3172 ($756,759.46), and ORDs 2776, 2900, 3106 and 3196. ORD 3149 ($80,774.13) and ORD 3292 ($1,218.29) last moved in 2015. ORD 3324 (East Centre Street) held $125,000.00 through 2015 and dropped to $45,867.63 in 2016. That settles the question in [STORM_MONEY_AND_OLD_PROJECTS.md](../STORM_MONEY_AND_OLD_PROJECTS.md) about the earlier Donna Court scan: both balances, $1,169,929.86 together, are unchanged from the end of 2014 to the end of 2025.
+
+## State aid: anticipated versus received
+
+- **Formula aid matched every year.** From 2009 to 2025, the Consolidated Municipal Property Tax Relief Aid and Energy Receipts Tax that each budget counted on equal the amount the audit shows received, to the dollar (revenue_realized.csv, A-2 pages). There is no gap to cover.
+- **Discretionary aid was set by amendment.** "Replacement Revenue", State aid "to replace loss of $85m of assessed value due Hoffman-La Roche site closure" (May 20, 2014 minutes p.54), was introduced at one figure and amended to the State's award:
+
+| Year | Introduced | Final | How the gap was handled | Record |
+|---|---:|---:|---|---|
+| 2014 | $969,380 | $2,750,153 | Aid rose | May 6, 2014 minutes p.184 |
+| 2015 | $5,239,802 | $5,500,000 | Aid rose | June 2, 2015 minutes p.43 |
+| 2017 | $4,675,000 | $2,675,000, then $3,675,000 | Tax-appeal reserve used ($701,789, then $346,596) and the $476,000 crossing-guard revenue (FF14) | RES 181-17, RES 195-17 |
+| 2019 | $3,485,000 | $3,250,000 | Surplus used rose from $4,654,000 to $5,027,114; police and fire pay cut $75,000 each and group insurance $100,000; municipal levy cut $760,000 | RES 225-19 (Sept 17, 2019, p.12) |
+
+The audits show the final figures received: $5,500,000 (2015, 2016), $3,675,000 (2017), $4,100,000 (2018), $3,250,000 (2019, 2020), $162,500 (2021). In 2021–2022 the budget showed $2,600,000 of property-tax relief aid. A June 7, 2022 amendment moved $462,793 of it to the Energy Receipts Tax line, with the same total (RES, June 7, 2022, p.19).
+- **Not done.** I didn't download the State's own aid spreadsheets, because a web search didn't find a direct file. The amendments above show the Township matching the State's figures. The State's award letters would confirm them (OPRA request 14).
+
+## Trends that look normal
+
+- **Tax collection.** The share of each year's levy collected in the same year stayed between 97.90% (2010) and 98.96% (2024). It was 98.77% in 2025 (each audit's "Comparison of Tax Levies and Collections Currently").
+- **Surplus.** Fund balance rose from $5,157,972.96 (end of 2010) to $8,905,489.03 (end of 2025). The budget used $3.8 million to $5.51 million of it a year, and each year added back $3.58 million to $5.95 million ("Excess in Revenue", A-1). That growth is steady and printed. The one link to a concern is FF13: the late transfers moved money that would otherwise have lapsed into surplus.
+
+## More records to request (round 3)
+
+10. **2021 economic-development transfer.** "For RES 57-21 (March 16, 2021): the CFO's worksheet or memo requesting the transfer of $160,000 from 2020 Group Insurance (0-01-526-200) to 2020 Economic Development O/E (0-01-226-200), and the list of 2020 claims charged to 0-01-226-200 in 2021."
+11. **RES 6-15.** "The general-ledger entries for account 4-01-226-200 (2014 Economic Development Project O/E) from December 31, 2014 to December 31, 2015, including any entry carrying out RES 6-15 (January 6, 2015) and any later resolution amending or rescinding it."
+12. **Late reserve transfers.** "For RES 277-19, 1-21, 285-21, 309-23, 327-24, 161-25 and 83-26: the CFO's transfer request, any correspondence with the Division of Local Government Services or the auditor about their timing, and for RES 83-26 the 2025 Police and Firemen's Retirement System invoice or claim paid from account 5-01-244-241."
+13. **2023 crossing-guard contribution.** "The 2023 agreement, invoice or correspondence with the Nutley Board of Education on its $300,000 contribution for crossing guards, and the receipt or deposit record, or a statement that none was received."
+14. **State aid.** "The Division of Local Government Services' award or certification letters for Replacement Revenue (Hoffman-La Roche) aid to Nutley for 2014 through 2021."
+
+## Leads still open after round 3
+
+- What the economic development reserve is for (requests 6 and 8).
+- Whether the $300,000 for 2023 was ever paid (request 13).
+- What the $750,000 pension transfer paid (request 12).
+- Comparing the State's aid spreadsheets against the budgets (request 14).
+- How $6,093,000 of leftover money reached the trust reserves (findings VV and WW). The audits show it as "Due to Other Trust Funds". I didn't match those moves to votes this round.

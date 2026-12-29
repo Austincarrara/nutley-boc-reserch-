@@ -21,11 +21,21 @@ def npages(pdf): return int(re.search(r'Pages:\s+(\d+)', subprocess.run(['pdfinf
 rows = []
 for pdf in sorted(glob.glob(os.path.join(SRC, 'undated_financial_20*_Audit_*.pdf'))):
     year = int(re.search(r'_(\d{4})_Audit', pdf).group(1))
-    if year < 2017: continue
+    if year < 2015: continue
     for p in range(90, npages(pdf) + 1):
         t = subprocess.run(['pdftotext', '-layout', '-f', str(p), '-l', str(p), pdf, '-'], capture_output=True, text=True).stdout
-        if 'SCHEDULE OF IMPROVEMENT AUTHORIZATIONS' not in t: continue
-        fund = 'Water/Sewer' if 'WATER' in t[:2000] else 'General'
+        if year >= 2017:
+            if 'SCHEDULE OF IMPROVEMENT AUTHORIZATIONS' not in t: continue
+        else:
+            # Round 3: the 2015 and 2016 audits are scans. Find the schedule by its (misread) title in the
+            # text layer, then read the page again with Tesseract OCR, which gets the digits right.
+            if not re.search(r'S\S{4,7}ULE OF IMPROVEMENT AUTHOR', t[:1500]): continue
+            fund = 'Water/Sewer' if 'WATER' in t[:2000] else 'General'
+            img = os.path.join('/tmp', f'cap_{year}_{p}')
+            subprocess.run(['pdftoppm', '-r', '300', '-f', str(p), '-l', str(p), '-png', '-singlefile', pdf, img], check=True)
+            t = subprocess.run(['tesseract', img + '.png', '-', '--psm', '6'], capture_output=True, text=True).stdout
+            t = re.sub(r'^(\s*\d{4}):', r';', t, flags=re.M)
+        fund = 'Water/Sewer' if 'WATER' in t[:2000] else 'General' if year >= 2017 else fund
         cur = None
         for l in t.split('\n'):
             m = re.match(r'^\s{0,3}(\d{4})[;,]?\s+(\S.*)$', l)
