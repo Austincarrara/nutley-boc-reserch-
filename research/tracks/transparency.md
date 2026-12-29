@@ -14,15 +14,15 @@ That gives five new findings. They are ranked here by how much I think they matt
 
 | # | Label | Concern | Amount | How sure |
 |---|---|---|---|---|
-| 1 | ZZZZZZZZZ | In a closed session the Board agreed to stop enforcing part of an ordinance. The ordinance wasn't changed until 287 days later | $100 fee and background check per applicant | Medium. It rests on the Township's own minutes, from a copy on a public site |
-| 2 | YYYYYYYYY | State aid, budget cuts and police in the schools were discussed under the heading "contract negotiations", and a State legislator sat in on a closed session | $3,250,000 in State aid; 4 nights | Medium |
-| 3 | XXXXXXXXX | Closed minutes record the Board agreeing in private to go ahead with public actions | three decisions | Medium. The 2015 one is quoted by a resident |
-| 4 | VVVVVVVVV | Requests for lawyers' bills and for the 2019 closed minutes got no answer on the public request site | 4 requests | Low to medium. Answers may have gone outside the site |
-| 5 | WWWWWWWWW | Commissioners' campaign reports came in 7 to 43 days late | 9 reports by 4 commissioners | High on the dates. It matters less |
+| 1 | TR1 | In a closed session the Board agreed to stop enforcing part of an ordinance. The ordinance wasn't changed until 287 days later | $100 fee and background check per applicant | Medium. It rests on the Township's own minutes, from a copy on a public site |
+| 2 | TR2 | State aid, budget cuts and police in the schools were discussed under the heading "contract negotiations", and a State legislator sat in on a closed session | $3,250,000 in State aid; 4 nights | Medium |
+| 3 | TR3 | Closed minutes record the Board agreeing in private to go ahead with public actions | three decisions | Medium. The 2015 one is quoted by a resident |
+| 4 | TR4 | Requests for lawyers' bills and for the 2019 closed minutes got no answer on the public request site | 4 requests | Low to medium. Answers may have gone outside the site |
+| 5 | TR5 | Commissioners' campaign reports came in 7 to 43 days late | 9 reports by 4 commissioners | High on the dates. It matters less |
 
 Nothing here shows money being hidden. These findings are about **process**. Decisions were steered in private, and the records that would let residents check the money (lawyers' bills, closed minutes, donor reports before elections) arrived late or not at all.
 
-## ZZZZZZZZZ. An ordinance suspended in a closed session
+## TR1. An ordinance suspended in a closed session
 
 The closed-session minutes of May 21, 2019 (RES 147-19) say the Township Attorney "informed the Board that our current solicitation ordinance has been challenged by a law firm". They then say: "After discussion by the Board it was agreed that Mr. Genitempo will review and amend our ordinance as needed. Further, while applications are still required we will suspend the $100.00 and background check requirements." ([released minutes, file 1](https://opramachine.com/request/8622/response/16147/attach/2/RR%20634%2019%20Redacted%20Executive%20Minutes%201.pdf), see data/closed_minutes_2019_released.csv)
 
@@ -32,7 +32,7 @@ The amending ordinance (ORD 3437, Chapter 510, "Peddling, Soliciting and Canvass
 - **In fairness.** A law firm had challenged the ordinance. Courts often strike fees and background checks on canvassers. Pausing them on counsel's advice may have avoided a suit and a fee award. Some would call that prudence, not action.
 - **What would settle it.** The law firm's letter, the unredacted part of the May 21, 2019 minutes, and any notice given to applicants.
 
-## YYYYYYYYY. "Contract negotiations" that were about State aid and policy
+## TR2. "Contract negotiations" that were about State aid and policy
 
 FFFFFFF found the budget named on closed-session notices. The released minutes show more than that. Four 2019 closed sessions recorded talks on State aid, budget cuts or policy:
 
@@ -47,14 +47,14 @@ FFFFFFF found the budget named on closed-session notices. The released minutes s
 - **In fairness.** State aid comes with terms the Township must accept, so the talks can be read as a contract under negotiation. The aid figures were made public when the budget passed. A legislator's presence doesn't by itself break OPMA, but it does make it harder to call the talk privileged.
 - **What would settle it.** The unredacted minutes, and a GRC or court reading on State-aid talks.
 
-## XXXXXXXXX. Agreeing in private, then voting in public
+## TR3. Agreeing in private, then voting in public
 
 - **March 5, 2019.** A financial adviser and Evans reviewed the ON3 tax-exemption terms for buildings 100 and 200. "After discussion the Board agreed to proceed with the adoption of the ordinances on the evenings agenda." The same session "agreed to introduce a resolution at the March 19th meeting" asking the Planning Board to study the west side of Franklin Avenue from Vreeland Avenue to High Street (the Ciccolini property) for redevelopment. The study RFP followed in January 2020 (RES 16-20).
 - **October 16, 2015.** A resident quoted the redacted 2015 closed minutes in an [OPRA request](https://opramachine.com/request/2015_nutley_board_of_commissione). Per the quote, the planner reviewed the draft Phase I redevelopment plan for the medical school site, and "the Board of Commissioner's agreed to introduce the ordinance". I haven't seen the 2015 file itself.
 - **In fairness.** The price and terms of a deal may be talked over in private (N.J.S.A. 10:4-12(b)(5) and (7)). Every one of these steps was later voted on in public, and that vote is the action the law counts.
 - **Why it matters.** When the public vote only confirms a private agreement, residents' comments come after the decision. This is the pattern WHAT_WAS_WITHHELD.md describes, now in the Board's own words.
 
-## VVVVVVVVV. Lawyers' bills and closed minutes on the public request log
+## TR4. Lawyers' bills and closed minutes on the public request log
 
 OPRAmachine, a public site that sends OPRA requests and posts the answers, lists [531 requests to the Township](https://opramachine.com/body/nutley_township): 250 successful, 21 "not held" and 29 overdue by the site's count (fetched December 28, 2026). Every request below is in data/opra_portal_requests.csv. Four show no Township answer on the site:
 
@@ -68,7 +68,7 @@ The Township had released those same 2019 minutes to another requester on Decemb
 - **In fairness.** The Township may have answered by email or mail outside the site. The site's status labels are set by the requesters. One frequent requester was in a dispute with Township staff. Nearly half of all requests on the site were marked successful.
 - **What would settle it.** The Township's own OPRA log for these four requests.
 
-## WWWWWWWWW. Late campaign reports
+## TR5. Late campaign reports
 
 These are receipt dates from the ELEC history copy in the database, compared with ELEC's due dates. The 2024 dates are confirmed on [ELEC's 2024 calendar](https://www.elec.nj.gov/pdffiles/reporting_dates/2024_Reporting_Dates.pdf): 29-day report due April 15, 11-day report due May 3, 20-day report due June 3. Earlier years use the same 29, 11 and 20 day rule. Full list: data/elec_report_timeliness.csv.
 

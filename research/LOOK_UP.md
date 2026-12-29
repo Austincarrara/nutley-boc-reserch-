@@ -1,6 +1,6 @@
 # Look it up
 
-All 231 findings in plain words, sorted by person, place and topic. The strongest come first in each list.
+All 236 findings in plain words, sorted by person, place and topic. The strongest come first in each list.
 
 - **On a computer:** press Ctrl+F (Command+F on a Mac) and type a name.
 - **On a phone:** use your browser's Find in Page.
@@ -24,7 +24,8 @@ A finding is listed here if its one-line summary names the commissioner. Finding
 - In 2018 Scarpelli blamed a water shortfall on people using less water, and Evans repeated it. The delivery bills show 7% more water came in. [Read more](WATER_MONEY_AND_SUPPLY.md#ooooooo-the-explanation-given-in-2018) (OOOOOOO, rank 94)
 - The Township was a defendant in the Roche homeowners' contamination lawsuit. The vote to settle wasn't on the agenda, and Evans and Tucci swapped positions between the two votes. [Read more](NEWS_AND_BUSINESS_STATEMENTS.md#hhhhhh-the-roche-contamination-lawsuit) (HHHHHH, rank 107)
 - Five savings accounts more than tripled in nine years. Asked for the total in 2020, Evans said "Not at this time". [Read more](TAX_DEALS_AND_RESERVES.md#ww-savings-that-keep-growing) (WW, rank 156)
-- Evans is reported to have voted "no" on a consultant Evans had sponsored since 2015, citing its work in other towns. [Read more](MEETINGS_WITHOUT_MINUTES.md#tttttt-evans-voted-against-evanss-own-consultant-contract) (TTTTTT, rank 165)
+- Evans is reported to have voted "no" on a consultant Evans had sponsored since 2015, citing its work in other towns. [Read more](MEETINGS_WITHOUT_MINUTES.md#tttttt-evans-voted-against-evanss-own-consultant-contract) (TTTTTT, rank 166)
+- Four commissioners filed campaign reports 7 to 43 days late. In 2024 Evans's first pre-election report came 21 days late and Scarpelli's 14 days late. [Read more](tracks/transparency.md#tr5-late-campaign-reports) (TR5, rank 169)
 
 ### Mayor Kelly
 
@@ -41,6 +42,7 @@ A finding is listed here if its one-line summary names the commissioner. Finding
 - The State lists Nutley as over its approved water supply by the day, the month and the year. In November 2022 Scarpelli told a resident the Township was not at its limit. [Read more](WATER_MONEY_AND_SUPPLY.md#ppppppp-over-the-approved-supply) (PPPPPPP, rank 10)
 - The Township paid for a flood study after Storm Ida. In September 2022 Scarpelli said the final report was about a month away. I can't find it, or what it said. [Read more](NEWS_AND_BUSINESS_STATEMENTS.md#kkkkkk-the-85000-flood-study) (KKKKKK, rank 48)
 - In 2018 Scarpelli blamed a water shortfall on people using less water, and Evans repeated it. The delivery bills show 7% more water came in. [Read more](WATER_MONEY_AND_SUPPLY.md#ooooooo-the-explanation-given-in-2018) (OOOOOOO, rank 94)
+- Four commissioners filed campaign reports 7 to 43 days late. In 2024 Evans's first pre-election report came 21 days late and Scarpelli's 14 days late. [Read more](tracks/transparency.md#tr5-late-campaign-reports) (TR5, rank 169)
 
 ### Commissioner Tucci
 
@@ -115,6 +117,7 @@ A finding is listed here if its one-line summary names the commissioner. Finding
 - Tucci abstained on one contract for the Inglesino law firm and voted yes on two others the same night. [Read more](FINDINGS.md#6-abstentions-that-dont-line-up) (6, rank 137)
 - The Zoning Board approved nearly every case it decided, and the busiest lawyers did no better than residents alone. [Read more](NEW_WAYS_TO_FIND_TIES.md#mmmmmmmmm-the-zoning-board-says-yes) (MMMMMMMMM, rank 154)
 - Tucci's brother chaired the regional sewer commission the Township pays. A law firm that works for the commission gave only to Tucci. [Read more](CONNECTIONS.md) (G, rank 159)
+- Requests for the Township's lawyers' bills (2020, 2021) and for all 2019 closed minutes show no Township answer on the public request site. The same minutes had gone to another requester four months earlier. [Read more](tracks/transparency.md#tr4-lawyers-bills-and-closed-minutes-on-the-public-request-log) (TR4, rank 164)
 - Lawyers gave most of the money that opened Tucci's 2028 campaign, three weeks after the 2024 election was over. [Read more](OVERLAP_MAP.md#kkk-gifts-after-the-election-was-already-decided) (KKK, rank 183)
 - A lawyer's $250 hourly rate was called an error and raised to $295 four months after the vote. [Read more](PATTERNS_AND_PRICES.md#pp-the-hourly-rate-that-was-incorrectly-stated) (PP, rank 186)
 - The Roche-site lawyer's 2027 contract was on three agendas in a row. [Read more](NOTICES_RATES_AND_PRICES.md#www-the-roche-site-lawyer) (WWW, rank 190)
@@ -126,6 +129,7 @@ A finding is listed here if its one-line summary names the commissioner. Finding
 - The Board approved the medical school's tax and bond agreements while telling residents they couldn't read them. No signed copy is posted. [Read more](WHAT_WAS_WITHHELD.md#ddddddd-the-agreements-residents-couldnt-read) (DDDDDDD, rank 17)
 - Evans sits on two Hackensack Meridian boards, and voted on and defended its medical school's tax deal. [Read more](EARLIER_RESEARCH_REVIEW.md#aaaa-commissioner-evans-and-hackensack-meridian) (AAAA, rank 68)
 - The 2023 audit's note overstates the medical school's payment, and its own cash page shows less. [Read more](WHO_BENEFITS_FROM_ON3.md#iiiiiiiii-the-2023-audit-overstates-the-medical-schools-payment-by-131064) (IIIIIIIII, rank 90)
+- Closed minutes record the Board agreeing in private to adopt the ON3 tax deals and seek a Ciccolini redevelopment study (2019), and, as a resident quotes them, to introduce the medical school plan (2015). [Read more](tracks/transparency.md#tr3-agreeing-in-private-then-voting-in-public) (TR3, rank 126)
 - The State approved credits for the medical school and its Clifton garage. I found no posted Township record giving the amounts. [Read more](WHO_BENEFITS_FROM_ON3.md#jjjjjjjjj-the-state-backed-the-medical-school-project-with-up-to-33972500) (JJJJJJJJJ, rank 172)
 
 ### Metro Boulevard towers
@@ -168,6 +172,7 @@ A finding is listed here if its one-line summary names the commissioner. Finding
 
 - The school board president is also a senior Public Works employee of the Township. [Read more](EARLIER_RESEARCH_REVIEW.md#bbbb-the-school-board-presidents-township-job) (BBBB, rank 71)
 - The Board or school board voted on 12 agreements in these episodes. None is posted, and two were still changing when the Board approved them. [Read more](HOW_IT_UNFOLDED.md#yyyyy-the-papers-that-decide-things-arent-posted) (YYYYY, rank 80)
+- The released 2019 closed minutes show State aid, budget cuts and police in the schools discussed under "contract negotiations", and a State Assemblyman sat in on one closed session. [Read more](tracks/transparency.md#tr2-contract-negotiations-that-were-about-state-aid-and-policy) (TR2, rank 125)
 - Officials say buying 777 Bloomfield Avenue spared residents a school referendum. The 2023 project list covered seven schools and gave no price. [Read more](NEWS_AND_BUSINESS_STATEMENTS.md#llllll-the-80-million-school-referendum) (LLLLLL, rank 133)
 - No commissioner voted "no" in 9,623 votes on file from January 2022 to August 2026. The school board split at least 8 times. [Read more](HOW_IT_UNFOLDED.md#xxxxx-nobody-voted-no) (XXXXX, rank 157)
 
@@ -200,6 +205,7 @@ Each finding appears once here.
 - The data center plan can't be changed for 30 years without the owner's consent, and the commissioners get two checkpoints before the Planning Board. I found nobody telling residents about the 30-year rule. [Read more](SPILL_DATA_CENTER_AND_BIDS.md#nnn-what-the-data-center-plan-says-and-what-residents-were-told) (NNN, rank 108, *facts not firm yet*)
 - Two towers on the old Roche site are taxed on far less than they sold for, so their tax deals look less costly than they are. [Read more](TAXES_AND_VALUES_COMPARED.md#eeeeee-two-towers-are-taxed-on-far-less-than-they-sold-for) (EEEEEE, rank 110)
 - The Mayor is reported as saying the Prism settlement requires the Board to stay neutral on the data center. No posted paper mentions such a duty, and the settlement isn't posted. [Read more](PRISM_DEAL.md#wwwwwwww-the-neutrality-the-settlement-is-said-to-require) (WWWWWWWW, rank 124, *facts not firm yet*)
+- Closed minutes record the Board agreeing in private to adopt the ON3 tax deals and seek a Ciccolini redevelopment study (2019), and, as a resident quotes them, to introduce the medical school plan (2015). [Read more](tracks/transparency.md#tr3-agreeing-in-private-then-voting-in-public) (TR3, rank 126)
 - Officials say buying 777 Bloomfield Avenue spared residents a school referendum. The 2023 project list covered seven schools and gave no price. [Read more](NEWS_AND_BUSINESS_STATEMENTS.md#llllll-the-80-million-school-referendum) (LLLLLL, rank 133)
 - Prism said in 2017 it backed a local-hiring rule in the redevelopment plan. Neither plan adopted for it in 2025 has one. [Read more](WHO_BENEFITS_FROM_ON3.md#ggggggggg-prism-backed-a-local-hiring-rule-in-2017-neither-2025-plan-has-one) (GGGGGGGGG, rank 167)
 - The State approved credits for the medical school and its Clifton garage. I found no posted Township record giving the amounts. [Read more](WHO_BENEFITS_FROM_ON3.md#jjjjjjjjj-the-state-backed-the-medical-school-project-with-up-to-33972500) (JJJJJJJJJ, rank 172)
@@ -284,7 +290,6 @@ Each finding appears once here.
 
 ### Campaign gifts
 
-- Four commissioners filed campaign reports 7 to 43 days late. In 2024 Evans's first pre-election report came 21 days late and Scarpelli's 14 days late. [Read more](tracks/transparency.md#wwwwwwwww-late-campaign-reports) (WWWWWWWWW, rank 169)
 - Two lawyers gave to Tucci's campaign while their firm held a no-bid Township contract. [Read more](FINDINGS.md#1-gifts-during-a-no-bid-contract) (1, rank 11)
 - The Township's labor law firm gave Petracco $1,000 during a no-bid contract. Its next contract, 194 days later, says it gave nothing reportable in the past year. Petracco introduced both contracts. [Read more](DONORS_AND_CERTIFICATIONS.md#r-the-labor-law-firm) (R, rank 14)
 - Besides the labor law firm, three more firms gave to a commissioner and were later described as having made no reportable gifts. [Read more](DONORS_AND_CERTIFICATIONS.md#s-three-more-firms) (S, rank 26)
@@ -294,6 +299,7 @@ Each finding appears once here.
 - Three commissioners have been elected to local party committees. Contractors' gifts to those committees stopped counting under State law in 2023, and our data never covered them. [Read more](PARTY_COMMITTEES_AND_SOURCES.md#nnnn-the-party-money-nobody-has-checked) (NNNN, rank 118)
 - Bidders hand in ownership and contribution forms, but none is posted. I couldn't find the best-paid contractor in the State's company list. [Read more](OWNERS_SEATS_AND_DISCLOSURES.md#vvvvvvvv-the-forms-exist-they-just-arent-posted) (VVVVVVVV, rank 130)
 - Tucci's campaigns reported spending far more than the gifts the public can see. [Read more](OVERLAP_MAP.md#lll-campaign-spending-against-the-gifts-we-can-see) (LLL, rank 163)
+- Four commissioners filed campaign reports 7 to 43 days late. In 2024 Evans's first pre-election report came 21 days late and Scarpelli's 14 days late. [Read more](tracks/transparency.md#tr5-late-campaign-reports) (TR5, rank 169)
 - Lawyers gave most of the money that opened Tucci's 2028 campaign, three weeks after the 2024 election was over. [Read more](OVERLAP_MAP.md#kkk-gifts-after-the-election-was-already-decided) (KKK, rank 183)
 - Several agendas gave a different amount from the one approved. [Read more](TAX_DEALS_AND_RESERVES.md#yy-agendas-that-didnt-match-the-vote) (YY, rank 192)
 - A national transit union gave Petracco the State maximum twice, for no reason I could find. [Read more](DONORS_AND_CERTIFICATIONS.md#t-the-transit-unions-32800) (T, rank 196)
@@ -317,6 +323,7 @@ Each finding appears once here.
 - The Township bought an occupied building with an open fire alarm violation. I found no word of it to residents until one asked for the file. [Read more](WHAT_WAS_WITHHELD.md#hhhhhhh-the-fire-alarm-violation) (HHHHHHH, rank 76)
 - The 2017 police settlement dropped the Township's claim that officers were overpaid. Nobody said so at the public vote. [Read more](PAYROLL_AND_CASH_CHECK.md#ttttt-the-police-settlement) (TTTTT, rank 79)
 - A police study was finished before the Board voted to pay for it, then refused to the police union. [Read more](WHAT_WAS_WITHHELD.md#iiiiiii-the-police-study) (IIIIIII, rank 98)
+- The released 2019 closed minutes show State aid, budget cuts and police in the schools discussed under "contract negotiations", and a State Assemblyman sat in on one closed session. [Read more](tracks/transparency.md#tr2-contract-negotiations-that-were-about-state-aid-and-policy) (TR2, rank 125)
 - The Township disputed a third of the bill for the rescue squad building and won all of it. The agenda called the settlement a "refund" and left out what would be paid. [Read more](TAX_DEALS_AND_RESERVES.md#uu-the-rescue-squad-building-at-119-chestnut-street) (UU, rank 143)
 - Ambulance bills brought in more than the service's own cost lines over four years, while fire pay rose 48% from 2020 to 2025. [Read more](HOW_IT_UNFOLDED.md#zzzzz-the-ambulances-bring-in-more-than-their-own-cost-lines-but-fire-pay-has-jumped) (ZZZZZ, rank 158)
 - Four State reports on opioid settlement money don't agree with each other or with the audits. [Read more](STATE_CHECKLIST_LEAD_AND_HOUSING.md#zzzz-opioid-settlement-money) (ZZZZ, rank 170)
@@ -334,7 +341,7 @@ Each finding appears once here.
 - Money set aside for unused sick and vacation pay fell from 90% of what is owed to 31%. [Read more](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md#gggg-unused-sick-and-vacation-pay) (GGGG, rank 87)
 - Employee health insurance was over-budgeted ten years running, and the leftovers were moved to other uses. [Read more](HEALTH_COSTS_AND_AMBULANCE_BILLING.md#rrrr-money-raised-for-health-insurance-and-used-elsewhere) (RRRR, rank 95)
 - The Township has given conflicting answers on whether non-union staff still get longevity pay. It told the State twice that it had ended it, while its pay ordinances still included it. [Read more](PAY_ORDINANCES.md#zzzzzz-longevity-pay-ended-kept-or-both) (ZZZZZZ, rank 145)
-- Three commissioners have Township health coverage. The 2025 form shows them paying $148.57 toward $103,896. [Read more](HEALTH_COSTS_AND_AMBULANCE_BILLING.md#tttt-commissioners-health-coverage) (TTTT, rank 164)
+- Three commissioners have Township health coverage. The 2025 form shows them paying $148.57 toward $103,896. [Read more](HEALTH_COSTS_AND_AMBULANCE_BILLING.md#tttt-commissioners-health-coverage) (TTTT, rank 165)
 - In January 2023 the Board raised the ceiling on its own members' pay from $2,250 to $6,250 a year. Nobody mentioned it at the introduction or the hearing. Eight months later it was put back. [Read more](PAY_ORDINANCES.md#aaaaaaa-the-ceiling-on-the-commissioners-own-pay) (AAAAAAA, rank 193)
 - Public Safety moves salary money to spending almost every November or December. [Read more](TAX_DEALS_AND_RESERVES.md#xx-public-safetys-year-end-shift) (XX, rank 213)
 - Tucci drew a full State pension while managing Belleville. [Read more](CONNECTIONS.md) (J, rank 215)
@@ -415,10 +422,6 @@ Each finding appears once here.
 
 ### Votes, meetings and missing records
 
-- In a closed session on May 21, 2019, the Board agreed to stop requiring the $100 fee and background check in its solicitation ordinance. The ordinance wasn't changed until March 3, 2020. [Read more](tracks/transparency.md#zzzzzzzzz-an-ordinance-suspended-in-a-closed-session) (ZZZZZZZZZ, rank 176)
-- The released 2019 closed minutes show State aid, budget cuts and police in the schools discussed under "contract negotiations", and a State Assemblyman sat in on one closed session. [Read more](tracks/transparency.md#yyyyyyyyy-contract-negotiations-that-were-about-state-aid-and-policy) (YYYYYYYYY, rank 126)
-- Closed minutes record the Board agreeing in private to adopt the ON3 tax deals and seek a Ciccolini redevelopment study (2019), and, as a resident quotes them, to introduce the medical school plan (2015). [Read more](tracks/transparency.md#xxxxxxxxx-agreeing-in-private-then-voting-in-public) (XXXXXXXXX, rank 125)
-- Requests for the Township's lawyers' bills (2020, 2021) and for all 2019 closed minutes show no Township answer on the public request site. The same minutes had gone to another requester four months earlier. [Read more](tracks/transparency.md#vvvvvvvvv-lawyers-bills-and-closed-minutes-on-the-public-request-log) (VVVVVVVVV, rank 166)
 - On 11 nights since 2024, nothing posted in writing shows how anyone voted on the resolutions. Recordings fill in six of them. For the other five I found nothing. [Read more](WHAT_RESIDENTS_COULD_SEE.md#aaaaaa-eleven-nights-with-no-written-record-of-the-vote-online) (AAAAAA, rank 16)
 - The Board approved minutes that were never posted online. Of 55 sets missing since 2014, 45 were listed for approval and I found the vote for 27. [Read more](MEETINGS_WITHOUT_MINUTES.md#nnnnnn-minutes-approved-then-never-posted) (NNNNNN, rank 18)
 - The Board or school board voted on 12 agreements in these episodes. None is posted, and two were still changing when the Board approved them. [Read more](HOW_IT_UNFOLDED.md#yyyyy-the-papers-that-decide-things-arent-posted) (YYYYY, rank 80)
@@ -429,7 +432,9 @@ Each finding appears once here.
 - Closed-session minutes from 2005 weren't approved until October 2014. Some of 2008 to 2013 also waited years. [Read more](WHAT_WAS_WITHHELD.md#ggggggg-closed-session-minutes-that-waited-years) (GGGGGGG, rank 139)
 - Most final agendas go up on the day of the meeting, and 26 votes since 2018 weren't on even that version. [Read more](WHAT_RESIDENTS_COULD_SEE.md#cccccc-most-papers-go-up-the-same-day) (CCCCCC, rank 149)
 - No commissioner voted "no" in 9,623 votes on file from January 2022 to August 2026. The school board split at least 8 times. [Read more](HOW_IT_UNFOLDED.md#xxxxx-nobody-voted-no) (XXXXX, rank 157)
-- Evans is reported to have voted "no" on a consultant Evans had sponsored since 2015, citing its work in other towns. [Read more](MEETINGS_WITHOUT_MINUTES.md#tttttt-evans-voted-against-evanss-own-consultant-contract) (TTTTTT, rank 165)
+- Requests for the Township's lawyers' bills (2020, 2021) and for all 2019 closed minutes show no Township answer on the public request site. The same minutes had gone to another requester four months earlier. [Read more](tracks/transparency.md#tr4-lawyers-bills-and-closed-minutes-on-the-public-request-log) (TR4, rank 164)
+- Evans is reported to have voted "no" on a consultant Evans had sponsored since 2015, citing its work in other towns. [Read more](MEETINGS_WITHOUT_MINUTES.md#tttttt-evans-voted-against-evanss-own-consultant-contract) (TTTTTT, rank 166)
+- In a closed session on May 21, 2019, the Board agreed to stop requiring the $100 fee and background check in its solicitation ordinance. The ordinance wasn't changed until March 3, 2020. [Read more](tracks/transparency.md#tr1-an-ordinance-suspended-in-a-closed-session) (TR1, rank 176)
 - Three times a member seconded a motion, then abstained on it. [Read more](ABSENCES_AND_ABSTENTIONS.md#gg-seconding-then-abstaining) (GG, rank 182)
 - A lawyer's $250 hourly rate was called an error and raised to $295 four months after the vote. [Read more](PATTERNS_AND_PRICES.md#pp-the-hourly-rate-that-was-incorrectly-stated) (PP, rank 186)
 - Members were absent on 10% of nights with a matter they abstain on, and 10% of other nights. [Read more](ABSENCES_AND_ABSTENTIONS.md#ff-did-members-skip-whole-meetings-with-a-conflict-on-the-agenda) (FF, rank 214)

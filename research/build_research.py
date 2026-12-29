@@ -4934,7 +4934,7 @@ import collections as _c; print(_c.Counter((r['facts_sure'], r['matters']) for r
 _F = open(os.path.join(HERE, 'FINDINGS.md')).read()
 _lab = {}
 for l in _F.split('\n'):
-    m = re.match(r'\| ?\**([A-Z]{1,9}|\d+)\**(?:, ?[A-Z]{1,9})* ?\|', l)
+    m = re.match(r'\| ?\**(TR\d+|[A-Z]{1,9}|\d+)\**(?:, ?(?:TR\d+|[A-Z]{1,9}))* ?\|', l)
     if m: c = [re.sub(r'\[([^]]*)\]\([^)]*\)', r'\1', x.strip()) for x in l.strip().strip('|').split('|')]; _lab[m[1]] = (c[1], c[2])
 _I = list(csv.DictReader(open(os.path.join(HERE, 'data', 'findings_index.csv'))))
 # findings B to J carry their letters only in FINDINGS.md
@@ -4962,8 +4962,8 @@ _guides = {'README.md', 'START_HERE.md', 'HOW_RELIABLE_IS_THIS.md', 'LOOK_UP.md'
 _reports = sum(f.endswith('.md') and f not in _guides for f in os.listdir(HERE))
 # the pages for newcomers: every finding is in the lookup, and every letter has what the request form asks for
 _lk = _md('LOOK_UP.md').split('## Every finding, by topic')[1]
-check('findings in the lookup, once each', sorted(re.findall(r'\(([A-Z]{1,9}|\d+), rank \d+', _lk)), sorted(r['label'] for r in _ix))
-check('ranks in the lookup', {(a, b) for a, b in re.findall(r'\(([A-Z]{1,9}|\d+), rank (\d+)', _lk)}, {(r['label'], str(r['rank'])) for r in _ix})
+check('findings in the lookup, once each', sorted(re.findall(r'\((TR\d+|[A-Z]{1,9}|\d+), rank \d+', _lk)), sorted(r['label'] for r in _ix))
+check('ranks in the lookup', {(a, b) for a, b in re.findall(r'\((TR\d+|[A-Z]{1,9}|\d+), rank (\d+)', _lk)}, {(r['label'], str(r['rank'])) for r in _ix})
 _let = sorted(f for f in os.listdir(os.path.join(HERE, 'letters')) if f[:2].isdigit()); check('letters 1 to 31, one file each', [int(f[:2]) for f in _let], list(range(1, 32)))
 for f in _let:
     _lt = _md(os.path.join('letters', f))
@@ -4979,11 +4979,11 @@ for f, said_there in [
 # ranks quoted in two pages: the plan's later rows, the starting page's top ten, and how steady the top 14 are
 _place = {r['label']: int(r['rank']) for r in _ix}
 _nth = lambda n: f'{n}' + ('th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th'))
-_late = [_nth(_place[re.search(r'\[([A-Z]{1,9}|\d+)\]\(', l).group(1)]) for l in _md('ACTION_PLAN.md').split('\n') if re.match(r'\| (?:1[89]|2\d|3\d) \| ', l) and '](letters/' not in l]
+_late = [_nth(_place[re.search(r'\[(TR\d+|[A-Z]{1,9}|\d+)\]\(', l).group(1)]) for l in _md('ACTION_PLAN.md').split('\n') if re.match(r'\| (?:1[89]|2\d|3\d) \| ', l) and '](letters/' not in l]
 for f, said_there in [('ACTION_PLAN.md', f'Rows 18 to {17 + len(_late)} are at the end only because they were added later. By score they rank {", ".join(_late[:-1])} and {_late[-1]}.'),
                       ('WEIGHTS_AND_DATA_FIXES.md', f'The top 14 stayed in the top 30 at least {min(round(100 * _top[k] / _N) for k in _rk[:14])}% of the time')]:
     if said_there not in _md(f): bad.append(f'{f} should now say: {said_there}')
-_ten = [m.group(2) for m in re.finditer(r'(?m)^\| (\d+) \| ([A-Z]{1,9}|\d+) \| ', _md('START_HERE.md'))]
+_ten = [m.group(2) for m in re.finditer(r'(?m)^\| (\d+) \| (TR\d+|[A-Z]{1,9}|\d+) \| ', _md('START_HERE.md'))]
 check("START_HERE.md's top ten are ranks 1 to 10, in order", _ten, _rk[:10])
 
 # ---------- votes and other totals ----------

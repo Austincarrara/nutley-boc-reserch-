@@ -459,11 +459,11 @@ This round read the Board's own 2019 closed-session minutes, campaign report dat
 
 | | Finding | Amount | How strong |
 |---|---|---:|---|
-| ZZZZZZZZZ | In a closed session on May 21, 2019, the Board agreed to stop requiring the $100 fee and background check in its solicitation ordinance. The ordinance wasn't changed until March 3, 2020 | $100 per applicant; 287 days | Strong on the minutes' words; whether it counts as action taken in private is a legal question |
-| YYYYYYYYY | The released 2019 closed minutes show State aid, budget cuts and police in the schools discussed under "contract negotiations", and a State Assemblyman sat in on one closed session | $3,250,000 in State aid; 4 nights | Strong on the words; the legal reading is mine |
-| XXXXXXXXX | Closed minutes record the Board agreeing in private to adopt the ON3 tax deals and seek a Ciccolini redevelopment study (2019), and, as a resident quotes them, to introduce the medical school plan (2015) | three decisions | Strong for 2019; the 2015 one is quoted, not seen |
-| WWWWWWWWW | Four commissioners filed campaign reports 7 to 43 days late. In 2024 Evans's first pre-election report came 21 days late and Scarpelli's 14 days late | 9 reports | Strong on the dates; it matters less than most |
-| VVVVVVVVV | Requests for the Township's lawyers' bills (2020, 2021) and for all 2019 closed minutes show no Township answer on the public request site. The same minutes had gone to another requester four months earlier | 4 requests | Weak to medium: the site may not show every answer |
+| TR1 | In a closed session on May 21, 2019, the Board agreed to stop requiring the $100 fee and background check in its solicitation ordinance. The ordinance wasn't changed until March 3, 2020 | $100 per applicant; 287 days | Strong on the minutes' words; whether it counts as action taken in private is a legal question |
+| TR2 | The released 2019 closed minutes show State aid, budget cuts and police in the schools discussed under "contract negotiations", and a State Assemblyman sat in on one closed session | $3,250,000 in State aid; 4 nights | Strong on the words; the legal reading is mine |
+| TR3 | Closed minutes record the Board agreeing in private to adopt the ON3 tax deals and seek a Ciccolini redevelopment study (2019), and, as a resident quotes them, to introduce the medical school plan (2015) | three decisions | Strong for 2019; the 2015 one is quoted, not seen |
+| TR5 | Four commissioners filed campaign reports 7 to 43 days late. In 2024 Evans's first pre-election report came 21 days late and Scarpelli's 14 days late | 9 reports | Strong on the dates; it matters less than most |
+| TR4 | Requests for the Township's lawyers' bills (2020, 2021) and for all 2019 closed minutes show no Township answer on the public request site. The same minutes had gone to another requester four months earlier | 4 requests | Weak to medium: the site may not show every answer |
 
 ### Added in the forty-second review
 
