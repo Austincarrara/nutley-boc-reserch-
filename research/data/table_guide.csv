@@ -59,7 +59,7 @@ essex_tax_rates.csv,22,"State effective tax rates for all 22 Essex County towns,
 essex_water_supply.csv,19,"Water supply limits and use for 19 Essex County systems, from State sheets",WATER_MONEY_AND_SUPPLY.md,made by hand
 evidence_weights.csv,25,"How much each kind of evidence counts, and whether I measured that or judged it",WEIGHTS_AND_DATA_FIXES.md,rebuilt by the script
 fema_ida_projects.csv,11,FEMA's Storm Ida projects for Nutley,GIFT_LIMITS_AND_OVERSIGHT.md,made by hand
-findings_index.csv,231,"Every labelled finding, graded on one scale",ACTION_PLAN.md; FINDINGS.md,rebuilt by the script
+findings_index.csv,234,"Every labelled finding, graded on one scale",ACTION_PLAN.md; FINDINGS.md,rebuilt by the script
 flood_grant_trail.csv,13,"A flood grant shown as owed, year by year",PURCHASING_AND_GRANTS.md,rebuilt by the script
 franklin_affordable_housing.csv,9,What officials said about affordable housing on the Franklin Avenue land,FRANKLIN_AVENUE_LAND.md,rebuilt by the script
 franklin_apartment_limits.csv,8,"How many apartments the rules allowed on the Franklin Avenue land, step by step",FRANKLIN_AVENUE_LAND.md,rebuilt by the script
@@ -142,6 +142,7 @@ posting_times.csv,996,"When each file was made and loaded, against the start of 
 posting_times_summary.csv,10,Posting times by kind of paper: how many went up before and after the meeting,WHAT_RESIDENTS_COULD_SEE.md,rebuilt by the script
 prism_people.csv,15,"People and firms in the Prism deal, with the page that shows each role",PRISM_PEOPLE.md,rebuilt by the script
 prism_timeline.csv,14,"Fourteen dated steps in the Prism deal, with the page or link for each",PRISM_DEAL.md,rebuilt by the script
+professional_orders_vs_awards.csv,22,The Township engineer's and auditor's orders by order year against every award found for them,tracks/procurement.md,made by tracks/procurement_tables.py
 project_plans_by_year.csv,19,"The project plan in each budget since 2008, and the votes that changed it",WATER_MONEY_AND_SUPPLY.md,rebuilt by the script
 projects_approved_2022_2023.csv,9,Nine projects approved in the two years with blank plans,WATER_MONEY_AND_SUPPLY.md,rebuilt by the script
 promises_to_release.csv,11,"11 promises to make something public, and what happened to each",WHAT_WAS_WITHHELD.md,rebuilt by the script
@@ -192,7 +193,7 @@ storm_ida_money.csv,5,Storm Ida spending and where the money came from,STORM_MON
 storm_ida_orders.csv,10,Large orders placed just after Storm Ida,FINDINGS.md,rebuilt by the script
 storm_reserve.csv,9,Money in and out of the storm reserve,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 surplus_cycle.csv,13,"Money left over each year, how much was used the next year and the balance",HOW_IT_UNFOLDED.md,rebuilt by the script
-table_guide.csv,226,This guide,START_HERE.md,made by hand
+table_guide.csv,228,This guide,START_HERE.md,made by hand
 tax_agreements.csv,8,Tax-deal billings printed in the budgets against collections,ORGANIZATIONS.md,rebuilt by the script
 tax_deal_minimums.csv,10,Tax deals against their guaranteed minimums,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 third_party_views.csv,13,"What outsiders have said about the Board or a member, how I read it and how it tested",THIRD_PARTY_VIEWS.md,made by hand
@@ -205,6 +206,7 @@ utility_budget_swap_2026.csv,14,"The 14 budget lines changed in May and June 202
 vehicle_money_trail.csv,8,Which money paid for police and fire vehicles after Storm Ida,FINDINGS.md,rebuilt by the script
 vehicles_sold_and_insured.csv,3,Vehicles that appear in both a sale and an insurance claim,PATTERNS_AND_PRICES.md,rebuilt by the script
 vendor_gifts_by_department.csv,46,"Donor firms, the department that paid them and who got the gift",OVERLAP_MAP.md,rebuilt by the script
+vendor_spend_by_year.csv,113,Every seller in the vendor list and the joint insurance fund: paid per year 2016 to 2026 and the award method the agenda lines state,tracks/procurement.md,made by tracks/procurement_tables.py
 viridian_contracts.csv,9,Environmental contracts that grew after award,PATTERNS_AND_PRICES.md,rebuilt by the script
 vote_sheet_mismatches.csv,17,Votes where the minutes and the signed sheet disagree,ABSENCES_AND_ABSTENTIONS.md,rebuilt by the script
 votes_heard_on_recordings.csv,42,42 votes heard on three taped nights with no posted vote record,MEETINGS_WITHOUT_MINUTES.md; WHAT_RESIDENTS_COULD_SEE.md,rebuilt by the script

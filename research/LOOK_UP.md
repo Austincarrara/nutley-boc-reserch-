@@ -1,6 +1,6 @@
 # Look it up
 
-All 231 findings in plain words, sorted by person, place and topic. The strongest come first in each list.
+All 234 findings in plain words, sorted by person, place and topic. The strongest come first in each list.
 
 - **On a computer:** press Ctrl+F (Command+F on a Mac) and type a name.
 - **On a phone:** use your browser's Find in Page.
@@ -23,8 +23,8 @@ A finding is listed here if its one-line summary names the commissioner. Finding
 - Evans said the Board deliberately "stayed quiet" about the Franklin Avenue land so it would carry no affordable housing. [Read more](FRANKLIN_AVENUE_LAND.md#dddddddd-we-stayed-quiet-about-it) (DDDDDDDD, rank 74)
 - In 2018 Scarpelli blamed a water shortfall on people using less water, and Evans repeated it. The delivery bills show 7% more water came in. [Read more](WATER_MONEY_AND_SUPPLY.md#ooooooo-the-explanation-given-in-2018) (OOOOOOO, rank 94)
 - The Township was a defendant in the Roche homeowners' contamination lawsuit. The vote to settle wasn't on the agenda, and Evans and Tucci swapped positions between the two votes. [Read more](NEWS_AND_BUSINESS_STATEMENTS.md#hhhhhh-the-roche-contamination-lawsuit) (HHHHHH, rank 107)
-- Five savings accounts more than tripled in nine years. Asked for the total in 2020, Evans said "Not at this time". [Read more](TAX_DEALS_AND_RESERVES.md#ww-savings-that-keep-growing) (WW, rank 154)
-- Evans is reported to have voted "no" on a consultant Evans had sponsored since 2015, citing its work in other towns. [Read more](MEETINGS_WITHOUT_MINUTES.md#tttttt-evans-voted-against-evanss-own-consultant-contract) (TTTTTT, rank 163)
+- Five savings accounts more than tripled in nine years. Asked for the total in 2020, Evans said "Not at this time". [Read more](TAX_DEALS_AND_RESERVES.md#ww-savings-that-keep-growing) (WW, rank 155)
+- Evans is reported to have voted "no" on a consultant Evans had sponsored since 2015, citing its work in other towns. [Read more](MEETINGS_WITHOUT_MINUTES.md#tttttt-evans-voted-against-evanss-own-consultant-contract) (TTTTTT, rank 165)
 
 ### Mayor Kelly
 
@@ -32,9 +32,10 @@ A finding is listed here if its one-line summary names the commissioner. Finding
 
 ### Commissioner Petracco
 
+- Turn Out Uniforms gave Petracco $200 during its contract. 110 days later Petracco introduced its $168,500 extension. [Read more](tracks/procurement.md#qqqqqqqqq-a-uniform-vendors-gift-then-the-extension) (QQQQQQQQQ, rank 163)
 - The Township's labor law firm gave Petracco $1,000 during a no-bid contract. Its next contract, 194 days later, says it gave nothing reportable in the past year. Petracco introduced both contracts. [Read more](DONORS_AND_CERTIFICATIONS.md#r-the-labor-law-firm) (R, rank 14)
 - Petracco abstained seven times on contracts for the C. Walter Searle insurance agency over a business tie, then voted yes 12 times. [Read more](GIFT_LIMITS_AND_OVERSIGHT.md#m-petraccos-votes-on-the-same-agency) (M, rank 61)
-- A national transit union gave Petracco the State maximum twice, for no reason I could find. [Read more](DONORS_AND_CERTIFICATIONS.md#t-the-transit-unions-32800) (T, rank 191)
+- A national transit union gave Petracco the State maximum twice, for no reason I could find. [Read more](DONORS_AND_CERTIFICATIONS.md#t-the-transit-unions-32800) (T, rank 194)
 
 ### Commissioner Scarpelli
 
@@ -54,12 +55,12 @@ A finding is listed here if its one-line summary names the commissioner. Finding
 - Two of the four 777 owners also owned Diamond Spring. Tucci voted yes on that project through July 2023, then abstained in 2024. [Read more](EARLIER_RESEARCH_REVIEW.md#zzz-the-same-two-partners-at-diamond-spring) (ZZZ, rank 73)
 - A Gerard Tucci bought a 2020 Parks vehicle at sealed bid; an older truck with no bids brought more as scrap. [Read more](CONNECTIONS.md) (H, rank 97, **a name match only, not confirmed**)
 - The Township was a defendant in the Roche homeowners' contamination lawsuit. The vote to settle wasn't on the agenda, and Evans and Tucci swapped positions between the two votes. [Read more](NEWS_AND_BUSINESS_STATEMENTS.md#hhhhhh-the-roche-contamination-lawsuit) (HHHHHH, rank 107)
-- Tucci abstained on one contract for the Inglesino law firm and voted yes on two others the same night. [Read more](FINDINGS.md#6-abstentions-that-dont-line-up) (6, rank 135)
-- Tucci's brother chaired the regional sewer commission the Township pays. A law firm that works for the commission gave only to Tucci. [Read more](CONNECTIONS.md) (G, rank 157)
-- Tucci's campaigns reported spending far more than the gifts the public can see. [Read more](OVERLAP_MAP.md#lll-campaign-spending-against-the-gifts-we-can-see) (LLL, rank 161)
-- Lawyers gave most of the money that opened Tucci's 2028 campaign, three weeks after the 2024 election was over. [Read more](OVERLAP_MAP.md#kkk-gifts-after-the-election-was-already-decided) (KKK, rank 178)
-- The 777 owners' architect got a no-bid contract from Tucci's department six weeks later. [Read more](EARLIER_RESEARCH_REVIEW.md#cccc-one-architect-both-sides-of-777) (CCCC, rank 193)
-- Tucci drew a full State pension while managing Belleville. [Read more](CONNECTIONS.md) (J, rank 210)
+- Tucci abstained on one contract for the Inglesino law firm and voted yes on two others the same night. [Read more](FINDINGS.md#6-abstentions-that-dont-line-up) (6, rank 136)
+- Tucci's brother chaired the regional sewer commission the Township pays. A law firm that works for the commission gave only to Tucci. [Read more](CONNECTIONS.md) (G, rank 158)
+- Tucci's campaigns reported spending far more than the gifts the public can see. [Read more](OVERLAP_MAP.md#lll-campaign-spending-against-the-gifts-we-can-see) (LLL, rank 162)
+- Lawyers gave most of the money that opened Tucci's 2028 campaign, three weeks after the 2024 election was over. [Read more](OVERLAP_MAP.md#kkk-gifts-after-the-election-was-already-decided) (KKK, rank 181)
+- The 777 owners' architect got a no-bid contract from Tucci's department six weeks later. [Read more](EARLIER_RESEARCH_REVIEW.md#cccc-one-architect-both-sides-of-777) (CCCC, rank 196)
+- Tucci drew a full State pension while managing Belleville. [Read more](CONNECTIONS.md) (J, rank 213)
 
 ## Companies, places and groups
 
@@ -69,11 +70,11 @@ A finding is listed here if its one-line summary names the commissioner. Finding
 - A $2.5 million payment to the 777 Bloomfield sellers was listed before the bond ordinance took effect, before the Township borrowed and more than ten months before the deed. [Read more](EARLIER_RESEARCH_REVIEW.md#xxx-the-777-bloomfield-money-moved-before-the-paperwork) (XXX, rank 8)
 - Permits at 777 Bloomfield Avenue declare 18% of the renovation cost the public was given. [Read more](WATER_AND_BUILDING_PERMITS.md#iiii-what-the-renovation-of-777-bloomfield-avenue-cost) (IIII, rank 31)
 - Two of the four 777 owners also owned Diamond Spring. Tucci voted yes on that project through July 2023, then abstained in 2024. [Read more](EARLIER_RESEARCH_REVIEW.md#zzz-the-same-two-partners-at-diamond-spring) (ZZZ, rank 73)
-- Officials say buying 777 Bloomfield Avenue spared residents a school referendum. The 2023 project list covered seven schools and gave no price. [Read more](NEWS_AND_BUSINESS_STATEMENTS.md#llllll-the-80-million-school-referendum) (LLLLLL, rank 131)
-- The 777 owners' architect got a no-bid contract from Tucci's department six weeks later. [Read more](EARLIER_RESEARCH_REVIEW.md#cccc-one-architect-both-sides-of-777) (CCCC, rank 193)
-- 777 Bloomfield Avenue's tax value was cut in half after the investors bought it, while the Township was agreeing to pay $9,800,000 for it renovated. [Read more](TAXES_AND_VALUES_COMPARED.md#ffffff-777-bloomfield-avenues-tax-value-was-cut-in-half) (FFFFFF, rank 195, *facts not firm yet*)
-- A one-time payment for 777 Bloomfield Avenue raised the 2025 tax limit, though most of it came from savings. [Read more](HOUSING_SEWER_AND_TRUST_FUNDS.md#ccc-the-2025-tax-limit) (CCC, rank 220)
-- The audit shows $770,000 more spent on 777 Bloomfield in 2025 than the posted bill lists do. [Read more](EARLIER_RESEARCH_REVIEW.md#yyy-the-770000-that-isnt-on-a-posted-bill-list) (YYY, rank 224, *facts not firm yet*)
+- Officials say buying 777 Bloomfield Avenue spared residents a school referendum. The 2023 project list covered seven schools and gave no price. [Read more](NEWS_AND_BUSINESS_STATEMENTS.md#llllll-the-80-million-school-referendum) (LLLLLL, rank 132)
+- The 777 owners' architect got a no-bid contract from Tucci's department six weeks later. [Read more](EARLIER_RESEARCH_REVIEW.md#cccc-one-architect-both-sides-of-777) (CCCC, rank 196)
+- 777 Bloomfield Avenue's tax value was cut in half after the investors bought it, while the Township was agreeing to pay $9,800,000 for it renovated. [Read more](TAXES_AND_VALUES_COMPARED.md#ffffff-777-bloomfield-avenues-tax-value-was-cut-in-half) (FFFFFF, rank 198, *facts not firm yet*)
+- A one-time payment for 777 Bloomfield Avenue raised the 2025 tax limit, though most of it came from savings. [Read more](HOUSING_SEWER_AND_TRUST_FUNDS.md#ccc-the-2025-tax-limit) (CCC, rank 223)
+- The audit shows $770,000 more spent on 777 Bloomfield in 2025 than the posted bill lists do. [Read more](EARLIER_RESEARCH_REVIEW.md#yyy-the-770000-that-isnt-on-a-posted-bill-list) (YYY, rank 227, *facts not firm yet*)
 
 ### Advanced Mechanical
 
@@ -92,15 +93,15 @@ A finding is listed here if its one-line summary names the commissioner. Finding
 - The Township sold its Franklin Avenue land for 19% less per square foot than it paid nine years earlier. [Read more](FRANKLIN_AVENUE_LAND.md#cccccccc-bought-high-sold-low) (CCCCCCCC, rank 109)
 - The Franklin Avenue developer's company was 14 days old when the Board named it, and its name already pointed to a tax exemption. [Read more](OWNERS_SEATS_AND_DISCLOSURES.md#uuuuuuuu-companies-only-weeks-old) (UUUUUUUU, rank 111)
 - I found no Board vote putting the private Franklin Avenue lots in the redevelopment area. [Read more](FRANKLIN_AVENUE_LAND.md#hhhhhhhh-the-missing-vote-on-the-private-lots) (HHHHHHHH, rank 113, *facts not firm yet*)
-- The Board adopted a redevelopment plan for its Franklin Avenue land while still withholding the developers' proposals for it. [Read more](WHAT_WAS_WITHHELD.md#jjjjjjj-franklin-avenue) (JJJJJJJ, rank 139)
-- The firm later hired for the 537 Franklin emergency demolition had an earlier order $13 under the bid limit. [Read more](SUGGESTED_QUERIES_TESTED.md#rrrrrr-the-537-franklin-demolition-firms-earlier-order-was-13-under-the-limit) (RRRRRR, rank 197)
+- The Board adopted a redevelopment plan for its Franklin Avenue land while still withholding the developers' proposals for it. [Read more](WHAT_WAS_WITHHELD.md#jjjjjjj-franklin-avenue) (JJJJJJJ, rank 140)
+- The firm later hired for the 537 Franklin emergency demolition had an earlier order $13 under the bid limit. [Read more](SUGGESTED_QUERIES_TESTED.md#rrrrrr-the-537-franklin-demolition-firms-earlier-order-was-13-under-the-limit) (RRRRRR, rank 200)
 
 ### Garbage and recycling
 
 - One firm has held garbage and recycling since 2016; the 2024 garbage price rose 75%, or about 46% without the new carts. [Read more](PURCHASING_AND_GRANTS.md#aa-garbage-and-recycling) (AA, rank 83)
 - Two public claims about the new garbage system don't match the bills. [Read more](NEWS_AND_BUSINESS_STATEMENTS.md#iiiiii-the-garbage-savings) (IIIIII, rank 89)
-- Correction: without the new carts, the garbage price rose about 46%, not 75%. [Read more](NOTICES_RATES_AND_PRICES.md#uuu-correction-the-garbage-price) (UUU, rank 206)
-- The ordinances for the emergency roof and the garbage carts have no posted vote or adoption notice. A newsletter says the cart one was rescinded. [Read more](NOTICES_RATES_AND_PRICES.md#sss-the-roof-and-the-carts) (SSS, rank 225)
+- Correction: without the new carts, the garbage price rose about 46%, not 75%. [Read more](NOTICES_RATES_AND_PRICES.md#uuu-correction-the-garbage-price) (UUU, rank 209)
+- The ordinances for the emergency roof and the garbage carts have no posted vote or adoption notice. A newsletter says the cart one was rescinded. [Read more](NOTICES_RATES_AND_PRICES.md#sss-the-roof-and-the-carts) (SSS, rank 228)
 
 ### Law firms
 
@@ -112,13 +113,13 @@ A finding is listed here if its one-line summary names the commissioner. Finding
 - The Township Attorney's firm did free work for a foundation Tucci started; Tucci then voted on that attorney's contracts. [Read more](ORGANIZATIONS.md) (F, rank 53)
 - Residents were told every document needs a records request, even some already public. The Board approved 3.3 times as much for its outside records lawyer in 2025 as in 2019. [Read more](WHAT_WAS_WITHHELD.md#kkkkkkk-every-document-has-to-be-oprad) (KKKKKKK, rank 92)
 - The Township hired two law firms to defend the Zoning Board, one after the other. The board's own attorney has listed both as a source of income, and no Board paper I found mentions it. [Read more](NEW_WAYS_TO_FIND_TIES.md#nnnnnnnnn-the-zoning-attorneys-two-firms) (NNNNNNNNN, rank 119)
-- Tucci abstained on one contract for the Inglesino law firm and voted yes on two others the same night. [Read more](FINDINGS.md#6-abstentions-that-dont-line-up) (6, rank 135)
-- The Zoning Board approved nearly every case it decided, and the busiest lawyers did no better than residents alone. [Read more](NEW_WAYS_TO_FIND_TIES.md#mmmmmmmmm-the-zoning-board-says-yes) (MMMMMMMMM, rank 152)
-- Tucci's brother chaired the regional sewer commission the Township pays. A law firm that works for the commission gave only to Tucci. [Read more](CONNECTIONS.md) (G, rank 157)
-- Lawyers gave most of the money that opened Tucci's 2028 campaign, three weeks after the 2024 election was over. [Read more](OVERLAP_MAP.md#kkk-gifts-after-the-election-was-already-decided) (KKK, rank 178)
-- A lawyer's $250 hourly rate was called an error and raised to $295 four months after the vote. [Read more](PATTERNS_AND_PRICES.md#pp-the-hourly-rate-that-was-incorrectly-stated) (PP, rank 181)
-- The Roche-site lawyer's 2027 contract was on three agendas in a row. [Read more](NOTICES_RATES_AND_PRICES.md#www-the-roche-site-lawyer) (WWW, rank 185)
-- About 63 cents of every dollar paid to the main outside law firms goes to one redevelopment firm. [Read more](FRANKLIN_AVENUE_LAND.md#oooooooo-who-gets-the-legal-work) (OOOOOOOO, rank 203)
+- Tucci abstained on one contract for the Inglesino law firm and voted yes on two others the same night. [Read more](FINDINGS.md#6-abstentions-that-dont-line-up) (6, rank 136)
+- The Zoning Board approved nearly every case it decided, and the busiest lawyers did no better than residents alone. [Read more](NEW_WAYS_TO_FIND_TIES.md#mmmmmmmmm-the-zoning-board-says-yes) (MMMMMMMMM, rank 153)
+- Tucci's brother chaired the regional sewer commission the Township pays. A law firm that works for the commission gave only to Tucci. [Read more](CONNECTIONS.md) (G, rank 158)
+- Lawyers gave most of the money that opened Tucci's 2028 campaign, three weeks after the 2024 election was over. [Read more](OVERLAP_MAP.md#kkk-gifts-after-the-election-was-already-decided) (KKK, rank 181)
+- A lawyer's $250 hourly rate was called an error and raised to $295 four months after the vote. [Read more](PATTERNS_AND_PRICES.md#pp-the-hourly-rate-that-was-incorrectly-stated) (PP, rank 184)
+- The Roche-site lawyer's 2027 contract was on three agendas in a row. [Read more](NOTICES_RATES_AND_PRICES.md#www-the-roche-site-lawyer) (WWW, rank 188)
+- About 63 cents of every dollar paid to the main outside law firms goes to one redevelopment firm. [Read more](FRANKLIN_AVENUE_LAND.md#oooooooo-who-gets-the-legal-work) (OOOOOOOO, rank 206)
 
 ### Medical school
 
@@ -126,11 +127,11 @@ A finding is listed here if its one-line summary names the commissioner. Finding
 - The Board approved the medical school's tax and bond agreements while telling residents they couldn't read them. No signed copy is posted. [Read more](WHAT_WAS_WITHHELD.md#ddddddd-the-agreements-residents-couldnt-read) (DDDDDDD, rank 17)
 - Evans sits on two Hackensack Meridian boards, and voted on and defended its medical school's tax deal. [Read more](EARLIER_RESEARCH_REVIEW.md#aaaa-commissioner-evans-and-hackensack-meridian) (AAAA, rank 68)
 - The 2023 audit's note overstates the medical school's payment, and its own cash page shows less. [Read more](WHO_BENEFITS_FROM_ON3.md#iiiiiiiii-the-2023-audit-overstates-the-medical-schools-payment-by-131064) (IIIIIIIII, rank 90)
-- The State approved credits for the medical school and its Clifton garage. I found no posted Township record giving the amounts. [Read more](WHO_BENEFITS_FROM_ON3.md#jjjjjjjjj-the-state-backed-the-medical-school-project-with-up-to-33972500) (JJJJJJJJJ, rank 168)
+- The State approved credits for the medical school and its Clifton garage. I found no posted Township record giving the amounts. [Read more](WHO_BENEFITS_FROM_ON3.md#jjjjjjjjj-the-state-backed-the-medical-school-project-with-up-to-33972500) (JJJJJJJJJ, rank 170)
 
 ### Metro Boulevard towers
 
-- The Township's papers give three figures for what 200 Metro Boulevard owed for 2023. I first said it paid $198,692 too little over two years; that now looks wrong. [Read more](TAX_DEALS_AND_RESERVES.md#tt-what-200-metro-boulevard-owed) (TT, rank 174)
+- The Township's papers give three figures for what 200 Metro Boulevard owed for 2023. I first said it paid $198,692 too little over two years; that now looks wrong. [Read more](TAX_DEALS_AND_RESERVES.md#tt-what-200-metro-boulevard-owed) (TT, rank 177)
 
 ### Owens Park
 
@@ -142,7 +143,7 @@ A finding is listed here if its one-line summary names the commissioner. Finding
 - The State was told the rescue squad ended partly because of "a financial fraud". Residents heard only of "some wrongdoings". [Read more](DISTRESS_AID_AND_CLOSED_SESSIONS.md#fffff-what-the-state-heard-about-the-rescue-squad) (FFFFF, rank 55)
 - The rescue squad told the IRS a former officer had misappropriated money. The Board said publicly only that one person had done "some wrongdoings", but told the State of "a financial fraud" (FFFFF). [Read more](ORGANIZATIONS.md) (A, rank 67)
 - The Township said in 2010 that the rescue squad had no audits and needed none. [Read more](GIFT_LIMITS_AND_OVERSIGHT.md#p-the-rescue-squad-an-early-warning-and-a-bill-cut-by-a-third) (P, rank 69)
-- The Township disputed a third of the bill for the rescue squad building and won all of it. The agenda called the settlement a "refund" and left out what would be paid. [Read more](TAX_DEALS_AND_RESERVES.md#uu-the-rescue-squad-building-at-119-chestnut-street) (UU, rank 141)
+- The Township disputed a third of the bill for the rescue squad building and won all of it. The agenda called the settlement a "refund" and left out what would be paid. [Read more](TAX_DEALS_AND_RESERVES.md#uu-the-rescue-squad-building-at-119-chestnut-street) (UU, rank 142)
 
 ### Roche site
 
@@ -160,16 +161,16 @@ A finding is listed here if its one-line summary names the commissioner. Finding
 - The data center plan can't be changed for 30 years without the owner's consent, and the commissioners get two checkpoints before the Planning Board. I found nobody telling residents about the 30-year rule. [Read more](SPILL_DATA_CENTER_AND_BIDS.md#nnn-what-the-data-center-plan-says-and-what-residents-were-told) (NNN, rank 108, *facts not firm yet*)
 - Two towers on the old Roche site are taxed on far less than they sold for, so their tax deals look less costly than they are. [Read more](TAXES_AND_VALUES_COMPARED.md#eeeeee-two-towers-are-taxed-on-far-less-than-they-sold-for) (EEEEEE, rank 110)
 - The Mayor is reported as saying the Prism settlement requires the Board to stay neutral on the data center. No posted paper mentions such a duty, and the settlement isn't posted. [Read more](PRISM_DEAL.md#wwwwwwww-the-neutrality-the-settlement-is-said-to-require) (WWWWWWWW, rank 124, *facts not firm yet*)
-- Prism said in 2017 it backed a local-hiring rule in the redevelopment plan. Neither plan adopted for it in 2025 has one. [Read more](WHO_BENEFITS_FROM_ON3.md#ggggggggg-prism-backed-a-local-hiring-rule-in-2017-neither-2025-plan-has-one) (GGGGGGGGG, rank 164)
-- A lumber yard has sued twice over stormwater from the old Roche site. A letter denying insurance coverage reached the Planning Board, and I found no Commissioners' vote on who pays for the defense. [Read more](NEWS_AND_BUSINESS_STATEMENTS.md#mmmmmm-the-lumber-yards-lawsuits) (MMMMMM, rank 172)
-- The Roche-site lawyer's 2027 contract was on three agendas in a row. [Read more](NOTICES_RATES_AND_PRICES.md#www-the-roche-site-lawyer) (WWW, rank 185)
+- Prism said in 2017 it backed a local-hiring rule in the redevelopment plan. Neither plan adopted for it in 2025 has one. [Read more](WHO_BENEFITS_FROM_ON3.md#ggggggggg-prism-backed-a-local-hiring-rule-in-2017-neither-2025-plan-has-one) (GGGGGGGGG, rank 166)
+- A lumber yard has sued twice over stormwater from the old Roche site. A letter denying insurance coverage reached the Planning Board, and I found no Commissioners' vote on who pays for the defense. [Read more](NEWS_AND_BUSINESS_STATEMENTS.md#mmmmmm-the-lumber-yards-lawsuits) (MMMMMM, rank 175)
+- The Roche-site lawyer's 2027 contract was on three agendas in a row. [Read more](NOTICES_RATES_AND_PRICES.md#www-the-roche-site-lawyer) (WWW, rank 188)
 
 ### School board
 
 - The school board president is also a senior Public Works employee of the Township. [Read more](EARLIER_RESEARCH_REVIEW.md#bbbb-the-school-board-presidents-township-job) (BBBB, rank 71)
 - The Board or school board voted on 12 agreements in these episodes. None is posted, and two were still changing when the Board approved them. [Read more](HOW_IT_UNFOLDED.md#yyyyy-the-papers-that-decide-things-arent-posted) (YYYYY, rank 80)
-- Officials say buying 777 Bloomfield Avenue spared residents a school referendum. The 2023 project list covered seven schools and gave no price. [Read more](NEWS_AND_BUSINESS_STATEMENTS.md#llllll-the-80-million-school-referendum) (LLLLLL, rank 131)
-- No commissioner voted "no" in 9,623 votes on file from January 2022 to August 2026. The school board split at least 8 times. [Read more](HOW_IT_UNFOLDED.md#xxxxx-nobody-voted-no) (XXXXX, rank 155)
+- Officials say buying 777 Bloomfield Avenue spared residents a school referendum. The 2023 project list covered seven schools and gave no price. [Read more](NEWS_AND_BUSINESS_STATEMENTS.md#llllll-the-80-million-school-referendum) (LLLLLL, rank 132)
+- No commissioner voted "no" in 9,623 votes on file from January 2022 to August 2026. The school board split at least 8 times. [Read more](HOW_IT_UNFOLDED.md#xxxxx-nobody-voted-no) (XXXXX, rank 156)
 
 ## Every finding, by topic
 
@@ -200,16 +201,16 @@ Each finding appears once here.
 - The data center plan can't be changed for 30 years without the owner's consent, and the commissioners get two checkpoints before the Planning Board. I found nobody telling residents about the 30-year rule. [Read more](SPILL_DATA_CENTER_AND_BIDS.md#nnn-what-the-data-center-plan-says-and-what-residents-were-told) (NNN, rank 108, *facts not firm yet*)
 - Two towers on the old Roche site are taxed on far less than they sold for, so their tax deals look less costly than they are. [Read more](TAXES_AND_VALUES_COMPARED.md#eeeeee-two-towers-are-taxed-on-far-less-than-they-sold-for) (EEEEEE, rank 110)
 - The Mayor is reported as saying the Prism settlement requires the Board to stay neutral on the data center. No posted paper mentions such a duty, and the settlement isn't posted. [Read more](PRISM_DEAL.md#wwwwwwww-the-neutrality-the-settlement-is-said-to-require) (WWWWWWWW, rank 124, *facts not firm yet*)
-- Officials say buying 777 Bloomfield Avenue spared residents a school referendum. The 2023 project list covered seven schools and gave no price. [Read more](NEWS_AND_BUSINESS_STATEMENTS.md#llllll-the-80-million-school-referendum) (LLLLLL, rank 131)
-- Prism said in 2017 it backed a local-hiring rule in the redevelopment plan. Neither plan adopted for it in 2025 has one. [Read more](WHO_BENEFITS_FROM_ON3.md#ggggggggg-prism-backed-a-local-hiring-rule-in-2017-neither-2025-plan-has-one) (GGGGGGGGG, rank 164)
-- The State approved credits for the medical school and its Clifton garage. I found no posted Township record giving the amounts. [Read more](WHO_BENEFITS_FROM_ON3.md#jjjjjjjjj-the-state-backed-the-medical-school-project-with-up-to-33972500) (JJJJJJJJJ, rank 168)
-- A lumber yard has sued twice over stormwater from the old Roche site. A letter denying insurance coverage reached the Planning Board, and I found no Commissioners' vote on who pays for the defense. [Read more](NEWS_AND_BUSINESS_STATEMENTS.md#mmmmmm-the-lumber-yards-lawsuits) (MMMMMM, rank 172)
-- The Township's papers give three figures for what 200 Metro Boulevard owed for 2023. I first said it paid $198,692 too little over two years; that now looks wrong. [Read more](TAX_DEALS_AND_RESERVES.md#tt-what-200-metro-boulevard-owed) (TT, rank 174)
-- The Roche-site lawyer's 2027 contract was on three agendas in a row. [Read more](NOTICES_RATES_AND_PRICES.md#www-the-roche-site-lawyer) (WWW, rank 185)
-- The 777 owners' architect got a no-bid contract from Tucci's department six weeks later. [Read more](EARLIER_RESEARCH_REVIEW.md#cccc-one-architect-both-sides-of-777) (CCCC, rank 193)
-- 777 Bloomfield Avenue's tax value was cut in half after the investors bought it, while the Township was agreeing to pay $9,800,000 for it renovated. [Read more](TAXES_AND_VALUES_COMPARED.md#ffffff-777-bloomfield-avenues-tax-value-was-cut-in-half) (FFFFFF, rank 195, *facts not firm yet*)
-- A one-time payment for 777 Bloomfield Avenue raised the 2025 tax limit, though most of it came from savings. [Read more](HOUSING_SEWER_AND_TRUST_FUNDS.md#ccc-the-2025-tax-limit) (CCC, rank 220)
-- The audit shows $770,000 more spent on 777 Bloomfield in 2025 than the posted bill lists do. [Read more](EARLIER_RESEARCH_REVIEW.md#yyy-the-770000-that-isnt-on-a-posted-bill-list) (YYY, rank 224, *facts not firm yet*)
+- Officials say buying 777 Bloomfield Avenue spared residents a school referendum. The 2023 project list covered seven schools and gave no price. [Read more](NEWS_AND_BUSINESS_STATEMENTS.md#llllll-the-80-million-school-referendum) (LLLLLL, rank 132)
+- Prism said in 2017 it backed a local-hiring rule in the redevelopment plan. Neither plan adopted for it in 2025 has one. [Read more](WHO_BENEFITS_FROM_ON3.md#ggggggggg-prism-backed-a-local-hiring-rule-in-2017-neither-2025-plan-has-one) (GGGGGGGGG, rank 166)
+- The State approved credits for the medical school and its Clifton garage. I found no posted Township record giving the amounts. [Read more](WHO_BENEFITS_FROM_ON3.md#jjjjjjjjj-the-state-backed-the-medical-school-project-with-up-to-33972500) (JJJJJJJJJ, rank 170)
+- A lumber yard has sued twice over stormwater from the old Roche site. A letter denying insurance coverage reached the Planning Board, and I found no Commissioners' vote on who pays for the defense. [Read more](NEWS_AND_BUSINESS_STATEMENTS.md#mmmmmm-the-lumber-yards-lawsuits) (MMMMMM, rank 175)
+- The Township's papers give three figures for what 200 Metro Boulevard owed for 2023. I first said it paid $198,692 too little over two years; that now looks wrong. [Read more](TAX_DEALS_AND_RESERVES.md#tt-what-200-metro-boulevard-owed) (TT, rank 177)
+- The Roche-site lawyer's 2027 contract was on three agendas in a row. [Read more](NOTICES_RATES_AND_PRICES.md#www-the-roche-site-lawyer) (WWW, rank 188)
+- The 777 owners' architect got a no-bid contract from Tucci's department six weeks later. [Read more](EARLIER_RESEARCH_REVIEW.md#cccc-one-architect-both-sides-of-777) (CCCC, rank 196)
+- 777 Bloomfield Avenue's tax value was cut in half after the investors bought it, while the Township was agreeing to pay $9,800,000 for it renovated. [Read more](TAXES_AND_VALUES_COMPARED.md#ffffff-777-bloomfield-avenues-tax-value-was-cut-in-half) (FFFFFF, rank 198, *facts not firm yet*)
+- A one-time payment for 777 Bloomfield Avenue raised the 2025 tax limit, though most of it came from savings. [Read more](HOUSING_SEWER_AND_TRUST_FUNDS.md#ccc-the-2025-tax-limit) (CCC, rank 223)
+- The audit shows $770,000 more spent on 777 Bloomfield in 2025 than the posted bill lists do. [Read more](EARLIER_RESEARCH_REVIEW.md#yyy-the-770000-that-isnt-on-a-posted-bill-list) (YYY, rank 227, *facts not firm yet*)
 
 ### Franklin Avenue, parks and other land
 
@@ -225,22 +226,22 @@ Each finding appears once here.
 - I found no Board vote putting the private Franklin Avenue lots in the redevelopment area. [Read more](FRANKLIN_AVENUE_LAND.md#hhhhhhhh-the-missing-vote-on-the-private-lots) (HHHHHHHH, rank 113, *facts not firm yet*)
 - The Township hired two law firms to defend the Zoning Board, one after the other. The board's own attorney has listed both as a source of income, and no Board paper I found mentions it. [Read more](NEW_WAYS_TO_FIND_TIES.md#nnnnnnnnn-the-zoning-attorneys-two-firms) (NNNNNNNNN, rank 119)
 - The signed redevelopment agreement was promised as a public document. It isn't posted, and neither is the study of the project's effect on the budget. [Read more](FRANKLIN_AVENUE_LAND.md#nnnnnnnn-papers-promised-not-posted) (NNNNNNNN, rank 121)
-- The tax exemption was adopted citing a redevelopment agreement vote that came two weeks later. The mayor may set its terms. [Read more](FRANKLIN_AVENUE_LAND.md#ffffffff-a-tax-exemption-that-cites-the-future) (FFFFFFFF, rank 130)
-- Older State park grants have been owed to the Township since 2017 or earlier. [Read more](PARK_LAND_AND_EARLY_AWARDS.md#hhh-old-park-grants-still-owed) (HHH, rank 138)
-- The Board adopted a redevelopment plan for its Franklin Avenue land while still withholding the developers' proposals for it. [Read more](WHAT_WAS_WITHHELD.md#jjjjjjj-franklin-avenue) (JJJJJJJ, rank 139)
-- The townhome ordinance cites a Board vote on February 4, 2026 that I can't find, and the plan calls the site a condemnation area. [Read more](PRISM_PEOPLE.md#ddddddddd-i-cant-find-the-vote-that-declared-the-townhome-site-a-redevelopment-area) (DDDDDDDDD, rank 145, *facts not firm yet*)
-- The Board bought the land to stop 70 to 80 apartments. It then allowed 158. [Read more](FRANKLIN_AVENUE_LAND.md#iiiiiiii-bought-to-stop-apartments) (IIIIIIII, rank 149)
-- Seven Zoning Board votes are recorded with more votes than the members listed could cast. [Read more](NEW_WAYS_TO_FIND_TIES.md#lllllllll-votes-that-dont-add-up) (LLLLLLLLL, rank 151)
-- The Zoning Board approved nearly every case it decided, and the busiest lawyers did no better than residents alone. [Read more](NEW_WAYS_TO_FIND_TIES.md#mmmmmmmmm-the-zoning-board-says-yes) (MMMMMMMMM, rank 152)
-- A seller of two lots the developer needed, or the seller's firm, gave to all five commissioners while the project moved through votes. [Read more](FRANKLIN_AVENUE_LAND.md#kkkkkkkk-the-neighbor-who-sold) (KKKKKKKK, rank 158)
-- Two Zoning Board members have ties to firms the Township has paid for years without naming them on any agenda. [Read more](LIMITS_LIFTED.md#ssssss-firms-tied-to-zoning-board-members) (SSSSSS, rank 170)
-- Three Board votes on the project leave out Lot 29, which was sold. [Read more](FRANKLIN_AVENUE_LAND.md#llllllll-lot-29) (LLLLLLLL, rank 179)
-- The contract to defend the Zoning Board names one lawsuit in the copy read aloud and another in the signed copy. [Read more](LIMITS_LIFTED.md#uuuuuu-two-versions-of-one-vote) (UUUUUU, rank 184)
-- At three sites a condemnation study was followed by a private deal, and I found no property taken. [Read more](HOW_IT_UNFOLDED.md#wwwww-a-condemnation-study-then-a-deal) (WWWWW, rank 186)
-- Nineteen of 48 board positions on the 2026 disclosures show a term that had already ended, and two Zoning Board members have no statement on hand. [Read more](OWNERS_SEATS_AND_DISCLOSURES.md#tttttttt-the-disclosure-statements) (TTTTTTTT, rank 196, *facts not firm yet*)
-- The firm later hired for the 537 Franklin emergency demolition had an earlier order $13 under the bid limit. [Read more](SUGGESTED_QUERIES_TESTED.md#rrrrrr-the-537-franklin-demolition-firms-earlier-order-was-13-under-the-limit) (RRRRRR, rank 197)
-- About 63 cents of every dollar paid to the main outside law firms goes to one redevelopment firm. [Read more](FRANKLIN_AVENUE_LAND.md#oooooooo-who-gets-the-legal-work) (OOOOOOOO, rank 203)
-- Seven of 12 current Planning Board names have been on party committee ballots. [Read more](PARTY_COMMITTEES_AND_SOURCES.md#oooo-party-committee-names-on-the-land-use-boards) (OOOO, rank 212)
+- The tax exemption was adopted citing a redevelopment agreement vote that came two weeks later. The mayor may set its terms. [Read more](FRANKLIN_AVENUE_LAND.md#ffffffff-a-tax-exemption-that-cites-the-future) (FFFFFFFF, rank 131)
+- Older State park grants have been owed to the Township since 2017 or earlier. [Read more](PARK_LAND_AND_EARLY_AWARDS.md#hhh-old-park-grants-still-owed) (HHH, rank 139)
+- The Board adopted a redevelopment plan for its Franklin Avenue land while still withholding the developers' proposals for it. [Read more](WHAT_WAS_WITHHELD.md#jjjjjjj-franklin-avenue) (JJJJJJJ, rank 140)
+- The townhome ordinance cites a Board vote on February 4, 2026 that I can't find, and the plan calls the site a condemnation area. [Read more](PRISM_PEOPLE.md#ddddddddd-i-cant-find-the-vote-that-declared-the-townhome-site-a-redevelopment-area) (DDDDDDDDD, rank 146, *facts not firm yet*)
+- The Board bought the land to stop 70 to 80 apartments. It then allowed 158. [Read more](FRANKLIN_AVENUE_LAND.md#iiiiiiii-bought-to-stop-apartments) (IIIIIIII, rank 150)
+- Seven Zoning Board votes are recorded with more votes than the members listed could cast. [Read more](NEW_WAYS_TO_FIND_TIES.md#lllllllll-votes-that-dont-add-up) (LLLLLLLLL, rank 152)
+- The Zoning Board approved nearly every case it decided, and the busiest lawyers did no better than residents alone. [Read more](NEW_WAYS_TO_FIND_TIES.md#mmmmmmmmm-the-zoning-board-says-yes) (MMMMMMMMM, rank 153)
+- A seller of two lots the developer needed, or the seller's firm, gave to all five commissioners while the project moved through votes. [Read more](FRANKLIN_AVENUE_LAND.md#kkkkkkkk-the-neighbor-who-sold) (KKKKKKKK, rank 159)
+- Two Zoning Board members have ties to firms the Township has paid for years without naming them on any agenda. [Read more](LIMITS_LIFTED.md#ssssss-firms-tied-to-zoning-board-members) (SSSSSS, rank 172)
+- Three Board votes on the project leave out Lot 29, which was sold. [Read more](FRANKLIN_AVENUE_LAND.md#llllllll-lot-29) (LLLLLLLL, rank 182)
+- The contract to defend the Zoning Board names one lawsuit in the copy read aloud and another in the signed copy. [Read more](LIMITS_LIFTED.md#uuuuuu-two-versions-of-one-vote) (UUUUUU, rank 187)
+- At three sites a condemnation study was followed by a private deal, and I found no property taken. [Read more](HOW_IT_UNFOLDED.md#wwwww-a-condemnation-study-then-a-deal) (WWWWW, rank 189)
+- Nineteen of 48 board positions on the 2026 disclosures show a term that had already ended, and two Zoning Board members have no statement on hand. [Read more](OWNERS_SEATS_AND_DISCLOSURES.md#tttttttt-the-disclosure-statements) (TTTTTTTT, rank 199, *facts not firm yet*)
+- The firm later hired for the 537 Franklin emergency demolition had an earlier order $13 under the bid limit. [Read more](SUGGESTED_QUERIES_TESTED.md#rrrrrr-the-537-franklin-demolition-firms-earlier-order-was-13-under-the-limit) (RRRRRR, rank 200)
+- About 63 cents of every dollar paid to the main outside law firms goes to one redevelopment firm. [Read more](FRANKLIN_AVENUE_LAND.md#oooooooo-who-gets-the-legal-work) (OOOOOOOO, rank 206)
+- Seven of 12 current Planning Board names have been on party committee ballots. [Read more](PARTY_COMMITTEES_AND_SOURCES.md#oooo-party-committee-names-on-the-land-use-boards) (OOOO, rank 215)
 
 ### Water, sewer and flooding
 
@@ -255,18 +256,18 @@ Each finding appears once here.
 - The new $3 monthly water fee was adopted after residents were told revenue had dropped to $3.7 million. The full year came to $3.98 million. A later claim of "a million dollars" lost in four years was $381,878.26 in the audits. [Read more](WATER_MONEY_AND_SUPPLY.md#uuuuuuu-the-3-fee) (UUUUUUU, rank 96)
 - Promises that groundwater testing would soon end, and that oil-spill results would be shared, weren't followed by a public report. [Read more](SPILL_DATA_CENTER_AND_BIDS.md#ppp-test-results-that-never-came-back-to-the-public) (PPP, rank 122)
 - Nutley bought extra water from Kearny's share until 2012, for about $240,000 a year. The deal ran out, and in 2014 the Board was told it could buy more elsewhere. I found no vote on either, and the State now lists a shortage. [Read more](WATER_MONEY_AND_SUPPLY.md#bbbbbbbb-the-supply-that-ended-in-2012) (BBBBBBBB, rank 125)
-- The Board approved $1,796,600 in seven water ordinances since 2017, mostly for water mains. At the end of 2025, 91% was unspent, and I found no contract to reline a main. [Read more](WATER_MONEY_AND_SUPPLY.md#sssssss-approved-for-water-mains-mostly-unspent) (SSSSSSS, rank 126)
-- The Township's State water form for an 85-unit project leaves every page on supply and capacity blank, yet ticks "yes" to having enough. [Read more](WATER_MONEY_AND_SUPPLY.md#rrrrrrr-a-form-that-says-yes-with-nothing-filled-in) (RRRRRRR, rank 140)
-- Property taxes put $280,663.25 into the water budget in 2018 to cover a shortfall. That year the Water Department held back three times as much, and most of it was released the next year. [Read more](WATER_MONEY_AND_SUPPLY.md#ttttttt-a-tax-funded-shortfall-and-money-held-back) (TTTTTTT, rank 153)
-- Tucci's brother chaired the regional sewer commission the Township pays. A law firm that works for the commission gave only to Tucci. [Read more](CONNECTIONS.md) (G, rank 157)
-- The new water and sewer rates have no adoption notice. A newsletter says they were tabled and return on December 31. [Read more](NOTICES_RATES_AND_PRICES.md#ttt-the-water-and-sewer-rates) (TTT, rank 165)
-- The Board twice bought Badger water meters in 2026 without bids, calling them available only from the maker. In 2008 and 2010 another company was the low bidder for the same brand. [Read more](WATER_MONEY_AND_SUPPLY.md#wwwwwww-water-meters-without-bids) (WWWWWWW, rank 167)
-- Four federal orders to the water department since 2022 don't appear in any posted Board record. [Read more](WATER_AND_BUILDING_PERMITS.md#llll-four-federal-orders) (LLLL, rank 173)
-- Ten of the last eleven yearly water reports print the federal lead limit wrong, by 100 or 1,000 times. [Read more](WATER_AND_BUILDING_PERMITS.md#kkkk-the-lead-limit-is-printed-wrong) (KKKK, rank 189)
-- Money for a pond seems to have been credited to a much older flood grant (fuller explanation in HHHHH). [Read more](PURCHASING_AND_GRANTS.md#bb-the-pond-money-and-the-old-flood-grant) (BB, rank 198)
-- A flood buyout finished in 2013 is still on the books, with a federal grant "owed" that probably isn't coming. [Read more](STORM_MONEY_AND_OLD_PROJECTS.md#hhhhh-the-flood-buyout-that-never-left-the-books) (HHHHH, rank 200)
-- State law makes the mayor sign a yearly water certification and post it online. I found none on the Township's water pages. The next is due December 31. [Read more](WATER_MONEY_AND_SUPPLY.md#qqqqqqq-the-yearly-certification) (QQQQQQQ, rank 218, *facts not firm yet*)
-- The Township paid $92,500 for a computer model of its water system and approved up to $12,000 for a rate study. Neither is mentioned in any later record on file. [Read more](WATER_MONEY_AND_SUPPLY.md#vvvvvvv-the-water-model-and-the-rate-study) (VVVVVVV, rank 228)
+- The Board approved $1,796,600 in seven water ordinances since 2017, mostly for water mains. At the end of 2025, 91% was unspent, and I found no contract to reline a main. [Read more](WATER_MONEY_AND_SUPPLY.md#sssssss-approved-for-water-mains-mostly-unspent) (SSSSSSS, rank 127)
+- The Township's State water form for an 85-unit project leaves every page on supply and capacity blank, yet ticks "yes" to having enough. [Read more](WATER_MONEY_AND_SUPPLY.md#rrrrrrr-a-form-that-says-yes-with-nothing-filled-in) (RRRRRRR, rank 141)
+- Property taxes put $280,663.25 into the water budget in 2018 to cover a shortfall. That year the Water Department held back three times as much, and most of it was released the next year. [Read more](WATER_MONEY_AND_SUPPLY.md#ttttttt-a-tax-funded-shortfall-and-money-held-back) (TTTTTTT, rank 154)
+- Tucci's brother chaired the regional sewer commission the Township pays. A law firm that works for the commission gave only to Tucci. [Read more](CONNECTIONS.md) (G, rank 158)
+- The new water and sewer rates have no adoption notice. A newsletter says they were tabled and return on December 31. [Read more](NOTICES_RATES_AND_PRICES.md#ttt-the-water-and-sewer-rates) (TTT, rank 167)
+- The Board twice bought Badger water meters in 2026 without bids, calling them available only from the maker. In 2008 and 2010 another company was the low bidder for the same brand. [Read more](WATER_MONEY_AND_SUPPLY.md#wwwwwww-water-meters-without-bids) (WWWWWWW, rank 169)
+- Four federal orders to the water department since 2022 don't appear in any posted Board record. [Read more](WATER_AND_BUILDING_PERMITS.md#llll-four-federal-orders) (LLLL, rank 176)
+- Ten of the last eleven yearly water reports print the federal lead limit wrong, by 100 or 1,000 times. [Read more](WATER_AND_BUILDING_PERMITS.md#kkkk-the-lead-limit-is-printed-wrong) (KKKK, rank 192)
+- Money for a pond seems to have been credited to a much older flood grant (fuller explanation in HHHHH). [Read more](PURCHASING_AND_GRANTS.md#bb-the-pond-money-and-the-old-flood-grant) (BB, rank 201)
+- A flood buyout finished in 2013 is still on the books, with a federal grant "owed" that probably isn't coming. [Read more](STORM_MONEY_AND_OLD_PROJECTS.md#hhhhh-the-flood-buyout-that-never-left-the-books) (HHHHH, rank 203)
+- State law makes the mayor sign a yearly water certification and post it online. I found none on the Township's water pages. The next is due December 31. [Read more](WATER_MONEY_AND_SUPPLY.md#qqqqqqq-the-yearly-certification) (QQQQQQQ, rank 221, *facts not firm yet*)
+- The Township paid $92,500 for a computer model of its water system and approved up to $12,000 for a rate study. Neither is mentioned in any later record on file. [Read more](WATER_MONEY_AND_SUPPLY.md#vvvvvvv-the-water-model-and-the-rate-study) (VVVVVVV, rank 231)
 
 ### Storms and emergencies
 
@@ -277,10 +278,10 @@ Each finding appears once here.
 - The storm reserve was filled mostly from non-storm budget lines, with no vote found to spend it. [Read more](TAX_DEALS_AND_RESERVES.md#vv-the-storm-reserve) (VV, rank 46)
 - The permit that matches the "emergency" roof is dated almost five months after the roofer was paid. [Read more](WATER_AND_BUILDING_PERMITS.md#mmmm-the-roof-permit) (MMMM, rank 99)
 - A 2022 riverbank "emergency" shows no payment to the contractor. [Read more](DONORS_AND_CERTIFICATIONS.md#u-emergency-contracts-since-2016) (U, rank 100)
-- An April 2024 "emergency" for accounting help came three months after the finance chief left, and names no one to be paid. [Read more](DONORS_AND_CERTIFICATIONS.md#w-the-accounting-emergency-and-the-finance-chiefs-office) (W, rank 142)
-- Five orders placed just after Storm Ida, with no public award found for any of them. [Read more](FINDINGS.md#2-storm-ida-work) (2, rank 159)
-- Insurance and federal money covered much of the Storm Ida work, and auditors reported no findings on the federal part. This weakens finding 2. [Read more](GIFT_LIMITS_AND_OVERSIGHT.md#q-storm-ida-where-the-money-came-from) (Q, rank 204)
-- The ordinances for the emergency roof and the garbage carts have no posted vote or adoption notice. A newsletter says the cart one was rescinded. [Read more](NOTICES_RATES_AND_PRICES.md#sss-the-roof-and-the-carts) (SSS, rank 225)
+- An April 2024 "emergency" for accounting help came three months after the finance chief left, and names no one to be paid. [Read more](DONORS_AND_CERTIFICATIONS.md#w-the-accounting-emergency-and-the-finance-chiefs-office) (W, rank 143)
+- Five orders placed just after Storm Ida, with no public award found for any of them. [Read more](FINDINGS.md#2-storm-ida-work) (2, rank 160)
+- Insurance and federal money covered much of the Storm Ida work, and auditors reported no findings on the federal part. This weakens finding 2. [Read more](GIFT_LIMITS_AND_OVERSIGHT.md#q-storm-ida-where-the-money-came-from) (Q, rank 207)
+- The ordinances for the emergency roof and the garbage carts have no posted vote or adoption notice. A newsletter says the cart one was rescinded. [Read more](NOTICES_RATES_AND_PRICES.md#sss-the-roof-and-the-carts) (SSS, rank 228)
 
 ### Campaign gifts
 
@@ -291,13 +292,13 @@ Each finding appears once here.
 - An insurance agency gave Tucci more than Nutley's own $300 limit, then won Township awards within a year, twice. [Read more](GIFT_LIMITS_AND_OVERSIGHT.md#k-the-insurance-agency-and-nutleys-gift-limit) (K, rank 47)
 - The Board was told the gift-limit ordinance didn't cover a contract type that its text does cover. [Read more](GIFT_LIMITS_AND_OVERSIGHT.md#l-what-the-board-was-told-about-the-ordinance) (L, rank 117)
 - Three commissioners have been elected to local party committees. Contractors' gifts to those committees stopped counting under State law in 2023, and our data never covered them. [Read more](PARTY_COMMITTEES_AND_SOURCES.md#nnnn-the-party-money-nobody-has-checked) (NNNN, rank 118)
-- Bidders hand in ownership and contribution forms, but none is posted. I couldn't find the best-paid contractor in the State's company list. [Read more](OWNERS_SEATS_AND_DISCLOSURES.md#vvvvvvvv-the-forms-exist-they-just-arent-posted) (VVVVVVVV, rank 128)
-- Tucci's campaigns reported spending far more than the gifts the public can see. [Read more](OVERLAP_MAP.md#lll-campaign-spending-against-the-gifts-we-can-see) (LLL, rank 161)
-- Lawyers gave most of the money that opened Tucci's 2028 campaign, three weeks after the 2024 election was over. [Read more](OVERLAP_MAP.md#kkk-gifts-after-the-election-was-already-decided) (KKK, rank 178)
-- Several agendas gave a different amount from the one approved. [Read more](TAX_DEALS_AND_RESERVES.md#yy-agendas-that-didnt-match-the-vote) (YY, rank 187)
-- A national transit union gave Petracco the State maximum twice, for no reason I could find. [Read more](DONORS_AND_CERTIFICATIONS.md#t-the-transit-unions-32800) (T, rank 191)
-- ShopRite gave to all five commissioners, who later approved its liquor license transfer. [Read more](DONORS_AND_CERTIFICATIONS.md#v-shoprite-and-its-liquor-license) (V, rank 194)
-- Contracts cite a gift-limit ordinance that didn't exist before December 2018 and has been repealed. [Read more](GIFT_LIMITS_AND_OVERSIGHT.md#o-certifying-to-an-ordinance-that-wasnt-there) (O, rank 221)
+- Bidders hand in ownership and contribution forms, but none is posted. I couldn't find the best-paid contractor in the State's company list. [Read more](OWNERS_SEATS_AND_DISCLOSURES.md#vvvvvvvv-the-forms-exist-they-just-arent-posted) (VVVVVVVV, rank 129)
+- Tucci's campaigns reported spending far more than the gifts the public can see. [Read more](OVERLAP_MAP.md#lll-campaign-spending-against-the-gifts-we-can-see) (LLL, rank 162)
+- Lawyers gave most of the money that opened Tucci's 2028 campaign, three weeks after the 2024 election was over. [Read more](OVERLAP_MAP.md#kkk-gifts-after-the-election-was-already-decided) (KKK, rank 181)
+- Several agendas gave a different amount from the one approved. [Read more](TAX_DEALS_AND_RESERVES.md#yy-agendas-that-didnt-match-the-vote) (YY, rank 190)
+- A national transit union gave Petracco the State maximum twice, for no reason I could find. [Read more](DONORS_AND_CERTIFICATIONS.md#t-the-transit-unions-32800) (T, rank 194)
+- ShopRite gave to all five commissioners, who later approved its liquor license transfer. [Read more](DONORS_AND_CERTIFICATIONS.md#v-shoprite-and-its-liquor-license) (V, rank 197)
+- Contracts cite a gift-limit ordinance that didn't exist before December 2018 and has been repealed. [Read more](GIFT_LIMITS_AND_OVERSIGHT.md#o-certifying-to-an-ordinance-that-wasnt-there) (O, rank 224)
 
 ### Housing
 
@@ -316,11 +317,11 @@ Each finding appears once here.
 - The Township bought an occupied building with an open fire alarm violation. I found no word of it to residents until one asked for the file. [Read more](WHAT_WAS_WITHHELD.md#hhhhhhh-the-fire-alarm-violation) (HHHHHHH, rank 76)
 - The 2017 police settlement dropped the Township's claim that officers were overpaid. Nobody said so at the public vote. [Read more](PAYROLL_AND_CASH_CHECK.md#ttttt-the-police-settlement) (TTTTT, rank 79)
 - A police study was finished before the Board voted to pay for it, then refused to the police union. [Read more](WHAT_WAS_WITHHELD.md#iiiiiii-the-police-study) (IIIIIII, rank 98)
-- The Township disputed a third of the bill for the rescue squad building and won all of it. The agenda called the settlement a "refund" and left out what would be paid. [Read more](TAX_DEALS_AND_RESERVES.md#uu-the-rescue-squad-building-at-119-chestnut-street) (UU, rank 141)
-- Ambulance bills brought in more than the service's own cost lines over four years, while fire pay rose 48% from 2020 to 2025. [Read more](HOW_IT_UNFOLDED.md#zzzzz-the-ambulances-bring-in-more-than-their-own-cost-lines-but-fire-pay-has-jumped) (ZZZZZ, rank 156)
-- Four State reports on opioid settlement money don't agree with each other or with the audits. [Read more](STATE_CHECKLIST_LEAD_AND_HOUSING.md#zzzz-opioid-settlement-money) (ZZZZ, rank 166)
-- An extra police and fire pension bill was paid with no public explanation found. [Read more](CLAIMS_VS_RECORDS.md#ll-an-extra-pension-bill) (LL, rank 171, *facts not firm yet*)
-- The police forfeiture fund grew fivefold in four years, with no public discussion found. [Read more](HOUSING_SEWER_AND_TRUST_FUNDS.md#ddd-police-forfeiture-money) (DDD, rank 199)
+- The Township disputed a third of the bill for the rescue squad building and won all of it. The agenda called the settlement a "refund" and left out what would be paid. [Read more](TAX_DEALS_AND_RESERVES.md#uu-the-rescue-squad-building-at-119-chestnut-street) (UU, rank 142)
+- Ambulance bills brought in more than the service's own cost lines over four years, while fire pay rose 48% from 2020 to 2025. [Read more](HOW_IT_UNFOLDED.md#zzzzz-the-ambulances-bring-in-more-than-their-own-cost-lines-but-fire-pay-has-jumped) (ZZZZZ, rank 157)
+- Four State reports on opioid settlement money don't agree with each other or with the audits. [Read more](STATE_CHECKLIST_LEAD_AND_HOUSING.md#zzzz-opioid-settlement-money) (ZZZZ, rank 168)
+- An extra police and fire pension bill was paid with no public explanation found. [Read more](CLAIMS_VS_RECORDS.md#ll-an-extra-pension-bill) (LL, rank 173, *facts not firm yet*)
+- The police forfeiture fund grew fivefold in four years, with no public discussion found. [Read more](HOUSING_SEWER_AND_TRUST_FUNDS.md#ddd-police-forfeiture-money) (DDD, rank 202)
 
 ### Pay, pensions and health coverage
 
@@ -332,14 +333,14 @@ Each finding appears once here.
 - The plain-language budget forms are wrong by millions on pensions, debt and retiree health costs. [Read more](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md#ffff-the-budget-form-written-for-residents) (FFFF, rank 86)
 - Money set aside for unused sick and vacation pay fell from 90% of what is owed to 31%. [Read more](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md#gggg-unused-sick-and-vacation-pay) (GGGG, rank 87)
 - Employee health insurance was over-budgeted ten years running, and the leftovers were moved to other uses. [Read more](HEALTH_COSTS_AND_AMBULANCE_BILLING.md#rrrr-money-raised-for-health-insurance-and-used-elsewhere) (RRRR, rank 95)
-- The Township has given conflicting answers on whether non-union staff still get longevity pay. It told the State twice that it had ended it, while its pay ordinances still included it. [Read more](PAY_ORDINANCES.md#zzzzzz-longevity-pay-ended-kept-or-both) (ZZZZZZ, rank 143)
-- Three commissioners have Township health coverage. The 2025 form shows them paying $148.57 toward $103,896. [Read more](HEALTH_COSTS_AND_AMBULANCE_BILLING.md#tttt-commissioners-health-coverage) (TTTT, rank 162)
-- In January 2023 the Board raised the ceiling on its own members' pay from $2,250 to $6,250 a year. Nobody mentioned it at the introduction or the hearing. Eight months later it was put back. [Read more](PAY_ORDINANCES.md#aaaaaaa-the-ceiling-on-the-commissioners-own-pay) (AAAAAAA, rank 188)
-- Public Safety moves salary money to spending almost every November or December. [Read more](TAX_DEALS_AND_RESERVES.md#xx-public-safetys-year-end-shift) (XX, rank 208)
-- Tucci drew a full State pension while managing Belleville. [Read more](CONNECTIONS.md) (J, rank 210)
-- Most pay ordinances pass months after they take effect. None of the 12 mentions that voters can petition against some raises. [Read more](PAY_ORDINANCES.md#bbbbbbb-passed-late-with-no-word-about-petitions) (BBBBBBB, rank 219)
-- Two late-2026 bill lists print a grand total that leaves out a payroll, and two more payrolls appear on no list on file. [Read more](PAYROLL_AND_CASH_CHECK.md#ppppp-totals-that-leave-out-a-payroll) (PPPPP, rank 223, *facts not firm yet*)
-- Building permit fees must pay only for permit work. No posted report proves it. [Read more](STORM_MONEY_AND_OLD_PROJECTS.md#kkkkk-where-building-permit-fees-go) (KKKKK, rank 227)
+- The Township has given conflicting answers on whether non-union staff still get longevity pay. It told the State twice that it had ended it, while its pay ordinances still included it. [Read more](PAY_ORDINANCES.md#zzzzzz-longevity-pay-ended-kept-or-both) (ZZZZZZ, rank 144)
+- Three commissioners have Township health coverage. The 2025 form shows them paying $148.57 toward $103,896. [Read more](HEALTH_COSTS_AND_AMBULANCE_BILLING.md#tttt-commissioners-health-coverage) (TTTT, rank 164)
+- In January 2023 the Board raised the ceiling on its own members' pay from $2,250 to $6,250 a year. Nobody mentioned it at the introduction or the hearing. Eight months later it was put back. [Read more](PAY_ORDINANCES.md#aaaaaaa-the-ceiling-on-the-commissioners-own-pay) (AAAAAAA, rank 191)
+- Public Safety moves salary money to spending almost every November or December. [Read more](TAX_DEALS_AND_RESERVES.md#xx-public-safetys-year-end-shift) (XX, rank 211)
+- Tucci drew a full State pension while managing Belleville. [Read more](CONNECTIONS.md) (J, rank 213)
+- Most pay ordinances pass months after they take effect. None of the 12 mentions that voters can petition against some raises. [Read more](PAY_ORDINANCES.md#bbbbbbb-passed-late-with-no-word-about-petitions) (BBBBBBB, rank 222)
+- Two late-2026 bill lists print a grand total that leaves out a payroll, and two more payrolls appear on no list on file. [Read more](PAYROLL_AND_CASH_CHECK.md#ppppp-totals-that-leave-out-a-payroll) (PPPPP, rank 226, *facts not firm yet*)
+- Building permit fees must pay only for permit work. No posted report proves it. [Read more](STORM_MONEY_AND_OLD_PROJECTS.md#kkkkk-where-building-permit-fees-go) (KKKKK, rank 230)
 
 ### Taxes, budget, debt and savings
 
@@ -363,20 +364,23 @@ Each finding appears once here.
 - Two contracts were paid past every limit found voted for them. [Read more](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md#hhhh-contracts-paid-past-their-limits) (HHHH, rank 112)
 - A retired official cast seven Planning Board votes from a seat reserved for a serving official. [Read more](EARLIER_RESEARCH_REVIEW.md#dddd-the-planning-boards-official-seat) (DDDD, rank 114)
 - The Township budget was a closed-session subject on at least five nights. The law's list of private subjects doesn't include a budget. [Read more](WHAT_WAS_WITHHELD.md#fffffff-the-budget-behind-closed-doors) (FFFFFFF, rank 115)
-- The 2022 and 2023 budgets left every line of the required project plan blank. In 2023 the Board then approved $4,974,027 of projects, including two bond ordinances that State rules allow only after a plan. [Read more](WATER_MONEY_AND_SUPPLY.md#aaaaaaaa-no-plan-then-4974027-of-projects) (AAAAAAAA, rank 132)
-- At its public hearing, an ordinance spending federal rescue money was called "a capital bonding ordinance that we do every year". [Read more](MEETINGS_WITHOUT_MINUTES.md#wwwwww-the-rescue-money-ordinance-was-called-yearly-bonding-at-its-hearing) (WWWWWW, rank 144)
-- Published tax-deal billings repeat to the cent and don't match collections. [Read more](ORGANIZATIONS.md) (C, rank 146)
-- Meters, court fines, interest and permits keep coming in well above budget. [Read more](STORM_MONEY_AND_OLD_PROJECTS.md#jjjjj-income-left-out-of-the-budget) (JJJJJ, rank 150)
-- Five savings accounts more than tripled in nine years. Asked for the total in 2020, Evans said "Not at this time". [Read more](TAX_DEALS_AND_RESERVES.md#ww-savings-that-keep-growing) (WW, rank 154)
-- Ten other old projects haven't moved in at least four years, despite yearly audit advice. [Read more](STORM_MONEY_AND_OLD_PROJECTS.md#iiiii-old-projects-auditors-keep-mentioning) (IIIII, rank 201)
-- The 2023 bonds cost about 3.5%, not the 2.5% forecast, and debt rose after the Board heard it wouldn't. [Read more](CLAIMS_VS_RECORDS.md#kk-the-2023-bonds) (KK, rank 202)
-- The heating contractor was paid to within $3.44 of a limit raised by exactly 20%. [Read more](NOTICES_RATES_AND_PRICES.md#vvv-the-heating-contractor) (VVV, rank 207)
-- Three times a resident said the Township had answered that no record existed, and an official then said there was one. [Read more](WHAT_WAS_WITHHELD.md#lllllll-no-such-record) (LLLLLLL, rank 211)
-- Nutley's municipal tax grew less than in 19 of 21 other Essex towns from 2018 to 2025. The school tax grew fourth-fastest, and the municipal tax jumped 7.2% in 2026. [Read more](TAXES_AND_VALUES_COMPARED.md#gggggg-nutleys-taxes-against-21-other-essex-towns) (GGGGGG, rank 215)
-- Nutley's effective property tax rate fell less than in most neighboring towns, and passed Bloomfield's in 2025. [Read more](THIRD_PARTY_VIEWS.md#ooooo-property-tax-rates-next-to-other-towns) (OOOOO, rank 216)
+- The 2022 and 2023 budgets left every line of the required project plan blank. In 2023 the Board then approved $4,974,027 of projects, including two bond ordinances that State rules allow only after a plan. [Read more](WATER_MONEY_AND_SUPPLY.md#aaaaaaaa-no-plan-then-4974027-of-projects) (AAAAAAAA, rank 133)
+- At its public hearing, an ordinance spending federal rescue money was called "a capital bonding ordinance that we do every year". [Read more](MEETINGS_WITHOUT_MINUTES.md#wwwwww-the-rescue-money-ordinance-was-called-yearly-bonding-at-its-hearing) (WWWWWW, rank 145)
+- Published tax-deal billings repeat to the cent and don't match collections. [Read more](ORGANIZATIONS.md) (C, rank 147)
+- Meters, court fines, interest and permits keep coming in well above budget. [Read more](STORM_MONEY_AND_OLD_PROJECTS.md#jjjjj-income-left-out-of-the-budget) (JJJJJ, rank 151)
+- Five savings accounts more than tripled in nine years. Asked for the total in 2020, Evans said "Not at this time". [Read more](TAX_DEALS_AND_RESERVES.md#ww-savings-that-keep-growing) (WW, rank 155)
+- Ten other old projects haven't moved in at least four years, despite yearly audit advice. [Read more](STORM_MONEY_AND_OLD_PROJECTS.md#iiiii-old-projects-auditors-keep-mentioning) (IIIII, rank 204)
+- The 2023 bonds cost about 3.5%, not the 2.5% forecast, and debt rose after the Board heard it wouldn't. [Read more](CLAIMS_VS_RECORDS.md#kk-the-2023-bonds) (KK, rank 205)
+- The heating contractor was paid to within $3.44 of a limit raised by exactly 20%. [Read more](NOTICES_RATES_AND_PRICES.md#vvv-the-heating-contractor) (VVV, rank 210)
+- Three times a resident said the Township had answered that no record existed, and an official then said there was one. [Read more](WHAT_WAS_WITHHELD.md#lllllll-no-such-record) (LLLLLLL, rank 214)
+- Nutley's municipal tax grew less than in 19 of 21 other Essex towns from 2018 to 2025. The school tax grew fourth-fastest, and the municipal tax jumped 7.2% in 2026. [Read more](TAXES_AND_VALUES_COMPARED.md#gggggg-nutleys-taxes-against-21-other-essex-towns) (GGGGGG, rank 218)
+- Nutley's effective property tax rate fell less than in most neighboring towns, and passed Bloomfield's in 2025. [Read more](THIRD_PARTY_VIEWS.md#ooooo-property-tax-rates-next-to-other-towns) (OOOOO, rank 219)
 
 ### Contracts, bids and purchases
 
+- Turn Out Uniforms gave Petracco $200 during its contract. 110 days later Petracco introduced its $168,500 extension. [Read more](tracks/procurement.md#qqqqqqqqq-a-uniform-vendors-gift-then-the-extension) (QQQQQQQQQ, rank 163)
+- The Township engineer's orders passed every award I found for it in five of ten years. [Read more](tracks/procurement.md#ppppppppp-the-engineers-orders-against-its-awards) (PPPPPPPPP, rank 174)
+- The auditor got two 2025 orders that no resolution I found names, taking its 2025 orders to $247,218 on a $175,000 contract. [Read more](tracks/procurement.md#ooooooooo-the-auditors-two-extra-2025-orders) (OOOOOOOOO, rank 126)
 - The second-lowest bidder on the 2025 Bloomfield Avenue job became the winner's subcontractor on it. It also worked under two rival firms on two other jobs. [Read more](OVERLAP_MAP.md#iii-the-losing-bidder-that-became-the-subcontractor) (III, rank 12)
 - Seven parks and library contracts don't say the finance chief certified the money, which a State rule requires. The other 139 contracts tested all do. [Read more](HOW_IT_UNFOLDED.md#uuuuu-one-departments-contracts-left-out-the-money-certificate) (UUUUU, rank 37)
 - One builder got three Parks orders in 2024, each under the bid limit. Two sit next to a building supplier's orders, and two were first charged to the chambers' rescue money. No vote or notice names the firm. [Read more](SUGGESTED_QUERIES_TESTED.md#pppppp-three-orders-to-one-builder-beside-a-suppliers-partly-on-the-chambers-rescue-money) (PPPPPP, rank 45)
@@ -392,25 +396,25 @@ Each finding appears once here.
 - A sound system for the chambers was bought on "a proposal", with no bid, State contract or co-op named. [Read more](PURCHASING_AND_GRANTS.md#y-the-147974-sound-system) (Y, rank 106)
 - The bike shop was bought for a school expansion that voters rejected. It is now school parking, and I found no agreement or payment back. [Read more](FRANKLIN_AVENUE_LAND.md#mmmmmmmm-the-bike-shop) (MMMMMMMM, rank 120)
 - Four firms won 25 of 28 road jobs since 2016. No award resolution says how many firms bid or who lost. [Read more](OVERLAP_MAP.md#jjj-who-wins-the-road-work) (JJJ, rank 123)
-- Fifteen groups of matching or back-to-back orders were each under the bid limit and together over it. [Read more](SUGGESTED_QUERIES_TESTED.md#xxxxxx-matching-and-back-to-back-orders) (XXXXXX, rank 127)
-- Nutley's own bid limit may have stayed at $30,000 for eight years while large orders went unnamed. [Read more](PURCHASING_AND_GRANTS.md#z-large-orders-no-vote-named) (Z, rank 133)
-- Tucci abstained on one contract for the Inglesino law firm and voted yes on two others the same night. [Read more](FINDINGS.md#6-abstentions-that-dont-line-up) (6, rank 135)
-- The Board approved 53 contracts more than a month after they had begun. [Read more](WHAT_RESIDENTS_COULD_SEE.md#dddddd-contracts-approved-after-they-began) (DDDDDD, rank 148)
-- A uniform contract was "extended" at 2.6 times its first amount; electrical bids led to no vote found. [Read more](PATTERNS_AND_PRICES.md#rr-contracts-that-outgrew-or-skipped-their-award) (RR, rank 169)
-- Towing contracts extended four times in 2026, each time after they had lapsed. [Read more](FINDINGS.md#7-approved-after-the-start-date) (7, rank 175)
-- Eight vote sheets say "Yes" for members who were out of the room or absent, including one paving contract. [Read more](ABSENCES_AND_ABSTENTIONS.md#ee-yes-votes-from-people-who-werent-in-the-room) (EE, rank 176)
-- A tree company was called "the low bidder" on four sizes. The posted bids don't show that. [Read more](SPILL_DATA_CENTER_AND_BIDS.md#ooo-the-tree-contracts-low-bidder) (OOO, rank 180)
-- The signed 2026 uniform contract gives a different reason than the one read aloud and voted on. [Read more](PARTY_COMMITTEES_AND_SOURCES.md#pppp-the-uniform-contract-that-reads-differently-after-the-vote) (PPPP, rank 182)
-- The Township kept naming only the old insurance agency for 1,352 days after a national firm took it over. [Read more](OWNERS_SEATS_AND_DISCLOSURES.md#ssssssss-the-insurance-agency-that-changed-hands) (SSSSSSSS, rank 190)
-- The first "confirming orders" came three weeks after a new purchasing agent was hired. [Read more](PURCHASING_AND_GRANTS.md#cc-staff-changes-in-purchasing-and-finance) (CC, rank 192)
-- One environmental firm's contracts often started under $17,500 and ended well over it. [Read more](PATTERNS_AND_PRICES.md#ss-contracts-that-start-small) (SS, rank 205)
-- Correction: without the new carts, the garbage price rose about 46%, not 75%. [Read more](NOTICES_RATES_AND_PRICES.md#uuu-correction-the-garbage-price) (UUU, rank 206)
-- An architect's contract was extended six months after it had ended, and a second was replaced rather than changed. [Read more](PAYROLL_AND_CASH_CHECK.md#sssss-the-architect) (SSSSS, rank 213)
-- Large orders to vendors no vote or notice named (corrected: 56 orders, not 24). [Read more](FINDINGS.md#9-large-orders-to-vendors-never-named) (9, rank 214)
-- Passaic Valley billed all of 2024 at its 2022 price. The Township may have been undercharged and could be billed later. [Read more](WATER_MONEY_AND_SUPPLY.md#xxxxxxx-a-year-billed-at-an-old-price) (XXXXXXX, rank 217)
-- The contractor who runs purchasing was hired for three years as a professional service. State law gives such contracts 12 months. [Read more](SUGGESTED_QUERIES_TESTED.md#vvvvvv-the-purchasing-contractor-was-hired-for-three-years-as-a-professional-service) (VVVVVV, rank 222)
-- Vendors that pass the bid limit only when small orders are added up. [Read more](HEALTH_COSTS_AND_AMBULANCE_BILLING.md#uuuu-small-orders-large-totals) (UUUU, rank 226)
-- Seven firms bid on 2026 electrical work and I found no award. [Read more](SPILL_DATA_CENTER_AND_BIDS.md#qqq-the-electrical-bids) (QQQ, rank 230, *facts not firm yet*)
+- Fifteen groups of matching or back-to-back orders were each under the bid limit and together over it. [Read more](SUGGESTED_QUERIES_TESTED.md#xxxxxx-matching-and-back-to-back-orders) (XXXXXX, rank 128)
+- Nutley's own bid limit may have stayed at $30,000 for eight years while large orders went unnamed. [Read more](PURCHASING_AND_GRANTS.md#z-large-orders-no-vote-named) (Z, rank 134)
+- Tucci abstained on one contract for the Inglesino law firm and voted yes on two others the same night. [Read more](FINDINGS.md#6-abstentions-that-dont-line-up) (6, rank 136)
+- The Board approved 53 contracts more than a month after they had begun. [Read more](WHAT_RESIDENTS_COULD_SEE.md#dddddd-contracts-approved-after-they-began) (DDDDDD, rank 149)
+- A uniform contract was "extended" at 2.6 times its first amount; electrical bids led to no vote found. [Read more](PATTERNS_AND_PRICES.md#rr-contracts-that-outgrew-or-skipped-their-award) (RR, rank 171)
+- Towing contracts extended four times in 2026, each time after they had lapsed. [Read more](FINDINGS.md#7-approved-after-the-start-date) (7, rank 178)
+- Eight vote sheets say "Yes" for members who were out of the room or absent, including one paving contract. [Read more](ABSENCES_AND_ABSTENTIONS.md#ee-yes-votes-from-people-who-werent-in-the-room) (EE, rank 179)
+- A tree company was called "the low bidder" on four sizes. The posted bids don't show that. [Read more](SPILL_DATA_CENTER_AND_BIDS.md#ooo-the-tree-contracts-low-bidder) (OOO, rank 183)
+- The signed 2026 uniform contract gives a different reason than the one read aloud and voted on. [Read more](PARTY_COMMITTEES_AND_SOURCES.md#pppp-the-uniform-contract-that-reads-differently-after-the-vote) (PPPP, rank 185)
+- The Township kept naming only the old insurance agency for 1,352 days after a national firm took it over. [Read more](OWNERS_SEATS_AND_DISCLOSURES.md#ssssssss-the-insurance-agency-that-changed-hands) (SSSSSSSS, rank 193)
+- The first "confirming orders" came three weeks after a new purchasing agent was hired. [Read more](PURCHASING_AND_GRANTS.md#cc-staff-changes-in-purchasing-and-finance) (CC, rank 195)
+- One environmental firm's contracts often started under $17,500 and ended well over it. [Read more](PATTERNS_AND_PRICES.md#ss-contracts-that-start-small) (SS, rank 208)
+- Correction: without the new carts, the garbage price rose about 46%, not 75%. [Read more](NOTICES_RATES_AND_PRICES.md#uuu-correction-the-garbage-price) (UUU, rank 209)
+- An architect's contract was extended six months after it had ended, and a second was replaced rather than changed. [Read more](PAYROLL_AND_CASH_CHECK.md#sssss-the-architect) (SSSSS, rank 216)
+- Large orders to vendors no vote or notice named (corrected: 56 orders, not 24). [Read more](FINDINGS.md#9-large-orders-to-vendors-never-named) (9, rank 217)
+- Passaic Valley billed all of 2024 at its 2022 price. The Township may have been undercharged and could be billed later. [Read more](WATER_MONEY_AND_SUPPLY.md#xxxxxxx-a-year-billed-at-an-old-price) (XXXXXXX, rank 220)
+- The contractor who runs purchasing was hired for three years as a professional service. State law gives such contracts 12 months. [Read more](SUGGESTED_QUERIES_TESTED.md#vvvvvv-the-purchasing-contractor-was-hired-for-three-years-as-a-professional-service) (VVVVVV, rank 225)
+- Vendors that pass the bid limit only when small orders are added up. [Read more](HEALTH_COSTS_AND_AMBULANCE_BILLING.md#uuuu-small-orders-large-totals) (UUUU, rank 229)
+- Seven firms bid on 2026 electrical work and I found no award. [Read more](SPILL_DATA_CENTER_AND_BIDS.md#qqq-the-electrical-bids) (QQQ, rank 233, *facts not firm yet*)
 
 ### Votes, meetings and missing records
 
@@ -418,17 +422,17 @@ Each finding appears once here.
 - The Board approved minutes that were never posted online. Of 55 sets missing since 2014, 45 were listed for approval and I found the vote for 27. [Read more](MEETINGS_WITHOUT_MINUTES.md#nnnnnn-minutes-approved-then-never-posted) (NNNNNN, rank 18)
 - The Board or school board voted on 12 agreements in these episodes. None is posted, and two were still changing when the Board approved them. [Read more](HOW_IT_UNFOLDED.md#yyyyy-the-papers-that-decide-things-arent-posted) (YYYYY, rank 80)
 - Four other jobs were awarded two to five weeks before the Board voted the money for them. [Read more](PARK_LAND_AND_EARLY_AWARDS.md#ggg-other-jobs-awarded-before-the-money-was-voted) (GGG, rank 116)
-- Closed meetings: a stock sentence on when the public can learn more, approvals up to 203 days later, and minutes given only to people who ask (corrected). [Read more](DISTRESS_AID_AND_CLOSED_SESSIONS.md#eeeee-closed-sessions) (EEEEE, rank 129)
-- Ten of 298 closed-session notices name what was discussed. The rest only list permitted topics, such as "litigation". A judge rejected that kind of notice in 1995. [Read more](WHAT_WAS_WITHHELD.md#mmmmmmm-what-closed-session-notices-say) (MMMMMMM, rank 134)
-- The file posted as the February 4, 2025 resolutions is a copy of January's. It hides the signed copies of three legal increases. [Read more](WHAT_RESIDENTS_COULD_SEE.md#bbbbbb-the-wrong-file-is-posted-for-february-4-2025) (BBBBBB, rank 136)
-- Closed-session minutes from 2005 weren't approved until October 2014. Some of 2008 to 2013 also waited years. [Read more](WHAT_WAS_WITHHELD.md#ggggggg-closed-session-minutes-that-waited-years) (GGGGGGG, rank 137)
-- Most final agendas go up on the day of the meeting, and 26 votes since 2018 weren't on even that version. [Read more](WHAT_RESIDENTS_COULD_SEE.md#cccccc-most-papers-go-up-the-same-day) (CCCCCC, rank 147)
-- No commissioner voted "no" in 9,623 votes on file from January 2022 to August 2026. The school board split at least 8 times. [Read more](HOW_IT_UNFOLDED.md#xxxxx-nobody-voted-no) (XXXXX, rank 155)
-- Evans is reported to have voted "no" on a consultant Evans had sponsored since 2015, citing its work in other towns. [Read more](MEETINGS_WITHOUT_MINUTES.md#tttttt-evans-voted-against-evanss-own-consultant-contract) (TTTTTT, rank 163)
-- Three times a member seconded a motion, then abstained on it. [Read more](ABSENCES_AND_ABSTENTIONS.md#gg-seconding-then-abstaining) (GG, rank 177)
-- A lawyer's $250 hourly rate was called an error and raised to $295 four months after the vote. [Read more](PATTERNS_AND_PRICES.md#pp-the-hourly-rate-that-was-incorrectly-stated) (PP, rank 181)
-- Members were absent on 10% of nights with a matter they abstain on, and 10% of other nights. [Read more](ABSENCES_AND_ABSTENTIONS.md#ff-did-members-skip-whole-meetings-with-a-conflict-on-the-agenda) (FF, rank 209)
-- The yearly bank plan has a vote on file for three of the last ten years. [Read more](HEALTH_COSTS_AND_AMBULANCE_BILLING.md#vvvv-the-yearly-bank-plan) (VVVV, rank 229, *facts not firm yet*)
+- Closed meetings: a stock sentence on when the public can learn more, approvals up to 203 days later, and minutes given only to people who ask (corrected). [Read more](DISTRESS_AID_AND_CLOSED_SESSIONS.md#eeeee-closed-sessions) (EEEEE, rank 130)
+- Ten of 298 closed-session notices name what was discussed. The rest only list permitted topics, such as "litigation". A judge rejected that kind of notice in 1995. [Read more](WHAT_WAS_WITHHELD.md#mmmmmmm-what-closed-session-notices-say) (MMMMMMM, rank 135)
+- The file posted as the February 4, 2025 resolutions is a copy of January's. It hides the signed copies of three legal increases. [Read more](WHAT_RESIDENTS_COULD_SEE.md#bbbbbb-the-wrong-file-is-posted-for-february-4-2025) (BBBBBB, rank 137)
+- Closed-session minutes from 2005 weren't approved until October 2014. Some of 2008 to 2013 also waited years. [Read more](WHAT_WAS_WITHHELD.md#ggggggg-closed-session-minutes-that-waited-years) (GGGGGGG, rank 138)
+- Most final agendas go up on the day of the meeting, and 26 votes since 2018 weren't on even that version. [Read more](WHAT_RESIDENTS_COULD_SEE.md#cccccc-most-papers-go-up-the-same-day) (CCCCCC, rank 148)
+- No commissioner voted "no" in 9,623 votes on file from January 2022 to August 2026. The school board split at least 8 times. [Read more](HOW_IT_UNFOLDED.md#xxxxx-nobody-voted-no) (XXXXX, rank 156)
+- Evans is reported to have voted "no" on a consultant Evans had sponsored since 2015, citing its work in other towns. [Read more](MEETINGS_WITHOUT_MINUTES.md#tttttt-evans-voted-against-evanss-own-consultant-contract) (TTTTTT, rank 165)
+- Three times a member seconded a motion, then abstained on it. [Read more](ABSENCES_AND_ABSTENTIONS.md#gg-seconding-then-abstaining) (GG, rank 180)
+- A lawyer's $250 hourly rate was called an error and raised to $295 four months after the vote. [Read more](PATTERNS_AND_PRICES.md#pp-the-hourly-rate-that-was-incorrectly-stated) (PP, rank 184)
+- Members were absent on 10% of nights with a matter they abstain on, and 10% of other nights. [Read more](ABSENCES_AND_ABSTENTIONS.md#ff-did-members-skip-whole-meetings-with-a-conflict-on-the-agenda) (FF, rank 212)
+- The yearly bank plan has a vote on file for three of the last ten years. [Read more](HEALTH_COSTS_AND_AMBULANCE_BILLING.md#vvvv-the-yearly-bank-plan) (VVVV, rank 232, *facts not firm yet*)
 
 ### Everything else
 
@@ -438,6 +442,6 @@ Each finding appears once here.
 - Rates proposed in December 2026 raise the smallest users' bills the most. [Read more](HOUSING_SEWER_AND_TRUST_FUNDS.md#bbb-the-december-2026-rates) (BBB, rank 85)
 - Two public claims about the new garbage system don't match the bills. [Read more](NEWS_AND_BUSINESS_STATEMENTS.md#iiiiii-the-garbage-savings) (IIIIII, rank 89)
 - Residents were told every document needs a records request, even some already public. The Board approved 3.3 times as much for its outside records lawyer in 2025 as in 2019. [Read more](WHAT_WAS_WITHHELD.md#kkkkkkk-every-document-has-to-be-oprad) (KKKKKKK, rank 92)
-- A commissioner's civic association was run by people whose names match that commissioner's staff. [Read more](ORGANIZATIONS.md) (E, rank 160)
-- The Board hired a planner for four more streets the day after the date on the proposal. [Read more](FRANKLIN_AVENUE_LAND.md#pppppppp-four-more-streets) (PPPPPPPP, rank 183)
-- Smaller checklist answers I couldn't match to the records. [Read more](STATE_CHECKLIST_LEAD_AND_HOUSING.md#aaaaa-smaller-answers-i-couldnt-match) (AAAAA, rank 231, *facts not firm yet*)
+- A commissioner's civic association was run by people whose names match that commissioner's staff. [Read more](ORGANIZATIONS.md) (E, rank 161)
+- The Board hired a planner for four more streets the day after the date on the proposal. [Read more](FRANKLIN_AVENUE_LAND.md#pppppppp-four-more-streets) (PPPPPPPP, rank 186)
+- Smaller checklist answers I couldn't match to the records. [Read more](STATE_CHECKLIST_LEAD_AND_HOUSING.md#aaaaa-smaller-answers-i-couldnt-match) (AAAAA, rank 234, *facts not firm yet*)

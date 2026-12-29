@@ -674,3 +674,14 @@ Twenty-five letters covering the strongest findings are drafted in [ACTION_PLAN.
 - ELEC data comes from the export on file and may be incomplete.
 - Two web searches found no news of a lawsuit or investigation involving the Board. That is not a full news search.
 - The large-order test uses the State's maximum bid limits. Nutley's own limit was $30,000 from November 2017 to September 2025, as far as the posted votes show. That would add 65 orders.
+
+
+## Contracts and vendors (procurement track, December 28, 2026)
+
+Details, tables and draft records requests: [tracks/procurement.md](tracks/procurement.md).
+
+| # | Finding | Amount | How strong | What would settle it |
+|---|---|---:|---|---|
+| OOOOOOOOO | The auditor got two 2025 orders that no resolution I found names, taking its 2025 orders to $247,218 on a $175,000 contract | $86,050 | Printed payments; the purpose isn't | The two purchase orders and invoices |
+| PPPPPPPPP | The Township engineer's orders passed every award I found for it in five of ten years | $324,081.57 | Computed from the bill lists; escrow and capital work may explain it | The purchase orders with their accounts |
+| QQQQQQQQQ | Turn Out Uniforms gave Petracco $200 during its contract. 110 days later Petracco introduced its $168,500 extension | $200 gift; $168,500 extension | Strong on the gift, dates and vote | The firm's ELEC yearly statement and bid tally |
