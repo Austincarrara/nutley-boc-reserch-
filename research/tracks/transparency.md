@@ -202,3 +202,12 @@ Township vendors with public contracts over $50,000 file a yearly pay-to-play (P
 ## Limits
 
 The closed minutes come from a copy posted by a private website, not from the Township's site. The text is the Township's own, read by machine from scans, and names and quotes were checked by eye. The redactions hide most litigation and personnel talk. The ELEC dates come from the ELEC history copy already in the database (`campaign_filings`).
+
+## Round 2 addendum: ELEC browser check (December 29, 2026)
+
+The ELEC records were checked by browser on njelecefilesearch.com. The files are saved in /workspace/elec-reports/ on the research computer and are not in the repo.
+
+- **Complaints and final decisions** (https://www.njelecefilesearch.com/SearchComplaintsDecisions): no records for Petracco, Scarpelli, Tucci, Thomas Evans, John Kelly, or any Nutley committee, across all entity types, document types and years. A search by the Nutley location also returned nothing.
+- **TR10 / PR1, Pennoni to Scarpelli:** the 2022 Q4 report of the Committee to Re-elect Joseph P. Scarpelli for Commissioner (ELEC ID 459650, received 06/03/2024) does not list Pennoni by name. It reports $19,396 in monetary contributions of $200 or less without naming the donors, and $0 in refunds. A $150 gift would fall inside that unnamed group, so this report neither confirms nor contradicts the Pennoni statement. Only the committee's itemized deposit records (OPRA/ELEC request) can settle it.
+- **TR10, O'Toole Scrivo to Tucci:** Tucci's 2024 Q3 report (2028 cycle, ELEC ID 466182, received 10/10/2024) lists Kevin J. O'Toole $1,000 and Thomas P. Scrivo $1,000, both dated 06/04/2024 with employer Otoole Scrivo LLC. It shows no refunds in any of the six 2024 reports checked. The firm's pay-to-play statement reports Scrivo $2,500 and O'Toole $1,000 on 03/18/2024. The gap of $1,500 for Scrivo and the 78-day date difference remain unexplained by the committee's filings.
+- **TR10, Hendricks to Evans:** Evans's 2020 R-1 reports (ELEC ID 389430) are not online, since ELEC says pre-2021 reports must be requested from ReportRequest@elec.nj.gov. The contribution database shows no Hendricks entry, but small gifts are mostly grouped, so this is unresolved.
