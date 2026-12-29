@@ -85,6 +85,7 @@ It also recommends that "all new employees ... have their payroll information re
 - ORD 3343 (agenda July 19, 2016, p.2): water supply and distribution, $178,000, with $169,100 in bonds or notes.
 - The auditors noted a Water Utility Capital ordinance over five years old "with a deficit cash balance": one in 2021 (2021 audit p.165), two in 2022 (p.163) and 2023 (p.161), and named them as ORD 3322 and ORD 3343 in 2024, at $181,605 (2024 audit p.164), and $256,049 in 2025 (2025 audit p.162).
 - In 2022 the auditors wrote that "funding for these ordinances will be included in the Water Utility Operating Fund's future budgets". By 2025 the gap was 41% larger than in 2024.
+- **Added in round 2.** The gap grew because ORD 3343 kept being spent, eight and nine years after adoption, with its $169,100 of bonds still not issued. The water capital schedule (D-12) shows $54,091.29 charged to ORD 3343 in 2024 and $74,443.52 in 2025, leaving $34,121.01 (2025 audit PDF p.133, 2024 audit PDF p.135; [capital_ordinance_balances.csv](capital_ordinance_balances.csv)). The 2025 charge equals the deficit's growth that year ($256,049 − $181,605 = $74,444). ORD 3322's $23,851.65 hasn't moved since 2024.
 
 **In fairness.** Towns often spend on a project first and borrow later, and the amount is small next to a water budget. The auditor didn't make it a formal recommendation. The 2025 audit says the Township "has a plan to review ordinances".
 
@@ -144,7 +145,7 @@ At the end of 2023 the Current Fund showed $47,757,412.46 in cash (2023 audit p.
 | Safety achievement award (current) | $1,250.00 | 2016 to 2023 |
 | **Total** | **$175,839.99** | |
 
-Pages are in [fund_flows_balances.csv](fund_flows_balances.csv). Grant reserves after 2023 moved into a separate grant fund that this extract doesn't read. The 2025 audit's advice to "review older appropriated grant reserves" (p.165) suggests some are still there.
+Pages are in [fund_flows_balances.csv](fund_flows_balances.csv). **Round 2:** grant reserves moved to a separate Federal and State Grant Fund in 2024. Its 2025 schedule of appropriated reserves (A-13, 2025 audit pp.101–102) shows that the SAFER ($20,668.14), safety award ($1,250.00), recycling tonnage "Prior Years" ($15,918.85), Partners for Healthy Lifestyles ($2,382.17), alcohol education ($3,067.11) and Municipal Alliance "Prior Years" ($6,621.26) balances were still untouched at the end of 2025. Clean Communities money also sits there: $14,300.80 marked "2017", and $100,346.50 marked "Prior Years", of which $5,108.33 was spent in 2025.
 
 **In fairness.** These are small and visible, and dedicated money can't simply be moved to the budget. Some grants must be returned rather than kept.
 
@@ -184,6 +185,104 @@ Each one is addressed to the Township Clerk, Township of Nutley, One Kennedy Dri
 - **State filings online.** I relied on the copies of the audits, Annual Financial Statements and debt statements already in the database, not on fresh downloads from the State's site. A check against the State's own copies would confirm that none was revised after posting.
 - **The water and general capital ordinances with "unexpended balances"** that the 2025 audit mentions (p.162). Finding IIIII covers ten. A full list with years would need the Schedule C-5 and D-12 pages read line by line.
 
+
+---
+
+# Round 2 (December 29, 2026)
+
+This round worked the open leads from round 1. Three are new findings (FF8–FF10). FF4 and FF7 were extended above. Two leads were closed as no concern.
+
+| # | Label | Concern | Amount | How sure | Main innocent explanation |
+|---:|---|---|---:|---|---|
+| 8 | FF8 | The "economic development project" reserve was built from leftover operating money in nine moves, with no vote found for any of them, and it has never been spent | $1,227,977.72 | High on the figures; "no vote" depends on records posted | Saving leftovers for a future redevelopment cost is lawful, and the auditor printed each move |
+| 9 | FF9 | The police off-duty account: officers paid before employers paid, a deficit covered by the budget, then the account closed and the money moved into the main fund | $20,965.95 deficit; fees swing from $36,698.50 to $255,432.50 a year | Medium | A change of bookkeeping that the State allows; the fees follow the number of jobs |
+| 10 | FF10 | The full list of idle capital ordinances: $3.50 million in 37 general ordinances didn't move in 2025, and $1.30 million in ten hasn't moved since at least 2017 | $3,503,531.04 | High on the figures | Some balances wait for grants or closeouts. Earlier findings cover the largest |
+
+## FF8. The economic development reserve: where it came from
+
+**What the records show.** The General Capital Fund's "Reserve for Economic Development Project" is filled only from leftover money in the previous year's operating budget (its *appropriation reserves*). The audits print each move:
+
+| Budget year the money was left over from | Moved in | Amount | Where printed |
+|---|---|---:|---|
+| 2014 | 2015 | $246,000.00 | 2015 audit p.92 (A-11), p.101 (C-3) |
+| 2015 | 2016 | $82,000.00 | 2016 audit p.75 (note), p.103 (C-3) |
+| 2016 | 2017 | $75,150.00 | 2017 audit p.95 (A-11). The note on p.76 says $71,150; the balance grew by $75,150 |
+| 2017 | 2018 | $150,000.00 | 2018 audit p.99 (A-11) |
+| 2018 | 2019 | $27,200.00 | 2019 audit p.102 (A-11), p.76 (note) |
+| 2019 | 2020 | $81,495.00 | 2020 audit p.104 (A-11) |
+| 2020 | 2021 | $258,849.97 | 2021 audit p.105 (A-11) |
+| 2021 | 2022 | $189,782.75 | 2022 audit p.103 (A-11), p.78 (note) |
+| 2023 | 2024 | $117,500.00 | 2024 audit p.100 (A-11), p.75 (note) |
+| **Total** | | **$1,227,977.72** | equals the balance at the end of 2024 and 2025 (2025 audit p.35) |
+
+- **Nothing has ever come out.** The balance went up every time and never down (round-1 table).
+- **The operating line it sits beside.** Each budget has an "Economic Redevelopment Project, Other Expenses" line (account 20-140) of $250,000 to $461,981. Part of it goes unspent each year: for example $227,596.05 of $450,000 in 2022 (2023 adopted budget p.55) and $108,575.83 of $350,000 in 2023 (2024 adopted budget p.46). The audits don't say which lines each move came from.
+- **No vote found.** None of the nine amounts appears in any posted agenda, resolution or minutes. Earlier finding HH found a vote for each yearly move into the *capital improvement fund*. I found none for these.
+- **One record points the other way.** On January 6, 2015 the Board cancelled the unspent $210,000 of the "Economic Development Project, Other Expenses" line "so that the unexpended balance may be credited to Surplus" (RES 6-15, minutes p.30). The 2015 audit still shows $246,000 of 2014 leftover money moved into this reserve (p.92). Either the money came from other lines, or the cancellation and the move overlap.
+
+**In fairness.** Putting leftover money aside for a capital purpose is allowed, and the auditor printed every move. Redevelopment costs are often repaid later by developers (Evans said so on August 17, 2021, minutes p.22), so a reserve may be meant to cover costs that aren't repaid. The votes may sit inside year-end resolutions worded differently, or in minutes that were never posted.
+
+**Why it matters.** $1.23 million of tax money was raised for operating costs, left unspent, and parked in the capital fund under a name with no stated project. No ordinance spends it, and the public hasn't been told what it is for. In 2025 the operating line was overspent and topped up to $461,981 (2026 adopted budget p.32), while the reserve wasn't touched.
+
+**What would settle it.** The finance office's year-end entries for each move, any resolution behind them, and any written purpose for the reserve. See OPRA request 6 (round 1), now narrowed by the table above.
+
+## FF9. The police off-duty account
+
+**What the records show.**
+- **2017 audit (p.156).** Billing and collection for officers' outside duty "are not occurring prior to the performance of services and payment of salaries to the police officers which is not in accordance with Local Finance Notice 2000-14", "resulting in a deferred charge on the balance sheet of the Other Trust Fund". The 2017 notes show a deficit of $20,966 in the off-duty reserve (p.61), and Current Fund advances of $80,708 and $50,000 to it (p.76).
+- **2018.** The deficit, $20,965.95, was paid from the "Current Fund Budget Appropriation" (2018 audit, B-4, PDF p.102). Taxpayers covered the shortfall. The 2018 plan called the advice resolved (p.158).
+- **2019 onward.** The account's last activity is in 2019: $2,962.50 in and $122,049.55 out (2019 audit pp.105–106). It is not on the trust balance sheet after that.
+- **The Current Fund's "Police Outside Services – Administrative Fees"** (Statement of Revenue, A-2):
+
+| Year | Amount | Page |
+|---|---:|---|
+| 2014 | $36,698.50 | 2014 audit p.17 |
+| 2017 | $80,707.65 | 2017 audit p.17 |
+| 2019 | $231,737.85, plus $121,524.55 "Prior Year Reimbursements" | 2019 audit p.18 |
+| 2020 | $255,432.50 | 2020 audit p.19 |
+| 2021 | $231,820.00 | 2021 audit p.19 |
+| 2022 | $127,445.00 | 2022 audit p.19 |
+| 2023 | $78,275.00 | 2023 audit p.18 |
+| 2024 | $74,717.85 | 2024 audit p.19 |
+
+**In fairness.** The State lets towns run off-duty work through a trust account or the operating budget. A move to the operating budget would explain both the account closing and larger figures landing in revenue. The 2019 "prior year reimbursements" look like late payments catching up. The fall after 2021 may simply mean fewer paid details.
+
+**Why it matters.** Off-duty work is paid by private contractors and utilities, not by taxpayers. When officers are paid before the contractor pays, the budget carries the risk, and in 2018 it paid $20,965.95 of it. Since 2019 these jobs leave no separate trail in the audits. It isn't possible to see what was billed, what was collected, or what is still owed.
+
+**What would settle it.** The off-duty billing and collection ledger for 2017 to 2025, the hourly rate and fee ordinance, the unpaid balances by contractor, and the resolution or finance memo that closed the trust account. See OPRA request 7.
+
+## FF10. Every capital ordinance that sits still
+
+[capital_ordinance_balances.csv](capital_ordinance_balances.csv) lists every ordinance in the audits' Schedules of Improvement Authorizations (C-5 general, D-12 water/sewer) for 2017 to 2025, 638 rows. It was built from the audit PDFs because the scanned page text can't be read for these landscape tables ([capital_ordinances_extract.py](capital_ordinances_extract.py)). An ordinance is "idle" in a year when its row shows no activity.
+
+- **37 general capital ordinances were idle in 2025, holding $3,503,531.04.** Some are new ones waiting to start (ORD 3592, $700,000, August 2025; ORD 3593, $137,000).
+- **Ten have not moved in any year from 2017 to 2025, holding $1,300,963.17.** The largest are Donna Court ORD 3172 ($756,759.46) and ORD 3171 ($413,170.40), then ORD 3149 ($80,774.13, 2010), ORD 3324 (East Centre Street paving, $45,867.63, 2015) and six small ones. Donna Court and several others are already in findings IIIII and in [STORM_MONEY_AND_OLD_PROJECTS.md](../STORM_MONEY_AND_OLD_PROJECTS.md). What's new here is the complete list.
+- **Water.** Four water ordinances from 2018 to 2021 (3409, 3424, 3457 and 3478), of about $235,000 each, were each idle in 2025, holding $934,683.96 between them. This extends finding SSSSSSS.
+- **What the audits said.** From 2014 to 2017 every audit recommended reviewing idle authorizations "for possible cancellation". From 2018 on there was no formal recommendation, though the same balances stayed. In 2025 the auditor noted "various older ordinances ... with unexpended balances" and made no recommendation because the Township "currently has a plan to review ordinances" (2025 audit p.162).
+- **No repurposing found.** I found no ordinance from 2015 on that amends an earlier bond ordinance to change its purpose.
+
+**In fairness.** Idle balances aren't missing money. They are authority to spend, often backed by grants still owed or borrowing never done. Cancelling them is housekeeping.
+
+**Why it matters.** Funded balances that never move are tax or borrowed money that could pay down debt or lower the levy once cancelled.
+
+## Leads closed in round 2
+
+- **Revised State filings: none found.** I downloaded fresh copies of all 80 audits, Annual Financial Statements, debt statements and adopted budgets that the Township posts (2008 to 2026). All 80 are byte-for-byte identical (SHA-256) to the copies the database was built from ([fresh_copies_check.csv](fresh_copies_check.csv)). The State's Division of Local Government Services doesn't post town-by-town PDF copies of these filings. Its website offers only State-aid and summary spreadsheets, so the Township's posted copies are the public versions. A copy as filed with the State would need a records request to the Division.
+- **The 2024–2025 grant fund** is now read (FF7 above). Its 2025 receivables of $3,599,794.17 are mostly new State and federal awards (Safe Routes to School $557,000, Bloomfield Avenue $422,179, the State operating aid grant $250,000, and the inclusive playground grant $403,000; 2025 audit p.95). They are not old balances.
+
+## More records to request (round 2)
+
+7. **Police off-duty work.** "For 2017 through 2025: the ledger of police outside-duty (off-duty) jobs billed, amounts collected and amounts outstanding by vendor; the ordinance or resolution setting the hourly rate and administrative fee; and any resolution or memorandum closing the Other Trust Fund 'Reserve for Police Outside Duty' in or after 2019."
+8. **Economic development reserve moves.** "The journal entries, resolutions or memoranda authorizing each transfer of unexpended appropriation reserves to the General Capital Fund 'Reserve for Economic Development Project' in 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022 and 2024 (amounts $246,000.00; $82,000.00; $75,150.00; $150,000.00; $27,200.00; $81,495.00; $258,849.97; $189,782.75; $117,500.00), identifying the budget lines each came from."
+9. **Water ordinance 3343 spending.** "Vouchers, purchase orders and invoices charged to Water/Sewer Utility Capital Ordinance 3343 in 2024 and 2025 (totals $54,091.29 and $74,443.52)."
+
+## Leads still open
+
+- Which lines of each year's leftover budget money went into the economic development reserve (request 8).
+- How off-duty police pay is recorded since 2019 (request 7).
+- A check of State aid as certified by the State against the aid each budget expected. The State's aid spreadsheets are posted on its Municipal State Aid page and weren't compared this round.
+- Schedules for 2015 and 2016 are scans whose layout this extract can't read. The ordinance list starts in 2017.
+
 ## How this was made
 
-`python3 research/tracks/fund_flows_extract.py` reads every audit's balance-sheet pages from `data/boc.sqlite3` and writes `fund_flows_balances.csv` (374 rows), with the file and page for each figure. Scanned audits from before 2018 have reading errors. A figure is used here only when the next year's audit prints the same amount or I read it on the page. Quotations come from the page text in the database, with the reading errors corrected. Totals in this file were added by script and are checked by the extract.
+`python3 research/tracks/fund_flows_extract.py` reads every audit's balance-sheet pages from `data/boc.sqlite3` and writes `fund_flows_balances.csv` (374 rows), with the file and page for each figure. Scanned audits from before 2018 have reading errors. A figure is used here only when the next year's audit prints the same amount or I read it on the page. Quotations come from the page text in the database, with the reading errors corrected. Totals in this file were added by script and are checked by the extract. Round 2 added `capital_ordinances_extract.py` (needs the audit PDFs; run it with the folder that holds them) and `fresh_copies_check.csv`.
