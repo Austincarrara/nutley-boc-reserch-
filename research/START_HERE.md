@@ -2,7 +2,7 @@
 
 **In a hurry?** The [front page](README.md) is shorter and points you to the right place. This page is the full guide.
 
-This folder holds 42 rounds of research on the Nutley Board of Commissioners: 44 reports, 231 labelled findings and 226 tables. This page says what to read first and how to read it.
+This folder holds 42 rounds of research on the Nutley Board of Commissioners: 44 reports, 236 labelled findings and 229 tables. This page says what to read first and how to read it.
 
 **Want the story instead of a list?** Read [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md). It follows ten episodes from the first vote to the last payment, and says who decided, who came out ahead and who paid.
 
@@ -45,7 +45,7 @@ The letters are drafts, [one page each](letters/README.md). None has been sent.
 
 - **One finding:** findings B to J have letters only in [FINDINGS.md](FINDINGS.md). For the rest, search the report for the letters. For the grades, open [`data/findings_index.csv`](data/findings_index.csv). GitHub shows it as a table with a search box.
 - **A person, firm or place:** open [LOOK_UP.md](LOOK_UP.md), which sorts every finding by name and topic. GitHub's own search box only covers the project's main branch, and this folder isn't there yet.
-- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 226 tables holds and which report uses it.
+- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 229 tables holds and which report uses it.
 - **A topic:** use the list below.
 
 | Topic | Report |
@@ -102,11 +102,11 @@ The index answers several separate questions. Older pages mix them together in w
 | `ordinary_explanation` | How likely is an innocent answer? | Weak, Possible, Likely |
 | `records_posted` | For "not found" claims, what share of the needed records is on file? | 0 to 1 |
 | `chance_it_holds` | How likely is it that no part of the claim needs correcting? | Percent |
-| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 231 |
+| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 236 |
 | `how_steady` | How often it stays in the top 30 when I vary the weights | Percent |
 | `my_first_grade` | How sure was I before scoring? | High, Medium, Low |
 
-"High" in both means the facts are firm and the question is serious. Twenty-six of the 231 findings are in that group. The scores show where to look first, not what is true.
+"High" in both means the facts are firm and the question is serious. Twenty-six of the 236 findings are in that group. The scores show where to look first, not what is true.
 
 | `rests_on` says | It means | The usual way it goes wrong |
 |---|---|---|
