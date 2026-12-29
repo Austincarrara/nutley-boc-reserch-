@@ -1,6 +1,6 @@
 # Look it up
 
-All 231 findings in plain words, sorted by person, place and topic. The strongest come first in each list.
+All 234 findings in plain words, sorted by person, place and topic. The strongest come first in each list.
 
 - **On a computer:** press Ctrl+F (Command+F on a Mac) and type a name.
 - **On a phone:** use your browser's Find in Page.

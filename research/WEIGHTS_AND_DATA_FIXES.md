@@ -1,6 +1,6 @@
 # Weights and data fixes
 
-Written December 25, 2026, as the twenty-sixth review, and rescored in each review since. I measured how much each kind of evidence should count, repaired the payment lists, filled some gaps with labelled estimates and rescored every finding. There are now 231.
+Written December 25, 2026, as the twenty-sixth review, and rescored in each review since. I measured how much each kind of evidence should count, repaired the payment lists, filled some gaps with labelled estimates and rescored every finding. There are now 234.
 
 ## Answer
 
@@ -82,7 +82,7 @@ Each finding gets three numbers, multiplied together:
 
 | Evidence | Weight | Where it comes from |
 |---|---:|---|
-| Printed words, votes and figures | 1.00 | Measured: 204 findings use it, and none failed because a page was misread |
+| Printed words, votes and figures | 1.00 | Measured: 207 findings use it, and none failed because a page was misread |
 | My transcript of a recording | 0.95 | My judgment. I checked the key quotes with a second, stronger program |
 | Two names, dates or IDs match | 0.68 | Measured: 6 of 19 needed correcting |
 | My own sums and comparisons | 0.72 | Measured: 21 of 75 |

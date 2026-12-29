@@ -50,6 +50,8 @@ distress_aid_answers.csv,6,Answers on the six State distress-aid applications ag
 donna_court_reconciliation.csv,8,Costs and grants for the Donna Court flood buyout,STORM_MONEY_AND_OLD_PROJECTS.md,rebuilt by the script
 dump_tons_by_month.csv,34,"Tons of garbage taken to the dump each month, worked out from the bills and the county price",NEWS_AND_BUSINESS_STATEMENTS.md,rebuilt by the script
 earlier_claims_checked.csv,30,The older repo's 30 conflict claims and whether each held up,EARLIER_RESEARCH_REVIEW.md,made by hand
+elec_statements_check.csv,56,"For eight sellers and each year 2019 to 2025: Nutley bill-list payments, whether ELEC lists a pay-to-play annual statement, which form, the Nutley amounts it reports and any gifts to Nutley members it reports",tracks/procurement.md,made by tracks/procurement_round2.py from ELEC downloads
+elec_vs_bill_lists.csv,14,Pennoni's and the Inglesino firm's ELEC-reported receipts from the Township by year against the bill-list totals,tracks/procurement.md,made by tracks/procurement_round2.py from ELEC downloads
 elected_officials_health_coverage.csv,4,Number of commissioners with Township coverage and what the forms say it cost,HEALTH_COSTS_AND_AMBULANCE_BILLING.md,rebuilt by the script
 electrical_bids_2025.csv,7,Hourly rates in the posted 2025 electrical bids,SPILL_DATA_CENTER_AND_BIDS.md,rebuilt by the script
 emergency_contracts.csv,12,"Contracts the Board approved as emergencies, with limits and payments",DONORS_AND_CERTIFICATIONS.md,rebuilt by the script
@@ -59,7 +61,7 @@ essex_tax_rates.csv,22,"State effective tax rates for all 22 Essex County towns,
 essex_water_supply.csv,19,"Water supply limits and use for 19 Essex County systems, from State sheets",WATER_MONEY_AND_SUPPLY.md,made by hand
 evidence_weights.csv,25,"How much each kind of evidence counts, and whether I measured that or judged it",WEIGHTS_AND_DATA_FIXES.md,rebuilt by the script
 fema_ida_projects.csv,11,FEMA's Storm Ida projects for Nutley,GIFT_LIMITS_AND_OVERSIGHT.md,made by hand
-findings_index.csv,231,"Every labelled finding, graded on one scale",ACTION_PLAN.md; FINDINGS.md,rebuilt by the script
+findings_index.csv,234,"Every labelled finding, graded on one scale",ACTION_PLAN.md; FINDINGS.md,rebuilt by the script
 flood_grant_trail.csv,13,"A flood grant shown as owed, year by year",PURCHASING_AND_GRANTS.md,rebuilt by the script
 franklin_affordable_housing.csv,9,What officials said about affordable housing on the Franklin Avenue land,FRANKLIN_AVENUE_LAND.md,rebuilt by the script
 franklin_apartment_limits.csv,8,"How many apartments the rules allowed on the Franklin Avenue land, step by step",FRANKLIN_AVENUE_LAND.md,rebuilt by the script
@@ -143,6 +145,7 @@ posting_times.csv,996,"When each file was made and loaded, against the start of 
 posting_times_summary.csv,10,Posting times by kind of paper: how many went up before and after the meeting,WHAT_RESIDENTS_COULD_SEE.md,rebuilt by the script
 prism_people.csv,15,"People and firms in the Prism deal, with the page that shows each role",PRISM_PEOPLE.md,rebuilt by the script
 prism_timeline.csv,14,"Fourteen dated steps in the Prism deal, with the page or link for each",PRISM_DEAL.md,rebuilt by the script
+professional_orders_vs_awards.csv,22,The Township engineer's and auditor's orders by order year against every award found for them,tracks/procurement.md,made by tracks/procurement_tables.py
 project_plans_by_year.csv,19,"The project plan in each budget since 2008, and the votes that changed it",WATER_MONEY_AND_SUPPLY.md,rebuilt by the script
 projects_approved_2022_2023.csv,9,Nine projects approved in the two years with blank plans,WATER_MONEY_AND_SUPPLY.md,rebuilt by the script
 promises_to_release.csv,11,"11 promises to make something public, and what happened to each",WHAT_WAS_WITHHELD.md,rebuilt by the script
@@ -206,6 +209,7 @@ utility_budget_swap_2026.csv,14,"The 14 budget lines changed in May and June 202
 vehicle_money_trail.csv,8,Which money paid for police and fire vehicles after Storm Ida,FINDINGS.md,rebuilt by the script
 vehicles_sold_and_insured.csv,3,Vehicles that appear in both a sale and an insurance claim,PATTERNS_AND_PRICES.md,rebuilt by the script
 vendor_gifts_by_department.csv,46,"Donor firms, the department that paid them and who got the gift",OVERLAP_MAP.md,rebuilt by the script
+vendor_spend_by_year.csv,113,Every seller in the vendor list and the joint insurance fund: paid per year 2016 to 2026 and the award method the agenda lines state,tracks/procurement.md,made by tracks/procurement_tables.py
 viridian_contracts.csv,9,Environmental contracts that grew after award,PATTERNS_AND_PRICES.md,rebuilt by the script
 vote_sheet_mismatches.csv,17,Votes where the minutes and the signed sheet disagree,ABSENCES_AND_ABSTENTIONS.md,rebuilt by the script
 votes_heard_on_recordings.csv,42,42 votes heard on three taped nights with no posted vote record,MEETINGS_WITHOUT_MINUTES.md; WHAT_RESIDENTS_COULD_SEE.md,rebuilt by the script
