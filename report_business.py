@@ -363,10 +363,14 @@ def _bloomfield(conn: sqlite3.Connection) -> list[str]:
     out += ["\n**What was said**\n", quotes(conn, deal)]
     rep = said(conn, "c1e1a3", 2, "introduced Mr. Gerard Tucci as the representative for the owners")
     out.append("\n**What the records don't show**\n\n"
-               "- No record opened says which of the four owners is Commissioner Tucci's brother. The commissioner said a "
+               "- Township minutes name a brother Gerard: \"the baby of our family, Gerard\" "
+               "(`2008-05-20_minutes_Minutes_19e5f3.pdf` p.17); \"my brother, Gerard\" "
+               "(`2012-05-15_minutes_Minutes_02b658.pdf` p.68); \"they're both my brothers, Gerard and Tommy\" "
+               "(`2016-05-17_minutes_Minutes_22cd74.pdf` p.62). The commissioner said a "
                "brother \"is part of an investment group who actually purchased that property\". The ownership form lists "
                "a Gerard Tucci with 25%" + (f", and the Planning Board's minutes say the owners' lawyer {rep}" if rep else "") +
-               ".\n- Commissioner Evans said Commissioner Tucci abstained \"on every item of the payments\". The table above "
+               ". No 2025 record uses both the word brother and the name Gerard Tucci. The same 2008 and 2012 minutes also "
+               "name a son Gerard.\n- Commissioner Evans said Commissioner Tucci abstained \"on every item of the payments\". The table above "
                "shows three lists where the minutes record a plain \"aye\".\n- The appraisal, the purchase agreement, the "
                "renovation bills and the lease to the school district aren't online.\n")
     a = said(conn, "329f5a", 19, "to evaluate the area to determine whether designation of the Study Area as a condemnation "

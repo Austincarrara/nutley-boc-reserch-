@@ -40,5 +40,5 @@ Who benefits from the Board's decisions, who put them in a position to benefit, 
 - State business, liquor-licence, Form BE, trade-name and property exports: steps in `data/outside/README.md`.
 - The Mayor's appointment letters for the Planning, Zoning, Library and Rent Leveling Boards (OPRA).
 - Zoning Board members' financial disclosures for 2021 to 2025 (DCA search, in a browser).
-- What business Commissioner Petracco did with the Searle agency, and when it ended.
-- Which owner of 777 Nutley, LLC is Commissioner Tucci's brother.
+- What business Commissioner Petracco did with the Searle agency, and when it ended. Worked Dec 29, 2026 in `reports/further_research_2026-12-29.md`: he last said he did business with Searle on Dec 5, 2017; no record names the product or says the business ended. Still missing: his disclosures for 2015-2019 and 2021-2025, and any policy or invoice.
+- Which owner of 777 Nutley, LLC is Commissioner Tucci's brother. Worked Dec 29, 2026 in `reports/further_research_2026-12-29.md`: Township minutes name a brother Gerard, and the Planning Board form lists Gerard Tucci as an owner. Still missing: a 2025 record that uses both the word brother and that name. The commissioner also has a son named Gerard.

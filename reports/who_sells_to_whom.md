@@ -154,7 +154,7 @@ The 2025 payments add up to $9,030,000, which is $770,000 less than the price. N
 
 **What the records don't show**
 
-- No record opened says which of the four owners is Commissioner Tucci's brother. The commissioner said a brother "is part of an investment group who actually purchased that property". The ownership form lists a Gerard Tucci with 25%, and the Planning Board's minutes say the owners' lawyer "introduced Mr. Gerard Tucci as the representative for the owners" (`2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf` p.2).
+- Township minutes name a brother Gerard: "the baby of our family, Gerard" (`2008-05-20_minutes_Minutes_19e5f3.pdf` p.17); "my brother, Gerard" (`2012-05-15_minutes_Minutes_02b658.pdf` p.68); "they're both my brothers, Gerard and Tommy" (`2016-05-17_minutes_Minutes_22cd74.pdf` p.62). The commissioner said a brother "is part of an investment group who actually purchased that property". The ownership form lists a Gerard Tucci with 25%, and the Planning Board's minutes say the owners' lawyer "introduced Mr. Gerard Tucci as the representative for the owners" (`2025-08-27_planning_board_Planning_Board_minutes_PB_Minutes_-_8-27-25_c1e1a3.pdf` p.2). No 2025 record uses both the word brother and the name Gerard Tucci. The same 2008 and 2012 minutes also name a son Gerard.
 - Commissioner Evans said Commissioner Tucci abstained "on every item of the payments". The table above shows three lists where the minutes record a plain "aye".
 - The appraisal, the purchase agreement, the renovation bills and the lease to the school district aren't online.
 
