@@ -143,3 +143,147 @@ Each request goes to the Township Clerk on the State form, with the usual statem
 - OpenGovPay's Nutley salary page refused the fetch with a 403, so I couldn't add pay titles to the pension list.
 
 Data: [`stipend_and_retro_payrolls.csv`](../data/stipend_and_retro_payrolls.csv), [`chief_pay_vs_ordinance.csv`](../data/chief_pay_vs_ordinance.csv).
+
+
+---
+
+# Round 2: who got the stipends, leave payouts, contracts (December 29, 2026)
+
+Round 2 follows the open leads above. New items use the labels **PY1 to PY5** so they can't clash with other tracks. Sources are the Township's audits 2016 to 2025 (Statement of Expenditures A-3, Appropriation Reserves A-11, Trust Cash B-4), budget-transfer resolutions, bill lists, the personnel code, and two union contracts found outside the Township site. New figures are in [`hazmat_and_waiver_lines.csv`](../data/hazmat_and_waiver_lines.csv), with each row's URL and page, and in new rows of [`stipend_and_retro_payrolls.csv`](../data/stipend_and_retro_payrolls.csv). [`payroll_round2_check.py`](payroll_round2_check.py) re-adds every total.
+
+## Round 2 summary
+
+| | Question | Amount | How sure |
+|---|---|---:|---|
+| PY1 | The fire Haz Mat stipend is budgeted every year but never paid in that year. Most of the 2024 money was moved to other lines and to capital. | $163,854 budgeted for 2024, $10,850 paid from it | High on the figures; the reason is unknown |
+| PY2 | Health-waiver payments: the code still says "up to 50%" of savings, State law says the lesser of 25% or $5,000, and two years' waivers were charged in 2025 | $177,726.99 charged in 2025 | High on the figures; the tie to the December stipend payroll is a guess |
+| PY3 | Leave payouts at separation reached $792,605.41 in 2025 (extends GGGG). The fire officers' contract keeps frozen caps above $15,000 and can push payouts into the next year | 2.2 times the 2016–2024 average | High on the figures; whether any one payout broke the $15,000 cap is unknown |
+| PY4 | Retro payrolls in 2026 went out before the 2026 pay ordinances were adopted | $54,590.33 (Aug 13, 2026) and $48,138.13 (July 2026) | Medium; salary ranges may already have covered them |
+| PY5 | The 2021–2025 police and fire officer contracts are public after all, and they settle part of the chiefs' pay gap | — | High |
+
+## PY1. Haz Mat stipend money is budgeted, then reserved, then moved
+
+**What the records show** ([`hazmat_and_waiver_lines.csv`](../data/hazmat_and_waiver_lines.csv))
+
+- From 2016 to 2022 the audits show only a small "Hazardous Materials – Other Expenses – Stipend" line, $9,000 to $11,616 a year. A **Salaries and Wages** line first appears in 2023 (2023 audit p.22).
+- **2023:** $156,274 appropriated. None was paid in 2023, and all of it was carried into reserve. $156,202.90 was paid from that reserve in 2024 (2024 audit p.98, A-11).
+- **2024:** $163,854 appropriated. On December 17, 2024, RES 365-24 moved **$97,156.46** out of "Hazmat Stipend S/W" to gasoline, police and fire other expenses, and other lines (`2024-12-17` resolutions p.3, https://evogov.s3.us-west-2.amazonaws.com/meetings/20/resolution/858.pdf). The audit shows the line cut to $70,854, a net drop of $93,000, and **$0 paid in 2024** (2024 audit p.23). On June 17, 2025, RES 161-25 moved another **$60,000** of that reserve into the $2,000,000 sent to the Capital Improvement Fund (`2025-06-17` resolutions p.13, https://evogov.s3.us-west-2.amazonaws.com/meetings/20/resolution/1097.pdf). Of the 2024 money, **$10,850** was paid (2025 audit p.97).
+- **2025:** $176,887 appropriated, **$0 paid in 2025**, and all of it carried into reserve (2025 audit p.21). On April 21, 2026, RES 83-26 moved **$83,000** of the 2025 reserve out (resolutions p.2, https://www.nutleynj.org/meetingfiles/98481/resolution/8664a3a6a8834c37bd88e2219592d051.pdf).
+- The only separate fire stipend payroll, **$97,076.92 dated March 16, 2026** (`2026-04-07` bill list p.8), is very likely the 2025 Haz Mat stipends paid in arrears. But after RES 83-26, the 2025 reserve had **$93,887** left (176,887 − 83,000). That is **$3,189.92 less** than the payroll, so it can't all have been charged there unless some went to the 2026 temporary budget. That budget gave the line $61,910.45 (RES of January 6, 2026, p.7).
+- The FMBA Local 44-A contract for 2021–2025 (fire lieutenants and captains, signed February 8, 2024) says the $3,100 "Hazmat/First Responder pay shall be included in the base salaries" (Art. V.B and Art. XXV.F). It also says "a percentage of the stipend shall be dependent on compliance" with the team requirements (Art. XXV.F). PERC copy: https://www.perc.state.nj.us/publicsectorcontracts.nsf/e20dbee295d1a49c85256f2b00591946/16e22ad9d5adef0d85258ad30069ce07/$FILE/Nutley%20and%20FMBA%20Loc%2044%20A%202021.pdf
+
+**Questions.** Were the 2024 Haz Mat stipends paid at all? $163,854 was budgeted, but only $10,850 was paid from that line, and $157,156.46 was moved elsewhere, including $60,000 to capital. If they were paid, which line paid them? And why is a stipend that the officers' contract folds into base pay budgeted and paid as a separate line, a year late?
+
+**The innocent explanation.** The compliance clause lets the Township pay the stipend only after the year's training is confirmed, which explains paying in arrears. The FMBA Local 44 firefighters' contract (not found) may pay it as a lump sum. Year-end transfers out of a line that won't be spent are lawful (N.J.S.A. 40A:4-58), and the 2024 stipends may have been paid from the Fire Department salary line instead.
+
+**What would settle it.** The register for the March 16, 2026 fire stipend payroll, the account it was charged to, and the 2024 Haz Mat stipend payments (OPRA PY-A below).
+
+**How sure.** High on the figures, all from audits and resolutions. Medium that the March 2026 payroll is the 2025 Haz Mat stipend.
+
+## PY2. Health-waiver payments: a stale code section and two years charged in 2025
+
+**What the records show**
+
+- The personnel code, as rewritten by ORD 3496 on September 6, 2022, still says the waiver incentive "cannot be more than 50% of the amount saved by the Township" (§127-34, p.10, https://evogov.s3.us-west-2.amazonaws.com/meetings/20/ordinances/131.pdf). It also says the Township "will establish annually an amount payable" (§127-35).
+- Since P.L. 2010, c.2 (N.J.S.A. 40A:10-17.1), waivers filed on or after May 21, 2010 may be paid no more than the lesser of 25% of the savings or $5,000. The Township's own 2019 Best Practices Inventory states that rule and answers "Yes" (p.2, https://www.nutleynj.org/media/Meetings%20and%20Agendas/Board%20of%20Commissioners/2019/Reports/2019%20Best%20Practices%20Inventory.pdf).
+- The 2025 non-union pay ordinance (ORD 3597) lists "Insurance Stipend" titles up to $5,000 each (round 1).
+- **Amounts:**
+  - 2020 budget: "24 employees have elected an opt-out for 2020", $105,000, an average of $4,375 (2020 introduced budget p.7, https://www.nutleynj.org/media/Budget%20and%20Financial%20Documents/Budget/2020%20Introduced%20Municipal%20Budget.pdf).
+  - 2023: $113,524.85 paid, after the line was raised from $100,157 (2023 audit p.24).
+  - **2024: $95,149.15 appropriated and $0 paid in 2024** (2024 audit p.25). In 2025 the reserve was cut to $54,575.24 and **$54,575.00** was paid from it (2025 audit p.98).
+  - **2025:** $150,000 appropriated and **$123,151.99** paid (2025 audit p.23).
+- So **$177,726.99** of waiver money was charged during 2025, covering two years' waivers. No resolution setting the annual amount under §127-35 turned up in the resolutions from 2016 to 2026.
+
+**Possible link to the December 29, 2025 stipend payroll.** Insurance stipends are a stipend title, and 2025 is the year two years' waivers came due. If the $236,583.32 stipend payroll held both years' waivers, the other stipends would come to $58,856.33. **That is a guess, not a finding.** Nothing on the bill list says which stipends were paid.
+
+**The innocent explanation.** The $5,000 maximum in the pay ordinance enforces the State cap whatever the code says, and §127-34 is old text from 2009 copied forward. The 2024 waivers may have been held until coverage was confirmed.
+
+**What would settle it.** The annual waiver amount and the list of waiver payments by title and date for 2023 to 2025 (OPRA 6 above, widened as PY-B), plus the register for December 29, 2025 (OPRA 1).
+
+**How sure.** High on the code text and the audit figures. Low on any link to the stipend payroll.
+
+## PY3. Leave payouts at separation: what the contracts add to [GGGG](../DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md)
+
+[GGGG](../DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md) already sets out the payouts from the Reserve for Accumulated Sick and Vacation Pay for 2016 to 2025 ([`unused_leave_owed_and_reserved.csv`](../data/unused_leave_owed_and_reserved.csv)). The 2025 total was **$792,605.41** (2025 audit p.105, B-4 "Decreased by Disbursements"). Round 2 adds three things:
+
+- **Scale.** The 2016–2024 average is $358,534.40, so **2025 was 2.2 times the average and 2.6 times 2024** ($310,183.02). $792,605.41 would equal 52.8 payouts at the $15,000 cap. But the fund pays vacation as well as sick time, so the total alone can't show a breach.
+- **What the fire officers' contract allows** (FMBA 44-A, 2021–2025, PERC copy linked in PY1):
+  - Anyone whose banked sick leave was worth more than $15,000 on December 31, 2013 keeps that frozen value as the cap. The cap is "the computed value or $15,000 whichever is greater" (Appendix B).
+  - Retirement pay for sick leave can be paid "in either one lump sum or up to a maximum of (16) sixteen pay periods per year" (Art. XIX.F).
+  - Without a notice filed the year before, payment is "deferred until the first pay period following adoption of the Municipal budget in the following year" (Art. XIX.I). That rule alone can push one year's retirements into the next year's payouts.
+- **Terminal leave isn't in these figures.** Paid leave under §127-11 (ZZZZZZZZZ) runs through regular payroll, so neither the trust figures nor the $15,000 test above include it.
+
+**The innocent explanation.** Retirements bunch up, higher 2021–2025 pay raises the value of every banked day, and deferred 2024 payments could have landed in 2025.
+
+**What would settle it.** Each 2025 payout by title, hire date, sick and vacation days paid, and the cap applied (OPRA 5 above).
+
+**How sure.** High on the totals. No finding yet on any single payment.
+
+## PY4. Retro payrolls run ahead of the pay ordinances
+
+**What the records show** ([`stipend_and_retro_payrolls.csv`](../data/stipend_and_retro_payrolls.csv), with the bill-list URLs in the text below)
+
+- **Teamsters, PW and Water.** A retro payroll of **$54,590.33 dated August 13, 2026**: Public Works $38,022.16, Water/Sewer $12,718.90, Public Affairs $2,737.94 and Public Safety $1,111.33 (`2026-09-01` bill list p.6).
+  - The 2026 non-union pay ordinance, ORD 3620, wasn't adopted until **August 18, 2026** and was published August 19.
+  - The latest Teamsters ordinance found is ORD 3596, "effective January 1, 2025", adopted August 19, 2025.
+  - No 2026 Teamsters pay ordinance appears among the ordinances through December 2026.
+- **Dispatchers (IBEW Local 1158).** Retro payrolls of $4,516.20 (December 19, 2025), **$12,405.18 (July 7, 2026) and $35,732.95 (July 9, 2026)** (`2026-01-06` p.7; `2026-07-21` p.7). Their only pay ordinance, ORD 3588, "effective January 1, 2024", was adopted **July 1, 2025**, 18 months after its start date. I found no later one.
+- **Chiefs (round 1, XXXXXXXXX).** In 2024 the only Public Safety retro payroll after the chiefs' ordinances took effect on May 1, 2024 is **$12,291.65 dated November 8, 2024** (`2024-11-21` bill list p.6). The other 2024 retro payrolls are Fire $760,793.50 (February 16), Fire $27,388.76 (March 1) and the $170,098.48 all-department run (April 26).
+  - The firefighters' and fire officers' retro followed ORD 3532 (in effect December 6, 2023) and the FMBA 44-A contract signed February 8, 2024.
+  - The 2023 non-union ordinance, ORD 3526, was adopted September 5, 2023, so it can explain the non-safety lines of the April 26 retro.
+  - The question that remains is **only** whether the chiefs' 2021–2023 retro was in the April 26 Public Safety line ($110,519.12), which would put it before May 1, or in the November 8 line.
+
+**The innocent explanation.** Strong. Pay ordinances set **minimum to maximum ranges**, not each person's pay, so a raise that stays under the maximum of an ordinance already in force needs no new ordinance. For example, the Teamsters' 2026 raises may fit within ORD 3596's ranges, and the dispatchers' within ORD 3588's $45,000 to $66,300. Retro pay then simply means the contract was signed late.
+
+**What would settle it.** The registers for these retro payrolls showing the period and the ordinance or contract relied on (OPRA 2, widened as PY-C), and the IBEW and Teamsters agreements.
+
+**How sure.** Medium-low as a concern. The dates are certain, and the ranges may well cover the pay.
+
+## PY5. Contracts now in hand
+
+- **PBA Local 33 and 33A (police and superior officers), Memorandum of Agreement for 2021–2025, signed September 19, 2023.** The Township released it under OPRA on December 26, 2023 (OPRAmachine request "Police Contracts", https://opramachine.com/request/police_contracts_13). It also released the 2017–2020 PBA 33 and 33A contracts and a resolution/ordinance file.
+  - Raises: 3%, 2.5%, 2%, 2%, 2%.
+  - Deputy Chief salary guide: $166,809 to $196,246.
+  - A one-time **non-pensionable $1,500 stipend**.
+  - The training stipend rises to **$3,100** from 2023.
+  - Terms are "retroactive to January 1, 2021 and applicable to any and all officers who retired since December 31, 2020."
+  - MOA text: https://opramachine.com/request/56255/response/96235/attach/4/RR%20643%2023%20Police%20MOA%202021%20thru%202025%20signed%209%2019%2023.pdf
+- **FMBA Local 44-A (fire lieutenants and captains), contract for 2021–2025, signed February 8, 2024** (PERC copy, link in PY1). Its main terms:
+  - raises of 3% plus a one-time $1,500 non-pensionable stipend, then 2.5%, 2%, 2% and 2%;
+  - Haz Mat pay of $3,100, and a training stipend of 0.5% of base, both "included in base salary";
+  - $2,500 a year for the Fire Subcode Official, the Fire Official, the Haz Mat Coordinator and the OEM Coordinator;
+  - longevity of 2% to 10%, only for those hired before 2013;
+  - 14 paid holidays;
+  - the sick-leave cap rules quoted in PY3.
+- **For the chiefs (round 1, YYYYYYYYY).** The chiefs' ordinances pay longevity, holiday pay and stipends "as set forth in" these contracts. The Haz Mat and training stipends are "included in base salary" for officers, so the Fire Chief's pension salary can include them on top of the ordinance maximum. That supports the innocent explanation already given.
+- **Still not found:** the FMBA Local 44 (firefighters) contract, the Teamsters Local 97 and IBEW Local 1158 contracts, and any 2026 successor contracts. The 2021–2025 agreements expired December 31, 2025. The PERC contract index refused the box's direct download with a 403. The FMBA 44-A copy came through a fetch service.
+
+## Pay titles from other payroll sources
+
+- OpenGovPay refused the fetch again with a 403 (December 29, 2026).
+- Open The Books still lists only the State pension salary file, with **no job titles** for Nutley (https://www.openthebooks.com/members/employer-detail/?Id=246&tab=1).
+- No other public source with Nutley pay titles turned up. Titles will have to come from the Township itself (OPRA PY-D).
+
+## Checked in round 2, and it looks normal
+
+- The fire retro payrolls of February and March 2024 came after ORD 3532 took effect and after the FMBA 44-A contract was signed.
+- The ten years of leave-reserve figures in GGGG close to the cent: start + added − paid = end, each year, using the B-4 cash schedules.
+
+## OPRA requests added in round 2
+
+These are drafts only. None have been sent, and none were added to `letters/`.
+
+- **PY-A. Haz Mat stipends.** "For 2023, 2024 and 2025: each payment of the Hazardous Materials / Haz Mat stipend, by job title, amount, payroll date and budget account charged; and the payroll register for the Fire stipend payroll dated March 16, 2026 (approved April 7, 2026) showing the account charged."
+- **PY-B. Health-waiver payments.** "The resolution, policy or memo setting the annual payment for waiving Township health coverage under Code §127-35 for 2023, 2024 and 2025; and for each payment charged to the Health Benefits Waiver appropriation or its reserve in 2024 and 2025: job title, plan year, amount and payroll date."
+- **PY-C. 2025–2026 retro payrolls.** "The payroll registers for the retro payrolls dated December 19, 2025, July 7, 2026, July 9, 2026 and August 13, 2026, showing for each payment the job title or bargaining unit, the period covered, the amount, and the ordinance or agreement relied on."
+- **PY-D. Pay titles.** "A list of all Township employees as of December 31, 2025 showing job title, department, bargaining unit, date of hire, and 2025 base salary (names may be withheld if the Township considers them exempt)." Under OPRA (N.J.S.A. 47:1A-10), name, title, salary, hire date and length of service are public.
+- **PY-E. Other contracts.** "The current and immediately prior agreements, memoranda of agreement and salary guides with FMBA Local 44 (firefighters), Teamsters Local 97 and IBEW Local 1158, and any 2026 successor agreements or MOAs with PBA Local 33/33A and FMBA Local 44/44A."
+
+## Leads still open after round 2
+
+- **Who got the December 29, 2025 stipends.** Neither the minutes, the resolutions nor the bill list name them. My working guess (PY2) is that they include two years of insurance stipends, but it's unproven.
+- **The April 26, 2024 Public Safety retro.** It is still unknown whether it included the chiefs, which would put that pay before May 1, 2024.
+- **The $15,000 cap.** It is still unknown whether any single retirement payout broke the cap. Only yearly totals are public.
+- **The 2024 Haz Mat stipends.** It is unknown whether they were paid, and if so from which line.
+- **Missing contracts.** The FMBA 44, Teamsters 97 and IBEW 1158 contracts are not posted.
+- **Pay titles.** No public source has them.

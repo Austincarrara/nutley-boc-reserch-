@@ -2,7 +2,7 @@
 
 **In a hurry?** The [front page](README.md) is shorter and points you to the right place. This page is the full guide.
 
-This folder holds 42 rounds of research on the Nutley Board of Commissioners: 44 reports, 235 labelled findings and 228 tables. This page says what to read first and how to read it.
+This folder holds 42 rounds of research on the Nutley Board of Commissioners: 44 reports, 235 labelled findings and 229 tables. This page says what to read first and how to read it.
 
 **Want the story instead of a list?** Read [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md). It follows ten episodes from the first vote to the last payment, and says who decided, who came out ahead and who paid.
 
@@ -45,7 +45,7 @@ The letters are drafts, [one page each](letters/README.md). None has been sent.
 
 - **One finding:** findings B to J have letters only in [FINDINGS.md](FINDINGS.md). For the rest, search the report for the letters. For the grades, open [`data/findings_index.csv`](data/findings_index.csv). GitHub shows it as a table with a search box.
 - **A person, firm or place:** open [LOOK_UP.md](LOOK_UP.md), which sorts every finding by name and topic. GitHub's own search box only covers the project's main branch, and this folder isn't there yet.
-- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 228 tables holds and which report uses it.
+- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 229 tables holds and which report uses it.
 - **A topic:** use the list below.
 
 | Topic | Report |

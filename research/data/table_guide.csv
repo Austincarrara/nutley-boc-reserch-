@@ -82,6 +82,7 @@ gifts_from_township_employees.csv,85,Gifts from people who listed the Township a
 green_acres_grants_owed.csv,10,State park grants shown as owed each year,PARK_LAND_AND_EARLY_AWARDS.md,rebuilt by the script
 groundwater_change_orders.csv,7,Increases in the groundwater testing contract,SPILL_DATA_CENTER_AND_BIDS.md,rebuilt by the script
 group_payments.csv,169,Township payments to clubs and nonprofits,ORGANIZATIONS.md,rebuilt by the script
+hazmat_and_waiver_lines.csv,6,"The Haz Mat stipend salary line and the health-waiver line by budget year: budgeted, after transfers, paid that year, reserved and paid the next year",tracks/payroll.md,"by hand, from the audits' A-3 and A-11 schedules (page and URL given)"
 hazmat_fund.csv,10,Money in and out of the hazardous materials fund,HOUSING_SEWER_AND_TRUST_FUNDS.md,rebuilt by the script
 health_insurance_budget.csv,10,"Health insurance budgeted, spent and left over each year",HEALTH_COSTS_AND_AMBULANCE_BILLING.md,rebuilt by the script
 heating_contract.csv,4,Heating contract limits and payments,NOTICES_RATES_AND_PRICES.md,rebuilt by the script
@@ -188,13 +189,13 @@ state_sewer_votes.csv,11,Eleven Board votes on State sewer approvals for project
 state_water_loss.csv,7,"The State's yearly water loss figures, and where my estimate for Nutley would fall",WATER_MONEY_AND_SUPPLY.md,made by hand
 state_water_reports.csv,27,"Nutley's figures from its yearly State water reports, beside other systems'",WATER_MONEY_AND_SUPPLY.md,made by hand
 statements_vs_records.csv,22,"22 public statements by officials and companies, with what the record shows",NEWS_AND_BUSINESS_STATEMENTS.md,rebuilt by the script
-stipend_and_retro_payrolls.csv,16,"The stipend and retro payrolls of 2024 to 2026, department by department",tracks/payroll.md,"by hand, from the bill lists (page given)"
+stipend_and_retro_payrolls.csv,26,"The stipend and retro payrolls of 2024 to 2026, department by department, including the dispatcher, fire and August 2026 retro runs",tracks/payroll.md,"by hand, from the bill lists (page given)"
 storm_heating_order.csv,9,The nine payments on the storm heating order,OWNERS_SEATS_AND_DISCLOSURES.md,rebuilt by the script
 storm_ida_money.csv,5,Storm Ida spending and where the money came from,STORM_MONEY_AND_OLD_PROJECTS.md,rebuilt by the script
 storm_ida_orders.csv,10,Large orders placed just after Storm Ida,FINDINGS.md,rebuilt by the script
 storm_reserve.csv,9,Money in and out of the storm reserve,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 surplus_cycle.csv,13,"Money left over each year, how much was used the next year and the balance",HOW_IT_UNFOLDED.md,rebuilt by the script
-table_guide.csv,228,This guide,START_HERE.md,made by hand
+table_guide.csv,229,This guide,START_HERE.md,made by hand
 tax_agreements.csv,8,Tax-deal billings printed in the budgets against collections,ORGANIZATIONS.md,rebuilt by the script
 tax_deal_minimums.csv,10,Tax deals against their guaranteed minimums,TAX_DEALS_AND_RESERVES.md,rebuilt by the script
 third_party_views.csv,13,"What outsiders have said about the Board or a member, how I read it and how it tested",THIRD_PARTY_VIEWS.md,made by hand
