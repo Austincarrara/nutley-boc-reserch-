@@ -293,3 +293,80 @@ Later corrections can be compared with the rank and evidence score a finding had
 AUC is the chance that a corrected finding has a lower evidence score than a random other finding; 0.5 is no better than chance. With seven cases this is weak evidence, and it does not show that the tagged weights find mistakes better. The evidence score is still not a reliable warning that a finding will be corrected.
 
 All figures in this section come from `build_research.py` and [`model_check.py`](model_check.py); the check output is in [`model_check_results.csv`](model_check_results.csv).
+
+
+## Checking the top findings against public sources (December 28, 2026)
+
+This round leaves the scoring model as rebuilt in the section above and rechecks the substance of the highest-ranked findings against the public sources themselves. Nothing here changes a rank, a weight or the High count: 14 of 231 are High on both, within the range 10 to 26 given above. No finding below was found to be wrong. Files were downloaded again on December 28, 2026 and compared by SHA-256 with the copies stored in the database.
+
+### EEEE (rank 3, evidence score 72%): the debt "drop"
+
+This is the weakest evidence score in the top ten, so it was rechecked first.
+
+- The posted [2024 Annual Debt Statement](https://www.nutleynj.org/media/Budget%20and%20Financial%20Documents/Annual%20Debt%20Statements/2024%20Annual%20Debt%20Statement.pdf) is byte-identical to the stored copy (SHA-256 `bb3d41e3…`). It still reads "FILED 1/27/2025" and "Date Prepared: 1/13/2025", with net debt $25,432,159.52.
+- The posted [2024 Audit](https://www.nutleynj.org/media/Budget%20and%20Financial%20Documents/Audits/2024%20Audit.pdf) is byte-identical to the stored copy (`e6a35148…`), and the [2026 budget presentation](https://www.nutleynj.org/media/Budget%20and%20Financial%20Documents/Budget/2026%20Adopted%20Municipal%20Budget%20Presentation%20with%20Certified%20Tax%20Rate.pdf) is too (`66560107…`).
+- The posted [2025 Annual Debt Statement](https://www.nutleynj.org/media/Budget%20and%20Financial%20Documents/Annual%20Debt%20Statements/2025%20Annual%20Debt%20Statement.pdf) gives net debt $21,787,325.36, and the posted [2025 Audit](https://www.nutleynj.org/media/Budget%20and%20Financial%20Documents/Audits/2025-audit.pdf) gives $21,603,288 and again says its debt figures are "in agreement with the Annual Debt Statement filed by the Chief Financial Officer". Both match the stored copies.
+- The [budget and financial documents page](https://www.nutleynj.org/budget-and-financial-documents) lists one 2024 Annual Debt Statement. No amended 2024 statement is posted.
+
+Result: the finding holds as written. Whether a corrected 2024 statement was filed with the State but not posted is still open, and only a request to the State or the Township can settle it.
+
+### JJJJ (rank 2): late water notices
+
+- EPA's facility report for system NJ0716001, read on December 28, 2026 ([data service](https://echodata.epa.gov/echo/dfr_rest_services.get_dfr?output=JSON&p_id=NJ0716001)), still lists drinking water as "Enforcement Priority", with 12 of 12 quarters in serious violation. The drinking-water data in that report were extracted on October 7, 2026, and the three-year window still ends June 30, 2026.
+- The same report still shows violation 5055, a public-notice violation starting January 1, 2026, as "Unaddressed", with a State notice of violation on January 26, 2026. Violation 5054, the corrosion-treatment violation for January–June 2025, still shows the State asking for public notice on November 28, 2025, and no "public notification received" entry.
+- EPA's [system search download](https://echo.epa.gov/files/echodownloads/SDWA_system_search_download.zip) (file dated October 23, 2026) lists 161 active New Jersey community water systems serving at least 10,000 people. Nutley's three-year quarterly history is "SSSSSSSSSSSSU". It is the only one of the 161 with "S" in all 12 quarters, and 9 of the 161 are an enforcement priority now. This matches the finding's count.
+- The Township's [water and sewer page](https://www.nutleynj.org/departments/watersewer) still lists five notices: monitoring requirements not met for January–December 2025 (dated June 30, 2026), monitoring requirements not met for January–June 2024, the corrosion-treatment notice for January–June 2023, the Level 1 assessment notice, and a 2022 monitoring notice. No notice for the 2025 corrosion-treatment violation is listed.
+- The posted [2023 corrosion-treatment notice](https://www.nutleynj.org/media/WaterDept/Public%20Notification/NJ0716001%20-%20PN%20-%20Failure%20to%20Meet%20Established%20WQP%20Jan-June%202023.pdf) is dated September 20, 2024, and says the problem "is currently resolved and has not occurred in subsequent monitoring periods". The posted [Level 1 assessment notice](https://www.nutleynj.org/media/WaterDept/Public%20Notification/Failure%20to%20Perform%20Level%201%20Assessment%209-5-2024.pdf) is dated September 5, 2024.
+- The posted [June 30, 2026 notice](https://www.nutleynj.org/media/WaterDept/Public%20Notification/public-notice---monitoring-requirements-2025---6-30-26.pdf) covers missed monitoring only: the sampling point for corrosion-treatment checks, and one iron and manganese sample. It does not mention the 2025 treatment violation.
+- The posted [2025 water quality report](https://www.nutleynj.org/media/WaterDept/Water%20Quality%20Reports/2025-water-quality-report.pdf) still says "our drinking water is safe and meets all federal and state requirements", and its notice text covers the missed monitoring.
+
+Result: the finding holds. One small date difference: EPA records the coliform notice as received on September 6, 2024, while the notice itself is dated September 5, 2024. The finding uses September 5, the date on the notice.
+
+### Finding 8 (rank 1): the emergency vehicle purchase
+
+The December 19, 2023 minutes (p.44) were read again. After the emergency purchase from Koch 33 Ford for $156,579, Commissioner Petracco said: "I believe they're still part of the state bid that we used." A search of every stored page for "Koch" together with "state contract" or "state bid" finds only that page. No record found names Koch 33 Ford as a State-contract vendor. The State contract site returned a CAPTCHA page, so it could not be checked. This stays open.
+
+### BBBBB (ranks 4–8): distress aid answers
+
+All six applications were downloaded again from the State's transitional aid pages and read, as images where the file is a scan.
+
+| Application | Pay answer | Hotel answer |
+|---|---|---|
+| [2016](https://www.nj.gov/dca/divisions/dlgs/resources/muni_st_docs/2016_data/2016_tran_aid/nutley_2016_application.pdf), p.6 and p.8 | "Mayor.... $2700.00 annually", "Commissioners.... $2250.00 annually" | "N/A" |
+| [2017](https://www.nj.gov/dca/divisions/dlgs/resources/muni_st_docs/2018_data/2018_tran_aid/nutley_2017_application.pdf), p.6 and p.8 | "Mayor....$2,700, annually", "Commissioners (4)....$2,250.00, annually" | "N/A" |
+| [2018](https://www.nj.gov/dca/divisions/dlgs/resources/muni_st_docs/2019_data/2019_tran_aid/Nutley_CY2018_TA_Application.pdf) | pay only, $2,700 and $2,250 | "N/A" |
+| [2019](https://www.nj.gov/dca/divisions/dlgs/resources/muni_st_docs/2020_data/2020_tran_aid/Nutley_CY2019_TA_Application.pdf) | pay only, $2,700 and $2,250 | "N/A" |
+| [2020](https://www.nj.gov/dca/divisions/dlgs/resources/muni_st_docs/2021_data/2021_tranaid/CY2020_Nutley_TA_Application.pdf), p.7 and p.8 | "Each Commissioner receives $2,250.00, annually", "The Mayor receives an additional $450.00, annually" | "N/A" |
+| [2021](https://www.nj.gov/dca/divisions/dlgs/resources/muni_st_docs/2022_data/2022_tran_aid/CY2021_Nutley_TA_Application.pdf), p.8 and p.9 | same wording as 2020 | "N/A" |
+
+None of the six pay answers mentions health benefits. Result: the finding holds.
+
+### CCCCC (ranks 4–8): the medical school, told two ways
+
+- To the State, the [2019 application](https://www.nj.gov/dca/divisions/dlgs/resources/muni_st_docs/2020_data/2020_tran_aid/Nutley_CY2019_TA_Application.pdf) says "All understood this use would create a permanent need for aid" and gives a permanent tax loss of $2.3 million, and says the medical school lease "generates $600k annually".
+- The [2020 application](https://www.nj.gov/dca/divisions/dlgs/resources/muni_st_docs/2021_data/2021_tranaid/CY2020_Nutley_TA_Application.pdf), p.9, says tax revenue fell "from $3.1 million in 2013 to approximately $580,000 under the PILOT agreement" and that the Township "could not and cannot afford the permanent revenue loss arising from this use".
+- The [2021 application](https://www.nj.gov/dca/divisions/dlgs/resources/muni_st_docs/2022_data/2022_tran_aid/CY2021_Nutley_TA_Application.pdf), p.5, says "The permanent revenue loss related to the medical school alone is over $3.0 million ($3.6 less Pilot revenues of $490,000)".
+- At home, the minutes still say the deal "results in this medical school" being paid "the equivalent of full taxation on the site" (October 16, 2018, p.22), that the agreement "had to pay 100 percent of the municipal and school tax" (November 7, 2018, p.135), and "we negotiated them at 100% coverage for our local tax" (May 5, 2020, p.13).
+
+Result: the finding holds.
+
+### PPPPPPP (ranks 9–10): over the approved supply
+
+- The State's [supply sheet for Nutley](https://www.nj.gov/cgi-bin/dep/watersupply/pwsdetail.pl?id=0716001) still says "Last Updated: 07/24/2024". It shows deficits of -0.302 MGD, -9.352 MGM and -116.833 MGY, peaks of 3.902 MGD and 120.952 MGM in 08/2022 and 1,211.833 MGY in 2021, and the comment "Bulk purchases from NJDWSC 3.0 mgd; includes 120% overdraft provision. Contract with Kearny expired and it will be not renewed."
+- The November 1, 2022 minutes, p.54, still read: resident, "I remember a while ago, you saying that Nutley was maxed out on water"; Mayor Scarpelli, "We are not at our maximum water capacity at the present time."
+
+Result: the finding holds. The State has not posted a newer sheet, so whether a later review changed the figures is still open.
+
+### Two open items in the research brief
+
+A separate branch, `cursor/further-research-searle-tucci-180c` (commit fb2bba0, not merged here), reported progress on two open items in `RESEARCH_BRIEF.md`. Its quotes were checked against the stored pages:
+
+- Petracco said he did business with Searle on March 3, 2015 (p.8, "I abstain. I do some business with Searle Insurance."), November 23, 2015 (p.77, "I will abstain. I do some business with Searle.") and December 5, 2017 (p.20, "I have to abstain, only because I do business with Bobby Searle."). The vote table records his abstentions on Searle or World Insurance measures ending on December 5, 2017. On October 7, 2025 the minutes record the extension with "Walter Searle Agency LLC/World Insurance Associates" (p.42). What the business was, and when it ended, is still not stated in any record found.
+- Commissioner Tucci said "I have a brother who is part of an investment group who actually purchased that property" (September 16, 2025, p.49). Minutes name a brother Gerard on May 20, 2008 (p.17), February 7, 2012 (p.10), May 15, 2012 (p.68) and May 17, 2016 (p.62), and name the other brother as Tom or Tommy. The Planning Board attachment lists Gerard Tucci as an owner of 777 Nutley LLC (August 27, 2025, p.2). No record found says in one place that the brother is Gerard Tucci, and the commissioner also has a son named Gerard. This narrows the item but does not settle it.
+
+### Still open
+
+- Whether Koch 33 Ford sold under a State contract (finding 8).
+- Whether a corrected 2024 debt statement was filed (EEEE).
+- The supply contracts behind the State's sheet (PPPPPPP).
+- The four brief items that need a records request, a download or a browser: ownership statements and pay-to-play certifications, State business exports, the Mayor's appointment letters, and Zoning Board disclosures for 2021 to 2025.
