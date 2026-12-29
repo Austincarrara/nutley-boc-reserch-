@@ -464,6 +464,19 @@ This review traced the owners, lenders and mailing addresses behind the companie
 | OW3 | Evans told the public in August 2022 that Robert Grogan had bought into Diamond Spring. Tucci seconded its agreement in 2023, and five months later Grogan and Gerard Tucci bought three Roche properties in one day | $3,500,000 for three properties | High on the facts; the ordinary explanation is possible |
 | OW4 | The post-office box on the 777 and Diamond Spring ownership forms gets the tax bills for 16 parcels in six towns | 16 parcels | Medium on the facts; the ordinary explanation is likely |
 
+### Added in leads round 2
+
+This round followed the leads in the connection map: county party gifts under Ordinance 3403, gift dates, the Rent Leveling Board, county party payments and the library's deposits ([tracks/leads_round2.md](tracks/leads_round2.md)). CN2 adds to CONNECTIONS.md item 1, and CN3 adds to TR10.
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| CN1 | The Inglesino firm's partners gave Essex County joint-candidate committees $5,500 in 2020, $6,000 in 2021 and $3,000 in 2022, while the Board kept awarding the firm professional-service contracts under Ordinance 3403's $500 county limit | $14,500 in gifts, 2020-2022 | High on the gifts and awards; whether the ordinance covered these committees is open |
+| CN2 | Pennoni gave Essex County's joint-candidate committee $8,600 in 2020, and its 2021 and 2022 gifts reported only as "Victory" match that committee's receipts by amount, before its yearly reappointments as Township engineer | $8,600 in 2020; $5,000 in 2021 and $4,100 in 2022 reported as Victory | High for 2020; medium for 2021-2022 |
+| CN3 | Law firms reported gifts to Tucci's committee in March 2024, but the committee dated them June 4, 2024, after the May 14 election, and first reported them in October | $5,500 as the donors reported it | High on the dates; the reason is unknown |
+| CN4 | Two Rent Leveling Board members, Lori Ann Monaco and Stephen Tedesco, report rental income or rental property, and the code sets no landlord or tenant seats |  | On the record; no conflict shown |
+| CN5 | The Essex County Democratic Committee paid the Nutley Democratic committee $2,500 in 2021, $2,400 in 2022 and $2,400 in 2023 | $7,300 | On the record; routine party support |
+| CN6 | The library's bank reported deposits of $1.94 million to $2.81 million a year at Spencer Savings Bank, which is not on the Township's own list of depositories | $1,944,229 to $2,814,490 a year | Weak; the library is a separate body |
+
 ### Added in the fund flows review
 
 This review read the audits' balance sheets, reserve moves, capital ordinances and revenue from 2012 to 2026 ([tracks/fund_flows.md](tracks/fund_flows.md)). FF18 updates FF14.

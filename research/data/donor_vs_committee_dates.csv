@@ -1,0 +1,17 @@
+commissioner,donor_as_reported_by_donor,donor_amount,donor_date,donor_source,committee_contributor,committee_amount,committee_date,committee_source,note
+Tucci,Chasan Lamparello Mallon & Cappuzzo PC (firm),2000.00,03/01/2024,P2P_2024_Contributions.csv row 1155,CHASAN LAMPARELLO,2000.00,06/04/2024,"campaign_contributions row 969; tucci_2024_3839444.pdf (2024-Q3, filed 10/10/2024)",95 days later; after the 05/14/2024 election
+Tucci,Thomas R. Kobin (Chasan Lamparello),1000.00,03/14/2024,P2P_2024_Contributions.csv row 1188,LISA KOBIN,1000.00,06/04/2024,campaign_contributions row 968; tucci_2024_3839444.pdf,"different first name, so not matched as the same person; committee date is after the election"
+Tucci,Kevin J. O'Toole (O'Toole Scrivo),1000.00,03/18/2024,P2P_2024_Contributions.csv row 5827,KEVIN J O'TOOLE,1000.00,06/04/2024,campaign_contributions row 971; tucci_2024_3839444.pdf,after the election
+Tucci,Thomas Scrivo (O'Toole Scrivo),2500.00,03/18/2024,P2P_2024_Contributions.csv row 5836,THOMAS P SCRIVO,1000.00,06/04/2024,campaign_contributions row 972; tucci_2024_3839444.pdf,amount differs (TR10); after the election
+Tucci,Thomas R. Kobin (Chasan Lamparello),1800.00,02/25/2020,P2P_2020_Contributions.csv row 701,THOMAS KOBIN,1800.00,04/07/2020,campaign_contributions row 1071,42 days later
+Tucci,Lite DePalma Greenberg,500.00,03/02/2020,P2P_2020_Contributions.csv row 3772,LITE DEPALMA GREENBERG INC,500.00,04/07/2020,campaign_contributions row 1038,36 days later
+Tucci,Neglia Engineering Associates,225.00,02/26/2019,P2P_2019_Contributions.csv row 5475,NEGLIA ENGINEERING ASSOCIATES INC,225.00,02/27/2019,campaign_contributions row 1036,1 day later
+Tucci,Neglia Engineering Associates,300.00,01/29/2020,P2P_2020_Contributions.csv row 4227 (amendment),,,,not found as an itemized committee entry,
+Tucci,Kevin J. O'Toole / Thomas Scrivo,1000.00 each,03/16/2020,"P2P_2020_Contributions.csv rows 4372, 4375",KEVIN O'TOOLE / THOMAS SCRIVO,1000.00 each,03/16/2020,"campaign_contributions rows 1079, 1084",same date
+Petracco,Antonelli Kantor Rivera,300.00,10/19/2023,P2P_2023_Contributions.csv row 317,ANTONELLI KANTOR RIVERA,300.00,10/19/2023,campaign_contributions row 301,same date
+Petracco,Antonelli Kantor Rivera,1000.00,04/03/2024,P2P_2024_Contributions.csv row 259,ANTONELLI KANTOR RIVERA,1000.00,04/04/2024,campaign_contributions row 316,1 day later
+Kelly,Fairview Insurance,500.00,07/18/2023,P2P_2023_Contributions.csv row 3533,FAIRVIEW INSURANCE,500.00,07/19/2023,campaign_contributions row 9,1 day later
+Scarpelli,Pennoni Associates,150.00,10/27/2022,P2P_2022_Contributions.csv row 5368,,,,not itemized; under the $300 itemizing line (TR10),
+Evans,Hendricks Appraisal (Mark Hendricks),200.00,01/23/2020,P2P_2019_Contributions.csv row 3416,,,,not on the committee list (TR10),
+Kelly,Greg Valesi (CME Associates),300.00 and 500.00,09/19/2022 and 10/09/2022,"P2P_2022_Contributions.csv rows 1292, 1293",,,,no Kelly committee entry in that window in campaign_contributions,
+Kelly,Foundation Risk Partners d/b/a Fairview Insurance,300.00,02/16/2024,P2P_2024_Contributions.csv row 3019,,,,not found on Kelly committee list in campaign_contributions,

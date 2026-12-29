@@ -8159,7 +8159,7 @@ edge_id,source_id,target_id,type,amount,count,first_date,last_date,confidence,ma
 8158,P:ALAN GENITEMPO|donor,P:ALAN GENITEMPO|township,possibly_same_as,,1,,,possible,same first and last name; no second identifier,,name match only: ELEC contributions (outside_All_Nutley_BoC_ELEC_Contributions.xlsx) row 737 | 2014-06-17_minutes_Minutes_16998f.pdf p.87
 8159,P:ALAN GENITEMPO|nonprofit,P:ALAN GENITEMPO|principal,possibly_same_as,,1,,,possible,same first and last name; no second identifier,,name match only: IRS return 202313549349200216 (2022); data/shared_officers.csv | FDSFiles_18.pdf p.19
 8160,P:ALAN GENITEMPO|nonprofit,P:ALAN GENITEMPO|township,possibly_same_as,,1,,,possible,same first and last name; no second identifier,,name match only: IRS return 202313549349200216 (2022); data/shared_officers.csv | 2014-06-17_minutes_Minutes_16998f.pdf p.87
-8161,P:ALAN GENITEMPO|principal,P:ALAN GENITEMPO|township,same_person,,1,,,probable,name + same firm,,"second identifier: both records name Law firm of Piro, Zinna, Cifelli, Paris & Genitempo, 358 Passaic Avenue Realty, LLC"
+8161,P:ALAN GENITEMPO|principal,P:ALAN GENITEMPO|township,same_person,,1,,,probable,name + same firm,,"second identifier: both records name 358 Passaic Avenue Realty, LLC, Law firm of Piro, Zinna, Cifelli, Paris & Genitempo"
 8162,P:CARL THUNELL|donor,P:CARL THUNELL|nonprofit,possibly_same_as,,1,,,possible,same first and last name; no second identifier,,name match only: ELEC contributions (outside_All_Nutley_BoC_ELEC_Contributions.xlsx) row 836 | IRS return 202602299349301135 (2025); data/shared_officers.csv
 8163,P:CARL THUNELL|donor,P:CARL THUNELL|township,possibly_same_as,,1,,,possible,same first and last name; no second identifier,,name match only: ELEC contributions (outside_All_Nutley_BoC_ELEC_Contributions.xlsx) row 836 | 2019-11-18_minutes_Minutes_588036.pdf p.73
 8164,P:CARL THUNELL|nonprofit,P:CARL THUNELL|township,possibly_same_as,,1,,,possible,same first and last name; no second identifier,,name match only: IRS return 202602299349301135 (2025); data/shared_officers.csv | 2019-11-18_minutes_Minutes_588036.pdf p.73
@@ -8184,7 +8184,7 @@ edge_id,source_id,target_id,type,amount,count,first_date,last_date,confidence,ma
 8183,P:SALVATORE FERRARO|nonprofit,P:SALVATORE FERRARO|township,possibly_same_as,,1,,,possible,same first and last name; no second identifier,,name match only: IRS return 202313549349200216 (2022); data/shared_officers.csv | 2025-08-19_resolution_BOC_Resolutions_-_8-19-25_084dc8.pdf p.12
 8184,P:JOHN CAFONE|donor,P:JOHN CAFONE|principal,same_person,,1,,,probable,name + same firm,,second identifier: both records name Artistic Fence Company
 8185,P:JOHN CAFONE|donor,P:JOHN CAFONE|township,same_person,,1,,,probable,name + same firm,,second identifier: both records name Artistic Fence Company
-8186,P:JOHN CAFONE|principal,P:JOHN CAFONE|township,same_person,,1,,,probable,name + same firm,,"second identifier: both records name NJ Police and Firemen Pension Sysytem, Artistic Fence Company"
+8186,P:JOHN CAFONE|principal,P:JOHN CAFONE|township,same_person,,1,,,probable,name + same firm,,"second identifier: both records name Artistic Fence Company, NJ Police and Firemen Pension Sysytem"
 8187,P:JOSEPH FRUSTERI|donor,P:JOSEPH FRUSTERI|land_use,possibly_same_as,,1,,,possible,same first and last name; no second identifier,,name match only: ELEC contributions (outside_All_Nutley_BoC_ELEC_Contributions.xlsx) row 1003 | 2026-12-02_planning_board_Planning_Board_resolutions_PB_Resolutions_-_12-2-26_f9b2d2.pdf p.4
 8188,P:BRADFORD GRAVES|donor,P:BRADFORD GRAVES|township,possibly_same_as,,1,,,possible,same first and last name; no second identifier,,name match only: ELEC contributions (outside_All_Nutley_BoC_ELEC_Contributions.xlsx) row 1006 | State financial disclosure FDSFiles_12.pdf p.10
 8189,P:JOSEPH HAINES|donor,P:JOSEPH HAINES|land_use,same_person,,1,,,probable,name + same firm,,"second identifier: both records name Dassa Haines Architectural Group, LLC"
@@ -8213,7 +8213,7 @@ edge_id,source_id,target_id,type,amount,count,first_date,last_date,confidence,ma
 8212,P:DEYANIRA BARTLETT|principal,P:DEYANIRA BARTLETT|township,same_person,,1,,,probable,name + same firm,,second identifier: both records name Deyanira Municipal Solutions Llc
 8213,P:SALVATORE CORVINO|land_use,P:SALVATORE CORVINO|principal,possibly_same_as,,1,,,possible,same first and last name; no second identifier,,name match only: 2026-12-02_planning_board_Planning_Board_resolutions_PB_Resolutions_-_12-2-26_f9b2d2.pdf p.5 | FDSFiles_11.pdf p.57
 8214,P:SALVATORE CORVINO|land_use,P:SALVATORE CORVINO|township,possibly_same_as,,1,,,possible,same first and last name; no second identifier,,name match only: 2026-12-02_planning_board_Planning_Board_resolutions_PB_Resolutions_-_12-2-26_f9b2d2.pdf p.5 | State financial disclosure FDSFiles_11.pdf p.56
-8215,P:SALVATORE CORVINO|principal,P:SALVATORE CORVINO|township,same_person,,1,,,probable,name + same firm,,"second identifier: both records name Salvatore Corvino Architect & Planner, LLC, 332 Leonard Street, LLC, Cor-Con Detailing Services, LLC"
+8215,P:SALVATORE CORVINO|principal,P:SALVATORE CORVINO|township,same_person,,1,,,probable,name + same firm,,"second identifier: both records name 332 Leonard Street, LLC, Salvatore Corvino Architect & Planner, LLC, Cor-Con Detailing Services, LLC"
 8216,P:MARC CALICCHIO|principal,P:MARC CALICCHIO|township,same_person,,1,,,probable,name + same firm,,second identifier: both records name Td Bank
 8217,P:MICHELLE ALBERT|nonprofit,P:MICHELLE ALBERT|township,possibly_same_as,,1,,,possible,same first and last name; no second identifier,,name match only: IRS return 202602399349301755 (2025); data/shared_officers.csv | State financial disclosure FDSFiles_11.pdf p.65
 8218,P:BARRY KOZYRA|principal,P:BARRY KOZYRA|township,same_person,,1,,,probable,name + same firm,,"second identifier: both records name Kozyra & Hartz, LLC"
@@ -8817,3 +8817,30 @@ edge_id,source_id,target_id,type,amount,count,first_date,last_date,confidence,ma
 8816,F:777NUTLEY413NUTLEY,X:OW3,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/ownership.md (finding OW3); data/findings_index.csv
 8817,F:DIAMONDSPRINGREALESTATEINVESTMENT116HARRISONSTREET,X:OW3,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/ownership.md (finding OW3); data/findings_index.csv
 8818,P:GERARD TUCCI|family,X:OW3,appears_in_finding,,1,,,documented,name in the finding,,research/tracks/ownership.md (finding OW3); data/findings_index.csv
+8819,O:TUCCI,X:CN1,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN1); data/findings_index.csv
+8820,O:EVANS,X:CN1,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN1); data/findings_index.csv
+8821,O:SCARPELLI,X:CN2,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN2); data/findings_index.csv
+8822,C:ESSEXCOUNTYVICTORY2020,X:CN2,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN2); data/findings_index.csv
+8823,C:ESSEXCOUNTYDEMOCRATICCOMMITTEE,X:CN2,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN2); data/findings_index.csv
+8824,C:ESSEXCOUNTYVICTORY2023JCC,X:CN2,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN2); data/findings_index.csv
+8825,O:TUCCI,X:CN3,appears_in_finding,,1,,,documented,name in the finding,,research/tracks/leads_round2.md (finding CN3); data/findings_index.csv
+8826,O:PETRACCO,X:CN3,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN3); data/findings_index.csv
+8827,O:KELLY,X:CN3,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN3); data/findings_index.csv
+8828,F:MALLONCAPPUZZO,X:CN3,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN3); data/findings_index.csv
+8829,P:CHASAN LAMPARELLO|donor,X:CN3,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN3); data/findings_index.csv
+8830,P:KEVIN O'TOOLE|donor,X:CN3,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN3); data/findings_index.csv
+8831,P:THOMAS SCRIVO|donor,X:CN3,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN3); data/findings_index.csv
+8832,F:CHASANLAMPARELLOMALLONCAPPUZZO,X:CN3,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN3); data/findings_index.csv
+8833,P:THOMAS KOBIN|donor,X:CN3,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN3); data/findings_index.csv
+8834,F:FRANKLINAVENUEPROPERTIES,X:CN4,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN4); data/findings_index.csv
+8835,F:MONACOREALTY,X:CN4,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN4); data/findings_index.csv
+8836,F:LIST4LOWERREALTY,X:CN4,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN4); data/findings_index.csv
+8837,F:LANDLORD,X:CN4,appears_in_finding,,1,,,documented,name in the finding,,research/tracks/leads_round2.md (finding CN4); data/findings_index.csv
+8838,O:EVANS,X:CN5,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN5); data/findings_index.csv
+8839,O:SCARPELLI,X:CN5,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN5); data/findings_index.csv
+8840,O:KELLY,X:CN5,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN5); data/findings_index.csv
+8841,C:ESSEXCOUNTYDEMOCRATICCOMMITTEE,X:CN5,appears_in_finding,,1,,,documented,name in the finding,,research/tracks/leads_round2.md (finding CN5); data/findings_index.csv
+8842,O:SCARPELLI,X:CN6,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN6); data/findings_index.csv
+8843,F:TDBANK,X:CN6,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN6); data/findings_index.csv
+8844,P:SALVATORE SCARPELLI|township,X:CN6,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN6); data/findings_index.csv
+8845,P:SALVATORE SCARPELLI|nonprofit,X:CN6,appears_in_finding,,1,,,probable,name in the finding section,,research/tracks/leads_round2.md (finding CN6); data/findings_index.csv

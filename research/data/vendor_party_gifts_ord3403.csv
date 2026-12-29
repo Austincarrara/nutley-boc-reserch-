@@ -1,0 +1,139 @@
+p2p_file,p2p_row,business,contributor,gift_date,amount,recipient_as_reported,recipient_class,matched_essex_committee,committee_receipt_match
+P2P_2019_Contributions.csv,1382,CME Associates,David J. Samuel,09/04/2019,2600.00,Victory 2019,victory_generic,,
+P2P_2019_Contributions.csv,3416,"Hendricks Appraisal Company, LLC",Mark Hendricks,01/23/2020,200.00,Re-Elect Tom Evans Commissioner,nutley_candidate,,
+P2P_2019_Contributions.csv,5475,Neglia Engineering Associates,Neglia Engineering Associates,02/26/2019,225.00,Committee to Re-Elect Mauro Tucci,nutley_candidate,,
+P2P_2019_Contributions.csv,6215,Pennoni Associates Inc.,Pennoni Associates Inc.,04/04/2019,400.00,"Essex County Democratic Comm, CPC",essex_named,,
+P2P_2019_Contributions.csv,6216,Pennoni Associates Inc.,Pennoni Associates Inc.,06/20/2018,400.00,Essex County Democratic Comm.,essex_named,,
+P2P_2019_Contributions.csv,6258,Pennoni Associates Inc.,Pennoni Associates Inc.,03/07/2019,600.00,Victory 2020,victory_generic,,
+P2P_2019_Contributions.csv,6259,Pennoni Associates Inc.,Pennoni Associates Inc.,05/02/2019,1000.00,Victory 2020,victory_generic,,
+P2P_2019_Contributions.csv,6260,Pennoni Associates Inc.,Pennoni Associates Inc.,07/18/2019,2000.00,Victory 2020,victory_generic,,
+P2P_2019_Contributions.csv,6261,Pennoni Associates Inc.,Pennoni Associates Inc.,10/10/2019,600.00,Victory 2020,victory_generic,,
+P2P_2019_Contributions.csv,6799,Reliance Graphics,Reliance Graphics,,3000.00,Essex  County Democratic Committee,essex_named,,
+P2P_2020_Contributions.csv,104,"Antonelli Kantor, P.C.","Antonelli Kantor, P.C.",10/20/2020,500.00,Victory 2020,victory_generic,,
+P2P_2020_Contributions.csv,3289,"Inglesino, Webster, Wyciskala & Taylor, LLC",John P. Inglesino,06/19/2020,500.00,Victory 2020,victory_generic,v2020p,"v2020p 2020-06-27 DRISCOLL, DENIS F; v2020p 2020-06-27 GRIECO, NICHOLAS; v2020p 2020-06-27 INGLESINO, JOHN P; v2020p 2020-06-27 TAYLOR, LISA D; v2020p 2020-06-27 WEBSTER, ELNARDO J; v2020p 2020-06-27 "
+P2P_2020_Contributions.csv,3290,"Inglesino, Webster, Wyciskala & Taylor, LLC",John P. Inglesino,06/19/2020,166.66,Victory 2020,victory_generic,v2020p,"v2020p 2020-07-17 DRISCOLL, DENIS F; v2020p 2020-07-17 INGLESINO, JOHN P; v2020p 2020-07-17 TAYLOR, LISA D; v2020p 2020-07-17 WEBSTER, ELNARDO J; v2020p 2020-07-17 WYCISKALA, JOHN P"
+P2P_2020_Contributions.csv,3291,"Inglesino, Webster, Wyciskala & Taylor, LLC",John P. Inglesino,08/21/2020,250.00,Victory 2020,victory_generic,v2020g,"v2020g 2020-09-05 DRISCOLL, DENIS; v2020g 2020-09-05 GRIECO, NICHOLAS; v2020g 2020-09-05 INGLESINO, JOHN P; v2020g 2020-09-05 TAYLOR, LISA D; v2020g 2020-09-05 WEBSTER, ELNARDO J; v2020g 2020-09-05 WY"
+P2P_2020_Contributions.csv,3298,"Inglesino, Webster, Wyciskala & Taylor, LLC",Elnardo J. Webster,06/19/2020,500.00,Victory 2020,victory_generic,v2020p,"v2020p 2020-06-27 DRISCOLL, DENIS F; v2020p 2020-06-27 GRIECO, NICHOLAS; v2020p 2020-06-27 INGLESINO, JOHN P; v2020p 2020-06-27 TAYLOR, LISA D; v2020p 2020-06-27 WEBSTER, ELNARDO J; v2020p 2020-06-27 "
+P2P_2020_Contributions.csv,3299,"Inglesino, Webster, Wyciskala & Taylor, LLC",Elnardo J. Webster,06/19/2020,166.66,Victory 2020,victory_generic,v2020p,"v2020p 2020-07-17 DRISCOLL, DENIS F; v2020p 2020-07-17 INGLESINO, JOHN P; v2020p 2020-07-17 TAYLOR, LISA D; v2020p 2020-07-17 WEBSTER, ELNARDO J; v2020p 2020-07-17 WYCISKALA, JOHN P"
+P2P_2020_Contributions.csv,3300,"Inglesino, Webster, Wyciskala & Taylor, LLC",Elnardo J. Webster,08/21/2020,250.00,Victory 2020,victory_generic,v2020g,"v2020g 2020-09-05 DRISCOLL, DENIS; v2020g 2020-09-05 GRIECO, NICHOLAS; v2020g 2020-09-05 INGLESINO, JOHN P; v2020g 2020-09-05 TAYLOR, LISA D; v2020g 2020-09-05 WEBSTER, ELNARDO J; v2020g 2020-09-05 WY"
+P2P_2020_Contributions.csv,3307,"Inglesino, Webster, Wyciskala & Taylor, LLC",John P. Wyciskala,06/19/2020,500.00,Victory 2020,victory_generic,v2020p,"v2020p 2020-06-27 DRISCOLL, DENIS F; v2020p 2020-06-27 GRIECO, NICHOLAS; v2020p 2020-06-27 INGLESINO, JOHN P; v2020p 2020-06-27 TAYLOR, LISA D; v2020p 2020-06-27 WEBSTER, ELNARDO J; v2020p 2020-06-27 "
+P2P_2020_Contributions.csv,3308,"Inglesino, Webster, Wyciskala & Taylor, LLC",John P. Wyciskala,06/19/2020,166.66,Victory 2020,victory_generic,v2020p,"v2020p 2020-07-17 DRISCOLL, DENIS F; v2020p 2020-07-17 INGLESINO, JOHN P; v2020p 2020-07-17 TAYLOR, LISA D; v2020p 2020-07-17 WEBSTER, ELNARDO J; v2020p 2020-07-17 WYCISKALA, JOHN P"
+P2P_2020_Contributions.csv,3309,"Inglesino, Webster, Wyciskala & Taylor, LLC",John P. Wyciskala,08/21/2020,250.00,Victory 2020,victory_generic,v2020g,"v2020g 2020-09-05 DRISCOLL, DENIS; v2020g 2020-09-05 GRIECO, NICHOLAS; v2020g 2020-09-05 INGLESINO, JOHN P; v2020g 2020-09-05 TAYLOR, LISA D; v2020g 2020-09-05 WEBSTER, ELNARDO J; v2020g 2020-09-05 WY"
+P2P_2020_Contributions.csv,3316,"Inglesino, Webster, Wyciskala & Taylor, LLC",Lisa. D. Taylor,06/19/2020,500.00,Victory 2020,victory_generic,v2020p,"v2020p 2020-06-27 DRISCOLL, DENIS F; v2020p 2020-06-27 GRIECO, NICHOLAS; v2020p 2020-06-27 INGLESINO, JOHN P; v2020p 2020-06-27 TAYLOR, LISA D; v2020p 2020-06-27 WEBSTER, ELNARDO J; v2020p 2020-06-27 "
+P2P_2020_Contributions.csv,3317,"Inglesino, Webster, Wyciskala & Taylor, LLC",Lisa. D. Taylor,06/19/2020,166.66,Victory 2020,victory_generic,v2020p,"v2020p 2020-07-17 DRISCOLL, DENIS F; v2020p 2020-07-17 INGLESINO, JOHN P; v2020p 2020-07-17 TAYLOR, LISA D; v2020p 2020-07-17 WEBSTER, ELNARDO J; v2020p 2020-07-17 WYCISKALA, JOHN P"
+P2P_2020_Contributions.csv,3318,"Inglesino, Webster, Wyciskala & Taylor, LLC",Lisa. D. Taylor,08/21/2020,250.00,Victory 2020,victory_generic,v2020g,"v2020g 2020-09-05 DRISCOLL, DENIS; v2020g 2020-09-05 GRIECO, NICHOLAS; v2020g 2020-09-05 INGLESINO, JOHN P; v2020g 2020-09-05 TAYLOR, LISA D; v2020g 2020-09-05 WEBSTER, ELNARDO J; v2020g 2020-09-05 WY"
+P2P_2020_Contributions.csv,3325,"Inglesino, Webster, Wyciskala & Taylor, LLC",Denis F. Driscoll,06/19/2020,500.00,Victory 2020,victory_generic,v2020p,"v2020p 2020-06-27 DRISCOLL, DENIS F; v2020p 2020-06-27 GRIECO, NICHOLAS; v2020p 2020-06-27 INGLESINO, JOHN P; v2020p 2020-06-27 TAYLOR, LISA D; v2020p 2020-06-27 WEBSTER, ELNARDO J; v2020p 2020-06-27 "
+P2P_2020_Contributions.csv,3326,"Inglesino, Webster, Wyciskala & Taylor, LLC",Denis F. Driscoll,06/19/2020,166.66,Victory 2020,victory_generic,v2020p,"v2020p 2020-07-17 DRISCOLL, DENIS F; v2020p 2020-07-17 INGLESINO, JOHN P; v2020p 2020-07-17 TAYLOR, LISA D; v2020p 2020-07-17 WEBSTER, ELNARDO J; v2020p 2020-07-17 WYCISKALA, JOHN P"
+P2P_2020_Contributions.csv,3327,"Inglesino, Webster, Wyciskala & Taylor, LLC",Denis F. Driscoll,08/21/2020,250.00,Victory 2020,victory_generic,v2020g,"v2020g 2020-09-05 DRISCOLL, DENIS; v2020g 2020-09-05 GRIECO, NICHOLAS; v2020g 2020-09-05 INGLESINO, JOHN P; v2020g 2020-09-05 TAYLOR, LISA D; v2020g 2020-09-05 WEBSTER, ELNARDO J; v2020g 2020-09-05 WY"
+P2P_2020_Contributions.csv,3334,"Inglesino, Webster, Wyciskala & Taylor, LLC",Nicholas A. Grieco,06/19/2020,500.00,Victory 2020,victory_generic,v2020p,"v2020p 2020-06-27 DRISCOLL, DENIS F; v2020p 2020-06-27 GRIECO, NICHOLAS; v2020p 2020-06-27 INGLESINO, JOHN P; v2020p 2020-06-27 TAYLOR, LISA D; v2020p 2020-06-27 WEBSTER, ELNARDO J; v2020p 2020-06-27 "
+P2P_2020_Contributions.csv,3335,"Inglesino, Webster, Wyciskala & Taylor, LLC",Nicholas A. Grieco,06/19/2020,166.70,Victory 2020,victory_generic,v2020p,"v2020p 2020-07-17 GRIECO, NICHOLAS"
+P2P_2020_Contributions.csv,3336,"Inglesino, Webster, Wyciskala & Taylor, LLC",Nicholas A. Grieco,08/21/2020,250.00,Victory 2020,victory_generic,v2020g,"v2020g 2020-09-05 DRISCOLL, DENIS; v2020g 2020-09-05 GRIECO, NICHOLAS; v2020g 2020-09-05 INGLESINO, JOHN P; v2020g 2020-09-05 TAYLOR, LISA D; v2020g 2020-09-05 WEBSTER, ELNARDO J; v2020g 2020-09-05 WY"
+P2P_2020_Contributions.csv,4227,Neglia Engineering Associates,Neglia Engineering Associates,01/29/2020,300.00,Committee to Re-Elect Comm. Mauro F. Tucci,nutley_candidate,,
+P2P_2020_Contributions.csv,4372,"O'Toole Scrivo, LLC",Kevin J. O'Toole,03/16/2020,1000.00,Committee To Re-Elect Mauro G. Tucci,nutley_candidate,,
+P2P_2020_Contributions.csv,4375,"O'Toole Scrivo, LLC",Thomas Scrivo,03/16/2020,1000.00,Committee To Re-Elect Mauro G. Tucci,nutley_candidate,,
+P2P_2020_Contributions.csv,4615,Pennoni Associates Inc.,Pennoni Associates Inc.,02/13/2020,600.00,"Essex County Victory 2020, JCC",essex_named,,
+P2P_2020_Contributions.csv,4624,Pennoni Associates Inc.,Pennoni Associates Inc.,05/28/2020,3000.00,"Essex Victory 2020, JCC",essex_named,,
+P2P_2020_Contributions.csv,4633,Pennoni Associates Inc.,Pennoni Associates Inc.,07/23/2020,2000.00,"Essex County Victory 2020, JCC",essex_named,,
+P2P_2020_Contributions.csv,4668,Pennoni Associates Inc.,Pennoni Associates Inc.,10/15/2020,1000.00,"Essex County Victory 2020, JCC",essex_named,,
+P2P_2020_Contributions.csv,4669,Pennoni Associates Inc.,Pennoni Associates Inc.,10/15/2020,2000.00,"Essex County Victory 2020, JCC",essex_named,,
+P2P_2020_Contributions.csv,5051,Reliance Graphics,Reliance Graphics,,21750.00,Victory 2020 Essex,essex_named,,
+P2P_2021_Contributions.csv,1194,CME Associates,Jay Cornell,05/11/2021,1000.00,Victory 2021,victory_generic,,
+P2P_2021_Contributions.csv,1344,CME Associates,David J. Samuel,07/27/2021,1500.00,Victory 2021,victory_generic,v2023p,"v2023p 2021-09-16 SAMUEL , DAVID"
+P2P_2021_Contributions.csv,1345,CME Associates,David J. Samuel,09/08/2021,1500.00,Victory 2021,victory_generic,v2023p,"v2023p 2021-09-16 SAMUEL , DAVID"
+P2P_2021_Contributions.csv,1346,CME Associates,David J. Samuel,10/22/2021,1000.00,Victory 2021,victory_generic,,
+P2P_2021_Contributions.csv,1347,CME Associates,David J. Samuel,05/11/2021,1500.00,Victory 2021,victory_generic,,
+P2P_2021_Contributions.csv,1348,CME Associates,David J. Samuel,06/01/2021,300.00,Victory 2021,victory_generic,v2023p,"v2023p 2021-07-08 SAMUEL , DAVID"
+P2P_2021_Contributions.csv,1478,CME Associates,Greg Valesi,09/09/2021,1000.00,Victory 2021,victory_generic,,
+P2P_2021_Contributions.csv,1479,CME Associates,Greg Valesi,10/19/2021,1000.00,Victory 2021,victory_generic,,
+P2P_2021_Contributions.csv,1480,CME Associates,Greg Valesi,05/12/2021,1000.00,Victory 202,victory_generic,,
+P2P_2021_Contributions.csv,1551,CME Associates,Michael  J. McClelland,09/08/2021,1500.00,Victory 2021,victory_generic,,
+P2P_2021_Contributions.csv,1552,CME Associates,Michael  J. McClelland,10/22/2021,1000.00,Victory 202,victory_generic,v2023p,"v2023p 2021-11-04 MCCLELLAND , MICHAEL"
+P2P_2021_Contributions.csv,1553,CME Associates,Michael  J. McClelland,05/11/2021,1500.00,Victory 2021,victory_generic,,
+P2P_2021_Contributions.csv,3441,"Inglesino, Webster, Wyciskala & Taylor, LLC",John P. Inglesino,03/17/2021,500.00,Victory 2021,victory_generic,v2023p,"v2023p 2021-05-04 INGLESINO, JOHN P"
+P2P_2021_Contributions.csv,3442,"Inglesino, Webster, Wyciskala & Taylor, LLC",John P. Inglesino,09/14/2021,250.00,Victory 2021,victory_generic,v2023p,"v2023p 2021-11-04 INGLESINO, JOHN P"
+P2P_2021_Contributions.csv,3443,"Inglesino, Webster, Wyciskala & Taylor, LLC",John P. Inglesino,06/03/2021,250.00,Victory 2021,victory_generic,v2023p,"v2023p 2021-07-08 INGLESINO, JOHN P"
+P2P_2021_Contributions.csv,3458,"Inglesino, Webster, Wyciskala & Taylor, LLC",Elnardo Webster,03/17/2021,500.00,Victory 2021,victory_generic,v2023p,"v2023p 2021-05-04 INGLESINO, JOHN P; v2023p 2021-05-04 WEBSTER , ELNARDO J"
+P2P_2021_Contributions.csv,3459,"Inglesino, Webster, Wyciskala & Taylor, LLC",Elnardo Webster,09/14/2021,250.00,Victory 2021,victory_generic,v2023p,"v2023p 2021-11-04 INGLESINO, JOHN P; v2023p 2021-11-04 WEBSTER , ELNARDO J"
+P2P_2021_Contributions.csv,3460,"Inglesino, Webster, Wyciskala & Taylor, LLC",Elnardo Webster,06/03/2021,250.00,Victory 2021,victory_generic,v2023p,"v2023p 2021-07-08 INGLESINO, JOHN P; v2023p 2021-07-08 WEBSTER , ELNARDO J"
+P2P_2021_Contributions.csv,3475,"Inglesino, Webster, Wyciskala & Taylor, LLC",John P. Wyciskala,03/17/2021,500.00,Victory 2021,victory_generic,v2023p,"v2023p 2021-05-04 INGLESINO, JOHN P; v2023p 2021-05-04 WYCISKALA , JOHN  P"
+P2P_2021_Contributions.csv,3476,"Inglesino, Webster, Wyciskala & Taylor, LLC",John P. Wyciskala,09/14/2021,250.00,Victory 2021,victory_generic,v2023p,"v2023p 2021-11-04 INGLESINO, JOHN P; v2023p 2021-11-04 WYCISKALA , JOHN  P"
+P2P_2021_Contributions.csv,3477,"Inglesino, Webster, Wyciskala & Taylor, LLC",John P. Wyciskala,06/03/2021,250.00,Victory 2021,victory_generic,v2023p,"v2023p 2021-07-08 INGLESINO, JOHN P; v2023p 2021-07-08 WYCISKALA , JOHN  P"
+P2P_2021_Contributions.csv,3492,"Inglesino, Webster, Wyciskala & Taylor, LLC",Lisa D. Taylor,03/17/2021,500.00,Victory 2021,victory_generic,v2023p,"v2023p 2021-05-04 INGLESINO, JOHN P; v2023p 2021-05-04 TAYLOR, LISA  D"
+P2P_2021_Contributions.csv,3493,"Inglesino, Webster, Wyciskala & Taylor, LLC",Lisa D. Taylor,09/14/2021,250.00,Victory 2021,victory_generic,v2023p,"v2023p 2021-11-04 INGLESINO, JOHN P; v2023p 2021-11-04 TAYLOR, LISA  D"
+P2P_2021_Contributions.csv,3494,"Inglesino, Webster, Wyciskala & Taylor, LLC",Lisa D. Taylor,06/03/2021,250.00,Victory 2021,victory_generic,v2023p,"v2023p 2021-07-08 INGLESINO, JOHN P; v2023p 2021-07-08 TAYLOR, LISA  D"
+P2P_2021_Contributions.csv,3509,"Inglesino, Webster, Wyciskala & Taylor, LLC",Denis F. Driscoll,03/17/2021,500.00,Victory 2021,victory_generic,v2023p,"v2023p 2021-05-04 DRISCOLL, DENIS  F; v2023p 2021-05-04 INGLESINO, JOHN P"
+P2P_2021_Contributions.csv,3510,"Inglesino, Webster, Wyciskala & Taylor, LLC",Denis F. Driscoll,09/14/2021,250.00,Victory 2021,victory_generic,v2023p,"v2023p 2021-11-04 DRISCOLL, DENIS  F; v2023p 2021-11-04 INGLESINO, JOHN P"
+P2P_2021_Contributions.csv,3511,"Inglesino, Webster, Wyciskala & Taylor, LLC",Denis F. Driscoll,06/03/2021,250.00,Victory 2021,victory_generic,v2023p,"v2023p 2021-07-08 DRISCOLL, DENIS  F; v2023p 2021-07-08 INGLESINO, JOHN P"
+P2P_2021_Contributions.csv,3526,"Inglesino, Webster, Wyciskala & Taylor, LLC",Nicholas A. Grieco,03/17/2021,500.00,Victory 2021,victory_generic,v2023p,"v2023p 2021-05-04 GRIECO , NICHOLAS; v2023p 2021-05-04 INGLESINO, JOHN P"
+P2P_2021_Contributions.csv,3527,"Inglesino, Webster, Wyciskala & Taylor, LLC",Nicholas A. Grieco,09/14/2021,250.00,Victory 2021,victory_generic,v2023p,"v2023p 2021-11-04 GRIECO , NICHOLAS; v2023p 2021-11-04 INGLESINO, JOHN P"
+P2P_2021_Contributions.csv,3528,"Inglesino, Webster, Wyciskala & Taylor, LLC",Nicholas A. Grieco,06/03/2021,250.00,Victory 2021,victory_generic,v2023p,"v2023p 2021-07-08 GRIECO , NICHOLAS; v2023p 2021-07-08 INGLESINO, JOHN P"
+P2P_2021_Contributions.csv,5655,Pennoni Associates Inc.,Pennoni Associates Inc.,04/01/2021,3000.00,"Victory 2021, JCC",victory_generic,,
+P2P_2021_Contributions.csv,5702,Pennoni Associates Inc.,Pennoni Associates Inc.,06/24/2021,2000.00,"Victory 2021, JCC",victory_generic,,
+P2P_2021_Contributions.csv,5742,Pennoni Associates Inc.,Pennoni Associates Inc.,09/30/2021,500.00,"Essex County Victory 2023, JCC",essex_named,,
+P2P_2021_Contributions.csv,6381,Reliance Graphics,Reliance Graphics,,5000.00,Essex County Democratic Committee,essex_named,,
+P2P_2022_Contributions.csv,276,"Antonelli Kantor, P.C.","Antonelli Kantor, P.C.",08/05/2022,350.00,Essex County Democratic Committee (Victory 2022),essex_named,,
+P2P_2022_Contributions.csv,293,"Antonelli Kantor, P.C.","Antonelli Kantor, P.C.",11/01/2022,500.00,Victory 2022,victory_generic,,
+P2P_2022_Contributions.csv,1292,CME Associates,Greg Valesi,09/19/2022,300.00,CTE John Kelly Commissioner,nutley_candidate,,
+P2P_2022_Contributions.csv,1293,CME Associates,Greg Valesi,10/09/2022,500.00,CTE John Kelly Commissioner,nutley_candidate,,
+P2P_2022_Contributions.csv,2400,Flagship Health Systems Inc,Delta Dental Plan of New Jersey Political Action Committee,10/12/2022,300.00,Victory 2022,victory_generic,,
+P2P_2022_Contributions.csv,3463,"Inglesino, Webster, Wyciskala & Taylor, LLC",John P. Inglesino,05/24/2022,166.67,Victory 2022,victory_generic,v2023p,"v2023p 2022-06-30 DRISCOLL, DENIS  F; v2023p 2022-06-30 GRIECO , NICHOLAS; v2023p 2022-06-30 INGLESINO, JOHN P; v2023p 2022-06-30 TAYLOR, LISA  D; v2023p 2022-06-30 WEBSTER , ELNARDO J; v2023p 2022-06"
+P2P_2022_Contributions.csv,3464,"Inglesino, Webster, Wyciskala & Taylor, LLC",John P. Inglesino,08/08/2022,333.34,Victory 2022,victory_generic,v2023p,"v2023p 2022-09-22 DRISCOLL, DENIS  F; v2023p 2022-09-22 INGLESINO, JOHN P; v2023p 2022-09-22 TAYLOR, LISA  D; v2023p 2022-09-22 WEBSTER , ELNARDO J; v2023p 2022-09-22 WYCISKALA , JOHN  P"
+P2P_2022_Contributions.csv,3476,"Inglesino, Webster, Wyciskala & Taylor, LLC",Elnardo Webster,05/24/2022,166.67,Victory 2022,victory_generic,v2023p,"v2023p 2022-06-30 DRISCOLL, DENIS  F; v2023p 2022-06-30 GRIECO , NICHOLAS; v2023p 2022-06-30 INGLESINO, JOHN P; v2023p 2022-06-30 TAYLOR, LISA  D; v2023p 2022-06-30 WEBSTER , ELNARDO J; v2023p 2022-06"
+P2P_2022_Contributions.csv,3477,"Inglesino, Webster, Wyciskala & Taylor, LLC",Elnardo Webster,08/08/2022,333.34,Victory 2022,victory_generic,v2023p,"v2023p 2022-09-22 DRISCOLL, DENIS  F; v2023p 2022-09-22 INGLESINO, JOHN P; v2023p 2022-09-22 TAYLOR, LISA  D; v2023p 2022-09-22 WEBSTER , ELNARDO J; v2023p 2022-09-22 WYCISKALA , JOHN  P"
+P2P_2022_Contributions.csv,3489,"Inglesino, Webster, Wyciskala & Taylor, LLC",John P. Wyciskala,05/24/2022,166.67,Victory 2022,victory_generic,v2023p,"v2023p 2022-06-30 DRISCOLL, DENIS  F; v2023p 2022-06-30 GRIECO , NICHOLAS; v2023p 2022-06-30 INGLESINO, JOHN P; v2023p 2022-06-30 TAYLOR, LISA  D; v2023p 2022-06-30 WEBSTER , ELNARDO J; v2023p 2022-06"
+P2P_2022_Contributions.csv,3490,"Inglesino, Webster, Wyciskala & Taylor, LLC",John P. Wyciskala,08/08/2022,333.34,Victory 2022,victory_generic,v2023p,"v2023p 2022-09-22 DRISCOLL, DENIS  F; v2023p 2022-09-22 INGLESINO, JOHN P; v2023p 2022-09-22 TAYLOR, LISA  D; v2023p 2022-09-22 WEBSTER , ELNARDO J; v2023p 2022-09-22 WYCISKALA , JOHN  P"
+P2P_2022_Contributions.csv,3502,"Inglesino, Webster, Wyciskala & Taylor, LLC",Lisa D. Taylor,05/24/2022,166.67,Victory 2022,victory_generic,v2023p,"v2023p 2022-06-30 DRISCOLL, DENIS  F; v2023p 2022-06-30 GRIECO , NICHOLAS; v2023p 2022-06-30 INGLESINO, JOHN P; v2023p 2022-06-30 TAYLOR, LISA  D; v2023p 2022-06-30 WEBSTER , ELNARDO J; v2023p 2022-06"
+P2P_2022_Contributions.csv,3503,"Inglesino, Webster, Wyciskala & Taylor, LLC",Lisa D. Taylor,08/08/2022,333.34,Victory 2022,victory_generic,v2023p,"v2023p 2022-09-22 DRISCOLL, DENIS  F; v2023p 2022-09-22 INGLESINO, JOHN P; v2023p 2022-09-22 TAYLOR, LISA  D; v2023p 2022-09-22 WEBSTER , ELNARDO J; v2023p 2022-09-22 WYCISKALA , JOHN  P"
+P2P_2022_Contributions.csv,3515,"Inglesino, Webster, Wyciskala & Taylor, LLC",Denis F. Driscoll,05/24/2022,166.67,Victory 2022,victory_generic,v2023p,"v2023p 2022-06-30 DRISCOLL, DENIS  F; v2023p 2022-06-30 GRIECO , NICHOLAS; v2023p 2022-06-30 INGLESINO, JOHN P; v2023p 2022-06-30 TAYLOR, LISA  D; v2023p 2022-06-30 WEBSTER , ELNARDO J; v2023p 2022-06"
+P2P_2022_Contributions.csv,3516,"Inglesino, Webster, Wyciskala & Taylor, LLC",Denis F. Driscoll,08/08/2022,333.34,Victory 2022,victory_generic,v2023p,"v2023p 2022-09-22 DRISCOLL, DENIS  F; v2023p 2022-09-22 INGLESINO, JOHN P; v2023p 2022-09-22 TAYLOR, LISA  D; v2023p 2022-09-22 WEBSTER , ELNARDO J; v2023p 2022-09-22 WYCISKALA , JOHN  P"
+P2P_2022_Contributions.csv,3528,"Inglesino, Webster, Wyciskala & Taylor, LLC",Nicholas A. Grieco,05/24/2022,166.65,Victory 2022,victory_generic,v2023p,"v2023p 2022-06-30 DRISCOLL, DENIS  F; v2023p 2022-06-30 GRIECO , NICHOLAS; v2023p 2022-06-30 INGLESINO, JOHN P; v2023p 2022-06-30 TAYLOR, LISA  D; v2023p 2022-06-30 WEBSTER , ELNARDO J; v2023p 2022-06"
+P2P_2022_Contributions.csv,3529,"Inglesino, Webster, Wyciskala & Taylor, LLC",Nicholas A. Grieco,08/08/2022,333.30,Victory 2022,victory_generic,v2023p,"v2023p 2022-09-22 GRIECO , NICHOLAS"
+P2P_2022_Contributions.csv,4599,Millennium Strategies LLC,Ed Farmer,09/29/2022,300.00,Victory 2022,victory_generic,,
+P2P_2022_Contributions.csv,4644,Millennium Strategies LLC,Susan Scavone,07/20/2022,350.00,Victory 2022,victory_generic,v2023p,"v2023p 2022-09-22 FARMER , ED"
+P2P_2022_Contributions.csv,5285,Pennoni Associates Inc.,Pennoni Associates Inc.,02/24/2022,600.00,"Victory 2022, JCC",victory_generic,,
+P2P_2022_Contributions.csv,5313,Pennoni Associates Inc.,Pennoni Associates Inc.,05/26/2022,1500.00,Victory 2023,victory_generic,,
+P2P_2022_Contributions.csv,5336,Pennoni Associates Inc.,Pennoni Associates Inc.,07/28/2022,2000.00,"Victory 2022, JCC (6)",victory_generic,,
+P2P_2022_Contributions.csv,5368,Pennoni Associates Inc.,Pennoni Associates Inc.,10/27/2022,150.00,Re-Election Fund of Dr. Joseph P. Scarpelli,nutley_candidate,,
+P2P_2022_Contributions.csv,6008,Reliance Graphics,Reliance Graphics,,8000.00,Essex County Democratic Org,essex_named,,
+P2P_2023_Contributions.csv,277,"Antonelli Kantor, P.C.","Antonelli Kantor, P.C.",02/24/2023,3000.00,Victory 2023- Essex County Democratic Committee,essex_named,,
+P2P_2023_Contributions.csv,301,"Antonelli Kantor, P.C.","Antonelli Kantor, P.C.",05/23/2023,1500.00,Essex County Democratic Committee,essex_named,,
+P2P_2023_Contributions.csv,317,"Antonelli Kantor, P.C.","Antonelli Kantor, P.C.",10/19/2023,300.00,CTRE Commissioner Alphonse Petracco,nutley_candidate,,
+P2P_2023_Contributions.csv,321,"Antonelli Kantor, P.C.","Antonelli Kantor, P.C.",11/08/2023,2500.00,Essex County Democratic Committee,essex_named,,
+P2P_2023_Contributions.csv,326,"Antonelli Kantor, P.C.","Antonelli Kantor, P.C.",08/29/2023,2500.00,Victory 2023,victory_generic,2023 v2023g,2023 2023-11-24 ANTONELLI KANTOR RIVERA; v2023g 2023-10-17 ANTONELLI KANTOR RIVERA
+P2P_2023_Contributions.csv,1585,CME Associates LLC,David Samuel,04/13/2023,1500.00,Victory 23,victory_generic,,
+P2P_2023_Contributions.csv,1644,CME Associates LLC,Greg Valesi,04/18/2023,1000.00,Victory 23,victory_generic,,
+P2P_2023_Contributions.csv,1672,CME Associates LLC,Jay Cornell,04/13/2023,1000.00,Victory 23,victory_generic,,
+P2P_2023_Contributions.csv,1717,CME Associates LLC,Michael J. McClelland,04/13/2023,1500.00,Victory 23,victory_generic,,
+P2P_2023_Contributions.csv,1831,CME Associates LLC,"Waggoner Engineerig, INC (Sister Entity)",09/26/2023,10000.00,Victory 23,victory_generic,,
+P2P_2023_Contributions.csv,2078,"Colliers Engineering and Design, Inc.","Colliers Engineering & Design, Inc.",10/19/2023,600.00,Essex County Democratic Committee,essex_named,,
+P2P_2023_Contributions.csv,6992,Pennoni Associates Inc.,Pennoni Associates Inc.,08/17/2023,2500.00,"Victory 2023, JCC",victory_generic,,
+P2P_2023_Contributions.csv,7053,Pennoni Associates Inc.,Pennoni Associates Inc.,11/09/2023,5000.00,Essex County Democratic Committee,essex_named,,
+P2P_2023_Contributions.csv,7772,Reliance Graphics,Reliance Graphics,,9500.00,Essex Democratic Committee,essex_named,,
+P2P_2024_Contributions.csv,250,Antonelli Kantor Rivera PC,Antonelli Kantor Rivera PC,01/23/2024,2500.00,Essex County Democratic Committee,essex_named,,
+P2P_2024_Contributions.csv,259,Antonelli Kantor Rivera PC,Antonelli Kantor Rivera PC,04/03/2024,1000.00,Committee to Re-Elect Commissioner Al Petracco,nutley_candidate,,
+P2P_2024_Contributions.csv,282,Antonelli Kantor Rivera PC,Antonelli Kantor Rivera PC,05/21/2024,2500.00,Victory 2024,victory_generic,v2023g,v2023g 2024-06-24 ANTONELLI KANTOR RIVERA
+P2P_2024_Contributions.csv,298,Antonelli Kantor Rivera PC,Antonelli Kantor Rivera PC,08/05/2024,2500.00,Victory 2024,victory_generic,v2023g,v2023g 2024-09-20 ANTONELLI KANTOR RIVERA
+P2P_2024_Contributions.csv,1501,"Colliers Engineering and Design, Inc.","Colliers Engineering & Design, Inc.",05/21/2024,5000.00,Essex County Democratic Committee,essex_named,,
+P2P_2024_Contributions.csv,1594,"Colliers Engineering and Design, Inc.","Colliers Engineering & Design, Inc.",10/01/2024,350.00,Essex County Democratic Committee,essex_named,,
+P2P_2024_Contributions.csv,1950,"CONSULTING AND MUNICIPAL ENGINEERS, LLC (T/A CME ASSOCIATES)","Waggoner Engineering, Inc. (Sister Enity)",05/21/2024,5000.00,Victory 2024,victory_generic,,
+P2P_2024_Contributions.csv,5827,"O'Toole Scrivo, LLC",Kevin J. O'Toole,03/18/2024,1000.00,Committee to Re-Elect Mauro Tucci,nutley_candidate,,
+P2P_2024_Contributions.csv,5836,"O'Toole Scrivo, LLC",Thomas Scrivo,03/18/2024,2500.00,Committee to Re-Elect Mauro Tucci,nutley_candidate,,
+P2P_2024_Contributions.csv,6419,Pennoni Associates Inc.,Pennoni Associates Inc.,01/12/2024,2500.00,Essex County Democratic Committee,essex_named,,
+P2P_2024_Contributions.csv,6425,Pennoni Associates Inc.,Pennoni Associates Inc.,02/14/2024,3000.00,Essex County Democratic Committee,essex_named,,
+P2P_2024_Contributions.csv,6470,Pennoni Associates Inc.,Pennoni Associates Inc.,05/28/2024,2500.00,"Victory 2024, JCC",victory_generic,,
+P2P_2024_Contributions.csv,6480,Pennoni Associates Inc.,Pennoni Associates Inc.,07/10/2024,2500.00,Essex County Victory Democratic Victory,essex_named,,
+P2P_2024_Contributions.csv,6513,Pennoni Associates Inc.,Pennoni Associates Inc.,10/02/2024,2500.00,Essex County Dem. Committee,essex_named,,
+P2P_2024_Contributions.csv,7287,Reliance Graphics,Reliance Graphics,,8000.00,Essex County Democratic Organization,essex_named,,
+P2P_2025_Contributions.csv,231,Antonelli Kantor Rivera PC,Antonelli Kantor Rivera PC,02/27/2025,2500.00,Essex Co. Democratic Committee,essex_named,,
+P2P_2025_Contributions.csv,255,Antonelli Kantor Rivera PC,Antonelli Kantor Rivera PC,06/02/2025,2500.00,Essex County Democratic Committee,essex_named,,
+P2P_2025_Contributions.csv,1430,"Colliers Engineering & Design, Inc","Colliers Engineering & Design, Inc.",02/06/2025,2500.00,Essex County Democratic Committee,essex_named,,
+P2P_2025_Contributions.csv,1486,"Colliers Engineering & Design, Inc","Colliers Engineering & Design, Inc.",05/20/2025,2500.00,Essex County Democratic Committee,essex_named,,
+P2P_2025_Contributions.csv,1543,"Colliers Engineering & Design, Inc","Colliers Engineering & Design, Inc.",07/22/2025,600.00,Essex County Democratic Committee,essex_named,,
+P2P_2025_Contributions.csv,1627,"Colliers Engineering & Design, Inc","Colliers Engineering & Design, Inc.",11/13/2025,1500.00,Essex County Democratic Committee,essex_named,,
+P2P_2025_Contributions.csv,6836,Pennoni Associates Inc.,Pennoni Associates Inc.,01/13/2025,2500.00,Essex County Democratic Committee,essex_named,,
+P2P_2025_Contributions.csv,6843,Pennoni Associates Inc.,Pennoni Associates Inc.,02/21/2025,1500.00,Essex County Democratic Committee,essex_named,,
+P2P_2025_Contributions.csv,6904,Pennoni Associates Inc.,Pennoni Associates Inc.,05/15/2025,0.00,"Essex County Democratic Committee, Inc.",essex_named,,
+P2P_2025_Contributions.csv,6919,Pennoni Associates Inc.,Pennoni Associates Inc.,07/01/2025,1000.00,"Essex County Democratic Committee, Inc., PPC",essex_named,,
+P2P_2025_Contributions.csv,6924,Pennoni Associates Inc.,Pennoni Associates Inc.,07/24/2025,2500.00,"Essex County Democratic Committee, Inc., PPC",essex_named,,
+P2P_2025_Contributions.csv,6983,Pennoni Associates Inc.,Pennoni Associates Inc.,10/24/2025,1500.00,"Essex County Democratic Committee, Inc., PPC",essex_named,,
+P2P_2025_Contributions.csv,7747,Reliance Graphics,Reliance Graphics,,12000.00,Essex County Dems,essex_named,,

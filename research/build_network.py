@@ -440,7 +440,7 @@ REPORT_THEME = {
  'FRANKLIN_AVENUE_LAND.md': 3, 'tracks/redevelopment.md': 3, 'PRISM_DEAL.md': 3, 'PRISM_PEOPLE.md': 3, 'WHO_BENEFITS_FROM_ON3.md': 3, 'STATE_CHECKLIST_LEAD_AND_HOUSING.md': 3,
  'WHAT_WAS_WITHHELD.md': 4, 'tracks/transparency.md': 4, 'MEETINGS_WITHOUT_MINUTES.md': 4, 'WHAT_RESIDENTS_COULD_SEE.md': 4, 'CLAIMS_VS_RECORDS.md': 4, 'NEWS_AND_BUSINESS_STATEMENTS.md': 4,
  'THIRD_PARTY_VIEWS.md': 4, 'SUGGESTED_QUERIES_TESTED.md': 4, 'WEIGHTS_AND_DATA_FIXES.md': 4,
- 'tracks/related_entities.md': 5, 'tracks/ownership.md': 3,
+ 'tracks/related_entities.md': 5, 'tracks/ownership.md': 3, 'tracks/leads_round2.md': 1,
  'FINDINGS.md': 5, 'ORGANIZATIONS.md': 5, 'CONNECTIONS.md': 5, 'OWNERS_SEATS_AND_DISCLOSURES.md': 5, 'ABSENCES_AND_ABSTENTIONS.md': 5, 'HOW_IT_UNFOLDED.md': 5, 'EARLIER_RESEARCH_REVIEW.md': 5,
  'WATER_MONEY_AND_SUPPLY.md': 6, 'WATER_AND_BUILDING_PERMITS.md': 6,
 }
@@ -452,7 +452,7 @@ for line in open(os.path.join(HERE, 'ALL_AREAS_OF_CONCERN.md')):
     if line.startswith('## '): cur = None
     m = re.match(r'#### (\S+) \(rank', line)
     if m and cur is not None: group_of[m[1]] = cur
-GROUP_TO_THEME = {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: None}   # section 7 of ALL_AREAS_OF_CONCERN.md lists the later tracks; those findings take their theme from their track file
+GROUP_TO_THEME = {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: None, 7: None}   # sections 7 and 8 of ALL_AREAS_OF_CONCERN.md lists the later tracks; those findings take their theme from their track file
 FI = list(csv.DictReader(open(D('findings_index.csv'))))
 def section_text(report, label):
     try: t = open(os.path.join(HERE, report)).read()
