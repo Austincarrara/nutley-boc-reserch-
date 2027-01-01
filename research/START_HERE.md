@@ -2,7 +2,7 @@
 
 **In a hurry?** The [front page](README.md) is shorter and points you to the right place. This page is the full guide.
 
-This folder holds 42 rounds of research on the Nutley Board of Commissioners: 44 reports, 231 labelled findings and 226 tables. This page says what to read first and how to read it.
+This folder holds 43 rounds of research on the Nutley Board of Commissioners: 45 reports, 253 labelled findings and 233 tables. This page says what to read first and how to read it.
 
 **Want the story instead of a list?** Read [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md). It follows ten episodes from the first vote to the last payment, and says who decided, who came out ahead and who paid.
 
@@ -12,21 +12,22 @@ Most findings show that two records disagree, or that a record is missing. One d
 
 The letters are drafts, [one page each](letters/README.md). None has been sent.
 
-**Act on these two first.** One receipt could settle the first, and the second has a deadline.
+**Act on these two first.** One receipt could settle the first. The second had a deadline of December 31, 2026.
 
 | | In plain words | Amount | It might be fine because | Ask with |
 |---|---|---:|---|---|
 | ZZ | Two developers owed money in place of affordable apartments. Part of it never shows up in the housing fund | $250,000 | It may be due later, changed by the court, or held elsewhere | [Letter 1](letters/01-affordable-housing-money.md) |
-| MMM, RRR | Federal rescue money went to a fuel-spill cleanup hired after the federal cutoff. The deadline to spend it is December 31, 2026 | $108,700 | An earlier contract may cover the work, and the Clerk may hold proof | [Letter 9](letters/09-rescue-money-and-data-center.md) |
+| MMM, RRR | Federal rescue money went to a fuel-spill cleanup hired after the federal cutoff. It had to be spent by December 31, 2026 | $108,700 | An earlier contract may cover the work, and the Clerk may hold proof | [Letter 9](letters/09-rescue-money-and-data-center.md) |
 
 **These ten score highest.** The score combines how firm the facts are, how much it matters, and how likely an ordinary explanation is.
 
-**New in these two rounds:**
+**New in this round**, from checking other AI agents' work and following their leads ([OTHER_AGENTS_REVIEWED.md](OTHER_AGENTS_REVIEWED.md)):
 
-- **A board seat and a contractor.** Commissioner Tucci put the head of a heating firm on the Zoning Board. The Township paid the firm $2,558,421.80 while that person sat there, and the biggest order was never bid ([OWNERS_SEATS_AND_DISCLOSURES.md](OWNERS_SEATS_AND_DISCLOSURES.md)).
-- **The Franklin Avenue land.** The Board bought it to stop apartments, then sold it for 158 of them, at a lower price per square foot than it paid. It waived the housing fee without the hearing its own rule asks for ([FRANKLIN_AVENUE_LAND.md](FRANKLIN_AVENUE_LAND.md)).
+- **The Prism deal is changing again.** The December 31, 2026 agenda amends it and doesn't say how ([NF1](OTHER_AGENTS_REVIEWED.md#nf1-a-third-change-to-the-prism-agreement)).
+- **The Mayor and the law firm.** Mayor Kelly used to work for the firm that now handles the Prism deal. I found no mention of it in the Township's papers ([NF2](OTHER_AGENTS_REVIEWED.md#nf2-the-mayors-former-law-firm)).
+- **A yes vote.** Commissioner Tucci voted for a tax refund, and part of it was paid to a company Tucci says belongs to a brother's group ([OW1](OTHER_AGENTS_REVIEWED.md#ow1-a-tax-refund-and-a-yes-vote)).
 
-**From the rounds before:** at least 37% of the water delivered in 2021 was never billed, and the State lists the Township as over its approved supply ([WATER_MONEY_AND_SUPPLY.md](WATER_MONEY_AND_SUPPLY.md)). A $1,000,000 settlement was signed before residents heard of it, and I found no vote ([CCCCCCC](WHAT_WAS_WITHHELD.md)). Residents were told many times that the spending room the Board saves had never been used, but five budgets used it ([YYYYYY](HOUSING_SEWER_AND_TRUST_FUNDS.md#yyyyyy-the-spending-room-residents-were-told-was-never-used)).
+**From the rounds before:** Tucci put the head of a heating firm on the Zoning Board, and the Township paid the firm $2,558,421.80 while that person sat there ([OWNERS_SEATS_AND_DISCLOSURES.md](OWNERS_SEATS_AND_DISCLOSURES.md)). The Board bought land on Franklin Avenue to stop apartments, then sold it for 158 of them ([FRANKLIN_AVENUE_LAND.md](FRANKLIN_AVENUE_LAND.md)). At least 37% of the water delivered in 2021 was never billed, and the State lists the Township as over its approved supply ([WATER_MONEY_AND_SUPPLY.md](WATER_MONEY_AND_SUPPLY.md)). A $1,000,000 settlement was signed before residents heard of it, and I found no vote ([CCCCCCC](WHAT_WAS_WITHHELD.md)). Residents were told many times that the spending room the Board saves had never been used, but five budgets used it ([YYYYYY](HOUSING_SEWER_AND_TRUST_FUNDS.md#yyyyyy-the-spending-room-residents-were-told-was-never-used)).
 
 | Rank | | In plain words | Amount | It might be fine because | Ask with |
 |---:|---|---|---:|---|---|
@@ -45,7 +46,7 @@ The letters are drafts, [one page each](letters/README.md). None has been sent.
 
 - **One finding:** findings B to J have letters only in [FINDINGS.md](FINDINGS.md). For the rest, search the report for the letters. For the grades, open [`data/findings_index.csv`](data/findings_index.csv). GitHub shows it as a table with a search box.
 - **A person, firm or place:** open [LOOK_UP.md](LOOK_UP.md), which sorts every finding by name and topic. GitHub's own search box only covers the project's main branch, and this folder isn't there yet.
-- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 226 tables holds and which report uses it.
+- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 233 tables holds and which report uses it.
 - **A topic:** use the list below.
 
 | Topic | Report |
@@ -80,6 +81,7 @@ The letters are drafts, [one page each](letters/README.md). None has been sent.
 | The Prism deal and the data center, start to finish | [PRISM_DEAL.md](PRISM_DEAL.md) |
 | The people and firms behind the Prism deal | [PRISM_PEOPLE.md](PRISM_PEOPLE.md) |
 | New ways to find ties, and what board members stepped aside from | [NEW_WAYS_TO_FIND_TIES.md](NEW_WAYS_TO_FIND_TIES.md) |
+| What the other AI agents found, checked | [OTHER_AGENTS_REVIEWED.md](OTHER_AGENTS_REVIEWED.md) |
 | Who gains from the ON3 tax deals, and how to research it yourself | [WHO_BENEFITS_FROM_ON3.md](WHO_BENEFITS_FROM_ON3.md) |
 | Parks, land and the data center | [PARK_LAND_AND_EARLY_AWARDS.md](PARK_LAND_AND_EARLY_AWARDS.md), [SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md) |
 | Storm money and old projects | [STORM_MONEY_AND_OLD_PROJECTS.md](STORM_MONEY_AND_OLD_PROJECTS.md) |
@@ -102,11 +104,11 @@ The index answers several separate questions. Older pages mix them together in w
 | `ordinary_explanation` | How likely is an innocent answer? | Weak, Possible, Likely |
 | `records_posted` | For "not found" claims, what share of the needed records is on file? | 0 to 1 |
 | `chance_it_holds` | How likely is it that no part of the claim needs correcting? | Percent |
-| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 231 |
+| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 253 |
 | `how_steady` | How often it stays in the top 30 when I vary the weights | Percent |
 | `my_first_grade` | How sure was I before scoring? | High, Medium, Low |
 
-"High" in both means the facts are firm and the question is serious. Twenty-six of the 231 findings are in that group. The scores show where to look first, not what is true.
+"High" in both means the facts are firm and the question is serious. Ten of the 253 findings are in that group. The scores show where to look first, not what is true.
 
 | `rests_on` says | It means | The usual way it goes wrong |
 |---|---|---|

@@ -30,6 +30,8 @@ Please send me electronic copies of these records.
 16. The invoices and reports paid for under Resolution 271-24, and the appraisal of 777 Bloomfield Avenue.
 17. Minutes of the closed sessions of January 3 and March 21, 2023 on property acquisition, for matters that no longer need to be confidential.
 18. The assessor's file for Block 2304, Lots 17 and 18, for tax years 2023 to 2026, including any appeal and its result.
+19. For Resolution 223-24, the refund request for 800 Bloomfield Avenue, the papers for order 24-02788, and anything that told commissioners who owned the units.
+20. The invoice for order 25-04024 (title company, December 2, 2025).
 
 If any of these was never made or is no longer held, please say which. If part of a record is withheld, please send the rest and give the legal ground for each redaction.
 

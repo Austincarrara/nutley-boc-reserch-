@@ -47,6 +47,8 @@ Each fall the Township answers a State checklist that decides whether it gets al
 | **2017** | **21** | **21** | **20** | **19** |
 | 2018 | 53 | 46 | 52 | 51 |
 
+**Why 53 for 2018.** A later State workbook shows 48, because it leaves out five "prospective" answers. The [State's 2018 notice](https://www.nj.gov/dca/divisions/dlgs/lfns/18/2018-26.pdf) counts them. 53 of 61 is also the 87 percent Evans announced that November.
+
 A 2017 score of 16 to 20 meant losing 25% of the final payment. The State's 2018 notice puts that payment at 5% of the year's aid. Nutley's aid from the two programs was $2,647,630 in 2017, so about **$33,095** was at risk. No aid was at risk in the later years.
 
 **What the public heard.** On November 8, 2017 Commissioner Evans said "we have exceeded the minimum requirement" (p.10). The State's file shows the Township met it exactly. On October 21, 2025 Evans said "we've consistently operated above the minimum" (p.17).

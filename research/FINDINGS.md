@@ -141,7 +141,7 @@ This review covered areas not tested before: trust funds, water and sewer, tax a
 |---|---|---:|---|
 | ZZ | Developers were to pay $450,000 in place of nine affordable apartments. The housing fund shows only $200,000, and nothing from it has ever been spent on housing | $250,000 not shown; $0 of $1,482,699.14 spent on housing | Strong on the figures; the reason isn't stated |
 | AAA | Sewer costs came off the property tax bill, but the municipal levy still rose. Levy plus sewer charges are up 19.5% in two years | $8,209,976.85 more in 2025 than in 2023 | On the record, and Evans said taxes didn't fall |
-| BBB | Rates proposed in December 2026 raise the smallest users' bills the most | about $108 a year, or 51% on the minimum charges | Strong; a newsletter says they were tabled on December 15 and are due back on December 31 |
+| BBB | Rates proposed in December 2026 raise the smallest users' bills the most | about $108 a year, or 51% on the minimum charges | Strong; reported tabled on December 15. The December 31 agenda brings them back, with a hearing on January 19, 2027 |
 | CCC | A one-time payment for 777 Bloomfield Avenue raised the 2025 tax limit, though most of it came from savings | $1,862,161 | Weak to medium; State guidance seems to allow it |
 | DDD | The police forfeiture fund grew fivefold in four years, with no public discussion found | $191,427.03 to $991,817.90 | Solid; the money looks accounted for |
 
@@ -169,7 +169,7 @@ This review laid seven kinds of record side by side to see who appears in severa
 
 ### Added in the fifteenth review
 
-This review followed one fuel spill through four years of records, read the data center plan against what residents were told, and checked "low bidder" claims against posted bid sheets. Details, facts against and sources are in [SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md). MMM is urgent: the federal deadline is December 31, 2026.
+This review followed one fuel spill through four years of records, read the data center plan against what residents were told, and checked "low bidder" claims against posted bid sheets. Details, facts against and sources are in [SPILL_DATA_CENTER_AND_BIDS.md](SPILL_DATA_CENTER_AND_BIDS.md). MMM had a deadline: the money had to be spent by December 31, 2026.
 
 | | Finding | Amount | How strong |
 |---|---|---:|---|
@@ -187,7 +187,7 @@ This review matched every 2026 ordinance against its posted notices and votes, a
 |---|---|---:|---|
 | RRR | The two ordinances that moved federal rescue money have no posted legal notice and no recorded vote. The meeting notices gave the number of a parking ordinance | $108,700 | Strong on what is posted; the Clerk may hold proof |
 | SSS | The ordinances for the emergency roof and the garbage carts have no posted vote or adoption notice. A newsletter says the cart one was rescinded | $395,000 and $1,030,000 | Weak now; mostly explained |
-| TTT | The new water and sewer rates have no adoption notice. A newsletter says they were tabled and return on December 31 | — | Mostly settled |
+| TTT | The new water and sewer rates weren't adopted on December 15. The December 31 agenda brings them back, with a hearing on January 19, 2027 | — | Mostly settled |
 | UUU | Correction: without the new carts, the garbage price rose about 46%, not 75% | $1,349,460 for carts | Strong |
 | VVV | The heating contractor was paid to within $3.44 of a limit raised by exactly 20% | $143,996.56 | Weak |
 | WWW | The Roche-site lawyer's 2027 contract was on three agendas in a row | $35,000 | Weak |
@@ -406,7 +406,7 @@ Details are in [WATER_MONEY_AND_SUPPLY.md](WATER_MONEY_AND_SUPPLY.md). This roun
 | NNNNNNN | At least 37% of the water delivered to Nutley in 2021 was never billed, and at least 39% in 2025. The State's usual figure is about 12% to 13%. Nutley isn't on the State's yearly list | at least 446 million gallons in 2021 | Strong on the method; the cause is unknown |
 | OOOOOOO | In 2018 Scarpelli blamed a water shortfall on people using less water, and Evans repeated it. The delivery bills show 7% more water came in | 56.4 million gallons more in nine months | Strong |
 | PPPPPPP | The State lists Nutley as over its approved water supply by the day, the month and the year. In November 2022 Scarpelli told a resident the Township was not at its limit | 116.8 million gallons over in 2021 | Strong; the State counts one supply contract |
-| QQQQQQQ | State law makes the mayor sign a yearly water certification and post it online. I found none on the Township's water pages. The next is due December 31 | not a dollar finding | Medium; it may be filed with the State or posted elsewhere |
+| QQQQQQQ | State law makes the mayor sign a yearly water certification and post it online. I found none on the Township's water pages. The 2026 one was due December 31 | not a dollar finding | Medium; it may be filed with the State or posted elsewhere |
 | RRRRRRR | The Township's State water form for an 85-unit project leaves every page on supply and capacity blank, yet ticks "yes" to having enough | 85 units | Medium; it may be a draft |
 | SSSSSSS | The Board approved $1,796,600 in seven water ordinances since 2017, mostly for water mains. At the end of 2025, 91% was unspent, and I found no contract to reline a main | $1,628,972.16 unspent | Strong on the money |
 | TTTTTTT | Property taxes put $280,663.25 into the water budget in 2018 to cover a shortfall. That year the Water Department held back three times as much, and most of it was released the next year | $849,565.64 held back | Strong on the figures; the reason is unknown |
@@ -452,6 +452,35 @@ This round worked the five open targets in the research brief: owners, State bus
 | TTTTTTTT | Nineteen of 48 board positions on the 2026 disclosures show a term that had already ended, and two Zoning Board members have no statement on hand | 19 positions | On the page; mostly old dates, not expired seats |
 | UUUUUUUU | The Franklin Avenue developer's company was 14 days old when the Board named it, and its name already pointed to a tax exemption | 14 days | Strong; parent firms often form one company per project |
 | VVVVVVVV | Bidders hand in ownership and contribution forms, but none is posted. I couldn't find the best-paid contractor in the State's company list | $13,946,443.01 | Not found; the exact legal name may differ |
+
+### Added in the forty-third review
+
+This round checked what other AI agents had added to the project, kept what held up, and followed the best leads further ([OTHER_AGENTS_REVIEWED.md](OTHER_AGENTS_REVIEWED.md)).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| NF1 | The December 31, 2026 agenda amends the Prism agreement and doesn't say how. It is the third version in 19 months, and none is posted | | On the record; I don't know if it passed |
+| NF2 | Mayor Kelly used to work for the law firm that now handles the Prism deal. I found no mention of it in the Township's papers | $276,907.50 paid to the firm | Strong on the records; the job was about nine years before the first contract |
+| OW1 | Tucci voted yes on a tax refund that was paid to the company that bought 800 Bloomfield Avenue, which Tucci says belongs to a brother's investment group | $9,256.33 | Strong; the refund was owed |
+| NF5 | The sellers of 777 Bloomfield Avenue were listed for another payment a year after the sale, with no purpose given | $15,000.00 | On the record; December 2026 minutes aren't posted |
+| PPPPPPPPP | The Township engineer's orders passed every vote I can find in five of ten years | $324,081.57 over | Strong on the totals; some orders may come under bond votes |
+| OOOOOOOOO | The auditor's 2025 orders passed the approved amount | $72,218.00 over | Strong on the totals |
+| PR4 | Four police radio orders were above the bid limit, and no Board paper I found names the seller | $194,672.03 | On the record; a State contract could cover them |
+| RE2 | $700,000 was paid to the schools before the date set to sign the agreement it depended on. Residents were told the agreement dates from 2022 | $700,000.00 | Strong on the dates |
+| RE1 | The Board cancelled $150,000 as "unexpended" a month after the full $700,000 was listed as paid to the schools | $150,000.00 | On the record; State aid may explain it |
+| RE3 | Money set aside for school buildings shows charges I can't match to the schools. One equals a Town Hall plaza payment to the cent | $117,600.00 and $37,625.15 | A match, not proof |
+| FF18 | The 2023 budget counted on $300,000 from the schools for crossing guards. None came. For 2026 residents were given two different reasons | $300,000.00 | Strong |
+| PY1 | Money budgeted for hazmat pay mostly went elsewhere | $236,000.00 moved | Strong |
+| FF8 | The "economic development project" fund has only ever grown, and I found no description of the project | $1,227,977.72 | Strong |
+| PY0a | A separate "stipend" payroll ran on December 29, 2025 with no explanation | $236,583.32 | On the record; union contracts may require it |
+| FF3 | Some employees paid tax on health premiums by mistake for years. The audit promised repayment, and I found no sign of it | not stated | Strong on the audits |
+| TR8 | The Township refunds Commissioner Tucci's Medicare premiums | $86,328.00 | Strong; the Township code allows it |
+| NF4 | A fire-station design contract was cancelled and awarded again at the first price plus its change order | $10,900 to $27,700 | Strong; this may be the proper fix |
+| TR9 | Two board members or attorneys listed income from law firms the Township paid | $51,591.79 | On the record; both disclosed it |
+| RDC | Twenty Roche tax appeals were settled with no value made public | not stated | Strong on the vote |
+| RDD | A 20-year, $1-a-year lease was approved by resolution. State law says a town does this by ordinance | $1 a year | My reading of the law |
+| NF3 | The Board's January 5, 2027 resolution opposes the wrong bill number | | Strong; probably a typing error |
+| FF4 | Two water bond ordinances spent more than had been borrowed | $256,049 in 2025 | Strong; the auditor called it not significant in 2022 |
 
 ### Added in the forty-second review
 

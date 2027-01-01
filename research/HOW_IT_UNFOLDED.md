@@ -213,6 +213,8 @@ Table: [`data/case_firms.csv`](data/case_firms.csv).
 
 **What the tape adds** *(thirtieth review)*. The purchase was introduced on December 3, 2024, a night with no posted minutes. On the recording Evans says "for $9.8 million dollars we will be able to acquire uh 777 … fully improved and ready for use by the school district in time for september of 2025". A school official says "Two years ago, our boards through subcommittees began an open dialogue", which puts the start near December 2022. Tucci says "I abstain".
 
+**What the forty-third review adds.** In August 2024 Tucci voted yes on a tax refund, and $9,256.33 of it was paid to the group's company at 800 Bloomfield ([OW1](OTHER_AGENTS_REVIEWED.md#ow1-a-tax-refund-and-a-yes-vote)). In December 2026 the sellers of 777 were listed for another $15,000, with no purpose given ([NF5](OTHER_AGENTS_REVIEWED.md#nf5-another-15000-to-the-sellers)).
+
 **In fairness:** Tucci abstained on every direct vote on 777 that I can find, says "I have no interest whatsoever in that building", and says they stepped out of the school meetings about it. I found no campaign gifts from the owners.
 
 **What would settle it:** the date Roche listed the building and the date of the sale contract, the committee's notes, the date Tucci stepped back from it, and the closed-session minutes. Now that the sale is done, there is less reason to withhold them. Letters 10 and 20 ask for all four.

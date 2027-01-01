@@ -6,7 +6,7 @@ Written December 25, 2026, as the twenty-fifth review, and updated in each revie
 
 - **Copying figures and votes: reliable.** Almost every payment and every vote sheet I tested matches its page.
 - **Having every payment: it wasn't, and now it nearly is.** About $12.2 million of payments were missing from the data. They are now added back, and 246 of 257 bill lists match their own printed totals.
-- **Working out what they mean: less reliable.** I found at least fifty-one mistakes in my own work, thirty-one of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
+- **Working out what they mean: less reliable.** I found at least fifty-six mistakes in my own work, thirty-one of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
 - **"Not found" is the weakest kind of claim here.** Many recent votes and minutes aren't posted, so it often means only that.
 
 ## What I tested
@@ -48,6 +48,8 @@ So for 2024 and 2026, "I found no vote" or "nobody explained it" is weak evidenc
 
 ## My mistakes, and what each one taught
 
+Each one is tagged by what went wrong in [`data/mistake_evidence.csv`](data/mistake_evidence.csv), and the evidence weights are worked out from that list. Another agent noticed that my earlier counts had stopped growing, and it was right.
+
 | What I first said | What is right | Why it happened | What I do now |
 |---|---|---|---|
 | 24 large orders went to vendors never named | 56 | I picked the list by hand | Test every order by rule |
@@ -86,7 +88,7 @@ So for 2024 and 2026, "I found no vote" or "nobody explained it" is weak evidenc
 | $13,395.75 of the chambers' rescue money matched no payment | It was two furniture orders paid with one check | I matched payments one at a time | Try adding payments made on the same day |
 | 9 of 24 meetings in 2024 have minutes | 8 of 25 | One file posted as minutes holds resolutions, and I missed a meeting | Open a file before counting it |
 | 53 sets of minutes are missing, and 43 were listed for approval | 55 and 45 | Two nights held two meetings, and I counted each night once | Count meetings, not dates |
-| The top 20 findings stay in the top 30 at least 98% of the time | 87% for the least steady one when I checked, and 86% now | I kept a sentence for two rounds without testing it again | The script now checks the counts these pages quote |
+| The top 20 findings stay in the top 30 at least 98% of the time | 87% for the least steady one when I checked, and lower since | I kept a sentence for two rounds without testing it again | The script now checks the counts these pages quote |
 | Two clerks' pay ceilings rose 75% and 80% (caught before publishing) | Those compared different jobs that share a title | I matched on the title alone | Match the department too |
 | The 2012 rule sparing long-serving staff was in a non-union pay ordinance (caught before publishing) | It was in a union one. The non-union ones that year don't mention longevity | I read the rule and not which staff it covered | Read an ordinance's title before its details |
 | The public relations bill has been split five ways only since 2024 (caught before publishing) | It was split that way in 2022 too, with a year in between when Finance paid it all | I looked at recent years only | Follow an account from its first payment |
@@ -101,6 +103,11 @@ So for 2024 and 2026, "I found no vote" or "nobody explained it" is weak evidenc
 | My request letters included every statement the law requires | They left out a signed statement about convictions, plus a phone number and a mailing address. The Clerk could have refused them | I read the law but not the form | Compare a letter with the form itself |
 | The three Roche deals collected $14,185,722 through 2025 and fell $1,354,898 short | $14,054,657 and $1,485,962. A 2023 audit note counted $131,064 twice | I trusted a note without testing it against the cash page | Follow the money to its end and see if it balances |
 | The Zoning Board has no say over fences | It decides residents' fence cases often | I assumed it without reading that board's own cases | Read what a board decides before saying what it doesn't |
+| My 2018 State checklist score of 53 was wrong, as another agent said (caught before publishing) | It was right. The State's 2018 notice counts "prospective" answers, and a later State workbook leaves them out | I trusted a newer file over the rules of that year | Check a score against the rules in force that year, even when someone corrects me |
+| The Township and the schools had no agreement in 2022 (caught before publishing) | They renewed one that November, for a school doctor. It isn't the One Nutley agreement | I searched for the committee's name only | Search for the two parties as well as the topic |
+| Nobody can tell how the vote on the 800 Bloomfield Avenue tax refund went (caught before publishing) | My own transcript has five ayes | I trusted the blank vote form and forgot the recordings | Check the transcripts before calling a vote unknown |
+| The fire-station design change broke the State's 20% limit on change orders (caught before publishing) | That limit doesn't cover professional services | I read the limit and not its exceptions | Read the exceptions first |
+| Radio orders above the bid limit came to $226,213.93 (caught before publishing) | $194,672.03 | One order came after Nutley's limit rose to $53,000 | Compare each order with the limit on its own date |
 
 ## What I left out, and where it is
 

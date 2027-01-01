@@ -1,0 +1,77 @@
+their_label,what_they_said,result,what_I_found,where_it_is_here
+OOOOOOOOO,The auditor got two 2025 orders that no vote names,Confirmed,"The total is right. It missed RES 156-24 ($20,000, June 2024), which probably covers an $18,000 order from 2024",OOOOOOOOO
+PPPPPPPPP,The engineer's orders passed every award found in five of ten years,Confirmed,Same totals on my corrected payment list,PPPPPPPPP
+QQQQQQQQQ,"The uniform firm gave Petracco $200, and 110 days later Petracco brought its contract extension",Partly confirmed,The gift and the vote are on file. That the firm never filed a State statement rests on a download I can't open,PPPP
+PY0a,"A separate stipend payroll paid all six departments on December 29, 2025",Confirmed,On the bill list. It came on top of the usual early-December extra pay,PY0a
+PY0b,A back-pay payroll was dated five days before the chiefs' pay ordinances took effect,Partly confirmed,"The payroll is on file (May 7, 2024 bill list, p.9). What it was for is not stated",
+PY0c,The chiefs' reported pay is about 16% over their pay ordinances,Not rechecked,It rests on a download from a State or federal site that I can't open. Longevity and holiday pay could explain it,
+PY0d,"The code allows up to 11 weeks of leave at retirement, and a written policy says 100 days",Partly confirmed,"The code text is on file (ORD 3496, p.5). I did not find the policy",
+PY1,Hazmat pay is budgeted every year and mostly spent on something else,Confirmed,Three budget years traced through the audits,PY1
+PY2,The code still lets the Township pay staff up to 50% of the savings for skipping health coverage,Confirmed,"State law allows at most 25% or $5,000 for waivers filed since 2010 (N.J.S.A. 40A:10-17.1). It missed that the Board cut its rate to 25% in May 2010 (RES 129-10). Only the code text is out of date. I did not find the rate paid now",this report
+PY3,"Leave payouts reached $792,605.41 in 2025",Figures confirmed,My own finding on unused leave already covers the shortfall,GGGG
+PY4,Back pay in 2026 went out before the pay ordinances were adopted,Figures confirmed,"Small, and labor contracts may have set the pay first",
+PY6,Ten union agreements aren't on the State labor board's list,Not rechecked,It rests on a download from a State or federal site that I can't open,
+PY7,"No posted paper applies the $15,000 sick-leave cap to dispatchers",Figures confirmed,True of the posted papers. Newer contracts may not be posted,
+RDA,The Township filed no housing plan for 2025 to 2035,Partly confirmed,"The State's own workbook lists Nutley as needing no new units and 85 repairs, so Evans was right about new units",
+RDB,The 2025 housing-fee ordinance still waits for a State agency abolished in 2024,Partly confirmed,ORD 3578 does name that agency. What that means for spending the fund is a legal question,
+RDC,Twenty Roche-site tax appeals were settled with no amount made public,Confirmed,"All 20 case numbers are in the March 5, 2019 packet",RDC
+RDD,"The Van Riper House was leased for $1 a year by resolution, not ordinance",Confirmed,"The law in this database says ""by ordinance"" for a town",RDD
+RDE,"Invoices were wrongly charged to Prism's escrow, and the refund came partly from Township budgets","Confirmed, and already here","New detail: a county board ordered the first part back on March 22, 2022 (RES 144-25)",PRISM_PEOPLE.md
+TR1,In closed session in 2019 the Board agreed to stop requiring a $100 permit fee,Not rechecked,It rests on closed-session minutes posted on a records site that blocks me,
+TR2,"The 2019 closed minutes show State aid and budget cuts discussed as ""contract negotiations""",Not rechecked,It rests on closed-session minutes posted on a records site that blocks me,
+TR3,Closed minutes record three decisions made in private,Not rechecked,It rests on closed-session minutes posted on a records site that blocks me,
+TR4,Four records requests show no answer on a public request site,Not rechecked,The site blocks me,
+TR5,Four commissioners filed campaign reports 7 to 42 days late,Partly confirmed,The filing dates match my table. The due dates are theirs,
+TR6,Closed minutes released from 2025 are blacked out down to the headings,Not rechecked,The site blocks me,
+TR7,"Asked in 2026 for the vote on the Prism settlement, the Township said it had no records",Not rechecked,"I can't see the reply. Two votes approved that settlement (RES 141-25 and RES 190-25), so the answer would be wrong if it was given",NF1
+TR8,Tucci gets twice-yearly Medicare refunds and votes for the lists that pay them,Confirmed,Tucci explained them in public in 2021,TR8
+TR9,Two officials' law firms were also Township vendors,Confirmed,Both reported the income to the State,TR9
+TR10,"A law firm reported giving Tucci $2,500, and Tucci's committee lists $1,000",Not rechecked,It rests on a download from a State or federal site that I can't open,
+FF1,The 2025 audit says payroll backup wasn't kept and the contracts law was missed twice,"Confirmed, and already here",Same pages of the audit,PURCHASING_AND_GRANTS.md
+FF2,"$255,144.08 from the dissolved rescue squad has sat unused since 2022","Confirmed, and already here",Same figure,ORGANIZATIONS.md
+FF3,Some workers' health premiums were taken after tax for years,Confirmed,"Two audits, a corrective plan and RES 156-24",FF3
+FF4,Two water bond ordinances were spent ahead of their borrowing,Confirmed,"The gap grew from $181,605 to $256,049 in a year",FF4
+FF5,An old federal flood receivable stayed unchanged for years,Figures confirmed,My storm report already explains it as an outdated entry,STORM_MONEY_AND_OLD_PROJECTS.md
+FF6,At the end of 2023 the main fund owed other funds $19.5 million,Confirmed,Repaid in 2024. It looks like year-end timing,
+FF7,Twelve small reserves did not move for 8 to 13 years,Figures confirmed,"$175,839.99 in all",
+FF8,The economic development reserve has only grown,Confirmed,Eleven years of audits,FF8
+FF9,"Taxpayers covered a $20,965.95 gap in police off-duty billing in 2018",Figures confirmed,The account closed in 2019,
+FF10,37 capital ordinances holding $3.5 million did not move in 2025,Figures confirmed,Ten of the oldest are already in my storm report,STORM_MONEY_AND_OLD_PROJECTS.md
+FF11,Leftover health insurance money was moved into the economic development line,Confirmed,"RES 57-21, March 16, 2021",FF8
+FF12,"A 2015 vote to cancel $210,000 was not carried out as written",Confirmed,"The audit shows $246,000 moved into the reserve instead",FF8
+FF13,Prior-year money was moved after the law's three-month window,"Confirmed, and already here","The $750,000 they could not explain is the extra pension bill in my finding LL",HH
+FF14,School money for crossing guards came late in 2017 and not at all in 2023,Confirmed,Both audits,FF18
+FF15,"How $6,093,000 reached the trust reserves",Figures confirmed,Useful detail for my finding WW,WW
+FF16,"$195,560.16 of 2026 payroll was charged to the storm reserve",Figures confirmed,"Most of it is from March, after winter storms",
+FF17,"The State's aid sheets and the 2021 budget differ by $800,000",Not rechecked,It rests on a download from a State or federal site that I can't open,
+FF18,"The $300,000 the schools owed in 2023 never appears",Confirmed,Checked on the page image. Residents were later given two different reasons,FF18
+FF19,Health contributions were collected a year late three times,Figures confirmed,Small amounts,
+FF20,"Refund income swings from $30,062.73 to $536,759.40 a year",Figures confirmed,Refunds and insurance dividends often do,
+PR1,The engineer's firm reported a $150 gift to Scarpelli 40 days before its contract,Partly confirmed,The contract wording is on file. The gift is only in their download,
+PR2,"Three firms paid $50,000 or more have no State statement for that year",Not rechecked,It rests on a download from a State or federal site that I can't open,
+PR3,Two garbage contracts should have been reported to the State Comptroller,Partly confirmed,The contracts and the law are right. A page I can't find isn't a missed report,
+PR4,Four police radio orders passed the bid limit with no vote naming the firm,Confirmed,No Board paper names the firm at all,PR4
+RE1,"The Board cancelled $150,000 of school money it had already listed as paid",Confirmed,"The Township then told residents it paid $550,000",RE1
+RE2,The One Nutley agreement was never approved with its terms,Confirmed,The 2023 vote told a subcommittee to write it,RE2
+RE3,One year of school-building spending matches a Town Hall payment to the cent,Confirmed,The audit gives no detail,RE3
+RE4,Tucci chairs the insurance fund whose lawyer is a former Township Attorney's firm,Not rechecked,"It rests on the fund's own papers, which I haven't read",
+RE5,The Township and the schools pay 28% of that fund's charges,Not rechecked,"It rests on the fund's own papers, which I haven't read",
+RE6,"Four commissioners sat on the One Nutley committee, with no notices or minutes",Partly confirmed,I found no minutes either. Who sat on it rests on news posts,RE2
+RE7,"A $500,000 State fire grant announced in 2024 has no Nutley vote",Not rechecked,"Most 2024 minutes are not posted, so this would prove little",
+OW1,Tucci voted for a tax refund on a building the brother's group had just bought,Confirmed,"The recording has Tucci saying ""Aye"". It said nobody can tell who got the money; the September 17, 2024 bill list names 800 NUTLEY LLC",OW1
+OW2,"Ralph Lauren's building may owe $61,673 to $111,907 a year more",Not rechecked,It rests on a download from a State or federal site that I can't open. Worth a lawyer's look if someone can download it,
+OW3,One of 777's owners also bought into a company Tucci voted on,"Confirmed, and already here",Same dates and votes,ZZZ
+OW4,One mailing address gets tax bills for 16 parcels,Not rechecked,I did not copy private mailing details,
+CN1,"A Township law firm's partners gave $14,500 to county party committees",Not rechecked,It rests on a download from a State or federal site that I can't open,
+CN2,The engineer's firm gave to county party committees,Not rechecked,It rests on a download from a State or federal site that I can't open,
+CN3,Law firms and Tucci's committee give different dates for the same gifts,Not rechecked,It rests on a download from a State or federal site that I can't open,
+CN4,Two Rent Leveling Board members report rental property or income,Confirmed,On their 2026 State forms. The minutes show no vote that stands out,this report
+CN5,"The county party paid the Nutley party committee $7,300",Not rechecked,It rests on a download from a State or federal site that I can't open,
+CN6,The library banks outside the Township's approved list,Not rechecked,It rests on a download from a State or federal site that I can't open. The library has its own board,
+"Walsh Act, rank 1",About $9.9 million of leftover budget money was moved late,"Confirmed, and already here","My own count is $9,045,000, because I left out amounts I could not tie to one vote",HH
+"Walsh Act, rank 2",Two firms' campaign gifts fell inside their no-bid contracts,"Confirmed, and already here",Same gifts and votes,R
+"Walsh Act, rank 3","$770,000 of 777's price was most likely paid at closing",Partly confirmed,"The audit does show it paid. The unposted April 15, 2025 bill list fits better than the closing",YYY
+"Walsh Act, rank 5",O'Toole Fernandez was a different firm from O'Toole Scrivo,Wrong,The firm's own website says it was renamed in 2017,NF2
+Recheck of WWWW,"My 2018 State checklist score should be 48, not 53",Wrong,"The State's 2018 notice counts ""prospective"" answers, which gives 53, the 87 percent Evans announced. A later State workbook leaves them out",WWWW
+Recheck of my weights,The mistake counts behind my scores had stopped growing,Confirmed,Right. The counts now come from a tagged list of every mistake,mistake_evidence.csv
+Cursor branches,"Code, wider file limits and a way to transcribe videos",Not a research claim,I read the code but took nothing from it. One branch would also collect residents' zoning applications,

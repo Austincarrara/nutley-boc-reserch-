@@ -1,14 +1,14 @@
 # Weights and data fixes
 
-Written December 25, 2026, as the twenty-sixth review, and rescored in each review since. I measured how much each kind of evidence should count, repaired the payment lists, filled some gaps with labelled estimates and rescored every finding. There are now 231.
+Written December 25, 2026, as the twenty-sixth review, and rescored in each review since. I measured how much each kind of evidence should count, repaired the payment lists, filled some gaps with labelled estimates and rescored every finding. There are now 253.
 
 ## Answer
 
 - **The payment data had real holes.** About $12.2 million of payments were missing, and $3.3 million of payroll lines were counted as bills. Both are now fixed in a separate table.
 - **The findings mostly held.** About a dozen published totals moved, nearly all by about 5% or less. One firm's total was 24% too low, because I had missed misspelled versions of its name.
 - **Known schedules can fill some gaps.** School and sewer bills are paid in fixed amounts, so I can work out what two missing bill lists mostly held. That makes an innocent answer to the missing $770,000 for 777 Bloomfield Avenue more likely.
-- **Weights now rank every finding.** Twenty-six of 231 score "High" on both scales. Before the weights it was 28 of 127. The number moves a lot with one setting: my sums now stand at 0.81, right on the line for "High". Last round they were at 0.78, and only thirteen findings made it. **Most of that jump is the line, not better evidence.** The same thing happened in the thirty-eighth review: nine older findings rose a grade, three of them into "High" on both, only because two new "not found" findings nudged that weight from 0.84 to 0.85.
-- **The weights aren't a lie detector.** They would have flagged only one of the 25 past mistakes I tested. They show where to look first, not what is true.
+- **Weights now rank every finding.** Ten of 253 score "High" on both scales, down from 26 of 231 last round. **The evidence didn't get worse. My scoring got stricter.** Until now the weights used only 25 of my past mistakes. Now they use every one I have logged, so my sums now stand at 0.74, below the line for "High". Small changes in that one setting move many findings, so read the order more than the label.
+- **The weights aren't a lie detector.** They would have flagged only one of the 50 past mistakes I tested. They show where to look first, not what is true.
 
 ## What I fixed in the data
 
@@ -82,14 +82,15 @@ Each finding gets three numbers, multiplied together:
 
 | Evidence | Weight | Where it comes from |
 |---|---:|---|
-| Printed words, votes and figures | 1.00 | Measured: 204 findings use it, and none failed because a page was misread |
+| Printed words, votes and figures | 0.94 | Measured: 12 of 226. I misread what a page meant, or trusted a slip on it |
 | My transcript of a recording | 0.95 | My judgment. I checked the key quotes with a second, stronger program |
-| Two names, dates or IDs match | 0.88 | Measured: 2 of 19 needed correcting |
-| My own sums and comparisons | 0.81 | Measured: 14 of 75 |
-| "Not found" | 0.86, then cut again for missing records | Measured: 9 of 67 |
+| Two names, dates or IDs match | 0.74 | Measured: 5 of 20 |
+| My own sums and comparisons | 0.74 | Measured: 21 of 82 |
+| "Not found" | 0.85, then cut again for missing records | Measured: 12 of 80 |
 | Outside records | 0.90 | My judgment. The script can't recheck them |
 | My reading of a law | 0.70 | My judgment. No lawyer or State office has confirmed any |
 
+- **How I count.** The first number is every mistake of that kind I have logged, caught before publishing or not. The second is how many findings rest on that evidence today. So it is a careful guess, not an exact error rate. The list is in [`data/mistake_evidence.csv`](data/mistake_evidence.csv).
 - **"Not found" depends on the year.** Votes are on file for 97% of 2023 agenda resolutions, 88% of 2025, 74% of 2024 and only 51% of 2026.
 - **A shared surname is close to a coin flip.** Among 45 donors whose surname matched a paid firm's name and who told the State where they work, 26 worked there. That is 58%, so I still mark those `[LEAD-UNVERIFIED]`.
 - **I didn't score officials' statements.** I picked ones that looked doubtful, so any rate would be unfair to them.
@@ -101,15 +102,15 @@ Each finding gets three numbers, multiplied together:
 |---|---|---|---|
 | 8 | Police and fire vehicles bought as an "emergency" 27 months after the storm | Not in my top ten, and no letter | Ranked 1, and in new Letter 17 |
 | JJJJ | Water notices 7 and 12 months late | Not in my top ten | Ranked 2 |
-| 1 | Two lawyers' gifts during their firm's no-bid contract | No letter | In the top ten, and in Letter 17 |
+| 1 | Two lawyers' gifts during their firm's no-bid contract | No letter | In the top twenty, and in Letter 17 |
 | TT, HH, QQQQ, MMM | 200 Metro tax, late transfers, ambulance billing, spill cleanup | In my top ten | Lower. They lean on my reading of a law or on missing records. The first now has a likely innocent answer |
 | LL, NNN, YYY, LLLL, Z | Pension bill, data center, the $770,000, federal water orders, the bid limit | High or Medium | Low. "Not found" is weak for those years |
 
-Rank isn't the same as urgency. Letters 1 and 9 still go first, because one receipt can settle ZZ and a federal deadline falls on December 31.
+Rank isn't the same as urgency. Letters 1 and 9 still go first, because one receipt can settle ZZ, and Letter 9 asks about federal money that had to be spent by December 31, 2026.
 
-**How steady is the ranking?** I changed every weight at random 2,000 times. The top 14 stayed in the top 30 at least 93% of the time, and the whole top 20 at least 65% of the time. (I had written 98% for all 20, and that stopped being true when I added findings.) Below about rank 25 it is close to a toss-up, so don't read much into small differences there.
+**How steady is the ranking?** I changed every weight at random 2,000 times. The top 14 stayed in the top 30 at least 87% of the time, and the whole top 20 at least 31% of the time. So only the top 14 are firm. Below that it is closer to a toss-up, and small differences don't mean much.
 
-**Would it have caught my mistakes?** Almost never. I scored each past mistake without letting it count toward its own weight. Only one of the 25 fell below the middle score: TT, the tax-deal shortfall, which also leaned on my reading of a law. The weights had moved it out of my top ten before I found the innocent answer. All 25 came from sums, matches or missing records, but 149 of the 231 findings rest on at least one of those. Checking the source is still the only real test.
+**Would it have caught my mistakes?** Almost never. I scored each past mistake without letting it count toward its own weight. Only one of the 50 fell below the middle score: TT, the tax-deal shortfall, which also leaned on my reading of a law. The weights had moved it out of my top ten before I found the innocent answer. All 50 came from sums, matches, missing records or misread pages, and 167 of the 253 findings rest on at least one of the first three. Checking the source is still the only real test.
 
 ## My errors this round corrected
 

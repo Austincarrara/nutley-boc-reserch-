@@ -17,14 +17,14 @@ Thirty-eighth review, December 27, 2026. This goes with [PRISM_DEAL.md](PRISM_DE
 | Baupost investment funds | Developer | Hold 55.81% of the parent of PB Nutclif Master, LLC, which owns the site | No gifts found. See BBBBBBBBB |
 | Meryl Gonchar and Adam Faiella, Sills Cummis & Gross | Developer's lawyers | Handled Prism's applications and the July 1, 2025 hearing | No gifts found |
 | Colliers Engineering & Design | Developer's engineers | Drew the plans for the Innovation Center, the lab building approved in November 2025 | None found |
-| Joshua Zielinski, O'Toole Scrivo | Township's redevelopment lawyer | Described the settlement to the Board on June 3, 2025 | Two partners gave Tucci $1,000 each on June 4, 2024 ([section S](DONORS_AND_CERTIFICATIONS.md)). In January 2026 Zielinski took the sewer commission seat last held by Tucci's brother ([CONNECTIONS.md](CONNECTIONS.md)). I found nothing linking the two |
+| Joshua Zielinski, O'Toole Scrivo | Township's redevelopment lawyer | Described the settlement to the Board on June 3, 2025 | Mayor Kelly used to work at this firm, under its old name ([NF2](OTHER_AGENTS_REVIEWED.md#nf2-the-mayors-former-law-firm)). People at the firm have given Tucci $7,000 since 2012, including $1,000 each from two partners on June 4, 2024 ([section S](DONORS_AND_CERTIFICATIONS.md)). In January 2026 Zielinski took the sewer commission seat last held by Tucci's brother ([CONNECTIONS.md](CONNECTIONS.md)). I found nothing linking the two |
 | Francis Reiner, FAR Planning | Township's redevelopment planner | Wrote the data center plan and the townhome plan. Did the earlier Roche work at DMR Architects | FAR was formed March 18, 2025 and hired 49 days later, without bids. No gifts found |
 | Inglesino firm | Township's earlier lawyers | Told on June 20, 2023 to negotiate with Prism | Paid $2.9 million since 2016 for all its work |
 | Barry Kozyra | Planning Board's lawyer | Billed $800 for a July 10, 2025 call about Prism's application | No gifts found |
 | Paul Ricci and Pennoni Associates | Planning Board's planner and engineer | Reviewed the truck depot and the Innovation Center | No gifts found |
 | Klein Traffic Consulting | Township's traffic engineer | Hired June 20, 2023, the night the Board voted to negotiate | None. A $750 gift to Tucci under "Klein" came from an unrelated accounting firm |
 | Scarpelli | Commissioner | Voted for the settlement twice on the Board and once on the Planning Board | That double seat is allowed by State law |
-| Petracco, Kelly, Evans | Commissioners | Each has been described as on the redevelopment committee | Evans named Petracco and Evans in January 2026. Petracco named the Mayor and Petracco in October. I found no committee minutes |
+| Petracco, Kelly, Evans | Commissioners | Each has been described as on the redevelopment committee | Evans named Petracco and Evans in January 2026. Petracco named the Mayor and Petracco in October. I found no committee minutes. Kelly worked in 2014 for the law firm now handling the deal ([NF2](OTHER_AGENTS_REVIEWED.md#nf2-the-mayors-former-law-firm)) |
 
 Pages for each: [`data/prism_people.csv`](data/prism_people.csv).
 

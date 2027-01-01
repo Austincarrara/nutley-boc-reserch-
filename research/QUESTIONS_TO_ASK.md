@@ -1,6 +1,6 @@
 # Questions to ask at a Board meeting
 
-Twenty questions, ready to read aloud. Pick **one or two**. The next meeting is **Thursday, December 31, 2026 at 9:00 a.m.**
+Twenty questions, ready to read aloud. Pick **one or two**. The next meetings are **Tuesday, January 5 and Tuesday, January 19, 2027, both at 7:00 p.m.** January 19 includes the public hearing on the new water and sewer rates. Check the Township's website first, in case a date changes.
 
 ## How it works
 
@@ -10,13 +10,13 @@ Twenty questions, ready to read aloud. Pick **one or two**. The next meeting is 
 - Write down who answered and what they said. Minutes can take months to appear, and some never do.
 - Afterward, send the matching letter. It asks for the same thing in writing.
 
-## Best for December 31
+## Best for January 5 and 19
 
 | | Question | Letter |
 |---:|---|---:|
-| 1 | "Which contract signed by December 31, 2024 lets the Township use rescue money for the soil cleanup behind the Public Safety Building, and will the $108,700 be spent by today?" | [9](letters/09-rescue-money-and-data-center.md) |
+| 1 | "The December 31 agenda amended the Prism agreement without saying how. What changed, and will you post the agreement with every amendment?" | [9](letters/09-rescue-money-and-data-center.md) |
 | 2 | "What will the new water and sewer rates cost a home that uses very little water, and where can residents read the rate study?" | [9](letters/09-rescue-money-and-data-center.md) |
-| 3 | "State law makes the mayor sign a yearly water certification and post it online. Has this year's been signed, and will you post it?" | [28](letters/28-unbilled-water.md) |
+| 3 | "The deadline to spend the federal rescue money was December 31. Was the $108,700 for the soil cleanup spent, and which contract signed by the end of 2024 covers it?" | [9](letters/09-rescue-money-and-data-center.md) |
 
 ## Money
 
@@ -26,7 +26,7 @@ Twenty questions, ready to read aloud. Pick **one or two**. The next meeting is 
 | 5 | "Residents have been told many times that the spending room the Board saves had never been used. The 2010, 2011, 2014, 2016 and 2017 budget sheets show spending over the normal limit. Which is right?" | [24](letters/24-spending-limit.md) |
 | 6 | "The storm accounts still hold $1.79 million, more than the $1.29 million the Township borrowed for them. What will that money be used for?" | [16](letters/16-storm-ida-money.md) |
 | 7 | "On June 26, 2024 the Board was told the budget couldn't be adopted without moving sewer costs out of it, or it would need a public vote. Why weren't residents told that?" | [24](letters/24-spending-limit.md) |
-| 8 | "The November 5 and December 1 bill lists print grand totals that leave out one payroll each. Can you confirm the corrected totals, and which list held the August 28 and September 11 payrolls?" | [17](letters/17-emergency-vehicles.md) |
+| 8 | "In May 2026 the Township paid the schools $700,000, then in June it cancelled $150,000 of that as unspent. Which is right, and when was the agreement with the schools signed?" | [32](letters/32-one-nutley-school-money.md) |
 
 ## Contracts
 
@@ -43,12 +43,12 @@ Twenty questions, ready to read aloud. Pick **one or two**. The next meeting is 
 | 12 | "When did Roche put 777 Bloomfield up for sale, and on what date did Commissioner Tucci step back from the school-space committee?" | [20](letters/20-school-closed-sessions.md) |
 | 13 | "The Franklin Avenue agreement was signed in March 2025, and developers were told it would be public. Will you post it, with the tax terms?" | [29](letters/29-franklin-avenue-sale.md) |
 | 14 | "Residents were told the Prism settlement requires the Board to stay neutral on the data center. Which section says that, and will you post the settlement?" | [9](letters/09-rescue-money-and-data-center.md) |
-| 15 | "The 65-apartment Kingsland Street project isn't on the State's tax credit lists for 2024, 2025 or 2026. Has it applied, and when will it be built?" | [14](letters/14-state-checklists-and-lead.md) |
 
 ## Water and flooding
 
 | | Question | Letter |
 |---:|---|---:|
+| 15 | "State law makes the mayor sign a yearly water certification by December 31 and post it online. Has the 2026 one been signed, and will you post it?" | [28](letters/28-unbilled-water.md) |
 | 16 | "In 2021 about 1.21 billion gallons were delivered to Nutley and at most about 0.77 billion were billed. Where did the rest go, and has the State been told?" | [28](letters/28-unbilled-water.md) |
 | 17 | "In September 2022 residents were told the flood study's final report was about a month away. The Township has paid $85,000 for it. What did it find, and will you post it?" | [21](letters/21-missing-votes-and-flood-study.md) |
 

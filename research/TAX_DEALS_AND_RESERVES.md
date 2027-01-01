@@ -104,7 +104,7 @@ State law lets a town save unspent money that was "budgeted annually for storm r
 Ordinary surplus also grew, from $6,383,923 to $8,905,489. The 2025 budget raised the municipal levy by $1,047,990.92.
 
 - **Tax appeals.** The account paid out $344,569.74 in nine years, about 5% of what it holds. It kept growing after the Roche appeals were withdrawn in 2019, which Evans said would "remove that risk to the township".
-- **Economic development.** The balance has never fallen since 2015. I found no public explanation of what the project is.
+- **Economic development.** The balance has never fallen since 2015. I found no public explanation of what the project is. Part of the money came from unspent health insurance ([FF8](OTHER_AGENTS_REVIEWED.md#ff8-a-project-nobody-has-described)).
 - **Paving.** Nothing has been drawn since 2016.
 - **Where some of it came from.** From 2018 to 2025, $15,347,000 of unspent budget money went into savings: $9,254,000 to the capital fund and $6,093,000 to trust accounts for sick pay, storms, insurance and unemployment. I found no public vote for the $1,000,000 that went to trust accounts in 2025.
 - **How the 2025 money was moved.** Thirty-one budget lines were cleared in round-dollar amounts, leaving under $15 each. Earlier years had four at most.

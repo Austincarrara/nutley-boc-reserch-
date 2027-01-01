@@ -1,0 +1,57 @@
+mistake_no,what_I_first_said,what_went_wrong,caught_before_publishing
+1,24 large orders went to vendors never named,math,no
+2,"Labor groups gave Petracco $5,600",math,no
+3,17 meetings cite a repealed gift ordinance,math,no
+4,The garbage price rose 75%,math,no
+5,No Board record mentions the rescue squad's loss,not found,no
+6,State records show pay under the limit for four top jobs,match,no
+7,"The 2025 health insurance budget was $11,668,064",misread,no
+8,An old flood grant may be an unbooked loss,misread,no
+9,Mixed hourly rates on one lawyer's bills looked odd,math,no
+10,Five Storm Ida orders were my second-ranked lead,misread,no
+11,The cell tower timeline had six entries,not found,no
+12,"Bill lists add up from 2019 to 2025, apart from two and one with no total",math,no
+13,"Viridian Environmental was paid $283,323.12",math,no
+14,Overtime rose 71% from 2019 to 2025,math,no
+15,"The $1,030,000 garbage cart ordinance looked adopted",misread,no
+16,10 of 24 meetings in 2024 have minutes (caught before publishing),math,yes
+17,The disputed bill for the rescue squad building was a new finding,other,no
+18,Eleven contracts lack the money certificate (caught before publishing),not found,yes
+19,"Pennoni was paid $89,196.01 less than it was (caught before publishing)",math,yes
+20,The squad's dissolution plan was RES 140-21 (caught before publishing),match,yes
+21,A lawyer said the Board used the threat of condemnation (caught before publishing),misread,yes
+22,The Township Attorney was Evans's lawyer in the pension case (caught before publishing),misread,yes
+23,Searle Insurance's contract was approved 333 days late,misread,no
+24,Votes on items not on the agenda are rare and normal,math,no
+25,58 contracts were more than 30 days late (caught before publishing),misread,yes
+26,777 Bloomfield Avenue's tax values were one year off (caught before publishing),match,yes
+27,"A newsletter gave no result for November 5, 2026 (caught before publishing)",not found,yes
+28,"The $85,000 flood study came up in public only once after it was hired (caught before publishing)",not found,yes
+29,Scarpelli was the first to tell residents the settlement limits what can be said (caught before publishing),not found,yes
+30,"200 Metro Boulevard paid $198,692 less than its guaranteed minimum",math,no
+31,On 11 nights since 2024 no posted record shows how anyone voted,not found,no
+32,There was no sign of orders split to stay under the bid limit,not found,no
+33,"$5,057,810 of sewer costs left the tax bill in two years",math,no
+34,"$13,395.75 of the chambers' rescue money matched no payment",match,no
+35,9 of 24 meetings in 2024 have minutes,math,no
+36,"53 sets of minutes are missing, and 43 were listed for approval",math,no
+37,The top 20 findings stay in the top 30 at least 98% of the time,other,no
+38,Two clerks' pay ceilings rose 75% and 80% (caught before publishing),match,yes
+39,The 2012 rule sparing long-serving staff was in a non-union pay ordinance (caught before publishing),misread,yes
+40,The public relations bill has been split five ways only since 2024 (caught before publishing),not found,yes
+41,No closed-session minutes were ever released,not found,no
+42,Nutley had eight complaints at the State records council,math,no
+43,A check showed no zoning file names the 18 apartments (caught before publishing),other,yes
+44,The terms of a rail crossing settlement were read aloud (caught before publishing),misread,yes
+45,Scarpelli agreed in 2018 that the town was at its water limit (caught before publishing),misread,yes
+46,18 votes changed a yearly project plan (caught before publishing),math,yes
+47,"The developer paid Franklin Avenue neighbors four times what the Township got, which looked like a giveaway (caught before publishing)",math,yes
+48,The Franklin Avenue lots held about 120 parking spaces (caught before publishing),math,yes
+49,My request letters included every statement the law requires,law reading,no
+50,"The three Roche deals collected $14,185,722 through 2025 and fell $1,354,898 short",math,no
+51,The Zoning Board has no say over fences,law reading,no
+52,"My 2018 State checklist score of 53 was wrong, as another agent said (caught before publishing)",misread,yes
+53,The Township and the schools had no agreement in 2022 (caught before publishing),not found,yes
+54,Nobody can tell how the vote on the 800 Bloomfield Avenue tax refund went (caught before publishing),not found,yes
+55,The fire-station design change broke the State's 20% limit on change orders (caught before publishing),law reading,yes
+56,"Radio orders above the bid limit came to $226,213.93 (caught before publishing)",math,yes

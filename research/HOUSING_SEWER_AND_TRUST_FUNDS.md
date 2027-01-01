@@ -8,7 +8,7 @@ Researched December 25, 2026. This is the twelfth review, after [FINDINGS.md](FI
 |---|---|---:|---|
 | ZZ | Developers were to pay $450,000 in place of nine affordable apartments. The fund shows only $200,000, and nothing from the fund has ever been spent on housing | $250,000 not shown; $0 of $1,482,699.14 spent on housing | Strong on the figures; the reason isn't stated |
 | AAA | Sewer costs came off the property tax bill, but the municipal levy still rose. Levy plus sewer charges are up 19.5% in two years | $8,209,976.85 more in 2025 than in 2023 | On the record, and Evans said taxes didn't fall |
-| BBB | Rates proposed in December 2026 raise the smallest users' bills the most | about $108 a year, or 51% on the minimum charges | Strong; reported tabled on December 15, and due back on December 31 |
+| BBB | Rates proposed in December 2026 raise the smallest users' bills the most | about $108 a year, or 51% on the minimum charges | Strong; reported tabled on December 15. The December 31 agenda brings them back, with a hearing on January 19, 2027 |
 | CCC | A one-time payment for 777 Bloomfield Avenue raised the 2025 tax limit by $1.86 million, though most of it came from savings | $1,862,161 | Weak to medium; State guidance seems to allow it |
 | OOOOOO | Evans said on tape that the 2024 budget couldn't pass without moving sewer costs off the tax bill, or it would go to a public vote. Residents were told the move was about fairness. That budget met the State's spending limit by $764.02, using more saved room than the posted sheets show | $2,859,674 moved; at least $961,381.83 of room unexplained | Strong on the words and the printed figures. The State may hold different ones |
 | YYYYYY | Residents were told on ten nights that the spending room the Board saves each year had never been used or needed. The Township's own budget sheets show it was used in at least five budgets | $4,249,668.86 over the normal limit | Strong on the words and the printed figures. The State's worksheets would settle it |
@@ -91,7 +91,7 @@ Until 2024 the property tax paid for sewers. The Board then set up a sewer utili
 
 ## BBB. The December 2026 rates
 
-ORD 3634 (water) and ORD 3635 (sewer) were introduced on December 1, 2026 by Scarpelli and Evans, with a hearing set for December 15. No minutes of that night are on file. A newsletter that watches the recordings says **both were tabled** and will be reintroduced on December 31 ([THIRD_PARTY_VIEWS.md](THIRD_PARTY_VIEWS.md#the-newsletter-useful-with-care)). By December 25 neither had an adoption notice, though three other ordinances from that night did ([finding TTT](NOTICES_RATES_AND_PRICES.md#ttt-the-water-and-sewer-rates)). They would apply from January 1, 2027.
+ORD 3634 (water) and ORD 3635 (sewer) were introduced on December 1, 2026 by Scarpelli and Evans, with a hearing set for December 15. No minutes of that night are on file. A newsletter that watches the recordings says **both were tabled**, and the December 31 agenda brings them back for a hearing on January 19, 2027 ([THIRD_PARTY_VIEWS.md](THIRD_PARTY_VIEWS.md#the-newsletter-useful-with-care)). By December 25 neither had an adoption notice, though three other ordinances from that night did ([finding TTT](NOTICES_RATES_AND_PRICES.md#ttt-the-water-and-sewer-rates)). They would apply from January 1, 2027.
 
 For one- to four-family homes, each quarter:
 

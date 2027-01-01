@@ -1,12 +1,13 @@
 # The Prism deal, and what has happened since November 5, 2026
 
-Thirty-sixth review, December 27, 2026, expanded in the thirty-seventh. Prism owns the old Roche campus, now called ON3. This page covers its 11-acre parcel at 275 Kingsland Street, where the Township's plan allows a data center.
+Thirty-sixth review, December 27, 2026, expanded in the thirty-seventh and forty-third. Prism owns the old Roche campus, now called ON3. This page covers its 11-acre parcel at 275 Kingsland Street, where the Township's plan allows a data center.
 
 ## Answer
 
 - **The Board traded a truck depot for a plan that allows a data center.** It did so to end lawsuits it had partly lost.
 - **Nothing is approved to be built.** I found no application, and no vote on the agreement Prism must sign with the commissioners first.
 - **The settlement is now the reason given for saying little.** Officials cite it for not defining, explaining, rezoning or publicizing. It isn't posted, so residents can't check.
+- **The settlement is being changed again.** The December 31, 2026 agenda amends it and doesn't say how ([NF1](OTHER_AGENTS_REVIEWED.md#nf1-a-third-change-to-the-prism-agreement)). I don't know yet if that passed.
 - **The commissioners still have bargaining power.** Their own plan gives it to them, and they rarely mention it. The State also offers towns free expert help.
 - **Residents had little chance to weigh in on the settlement itself.** The Board voted on it before opening public comment, and nobody said "data center" that night.
 - **Investment funds named Baupost own most of the site's owner.** Who else took part, and who pays them, is in [PRISM_PEOPLE.md](PRISM_PEOPLE.md).
@@ -40,6 +41,7 @@ A stranger exchange came two weeks earlier, on **October 20**. A resident asked 
 | July 1, 2025 | It adopts the plan allowing a data center, 5–0. Its planner still calls the settlement something "they're working on" |
 | July 15, 2025 | It names Prism the redeveloper and approves the settlement again, because "the parties have made modifications". It doesn't say what changed |
 | December 2, 2025 | Evans says Prism is marketing a 65-megawatt, 250,000-square-foot data center |
+| December 31, 2026 | The agenda amends "the Global Agreement with Prism" and gives no terms. The result isn't posted ([NF1](OTHER_AGENTS_REVIEWED.md#nf1-a-third-change-to-the-prism-agreement)) |
 
 Dates and pages: [`data/prism_timeline.csv`](data/prism_timeline.csv). Earlier detail: [NNN](SPILL_DATA_CENTER_AND_BIDS.md) and [JJJJJJ](NEWS_AND_BUSINESS_STATEMENTS.md).
 

@@ -8,7 +8,7 @@ Sixteenth review, December 25, 2026, updated in the twenty-seventh. A resident-r
 |---|---|---:|---|
 | RRR | The two ordinances that moved federal rescue money have no notice on the Township's legal-notices page and no recorded vote. The meeting notices gave the wrong ordinance number | $108,700 | Strong on what is posted; the Clerk may hold proof |
 | SSS | Two more money ordinances have no posted vote or adoption notice. A newsletter says the roof one passed and the cart one was rescinded | $395,000 and $1,030,000 | Weak now; mostly explained |
-| TTT | The new water and sewer rates have no adoption notice. A newsletter says they were tabled and return on December 31 | — | Mostly settled |
+| TTT | The new water and sewer rates weren't adopted on December 15. The December 31 agenda brings them back, with a hearing on January 19, 2027 | — | Mostly settled |
 | UUU | **Correction:** the 75% garbage price rise included new carts. Collection alone rose about 46% | $1,349,460 for carts | Strong |
 | VVV | The heating contractor was paid to within $3.44 of a limit that had been raised by exactly 20% | $143,996.56 | Weak; may be ordinary billing |
 | WWW | The Roche-site lawyer's 2027 contract was on three agendas in a row, and a 2025 contract was raised in 2026 | $35,000 | Weak |
@@ -55,7 +55,7 @@ This adds to [finding MMM](SPILL_DATA_CENTER_AND_BIDS.md#mmm-the-generator-the-s
 
 - ORD 3634 (water) and ORD 3635 (sewer) had their hearing on December 15. By December 25 neither had an adoption notice. ORD 3629, 3632 and 3633, heard the same night, had theirs posted on December 16.
 - **They were tabled, according to the newsletter.** It says the commissioners "will reintroduce both on December 31, 2026" ([post](https://nutleynjgovthruline.substack.com/p/600000-tech-overhaul-cleared-first)). No official record on file confirms it. They are written to apply from January 1, 2027.
-- December 31 would be the third try. A first pair, ORD 3606 and 3607, was introduced on March 3, 2026 and tabled on April 7.
+- **The December 31 agenda brings both back**, for a hearing on January 19, 2027 ([agenda](https://www.nutleynj.org/meetingfiles/98498/agendas/c623fb98f0484633a54ad28ea25901a7.pdf)). I don't know yet if they were introduced that day. It is the third try. A first pair, ORD 3606 and 3607, was introduced on March 3, 2026 and tabled on April 7.
 
 | Quarterly charge | Now | March version | December version |
 |---|---:|---:|---:|

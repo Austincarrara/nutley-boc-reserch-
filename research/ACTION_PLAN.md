@@ -1,19 +1,19 @@
 # Action plan: what to do next
 
-Written December 25, 2026, and updated December 27. This turns the forty-two reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
+Written December 25, 2026, and updated January 1, 2027. This turns the forty-three reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
 
-## Before December 31, 2026
+## At the next Board meeting
 
-**The Board meets Thursday, December 31 at 9:00 a.m., the same day the federal deadline to spend rescue money falls.** If you can ask only one question, use this one:
+**The Board meets Tuesday, January 5 and Tuesday, January 19, 2027, both at 7:00 p.m.** The second includes the public hearing on the new water and sewer rates. Check the Township's website first, in case a date changes. If you can ask only one question, use this one:
 
-> "Which contract signed by December 31, 2024 lets the Township use rescue money for the soil cleanup behind the Public Safety Building, and will the $108,700 be spent by today?"
+> "The December 31 agenda amended the Prism agreement without saying how. What changed, and will you post the agreement with every amendment?"
 
 All twenty questions, sorted by topic and ready to read aloud, are in [QUESTIONS_TO_ASK.md](QUESTIONS_TO_ASK.md). Each one names the letter that asks for the same thing in writing.
 
 ## What I recommend
 
-1. **Send Letters 1 and 9 first.** Letter 1 asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it. Letter 9 is about the December 31 deadline above.
-2. **Send Letters 2 to 5, then Letters 8 and 10 to 30, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
+1. **Send Letters 1 and 9 first.** Letter 1 asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it. Letter 9 asks whether the federal rescue money was properly spent by its December 31, 2026 deadline, and what changed in the Prism agreement.
+2. **Send Letters 2 to 5, then Letters 8 and 10 to 33, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
 3. **Ask the State what only the State can answer** (Letters 6 and 7).
 4. **Look up the party committees by hand** on the State election commission's site, which blocks automated reading. Check gifts to the Nutley and Essex County committees of both parties from 2018 on, and compare the givers with Township vendors. Nobody has done this yet ([NNNN](PARTY_COMMITTEES_AND_SOURCES.md)).
 5. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
@@ -21,7 +21,7 @@ All twenty questions, sorted by topic and ready to read aloud, are in [QUESTIONS
 
 ## The strongest findings, in order
 
-This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 33 are at the end only because they were added later. By score they rank 1st, 11th, 37th, 6th, 48th, 18th, 70th, 45th, 24th, 15th, 17th, 32nd, 10th, 132nd, 42nd and 74th.
+This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 36 are at the end only because they were added later. By score they rank 1st, 18th, 39th, 6th, 64th, 15th, 75th, 65th, 29th, 11th, 14th, 34th, 10th, 139th, 42nd, 74th, 17th, 142nd and 159th.
 
 | | Finding | What would settle it | If it's innocent | If it isn't |
 |---|---|---|---|---|
@@ -58,6 +58,9 @@ This is the order I'd act in. It weighs how solid the records are, how much publ
 | 31 | The required project plans were blank in 2022 and 2023. The Board then approved $4,974,027 of projects, including two bond ordinances ([AAAAAAAA](WATER_MONEY_AND_SUPPLY.md#aaaaaaaa-no-plan-then-4974027-of-projects)) | The plans as sent to the State, and any amendment | An amendment was filed but not posted | Bonds were approved without the plan State rules call for |
 | 32 | Tucci put a heating contractor on the Zoning Board, then told a resident its work came "through a public bid". Its $1,188,205 storm order was never bid, and I found no award ([RRRRRRRR](OWNERS_SEATS_AND_DISCLOSURES.md#rrrrrrrr-through-a-public-bid)) | The order, the quotes, the emergency certification and the member's disclosures | The storm left no time to bid, and the other jobs were bid | Residents were told something the records don't support |
 | 33 | Evans said the Board "stayed quiet" about the Franklin Avenue land so it would carry no affordable housing. The Board later waived the housing fee too ([DDDDDDDD](FRANKLIN_AVENUE_LAND.md#dddddddd-we-stayed-quiet-about-it)) | The land list given to the housing court, and the waiver application | The land was on the list, and quiet meant normal caution in a lawsuit | The court may have decided without knowing about the land |
+| 34 | The December 31, 2026 agenda amends the Prism agreement without saying how, and no version is posted ([NF1](OTHER_AGENTS_REVIEWED.md#nf1-a-third-change-to-the-prism-agreement)) | The amendment, and any memo on what it changes | A small change, such as a new date | Residents are being kept from the terms of the biggest land deal in town |
+| 35 | The engineer's orders passed every vote I can find in five of ten years, by $324,081.57 ([PPPPPPPPP](OTHER_AGENTS_REVIEWED.md#ppppppppp-the-engineer)) | The vote or bond ordinance behind each large order | Bond projects paid for the extra work | Work was ordered past what the Board approved |
+| 36 | The schools were paid $700,000 before the date set to sign the agreement behind it ([RE2](OTHER_AGENTS_REVIEWED.md#re2-paid-first-signed-later)). In 2026, $150,000 was cancelled as unspent after it was listed as paid ([RE1](OTHER_AGENTS_REVIEWED.md#re1-unexpended-after-it-was-paid)) | The signed agreement, and the entries behind RES 155-26 | It was signed earlier, and State aid replaced the $150,000 | Public money moved with no agreement in force |
 
 Also worth asking about later: the data center plan's 30-year rule and whether an agreement for that site exists ([NNN](SPILL_DATA_CENTER_AND_BIDS.md)), the tree contract's "low bidder" claim ([OOO](SPILL_DATA_CENTER_AND_BIDS.md)), the rescue money spent on the Board's own chambers ([X](PURCHASING_AND_GRANTS.md)), the unsigned vote sheet for RES 349-25 ([DD](ABSENCES_AND_ABSTENTIONS.md)), and the storm reserve ([VV](TAX_DEALS_AND_RESERVES.md)). The dates Commissioner Evans joined two hospital boards ([AAAA](EARLIER_RESEARCH_REVIEW.md)) and the school board president's Township job ([BBBB](EARLIER_RESEARCH_REVIEW.md)) are questions for the State's Local Finance Board and School Ethics Commission. Each report ends with its own full list.
 
@@ -111,6 +114,8 @@ Each letter has its own page now, ready to copy. [How to send one](letters/READM
 | 29 | [What were the terms of the Franklin Avenue land sale?](letters/29-franklin-avenue-sale.md) | Township Clerk |
 | 30 | [Who owns the big contractors, and what did board members disclose?](letters/30-owners-seats-disclosures.md) | Township Clerk |
 | 31 | [Who profits from the ON3 tax deals, and what did residents get?](letters/31-who-benefits-on3.md) | Township Clerk |
+| 32 | [Was the One Nutley agreement signed before the schools were paid?](letters/32-one-nutley-school-money.md) | Township Clerk |
+| 33 | [Which votes cover these orders and payments?](letters/33-orders-and-votes.md) | Township Clerk |
 
 ## What to do with the answers
 

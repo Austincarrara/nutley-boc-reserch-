@@ -21,9 +21,11 @@ Nutley is run by five elected commissioners. This folder compares what they said
 - Residents heard that debt went down in 2025. The audits show it rose by almost $8 million. [Read more](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md)
 - A resident heard that the Township wasn't at its water limit. The State lists it as over. [Read more](WATER_MONEY_AND_SUPPLY.md)
 - Residents heard that saved spending room had never been used. Five budgets used it. [Read more](HOUSING_SEWER_AND_TRUST_FUNDS.md)
+- Officials cite the Prism settlement as the reason they can't do more about a data center. The December 31, 2026 agenda changes that deal without saying how. [Read more](PRISM_DEAL.md)
 
 **Ties between officials and money**
 
+- The Mayor used to work for the law firm that now handles the Prism deal. I found no mention of it in the Township's papers. [Read more](OTHER_AGENTS_REVIEWED.md)
 - The Township paid $9.8 million for a building. The sellers included a commissioner's brother. That commissioner abstained on the purchase, but voted for three payment lists that included the sellers. [Read more](HOW_IT_UNFOLDED.md)
 - A commissioner put the head of a heating company on the Zoning Board. The Township paid the company $2.6 million while that person served. [Read more](OWNERS_SEATS_AND_DISCLOSURES.md)
 
