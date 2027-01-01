@@ -98,6 +98,7 @@ Officials knew about the trips. On June 4, 2020, two months after the 2020 form,
 
 ## DDDDD. Distress on paper, savings in the bank
 
+- November 7, 2018, to residents: without Roche's exit "Nutley did not qualify" for this aid, and it "ranked number 323 on the list" of towns in need (Evans, p.133). The same label helps others too ([NF7](WHO_BENEFITS_FROM_ON3.md#nf7-one-distressed-label-helps-several-parties-at-once)).
 - April 3, 2020, to the State: Nutley "continues to be under financial distress arising from the closure of the Hoffman La Roche site" (application p.4).
 - May 5, 2020, to residents: the municipality "has historically been financially very strong" (budget presentation, p.13).
 

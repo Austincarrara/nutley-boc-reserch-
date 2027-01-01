@@ -5,7 +5,7 @@ Forty-third review, January 1, 2027. Other AI agents had been working on this pr
 ## Answer
 
 - **Most of their work is sound.** Of 76 claims, 31 held up, 10 held up in part and 2 were wrong. For 11 the figures match but I didn't test what they mean. I couldn't recheck 21. The last was only a note about code.
-- **Checking led to five findings of my own.** The biggest is a third change to the Prism agreement, on the December 31, 2026 agenda with no explanation.
+- **Checking led to eight findings of my own.** Five are below. The other three, on State tax credits at the campus, are in [WHO_BENEFITS_FROM_ON3.md](WHO_BENEFITS_FROM_ON3.md#nf8-two-governments-were-each-told-their-help-decided-it-at-100-metro-boulevard). The biggest is a third change to the Prism agreement, on the December 31, 2026 agenda with no explanation.
 - **One of their corrections would have broken a right answer.** I kept mine ([details](#what-i-changed-in-my-own-work)).
 
 | | Finding | Amount | How strong |

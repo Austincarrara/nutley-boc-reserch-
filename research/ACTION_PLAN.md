@@ -21,7 +21,7 @@ All twenty questions, sorted by topic and ready to read aloud, are in [QUESTIONS
 
 ## The strongest findings, in order
 
-This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 36 are at the end only because they were added later. By score they rank 1st, 18th, 39th, 6th, 64th, 15th, 75th, 65th, 29th, 11th, 14th, 34th, 10th, 139th, 42nd, 74th, 17th, 142nd and 159th.
+This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 36 are at the end only because they were added later. By score they rank 1st, 18th, 39th, 6th, 64th, 15th, 76th, 65th, 29th, 11th, 14th, 34th, 10th, 140th, 42nd, 75th, 17th, 143rd and 160th.
 
 | | Finding | What would settle it | If it's innocent | If it isn't |
 |---|---|---|---|---|

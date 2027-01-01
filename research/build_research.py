@@ -5036,6 +5036,52 @@ check('results of checking the other agents', (_R43, len(_CL43)), ({'Confirmed':
 check('rent board members with rental property', sorted((s, p, t) for s, p, t in q("select s.filer,p.position,p.term_expires from disclosure_positions p join disclosure_statements s using(fds_id) where p.agency='Rent Leveling Board' and s.year_of_service=2026 and (s.filer like '%onaco%' or s.filer like '%Tedesco%')")), [('Stephen Tedesco', 'Member', '12/31/2025'), ('lori ann monaco ms', 'Member', '12/31/2025')])
 check('the waiver cap in State law', '25%, or $5,000, whichever is less' in law('N.J.S.A. 40A:10-17.1'), True); packet('2010-05-18_minutes', 7, 'twenty five percent (25%) for the period June 1, 2010 to December 31, 2010') if any('June 1, 2010 to December 31, 2010' in page(f, 7) for f in FILES if f.startswith('2010-05-18_minutes')) else packet('2010-05-18_minutes', 8, 'June 1, 2010 to December 31, 2010')
 
+# NF6 to NF8, State credits for the campus's tenants (WHO_BENEFITS_FROM_ON3.md). The State's own pages aren't in the database,
+# so their words and amounts are typed in from the packets and are not rechecked here
+_JL43 = 'State board packet, August 8, 2017, pp.2-4'; _NV43 = 'State board packet, December 12, 2017, pp.2-8'; _RL43 = 'State memo on Ralph Lauren, November 14, 2017 packet'
+_SB43 = [('2017-07-13', 'Modern Meadow, Nutley', 3221750 * 10, 11, 11, 'Scrivo present and called the meeting to order', _JL43),
+         ('2017-11-14', 'Ralph Lauren, Nutley', 3308500 * 10, 12, 12, 'Scrivo present and called the meeting to order', _NV43),
+         ('2017-11-14', 'Quest Diagnostics, Clifton side', 5517250 * 10, 12, 12, 'Scrivo present and called the meeting to order', _NV43),
+         ('2017-11-14', 'Quest Diagnostics, Clifton side, sales tax exemption', 5862302, 12, 12, 'Scrivo present and called the meeting to order', _NV43),
+         ('2017-11-14', 'An energy company not on the campus', '', 11, 12, 'Chairman Scrivo recused himself because his firm represents the applicant.', _NV43)]
+save('state_board_votes_2017.csv', ['date', 'whose_credit', 'most_it_could_pay', 'yes_votes', 'voting_members_present', 'what_the_minutes_say', 'source'], _SB43)
+check('credits for the two Nutley tenants', sum(r[2] for r in _SB43 if r[1].endswith('Nutley')), 65302500)
+_cr43 = lambda base: 250 * (base + 2500) + 518 * (base + 2500) // 2   # new jobs in full, kept jobs at half; the $2,500 is the other increases in the State's memo
+check("Ralph Lauren's credit with and without the distressed label", (_cr43(4000), _cr43(3000), 10 * (_cr43(4000) - _cr43(3000))), (3308500, 2799500, 5090000))
+for c, w in (('34:1B-246', 'within a distressed municipality but not qualifying under paragraph (1) of this subsection, $4,000 per year; (3) for a project in a priority area, $3,000 per year'),
+             ('34:1B-243', 'to be facing serious fiscal distress'), ('34:1B-243', 'not located within a distressed municipality and which: a. are designated pursuant to the "State Planning Act,"'),
+             ('52:27D-304.3', 'exempt from responsibility for any fair share prospective need obligation'), ('40A:20-11', 'influencing the locational decisions of probable occupants')):
+    check(f'{c}: {w[:40]}', w in flat(law('N.J.S.A. ' + c)), True)
+packet('2022-10-04_attachment_Franklin_Ave', 44, 'places the Township of Nutley in Planning Area 1')
+_HM43 = [('2017-06-08', "Prism's Eugene Diaz, to the Board", 'its status with the EDA', '2017-06-08_minutes', 22, 'Prism says it is seeking State incentives for the site, in general terms'),
+         ('2017-11-14', "Ralph Lauren's chief executive, certified to the State", 'but for the Grow New Jersey award, the creation and/or retention of jobs would not occur', _RL43, 77, 'The State approves up to $33,085,000. Typed in from the memo'),
+         ('2018-07-03', 'Prism, to the Board', 'Ralph Lauren Corporation has executed a lease', '2018-07-03_minutes', 11, 'The lease is signed'),
+         ('2018-07-03', 'Prism, to the Board', 'will last more than a decade and a half', '2018-07-03_minutes', 12, 'How long the lease runs'),
+         ('2018-07-03', 'Prism, to the Board', 'requires action by the Township', '2018-07-03_minutes', 12, 'The lease depended on parking and other work'),
+         ('2018-11-07', 'Commissioner Evans, to residents', 'the building that will be occupied by Ralph Lauren', '2018-11-07_minutes', 135, 'A tax deal is being negotiated'),
+         ('2019-03-05', 'Commissioner Evans', 'critical to securing that leasehold, and having that tenant', '2019-03-05_minutes', 87, 'At the hearing on the tax deal'),
+         ('2019-03-05', 'Ordinance 3416', 'would not be feasible without such assistance', '2019-03-05_ordinance_Ord_3416', 2, 'Adopted 5-0'),
+         ('2019-03-05', "Prism's Eugene Diaz", "what's in it for Prism?", '2019-03-05_minutes', 96, 'The question Diaz raised'),
+         ('2019-03-05', "Prism's Eugene Diaz", 'important thing for us is certainty', '2019-03-05_minutes', 97, 'And the answer')]
+save('help_for_100_metro.csv', ['date', 'who', 'words_on_the_page', 'file', 'page', 'note'], [(d, who, w, f if f == _RL43 else found(f, p, w), p, n) for d, who, w, f, p, n in _HM43])
+check('ORD 3416 vote', q("select vote,count(*) from votes where meeting_date='2019-03-05' and measure_id='ORD 3416' group by 1"), [('AYE', 5)])
+_SC43 = re.compile(r'tax credits?|Grow N(?:ew|J)|Economic Development Auth|\bN?J?EDA\b|State (?:grants?|incentives?|awards?)', re.I)
+_hit43 = lambda rows: (len(rows), sum(bool(_SC43.search(flat(t))) for _, _, t in rows))
+check('the search for State credits finds a page that has one', _hit43(q("select source_file,page_number,text from pages where source_file like '2017-06-08_minutes%' and page_number=22")), (1, 1))
+check('pages naming Ralph Lauren or its building, and those that mention a State credit', _hit43(q("select source_file,page_number,text from pages where source_file between '2017-11-14' and '2020-01' and (text like '%Ralph Lauren%' or text like '%100 Metro%')")), (72, 0))
+check('the 2019 hearing, pages 86 to 100', _hit43(q("select source_file,page_number,text from pages where source_file like '2019-03-05_minutes%' and page_number between 86 and 100")), (15, 0))
+_fm43 = q("select source_file,page_number,text from pages where text like '%Scrivo%' and source_file>='2017' and source_file not like 'N.J.%'")
+check('pages naming the law firm since 2017, and those that mention the State board', (len(_fm43), sum(bool(re.search(r'Economic Development Auth|\bN?J?EDA\b|Grow N(?:ew|J)', flat(t), re.I)) for _, _, t in _fm43)), (109, 0))   # "tax credits" alone also means residents' property tax credits, so it isn't used here
+packet('2018-10-02_minutes', 34, "we've received a total of $21,525,000"); packet('2018-11-07_minutes', 132, 'we went to the State and'); packet('2018-11-07_minutes', 133, 'actually wrote modifications to the existing Transitional Aid definition that actually allowed a town like Nutley to be included')
+packet('2018-11-07_minutes', 133, 'Nutley did not qualify')
+_DL43 = [("The Township's budget", 'State aid after Roche left', 'in serious fiscal distress', '21525000.00', '2015-12-15_minutes', 141, 'The total is what Evans told residents on October 2, 2018 (p.34)'),
+         ("Prism's tenant", 'A larger State credit for Ralph Lauren', 'Nutley Township is a designated Distressed Municipality', '5090000.00', _RL43, 78, 'My calculation: $4,000 a job against $3,000, for ten years. Typed in from the memo'),
+         ("The Township's housing plans", 'No new affordable homes to plan for until 2035', "because every ten years they look at it, and right now, we're exempt", '', '2025-05-06_minutes', 84, "The State's workbook lists Nutley among 47 qualified urban aid towns. It still counts 85 homes that need repair"),
+         ("The Township's housing plans", 'The exemption sought in 2018', 'Nutley is an urban aid distressed city', '', '2018-03-06_minutes', 38, 'Evans, to a resident'),
+         ("The Township's budget", 'How Nutley came to qualify', 'Nutley ranked number 323 on the list', '', '2018-11-07_minutes', 133, 'Evans: it qualified because of the change Nutley helped write in 2013')]
+save('distressed_label.csv', ['who_it_helps', 'benefit', 'words_on_the_page', 'amount', 'file', 'page', 'note'], [(a, b, w, v, f if f == _RL43 else found(f, p, w), p, n) for a, b, w, v, f, p, n in _DL43])
+check("the owner's 2025 saving at 100 Metro Boulevard", [r['owner_saved'] for r in csv.DictReader(open(os.path.join(HERE, 'data', 'on3_who_benefits.csv'))) if r['property'] == '100 Metro Boulevard' and r['year'] == '2025'], ['475541.27'])
+
 # ---------- twenty-sixth review: WEIGHTS_AND_DATA_FIXES.md ----------
 # (_BL is worked out before the test table above is saved; see bill_list_totals)
 # MMMMM two nights whose payees aren't posted

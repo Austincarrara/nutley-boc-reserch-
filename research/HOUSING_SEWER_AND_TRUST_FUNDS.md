@@ -66,7 +66,7 @@ The State must give notice and time to respond before taking money. I found no s
 - The $250,000 may be due later, may have been changed by the court, or may sit in an account I can't see. The posted records don't say.
 - The four-year count is mine. A court-approved spending plan could set different dates.
 - Administration is about 18% of fees and interest, under the 20% cap in the Township's own ordinance (ORD 3578).
-- Evans said on May 6, 2025 that Nutley is exempt from building new affordable units through 2035 (p.84). **That checked out** in the State's own tables. The State still lists a "present need" of 85 homes that need repair, which is what the fund was meant to help with.
+- Evans said on May 6, 2025 that Nutley is exempt from building new affordable units through 2035 (p.84). **That checked out** in the State's own tables ([why](WHO_BENEFITS_FROM_ON3.md#nf7-one-distressed-label-helps-several-parties-at-once)). The State still lists a "present need" of 85 homes that need repair, which is what the fund was meant to help with.
 
 **A name match.** `[LEAD-UNVERIFIED]` The minutes name the owner of 434–438 Centre Street as Frank Oliver, of Summit Properties, LLC. Former Mayor Joanne Cocchiola's husband has the same name (minutes of May 20, 2008, p.19, and January 17, 2012, p.129). I haven't confirmed they are the same person. Cocchiola's last recorded vote was in January 2012, before the project was filed, so Cocchiola voted on none of this.
 

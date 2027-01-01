@@ -6,7 +6,7 @@ Written December 25, 2026, as the twenty-fifth review, and updated in each revie
 
 - **Copying figures and votes: reliable.** Almost every payment and every vote sheet I tested matches its page.
 - **Having every payment: it wasn't, and now it nearly is.** About $12.2 million of payments were missing from the data. They are now added back, and 246 of 257 bill lists match their own printed totals.
-- **Working out what they mean: less reliable.** I found at least fifty-six mistakes in my own work, thirty-one of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
+- **Working out what they mean: less reliable.** I found at least fifty-seven mistakes in my own work, thirty-one of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
 - **"Not found" is the weakest kind of claim here.** Many recent votes and minutes aren't posted, so it often means only that.
 
 ## What I tested
@@ -108,6 +108,7 @@ Each one is tagged by what went wrong in [`data/mistake_evidence.csv`](data/mist
 | Nobody can tell how the vote on the 800 Bloomfield Avenue tax refund went (caught before publishing) | My own transcript has five ayes | I trusted the blank vote form and forgot the recordings | Check the transcripts before calling a vote unknown |
 | The fire-station design change broke the State's 20% limit on change orders (caught before publishing) | That limit doesn't cover professional services | I read the limit and not its exceptions | Read the exceptions first |
 | Radio orders above the bid limit came to $226,213.93 (caught before publishing) | $194,672.03 | One order came after Nutley's limit rose to $53,000 | Compare each order with the limit on its own date |
+| A law partner who chaired a State board missed its vote on Ralph Lauren's credit (caught before publishing) | That person chaired the meeting, and all 12 members present voted yes | I trusted one line of a search result | Read the whole page before saying who was there |
 
 ## What I left out, and where it is
 

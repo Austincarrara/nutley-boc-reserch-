@@ -455,7 +455,7 @@ This round worked the five open targets in the research brief: owners, State bus
 
 ### Added in the forty-third review
 
-This round checked what other AI agents had added to the project, kept what held up, and followed the best leads further ([OTHER_AGENTS_REVIEWED.md](OTHER_AGENTS_REVIEWED.md)).
+This round checked what other AI agents had added to the project, kept what held up, and followed the best leads further ([OTHER_AGENTS_REVIEWED.md](OTHER_AGENTS_REVIEWED.md)). NF6 to NF8 are in [WHO_BENEFITS_FROM_ON3.md](WHO_BENEFITS_FROM_ON3.md).
 
 | | Finding | Amount | How strong |
 |---|---|---:|---|
@@ -481,6 +481,9 @@ This round checked what other AI agents had added to the project, kept what held
 | RDD | A 20-year, $1-a-year lease was approved by resolution. State law says a town does this by ordinance | $1 a year | My reading of the law |
 | NF3 | The Board's January 5, 2027 resolution opposes the wrong bill number | | Strong; probably a typing error |
 | FF4 | Two water bond ordinances spent more than had been borrowed | $256,049 in 2025 | Strong; the auditor called it not significant in 2022 |
+| NF8 | Ralph Lauren told the State its jobs depended on a State credit. Nutley was then told the same building's project depended on a local tax deal, eight months after the lease was signed | up to $33,085,000 from the State | Strong on the records; both may have been needed |
+| NF7 | One "distressed" label brought Nutley State aid, raised a private tenant's credit and goes with having no new affordable homes to plan for until 2035 | about $5,090,000 of the tenant's credit | Strong on the records; the State gives the label |
+| NF6 | The managing partner of Nutley's Prism law firm chaired the State board when it approved credits for the campus's tenants | up to $65,302,500 for the two in Nutley | Strong on the records; no client tie found |
 
 ### Added in the forty-second review
 

@@ -1,6 +1,6 @@
 # Who benefits from the ON3 deals
 
-Thirty-ninth and fortieth reviews, December 27, 2026. ON3 is the old Roche campus. [PRISM_DEAL.md](PRISM_DEAL.md) tells the story and [PRISM_PEOPLE.md](PRISM_PEOPLE.md) lists the people. This page follows the money, says what the law gives residents, and lists where to look next.
+Thirty-ninth and fortieth reviews, December 27, 2026, and forty-third, January 1, 2027. ON3 is the old Roche campus. [PRISM_DEAL.md](PRISM_DEAL.md) tells the story and [PRISM_PEOPLE.md](PRISM_PEOPLE.md) lists the people. This page follows the money, says what the law gives residents, and lists where to look next.
 
 ## Answer
 
@@ -8,6 +8,8 @@ Thirty-ninth and fortieth reviews, December 27, 2026. ON3 is the old Roche campu
 - **Since 2019 the Township has kept about $13.3 million of these payments.** About 70% went into its yearly budgets ([HHHHHHHHH](#hhhhhhhhh-where-the-townships-133-million-went)).
 - **State law gives Nutley a way to see the owners' profits.** They must hand in audited reports every year. I found no mention of one in any posted record.
 - **The State also helped the tenants.** It approved up to $33,085,000 in tax credits for Ralph Lauren's move and up to $33,972,500 for the medical school and its garage.
+- **Two governments were each told their help decided it.** Ralph Lauren told the State that its jobs depended on a State credit. Nutley was later told the same building's project depended on a local tax deal ([NF8](#nf8-two-governments-were-each-told-their-help-decided-it-at-100-metro-boulevard)).
+- **One "distressed" label helps the Township, its housing plans and a private tenant at once** ([NF7](#nf7-one-distressed-label-helps-several-parties-at-once)).
 - **The community's side is the least written down.** Taxes and school space are real gains. I found no community benefits agreement and no local-hiring rule.
 
 ## EEEEEEEEE. Who gained from the three tax deals in 2025
@@ -115,6 +117,68 @@ The garage credit covers "100% of actual eligible parking costs", up to the limi
 
 **What would settle it:** the State's files on application 42840.
 
+## NF8. Two governments were each told their help decided it at 100 Metro Boulevard
+
+| Date | Who | What they said |
+|---|---|---|
+| November 14, 2017 | Ralph Lauren's chief executive, certified to the State | "but for the Grow New Jersey award, the creation and/or retention of jobs would not occur" |
+| July 3, 2018 | Prism, to the Board | Ralph Lauren "has executed a lease" and it "will last more than a decade and a half" (pp.11–12) |
+| November 7, 2018 | Commissioner Evans, to residents | A tax deal is being negotiated for "the building that will be occupied by Ralph Lauren" (p.135) |
+| March 5, 2019 | Commissioner Evans | The tax deal is "critical to securing that leasehold, and having that tenant" (p.87) |
+| March 5, 2019 | Ordinance 3416, adopted 5–0 | The project "would not be feasible without such assistance" (p.2) |
+| March 5, 2019 | Prism's Eugene Diaz, on what Prism gains | "The most important thing for us is certainty" (pp.96–97) |
+
+**Why it matters.** When the Board voted, the tenant's lease had been signed for eight months and the State had approved up to $33,085,000 for it. The Board then gave the building's owner a 30-year tax deal, which saved the owner $475,541 in 2025 alone. State law asks the Board to weigh how much a tax deal matters to "the locational decisions of probable occupants" (N.J.S.A. 40A:20-11).
+
+**What residents weren't told.** I have 72 Township pages that name Ralph Lauren or 100 Metro Boulevard, from the State's vote to the end of 2019. None mentions the State credit, and nobody raised it at the hearing. Prism had told the Board in June 2017, in general terms, that it was seeking State incentives for the site (June 8, 2017, pp.22–23).
+
+**In fairness**
+- The credit goes to the tenant and the tax deal to the landlord. Both may have been needed.
+- Prism said the lease depended on parking and other work that needed the Township's approval (July 3, 2018, p.12). It may also have depended on a tax deal. The lease isn't posted.
+- The deal counts school tax and sets a minimum that rises 2% a year.
+- Ralph Lauren isn't on the State's lists of credits issued in 2022, 2023 or 2025, so I can't tell if it was ever paid.
+
+**What would settle it:** Prism's application for the tax deal and the Township's financial study. [Letter 31](letters/31-who-benefits-on3.md) asks for both. Table: [`data/help_for_100_metro.csv`](data/help_for_100_metro.csv).
+
+## NF7. One "distressed" label helps several parties at once
+
+| Who it helps | What the record shows | Worth |
+|---|---|---:|
+| The Township's budget | State aid for towns that lost a big taxpayer. The State found Nutley "in serious fiscal distress" (December 15, 2015, p.141) | $21,525,000 by October 2018 |
+| Prism's tenant | The State's memo on Ralph Lauren: "Nutley Township is a designated Distressed Municipality" | About $5,090,000 of its credit |
+| The Township's housing plans | Nutley is one of 47 "qualified urban aid" towns, which have no new affordable homes to plan for until 2035 | Not priced |
+
+The second figure is my calculation. The law pays $4,000 a job each year in a distressed town and $3,000 in the next group down, where Nutley would otherwise fall (N.J.S.A. 34:1B-243 and 34:1B-246).
+
+**What residents heard**
+- March 6, 2018, Evans: "Nutley is an urban aid distressed city" (p.38).
+- November 7, 2018, Evans: "we went to the State and actually wrote modifications to the existing Transitional Aid definition that actually allowed a town like Nutley to be included". Without Roche's exit "Nutley did not qualify", and it "ranked number 323 on the list" of towns in need (pp.132–133).
+- May 5, 2020, the budget slides: the Township "has historically been financially very strong" ([DDDDD](DISTRESS_AID_AND_CLOSED_SESSIONS.md#ddddd-distress-on-paper-savings-in-the-bank)).
+
+**Why it matters.** Evans told residents that Nutley ranked far down the list of needy towns. Yet its "distressed" label raised a private company's credit, and its "urban aid" label spares it new affordable homes. I found no posted page that sets these benefits side by side.
+
+**In fairness.** The State decides who gets these labels, partly by formula, and the law sets the credit. Losing Roche was a real shock. The aid held taxes down, and Evans explained it in public. The State still counts 85 homes in Nutley that need repair. I can't tell which of the law's tests put Nutley on the "distressed" list.
+
+**What would settle it:** the State's letter or worksheet that put Nutley on that list. Table: [`data/distressed_label.csv`](data/distressed_label.csv).
+
+## NF6. The managing partner of Nutley's Prism law firm chaired the State board that approved these credits
+
+Thomas P. Scrivo is managing partner of O'Toole Scrivo, which handles the Prism deal for Nutley. In 2017 and 2018 Scrivo chaired the State's Economic Development Authority.
+
+| State board meeting | Credit | Most it could pay | Vote |
+|---|---|---:|---|
+| July 13, 2017 | Modern Meadow, Nutley | $32,217,500 | 11 yes |
+| November 14, 2017 | Ralph Lauren, Nutley | $33,085,000 | 12 yes |
+| November 14, 2017 | Quest Diagnostics, Clifton side | $55,172,500 | 12 yes |
+
+The minutes show Scrivo running both meetings. Every voting member present voted yes each time, Scrivo included.
+
+**Why it matters.** The firm now advises Nutley on the same campus. I have 109 Township pages since 2017 that name the firm, and none mentions this.
+
+**In fairness.** The credits went to the tenants, not to Prism. I found nothing showing that the firm ever worked for Prism or these tenants. On the same day Scrivo sat out a different vote "because his firm represents the applicant", so the board did watch for client ties. The firm lists the role on its website, and Nutley hired it six years later.
+
+**What would settle it:** the firm's conflict check for its Nutley contracts. [Letter 31](letters/31-who-benefits-on3.md) asks for it. Table: [`data/state_board_votes_2017.csv`](data/state_board_votes_2017.csv).
+
 ## State tax credits for the campus's tenants
 
 From the State's list of approved projects, updated February 1, 2021:
@@ -126,7 +190,7 @@ From the State's list of approved projects, updated February 1, 2021:
 | Quest Diagnostics, Clifton side | $55,172,500 | 384 new, 754 kept | Agreement not yet signed |
 | Modern Meadow, Nutley | $6,300,000 | 263 new | Agreement not yet signed |
 
-These are the most the State could give. The amount paid depends on jobs each year. I checked the State's yearly lists for 2023 and 2025. The medical school is on the first and Ralph Lauren is on neither. The credits go to the tenants, but they also help the landlord fill the building. I found no award for Eisai or Reckitt.
+These are the most the State could give. Two were larger when first approved: $32,217,500 for Modern Meadow and $16,937,500 for the medical school. I don't know why they fell. The amount paid depends on jobs each year. I checked the State's yearly lists for 2022, 2023 and 2025. The medical school is on the 2023 list, and Ralph Lauren is on none. Of Ralph Lauren's 768 jobs, 518 were already in Lyndhurst. The company told the State it might go to High Point, North Carolina instead. The credits go to the tenants, but they also help the landlord fill the building. I found no award for Eisai or Reckitt.
 
 **A data center can't use the State's special AI credit any more.** A law signed August 27, 2026 cut the program, and the State has stopped taking applications.
 
@@ -137,6 +201,7 @@ These are the most the State could give. The amount paid depends on jobs each ye
 | Commissioner Evans and Hackensack Meridian | Evans sits on two of its boards, and voted on and defended its medical school's tax deal ([AAAA](EARLIER_RESEARCH_REVIEW.md)) | Strong on the facts. Start dates unknown |
 | Tucci and the Township's redevelopment lawyers | Two partners gave $1,000 each in June 2024. The firm's first contract for this site came in January 2025 | Strong on the facts. No link shown |
 | The planner and Prism | The contract lets the planner's fees be repaid from the developer's deposit | Normal practice, but residents weren't told |
+| Nutley's Prism lawyers and the State's tax-credit board | The firm's managing partner chaired the board when it approved three campus credits in 2017 ([NF6](#nf6-the-managing-partner-of-nutleys-prism-law-firm-chaired-the-state-board-that-approved-these-credits)) | Strong on the facts. No client tie found |
 | Mayor Kelly and Eisai | Two people who listed Eisai as their employer gave $825 in all, from June 2023 to February 2024. Kelly had voted, with the whole Board, to move the tower's tax deal to its new owner in February 2022 | Weak. Small personal gifts to a neighbor could explain it |
 | The Banker Group | Has studied the finances of Nutley's redevelopment since 2015 and been paid $176,860 since 2016. Evans is reported as voting against its 2027 contract | Worth asking who checks its figures |
 | Baupost funds and the Cantor Fitzgerald trust | The investors behind Prism's company and the new owner of 200 Metro Boulevard. I found no payments or gifts | None found |
@@ -167,7 +232,7 @@ In the order I'd do them:
 | 3 | **Letter 31** to the Clerk | The profit reports, tax agreements and ownership papers | You send it |
 | 4 | **State election commission**: search the lawyers, planners, tenants and their officers by name, and look for lobbyists hired by Prism or the hospital group | Gifts I missed, and lobbying | You, by hand. The site blocks my tools |
 | 5 | **Federal securities filings** for Cantor Fitzgerald Income Trust | What 200 Metro Boulevard earns, to compare with its tax payment | You, by hand |
-| 6 | **State Economic Development Authority**: ask for the yearly job reports behind the Ralph Lauren and medical school credits | Whether promised jobs arrived | A records request to the State |
+| 6 | **State Economic Development Authority**: ask for the yearly job reports behind the Ralph Lauren and medical school credits, and whether Ralph Lauren's was ever paid | Whether promised jobs arrived | A records request to the State |
 | 7 | **PSE&G and the State utility board**: ask Nutley whether anyone has requested power for 275 Kingsland Street | The first real sign of a data center | Ask at a meeting |
 
 **How to judge what you find.** Put three things side by side: the vote, the payment or gift, and the date. A match in names alone proves little. A tie matters more when the person had a say, gained something, and didn't disclose it.
@@ -185,4 +250,7 @@ Tables: [`data/on3_who_benefits.csv`](data/on3_who_benefits.csv), [`data/on3_sev
 **Sources**
 - State: [approved tax credits](https://www.njeda.gov/wp-content/uploads/2021/02/Approved_EOA_GrowNJ.pdf), [November 2017 board agenda](https://www.njeda.gov/wp-content/uploads/pdfs/agendas/11142017_publicagenda.pdf) and [the AI credit's closing](https://www.njeda.gov/nextnjai/)
 - State credits: [garage approval, January 2017](https://www.njeda.gov/wp-content/uploads/pdfs/agendas/01102017_publicagenda.pdf), [approved garage and building credits](https://www.njeda.gov/wp-content/uploads/2021/02/Approved_EOA_ERG.pdf), [issued in 2023](https://www.njeda.gov/wp-content/uploads/2024/09/2023-Annual-Report-Attachments-FINAL.pdf) and [issued in 2025](https://www.njeda.gov/wp-content/uploads/2026/11/2025-Annual-Report-Project-Lists-FINAL.pdf)
+- State board minutes, printed in the next month's packet: [July 2017](https://www.njeda.gov/wp-content/uploads/pdfs/agendas/08082017_agenda.pdf) (pp.2–4) and [November 2017](https://www.njeda.gov/wp-content/uploads/pdfs/agendas/12122017_agenda.pdf) (pp.2–8)
+- [State memo on Ralph Lauren, November 2017](https://www.njeda.gov/wp-content/uploads/pdfs/agendas/11142017_agenda.pdf) (pp.77–81), [the medical school's first approval, November 2015](https://www.njeda.gov/wp-content/uploads/pdfs/agendas/11132015_agenda.pdf) and [the State's list of distressed towns, 2017](https://www.njeda.gov/wp-content/uploads/pdfs/ERG_GrowNJ_DistressedMunicipalities.pdf)
+- [State housing workbook](https://www.nj.gov/dca/dlps/pdf/FourthRoundCalculation_Workbook.xlsx) and [the law firm's page on Thomas Scrivo](https://www.oslaw.com/attorneys/thomas-p-scrivo)
 - [Prism on its power plant loan](https://prismpartners.net/news/press-release/power-empowered-energy-advantage-at-prism-capital-partners-on3-draws-external-support/)
