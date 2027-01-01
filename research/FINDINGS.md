@@ -342,7 +342,7 @@ Details are in [WHAT_RESIDENTS_COULD_SEE.md](WHAT_RESIDENTS_COULD_SEE.md) (AAAAA
 | DDDDDD | The Board approved 53 contracts more than a month after they had begun | 53 of 360 contracts | Strong; many are small renewals |
 | EEEEEE | Two towers on the old Roche site are taxed on far less than they sold for, so their tax deals look less costly than they are | about $1.7 million a year for one tower | Strong on the figures; the value used can be defended |
 | FFFFFF | 777 Bloomfield Avenue's tax value was cut in half after the investors bought it, while the Township was agreeing to pay $9,800,000 for it renovated | $3,072,300 to $1,559,000 | Strong on the figures; the low purchase price could explain it |
-| GGGGGG | Nutley's municipal tax grew less than in 19 of 21 other Essex towns from 2018 to 2025. The school tax grew fourth-fastest, and the municipal tax jumped 7.2% in 2026 | 10.2% in seven years | Strong; mostly in the Board's favor |
+| GGGGGG | As printed, Nutley's municipal tax grew less than in 19 of 21 other Essex towns from 2018 to 2025. With two changes undone, it grew seventh-fastest of 22. It jumped 7.2% in 2026 | 10.2% printed, 27.6% with both changes undone | Strong; corrected January 1, 2027. Other towns may have moved costs too |
 | HHHHHH | The Township was a defendant in the Roche homeowners' contamination lawsuit. The vote to settle wasn't on the agenda, and Evans and Tucci swapped positions between the two votes | $0 paid by the Township; $17.5 million paid to homeowners | Strong on the votes; no reason is recorded |
 | IIIIII | Two public claims about the new garbage system don't match the bills | $250,000 claimed; $75,399 to $89,951 shown | Strong; the county's price per ton gives the exact tons |
 | JJJJJJ | Commissioners say fear of a lawsuit limits what they can tell residents about the data center. The settlement behind that fear isn't posted | | On the record |
@@ -452,6 +452,21 @@ This round worked the five open targets in the research brief: owners, State bus
 | TTTTTTTT | Nineteen of 48 board positions on the 2026 disclosures show a term that had already ended, and two Zoning Board members have no statement on hand | 19 positions | On the page; mostly old dates, not expired seats |
 | UUUUUUUU | The Franklin Avenue developer's company was 14 days old when the Board named it, and its name already pointed to a tax exemption | 14 days | Strong; parent firms often form one company per project |
 | VVVVVVVV | Bidders hand in ownership and contribution forms, but none is posted. I couldn't find the best-paid contractor in the State's company list | $13,946,443.01 | Not found; the exact legal name may differ |
+
+### Added in the forty-fourth review
+
+This round looked at all the findings together, from angles I hadn't tried, and retested the connections I couldn't prove ([THE_BIG_PICTURE.md](THE_BIG_PICTURE.md)).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| BP1 | Two changes made Nutley's municipal tax line look smaller than it is. Undo both, and it grew seventh-fastest of 22 Essex towns from 2018 to 2025, not twentieth | 27.6%, not 10.2% | Strong on the figures; I adjusted only Nutley |
+| BP2 | More than half of the last-minute tax cuts from 2021 to 2025 was to be paid on another bill. From 2023 the source wasn't said plainly aloud | $2,811,679 of $4,783,213 | Strong; the source was in the papers each year |
+| BP3 | The 2024 budget and the new sewer rates were introduced a week after the commissioners' election. Before the four earlier elections, the budget came first | $110 more per average home | Strong on the dates; a workshop four days before the vote may have given figures |
+| BP4 | Statements and State forms with something at stake were almost always wrong in the Township's favor. Routine forms were wrong both ways | 11 of 11 forms against 5 of 10 | Medium; I sorted them myself |
+| BP5 | Problems gather where nobody outside checks. Items checked by outsiders with their own records were mostly normal | 10 of 14 normal, against 9 of 45 | Weak to medium; sorted after I knew the results |
+| BP6 | As a group, campaign gifts don't explain which firms get exceptions. A small lean shows only in no-bid professional work | 7 of 62 firms; 4.2 expected | Medium; small counts |
+| BP7 | Money set aside for a stated purpose mostly sits or pays for something else. Little of it is missing | 14 of 16 amounts | Medium; savings have good uses |
+| BP8 | The 2026 slides say State aid "has doubled since 2015". That leaves out the larger, temporary part of the 2015 aid. All State aid in the budget fell 35% | $8,147,630 to $5,310,204 | Strong; regular aid did double |
 
 ### Added in the forty-third review
 

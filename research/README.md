@@ -7,6 +7,7 @@ Nutley is run by five elected commissioners. This folder compares what they said
 | I want to… | Go to | Time |
 |---|---|---|
 | Know the main findings | [The short version](#the-short-version), below | 2 minutes |
+| See what it all adds up to | [The big picture](THE_BIG_PICTURE.md) | 15 minutes |
 | Read it as a story | [How it unfolded](HOW_IT_UNFOLDED.md) | 20 minutes |
 | Ask something at a Board meeting | [Questions to ask](QUESTIONS_TO_ASK.md) | 5 minutes |
 | Request a record | [Letters ready to send](letters/README.md) | 10 minutes |
@@ -18,6 +19,7 @@ Nutley is run by five elected commissioners. This folder compares what they said
 
 **Told one thing, records show another**
 
+- The municipal tax looks like one of the slowest-growing in Essex County. Put back what was moved off that line, and it's the seventh-fastest of 22. [Read more](THE_BIG_PICTURE.md)
 - Residents heard that debt went down in 2025. The audits show it rose by almost $8 million. [Read more](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md)
 - A resident heard that the Township wasn't at its water limit. The State lists it as over. [Read more](WATER_MONEY_AND_SUPPLY.md)
 - Residents heard that saved spending room had never been used. Five budgets used it. [Read more](HOUSING_SEWER_AND_TRUST_FUNDS.md)

@@ -11,7 +11,7 @@ TOPICS = [
     ('Housing', r'housing|affordable|lead-paint|rental'),
     ('Police, fire and ambulances', r'police|fire|ambulance|squad|opioid'),
     ('Pay, pensions and health coverage', r'\bpay\b|payroll|overtime|longevity|pension|health|leave|salary'),
-    ('Taxes, budget, debt and savings', r'tax|budget|debt|surplus|savings|reserve|borrow|bond|audit|aid\b|fund'),
+    ('Taxes, budget, debt and savings', r'tax|budget|debt|surplus|savings|reserve|borrow|bond|audit|aid\b|fund|set aside'),
     ('Contracts, bids and purchases', r'contract|bid|vendor|order|price|purchas|invoice|payment|paid|bill list|firm'),
     ('Votes, meetings and missing records', r'vote|voted|minutes|agenda|closed|posted|notice|abstain|absent|meeting|resolution|disclos|recording'),
 ]

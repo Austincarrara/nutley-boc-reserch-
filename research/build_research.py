@@ -8,10 +8,10 @@ ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTI
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
 PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md,
 PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md, NOTICES_RATES_AND_PRICES.md, EARLIER_RESEARCH_REVIEW.md,
-DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md, DISTRESS_AID_AND_CLOSED_SESSIONS.md, STORM_MONEY_AND_OLD_PROJECTS.md, WEIGHTS_AND_DATA_FIXES.md, THIRD_PARTY_VIEWS.md, PAYROLL_AND_CASH_CHECK.md, HOW_IT_UNFOLDED.md, HOW_TO_READ_THE_EVIDENCE.md, MEETINGS_WITHOUT_MINUTES.md, SUGGESTED_QUERIES_TESTED.md, LIMITS_LIFTED.md, WHAT_RESIDENTS_COULD_SEE.md, TAXES_AND_VALUES_COMPARED.md, NEWS_AND_BUSINESS_STATEMENTS.md, PAY_ORDINANCES.md, WHAT_WAS_WITHHELD.md, WATER_MONEY_AND_SUPPLY.md, FRANKLIN_AVENUE_LAND.md, OWNERS_SEATS_AND_DISCLOSURES.md, PRISM_DEAL.md, OTHER_AGENTS_REVIEWED.md, START_HERE.md and HOW_RELIABLE_IS_THIS.md are listed below; the script exits with status 1 if any of them no longer matches. It proves that words and
+DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md, DISTRESS_AID_AND_CLOSED_SESSIONS.md, STORM_MONEY_AND_OLD_PROJECTS.md, WEIGHTS_AND_DATA_FIXES.md, THIRD_PARTY_VIEWS.md, PAYROLL_AND_CASH_CHECK.md, HOW_IT_UNFOLDED.md, HOW_TO_READ_THE_EVIDENCE.md, MEETINGS_WITHOUT_MINUTES.md, SUGGESTED_QUERIES_TESTED.md, LIMITS_LIFTED.md, WHAT_RESIDENTS_COULD_SEE.md, TAXES_AND_VALUES_COMPARED.md, NEWS_AND_BUSINESS_STATEMENTS.md, PAY_ORDINANCES.md, WHAT_WAS_WITHHELD.md, WATER_MONEY_AND_SUPPLY.md, FRANKLIN_AVENUE_LAND.md, OWNERS_SEATS_AND_DISCLOSURES.md, PRISM_DEAL.md, OTHER_AGENTS_REVIEWED.md, THE_BIG_PICTURE.md, START_HERE.md and HOW_RELIABLE_IS_THIS.md are listed below; the script exits with status 1 if any of them no longer matches. It proves that words and
 figures were copied correctly. It cannot prove that I read them the right way. Checks against audit
 figures need the audit PDFs in data/pdfs; without them the script skips those checks and says how many.
-It does not rebuild forty-three hand-made tables: mistake_evidence.csv (my own mistakes, checked against the list in HOW_RELIABLE_IS_THIS.md), state_business_registry.csv (from the State's company list), state_water_loss.csv and state_water_reports.csv (from Jersey WaterCheck, a public site that uses the State's water figures) and essex_water_supply.csv (from the State's supply sheets; all three have their sums or rankings checked below), pay_ceilings_by_job.csv (read from four pay ordinances; every figure is looked up on its page below), old_bill_list_totals.csv and old_payments_named_firms.csv (read from the scanned minutes of 2010 to 2015; the totals and amounts are checked against the pages below), posting_times.csv (upload times given by the Township's and the schools' file servers), essex_tax_comparison.csv, assessment_evenness.csv and property_values_vs_sales.csv (from State tax and sale files), garbage_price_by_town.csv (from three towns' papers and one news summary), payroll_by_pay_date.csv (every amount is looked up on its page below), overtime_by_department.csv, cash_paid_vs_approved.csv, cash_paid_lines.csv (from the audits, looked up on each page below), newsletter_votes_2026.csv, meeting_recordings_2026.csv, essex_tax_rates.csv (from State tables), pension_case_timeline.csv and third_party_views.csv (from outside websites), payment_fixes.csv (applied to the payments before any check runs), bill_list_check.csv, findings_index.csv (the script fills in its last four columns) and table_guide.csv (all checked below), organizations.csv (from IRS files), shared_officers.csv,
+It does not rebuild fifty-five hand-made tables: essex_levy_by_year.csv (from the State's tax tables), shared_aid_by_year.csv, last_minute_cuts.csv and budget_first_shown.csv (every figure is looked up on its page below), direction_of_errors.csv, who_is_watching.csv, labelled_money.csv, finding_map.csv, tie_test_rows.csv, unsure_connections.csv, rival_explanations.csv and papers_that_settle_most.csv (my own sorting, explained in THE_BIG_PICTURE.md; the counts are checked below), mistake_evidence.csv (my own mistakes, checked against the list in HOW_RELIABLE_IS_THIS.md), state_business_registry.csv (from the State's company list), state_water_loss.csv and state_water_reports.csv (from Jersey WaterCheck, a public site that uses the State's water figures) and essex_water_supply.csv (from the State's supply sheets; all three have their sums or rankings checked below), pay_ceilings_by_job.csv (read from four pay ordinances; every figure is looked up on its page below), old_bill_list_totals.csv and old_payments_named_firms.csv (read from the scanned minutes of 2010 to 2015; the totals and amounts are checked against the pages below), posting_times.csv (upload times given by the Township's and the schools' file servers), essex_tax_comparison.csv, assessment_evenness.csv and property_values_vs_sales.csv (from State tax and sale files), garbage_price_by_town.csv (from three towns' papers and one news summary), payroll_by_pay_date.csv (every amount is looked up on its page below), overtime_by_department.csv, cash_paid_vs_approved.csv, cash_paid_lines.csv (from the audits, looked up on each page below), newsletter_votes_2026.csv, meeting_recordings_2026.csv, essex_tax_rates.csv (from State tables), pension_case_timeline.csv and third_party_views.csv (from outside websites), payment_fixes.csv (applied to the payments before any check runs), bill_list_check.csv, findings_index.csv (the script fills in its last four columns) and table_guide.csv (all checked below), organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
 IRS filings), rescue_plan_projects.csv (from Treasury), state_contaminated_sites.csv (from the State's map layer), rescue_plan_reclassified.csv (checked below), earlier_claims_checked.csv, public_building_permits.csv (from the State's permit data), water_violations.csv and epa_water_orders.csv (from EPA)
@@ -5081,6 +5081,134 @@ _DL43 = [("The Township's budget", 'State aid after Roche left', 'in serious fis
          ("The Township's budget", 'How Nutley came to qualify', 'Nutley ranked number 323 on the list', '', '2018-11-07_minutes', 133, 'Evans: it qualified because of the change Nutley helped write in 2013')]
 save('distressed_label.csv', ['who_it_helps', 'benefit', 'words_on_the_page', 'amount', 'file', 'page', 'note'], [(a, b, w, v, f if f == _RL43 else found(f, p, w), p, n) for a, b, w, v, f, p, n in _DL43])
 check("the owner's 2025 saving at 100 Metro Boulevard", [r['owner_saved'] for r in csv.DictReader(open(os.path.join(HERE, 'data', 'on3_who_benefits.csv'))) if r['property'] == '100 Metro Boulevard' and r['year'] == '2025'], ['475541.27'])
+
+# ---------- forty-fourth review: THE_BIG_PICTURE.md ----------
+_r44 = lambda n: list(csv.DictReader(open(os.path.join(HERE, 'data', n))))
+_lab44 = {r['label'] for r in _r44('findings_index.csv')}
+def _labels44(name, labels):   # every finding named in a hand-made table exists
+    for l in labels:
+        if l and l not in _lab44: bad.append(f'{name}: no finding {l}')
+# BP1 two costs that left the municipal line, and the ranking of 22 towns with them put back
+_W44 = {}
+for x in _r44('essex_levy_by_year.csv'): _W44.setdefault(x['town'], {})[int(x['year'])] = {k: float(x[k]) for k in ('municipal', 'library', 'school', 'county', 'whole_bill')}
+check('22 towns, 8 years', (len(_W44), {len(v) for v in _W44.values()}), (22, {8}))
+check('same State figures as the earlier table', [x['town'] for x in _r44('essex_tax_comparison.csv') if [_W44[x['town']][y][k] for k in ('municipal', 'school', 'whole_bill') for y in (2018, 2025)] !=
+      [float(x[f'{k}_levy_{y}']) for k in ('municipal', 'school', 'total') for y in (2018, 2025)]], [])
+_sh44 = {int(x['year']): x for x in _r44('shared_aid_by_year.csv')}
+for y, x in _sh44.items():
+    for k in ('passed_to_schools', 'passed_to_county'):
+        v = f'{float(x[k]):,.2f}'
+        if v not in page(x['source_file'], int(x['page'])) and v[:-3] not in page(x['source_file'], int(x['page'])): bad.append(f'shared aid {y}: {v} not on the page')
+check('aid passed on, 2014 to 2021', tuple(round(sum(float(x[k]) for x in _sh44.values()), 2) for k in ('passed_to_schools', 'passed_to_county')), (13591821.09, 4616848.96))
+_KEPT = (1352920 - 79705) + (427238 - 25774)
+for v in ('1,352,920', '79,705', '427,238', '25,774'): packet('2021-08-03_resolution', 11, v)
+_MOVED = {2024: 2859674, 2025: 5243724}; _BILLED = {2024: 1745072.51, 2025: SEWER[2025]}
+check('aid kept in 2021 and sewer cost moved', (_KEPT, _MOVED[2025]), (1674679, 2673760 + 185914 + 2202589 + 181461))
+_sch = lambda y: float(_sh44[y]['passed_to_schools']) if y in _sh44 else 0
+_M44 = [('Municipal tax, as printed', 'municipal', lambda y: 0), ('Municipal tax, with the State aid put back', 'municipal', lambda y: _KEPT * (y >= 2021)),
+        ('Municipal tax, with the sewer cost put back', 'municipal', lambda y: _MOVED.get(y, 0)), ('Municipal tax, with both put back', 'municipal', lambda y: _KEPT * (y >= 2021) + _MOVED.get(y, 0)),
+        ('School tax, as printed', 'school', lambda y: 0), ('School tax before shared State aid', 'school', _sch), ('County tax, as printed', 'county', lambda y: 0),
+        ('Whole bill, as printed', 'whole_bill', lambda y: 0), ('Whole bill, with the sewer cost put back', 'whole_bill', lambda y: _MOVED.get(y, 0)),
+        ('Whole bill, with sewer charges collected', 'whole_bill', lambda y: _BILLED.get(y, 0))]
+_rk44 = []
+for a, b in ((2018, 2025), (2023, 2025), (2020, 2021)):
+    for n, k, add in _M44:
+        g = {t: 100*((v[b][k] + (add(b) if t == 'Nutley' else 0))/(v[a][k] + (add(a) if t == 'Nutley' else 0)) - 1) for t, v in _W44.items()}
+        s = sorted(g.values(), reverse=True); o = sorted(v for t, v in g.items() if t != 'Nutley')
+        _rk44.append((f'{a} to {b}', n, f"{g['Nutley']:.2f}", s.index(g['Nutley']) + 1, f'{o[10]:.2f}'))
+save('whole_bill_rankings.csv', ['period', 'measure', 'nutley_growth_percent', 'nutley_place_of_22', 'middle_of_the_other_21_towns_percent'], _rk44)
+_rk = {(p, n): (float(g), r) for p, n, g, r, _ in _rk44}
+check('Essex places', [_rk[('2018 to 2025', n)] for n, _, _ in _M44], [(10.21, 20), (14.41, 18), (23.38, 10), (27.58, 7), (23.97, 4), (19.69, 10), (8.22, 7), (16.96, 11), (21.53, 6), (22.52, 6)])
+check('Essex places, shorter periods', [_rk[('2023 to 2025', _M44[i][0])] for i in (0, 2, 7, 8)] + [_rk[('2020 to 2021', _M44[i][0])] for i in (0, 1, 4, 7)],
+      [(4.36, 19), (16.83, 1), (4.89, 11), (8.98, 2), (-0.48, 20), (3.65, 6), (7.55, 1), (4.77, 3)])
+_n44 = _W44['Nutley']; check('the 2024 bill with and without the moved sewer cost', (round(100*(_n44[2024]['whole_bill']/_n44[2023]['whole_bill'] - 1), 2), round(100*((_n44[2024]['whole_bill'] + _MOVED[2024])/_n44[2023]['whole_bill'] - 1), 2)), (2.05, 4.29))
+for p, w in ((18, 'while the municipal side goes down a little bit'), (18, "it's just right pocket/left pocket"), (19, 'because under the rules, it has to'), (20, 'the municipal budget is up 3.69 percent')): packet('2021-08-17_minutes', p, w)
+for w in ('the allocation of aid to the School and County was not possible', 'a distortive impact when comparing tax rate changes'): quote('undated_financial_2021_Adopted_Budget_Presentation_faed01.pdf', 3, w)
+# BP2 last-minute cuts and who paid for them
+_cut44 = _r44('last_minute_cuts.csv')
+for x in _cut44:
+    for k, f, p in (('first_levy', 'first_file', 'first_page'), ('final_levy', 'final_file', 'final_page')):
+        if f'{float(x[k]):,.2f}' not in page(x[f], int(x[p])): bad.append(f"last-minute cuts {x['budget_year']}: {x[k]} not on the page")
+    if x['words'] and x['words_page'].isdigit(): quote(x['words_file'], int(x['words_page']), x['words'])
+_sum44 = lambda a, b: (round(sum(float(x['cut']) for x in _cut44 if a <= int(x['budget_year']) <= b), 2), sum(float(x['moved_to_another_bill']) for x in _cut44 if a <= int(x['budget_year']) <= b))
+check('cuts and the part moved', (_sum44(2021, 2025), _sum44(2017, 2025)), ((4783213.0, 2811679.0), (6358194.95, 3287679.0)))
+check('shares, and without 2021', tuple(round(100*b/a, 1) for a, b in (_sum44(2021, 2025), _sum44(2017, 2025), _sum44(2022, 2025))), (58.8, 51.7, 44.6))
+packet('2017-09-05_resolution', 1, 'Reimbursement for School Crossing Guards 0 476'); packet('2023-06-08_resolution', 1, 'BOE Contribution for Crossing Guards 0.00 300,000.00')
+for v in ('2,149,142', '2,386,142'): check(f'2024 sewer rents {v}', any(v in page(f, p) for f in FILES if f.startswith('2024-06-18_resolution') for p in range(11, 15)), True)
+# BP3 when each budget was first shown
+for x in _r44('budget_first_shown.csv'):
+    quote(x['source_file'], int(x['page']), x['words'])
+    if x['election_day']: check(f"days before the {x['budget_year']} election", int(x['days_before_election']), (dt.date.fromisoformat(x['election_day']) - dt.date.fromisoformat(x['budget_introduced'])).days)
+check('election budgets', [int(x['days_before_election']) for x in _r44('budget_first_shown.csv') if x['election_day']], [56, 35, 21, 7, -7])
+check('latest first showing in 19 years', max((x['budget_introduced'][5:], x['budget_year']) for x in _r44('budget_first_shown.csv')), ('05-21', '2024'))
+# BP4 which way the mistakes lean
+from math import comb
+_e44 = _r44('direction_of_errors.csv'); _labels44('direction_of_errors.csv', [x['finding'] for x in _e44])
+_wr = [x for x in _e44 if x['result'] in ('Wrong or incomplete', 'Partly right')]
+_lean = lambda kind: tuple(sum(x['kind'] == kind and x['leans'] == l for x in _wr) for l in ("Helps the Township's case", 'Hurts it', 'Neither'))
+check('leans', [_lean(k) for k in ('Told to residents', 'Asked residents for money', 'State form, something at stake', 'Routine form', 'Other paperwork')], [(47, 0, 1), (3, 0, 0), (11, 0, 0), (5, 4, 1), (0, 0, 9)])
+check('held up, and could not be tested', tuple(sum(x['result'] == r for x in _e44) for r in ('Held up', "Can't tell")), (13, 4))
+check('chance of that split between the two kinds of form', round(comb(9, 4)/comb(20, 4), 3), 0.026)
+# BP5 who is watching
+_w44 = _r44('who_is_watching.csv'); _labels44('who_is_watching.csv', [x['finding'] for x in _w44])
+check('normal results by who checks', [(sum(x['who_checks'] == g and x['result'] == 'Checked out as normal' for x in _w44), sum(x['who_checks'] == g for x in _w44)) for g in dict.fromkeys(x['who_checks'] for x in _w44)], [(10, 14), (5, 23), (9, 45)])
+check('reports named', [x['report'] for x in _w44 if not os.path.exists(os.path.join(HERE, x['report']))], [])
+# BP6 do the weak ties add up? Each firm is compared with the 50 firms nearest in size (30 for professional firms only)
+_t44 = _r44('tie_test_rows.csv')
+def _tie44(rows, pick, n):
+    R = sorted(rows, key=lambda r: (float(r['paid_2016_to_2026']), -int(r['firm_no']))); X = {r['firm_no'] for r in R if pick(r)}
+    P = []
+    for i, r in enumerate(R):
+        if r['firm_no'] in X:
+            near = [o['gift_tie'] == 'yes' for o in R[max(0, i-n):i+n+1] if o['firm_no'] not in X]; P.append(sum(near)/len(near))
+    hit = sum(r['gift_tie'] == 'yes' for r in R if r['firm_no'] in X); D = [1.0]
+    for p in P: D = [(D[j] if j < len(D) else 0)*(1-p) + (D[j-1]*p if j else 0) for j in range(len(D)+1)]
+    return len(X), hit, round(sum(P), 1), round(sum(D[hit:]), 3)
+_is = lambda k: (lambda r: r[k] == 'yes'); _pro = [r for r in _t44 if r['professional_work'] == 'yes']; _con = [r for r in _t44 if r['professional_work'] == 'no']
+_any = lambda r: any(r[k] == 'yes' for k in ('emergency', 'voted_late', 'just_under_limit', 'neighboring_orders', 'several_large_orders', 'vendor_not_named', 'confirmed_later'))
+_g44 = [(n, v, *_tie44(rows, pick, k)) for n, v, rows, pick, k in (
+    ('Emergency award', 'All firms with a vote', _t44, _is('emergency'), 25), ('Contract voted after it began', 'All firms with a vote', _t44, _is('voted_late'), 25),
+    ('Contract voted after it began', 'Professional firms only', _pro, _is('voted_late'), 15), ('Change order', 'All firms with a vote', _t44, _is('change_order'), 25),
+    ('Change order', 'Professional firms only', _pro, _is('change_order'), 15), ('Change order', 'Other contractors only', _con, _is('change_order'), 15),
+    ('Order just under the bid limit', 'All firms with a vote', _t44, _is('just_under_limit'), 25), ('Back-to-back orders past the limit', 'All firms with a vote', _t44, _is('neighboring_orders'), 25),
+    ('Large order, vendor never named', 'All firms with a vote', _t44, _is('vendor_not_named'), 25), ('Any of these except change orders', 'All firms with a vote', _t44, _any, 25))]
+save('tie_group_test.csv', ['exception', 'compared_with', 'firms', 'with_a_gift_tie', 'expected_by_chance', 'chance_of_this_many_or_more'], _g44)
+print('tie test', [(a[:12], b[:5], *r) for a, b, *r in _g44])
+check('firms in the tie test', (len(_t44), sum(r['gift_tie'] == 'yes' for r in _t44), len(_pro), sum(r['gift_tie'] == 'yes' for r in _pro)), (286, 15, 76, 10))
+# BP7 money with a label, BP8 State aid
+for x in _r44('labelled_money.csv'):
+    if x['figure_in_report'] not in open(os.path.join(HERE, x['report'])).read(): bad.append(f"labelled money: {x['figure_in_report']} is not in {x['report']}")
+_labels44('labelled_money.csv', [x['finding'] for x in _r44('labelled_money.csv')])
+check('labelled money by pattern', [(p, sum(x['pattern'] == p for x in _r44('labelled_money.csv'))) for p in ('Sitting', 'Used for something else', 'Drained', 'Not collected')], [('Sitting', 9), ('Used for something else', 5), ('Drained', 1), ('Not collected', 1)])
+quote('undated_financial_2026_Adopted_Municipal_Budget_Presentation_with_Certified_Tax_Rate_b0b9f4.pdf', 20, 'it has doubled since 2015')
+for f, p, v in (('undated_financial_2015_Adopted_Municipal_Budget_7cea48.pdf', 12, '8,147,630'), ('undated_financial_2026_Adopted_Municipal_Budget_7efcce.pdf', 18, '5,310,204.37')): quote(f, p, v)
+check('State aid, 2015 to 2026', (192939 + 2454691, 192939 + 2454691 + 5500000, round(100*(5310204.37/8147630 - 1)), round(5310204.37/2647630, 1), round(100*(5310204.37/(8147630 - 2627340 - 935700) - 1))), (2647630, 8147630, -35, 2.0, 16))
+_sh44 = {x['year']: x for x in _r44('shared_aid_by_year.csv')}; _nl44 = {x['year']: x for x in _r44('essex_levy_by_year.csv') if x['town'] == 'Nutley'}
+check('share of the 2021 school and county jump that was aid no longer shared', [round(100*(float(_sh44['2020']['passed_to_'+a]) - float(_sh44['2021']['passed_to_'+a]))/(float(_nl44['2021'][b]) - float(_nl44['2020'][b]))) for a, b in (('schools', 'school'), ('county', 'county'))], [34, 34])
+# the map of every finding, and the papers that would settle most
+_m44 = _r44('finding_map.csv'); check('every finding is on the map once', sorted(x['finding'] for x in _m44) == sorted(_lab44), True)
+_HB = ['Not shown', 'Two versions', 'Limit or step skipped', 'Tie not mentioned', 'Moved or parked', 'Out of order', 'Background']
+_ha = [(a, sum(x['area'] == a for x in _m44), *[sum(x['area'] == a and h in (x['main_habit'], x['second_habit']) for x in _m44) for h in _HB]) for a in sorted({x['area'] for x in _m44}, key=lambda a: (-sum(x['area'] == a for x in _m44), a))]
+save('habit_by_area.csv', ['area', 'findings'] + [h.lower().replace(' ', '_') for h in _HB], _ha)
+check('areas where each habit appears', [sum(r[i] > 0 for r in _ha) for i in range(2, 9)], [15, 14, 11, 7, 9, 9, 13])
+print('habits', {h: sum(r[i+2] for r in _ha) for i, h in enumerate(_HB)}, 'least not shown', min(r[2] for r in _ha))
+_p44 = _r44('papers_that_settle_most.csv'); _pl = [l for x in _p44 for l in x['findings'].split()]; _labels44('papers_that_settle_most.csv', _pl)
+check('papers', (len(_p44), len(_pl), len(set(_pl)), [x['paper'] for x in _p44 if int(x['how_many']) != len(x['findings'].split())]), (12, 82, 82, []))
+_labels44('unsure_connections.csv', []); check('unsure connections', (len(_r44('unsure_connections.csv')), [x['report'] for x in _r44('unsure_connections.csv') if not os.path.exists(os.path.join(HERE, x['report']))]), (13, []))
+check('round payments fit $80 an hour', [(r, all(round(a/r*2, 6) % 1 == 0 for a in (2880, 2400, 2800, 3640, 3840))) for r in range(40, 151, 5) if all(round(a/r*2, 6) % 1 == 0 for a in (2880, 2400, 2800, 3640, 3840))], [(40, True), (80, True)])
+# the departments side by side
+_ac44 = collections.Counter(x['introduced_by'] for x in _r44('award_certifications.csv')); _nc44 = collections.Counter(x['introduced_by'] for x in _r44('award_certifications.csv') if x['says_finance_chief_certified_or_will'] != 'yes')
+_lt44 = collections.Counter(x['introduced_by'] for x in _r44('late_start_contracts.csv')); _em44 = collections.Counter(x['introduced_by'].title() for x in _r44('emergency_contracts.csv'))
+_dp44 = [(c, _ac44[c], _nc44[c], _lt44[c], _em44[c]) for c in ('Tucci', 'Scarpelli', 'Evans', 'Petracco', 'Kelly')]
+save('commissioners_side_by_side.csv', ['commissioner', 'new_contracts_read', 'with_no_money_certificate', 'voted_a_month_or_more_late', 'emergency_awards'], _dp44)
+check('commissioners side by side', _dp44, [('Tucci', 74, 7, 16, 4), ('Scarpelli', 36, 0, 13, 0), ('Evans', 15, 0, 10, 4), ('Petracco', 10, 0, 12, 3), ('Kelly', 9, 0, 2, 0)])
+_nn44 = collections.Counter(); _na44 = collections.Counter()
+for x in _r44('large_orders_vendor_not_named.csv'): _nn44[x['department']] += 1; _na44[x['department']] += float(x['total'])
+check('large orders with no vendor named, by department', (sum(_nn44.values()), _nn44['Public Safety'], _nn44['Parks and Public Property'], _nn44['Public Works']), (56, 22, 21, 10))
+# every finding cited in the report exists, and its tables are filled with the figures above
+_bp44 = open(os.path.join(HERE, 'THE_BIG_PICTURE.md')).read()
+_labels44('THE_BIG_PICTURE.md', re.findall(r'\[([A-Z]{1,9}|[A-Z]{2}\d+[a-z]?)\]\(', _bp44))
+for w in ('27.6%', '7th', '59%', '$2,811,679', '$4,783,213', '$1,674,679', '$5,243,724', '35%', '$8,147,630', '264 findings'): check(f'big picture says {w}', w in _bp44, True)
 
 # ---------- twenty-sixth review: WEIGHTS_AND_DATA_FIXES.md ----------
 # (_BL is worked out before the test table above is saved; see bill_list_totals)

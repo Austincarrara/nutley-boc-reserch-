@@ -15,7 +15,7 @@ Twenty questions, ready to read aloud. Pick **one or two**. The next meetings ar
 | | Question | Letter |
 |---:|---|---:|
 | 1 | "The December 31 agenda amended the Prism agreement without saying how. What changed, and will you post the agreement with every amendment?" | [9](letters/09-rescue-money-and-data-center.md) |
-| 2 | "What will the new water and sewer rates cost a home that uses very little water, and where can residents read the rate study?" | [9](letters/09-rescue-money-and-data-center.md) |
+| 2 | "For an average home, what did property tax, water and sewer cost together in 2023, and what will they cost under the new rates? Where can residents read the rate study?" | [9](letters/09-rescue-money-and-data-center.md) |
 | 3 | "The deadline to spend the federal rescue money was December 31. Was the $108,700 for the soil cleanup spent, and which contract signed by the end of 2024 covers it?" | [9](letters/09-rescue-money-and-data-center.md) |
 
 ## Money

@@ -27,7 +27,7 @@ All six leave out two things the form asked for by name: commissioners' health c
 | 2020 | $4,100,000 | $3,250,000 | $6,264,513 | $11,346,648 |
 | 2021 | $3,250,000 | $162,500 | $6,605,370 | $12,602,068 |
 
-The awards are from the State's page. The Township also got $2,750,000 in 2014 and $5,500,000 in 2015. In 2021 most of the aid became a regular yearly payment of $2.6 million, which is why the 2021 award looks small. Evans said about half of the $28 million went to the schools (August 17, 2021, p.19).
+The awards are from the State's page. The Township also got $2,750,000 in 2014 and $5,500,000 in 2015. In 2021 most of the aid became a regular yearly payment of $2.6 million, which is why the 2021 award looks small. Evans said about half of the $28 million went to the schools (August 17, 2021, p.19). Sharing stopped that month. The Township's slides said it "was not possible" once the aid became permanent. That explains about a third of the jump in the school and county tax lines that year ([BP1](THE_BIG_PICTURE.md#bp1-the-municipal-tax-line-looks-smaller-than-it-is)).
 
 ## BBBBB. Two answers the records don't support
 

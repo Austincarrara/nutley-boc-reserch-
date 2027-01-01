@@ -1,6 +1,6 @@
 # How to read the evidence
 
-What we have collected, eleven ways to read it, and how to test a suspicion yourself. Written December 25, 2026, as part of the twenty-eighth review, with three ways added in the twenty-ninth. The results are in [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md).
+What we have collected, seventeen ways to read it, and how to test a suspicion yourself. Written December 25, 2026, as part of the twenty-eighth review, with three ways added in the twenty-ninth and six in the forty-fourth. The results are in [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md) and [THE_BIG_PICTURE.md](THE_BIG_PICTURE.md).
 
 ## What we have
 
@@ -22,7 +22,7 @@ News reports, company statements and other towns' records show what outsiders sa
 
 **The strongest links are numbers:** purchase orders, resolution numbers, vehicle IDs, and block and lot. **The weakest link is a name.**
 
-## Eleven ways to read it
+## Seventeen ways to read it
 
 ### 1. Put every step in date order
 
@@ -91,6 +91,42 @@ Then look for facts that fit only one of them. A fact that fits both tells you n
 - **Shows:** when "it looks normal" means nothing.
 - **Example:** I once reported that nearly every vote was on the agenda. But I had used the final agenda, which already includes most last-minute additions.
 - **Blind spot:** it only works if you look for the weakness on purpose.
+
+### 12. Follow the whole bill, not one line
+
+- **Shows:** whether a cost was cut or only moved.
+- **Example:** Nutley's municipal tax line grew 10.2% from 2018 to 2025. Undo two changes, and it grew 27.6% ([BP1](THE_BIG_PICTURE.md#bp1-the-municipal-tax-line-looks-smaller-than-it-is)).
+- **Blind spot:** other towns may have moved costs too.
+
+### 13. Ask which way the mistakes lean
+
+- **Shows:** carelessness, which falls both ways, or something that pulls one way.
+- **Example:** ten routine forms had mistakes in both directions. Eleven forms with money or limits at stake all leaned the Township's way.
+- **Blind spot:** it only works if you pick what to test before you know the answer.
+
+### 14. Ask who is watching
+
+- **Shows:** where problems can sit unnoticed.
+- **Example:** 10 of 14 items that outsiders check with their own records were normal. So were 9 of 45 that nobody outside sees.
+- **Blind spot:** I sorted these after I knew the results.
+
+### 15. Add up the weak ties
+
+- **Shows:** whether ties that prove nothing alone mean something together.
+- **Example:** 7 of 62 firms that got an exception had a campaign-gift tie. Chance predicts about 4, so gifts don't explain most of it.
+- **Blind spot:** compare firms with similar firms. My first try didn't, and made the ties look far stronger.
+
+### 16. Set the dates beside an election
+
+- **Shows:** what voters could know before they voted.
+- **Example:** the 2024 budget was introduced a week after the election. In the four before, it came first.
+- **Blind spot:** five elections are too few to prove a habit.
+
+### 17. Write down what would prove you wrong
+
+- **Shows:** whether your reading is a real claim or only a feeling.
+- **Example:** [five predictions](THE_BIG_PICTURE.md#five-predictions-that-could-prove-me-wrong) to check against what the Board does next.
+- **Blind spot:** a few right guesses can still be luck.
 
 **One idea that failed.** I tried measuring how much was said before each vote. The minutes are too uneven from year to year, so I didn't use it.
 

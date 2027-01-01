@@ -1,12 +1,14 @@
 # Action plan: what to do next
 
-Written December 25, 2026, and updated January 1, 2027. This turns the forty-three reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
+Written December 25, 2026, and updated January 1, 2027. This turns the forty-four reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
 
 ## At the next Board meeting
 
 **The Board meets Tuesday, January 5 and Tuesday, January 19, 2027, both at 7:00 p.m.** The second includes the public hearing on the new water and sewer rates. Check the Township's website first, in case a date changes. If you can ask only one question, use this one:
 
 > "The December 31 agenda amended the Prism agreement without saying how. What changed, and will you post the agreement with every amendment?"
+
+On January 19, before the vote on the rates, ask for one number: what property tax, water and sewer cost an average home together in 2023, and what they will cost now ([why](THE_BIG_PICTURE.md)).
 
 All twenty questions, sorted by topic and ready to read aloud, are in [QUESTIONS_TO_ASK.md](QUESTIONS_TO_ASK.md). Each one names the letter that asks for the same thing in writing.
 
@@ -21,7 +23,7 @@ All twenty questions, sorted by topic and ready to read aloud, are in [QUESTIONS
 
 ## The strongest findings, in order
 
-This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 36 are at the end only because they were added later. By score they rank 1st, 18th, 39th, 6th, 64th, 15th, 76th, 65th, 29th, 11th, 14th, 34th, 10th, 140th, 42nd, 75th, 17th, 143rd and 160th.
+This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 36 are at the end only because they were added later. By score they rank 1st, 18th, 37th, 6th, 65th, 15th, 78th, 66th, 30th, 11th, 14th, 40th, 10th, 140th, 42nd, 76th, 17th, 147th and 164th.
 
 | | Finding | What would settle it | If it's innocent | If it isn't |
 |---|---|---|---|---|

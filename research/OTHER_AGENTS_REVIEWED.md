@@ -187,16 +187,19 @@ Equal amounts can be chance. The ledger for ORD 3527 would settle it.
 
 | Year | Budgeted from the schools | Received |
 |---|---:|---:|
+| 2017 | $476,000 | $437,715, in 2018 |
 | 2022 | $300,000 | $300,000 |
 | 2023 | $300,000 | $0 |
 | 2025 | $300,000 | $300,000 |
 | 2026 | $0 | |
 
-- **2023.** The Board added the $300,000 on June 8 (RES 127-23). The audit shows none arrived that year, and I found none in the next.
+- **2023.** The Board added the $300,000 on June 8 (RES 127-23). The audit shows none arrived that year, and I found none in the next. Evans credited that night's cut to Public Safety and legal costs (minutes p.17), and nobody mentioned the schools' money.
 - **2026, one reason.** The budget slides: "The Board of Education discontinued its $300,000 crossing guard contribution --a BOE decision that added $30.00 to the average municipal tax bill" (p.5).
 - **2026, another reason.** The Mayor's June 11 address: "As a way to financially assist the BOE's financial struggles, the BOC took on the cost of providing crossing guards."
 
 One blames the schools for a tax rise. The other calls it the Board's help. Both can be partly true, but residents got whichever version they happened to read.
+
+**The wider pattern.** In 2017, 2022, 2023 and 2025 this money was counted on to lower the Township's tax line at the last minute ([BP2](THE_BIG_PICTURE.md#bp2-who-paid-for-the-last-minute-tax-cuts)). *Added January 1, 2027.*
 
 Tables: [`data/one_nutley_money.csv`](data/one_nutley_money.csv) and [`data/crossing_guard_money.csv`](data/crossing_guard_money.csv).
 
