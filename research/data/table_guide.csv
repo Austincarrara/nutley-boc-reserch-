@@ -122,7 +122,7 @@ meeting_recordings_2026.csv,19,"Links to recordings of 19 meetings in 2026, and 
 meetings_without_minutes.csv,55,"Every meeting since 2014 with no minutes posted, the vote to approve them, any recording, and what to listen for",MEETINGS_WITHOUT_MINUTES.md,rebuilt by the script
 minutes_posted_by_year.csv,13,Meetings held and minutes posted in each year since 2014,MEETINGS_WITHOUT_MINUTES.md,rebuilt by the script
 missing_records_estimated.csv,12,"What the missing lists and votes probably hold, how I estimated it and how far to trust it",WEIGHTS_AND_DATA_FIXES.md,rebuilt by the script
-mistake_evidence.csv,68,"Every mistake I have logged, tagged by what went wrong. The evidence weights use these counts",OTHER_AGENTS_REVIEWED.md; WEIGHTS_AND_DATA_FIXES.md,made by hand
+mistake_evidence.csv,69,"Every mistake I have logged, tagged by what went wrong. The evidence weights use these counts",OTHER_AGENTS_REVIEWED.md; WEIGHTS_AND_DATA_FIXES.md,made by hand
 near_limit_orders.csv,23,"Orders within 3.5% under Nutley's own bid limit, 2015 to 2026",SUGGESTED_QUERIES_TESTED.md,rebuilt by the script
 near_twin_vehicles.csv,8,Vehicles of the same kind in both a sale and a claim with different ID numbers,PATTERNS_AND_PRICES.md,rebuilt by the script
 neighbor_growth.csv,19,"Municipal tax and water and sewer money for 19 Essex towns, 2018 to 2025, from State data",NUTLEY_BESIDE_ITS_NEIGHBORS.md,made by hand

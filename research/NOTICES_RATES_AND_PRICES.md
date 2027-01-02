@@ -82,7 +82,7 @@ Table: [rate_versions.csv](data/rate_versions.csv). See [finding BBB](HOUSING_SE
 
 **The Board votes on January 19, but the new rates are written to start on January 1.** The December 1 texts of ORD 3634 (p.3) and ORD 3635 (p.4) say the changes "shall be retroactive and shall apply to all water and sewer billing periods commencing on or after January 1, 2027".
 
-State law says an ordinance in Nutley's form of government can't take effect "before 20 days from the time of its final passage" (N.J.S.A. 40:74-4). If the rates pass on January 19, the earliest start is February 8.
+State law says an ordinance in Nutley's form of government can't take effect "before 20 days from the time of its final passage" (N.J.S.A. 40:74-4). If the rates pass on January 19, the earliest start is February 8. The law makes an exception for an urgent ordinance that says why it is urgent and passes by two-thirds. Neither December 1 text claims that.
 
 **A State appeals court has struck this down before.** In September 1970 the Borough of Oakland, in Bergen County, raised its water rates back to July 1. Residents sued. In [*Daniel v. Borough of Oakland*](https://hallapproved.com/nj/cases/appeals/1973/7394801/) (1973) the court said the ordinance, "insofar as it mandated retroactive operation, was invalid". It gave two reasons:
 

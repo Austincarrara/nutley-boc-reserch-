@@ -78,6 +78,8 @@ The court also set a limit that helps applicants. Asking for corrections, or for
 
 **When the ban could start.** In a town with Nutley's form of government, no ordinance takes effect "before 20 days from the time of its final passage" (40:74-4). Twenty days after April 7 is April 27. A zoning change must also be filed with the county planning board first (40:55D-16).
 
+The rule has exceptions. An urgent ordinance can start sooner if it states its urgency and passes by two-thirds, or if another State law sets the date. The posted text of ORD 3608 states no urgency. It gives no start date at all, and doesn't say what happens to applications already filed. *Added January 2, 2027: my first version left these exceptions out.*
+
 **What was missing.** The Township's letter of May 6, 2026 is headed "REVISED". It turns down a zoning permit and lists items missing from the site plan checklist (application file, pp.1–2):
 
 - 23 copies of the plans

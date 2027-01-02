@@ -24,7 +24,7 @@ The letters are drafts, [one page each](letters/README.md). None has been sent.
 **New in this round, and two parts have dates:**
 
 - **January 19: the new water and sewer rates reach back to January 1.** A State appeals court struck down back-dated water rates in 1973 ([EF2](NOTICES_RATES_AND_PRICES.md#ef2-the-new-rates-reach-back-to-january-1)). [Letter 35](letters/35-water-rates-start-date.md) should go out by January 6.
-- **January 6: the Washington Avenue warehouse hearing.** The application came in on the day warehouses were banned, with required items missing by the Township's own list ([WASHINGTON_AVENUE_WAREHOUSE.md](WASHINGTON_AVENUE_WAREHOUSE.md)).
+- **January 6: the Washington Avenue warehouse hearing.** The application came in on the day warehouses were banned. A month later the Township listed required items it was missing ([WASHINGTON_AVENUE_WAREHOUSE.md](WASHINGTON_AVENUE_WAREHOUSE.md)).
 - **What is odd here, and what is normal next door.** Nutley moved more cost onto its water and sewer bill than any of 17 other Essex towns. But votes without a "no" are just as common in Belleville ([NUTLEY_BESIDE_ITS_NEIGHBORS.md](NUTLEY_BESIDE_ITS_NEIGHBORS.md)).
 - **The Township's own plan said to buy the pool club and end warehouses.** Neither happened when it counted ([THE_TOWNS_OWN_PLAN.md](THE_TOWNS_OWN_PLAN.md)).
 

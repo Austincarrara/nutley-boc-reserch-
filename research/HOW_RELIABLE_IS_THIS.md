@@ -6,7 +6,7 @@ Written December 25, 2026, as the twenty-fifth review, and updated in each revie
 
 - **Copying figures and votes: reliable.** Almost every payment and every vote sheet I tested matches its page.
 - **Having every payment: it wasn't, and now it nearly is.** About $12.2 million of payments were missing from the data. They are now added back, and 246 of 257 bill lists match their own printed totals.
-- **Working out what they mean: less reliable.** I found at least sixty-eight mistakes in my own work, thirty-three of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
+- **Working out what they mean: less reliable.** I found at least sixty-nine mistakes in my own work, thirty-four of them already published, and corrected them. Most came from what I compared, searched for or assumed, not from misreading a number.
 - **"Not found" is the weakest kind of claim here.** Many recent votes and minutes aren't posted, so it often means only that.
 
 ## What I tested
@@ -120,6 +120,7 @@ Each one is tagged by what went wrong in [`data/mistake_evidence.csv`](data/mist
 | Homes on the Roche land contradict the Master Plan (caught before publishing) | The Planning Board changed the plan's housing chapter in 2024 | I read the 2012 plan and not the later amendment | Look for amendments before calling something a contradiction |
 | "Remains valid" in the 2022 review means nothing was done (caught before publishing) | It means the review doesn't say | I read more into a sentence than it holds | Report what a paper says, and what it leaves out |
 | Nutley's missing rule against hiring relatives was a new finding (caught before publishing) | An earlier round had covered it | I didn't search my own reports first | Search these reports before adding to them |
+| No ordinance in Nutley can take effect sooner than 20 days after the vote | There are exceptions, including one for urgent ordinances that say so. The warehouse ban doesn't claim it, so the date holds | I quoted the rule and not its exceptions | Read the exceptions first, every time |
 
 ## What I left out, and where it is
 
