@@ -1,6 +1,6 @@
 # The big picture
 
-Forty-fourth review, January 1, 2027. What do the Board's actions add up to? I read all the findings together, looked at them in ways I hadn't tried, and retested the connections I couldn't prove.
+Forty-fourth review, January 1, 2027, updated in the forty-fifth (January 2). What do the Board's actions add up to? I read all the findings together, looked at them in ways I hadn't tried, and retested the connections I couldn't prove.
 
 ## The answer
 
@@ -10,7 +10,7 @@ This is an inference from the whole record. I'm fairly confident about the patte
 
 | What I tested | Result | Finding |
 |---|---|---|
-| Undo two changes to the municipal tax line | It grew 27.6% from 2018 to 2025, not 10.2%. That is 7th of 22 Essex towns, not 20th | [BP1](#bp1-the-municipal-tax-line-looks-smaller-than-it-is) |
+| Undo two changes to the municipal tax line | It grew 27.6% from 2018 to 2025, not 10.2%. Count every town's water and sewer money the same way, and Nutley goes from 16th of 18 to 9th | [BP1](#bp1-the-municipal-tax-line-looks-smaller-than-it-is) |
 | Follow each last-minute tax cut to its source | 59% of the $4.8 million cut from 2021 to 2025 was to be paid on another bill | [BP2](#bp2-who-paid-for-the-last-minute-tax-cuts) |
 | Set budgets beside elections | The 2024 budget was introduced a week after the vote. In the four elections before that, the budget came first | [BP3](#bp3-the-2024-budget-came-out-a-week-after-the-election) |
 | Ask which way the mistakes lean | With something at stake, almost always the Township's way. On routine forms, both ways | [BP4](#bp4-which-way-the-mistakes-lean) |
@@ -31,11 +31,21 @@ A Nutley tax bill has three main parts: municipal, school and county. The Board 
 | Growth, 2018 to 2025 | Nutley | Place among 22 Essex towns |
 |---|---:|---:|
 | Municipal tax, as printed | 10.2% | 20th |
-| **With both changes undone** | **27.6%** | **7th** |
+| **With both changes undone** | **27.6%** | 7th, with only Nutley adjusted |
 | School tax, as printed | 24.0% | 4th |
 | Before the shared State aid | 19.7% | 10th |
 | Whole tax bill, as printed | 17.0% | 11th |
-| With the moved sewer cost | 21.5% | 6th |
+| With the moved sewer cost | 21.5% | 6th, with only Nutley adjusted |
+
+**A fairer test, treating every town alike.** I added each town's water and sewer money to its municipal tax. Eighteen towns have the data ([NB1](NUTLEY_BESIDE_ITS_NEIGHBORS.md#nb1-costs-on-the-water-and-sewer-bill)):
+
+| Growth, 2018 to 2025 | Nutley | Place among 18 Essex towns |
+|---|---:|---:|
+| Municipal tax alone | 11.4% | 16th |
+| **Tax plus water and sewer money** | **26.1%** | **9th** |
+| The same, with the State aid change undone for Nutley | 29.8% | 5th |
+
+None of the 17 other towns with data moved as much of the cost onto its water and sewer bill. *Corrected January 2, 2027: I had led with 7th of 22, which adjusted only Nutley and overstated its place.*
 
 **What it means.** The municipal line looked almost flat, and the schools looked like the cause of rising taxes. Part of both came from where money and costs were placed. A July 2024 Township post said the tax rate rise was "2.05 percent". It didn't mention that sewer costs had just moved to another bill. With them, the whole bill rose about 4.3%.
 
@@ -44,7 +54,7 @@ A Nutley tax bill has three main parts: municipal, school and county. The Board 
 **In fairness**
 - **The 2021 change was explained, and may not have been a choice.** That August Evans told residents the municipal side "is up 3.69 percent" once adjusted, and called the change "just right pocket/left pocket" (minutes pp.18–20). The slides said sharing "was not possible" once the aid became permanent, and that it has "a distortive impact when comparing tax rate changes" (p.3).
 - The 2024 budget slides list the sewer transfer.
-- Other towns may have moved costs too. I adjusted only Nutley.
+- Treated like its neighbors, Nutley is in the middle, not near the top.
 - The Township said it was the only one of 18 comparable towns that paid for sewers entirely through property tax.
 
 **What would settle it:** which Essex towns bill sewers separately, and since when. Tables: [`data/whole_bill_rankings.csv`](data/whole_bill_rankings.csv), [`data/essex_levy_by_year.csv`](data/essex_levy_by_year.csv), [`data/shared_aid_by_year.csv`](data/shared_aid_by_year.csv).
@@ -197,7 +207,7 @@ Each step had a public reason. Seen together, the same squeeze moves from bill t
 | Telling residents, or keeping options open | Options | 12 agreements voted on, none posted ([YYYYY](HOW_IT_UNFOLDED.md)) | Evans gave residents the higher first tax figures in five budgets |
 | Doing it fast, or in order | Fast | 53 contracts approved a month or more after they began ([DDDDDD](WHAT_RESIDENTS_COULD_SEE.md)) | 139 of 146 new contracts certified the money first |
 | Testing the price, or staying with a known firm | The known firm | No road award says how many firms bid ([JJJ](OVERLAP_MAP.md)) | Roads do go out to sealed bids |
-| Disagreeing in public, or speaking with one voice | One voice | No "no" in 9,623 votes ([XXXXX](HOW_IT_UNFOLDED.md)) | Kelly's "no" in September 2026 |
+| Disagreeing in public, or speaking with one voice | One voice | No "no" in 9,623 votes ([XXXXX](HOW_IT_UNFOLDED.md)) | Kelly's "no" in September 2026. Belleville's council rarely splits either, so this row is weak ([NB4](NUTLEY_BESIDE_ITS_NEIGHBORS.md#nb4-votes-without-a-no)) |
 | A stated promise, or control of the outcome | Control | Franklin Avenue, bought to stop apartments, now has 158 approved ([FRANKLIN_AVENUE_LAND.md](FRANKLIN_AVENUE_LAND.md)) | The Board did choose the builder and the terms |
 
 **No single commissioner explains it.** Contracts approved late came from all five: Tucci 16, Scarpelli 13, Petracco 12, Evans 10, Kelly 2. Emergency awards came from three of the five and one former member. The exception is missing money certificates. All seven were Tucci's ([UUUUU](HOW_IT_UNFOLDED.md)). Table: [`data/commissioners_side_by_side.csv`](data/commissioners_side_by_side.csv).
@@ -210,22 +220,35 @@ Each step had a public reason. Seen together, the same squeeze moves from bill t
 | **Control and convenience** | The Board keeps its choices open, explains late, and keeps the watched number low | **Best.** Signs of it in every area |
 | Favors for people with ties | Tied firms get more exceptions | **Weak.** 7 of 62, where about 4 are expected |
 | Personal gain | Money reaches commissioners, or goes missing | **Little sign.** Cash balances for eight years. Undisclosed interests can't be tested from here |
-| Pressure from outside | Other towns look the same | **Partly.** The whole tax bill grew about as fast as the typical Essex town's. It doesn't explain what residents weren't told |
+| Pressure from outside | Other towns look the same | **Partly.** The whole tax bill grew about as fast as the typical Essex town's, and unanimous votes are common next door. It doesn't explain what residents weren't told |
 
 More than one can be true. My guess is that ties matter less as favors than as comfort: people who know each other may ask fewer questions. Table: [`data/rival_explanations.csv`](data/rival_explanations.csv).
 
+## What the neighbors show
+
+Added January 2, 2027. I compared Nutley with other Essex towns to see which habits are only Nutley's ([full report](NUTLEY_BESIDE_ITS_NEIGHBORS.md)).
+
+| Unusual for Nutley | Normal, or better than most |
+|---|---|
+| The biggest shift of cost onto the water and sewer bill | Votes without a "no" |
+| The only one of 14 Essex towns listing elected officials on the town health plan in 2026 | Low debt payments |
+| 8 of 27 Board meetings in 2026 with minutes online. Belleville has 22 of 24 | Tax deals about as generous as Montclair's |
+| No closed-session notice has named its subject since 2023. Clifton's usually do | Average scores on State checklists |
+
+The left side fits my reading. The right side is a reminder not to read too much into unanimous votes.
+
 ## The same habits in every area
 
-I gave each of the 264 findings an area and one or two habits. The sorting is mine.
+I gave each of the 279 findings an area and one or two habits. The sorting is mine.
 
 | Habit | Areas where it shows, of 15 | Findings |
 |---|---:|---:|
-| Not shown: residents couldn't see it | 15 | 93 |
-| Two versions of one fact | 14 | 64 |
-| A limit or step skipped | 11 | 36 |
+| Not shown: residents couldn't see it | 15 | 99 |
+| Two versions of one fact | 14 | 67 |
+| A limit or step skipped | 11 | 40 |
 | A tie nobody mentioned | 7 | 33 |
-| Money moved or parked | 9 | 30 |
-| Steps out of order | 9 | 20 |
+| Money moved or parked | 9 | 31 |
+| Steps out of order | 11 | 23 |
 
 The first two are nearly everywhere, from park leases to pay to water. Tables: [`data/finding_map.csv`](data/finding_map.csv), [`data/habit_by_area.csv`](data/habit_by_area.csv).
 
@@ -249,7 +272,7 @@ The full list, with the record each needs, is in [`data/unsure_connections.csv`]
 4. The next road awards don't say how many firms bid.
 5. In 2028 the budget is shown before the May 9 election only if the tax rise is small.
 
-If most of these fail, my reading is weaker than I think.
+If most of these fail, my reading is weaker than I think. As of January 2, 2027, none has come due.
 
 ## The papers that would settle the most
 
@@ -269,7 +292,7 @@ Twelve kinds of paper bear on 82 findings. The rest are in [`data/papers_that_se
 - **I chose the questions.** Most findings began because something looked odd, so the whole set leans toward problems.
 - **I sorted the errors, watchers and habits myself.** Another reader could sort some differently. The tables let you redo it.
 - Most 2024 and 2026 minutes aren't posted, so explanations may have been given aloud.
-- I adjusted only Nutley's tax figures. Other towns may have moved costs as well.
+- My first tax comparison adjusted only Nutley. Use the fairer one, which covers 18 of the 22 towns.
 
 ## Sources
 

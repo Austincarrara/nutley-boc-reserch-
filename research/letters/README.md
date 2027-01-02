@@ -1,12 +1,13 @@
 # Letters you can send
 
-Thirty-three drafts, one file each. **None has been sent.** Anyone can use them. You don't need to be a lawyer or give a reason.
+Thirty-five drafts, one file each. **None has been sent.** Anyone can use them. You don't need to be a lawyer or give a reason.
 
 ## Which one first?
 
-1. [Letter 9](09-rescue-money-and-data-center.md). It asks whether the federal rescue money was properly spent by its December 31, 2026 deadline, and what changed in the Prism agreement.
-2. [Letter 1](01-affordable-housing-money.md). It is short, and one receipt could answer it.
-3. Then whichever topic you care about. Send one or two at a time. Short requests are harder to refuse or delay.
+1. [Letter 35](35-water-rates-start-date.md), **by Wednesday, January 6, 2027**. It asks why the new water and sewer rates reach back to January 1. The Board votes on January 19.
+2. [Letter 9](09-rescue-money-and-data-center.md). It asks whether the federal rescue money was properly spent by its December 31, 2026 deadline, and what changed in the Prism agreement.
+3. [Letter 1](01-affordable-housing-money.md). It is short, and one receipt could answer it.
+4. Then whichever topic you care about. Send one or two at a time. Short requests are harder to refuse or delay.
 
 ## How to send one
 
@@ -27,7 +28,7 @@ Thirty-three drafts, one file each. **None has been sent.** Anyone can use them.
 
 You may ask without giving your name, but then you can't appeal a refusal. This comes from the Open Public Records Act (N.J.S.A. 47:1A-5 and 47:1A-6). It isn't legal advice.
 
-## All thirty-three
+## All thirty-five
 
 | | It asks | Goes to |
 |---:|---|---|
@@ -64,5 +65,7 @@ You may ask without giving your name, but then you can't appeal a refusal. This 
 | 31 | [Who profits from the ON3 tax deals, and what did residents get?](31-who-benefits-on3.md) | Township Clerk |
 | 32 | [Was the One Nutley agreement signed before the schools were paid?](32-one-nutley-school-money.md) | Township Clerk |
 | 33 | [Which votes cover these orders and payments?](33-orders-and-votes.md) | Township Clerk |
+| 34 | [Who accepted the warehouse application, and what happened to the town pool?](34-warehouse-and-ban.md) | Township Clerk |
+| 35 | [Why do the new water and sewer rates reach back to January 1?](35-water-rates-start-date.md) | Township Clerk |
 
 When an answer comes, [What to do with the answers](../ACTION_PLAN.md#what-to-do-with-the-answers) says which office handles what.

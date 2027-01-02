@@ -1,0 +1,14 @@
+town,measure,count,out_of,period,source,note
+Nutley,Board meetings with minutes online,8,27,2026,data/minutes_posted_by_year.csv,"That table says 9 of 28. It counts the February 18 joint meeting, whose posted minutes are the Planning Board's"
+Belleville,Council meetings with minutes online,22,24,2026,https://www.bellevillenj.org/AgendaCenter,"Read January 2, 2027. Missing: November 24 and December 22"
+Nutley,"Votes with a ""no""",1,282,"2026, 20 meetings",The votes table in this project's database,"RES 254-26, September 15. A newsletter reports one more on December 1, which has no posted record"
+Nutley,Votes with an abstention,4,282,"2026, 20 meetings",The votes table in this project's database,
+Nutley,"Votes with a ""no""",0,501,"2025, 24 meetings",The votes table in this project's database,
+Nutley,"Votes with a ""no""",0,354,"2024, 22 meetings",The votes table in this project's database,
+Belleville,"Votes with a ""no""",1,296,"2026, 21 meetings",https://www.bellevillenj.org/AgendaCenter,February 24. One of the 22 sets of minutes could not be read by computer
+Belleville,Votes with an abstention,10,296,"2026, 21 meetings",https://www.bellevillenj.org/AgendaCenter,
+Clifton,"Votes with a ""no""",15,80,"September 2024 to March 2026, 6 meetings",https://www.cliftonnj.org/AgendaCenter,"2 of 13, 5 of 12, 3 of 14, 0 of 18, 3 of 10 and 2 of 13"
+Clifton,Votes with an abstention or a member stepping aside,6,80,"September 2024 to March 2026, 6 meetings",https://www.cliftonnj.org/AgendaCenter,
+Nutley,Closed-session notices that name the subject,0,65,2023 to 2026,data/closed_session_subjects.csv,
+Nutley,Closed-session notices that name the subject,10,298,2009 to 2026,data/closed_session_subjects.csv,
+Clifton,Closed-session subjects that say what they are about,25,31,"September 2024 to March 2026, 6 meetings",https://www.cliftonnj.org/AgendaCenter,"The other six say only ""Personnel"""

@@ -65,7 +65,7 @@ Then look for facts that fit only one of them. A fact that fits both tells you n
 ### 7. Compare with a similar body
 
 - **Shows:** what is normal and what isn't.
-- **Example:** the commissioners cast 9,623 votes without a "no". The school board, over the same months, split at least 8 times.
+- **Example:** the commissioners cast 9,623 votes without a "no". The school board, over the same months, split at least 8 times. But Belleville's council had one "no" in 296 votes in 2026, so one comparison isn't enough ([NB4](NUTLEY_BESIDE_ITS_NEIGHBORS.md#nb4-votes-without-a-no)).
 - **Blind spot:** the two bodies have different sizes and rules.
 
 ### 8. Look for the same names across episodes
@@ -95,7 +95,7 @@ Then look for facts that fit only one of them. A fact that fits both tells you n
 ### 12. Follow the whole bill, not one line
 
 - **Shows:** whether a cost was cut or only moved.
-- **Example:** Nutley's municipal tax line grew 10.2% from 2018 to 2025. Undo two changes, and it grew 27.6% ([BP1](THE_BIG_PICTURE.md#bp1-the-municipal-tax-line-looks-smaller-than-it-is)).
+- **Example:** Nutley's municipal tax line grew 10.2% from 2018 to 2025. Undo two changes, and it grew 27.6% ([BP1](THE_BIG_PICTURE.md#bp1-the-municipal-tax-line-looks-smaller-than-it-is)). Then adjust the other towns the same way. I skipped that at first, and it overstated Nutley's rank ([NB1](NUTLEY_BESIDE_ITS_NEIGHBORS.md#nb1-costs-on-the-water-and-sewer-bill)).
 - **Blind spot:** other towns may have moved costs too.
 
 ### 13. Ask which way the mistakes lean

@@ -263,3 +263,18 @@ BP5,"Records, minutes and votes",Background,
 BP6,"Gifts, elections and ties",Background,
 BP7,"Debt, savings and trust funds",Moved or parked,
 BP8,Taxes and budgets,Two versions,
+EF2,Water and sewer,Limit or step skipped,Out of order
+EF1,Water and sewer,Out of order,Limit or step skipped
+WH1,"Planning, zoning and other boards",Limit or step skipped,
+WH2,"Planning, zoning and other boards",Not shown,
+WH3,"Planning, zoning and other boards",Out of order,
+WH4,"Planning, zoning and other boards",Two versions,
+WH5,"Planning, zoning and other boards",Two versions,Limit or step skipped
+MP1,Franklin Avenue and other land,Not shown,Two versions
+MP2,"Planning, zoning and other boards",Not shown,
+SV1,Roche campus and Prism,Not shown,
+NB1,Taxes and budgets,Moved or parked,
+NB2,Pay and benefits,Background,
+NB3,"Records, minutes and votes",Not shown,
+NB4,"Records, minutes and votes",Background,
+NB5,"Records, minutes and votes",Not shown,

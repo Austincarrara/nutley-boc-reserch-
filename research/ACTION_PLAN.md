@@ -1,29 +1,32 @@
 # Action plan: what to do next
 
-Written December 25, 2026, and updated January 1, 2027. This turns the forty-four reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
+Written December 25, 2026, and updated January 2, 2027. This turns the forty-five reviews in this folder into a short list of steps. **Nothing here has been sent.** The letters are drafts for you to read, sign and send yourself. This isn't legal advice.
 
-## At the next Board meeting
+## At the next meetings
 
-**The Board meets Tuesday, January 5 and Tuesday, January 19, 2027, both at 7:00 p.m.** The second includes the public hearing on the new water and sewer rates. Check the Township's website first, in case a date changes. If you can ask only one question, use this one:
+| When | Meeting | Ask |
+|---|---|---|
+| Tuesday, January 5, 2027, 7:00 p.m. | Board of Commissioners | "On December 31 the Board amended the Prism agreement, and the text wasn't posted first. Will you post the whole agreement, and which section requires the Board to stay neutral on the data center?" |
+| Wednesday, January 6, 7:00 p.m. | Planning Board, on the Washington Avenue warehouse | "On the day the Galaxy warehouse application was filed, which checklist items were missing, and was a waiver request with it?" |
+| **Tuesday, January 19, 7:00 p.m.** | **Board of Commissioners, final vote on the water and sewer rates** | "Ordinance 3634 says the new water rates are 'retroactive' to January 1. In Daniel v. Oakland, in 1973, a New Jersey appeals court struck down back-dated water rates. Will you start them after the ordinance takes effect instead?" |
 
-> "The December 31 agenda amended the Prism agreement without saying how. What changed, and will you post the agreement with every amendment?"
-
-On January 19, before the vote on the rates, ask for one number: what property tax, water and sewer cost an average home together in 2023, and what they will cost now ([why](THE_BIG_PICTURE.md)).
+**If you can go to only one, go on January 19.** The rates reach every home with a water bill, and the wording can still be changed before the vote ([why it matters](NOTICES_RATES_AND_PRICES.md#ef2-the-new-rates-reach-back-to-january-1)). Check the Township's website first, in case a date or room changes.
 
 All twenty questions, sorted by topic and ready to read aloud, are in [QUESTIONS_TO_ASK.md](QUESTIONS_TO_ASK.md). Each one names the letter that asks for the same thing in writing.
 
 ## What I recommend
 
-1. **Send Letters 1 and 9 first.** Letter 1 asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it. Letter 9 asks whether the federal rescue money was properly spent by its December 31, 2026 deadline, and what changed in the Prism agreement.
-2. **Send Letters 2 to 5, then Letters 8 and 10 to 33, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
-3. **Ask the State what only the State can answer** (Letters 6 and 7).
-4. **Look up the party committees by hand** on the State election commission's site, which blocks automated reading. Check gifts to the Nutley and Essex County committees of both parties from 2018 on, and compare the givers with Township vendors. Nobody has done this yet ([NNNN](PARTY_COMMITTEES_AND_SOURCES.md)).
-5. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
-6. **When a reply comes, add it to this project** and update the matching report, whichever way it points.
+1. **Send Letter 35 by Wednesday, January 6.** It asks why the new rates reach back to January 1. The Township has seven business days to answer, so a later letter may miss the January 19 vote.
+2. **Then send Letters 1 and 9.** Letter 1 asks one narrow question: was the $250,000 for affordable housing ever paid? One receipt settles it. Letter 9 asks whether the federal rescue money was properly spent by its December 31, 2026 deadline, and what changed in the Prism agreement.
+3. **Send Letters 2 to 5, then Letters 8 and 10 to 34, over the next few weeks,** not all at once. Short requests are harder to refuse or delay.
+4. **Ask the State what only the State can answer** (Letters 6 and 7).
+5. **Look up the party committees by hand** on the State election commission's site, which blocks automated reading. Check gifts to the Nutley and Essex County committees of both parties from 2018 on, and compare the givers with Township vendors. Nobody has done this yet ([NNNN](PARTY_COMMITTEES_AND_SOURCES.md)).
+6. **Hold off on accusing anyone** until the records arrive. Each finding below has an innocent explanation that a single document could prove.
+7. **When a reply comes, add it to this project** and update the matching report, whichever way it points.
 
 ## The strongest findings, in order
 
-This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 36 are at the end only because they were added later. By score they rank 1st, 18th, 37th, 6th, 65th, 15th, 78th, 66th, 30th, 11th, 14th, 40th, 10th, 140th, 42nd, 76th, 17th, 147th and 164th.
+This is the order I'd act in. It weighs how solid the records are, how much public money or trust is involved, and whether one document could settle it. For a ranking by score alone, use the `rank` column in [`data/findings_index.csv`](data/findings_index.csv), explained in [WEIGHTS_AND_DATA_FIXES.md](WEIGHTS_AND_DATA_FIXES.md). Rows 18 to 39 are at the end only because they were added later. By score they rank 1st, 18th, 39th, 6th, 65th, 15th, 78th, 66th, 29th, 11th, 14th, 33rd, 10th, 154th, 42nd, 77th, 17th, 158th, 177th, 140th, 141st and 142nd.
 
 | | Finding | What would settle it | If it's innocent | If it isn't |
 |---|---|---|---|---|
@@ -60,9 +63,12 @@ This is the order I'd act in. It weighs how solid the records are, how much publ
 | 31 | The required project plans were blank in 2022 and 2023. The Board then approved $4,974,027 of projects, including two bond ordinances ([AAAAAAAA](WATER_MONEY_AND_SUPPLY.md#aaaaaaaa-no-plan-then-4974027-of-projects)) | The plans as sent to the State, and any amendment | An amendment was filed but not posted | Bonds were approved without the plan State rules call for |
 | 32 | Tucci put a heating contractor on the Zoning Board, then told a resident its work came "through a public bid". Its $1,188,205 storm order was never bid, and I found no award ([RRRRRRRR](OWNERS_SEATS_AND_DISCLOSURES.md#rrrrrrrr-through-a-public-bid)) | The order, the quotes, the emergency certification and the member's disclosures | The storm left no time to bid, and the other jobs were bid | Residents were told something the records don't support |
 | 33 | Evans said the Board "stayed quiet" about the Franklin Avenue land so it would carry no affordable housing. The Board later waived the housing fee too ([DDDDDDDD](FRANKLIN_AVENUE_LAND.md#dddddddd-we-stayed-quiet-about-it)) | The land list given to the housing court, and the waiver application | The land was on the list, and quiet meant normal caution in a lawsuit | The court may have decided without knowing about the land |
-| 34 | The December 31, 2026 agenda amends the Prism agreement without saying how, and no version is posted ([NF1](OTHER_AGENTS_REVIEWED.md#nf1-a-third-change-to-the-prism-agreement)) | The amendment, and any memo on what it changes | A small change, such as a new date | Residents are being kept from the terms of the biggest land deal in town |
+| 34 | The Board changed the Prism agreement on December 31, 2026 without posting the text first, and no version is posted ([NF1](OTHER_AGENTS_REVIEWED.md#nf1-a-third-change-to-the-prism-agreement)) | The amendment, and any memo on what it changes | As reported, it only moves one deadline by six months | Residents are being kept from the terms of the biggest land deal in town |
 | 35 | The engineer's orders passed every vote I can find in five of ten years, by $324,081.57 ([PPPPPPPPP](OTHER_AGENTS_REVIEWED.md#ppppppppp-the-engineer)) | The vote or bond ordinance behind each large order | Bond projects paid for the extra work | Work was ordered past what the Board approved |
 | 36 | The schools were paid $700,000 before the date set to sign the agreement behind it ([RE2](OTHER_AGENTS_REVIEWED.md#re2-paid-first-signed-later)). In 2026, $150,000 was cancelled as unspent after it was listed as paid ([RE1](OTHER_AGENTS_REVIEWED.md#re1-unexpended-after-it-was-paid)) | The signed agreement, and the entries behind RES 155-26 | It was signed earlier, and State aid replaced the $150,000 | Public money moved with no agreement in force |
+| 37 | The new water and sewer rates are written to reach back to January 1, before the January 19 vote. A State appeals court struck down back-dated water rates in 1973 ([EF2](NOTICES_RATES_AND_PRICES.md#ef2-the-new-rates-reach-back-to-january-1)) | The text introduced December 31, and any memo on the start date | The line was taken out, or today's water law allows it | Every customer is charged for weeks the law may not let the Township reach |
+| 38 | The warehouse application was stamped in on the day warehouses were banned, and the Township then listed items it was missing ([WH1](WASHINGTON_AVENUE_WAREHOUSE.md#wh1-was-it-in-time)) | The checklist as first filed, the waiver requests and the fee receipts, each with its date | The missing items arrived, or were waived, in time | A project the town had banned may be approved without the protection it is said to have |
+| 39 | The Township's plan said to buy the Diamond Springs pool club if it came up for sale. Residents asked for a pool, and the site went to 85 apartments ([MP1](THE_TOWNS_OWN_PLAN.md#mp1-the-pool-club-the-plan-said-to-buy)) | Any study or estimate of buying it | A study found it cost too much | The town's plan was set aside without telling residents |
 
 Also worth asking about later: the data center plan's 30-year rule and whether an agreement for that site exists ([NNN](SPILL_DATA_CENTER_AND_BIDS.md)), the tree contract's "low bidder" claim ([OOO](SPILL_DATA_CENTER_AND_BIDS.md)), the rescue money spent on the Board's own chambers ([X](PURCHASING_AND_GRANTS.md)), the unsigned vote sheet for RES 349-25 ([DD](ABSENCES_AND_ABSTENTIONS.md)), and the storm reserve ([VV](TAX_DEALS_AND_RESERVES.md)). The dates Commissioner Evans joined two hospital boards ([AAAA](EARLIER_RESEARCH_REVIEW.md)) and the school board president's Township job ([BBBB](EARLIER_RESEARCH_REVIEW.md)) are questions for the State's Local Finance Board and School Ethics Commission. Each report ends with its own full list.
 
@@ -118,6 +124,8 @@ Each letter has its own page now, ready to copy. [How to send one](letters/READM
 | 31 | [Who profits from the ON3 tax deals, and what did residents get?](letters/31-who-benefits-on3.md) | Township Clerk |
 | 32 | [Was the One Nutley agreement signed before the schools were paid?](letters/32-one-nutley-school-money.md) | Township Clerk |
 | 33 | [Which votes cover these orders and payments?](letters/33-orders-and-votes.md) | Township Clerk |
+| 34 | [Who accepted the warehouse application, and what happened to the town pool?](letters/34-warehouse-and-ban.md) | Township Clerk |
+| 35 | [Why do the new water and sewer rates reach back to January 1?](letters/35-water-rates-start-date.md) | Township Clerk |
 
 ## What to do with the answers
 

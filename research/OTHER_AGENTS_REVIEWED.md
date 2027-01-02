@@ -5,12 +5,12 @@ Forty-third review, January 1, 2027. Other AI agents had been working on this pr
 ## Answer
 
 - **Most of their work is sound.** Of 76 claims, 31 held up, 10 held up in part and 2 were wrong. For 11 the figures match but I didn't test what they mean. I couldn't recheck 21. The last was only a note about code.
-- **Checking led to eight findings of my own.** Five are below. The other three, on State tax credits at the campus, are in [WHO_BENEFITS_FROM_ON3.md](WHO_BENEFITS_FROM_ON3.md#nf8-two-governments-were-each-told-their-help-decided-it-at-100-metro-boulevard). The biggest is a third change to the Prism agreement, on the December 31, 2026 agenda with no explanation.
+- **Checking led to eight findings of my own.** Five are below. The other three, on State tax credits at the campus, are in [WHO_BENEFITS_FROM_ON3.md](WHO_BENEFITS_FROM_ON3.md#nf8-two-governments-were-each-told-their-help-decided-it-at-100-metro-boulevard). The biggest is a third change to the Prism agreement, on December 31, 2026, with no text posted beforehand.
 - **One of their corrections would have broken a right answer.** I kept mine ([details](#what-i-changed-in-my-own-work)).
 
 | | Finding | Amount | How strong |
 |---|---|---:|---|
-| NF1 | The December 31, 2026 agenda amends the Prism agreement and doesn't say how. It is the third version in 19 months, and none is posted | | On the record; I don't know if it passed |
+| NF1 | The Board changed the Prism agreement on December 31, 2026, and the agenda didn't say how. Reportedly it gives Prism six more months to transfer land for 65 affordable apartments. It is the third version in 19 months, and none is posted | | On the record; the result and terms come from a newsletter |
 | NF2 | Mayor Kelly used to work for the law firm that now handles the Prism deal. I found no mention of it in the Township's papers | $276,907.50 paid to the firm | Strong on the records; the job was about nine years before the first contract |
 | OW1 | Tucci voted yes on a tax refund that was paid to the company that bought 800 Bloomfield Avenue, which Tucci says belongs to a brother's investment group | $9,256.33 | Strong; the refund was owed |
 | NF5 | The sellers of 777 Bloomfield Avenue were listed for another payment a year after the sale, with no purpose given | $15,000.00 | On the record; December 2026 minutes aren't posted |
@@ -59,11 +59,13 @@ The December 31, 2026 agenda has one line from Mayor Kelly: "No. 416-26 / Amend 
 |---|---|---|
 | June 3, 2025 | RES 141-25, 5-0 | To be signed "in the same or similar form as the Prism/Nutley global settlement agreement" given to commissioners about a day earlier (packet p.13) |
 | July 15, 2025 | RES 190-25, 5-0 | "the parties have made modifications to the proposed form of settlement agreement and desire, for the avoidance of doubt, to re-authorize the execution" (packet p.8) |
-| December 31, 2026 | RES 416-26, result unknown | An amendment, with no terms on the agenda |
+| December 31, 2026 | RES 416-26, reportedly 5-0 | An amendment, with no terms on the agenda |
+
+**What it does, as reported.** *Added January 2, 2027.* A [newsletter](https://nutleynjgovthruline.substack.com/p/water-rate-hike-to-4594-per-1000) that watched the meeting says it moves one deadline. Prism was to transfer land for the affordable apartments, up to 65 of them, by that same day. It now has until June 30, 2027. Kelly is quoted as saying "that construction project has not begun". Officials called the change procedural and not connected to the data center. Residents asked why the text wasn't posted first.
 
 **Why it matters.** Officials have cited the settlement as the reason they can't say or do more about the data center ([PRISM_DEAL.md](PRISM_DEAL.md)). If it can be amended now, its limits aren't fixed. The Board could also ask for noise, water and payment terms.
 
-**In fairness.** The change may be small, such as a new date, and someone may have explained it at the meeting. A [newsletter](https://nutleynjgovthruline.substack.com/p/townships-prism-agreement-could-change) also noticed that the agenda gives "no further detail".
+**In fairness.** As reported, the change is a new date, and the Mayor explained it at the meeting. Before the vote, the same [newsletter](https://nutleynjgovthruline.substack.com/p/townships-prism-agreement-could-change) had noticed that the agenda gives "no further detail".
 
 **What would settle it:** the amendment. [Letter 9](letters/09-rescue-money-and-data-center.md) now asks for it, along with both 2025 versions.
 
@@ -298,7 +300,7 @@ The audits say two water bond ordinances spent more than had been borrowed for t
 
 - **Rent Leveling Board.** Two members, Lori Monaco and Stephen Tedesco, report rental or real-estate income on their 2026 State forms. Rent boards often seat landlords on purpose. That board did rule for a tenant: on March 12, 2026 it found the State's new-construction exemption "did not apply" at 800 Bloomfield.
 - **Skipping health coverage.** The Township code still lets staff be paid half of what the Township saves. State law caps it at "25%, or $5,000, whichever is less". The Board did cut its rate to 25% in May 2010 (RES 129-10), so only the code looks out of date.
-- **Still to watch.** ORD 3636, $600,000 for computers, was due for a hearing on January 5, 2027, but isn't on the posted agenda. The water and sewer rate ordinances were to be introduced again on December 31, with a hearing on January 19, 2027.
+- **Still to watch.** ORD 3636, $600,000 for computers, was due for a hearing on January 5, 2027, but isn't on the posted agenda. The water and sewer rate ordinances were reportedly introduced again on December 31, with the final vote on January 19, 2027.
 
 ## What I changed in my own work
 

@@ -4,7 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROWS = sorted(csv.DictReader(open(os.path.join(HERE, 'data', 'findings_index.csv'))), key=lambda r: int(r['rank']))
 TOPICS = [
     ('777 Bloomfield Avenue, the Roche site and the data center', r'777|Roche|Prism|data center|Metro Boulevard|medical school|Kingsland'),
-    ('Franklin Avenue, parks and other land', r'Franklin|Owens Park|Glotzbach|DeMuro|\bpark\b|tower|Windsor|condemn|redevelop|Zoning|apartment|land\b|lots?\b'),
+    ('Franklin Avenue, parks and other land', r'warehouse|Master Plan|\bpool\b|Franklin|Owens Park|Glotzbach|DeMuro|\bpark\b|tower|Windsor|condemn|redevelop|Zoning|apartment|land\b|lots?\b'),
     ('Water, sewer and flooding', r'water|sewer|flood'),
     ('Storms and emergencies', r'\bIda\b|storm|emergency|snow'),
     ('Campaign gifts', r'\bgifts?\b|\bgave\b|donor|campaign|contribut'),
@@ -17,7 +17,7 @@ TOPICS = [
 ]
 PEOPLE = [('Commissioner Evans', r'\bEvans'), ('Mayor Kelly', r'\bKelly'), ('Commissioner Petracco', r'Petracco'), ('Commissioner Scarpelli', r'Scarpelli'), ('Commissioner Tucci', r'\bTucci')]
 PLACES = [('777 Bloomfield Avenue', r'777'), ('Advanced Mechanical', r'Advanced Mechanical|heating firm|heating order|storm heating|a no-bid emergency'), ('Affordable housing fund', r'housing fund|affordable'), ('Cifelli & Son', r'Cifelli & Son'), ('Franklin Avenue', r'Franklin'),
-          ('Garbage and recycling', r'garbage|recycling|dump|rubbish'), ('Law firms', r'law firm|lawyer|attorney'), ('Medical school', r'medical school'), ('Metro Boulevard towers', r'Metro'), ('Owens Park', r'Owens'), ('Rescue squad', r'rescue squad|the squad'), ('Roche site', r'Roche|Prism|data center'), ('School board', r'school board|schools\b')]
+          ('Garbage and recycling', r'garbage|recycling|dump|rubbish'), ('Law firms', r'law firm|lawyer|attorney'), ('Medical school', r'medical school'), ('Metro Boulevard towers', r'Metro'), ('Owens Park', r'Owens'), ('Rescue squad', r'rescue squad|the squad'), ('Roche site', r'Roche|Prism|data center'), ('School board', r'school board|schools\b'), ('Pool club on Harrison Street', r'\bpool\b'), ('Washington Avenue warehouse', r'warehouse')]
 # summaries that only make sense next to their neighbours, reworded to stand alone
 ALONE = {
     'M': 'Petracco abstained seven times on contracts for the C. Walter Searle insurance agency over a business tie, then voted yes 12 times',

@@ -274,10 +274,15 @@ The law asks for "the general nature of the subject to be discussed" (N.J.S.A. 1
 | A State college, 1990s | "personnel matters, labor relations, any pending litigation, and any other matters specifically exempted" | Not enough. It "made no effort to provide the public with as much knowledge as possible" |
 | Rutgers, 2008 | "contract negotiations for sports marketing, naming rights of athletic facilities and stadium construction", and more | "entirely adequate" |
 | Nutley's usual notice | "Litigation and contract negotiations" | Not tested |
+| Clifton's council, 2024 to 2026 | Each subject listed, such as a developer agreement with Prism's company for 310 Kingsland | Not tested |
 
 Ten of Nutley's 298 notices since 2009 name a company, a case, a site or an ordinance. The other 288 only list permitted topics, like the notice that failed. All but one use the same sentence on when the public can learn more, with no date or event.
 
+**Naming the subject can be done.** In six Clifton meetings, 25 of 31 subjects say what they are about. None of Nutley's 65 notices from 2023 to 2026 does. Belleville's look like Nutley's ([NB5](NUTLEY_BESIDE_ITS_NEIGHBORS.md#nb5-what-closed-session-notices-say)). *Added January 2, 2027.*
+
 **Why, in my reading.** Habit. The wording barely changes under five mayors and three Township Attorneys. High confidence.
+
+**One session worth a second look.** On March 3, 2020 the Board went into closed session with its Roche planner. The lawyer had just said the planner would "update us on the results of their --", and the sentence stops there. The planner had been running a survey of residents. The signed notice says "Contract Negotiations" ([SV1](THE_TOWNS_OWN_PLAN.md#sv1-the-survey-that-went-quiet)). I don't count it among the 33 cases.
 
 **In fairness.** Naming some subjects could tip off the other side. The 1995 ruling came from a trial court, so it doesn't bind other judges. The state's highest court described it in 2012 without disagreeing, but it gave no remedy in its own case.
 

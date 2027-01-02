@@ -102,10 +102,13 @@ A 2017 score of 16 to 20 meant losing 25% of the final payment. The State's 2018
 | April 16, 2024 | RES 98-24 names the site, commits up to $500,000, and says a tax credit application is due "on or about May 1, 2024" |
 | April 18, 2024 | A court order raises the number from 55 to 65 (Planning Board minutes, May 1, 2024, p.2) |
 | May 6, 2025 | Evans: "I have every expectation that we will, we will move on that" (p.83) |
+| December 31, 2026 | The Board reportedly gives Prism six more months, to June 30, 2027, to transfer the land |
 
 **What the State's lists show.** RES 98-24 calls tax credits the project's "primary funding sources". The State posts every round of its competitive credits. I read the applicant, scoring and award lists for 2024, spring 2025, fall 2025 and spring 2026. **None names Nutley or Kingsland Street.** State permit data also shows no new building on that block through December 4, 2026.
 
-**Why it matters now.** This site has been the Township's answer to its housing obligation since 2018, and none of the $500,000 had been spent by the end of 2025 ([ZZ](HOUSING_SEWER_AND_TRUST_FUNDS.md)). On June 3, 2025 the Board settled its lawsuits with the site's owner. The Township's lawyer said the deal "includes provisions for affordable housing". The settlement isn't posted, so I can't tell whether the apartments are still planned.
+**Why it matters now.** This site has been the Township's answer to its housing obligation since 2018, and none of the $500,000 had been spent by the end of 2025 ([ZZ](HOUSING_SEWER_AND_TRUST_FUNDS.md)). On June 3, 2025 the Board settled its lawsuits with the site's owner. The Township's lawyer said the deal "includes provisions for affordable housing". The settlement isn't posted.
+
+**They are still planned, but the land hasn't changed hands.** A newsletter reports that on December 31, 2026 the Board voted 5–0 to move the deadline for Prism to transfer the land from that day to June 30, 2027. Mayor Kelly is quoted as saying "that construction project has not begun" for "a whole host of different reasons" ([post](https://nutleynjgovthruline.substack.com/p/water-rate-hike-to-4594-per-1000), [NF1](OTHER_AGENTS_REVIEWED.md#nf1-a-third-change-to-the-prism-agreement)).
 
 I also found no public request for developers. RES 98-24 says only that the Township "selected a qualified developer" after "due diligence". Its vote box is blank, and no minutes of that night are on file.
 
@@ -137,7 +140,7 @@ Drug makers are paying towns to help repair the harm from opioids. Each town rep
 
 | Checklist | Answer | What the records show |
 |---|---|---|
-| 2021, 2022, 2023: a rule against hiring relatives "established by ordinance" | Yes | No such ordinance on any agenda from October 2020 to October 2023. In 2020 the answer to a stricter version was No. The Township does have a written policy, cited in 2018 and 2024 |
+| 2021, 2022, 2023: a rule against hiring relatives "established by ordinance" | Yes | No such ordinance on any agenda from October 2020 to October 2023. In 2020 the answer to a stricter version was No. The Township does have a written policy. The Board adopted it by resolution, 5–0, on February 19, 2019 (RES 57-19), which isn't an ordinance. An older ordinance could exist |
 | 2025: budget adopted by the State's extended date | Yes | The date was April 30 or the next regular meeting, which was May 6. The final vote was June 17, 2025 (RES 163-25). The Township answered No in 2022 to 2024 |
 | 2020, 2021, 2022: old project balances reviewed | Yes | The audits for 2020 through 2024 each ask the Township to review them |
 | 2020: monthly cash-flow statements and stress tests | Yes | In 2025 a quarterly cash-flow report was only "Prospective" |

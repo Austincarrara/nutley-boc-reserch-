@@ -1,10 +1,10 @@
 group,item,tested,wrong_or_missing,weight,basis,note
-Evidence,Printed,235,14,0.94,measured,"Findings that use it, and how many mistakes I made by misreading what the words meant"
-Evidence,Math,90,24,0.73,measured,"Findings that use it, and every mistake of this kind I have logged, caught in time or not"
+Evidence,Printed,245,17,0.93,measured,"Findings that use it, and how many mistakes I made by misreading what the words meant"
+Evidence,Math,97,25,0.74,measured,"Findings that use it, and every mistake of this kind I have logged, caught in time or not"
 Evidence,Match,21,5,0.75,measured,Same as math
-Evidence,Not found,81,12,0.85,measured,Same as math. It is then multiplied by the share of records on file for those years
-Evidence,Outside,43,,0.9,judged,"I know of no error, but my script can't recheck these sites"
-Evidence,Law reading,27,,0.7,judged,No lawyer or State office has confirmed any of them
+Evidence,Not found,86,13,0.84,measured,Same as math. It is then multiplied by the share of records on file for those years
+Evidence,Outside,52,,0.9,judged,"I know of no error, but my script can't recheck these sites"
+Evidence,Law reading,31,,0.7,judged,No lawyer or State office has confirmed any of them
 Evidence,Recording,6,,0.95,judged,"Township audio, transcribed by my computer. Key quotes were checked with a second, stronger pass"
 Single source,A signed vote sheet,4677,17,0.996,measured,Sheets that disagree with what was said aloud
 Single source,"A payment line, as printed",55018,140,0.997,measured,Its amount is on the page the table cites

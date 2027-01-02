@@ -103,6 +103,8 @@ The amounts subtracted in the 2022, 2023, 2024 and 2026 budgets match the previo
 
 The budget forms list the five commissioners as full-time, with total pay of $11,700 a year ($11,750 in 2026). **Three elected officials** had Township health coverage in every year I could read: 2016 to 2018 and 2020 to 2026. The forms don't say which three, and I haven't guessed.
 
+**Few towns still do this.** In the State's 2026 data, 66 of 525 towns list any elected official on the town health plan. Nutley is the only one of the 14 Essex towns with data. In 2022 it was 112 of 553, and nine in Essex ([NB2](NUTLEY_BESIDE_ITS_NEIGHBORS.md#nb2-health-coverage-for-commissioners)). *Added January 2, 2027.*
+
 These are the forms' own estimates.
 
 | Budget | Total premium | Paid by the three | Paid by the Township |

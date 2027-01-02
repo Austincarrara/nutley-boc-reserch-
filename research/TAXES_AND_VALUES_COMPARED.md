@@ -4,7 +4,7 @@ Twenty-ninth review, December 25, 2026. I compared Nutley's taxes with all 22 Es
 
 ## Answer
 
-- **The municipal tax line grew 10.2% from 2018 to 2025.** Only two of 22 Essex towns show less. But two changes moved money and costs off that line. Undo both, and it grew 27.6%, the seventh-fastest ([BP1](THE_BIG_PICTURE.md#bp1-the-municipal-tax-line-looks-smaller-than-it-is)). It then rose 7.2% in 2026 alone. *Corrected January 1, 2027: I had called the printed figure a point in the Board's favor.*
+- **The municipal tax line grew 10.2% from 2018 to 2025.** Only two of 22 Essex towns show less. But two changes moved money and costs off that line. Undo both, and it grew 27.6% ([BP1](THE_BIG_PICTURE.md#bp1-the-municipal-tax-line-looks-smaller-than-it-is)). Count every town's water and sewer money the same way, and Nutley moves from 16th of 18 to 9th ([NB1](NUTLEY_BESIDE_ITS_NEIGHBORS.md#nb1-costs-on-the-water-and-sewer-bill)). It then rose 7.2% in 2026 alone. *Corrected January 1, 2027: I had called the printed figure a point in the Board's favor. Corrected again January 2: I had then called it seventh-fastest, which adjusted only Nutley.*
 - **The school tax line grew 24.0%,** the fourth-fastest in the county. Part of that is State aid the Township used to share. Without the aid, it grew 19.7%, tenth.
 - **A Roche-site tower that sold for $131.7 million is on the books at $67.0 million.** That makes its tax deal look about $1.7 million a year less costly than it is.
 - **777 Bloomfield Avenue's tax value was cut in half** after the investors bought it.
@@ -15,14 +15,14 @@ Twenty-ninth review, December 25, 2026. I compared Nutley's taxes with all 22 Es
 | 2018 to 2025 | Nutley | Middle Essex town | Nutley's place, highest first |
 |---|---:|---:|---:|
 | Municipal tax growth, as printed | 10.2% | 23.0% | 20th of 22 |
-| Municipal tax growth, with two changes undone | 27.6% | 23.0% | 7th |
+| Municipal tax growth, with two changes undone for Nutley only | 27.6% | 23.0% | 7th |
 | School tax growth, as printed | 24.0% | 19.5% | 4th |
 | School tax growth, before shared State aid | 19.7% | 19.5% | 10th |
 | Total tax growth | 17.0% | 17.0% | 11th |
 | Tax rate in 2025, adjusted to full value | $2.41 per $100 | $2.26 | 9th |
 | Share of the bill that is municipal, 2025 | 32.7% | 26.8% | 7th |
 
-- **The printed line leaves out two things.** In 2021 the Township stopped sharing State aid with the schools and county. In 2024 it moved sewer costs to a separate bill. I adjusted only Nutley, and other towns may have moved costs too.
+- **The printed line leaves out two things.** In 2021 the Township stopped sharing State aid with the schools and county. In 2024 it moved sewer costs to a separate bill. The second row adjusts only Nutley. A test that treats 18 towns alike is in [NUTLEY_BESIDE_ITS_NEIGHBORS.md](NUTLEY_BESIDE_ITS_NEIGHBORS.md).
 - **The level isn't low.** Nutley's municipal share of the bill is still the seventh-highest.
 - **The comparison stops before a jump.** The municipal tax rose from $43,876,408.12 to $47,024,396.68 in 2026. That takes growth since 2018 to 18.1%. The State hasn't posted 2026 figures for the other towns.
 - **It only partly fits the school story.** School costs were climbing before the Township bought 777 Bloomfield Avenue for them ([HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md), case 1). But in 2018, $1,982,120.09 of shared State aid was holding the school tax down, and by 2025 that was gone.

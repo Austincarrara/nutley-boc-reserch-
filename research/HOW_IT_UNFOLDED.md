@@ -50,7 +50,7 @@ The same path shows up in most of the ten.
 
 ## XXXXX. Nobody voted no
 
-These ten episodes produced 88 recorded votes. Every one was unanimous among the members voting. The only breaks were 9 abstentions and 25 absences.
+These ten episodes produced 88 recorded votes. Every one was unanimous among the members voting. The only breaks were 9 abstentions and 25 absences. That alone isn't unusual: Belleville's council had one "no" in 296 votes in 2026 ([NB4](NUTLEY_BESIDE_ITS_NEIGHBORS.md#nb4-votes-without-a-no)).
 
 That isn't special to these cases. From January 2022 to August 2026 the votes on file show **9,623 votes cast and not one "no"**. The only "no" since February 2019 is Mayor Kelly's on September 15, 2026, on artificial intelligence rules.
 
@@ -223,6 +223,8 @@ Table: [`data/case_firms.csv`](data/case_firms.csv).
 
 | Date | Step |
 |---|---|
+| Dec 19, 2012 | The Township's Master Plan recommends buying the club for a town pool if it comes up for sale |
+| Dec 17, 2019 | A Township planner tells the Board about residents' "drastic push for a town pool" |
 | Oct 6, 2020 | The Board orders a study of the old Diamond Spring pool club |
 | Feb 1, 2022 | It declares the site an area it could condemn |
 | May 3, 2022 | It settles with the owners, who may now redevelop |
@@ -237,7 +239,9 @@ Table: [`data/case_firms.csv`](data/case_firms.csv).
 
 **Which explanation fits.** Condemnation ended the fight. The owners had been suing the Township, so favoritism is a weak explanation. The link to 777 is the people. Evans had named one partner, Grogan, in public 16 months before both partners bought into 777.
 
-**What would settle it:** the settlement and the agreement, which Letter 19 asks for, and when Grogan and Canella bought in.
+**The choice nobody explained.** The Township's own plan said to buy this site, and residents had just asked for a pool. In August 2022 a consultant told the Planning Board the idea was "considered by the Town and viewed as not viable". I found no study behind that ([MP1](THE_TOWNS_OWN_PLAN.md#mp1-the-pool-club-the-plan-said-to-buy)). *Added January 2, 2027.*
+
+**What would settle it:** the settlement and the agreement, which Letter 19 asks for, when Grogan and Canella bought in, and any study of buying the club ([Letter 34](letters/34-warehouse-and-ban.md)).
 
 ## 3. The rest of the Roche site
 

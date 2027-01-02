@@ -8,10 +8,10 @@ ORGANIZATIONS.md, CONNECTIONS.md, GIFT_LIMITS_AND_OVERSIGHT.md, DONORS_AND_CERTI
 PURCHASING_AND_GRANTS.md, ABSENCES_AND_ABSTENTIONS.md, CLAIMS_VS_RECORDS.md,
 PATTERNS_AND_PRICES.md, TAX_DEALS_AND_RESERVES.md, HOUSING_SEWER_AND_TRUST_FUNDS.md,
 PARK_LAND_AND_EARLY_AWARDS.md, OVERLAP_MAP.md, SPILL_DATA_CENTER_AND_BIDS.md, NOTICES_RATES_AND_PRICES.md, EARLIER_RESEARCH_REVIEW.md,
-DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md, DISTRESS_AID_AND_CLOSED_SESSIONS.md, STORM_MONEY_AND_OLD_PROJECTS.md, WEIGHTS_AND_DATA_FIXES.md, THIRD_PARTY_VIEWS.md, PAYROLL_AND_CASH_CHECK.md, HOW_IT_UNFOLDED.md, HOW_TO_READ_THE_EVIDENCE.md, MEETINGS_WITHOUT_MINUTES.md, SUGGESTED_QUERIES_TESTED.md, LIMITS_LIFTED.md, WHAT_RESIDENTS_COULD_SEE.md, TAXES_AND_VALUES_COMPARED.md, NEWS_AND_BUSINESS_STATEMENTS.md, PAY_ORDINANCES.md, WHAT_WAS_WITHHELD.md, WATER_MONEY_AND_SUPPLY.md, FRANKLIN_AVENUE_LAND.md, OWNERS_SEATS_AND_DISCLOSURES.md, PRISM_DEAL.md, OTHER_AGENTS_REVIEWED.md, THE_BIG_PICTURE.md, START_HERE.md and HOW_RELIABLE_IS_THIS.md are listed below; the script exits with status 1 if any of them no longer matches. It proves that words and
+DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md, WATER_AND_BUILDING_PERMITS.md, PARTY_COMMITTEES_AND_SOURCES.md, HEALTH_COSTS_AND_AMBULANCE_BILLING.md, STATE_CHECKLIST_LEAD_AND_HOUSING.md, DISTRESS_AID_AND_CLOSED_SESSIONS.md, STORM_MONEY_AND_OLD_PROJECTS.md, WEIGHTS_AND_DATA_FIXES.md, THIRD_PARTY_VIEWS.md, PAYROLL_AND_CASH_CHECK.md, HOW_IT_UNFOLDED.md, HOW_TO_READ_THE_EVIDENCE.md, MEETINGS_WITHOUT_MINUTES.md, SUGGESTED_QUERIES_TESTED.md, LIMITS_LIFTED.md, WHAT_RESIDENTS_COULD_SEE.md, TAXES_AND_VALUES_COMPARED.md, NEWS_AND_BUSINESS_STATEMENTS.md, PAY_ORDINANCES.md, WHAT_WAS_WITHHELD.md, WATER_MONEY_AND_SUPPLY.md, FRANKLIN_AVENUE_LAND.md, OWNERS_SEATS_AND_DISCLOSURES.md, PRISM_DEAL.md, OTHER_AGENTS_REVIEWED.md, THE_BIG_PICTURE.md, WASHINGTON_AVENUE_WAREHOUSE.md, THE_TOWNS_OWN_PLAN.md, NUTLEY_BESIDE_ITS_NEIGHBORS.md, START_HERE.md and HOW_RELIABLE_IS_THIS.md are listed below; the script exits with status 1 if any of them no longer matches. It proves that words and
 figures were copied correctly. It cannot prove that I read them the right way. Checks against audit
 figures need the audit PDFs in data/pdfs; without them the script skips those checks and says how many.
-It does not rebuild fifty-five hand-made tables: essex_levy_by_year.csv (from the State's tax tables), shared_aid_by_year.csv, last_minute_cuts.csv and budget_first_shown.csv (every figure is looked up on its page below), direction_of_errors.csv, who_is_watching.csv, labelled_money.csv, finding_map.csv, tie_test_rows.csv, unsure_connections.csv, rival_explanations.csv and papers_that_settle_most.csv (my own sorting, explained in THE_BIG_PICTURE.md; the counts are checked below), mistake_evidence.csv (my own mistakes, checked against the list in HOW_RELIABLE_IS_THIS.md), state_business_registry.csv (from the State's company list), state_water_loss.csv and state_water_reports.csv (from Jersey WaterCheck, a public site that uses the State's water figures) and essex_water_supply.csv (from the State's supply sheets; all three have their sums or rankings checked below), pay_ceilings_by_job.csv (read from four pay ordinances; every figure is looked up on its page below), old_bill_list_totals.csv and old_payments_named_firms.csv (read from the scanned minutes of 2010 to 2015; the totals and amounts are checked against the pages below), posting_times.csv (upload times given by the Township's and the schools' file servers), essex_tax_comparison.csv, assessment_evenness.csv and property_values_vs_sales.csv (from State tax and sale files), garbage_price_by_town.csv (from three towns' papers and one news summary), payroll_by_pay_date.csv (every amount is looked up on its page below), overtime_by_department.csv, cash_paid_vs_approved.csv, cash_paid_lines.csv (from the audits, looked up on each page below), newsletter_votes_2026.csv, meeting_recordings_2026.csv, essex_tax_rates.csv (from State tables), pension_case_timeline.csv and third_party_views.csv (from outside websites), payment_fixes.csv (applied to the payments before any check runs), bill_list_check.csv, findings_index.csv (the script fills in its last four columns) and table_guide.csv (all checked below), organizations.csv (from IRS files), shared_officers.csv,
+It does not rebuild sixty-six hand-made tables: warehouse_rule_timeline.csv, warehouse_missing_items.csv, master_plan_vs_actions.csv, master_plan_2022_answers.csv, resident_survey_2019.csv and ordinance_start_dates.csv (every Township page they cite is looked up below), rate_versions.csv (sums checked below; the December 31 column comes from a newsletter), neighbor_growth.csv, neighbor_measures.csv and elected_health_by_year.csv (from State budget data), neighbor_meetings.csv (Belleville and Clifton counted from their own minutes), essex_levy_by_year.csv (from the State's tax tables), shared_aid_by_year.csv, last_minute_cuts.csv and budget_first_shown.csv (every figure is looked up on its page below), direction_of_errors.csv, who_is_watching.csv, labelled_money.csv, finding_map.csv, tie_test_rows.csv, unsure_connections.csv, rival_explanations.csv and papers_that_settle_most.csv (my own sorting, explained in THE_BIG_PICTURE.md; the counts are checked below), mistake_evidence.csv (my own mistakes, checked against the list in HOW_RELIABLE_IS_THIS.md), state_business_registry.csv (from the State's company list), state_water_loss.csv and state_water_reports.csv (from Jersey WaterCheck, a public site that uses the State's water figures) and essex_water_supply.csv (from the State's supply sheets; all three have their sums or rankings checked below), pay_ceilings_by_job.csv (read from four pay ordinances; every figure is looked up on its page below), old_bill_list_totals.csv and old_payments_named_firms.csv (read from the scanned minutes of 2010 to 2015; the totals and amounts are checked against the pages below), posting_times.csv (upload times given by the Township's and the schools' file servers), essex_tax_comparison.csv, assessment_evenness.csv and property_values_vs_sales.csv (from State tax and sale files), garbage_price_by_town.csv (from three towns' papers and one news summary), payroll_by_pay_date.csv (every amount is looked up on its page below), overtime_by_department.csv, cash_paid_vs_approved.csv, cash_paid_lines.csv (from the audits, looked up on each page below), newsletter_votes_2026.csv, meeting_recordings_2026.csv, essex_tax_rates.csv (from State tables), pension_case_timeline.csv and third_party_views.csv (from outside websites), payment_fixes.csv (applied to the payments before any check runs), bill_list_check.csv, findings_index.csv (the script fills in its last four columns) and table_guide.csv (all checked below), organizations.csv (from IRS files), shared_officers.csv,
 rescue_squad_timeline.csv, connections.csv, sewer_commission_shared_firms.csv,
 fema_ida_projects.csv (from FEMA), oversight_rulings.csv, transit_union_gifts.csv (from
 IRS filings), rescue_plan_projects.csv (from Treasury), state_contaminated_sites.csv (from the State's map layer), rescue_plan_reclassified.csv (checked below), earlier_claims_checked.csv, public_building_permits.csv (from the State's permit data), water_violations.csv and epa_water_orders.csv (from EPA)
@@ -5190,7 +5190,7 @@ _m44 = _r44('finding_map.csv'); check('every finding is on the map once', sorted
 _HB = ['Not shown', 'Two versions', 'Limit or step skipped', 'Tie not mentioned', 'Moved or parked', 'Out of order', 'Background']
 _ha = [(a, sum(x['area'] == a for x in _m44), *[sum(x['area'] == a and h in (x['main_habit'], x['second_habit']) for x in _m44) for h in _HB]) for a in sorted({x['area'] for x in _m44}, key=lambda a: (-sum(x['area'] == a for x in _m44), a))]
 save('habit_by_area.csv', ['area', 'findings'] + [h.lower().replace(' ', '_') for h in _HB], _ha)
-check('areas where each habit appears', [sum(r[i] > 0 for r in _ha) for i in range(2, 9)], [15, 14, 11, 7, 9, 9, 13])
+check('areas where each habit appears', [sum(r[i] > 0 for r in _ha) for i in range(2, 9)], [15, 14, 11, 7, 9, 11, 13])
 print('habits', {h: sum(r[i+2] for r in _ha) for i, h in enumerate(_HB)}, 'least not shown', min(r[2] for r in _ha))
 _p44 = _r44('papers_that_settle_most.csv'); _pl = [l for x in _p44 for l in x['findings'].split()]; _labels44('papers_that_settle_most.csv', _pl)
 check('papers', (len(_p44), len(_pl), len(set(_pl)), [x['paper'] for x in _p44 if int(x['how_many']) != len(x['findings'].split())]), (12, 82, 82, []))
@@ -5208,7 +5208,84 @@ check('large orders with no vendor named, by department', (sum(_nn44.values()), 
 # every finding cited in the report exists, and its tables are filled with the figures above
 _bp44 = open(os.path.join(HERE, 'THE_BIG_PICTURE.md')).read()
 _labels44('THE_BIG_PICTURE.md', re.findall(r'\[([A-Z]{1,9}|[A-Z]{2}\d+[a-z]?)\]\(', _bp44))
-for w in ('27.6%', '7th', '59%', '$2,811,679', '$4,783,213', '$1,674,679', '$5,243,724', '35%', '$8,147,630', '264 findings'): check(f'big picture says {w}', w in _bp44, True)
+for w in ('27.6%', '7th', '59%', '$2,811,679', '$4,783,213', '$1,674,679', '$5,243,724', '35%', '$8,147,630', '279 findings', '26.1%', '9th'): check(f'big picture says {w}', w in _bp44, True)
+
+# ---------- forty-fifth review: WASHINGTON_AVENUE_WAREHOUSE.md, THE_TOWNS_OWN_PLAN.md, NUTLEY_BESIDE_ITS_NEIGHBORS.md and the new rates ----------
+# The Master Plan, State files, court rulings, neighbors' minutes and the newsletter are outside pages, so they can't be rechecked here.
+# Every row that cites a Township file is looked up on its page.
+_F45 = set(FILES)
+def _look45(name, src, pg, words):
+    n = 0
+    for x in _r44(name):
+        if x[src] in _F45 and x[pg].isdigit() and x[words]: quote(x[src], int(x[pg]), x[words]); n += 1
+    return n
+check('rows looked up on a Township page', [_look45(*a) for a in (('warehouse_rule_timeline.csv', 'source', 'page', 'words_there'), ('master_plan_vs_actions.csv', 'source', 'page', 'words_there'), ('resident_survey_2019.csv', 'where_it_is', 'page', 'exact_words'), ('ordinance_start_dates.csv', 'file', 'page', 'exact_words'))], [26, 6, 8, 10])
+# WH1 to WH5 the warehouse
+_APP = '2026-09-16_planning_board_Planning_Board_attachment_536-544_Washington_Avenue_f85a76.pdf'
+_letters = lambda t: re.sub(r'[^a-z0-9]', '', re.sub(r' X\*?(?= |$)', '', t).lower())   # the applicant's X marks sit inside the lines
+for x in _r44('warehouse_missing_items.csv'):
+    for col, pp in (('may_6_letter_says', (1, 2)), ('township_checklist_says', (11, 12, 13))):
+        if not any(_letters(x[col])[:60] in _letters(page(_APP, p)) for p in pp): bad.append(f"missing items {x['checklist_line']}: {col} is not on the application's pages {pp}")
+# the "APR 07 2026" stamp on page 3 was read by eye
+for p, w in ((8, '18 Preliminary & Final Major Site Plan Sets'), (11, 'Date certified as complete'), (13, 'See attached Waiver Memorandum'), (14, 'not fronting along a county road')): quote(_APP, p, w)
+_d45 = lambda a, b: (dt.date.fromisoformat(b) - dt.date.fromisoformat(a)).days
+check('plan to ban, court ruling to ban, Planning Board vote to ban, 20 days after the vote', (_d45('2012-12-19', '2026-04-07'), _d45('2025-02-04', '2026-04-07'), _d45('2025-03-05', '2026-04-07'), dt.date(2026, 4, 7) + dt.timedelta(20)), (4857, 427, 398, dt.date(2026, 4, 27)))
+for c, w in (('N.J.S.A. 40:74-4', '20 days from the time of its final passage'), ('N.J.S.A. 40:74-5', '15%'), ('N.J.S.A. 40A:31-10', 'prescribe and, from time to time, alter rates'), ('N.J.S.A. 40:55D-10.5', 'date of submission of an application for development'), ('N.J.S.A. 40:55D-3', 'the application form and all accompanying documents required by ordinance'), ('N.J.S.A. 40:55D-10', 'the right of cross-examination shall be permitted to all interested parties'), ('N.J.S.A. 40:55D-89', 'every 10 years')):
+    if w.lower() not in law(c).lower(): bad.append(f'law {c} no longer says {w!r}')
+# MP1, MP2 and SV1 the plan and the survey
+_mp45 = _r44('master_plan_2022_answers.csv'); _all45 = _mp45[-1]
+check('2022 answers add up', [sum(int(x[k]) for x in _mp45[:-1]) for k in ('answers', 'still valid', 'partly valid', 'needs more study', 'dropped', 'describes something done')], [int(_all45[k]) for k in ('answers', 'still valid', 'partly valid', 'needs more study', 'dropped', 'describes something done')])
+check('2022 answers', (_all45['answers'], _all45['still valid']), ('88', '64'))
+check('RES 154-24 votes', sorted(q("select distinct commissioner,vote from votes where measure_id='RES 154-24'")), [('EVANS', 'AYE'), ('KELLY', 'ABSENT'), ('PETRACCO', 'AYE'), ('SCARPELLI', 'ABSENT'), ('TUCCI', 'AYE')])
+check('days from the 2022 review to its endorsement, and to the vote hiring its author', (_d45('2022-12-14', '2024-06-06'), _d45('2022-12-14', '2023-03-07')), (540, 83))
+check('planner paid for the 2022 review', paid("po_number='23-01020'"), 8032.5)
+check('Topology, October 2019 to October 2020', (paid("upper(vendor) like 'TOPOLOGY%' and meeting_date between '2019-10-01' and '2020-10-31'"), q("select count(*) from payments where upper(vendor) like 'TOPOLOGY%' and meeting_date between '2019-10-01' and '2020-10-31'")[0][0]), (151528.66, 11))
+_oc45 = ' '.join(flat(t) for t, in q("select text from pages where source_file='2020-10-06_minutes_Minutes_bdeaf2.pdf'")).lower()
+check('the night the pool club study was ordered', (len(_oc45) > 100000, _oc45.count('survey'), len(re.findall(r'\bpool\b', _oc45))), (True, 0, 0))
+packet('2022-08-03_planning_board', 4, 'suggested that if the property became available'); packet('2022-08-03_planning_board', 5, 'as not viable. Mayor Scarpelli agreed')
+# NB1 tax plus water and sewer money, every town treated alike
+_g45 = {x['town']: {k: float(v) for k, v in x.items() if k != 'town' and v} for x in _r44('neighbor_growth.csv')}
+def _grow45(a, b, kept=0):   # growth in percent and Nutley's place: tax alone, tax plus utility, and with the 2021 aid put back, as in BP1
+    T = [t for t, v in _g45.items() if all(f'{k}_{y}' in v for k in ('tax', 'utility') for y in (a, b))]; out = []
+    for f in (lambda v, y, t: v[f'tax_{y}'], lambda v, y, t: v[f'tax_{y}'] + v[f'utility_{y}'], lambda v, y, t: v[f'tax_{y}'] + v[f'utility_{y}'] + (_KEPT * (y >= 2021) if t == 'Nutley' else 0)):
+        g = {t: 100*(f(_g45[t], b, t)/f(_g45[t], a, t) - 1) for t in T}; out.append((round(g['Nutley'], 1), 1 + sum(x > g['Nutley'] for x in g.values())))
+    return len(T), out
+check('growth, 2018 to 2025', _grow45(2018, 2025), (18, [(11.4, 16), (26.1, 9), (29.8, 5)]))
+check('places in other years', [(n, [p for _, p in o]) for n, o in (_grow45(2019, 2025), _grow45(2018, 2024))], [(17, [15, 8, 5]), (17, [15, 11, 8])])
+_sh45 = lambda t, y: 100*_g45[t][f'utility_{y}']/(_g45[t][f'utility_{y}'] + _g45[t][f'tax_{y}'])
+_sf45 = sorted(((round(_sh45(t, 2025) - _sh45(t, 2018), 1), t) for t, v in _g45.items() if 'utility_2018' in v and 'utility_2025' in v), reverse=True)
+check('shift onto the water and sewer bill', (len(_sf45), _sf45[:2], round(_sh45('Nutley', 2018), 1), round(_sh45('Nutley', 2025), 1)), (18, [(10.6, 'Nutley'), (7.3, 'Livingston')], 9.2, 19.8))
+check('water and sewer money, 2019 to 2025', [round(100*(_g45[t]['utility_2025']/_g45[t]['utility_2019'] - 1)) for t in ('Nutley', 'Belleville')], [157, 135])
+for f, p, v in (('undated_financial_2024_Adopted_Municipal_Budget_c1bd9d.pdf', 85, '7,954,142'), ('undated_financial_2025_Adopted_Municipal_Budget_b4cf49.pdf', 77, '11,299,763')): quote(f, p, v)
+# NB2 to NB5 health cover, minutes, votes and notices
+_eh45 = _r44('elected_health_by_year.csv')[-1]; quote('undated_financial_2026_Adopted_User_Friendly_Budget_263841.pdf', 10, '135,733.94')
+check('towns listing elected officials, 2026', tuple(_eh45[k] for k in ('budget_year', 'towns_with_staff_data', 'towns_listing_elected_officials_on_the_plan', 'essex_towns_with_data', 'essex_towns_listing_any', 'nutley_cost')), ('2026', '525', '66', '14', '1', '135733.94'))
+_nm45 = {(x['town'], x['measure'], x['period'][:12]): (int(x['count']), int(x['out_of'])) for x in _r44('neighbor_meetings.csv')}
+_mp26 = {x['year']: (int(x['meeting_nights_on_the_Township_list']), int(x['nights_with_minutes_posted'])) for x in _r44('minutes_posted_by_year.csv')}['2026']
+check('2026 minutes, without the February 18 joint meeting', (_mp26[1] - 1, _mp26[0] - 1), _nm45[('Nutley', 'Board meetings with minutes online', '2026')]); packet('2026-02-18_minutes_PB', 1, 'Planning Board')
+def _votes45(y):
+    m = {}
+    for d, i, v in q("select meeting_date,measure_id,vote from votes where meeting_date like ?", y + '%'): m.setdefault((d, i), set()).add(v)
+    return len(m), len({d for d, _ in m}), sum('NAY' in v for v in m.values()), sum('ABSTAIN' in v for v in m.values())
+check("Nutley's votes", [_votes45(y)[:3] for y in ('2024', '2025', '2026')] + [_votes45('2026')[3]], [(354, 22, 0), (501, 24, 0), (282, 20, 1), 4])
+check('votes in the table', [_nm45[('Nutley', 'Votes with a "no"', k)] for k in ('2026, 20 meet', '2025, 24 meet', '2024, 22 meet') if ('Nutley', 'Votes with a "no"', k) in _nm45] or [v for (t, m, p), v in _nm45.items() if t == 'Nutley' and m == 'Votes with a "no"'], [(1, 282), (0, 501), (0, 354)])
+_cs45 = [(x['night'][:4], x['names_what_it_was_about']) for x in _r44('closed_session_subjects.csv')]
+check('closed-session notices that name a subject', (sum(n == 'yes' for _, n in _cs45), len(_cs45), sum(n == 'yes' for y, n in _cs45 if y >= '2023'), sum(y >= '2023' for y, _ in _cs45)), (10, 298, 0, 65))
+# EF1 and EF2 when new rates start
+for x in _r44('ordinance_start_dates.csv'):
+    v, s = re.search(r'\d{4}-\d\d-\d\d$', x['final_vote']), re.fullmatch(r'\d{4}-\d\d-\d\d', x['printed_start'])
+    if v and s: check(f"{x['ordinance']} start", (int(x['days_from_the_vote']), x['earliest_start_20_days_after_the_vote'], x['starts_sooner']), (_d45(v[0], s[0]), str(dt.date.fromisoformat(v[0]) + dt.timedelta(20)), 'yes' if _d45(v[0], s[0]) < 20 else 'no'))
+_rv45 = _r44('rate_versions.csv'); _vc45 = ('now', 'march_2026_version', 'december_1_2026_version', 'december_31_2026_version_as_reported')
+check('smallest bill under each version', [round(sum(float(x[k]) for x in _rv45[:4]), 2) for k in _vc45], [float(_rv45[4][k]) for k in _vc45])
+check('rise over a year', [round(4*(float(_rv45[4][k]) - float(_rv45[4]['now'])), 2) for k in _vc45[1:]], [float(_rv45[5][k]) for k in _vc45[1:]])
+check('first quarter at the reported rates, 8,448 connections', (round(85.75 - 69.23, 2), round(8448*16.52)), (16.52, 139561))
+_OLDW = '2018-12-04_ordinance_Ord_3399_Adopt_73219d.pdf'
+for p, w in ((3, 'CONTRACT IMPLIED'), (3, 'part of the contract for water supply made by the Water Department with consumers'), (21, 'to add to or modify its rules and regulations at any time')): quote(_OLDW, p, w)
+# the figures each report gives
+for f, ws in (('NUTLEY_BESIDE_ITS_NEIGHBORS.md', ('26.1%', '9th', '10.6 points', '66', '$135,733.94', '8 of 27', '22 of 24', '1 of 282', '1 of 296', '25 of 31', 'None of the 65')), ('THE_TOWNS_OWN_PLAN.md', ('58 of 88', '$151,528.66', '$8,032.50', '83 days')),
+              ('WASHINGTON_AVENUE_WAREHOUSE.md', ('April 27', 'Dunbar')), ('NOTICES_RATES_AND_PRICES.md', ('$16.52', '$140,000', '8,448', 'February 8'))):
+    for w in ws:
+        if w not in open(os.path.join(HERE, f)).read(): bad.append(f'{f} no longer says {w}')
 
 # ---------- twenty-sixth review: WEIGHTS_AND_DATA_FIXES.md ----------
 # (_BL is worked out before the test table above is saved; see bill_list_totals)
@@ -5366,7 +5443,7 @@ _reports = sum(f.endswith('.md') and f not in _guides for f in os.listdir(HERE))
 _lk = _md('LOOK_UP.md').split('## Every finding, by topic')[1]
 check('findings in the lookup, once each', sorted(re.findall(r'\(([A-Z]{2}\d+[a-z]?|[A-Z]{1,9}|\d+), rank \d+', _lk)), sorted(r['label'] for r in _ix))
 check('ranks in the lookup', {(a, b) for a, b in re.findall(r'\(([A-Z]{2}\d+[a-z]?|[A-Z]{1,9}|\d+), rank (\d+)', _lk)}, {(r['label'], str(r['rank'])) for r in _ix})
-_let = sorted(f for f in os.listdir(os.path.join(HERE, 'letters')) if f[:2].isdigit()); check('letters 1 to 33, one file each', [int(f[:2]) for f in _let], list(range(1, 34)))
+_let = sorted(f for f in os.listdir(os.path.join(HERE, 'letters')) if f[:2].isdigit()); check('letters 1 to 35, one file each', [int(f[:2]) for f in _let], list(range(1, 36)))
 for f in _let:
     _lt = _md(os.path.join('letters', f))
     if not f.startswith('06'): check(f + ' has what the form asks for', [w for w in ('To: ', 'Re: Request under the Open Public Records Act', '[HAVE / HAVE NOT] been convicted of any indictable offense', '[WILL / WILL NOT] use the requested records for a commercial purpose', '[AM / AM NOT] seeking these records', '[Signature]', '[First and last name]', '[Mailing address]', '[E-mail address]', '[Telephone]', '[Date]') if w not in _lt], [])

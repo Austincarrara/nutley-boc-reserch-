@@ -17,13 +17,18 @@ Nutley is run by five elected commissioners. This folder compares what they said
 
 ## The short version
 
+**Coming up**
+
+- **January 6, Planning Board:** a warehouse the Township's lawyer reportedly says is protected from the Township's own ban. A month after it was filed, a Township letter listed required papers as missing. [Read more](WASHINGTON_AVENUE_WAREHOUSE.md)
+- **January 19, Board of Commissioners:** the final vote on water and sewer rates written to reach back to January 1. A State court struck that down in another town. [Read more](NOTICES_RATES_AND_PRICES.md#ef2-the-new-rates-reach-back-to-january-1)
+
 **Told one thing, records show another**
 
-- The municipal tax looks like one of the slowest-growing in Essex County. Put back what was moved off that line, and it's the seventh-fastest of 22. [Read more](THE_BIG_PICTURE.md)
+- The municipal tax looks like one of the slowest-growing in Essex County. Count every town's water and sewer money too, and Nutley moves from near the bottom to the middle. None of the 17 other towns with data shifted as much onto that bill. [Read more](NUTLEY_BESIDE_ITS_NEIGHBORS.md)
 - Residents heard that debt went down in 2025. The audits show it rose by almost $8 million. [Read more](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md)
 - A resident heard that the Township wasn't at its water limit. The State lists it as over. [Read more](WATER_MONEY_AND_SUPPLY.md)
 - Residents heard that saved spending room had never been used. Five budgets used it. [Read more](HOUSING_SEWER_AND_TRUST_FUNDS.md)
-- Officials cite the Prism settlement as the reason they can't do more about a data center. The December 31, 2026 agenda changes that deal without saying how. [Read more](PRISM_DEAL.md)
+- Officials cite the Prism settlement as the reason they can't do more about a data center. The Board changed that deal on December 31, 2026 without posting the text first. [Read more](PRISM_DEAL.md)
 
 **Ties between officials and money**
 
@@ -35,6 +40,7 @@ Nutley is run by five elected commissioners. This folder compares what they said
 
 - Two developers owed $450,000 in place of affordable apartments. The housing fund shows $200,000. [Read more](HOUSING_SEWER_AND_TRUST_FUNDS.md)
 - The Township bought land to stop apartments, then sold it for 158 of them, for less per square foot than it paid. [Read more](FRANKLIN_AVENUE_LAND.md)
+- The Township's own plan said to buy an old pool club for a town pool. The site went to 85 apartments. [Read more](THE_TOWNS_OWN_PLAN.md)
 - Police and fire vehicles were bought as an "emergency" 27 months after the storm cited. [Read more](FINDINGS.md)
 
 Each report also gives the other side and says which record would settle the question.

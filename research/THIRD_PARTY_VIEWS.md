@@ -106,7 +106,7 @@ Twenty-three of the 114 weren't unanimous, so it isn't just repeating "5-0". It 
 
 | My open question | What the newsletter reports |
 |---|---|
-| Did the new water and sewer rates pass on December 15? | **No. They were tabled.** The December 31 agenda brings them back, with a hearing on January 19, 2027 |
+| Did the new water and sewer rates pass on December 15? | **No. They were tabled.** They were introduced again on December 31, 5–0, with changes. The final vote is January 19, 2027 |
 | Did the $1,030,000 garbage cart ordinance (ORD 3610) pass? | **No. It was rescinded 5-0 on May 5**, and ORD 3613 for $270,000 replaced it |
 | Did the emergency roof ordinance (ORD 3609) pass? | Yes, 5-0 on April 7 |
 | Did the two rescue-money ordinances (ORD 3630, 3631) pass? | Yes, 3-0 on December 3, with Tucci and Kelly absent |

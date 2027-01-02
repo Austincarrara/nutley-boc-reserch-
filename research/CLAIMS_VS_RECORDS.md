@@ -52,6 +52,8 @@ All eight are in `data/capital_fund_transfers.csv`.
 
 **What was said.** Evans told the public the deals gave Nutley "100 percent of the local taxes, which is school and the municipal piece", with "a 2 percent escalator" (November 1, 2022, p.135).
 
+Residents had seen the claim earlier. A slide the Township's planner showed them on November 6, 2019 says "Financial agreements secure full municipal and school taxes" ([slide 22](https://res.cloudinary.com/courbanize-production/image/upload/v1/information_plans/m9sshh2xd6ejawtluiuv)). The audits bear that out through 2022, but not since. *Added January 2, 2027.*
+
 **What the audits show.** Each audit gives the amount collected and the tax the property would have paid without the deal. I took out the county's share, since the claim was about school and municipal tax.
 
 | Year | Collected | Municipal and school tax without the deals | Difference |

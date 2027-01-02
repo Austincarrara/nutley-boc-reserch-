@@ -2,7 +2,7 @@
 
 **In a hurry?** The [front page](README.md) is shorter and points you to the right place. This page is the full guide.
 
-This folder holds 44 rounds of research on the Nutley Board of Commissioners: 46 reports, 264 labelled findings and 252 tables. This page says what to read first and how to read it.
+This folder holds 45 rounds of research on the Nutley Board of Commissioners: 49 reports, 279 labelled findings and 263 tables. This page says what to read first and how to read it.
 
 **Want the story instead of a list?** Read [HOW_IT_UNFOLDED.md](HOW_IT_UNFOLDED.md). It follows ten episodes from the first vote to the last payment, and says who decided, who came out ahead and who paid.
 
@@ -21,13 +21,14 @@ The letters are drafts, [one page each](letters/README.md). None has been sent.
 
 **These ten score highest.** The score combines how firm the facts are, how much it matters, and how likely an ordinary explanation is.
 
-**New in this round:** [THE_BIG_PICTURE.md](THE_BIG_PICTURE.md) asks what it all adds up to. It connects every subject area, tests five explanations, and makes five predictions that could prove me wrong.
+**New in this round, and two parts have dates:**
 
-- **The municipal tax line looks smaller than it is.** Undo two changes, and it grew 27.6% from 2018 to 2025, not 10.2% ([BP1](THE_BIG_PICTURE.md#bp1-the-municipal-tax-line-looks-smaller-than-it-is)). This corrects an earlier finding that favored the Board.
-- **Last-minute tax cuts.** More than half of what was cut from 2021 to 2025 was to be paid on another bill ([BP2](THE_BIG_PICTURE.md#bp2-who-paid-for-the-last-minute-tax-cuts)).
-- **Campaign gifts explain less than they seem to.** Firms with a gift tie don't get many more exceptions than similar firms, apart from a small lean in no-bid professional work ([BP6](THE_BIG_PICTURE.md#bp6-do-the-weak-ties-add-up)).
+- **January 19: the new water and sewer rates reach back to January 1.** A State appeals court struck down back-dated water rates in 1973 ([EF2](NOTICES_RATES_AND_PRICES.md#ef2-the-new-rates-reach-back-to-january-1)). [Letter 35](letters/35-water-rates-start-date.md) should go out by January 6.
+- **January 6: the Washington Avenue warehouse hearing.** The application came in on the day warehouses were banned, with required items missing by the Township's own list ([WASHINGTON_AVENUE_WAREHOUSE.md](WASHINGTON_AVENUE_WAREHOUSE.md)).
+- **What is odd here, and what is normal next door.** Nutley moved more cost onto its water and sewer bill than any of 17 other Essex towns. But votes without a "no" are just as common in Belleville ([NUTLEY_BESIDE_ITS_NEIGHBORS.md](NUTLEY_BESIDE_ITS_NEIGHBORS.md)).
+- **The Township's own plan said to buy the pool club and end warehouses.** Neither happened when it counted ([THE_TOWNS_OWN_PLAN.md](THE_TOWNS_OWN_PLAN.md)).
 
-**From the rounds before:** The December 31, 2026 agenda amends the Prism deal and doesn't say how, and Mayor Kelly used to work for the law firm that handles it ([NF1, NF2](OTHER_AGENTS_REVIEWED.md)). Tucci voted for a tax refund, and part of it was paid to a company Tucci says belongs to a brother's group ([OW1](OTHER_AGENTS_REVIEWED.md#ow1-a-tax-refund-and-a-yes-vote)). Tucci put the head of a heating firm on the Zoning Board, and the Township paid the firm $2,558,421.80 while that person sat there ([OWNERS_SEATS_AND_DISCLOSURES.md](OWNERS_SEATS_AND_DISCLOSURES.md)). The Board bought land on Franklin Avenue to stop apartments, then sold it for 158 of them ([FRANKLIN_AVENUE_LAND.md](FRANKLIN_AVENUE_LAND.md)). At least 37% of the water delivered in 2021 was never billed, and the State lists the Township as over its approved supply ([WATER_MONEY_AND_SUPPLY.md](WATER_MONEY_AND_SUPPLY.md)). A $1,000,000 settlement was signed before residents heard of it, and I found no vote ([CCCCCCC](WHAT_WAS_WITHHELD.md)). Residents were told many times that the spending room the Board saves had never been used, but five budgets used it ([YYYYYY](HOUSING_SEWER_AND_TRUST_FUNDS.md#yyyyyy-the-spending-room-residents-were-told-was-never-used)).
+**From the rounds before:** [THE_BIG_PICTURE.md](THE_BIG_PICTURE.md) asks what it all adds up to, and tests five explanations. More than half of the last-minute tax cuts from 2021 to 2025 were to be paid on another bill ([BP2](THE_BIG_PICTURE.md#bp2-who-paid-for-the-last-minute-tax-cuts)). Campaign gifts explain less than they seem to ([BP6](THE_BIG_PICTURE.md#bp6-do-the-weak-ties-add-up)). The Board changed the Prism deal on December 31, 2026 without posting the text first, and Mayor Kelly used to work for the law firm that handles it ([NF1, NF2](OTHER_AGENTS_REVIEWED.md)). Tucci voted for a tax refund, and part of it was paid to a company Tucci says belongs to a brother's group ([OW1](OTHER_AGENTS_REVIEWED.md#ow1-a-tax-refund-and-a-yes-vote)). Tucci put the head of a heating firm on the Zoning Board, and the Township paid the firm $2,558,421.80 while that person sat there ([OWNERS_SEATS_AND_DISCLOSURES.md](OWNERS_SEATS_AND_DISCLOSURES.md)). The Board bought land on Franklin Avenue to stop apartments, then sold it for 158 of them ([FRANKLIN_AVENUE_LAND.md](FRANKLIN_AVENUE_LAND.md)). At least 37% of the water delivered in 2021 was never billed, and the State lists the Township as over its approved supply ([WATER_MONEY_AND_SUPPLY.md](WATER_MONEY_AND_SUPPLY.md)). A $1,000,000 settlement was signed before residents heard of it, and I found no vote ([CCCCCCC](WHAT_WAS_WITHHELD.md)). Residents were told many times that the spending room the Board saves had never been used, but five budgets used it ([YYYYYY](HOUSING_SEWER_AND_TRUST_FUNDS.md#yyyyyy-the-spending-room-residents-were-told-was-never-used)).
 
 | Rank | | In plain words | Amount | It might be fine because | Ask with |
 |---:|---|---|---:|---|---|
@@ -46,7 +47,7 @@ The letters are drafts, [one page each](letters/README.md). None has been sent.
 
 - **One finding:** findings B to J have letters only in [FINDINGS.md](FINDINGS.md). For the rest, search the report for the letters. For the grades, open [`data/findings_index.csv`](data/findings_index.csv). GitHub shows it as a table with a search box.
 - **A person, firm or place:** open [LOOK_UP.md](LOOK_UP.md), which sorts every finding by name and topic. GitHub's own search box only covers the project's main branch, and this folder isn't there yet.
-- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 252 tables holds and which report uses it.
+- **A table:** [`data/table_guide.csv`](data/table_guide.csv) says what each of the 263 tables holds and which report uses it.
 - **A topic:** use the list below.
 
 | Topic | Report |
@@ -72,11 +73,14 @@ The letters are drafts, [one page each](letters/README.md). None has been sent.
 | What news outlets and companies said, checked | [NEWS_AND_BUSINESS_STATEMENTS.md](NEWS_AND_BUSINESS_STATEMENTS.md) |
 | What was kept from the public, and why | [WHAT_WAS_WITHHELD.md](WHAT_WAS_WITHHELD.md) |
 | What residents could see before and after a vote | [WHAT_RESIDENTS_COULD_SEE.md](WHAT_RESIDENTS_COULD_SEE.md) |
+| How Nutley compares with its neighbors | [NUTLEY_BESIDE_ITS_NEIGHBORS.md](NUTLEY_BESIDE_ITS_NEIGHBORS.md) |
 | How Nutley's taxes and property values compare | [TAXES_AND_VALUES_COMPARED.md](TAXES_AND_VALUES_COMPARED.md) |
 | What the State was told | [STATE_CHECKLIST_LEAD_AND_HOUSING.md](STATE_CHECKLIST_LEAD_AND_HOUSING.md), [DISTRESS_AID_AND_CLOSED_SESSIONS.md](DISTRESS_AID_AND_CLOSED_SESSIONS.md) |
 | Taxes, debt and savings | [TAX_DEALS_AND_RESERVES.md](TAX_DEALS_AND_RESERVES.md), [DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md](DEBT_BUDGET_FORMS_AND_LEAVE_PAY.md) |
 | Water delivered, billed and paid for | [WATER_MONEY_AND_SUPPLY.md](WATER_MONEY_AND_SUPPLY.md) |
 | Housing fund, sewer and drinking water notices | [HOUSING_SEWER_AND_TRUST_FUNDS.md](HOUSING_SEWER_AND_TRUST_FUNDS.md), [WATER_AND_BUILDING_PERMITS.md](WATER_AND_BUILDING_PERMITS.md) |
+| The Washington Avenue warehouse | [WASHINGTON_AVENUE_WAREHOUSE.md](WASHINGTON_AVENUE_WAREHOUSE.md) |
+| The Master Plan, the town pool and the 2019 survey | [THE_TOWNS_OWN_PLAN.md](THE_TOWNS_OWN_PLAN.md) |
 | The Franklin Avenue land, and legal spending | [FRANKLIN_AVENUE_LAND.md](FRANKLIN_AVENUE_LAND.md) |
 | Who owns the vendors, who sits on the boards, and disclosures | [OWNERS_SEATS_AND_DISCLOSURES.md](OWNERS_SEATS_AND_DISCLOSURES.md) |
 | The Prism deal and the data center, start to finish | [PRISM_DEAL.md](PRISM_DEAL.md) |
@@ -105,11 +109,11 @@ The index answers several separate questions. Older pages mix them together in w
 | `ordinary_explanation` | How likely is an innocent answer? | Weak, Possible, Likely |
 | `records_posted` | For "not found" claims, what share of the needed records is on file? | 0 to 1 |
 | `chance_it_holds` | How likely is it that no part of the claim needs correcting? | Percent |
-| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 264 |
+| `priority`, `rank` | The combined score and place | 100 is the top score; rank 1 of 279 |
 | `how_steady` | How often it stays in the top 30 when I vary the weights | Percent |
 | `my_first_grade` | How sure was I before scoring? | High, Medium, Low |
 
-"High" in both means the facts are firm and the question is serious. Ten of the 264 findings are in that group. The scores show where to look first, not what is true.
+"High" in both means the facts are firm and the question is serious. Ten of the 279 findings are in that group. The scores show where to look first, not what is true.
 
 | `rests_on` says | It means | The usual way it goes wrong |
 |---|---|---|

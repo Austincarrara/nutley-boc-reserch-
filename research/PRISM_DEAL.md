@@ -7,7 +7,7 @@ Thirty-sixth review, December 27, 2026, expanded in the thirty-seventh and forty
 - **The Board traded a truck depot for a plan that allows a data center.** It did so to end lawsuits it had partly lost.
 - **Nothing is approved to be built.** I found no application, and no vote on the agreement Prism must sign with the commissioners first.
 - **The settlement is now the reason given for saying little.** Officials cite it for not defining, explaining, rezoning or publicizing. It isn't posted, so residents can't check.
-- **The settlement is being changed again.** The December 31, 2026 agenda amends it and doesn't say how ([NF1](OTHER_AGENTS_REVIEWED.md#nf1-a-third-change-to-the-prism-agreement)). I don't know yet if that passed.
+- **The settlement was changed again on December 31, 2026.** A newsletter reports a 5–0 vote to give Prism until June 30, 2027 to transfer land for up to 65 affordable apartments. The deadline had been that same day. Officials reportedly called it procedural and unrelated to the data center. The text wasn't posted beforehand ([NF1](OTHER_AGENTS_REVIEWED.md#nf1-a-third-change-to-the-prism-agreement)).
 - **The commissioners still have bargaining power.** Their own plan gives it to them, and they rarely mention it. The State also offers towns free expert help.
 - **Residents had little chance to weigh in on the settlement itself.** The Board voted on it before opening public comment, and nobody said "data center" that night.
 - **Investment funds named Baupost own most of the site's owner.** Who else took part, and who pays them, is in [PRISM_PEOPLE.md](PRISM_PEOPLE.md).
@@ -41,7 +41,7 @@ A stranger exchange came two weeks earlier, on **October 20**. A resident asked 
 | July 1, 2025 | It adopts the plan allowing a data center, 5–0. Its planner still calls the settlement something "they're working on" |
 | July 15, 2025 | It names Prism the redeveloper and approves the settlement again, because "the parties have made modifications". It doesn't say what changed |
 | December 2, 2025 | Evans says Prism is marketing a 65-megawatt, 250,000-square-foot data center |
-| December 31, 2026 | The agenda amends "the Global Agreement with Prism" and gives no terms. The result isn't posted ([NF1](OTHER_AGENTS_REVIEWED.md#nf1-a-third-change-to-the-prism-agreement)) |
+| December 31, 2026 | The Board amends "the Global Agreement with Prism", reportedly 5–0, to move the deadline for the affordable-housing land to June 30, 2027 ([NF1](OTHER_AGENTS_REVIEWED.md#nf1-a-third-change-to-the-prism-agreement)) |
 
 Dates and pages: [`data/prism_timeline.csv`](data/prism_timeline.csv). Earlier detail: [NNN](SPILL_DATA_CENTER_AND_BIDS.md) and [JJJJJJ](NEWS_AND_BUSINESS_STATEMENTS.md).
 
@@ -156,6 +156,8 @@ Both can be true if there were two proposals, or if Prism withdrew because the t
 
 On December 16, 2025 Evans said a data center is "not final", and that if it doesn't meet the Board's expectations, "we wouldn't" support it (pp.55–56). That is the clearest statement on file that the Board can still say no or set terms. How far the settlement limits this is unknown.
 
+**What the town's own plan says.** The 2012 Master Plan lists "data processing and storage" among the uses it wants in this zone (p.3-32), so a data center fits it. That helps Prism and the Board. It also means the strongest objections are about noise, water, power and money, not whether the use belongs there. The same plan said homes were "not an option for any of the Roche property" (p.9-21). On May 1, 2024 the Planning Board changed its housing chapter, under a court order, to put affordable homes on Prism's land. Both are in [THE_TOWNS_OWN_PLAN.md](THE_TOWNS_OWN_PLAN.md). *Added January 2, 2027.*
+
 **One claim to check.** On October 6, 2026 a resident said the Township agreed to use eminent domain for the developer if neighbors won't sell (p.54). The plan doesn't say that. It says the Board "will cooperate" to add neighboring land *after* Prism buys it (p.11), and that no condemnation is proposed "at this time" (p.13). The settlement could say more.
 
 ## YYYYYYYY. The boards were asked about data centers three times before the deal
@@ -235,10 +237,10 @@ On August 25, 2026 the State sent towns [a notice on data centers](https://www.n
 - **The Board's lawyers.** O'Toole Scrivo's 2027 contract for this site, up to $35,000, was tabled on November 5 and again on December 1, when Evans is reported as voting no over unresolved questions about the firm. It passed 5–0 on December 15. I found no public explanation of what was resolved. The same contract grew from $50,000 to $148,516 in 2025.
 - **State Senator Timberlake** spoke on December 1 and is reported as favoring community benefit agreements, and as saying they would not support a data center near their own home.
 - **Work at the site.** Asked about construction there, the Mayor is reported as saying it is leased to the New York Philharmonic as a staging area.
-- **Not the same project.** The Galaxy warehouse at 536–544 Washington Avenue is separate. Its Planning Board hearing is expected January 6, 2027.
+- **Not the same project.** The Galaxy warehouse at 536–544 Washington Avenue is separate. Its Planning Board hearing is set for January 6, 2027 ([full story](WASHINGTON_AVENUE_WAREHOUSE.md)).
 
 ## Limits
 
 - No minutes are posted for November 5, December 1 or December 15, 2026. Those parts rest on one newsletter, which makes small errors, such as misspelled names and a wrong street for the site.
-- I haven't seen the settlement. Everything about its contents comes from people describing it.
+- I haven't seen the settlement or its December 31 amendment. Everything about their contents comes from people describing them.
 - My readings of the plan, of privilege, of the 1987 ruling and of the tax law need a lawyer's confirmation.

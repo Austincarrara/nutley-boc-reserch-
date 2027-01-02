@@ -141,7 +141,7 @@ This review covered areas not tested before: trust funds, water and sewer, tax a
 |---|---|---:|---|
 | ZZ | Developers were to pay $450,000 in place of nine affordable apartments. The housing fund shows only $200,000, and nothing from it has ever been spent on housing | $250,000 not shown; $0 of $1,482,699.14 spent on housing | Strong on the figures; the reason isn't stated |
 | AAA | Sewer costs came off the property tax bill, but the municipal levy still rose. Levy plus sewer charges are up 19.5% in two years | $8,209,976.85 more in 2025 than in 2023 | On the record, and Evans said taxes didn't fall |
-| BBB | Rates proposed in December 2026 raise the smallest users' bills the most | about $108 a year, or 51% on the minimum charges | Strong; reported tabled on December 15. The December 31 agenda brings them back, with a hearing on January 19, 2027 |
+| BBB | The December 1 version of the new rates would raise the smallest users' bills the most. The version reported on December 31 cuts that increase by more than a third | about $108 a year, then about $66 | Strong on the December 1 text; the newer text isn't posted. Final vote January 19, 2027 |
 | CCC | A one-time payment for 777 Bloomfield Avenue raised the 2025 tax limit, though most of it came from savings | $1,862,161 | Weak to medium; State guidance seems to allow it |
 | DDD | The police forfeiture fund grew fivefold in four years, with no public discussion found | $191,427.03 to $991,817.90 | Solid; the money looks accounted for |
 
@@ -187,7 +187,7 @@ This review matched every 2026 ordinance against its posted notices and votes, a
 |---|---|---:|---|
 | RRR | The two ordinances that moved federal rescue money have no posted legal notice and no recorded vote. The meeting notices gave the number of a parking ordinance | $108,700 | Strong on what is posted; the Clerk may hold proof |
 | SSS | The ordinances for the emergency roof and the garbage carts have no posted vote or adoption notice. A newsletter says the cart one was rescinded | $395,000 and $1,030,000 | Weak now; mostly explained |
-| TTT | The new water and sewer rates weren't adopted on December 15. The December 31 agenda brings them back, with a hearing on January 19, 2027 | — | Mostly settled |
+| TTT | The new water and sewer rates weren't adopted on December 15. They were reportedly introduced again on December 31, with changes, and the final vote is January 19, 2027 | — | Mostly settled; the new text isn't posted |
 | UUU | Correction: without the new carts, the garbage price rose about 46%, not 75% | $1,349,460 for carts | Strong |
 | VVV | The heating contractor was paid to within $3.44 of a limit raised by exactly 20% | $143,996.56 | Weak |
 | WWW | The Roche-site lawyer's 2027 contract was on three agendas in a row | $35,000 | Weak |
@@ -342,7 +342,7 @@ Details are in [WHAT_RESIDENTS_COULD_SEE.md](WHAT_RESIDENTS_COULD_SEE.md) (AAAAA
 | DDDDDD | The Board approved 53 contracts more than a month after they had begun | 53 of 360 contracts | Strong; many are small renewals |
 | EEEEEE | Two towers on the old Roche site are taxed on far less than they sold for, so their tax deals look less costly than they are | about $1.7 million a year for one tower | Strong on the figures; the value used can be defended |
 | FFFFFF | 777 Bloomfield Avenue's tax value was cut in half after the investors bought it, while the Township was agreeing to pay $9,800,000 for it renovated | $3,072,300 to $1,559,000 | Strong on the figures; the low purchase price could explain it |
-| GGGGGG | As printed, Nutley's municipal tax grew less than in 19 of 21 other Essex towns from 2018 to 2025. With two changes undone, it grew seventh-fastest of 22. It jumped 7.2% in 2026 | 10.2% printed, 27.6% with both changes undone | Strong; corrected January 1, 2027. Other towns may have moved costs too |
+| GGGGGG | As printed, Nutley's municipal tax grew less than in 19 of 21 other Essex towns from 2018 to 2025. Add every town's water and sewer money, and it goes from 16th of 18 to 9th. It jumped 7.2% in 2026 | 10.2% printed, 27.6% with two changes undone | Strong; corrected January 1 and 2, 2027 |
 | HHHHHH | The Township was a defendant in the Roche homeowners' contamination lawsuit. The vote to settle wasn't on the agenda, and Evans and Tucci swapped positions between the two votes | $0 paid by the Township; $17.5 million paid to homeowners | Strong on the votes; no reason is recorded |
 | IIIIII | Two public claims about the new garbage system don't match the bills | $250,000 claimed; $75,399 to $89,951 shown | Strong; the county's price per ton gives the exact tons |
 | JJJJJJ | Commissioners say fear of a lawsuit limits what they can tell residents about the data center. The settlement behind that fear isn't posted | | On the record |
@@ -453,13 +453,35 @@ This round worked the five open targets in the research brief: owners, State bus
 | UUUUUUUU | The Franklin Avenue developer's company was 14 days old when the Board named it, and its name already pointed to a tax exemption | 14 days | Strong; parent firms often form one company per project |
 | VVVVVVVV | Bidders hand in ownership and contribution forms, but none is posted. I couldn't find the best-paid contractor in the State's company list | $13,946,443.01 | Not found; the exact legal name may differ |
 
+### Added in the forty-fifth review
+
+This round asked what is normal next door, tested the Board's land decisions against the Township's own plan, and followed two votes due in January 2027. The warehouse is in [WASHINGTON_AVENUE_WAREHOUSE.md](WASHINGTON_AVENUE_WAREHOUSE.md), the plan and the survey in [THE_TOWNS_OWN_PLAN.md](THE_TOWNS_OWN_PLAN.md), the neighbors in [NUTLEY_BESIDE_ITS_NEIGHBORS.md](NUTLEY_BESIDE_ITS_NEIGHBORS.md), and the rates in [NOTICES_RATES_AND_PRICES.md](NOTICES_RATES_AND_PRICES.md#ef2-the-new-rates-reach-back-to-january-1).
+
+| | Finding | Amount | How strong |
+|---|---|---:|---|
+| EF2 | The new water and sewer rates are written to reach back to January 1, 2027, before the January 19 vote. A State appeals court struck down back-dated water rates in 1973 | about $17 for a small home's first bill | Strong on the December 1 text; the legal question is open, and the newer text isn't posted |
+| EF1 | Three earlier water and sewer rate changes started sooner after the vote than State law seems to allow | 7 days, 7 days and 1 day | Strong on the dates; small in money |
+| WH1 | The Washington Avenue warehouse application was stamped in on the day the Board banned warehouses. The Township later listed required items it was missing. A town won a 2018 State Supreme Court case on similar facts | | Strong on the dates and the list; the legal result is open |
+| WH2 | No posted paper shows who certified the warehouse application complete, or when | | On the record; a paper may exist |
+| WH3 | The Township's Master Plan called for ending stand-alone warehouses in that zone in 2012. The ban came 13 years later, and the Planning Board had sent draft rules 13 months before the vote | | Strong; the plan also contradicts itself |
+| WH4 | The warehouse company's promise on overnight trucks cites testimony that two Township records don't show, and counts only tractor trailers | | Medium; the recording would settle it |
+| WH5 | The warehouse ban covers every zone, but the Planning Board was told one zone would keep them. I found no sign that property owners were mailed a notice | | Strong on the papers; the law is a question for a lawyer |
+| MP1 | The 2012 Master Plan said to buy the Diamond Springs pool club if it came up for sale. The site went to 85 apartments, and I found no study of buying it | $6,150,000 sale | Strong; the plan also said money was limited |
+| MP2 | The 2022 review of the Master Plan mentions neither the warehouse advice nor the pool advice. It answers most of the plan's recommendations with one sentence | 58 of 88 | Strong; the count is mine |
+| SV1 | In December 2019 a Township planner reported residents' "drastic push for a town pool" and "a negative attitude towards new housing". The next update was taken in closed session, listed as "Contract Negotiations". I found no final results | | Medium; the lawyer's sentence about the results was cut off |
+| NB1 | Nutley moved more cost onto its water and sewer bill from 2018 to 2025 than any of 17 other Essex towns | up 10.6 points, to 19.8% | Strong; the State data doesn't say why |
+| NB2 | Nutley is the only one of 14 Essex towns listing elected officials on the town health plan in 2026 | $135,733.94 | Strong; eight Essex towns have no data |
+| NB3 | Nutley's Board had 8 of 27 sets of 2026 minutes online. Belleville's council had 22 of 24 | | Strong; Clifton's list has stopped too |
+| NB4 | Votes without a "no" are just as common next door, so Nutley's unanimous votes say little by themselves | 1 in 282, against 1 in 296 | Strong; in the Board's favor |
+| NB5 | No Nutley closed-session notice has named its subject since 2023. Clifton's usually do, and one named Prism's company | 0 of 65 | Strong; Belleville's look like Nutley's |
+
 ### Added in the forty-fourth review
 
 This round looked at all the findings together, from angles I hadn't tried, and retested the connections I couldn't prove ([THE_BIG_PICTURE.md](THE_BIG_PICTURE.md)).
 
 | | Finding | Amount | How strong |
 |---|---|---:|---|
-| BP1 | Two changes made Nutley's municipal tax line look smaller than it is. Undo both, and it grew seventh-fastest of 22 Essex towns from 2018 to 2025, not twentieth | 27.6%, not 10.2% | Strong on the figures; I adjusted only Nutley |
+| BP1 | Two changes made Nutley's municipal tax line look smaller than it is. Count every town's water and sewer money the same way, and its growth goes from 16th of 18 Essex towns to 9th | 27.6%, not 10.2%, with both changes undone | Strong on the figures; corrected January 2, 2027, because I had first adjusted only Nutley |
 | BP2 | More than half of the last-minute tax cuts from 2021 to 2025 was to be paid on another bill. From 2023 the source wasn't said plainly aloud | $2,811,679 of $4,783,213 | Strong; the source was in the papers each year |
 | BP3 | The 2024 budget and the new sewer rates were introduced a week after the commissioners' election. Before the four earlier elections, the budget came first | $110 more per average home | Strong on the dates; a workshop four days before the vote may have given figures |
 | BP4 | Statements and State forms with something at stake were almost always wrong in the Township's favor. Routine forms were wrong both ways | 11 of 11 forms against 5 of 10 | Medium; I sorted them myself |
@@ -474,7 +496,7 @@ This round checked what other AI agents had added to the project, kept what held
 
 | | Finding | Amount | How strong |
 |---|---|---:|---|
-| NF1 | The December 31, 2026 agenda amends the Prism agreement and doesn't say how. It is the third version in 19 months, and none is posted | | On the record; I don't know if it passed |
+| NF1 | The Board changed the Prism agreement on December 31, 2026, and the agenda didn't say how. Reportedly it gives Prism six more months to transfer land for 65 affordable apartments. It is the third version in 19 months, and none is posted | | On the record; the result and terms come from a newsletter |
 | NF2 | Mayor Kelly used to work for the law firm that now handles the Prism deal. I found no mention of it in the Township's papers | $276,907.50 paid to the firm | Strong on the records; the job was about nine years before the first contract |
 | OW1 | Tucci voted yes on a tax refund that was paid to the company that bought 800 Bloomfield Avenue, which Tucci says belongs to a brother's investment group | $9,256.33 | Strong; the refund was owed |
 | NF5 | The sellers of 777 Bloomfield Avenue were listed for another payment a year after the sale, with no purpose given | $15,000.00 | On the record; December 2026 minutes aren't posted |

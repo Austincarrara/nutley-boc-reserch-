@@ -56,7 +56,7 @@ Commissioner Tucci's brother is one of the four owners of the seller, 777 Nutley
 
 ## ZZZ. The same two partners at Diamond Spring
 
-The older repo pointed out that Robert Grogan and John Canella appear in both ownership forms. That holds up. An earlier report here also covers the ownership; the vote timeline is new.
+The older repo pointed out that Robert Grogan and John Canella appear in both ownership forms. That holds up. An earlier report here also covers the ownership; the vote timeline is new. *Added January 2, 2027: the Township's 2012 Master Plan had recommended buying this pool club, and residents asked for a town pool in 2019 ([THE_TOWNS_OWN_PLAN.md](THE_TOWNS_OWN_PLAN.md)).*
 
 | Company | Owners on its Planning Board form |
 |---|---|
